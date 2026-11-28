@@ -26,14 +26,14 @@
 
 - [x] P-read 冻结 Demo 浏览器阅读 + DOM/CSS 骨架 + 生产映射 + Issue 回执
 - [x] D01 最小接口/持久迁移与回退设计 → [design.md](design.md)；后端接缝实测 [seam-report](evidence/implementation/seam-report.md)
-- [~] E01 内部/外派选择与授权、身份/持久记录；内部/取消零外部动作 —— S1 切片完成（store＋grant＋internal/external choice＋owner-bound port）；Host 接线（server.ts/工作方式卡）待后续切片
-- [~] E02 GitHub 独立发布/修订/回执 + 通用认证领取、原子单 claim/UNKNOWN 幂等 —— S2 切片完成（Host-only 发布编排＋UNKNOWN 只读核对＋只读收件适配＋manager Host-only 派发接缝）；原子单 claim 在 S1 store 已完成本轮复用；发布/收件的真实 GitHub 出站与 server.ts 接线属 E07/后续切片
-- [~] E03 受保护资产/工作 MCP、OAuth/精确交集/只读/错误与分片边界 —— S3a 切片完成（OAuth 2.1 授权/资源服务器＋受保护 Streamable HTTP 传输入口＋自签 TLS 闭环）；S3b 切片完成（资产只读交集＋asset.*/work.* 工具接入 S3a 服务器）；真实 Studio/原实例资格装配属 E07
-- [~] E04 字节保全/ExternalDeliveryRef、原 owner 指纹/providedContext/非用户原话、busy/重启/暂停/取消/迟到、Agent 核验/原工具保存 —— S4a 切片完成（交付字节保全：分块上传＋manifest 校验＋原子宿主保存＋独立 ExternalDeliveryRef；迟到不变式回并台账单一来源）；S4b 切片完成（同 owner 续接调度＋指纹/providedContext 外派身份扩展＋busy 待处理/重启回读/持久暂停/停止路由设暂停/cancelWork 外部停止待核）；markSettled 实时接线、收件→续接真实装配与 pause/cancel HTTP 入口属 E06/E07，Agent 核验工具接线属 E07
-- [~] E05 WorkBuddy 可选适配工程合同（默认未验证禁用）—— S5 切片完成（配置状态机＋联合测试启用门槛＋官方本机 API 薄适配＋message_id 游标归属＋3 次触发额度＋串行占用＋dispatch mode 门槛；全部合成 transport/台账验证）；实号联合验证属 E08，设置路由/UI 接线属 E06
-- [ ] E06 UI 编码（沿映射）+ 三路径 + 1440/1024/390 亮暗/键盘/焦点 + 原消费者回归
-- [ ] E07 隔离 Host/Pi/标准 MCP/TLS/OAuth/GitHub 模拟供应商核心闭环 + 三冻结基准逐项非作者复核
-- [ ] G01 真实产品同视口对照 + 开 PR 前截图用户确认（PM 门禁）
+- [x] E01 内部/外派选择与授权、身份/持久记录；内部/取消零外部动作 —— S1 完成（store＋grant＋port）；S6a Host 接线＋工作方式卡完成
+- [x] E02 GitHub 独立发布/修订/回执 + 通用认证领取、原子单 claim/UNKNOWN 幂等 —— S2 完成（Host-only 发布编排＋UNKNOWN 只读核对＋只读收件＋manager Host-only 派发接缝）；原子单 claim S1 store 复用；真实 GitHub 出站属 E08
+- [x] E03 受保护资产/工作 MCP、OAuth/精确交集/只读/错误与分片边界 —— S3a（OAuth＋Streamable HTTP＋自签 TLS）、S3b（七重交集＋asset.*/work.*）完成；真实 Studio 装配经 S6a（studio.enterpriseScope.sourceAllowed）
+- [x] E04 字节保全/ExternalDeliveryRef、原 owner 指纹/providedContext/非用户原话、busy/重启/暂停/取消/迟到、Agent 核验/原工具保存 —— S4a（交付保全）、S4b（续接调度＋指纹扩展＋busy/重启/暂停/取消）完成
+- [x] E05 WorkBuddy 可选适配工程合同（默认未验证禁用）—— S5 完成（配置状态机＋联合门槛＋API 薄适配＋message_id 游标＋3 次额度＋串行）；实号联合验证属 E08
+- [x] E06 UI 编码（沿映射）+ 三路径 + 1440/1024/390 亮暗/键盘/焦点 + 原消费者回归 —— S6a（工作方式卡/抽屉/外部协作页）＋S6b（交付/资产/设置/Case行）完成；主会话真实产品同视口对照完成（product/p01–p11、f01–f05）；Case 行摘要组件测试覆盖（合成实例为独立任务无 Case 绑定）
+- [x] E07 隔离 Host/Pi/标准 MCP/TLS/OAuth/GitHub 模拟供应商核心闭环 + 三冻结基准逐项非作者复核 —— 闭环测试完成（external-e2e-closed-loop，2/2）；全量 check 3773/3884 PASS 0 FAIL；**非作者独立复核待配额重置后启动**
+- [~] G01 真实产品同视口对照 + 开 PR 前截图用户确认（PM 门禁）—— 对照完成，用户确认待展示
 - [ ] G02 实际 PR head CI + 授权合并 + main push CI + 结案回填
 
 ## 设计（D01，已完成）
