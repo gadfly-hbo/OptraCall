@@ -186,3 +186,44 @@
 }
 /* R-U1: modal focus takeover — the dialog container itself takes programmatic focus without an outline ring. */
 .ed-drawer[tabindex="-1"]:focus, .ed-drawer[tabindex="-1"]:focus-visible { outline: none; }
+
+/* R-U2（Issue #155 返工）：冻结 Demo 任务视图骨架——顶级 page-head、原归属横条、四入口页签、
+   折叠后的四步卡与「保留的草稿」页。类名沿用 Demo（page-head/task-entry-context/tabs），仅在此作用域内定义。 */
+.task-view-head { flex: 0 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; width: min(var(--task-column, 820px), calc(100% - 2 * var(--task-gutter, 24px))); margin: 18px auto 10px; }
+.task-view-head .eyebrow { margin: 0 0 4px; font-size: 11px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.task-view-head h1 { margin: 0; font-size: 26px; line-height: 1.3; font-weight: 650; overflow-wrap: anywhere; }
+.task-view-desc { margin-top: 6px; color: var(--muted); font-size: 12px; }
+.task-view-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.task-entry-context { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; width: min(var(--task-column, 820px), calc(100% - 2 * var(--task-gutter, 24px))); margin: 0 auto 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 12px; color: var(--muted); }
+.task-entry-context strong { font-size: 11px; font-weight: 600; margin-right: 14px; color: var(--ink); }
+.task-entry-context > div > span { line-height: 1.9; overflow-wrap: anywhere; }
+.task-entry-context .text-button { font-size: 11px; min-height: 25px; }
+.task-entry-hint { font-size: 11px; }
+.task-view-tabs { flex: 0 0 auto; display: flex; gap: 22px; width: min(var(--task-column, 820px), calc(100% - 2 * var(--task-gutter, 24px))); margin: 0 auto 14px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.task-view-tabs button { display: inline-flex; align-items: center; gap: 6px; padding: 10px 1px; border: 0; border-bottom: 2px solid transparent; background: none; font-size: 13px; white-space: nowrap; color: var(--muted); }
+.task-view-tabs button[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--accent); font-weight: 700; }
+.task-view-tabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.task-workflow-disclosure { flex: 0 0 auto; width: min(var(--task-column, 820px), calc(100% - 2 * var(--task-gutter, 24px))); margin: 0 auto 6px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.task-workflow-disclosure > summary { cursor: pointer; padding: 9px 14px; font-size: 12px; color: var(--muted); list-style: none; }
+.task-workflow-disclosure > summary::-webkit-details-marker { display: none; }
+.task-workflow-disclosure > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.task-workflow-disclosure .task-workflow { width: auto; margin: 0; padding: 0 14px 12px; }
+.task-draft-desk { width: 100%; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; padding-bottom: 28px; }
+.task-draft-card { flex: 0 0 auto; width: min(var(--task-column, 820px), calc(100% - 2 * var(--task-gutter, 24px))); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-xs); }
+.task-draft-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.task-draft-head h2 { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.task-draft-body { padding: 14px 16px 18px; }
+.task-draft-label { display: block; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
+.task-draft-body textarea { width: 100%; min-height: 160px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--canvas); color: var(--ink); font: inherit; line-height: 1.6; resize: vertical; }
+.task-draft-note { margin: 8px 0 12px; font-size: 11px; color: var(--muted); }
+.task-draft-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 1130px) {
+  .task-workflow-disclosure .task-workflow ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .task-workflow-disclosure .task-workflow ol { grid-template-columns: minmax(0, 1fr); }
+  .task-view-head { margin-top: 12px; }
+  .task-view-head h1 { font-size: 22px; }
+  .task-view-tabs { gap: 16px; }
+  .task-view-tabs button { font-size: 12px; }
+}

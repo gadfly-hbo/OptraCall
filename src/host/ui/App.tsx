@@ -58,6 +58,7 @@ import { ConclusionReviewPanel } from './ConclusionReviewPanel.tsx';
 import { carryConclusionReview } from './conclusion-review-client.ts';
 import { ReportCalculationReview } from './ReportCalculationReview.tsx';
 import { TaskWorkflow } from './TaskWorkflow.tsx';
+import { TaskDraftDesk, TaskEntryBanner, TaskViewTabs, TaskViewTitle, TaskWorkflowDisclosure } from './TaskViewChrome.tsx';
 import { CaseBoard } from './CaseBoard.tsx';
 import { initialCaseMapView } from './case-star-map-view.ts';
 import { initialCaseRelationUi } from './CaseRelationsPanel.tsx';
@@ -212,7 +213,7 @@ export function App() {
     const projectId = params.get('project'), taskId = params.get('task'), caseId = params.get('case');
     return projectId && taskId && caseId ? { taskKey: taskKey(projectId, taskId), caseId } : undefined;
   });
-  const [taskPanelByTask, setTaskPanelByTask] = useState<Record<string, 'chat' | 'report' | 'external' | 'delivery' | 'assets'>>(() => {
+  const [taskPanelByTask, setTaskPanelByTask] = useState<Record<string, 'chat' | 'report' | 'draft' | 'external' | 'delivery' | 'assets'>>(() => {
     const params = new URL(window.location.href).searchParams;
     const projectId = params.get('project'), taskId = params.get('task');
     return projectId && taskId && params.get('panel') === 'report' ? { [taskKey(projectId, taskId)]: 'report' } : {};
@@ -1071,7 +1072,7 @@ export function App() {
     : activeKey && activeTaskSourceCase?.taskKey === activeKey
       ? { caseId: activeTaskSourceCase.caseId, caseTitle: activeTaskSourceCase.caseTitle }
       : undefined;
-  const currentTaskPanel: 'chat' | 'report' | 'external' | 'delivery' | 'assets' = view === 'chat' && activeKey ? (taskPanelByTask[activeKey] ?? 'chat') : 'chat';
+  const currentTaskPanel: 'chat' | 'report' | 'draft' | 'external' | 'delivery' | 'assets' = view === 'chat' && activeKey ? (taskPanelByTask[activeKey] ?? 'chat') : 'chat';
   const externalCount = activeKey ? (externalSummaryByTask[activeKey]?.works.filter(work => work.status !== 'cancelled').length ?? 0) : 0;
   useEffect(() => {
     if (view !== 'chat' || !activeId) return;
@@ -1090,7 +1091,7 @@ export function App() {
     }
     if (url.href !== window.location.href) window.history.replaceState(null, '', url);
   }, [view, activeId, activeTaskId, currentTaskPanel, currentTaskSourceCase?.caseId, inspectedVersion?.relativePath, inspectedVersion?.sha256]);
-  const switchTaskPanel = (panel: 'chat' | 'report' | 'external' | 'delivery' | 'assets') => {
+  const switchTaskPanel = (panel: 'chat' | 'report' | 'draft' | 'external' | 'delivery' | 'assets') => {
     if (!activeKey) return;
     setTaskPanelByTask(previous => ({ ...previous, [activeKey]: panel }));
     if (panel === 'report') {
@@ -1098,6 +1099,27 @@ export function App() {
       setFilesOpen(false);
     }
   };
+  // R-U2 冻结 taskEntryBanner：返回链沿用既有 setCaseFocus/reportCaseReturn 路径，不新建权威。
+  const returnActiveTaskSourceCase = () => {
+    if (!active || !activeTask || !currentTaskSourceCase) return;
+    setCaseFocus(currentTaskSourceCase.caseId);
+    setCaseFocusSeq(seq => seq + 1);
+    setCaseIssueFocus(undefined);
+    setReportCaseReturn({ caseId: currentTaskSourceCase.caseId, projectId: active.id, taskId: activeTask.id });
+    lastWorkspace.current = 'cases';
+    setView('cases');
+  };
+  const openActiveTaskLinkedCase = () => {
+    const issueCaseId = active && activeTask?.assignment?.issue?.caseId;
+    if (!active || !issueCaseId) return;
+    setAutoOpenReportKey(undefined);
+    setCaseFocus(issueCaseId);
+    setCaseFocusSeq(seq => seq + 1);
+    setCaseIssueFocus(undefined);
+    lastWorkspace.current = 'cases';
+    setView('cases');
+  };
+  const activeTaskTypeLabel = activeTask?.assignment ? taskPurpose[activeTask.assignment.type].label : '通用';
   const chatContent = active && activeTask ? (view === 'chat' && currentTaskPanel === 'external' ? (
     <ExternalWorkPanel
       key={`external-${activeKey}`}
@@ -1148,6 +1170,8 @@ export function App() {
         setInspectedReport(activeKey && version ? { key: activeKey, version } : undefined);
       }}
       onSwitchToChat={() => switchTaskPanel('chat')}
+      onSwitchTaskPanel={panel => switchTaskPanel(panel)}
+      externalCount={externalCount}
       onOpenProject={() => openHomeProject(active.id)}
       onOpenCase={caseId => {
         setAutoOpenReportKey(undefined);
@@ -1164,50 +1188,47 @@ export function App() {
         selectInspector('conclusion');
       }}
     />
+  ) : view === 'chat' && currentTaskPanel === 'draft' ? (
+    <TaskDraftDesk
+      typeLabel={activeTaskTypeLabel}
+      taskName={activeTask.name}
+      projectName={active.name}
+      sourceTitle={currentTaskSourceCase?.caseTitle || currentTaskSourceCase?.caseId}
+      onReturnCase={currentTaskSourceCase ? returnActiveTaskSourceCase : undefined}
+      draft={activeTask.draft}
+      externalCount={externalCount}
+      draftSaving={current?.draftSaving}
+      onDraftChange={value => { void persistDraft(active.id, activeTask.id, value).catch(() => {}); }}
+      onSave={() => { void persistDraft(active.id, activeTask.id, activeTask.draft).then(() => changeUI(activeKey!, old => ({ ...old, notice: '草稿已保存在原任务；未发送不发布。' }))).catch(error => changeUI(activeKey!, old => ({ ...old, error: safeError(error) }))); }}
+      onSwitch={panel => switchTaskPanel(panel)}
+    />
   ) : <div className={`chat-page ${view === 'chat' ? 'analysis-chat-page' : ''} ${messages.length || current?.streaming || current?.optimistic ? 'has-messages' : ''}`}>
+        {view !== 'studio' && <>
+        <TaskViewTitle
+          typeLabel={activeTaskTypeLabel}
+          taskName={activeTask.name}
+          actions={<>
+            <button type="button" className="secondary-button" onClick={() => openHomeProject(active.id)}>← 原项目</button>
+            {activeTask.assignment?.issue && <button type="button" className="secondary-button" onClick={openActiveTaskLinkedCase}>查看原关联 Case</button>}
+          </>}
+        />
+        <TaskEntryBanner
+          typeLabel={activeTaskTypeLabel}
+          projectName={active.name}
+          sourceTitle={currentTaskSourceCase?.caseTitle || currentTaskSourceCase?.caseId}
+          onReturnCase={currentTaskSourceCase ? returnActiveTaskSourceCase : undefined}
+        />
+        <TaskViewTabs
+          current={currentTaskPanel === 'delivery' || currentTaskPanel === 'assets' ? 'external' : currentTaskPanel}
+          externalCount={externalCount}
+          onSwitch={panel => switchTaskPanel(panel)}
+        />
+        </>}
         <div className={view === 'studio' ? 'task-workspace-layout is-single' : 'task-workspace-layout'}>
         <div className="task-workspace-main">
-        {view !== 'studio' && (
-          <div className="task-mode-strip" role="region" aria-label="任务视图与来源">
-            <div className="task-mode-strip-inner">
-              <div className="task-mode-tabs" role="group" aria-label="任务工作视图">
-                <button type="button" aria-pressed={currentTaskPanel === 'chat'} onClick={() => switchTaskPanel('chat')}>
-                  <span className="pv-chat-icon" aria-hidden="true" />
-                  任务对话
-                </button>
-                <button type="button" aria-pressed={currentTaskPanel === 'report'} onClick={() => switchTaskPanel('report')}>
-                  <span className="pv-paper-icon" aria-hidden="true" />
-                  结论报告
-                </button>
-                <button type="button" aria-pressed={currentTaskPanel === 'external'} onClick={() => switchTaskPanel('external')}>
-                  外部协作{externalCount ? <span className="ed-tab-count">{externalCount}</span> : null}
-                </button>
-              </div>
-              {currentTaskSourceCase && (
-                <div className="task-mode-source-case">
-                  <span>来源 Case · <strong>{currentTaskSourceCase.caseTitle || currentTaskSourceCase.caseId}</strong></span>
-                  <button
-                    type="button"
-                    className="text-button"
-                    onClick={() => {
-                      setCaseFocus(currentTaskSourceCase.caseId);
-                      setCaseFocusSeq(seq => seq + 1);
-                      setCaseIssueFocus(undefined);
-                      setReportCaseReturn({ caseId: currentTaskSourceCase.caseId, projectId: active.id, taskId: activeTask.id });
-                      lastWorkspace.current = 'cases';
-                      setView('cases');
-                    }}
-                  >
-                    返回来源 Case
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
         {view !== 'studio' && <TaskUsageContext projectId={active.id} task={activeTask} providedContext={current?.snapshot?.capabilities?.semanticContext} />}
         {archived && <div className="archive-banner" role="status"><span>{active.archivedAt ? '项目' : '任务'}已归档，当前为只读查看。</span><button className="secondary-button" disabled={Boolean(projectActionId)} onClick={() => { if (active.archivedAt) void projectAction(active, 'restore'); else void taskArchiveAction(true); }}>恢复原记录</button></div>}
-        {view !== 'studio' && <><TaskWorkflow projectName={active.name} taskName={activeTask.name} status={archived ? '已归档 · 只读' : currentStatus} busy={busy} hasMessages={Boolean(messages.length)} hasReply={Boolean(lastAssistant)} requirementTitle={attachedRequirement?.title} onFiles={openTaskFiles} onRequirements={openTaskRequirements} onAnalyze={() => { textarea.current?.focus(); }} onResults={() => { resultsPanel.current?.scrollIntoView({ block: 'nearest' }); resultsPanel.current?.focus({ preventScroll: true }); }} /><div className="task-workflow"><button type="button" className="text-button" disabled={busy || Boolean(active.archivedAt)} onClick={() => { void taskArchiveAction(Boolean(activeTask.archivedAt)); }}>{activeTask.archivedAt ? '恢复原任务' : '归档此任务'}</button></div></>}
+        {view !== 'studio' && <TaskWorkflowDisclosure><TaskWorkflow projectName={active.name} taskName={activeTask.name} status={archived ? '已归档 · 只读' : currentStatus} busy={busy} hasMessages={Boolean(messages.length)} hasReply={Boolean(lastAssistant)} requirementTitle={attachedRequirement?.title} onFiles={openTaskFiles} onRequirements={openTaskRequirements} onAnalyze={() => { textarea.current?.focus(); }} onResults={() => { resultsPanel.current?.scrollIntoView({ block: 'nearest' }); resultsPanel.current?.focus({ preventScroll: true }); }} /><div className="task-workflow"><button type="button" className="text-button" disabled={busy || Boolean(active.archivedAt)} onClick={() => { void taskArchiveAction(Boolean(activeTask.archivedAt)); }}>{activeTask.archivedAt ? '恢复原任务' : '归档此任务'}</button></div></TaskWorkflowDisclosure>}
         {view !== 'studio' && <TaskCapabilityNavigation onOpen={openTaskCapability} />}
         <ConversationDrawer key={activeKey} title={view === 'studio' ? '资产建设 Agent' : '任务对话 · ' + activeTask.name} className="workspace-conversation-task">
         {!messages.length && !current?.streaming && !current?.optimistic ? <p className="task-start-hint">{archived ? '此任务尚无对话，恢复原记录后可继续。' : '从一个问题开始，告诉 Pi 你想了解什么。'}</p> : <div className="message-scroll"><div className="messages" role="log" aria-label="对话记录" aria-live="off">{conversationItems.map(renderConversationItem)}{current?.optimistic && <article className="message user"><div className="message-author"><span className="user-mark">你</span><strong>你</strong><span>正在确认发送</span></div><div className="message-content">{current.optimistic}</div></article>}{current?.streaming && <article className="message assistant streaming-message"><AgentAuthor model={activeTask.configuration.model} status="正在回复" /><div className="message-content">{renderAssistantText(current.streaming)}</div></article>}{busy && !current?.streaming && <p className="run-progress" role="status">{current?.toolStatus ?? (current?.opening ? '正在打开任务…' : 'Pi 正在处理…')}</p>}<div ref={end} /></div></div>}
@@ -1267,7 +1288,7 @@ export function App() {
             hasDraft={Boolean(activeTask.draft.trim())}
             sourceCase={currentTaskSourceCase}
             onOpenReport={() => switchTaskPanel('report')}
-            onOpenDraft={() => { switchTaskPanel('chat'); requestAnimationFrame(() => textarea.current?.focus()); }}
+            onOpenDraft={() => switchTaskPanel('draft')}
             onOpenCase={currentTaskSourceCase ? () => {
               setCaseFocus(currentTaskSourceCase.caseId);
               setCaseFocusSeq(seq => seq + 1);
@@ -1281,7 +1302,7 @@ export function App() {
         </div><footer className="workspace-footer">本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据</footer>
       </div>) : null;
   const sidebarWorkspaceLabel = sidebarEnterpriseName || '当前工作区';
-  return <div className="app" data-daily-workspace={!inSettings && !helpOpen && (view === 'home' || view === 'cases' || view === 'projects' || Boolean(casePreparation)) ? 'true' : undefined} data-preparing-case={Boolean(casePreparation) || undefined} data-theme={theme} data-build="decision-case-daily-workspace">
+  return <div className="app" data-daily-workspace={!inSettings && !helpOpen && (view === 'home' || view === 'cases' || view === 'projects' || Boolean(casePreparation)) ? 'true' : undefined} data-task-workspace={!inSettings && view === 'chat' && active && activeTask ? 'true' : undefined} data-preparing-case={Boolean(casePreparation) || undefined} data-theme={theme} data-build="decision-case-daily-workspace">
     {personalChoice && <PersonalContextTargetPicker projects={projects} lockedTaskKeys={Object.keys(ui).filter(key => Boolean(ui[key]?.uncertainPersonalSend))} title={personalChoice.title} onClose={() => setPersonalChoice(undefined)} onSelect={(project, task) => {
       if (project.archivedAt || task.archivedAt) return;
       const key = taskKey(project.id, task.id), choice = personalChoice;

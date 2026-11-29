@@ -78,7 +78,7 @@ export type ExternalWorkPanelProps = {
   externalCount?: number;
   /** Rework B2: bumped by the snapshot drawer's revoke so the ledger view refreshes from the Host receipt. */
   refreshToken?: number;
-  onSwitchPanel(panel: 'chat' | 'report' | 'external' | 'delivery' | 'assets'): void;
+  onSwitchPanel(panel: 'chat' | 'report' | 'draft' | 'external' | 'delivery' | 'assets'): void;
   onOpenDrawer(): void;
   /**
    * Rework B2: 查看本次授权 opens the read-only grant snapshot drawer (frozen Demo viewAuth).
@@ -114,17 +114,18 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
   const activeWorks = works.filter(work => work.status !== 'cancelled');
   const tabs = [
     { key: 'chat' as const, label: '任务对话', icon: 'pv-chat-icon' },
-    { key: 'report' as const, label: '结论报告', icon: 'pv-paper-icon' },
+    { key: 'report' as const, label: '报告与成果', icon: 'pv-paper-icon' },
+    { key: 'draft' as const, label: '保留的草稿', icon: undefined },
   ];
   return <div className="external-work-page">
     <div className="task-mode-strip" role="region" aria-label="任务视图与来源">
       <div className="task-mode-strip-inner">
-        <div className="task-mode-tabs" role="group" aria-label="任务工作视图">
-          {tabs.map(tab => <button key={tab.key} type="button" aria-pressed={false} onClick={() => onSwitchPanel(tab.key)}><span className={tab.icon} aria-hidden="true" />{tab.label}</button>)}
+        <nav className="task-mode-tabs" aria-label="任务内容">
+          {tabs.map(tab => <button key={tab.key} type="button" aria-pressed={false} onClick={() => onSwitchPanel(tab.key)}>{tab.icon && <span className={tab.icon} aria-hidden="true" />}{tab.label}</button>)}
           <button type="button" aria-pressed={panel === 'external'} onClick={() => onSwitchPanel('external')}>
             外部协作{externalCount ? <span className="ed-tab-count">{externalCount}</span> : null}
           </button>
-        </div>
+        </nav>
         <div className="task-mode-source-case"><span>原任务 · <strong>{taskName}</strong></span></div>
       </div>
     </div>

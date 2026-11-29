@@ -46,6 +46,9 @@ export interface TaskReportDeskProps {
   onPersistedStateChange?: (next: TaskReportDeskPersistedState) => void;
   onReportChange?: (report?: DeskReportCandidate) => void;
   onSwitchToChat: () => void;
+  /** R-U2: 冻结 taskTabs 四入口在报告页保持同源；可选以兼容旧挂载点。 */
+  onSwitchTaskPanel?: (panel: 'draft' | 'external') => void;
+  externalCount?: number;
   onOpenProject: () => void;
   onOpenCase: (caseId: string) => void;
   onOpenFiles: (trigger: HTMLButtonElement) => void;
@@ -252,6 +255,8 @@ export function TaskReportDesk({
   onPersistedStateChange,
   onReportChange,
   onSwitchToChat,
+  onSwitchTaskPanel,
+  externalCount = 0,
   onOpenProject,
   onOpenCase,
   onOpenFiles,
@@ -771,8 +776,10 @@ export function TaskReportDesk({
               </button>
               <button type="button" aria-pressed={true}>
                 <span className="pv-paper-icon" aria-hidden="true" />
-                结论报告
+                报告与成果
               </button>
+              {onSwitchTaskPanel && <button type="button" aria-pressed={false} onClick={() => onSwitchTaskPanel('draft')}>保留的草稿</button>}
+              {onSwitchTaskPanel && <button type="button" aria-pressed={false} onClick={() => onSwitchTaskPanel('external')}>外部协作{externalCount ? <span className="ed-tab-count">{externalCount}</span> : null}</button>}
             </div>
             <button
               ref={defaultOpenTriggerRef}
