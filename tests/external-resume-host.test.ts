@@ -121,7 +121,9 @@ test('S4b/AB13: a preserved external delivery resumes the same owner task once w
   const receipts = await reopenedLedger.listResumeReceipts(project.id, task.id);
   assert.equal(receipts.length, 1);
   assert.equal(receipts[0]!.requestId, expectedRequestId);
-  assert.equal(receipts[0]!.status, 'accepted');
+  // R-W3 wires markSettled on run.settled: a completed resume turn settles its receipt
+  // (previously it stayed accepted and restart skipped it incorrectly).
+  assert.equal(receipts[0]!.status, 'settled');
 
   // Same requestId + same text + same external identity replays deduplicate; dropping the external identity conflicts.
   const replay = await host2.request(`${route}/messages`, 'POST', { requestId: expectedRequestId, text: context.originalUserText, externalContext: { workId: seeded.workId, revision: 1, deliveryId: seeded.deliveryId, deliveryHash: seeded.deliveryHash, grantId: seeded.grantId, grantVersion: 1 } });
