@@ -43,6 +43,7 @@ const projectAgentOwners = new Set([
   'tests/deep-research-skill.test.ts', // DR03: isolated real SDK delegation through the shipped deep-research skill; never a product runtime owner.
   'tests/service-connection-runtime.test.ts', // GG: original task tool/approval/cancellation and cleanup proof only.
   'tests/external-agent-port-host.test.ts', // RW1: isolated original-task external publish/review tool proof through the existing ProjectAgent seam only; never a product runtime owner.
+  'tests/local-asset-mcp-runtime.test.ts', // Issue #155 E01: isolated original-task local asset MCP routing proof through the existing ProjectAgent seam only; never a product runtime owner.
 ]);
 const sdkConsumers = new Set(['src/agent/project-session.ts', 'src/agent/runtime.ts', 'src/agent/browser-ui-context.ts']);
 // Exact native tool/resource helpers, without session/runtime constructors.
@@ -58,6 +59,10 @@ const toolSdkConsumers = new Map([
   ['src/agent/model-pack-tools.ts', new Set(['defineTool'])], // MP04/07: declarative tools only, no session constructors.
   ['src/host/native-session-snapshot.ts', new Set(['SessionManager', 'parseSessionEntries'])], // M3.1 guarded inMemory projection only; no open/create.
   ['src/agent/subagent.ts', new Set(['defineTool', 'parseFrontmatter'])], // Data discovery/tool schema only; SDK constructors remain in project-session.
+  // Issue #155 v0.5 E01: product-owned in-worker local asset MCP bridge. Uses the
+  // public standalone Pi McpClient over an InMemoryTransport adapter; no session,
+  // model, or Runtime constructor. The official createMcpExtension factory is untouched.
+  ['src/agent/local-asset-mcp.ts', new Set(['McpClient'])],
   ['src/agent/native-search.ts', new Set()], // Protocol hooks only; no SDK constructor or independent loop.
   ['src/agent/protected-tools.ts', new Set(['createReadToolDefinition', 'createWriteToolDefinition', 'createEditToolDefinition', 'createBashToolDefinition', 'createGrepToolDefinition', 'createFindToolDefinition', 'createLsToolDefinition', 'createCodemodeExtension'])],
   ['src/agent/protected-tool-process.ts', new Set(['createReadTool', 'createWriteTool', 'createEditTool', 'createBashTool', 'createGrepTool', 'createFindTool', 'createLsTool', 'createCodemodeExtension'])],

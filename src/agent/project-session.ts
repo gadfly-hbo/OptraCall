@@ -44,6 +44,7 @@ import { createForegroundChildren } from './foreground-children.ts';
 import { PROJECT_FILE_TOOLS, readProjectFileText, type ProjectFileToolResult } from './project-files.ts';
 import { createDbLinkTools, DB_LINK_TOOL_NAMES, type DbLinkToolResult, type DbLinkToolName } from './db-link-tools.ts';
 import { reportCalculationTool, reportCalculationToolName, reportCalculationSystemPrompt, reportCalculationBundleSystemPrompt, reportCalculationBundleToolName, reportCalculationBundleReadParameters, parseReportCalculationBundleRead, reportCalculationGuidance, readReportCalculationRunReceipt, type ReportCalculationSelection, type ReportCalculationRunReceipt } from './report-calculation-review.ts';
+import { createLocalAssetMcpBridge, type LocalAssetMcpBridge } from './local-asset-mcp.ts';
 
 type Outcome = 'completed' | 'cancelled' | 'failed';
 type LastRun = { requestId: string; outcome?: Outcome; diagnostic?: RunDiagnostic; reportCalculationReview?: ReportCalculationRunReceipt };
@@ -105,6 +106,10 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
   let pendingOperation: Promise<RunResult> | undefined;
   let browserUI: ReturnType<typeof createBrowserUIContext> | undefined;
   let protectedTools: Awaited<ReturnType<typeof createProtectedTools>> | undefined;
+  // Issue #155 v0.5 E01: worker-local internal asset MCP bridge (ordinary unmanaged
+  // original project-task only). Created in open(), closed in dispose(). When present,
+  // the compatible read_semantic_context tool routes through a real MCP tools/call.
+  let localAssetMcp: LocalAssetMcpBridge | undefined;
   let unavailableSkills: string[] = [];
   let analysisPython: AnalysisPythonAvailability | undefined;
   let executionId: string | undefined;
@@ -491,6 +496,20 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
     const studioReader = o.studioReadEnabled && !o.workspace && (!o.protectedExecution || ordinaryManaged());
     const studioWriter = !o.protectedExecution && o.studioEnabled;
     const dbLinkAvailable = Boolean(o.dbLinkEnabled && !o.workspace && (!o.protectedExecution || ordinaryManaged()) && o.projectId && o.taskId);
+    // Issue #155 v0.5 E01: create the worker-local internal asset MCP only for an ordinary
+    // unmanaged original project-task whose semantic/graph capability is actually injected.
+    // The compatible read_semantic_context find/read/trace/graph then routes through a real
+    // MCP tools/call whose handler forwards to the same requestHostTool; the Host recheck and
+    // native receipt are unchanged, and _meta is never an authorization. Excluded: fixedInput
+    // (fixed-draft/text-only/source-reader/…), protectedExecution (incl. managed ordinary),
+    // member pack, subagents, and sessions without a semantic port. A bridge construction
+    // failure degrades to the original direct Host path without blocking other tools.
+    const localAssetMcpEligible = !fixedInput() && !o.protectedExecution && !o.memberPackWorkspaceRoot && !o.memberPackExecutionScope && !o.workspace && Boolean(o.projectId) && Boolean(o.taskId) && (o.semanticContextEnabled || graphReader);
+    if (localAssetMcpEligible && !localAssetMcp) {
+      try {
+        localAssetMcp = await createLocalAssetMcpBridge({ invoke: (invocation, signal) => requestHostTool(invocation, signal, 'semantic_context_run_unavailable') as Promise<{ content: { type: 'text'; text: string }[]; details: unknown }> });
+      } catch { localAssetMcp = undefined; }
+    }
     const recordSourceDelivery = (native:SessionManager, current:ActiveRun, name:string, toolCallId:string, details:unknown) => {
       if (!o.taskId || o.workspace || !tracksTaskSource(name)) return;
       native.appendCustomEntry(taskSourceDeliveryType, {version:1,projectId:o.projectId,taskId:o.taskId,
@@ -577,9 +596,20 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
           };
           assertCurrent();
           if (feature === 'case-relations' && Buffer.byteLength(JSON.stringify(parameters), 'utf8') > 64 * 1024) throw new Error('case_relation_payload_limit');
-          const value = await requestHostTool({ feature, action: hasInputAction ? String(sourceAction) : action,
-            input: hasInputAction ? sourceInput : parameters, toolCallId, requestId: originalRun!.id, sessionId: boundSessionId },
-          signal!, errorCode) as PersonalContextToolResult | CaseDecisionToolResult | SemanticContextToolResult | SapMethodSourceToolResult | StudioToolResult | ProjectFileToolResult;
+          // Issue #155 v0.5 E01: an ordinary unmanaged original project-task with the semantic
+          // capability routes read_semantic_context find/read/trace/graph through a real local
+          // MCP tools/call. The MCP handler forwards to the same requestHostTool, so the Host
+          // recheck, payload limits, native receipt and error codes below are unchanged.
+          const viaLocalMcp = feature === 'semantic-context' && action === 'read' && localAssetMcp !== undefined;
+          const value = (viaLocalMcp
+            ? await localAssetMcp!.callSemanticContext(
+                { action: String(sourceAction), ...sourceInput },
+                { feature, action: String(sourceAction), toolCallId, requestId: originalRun!.id, sessionId: boundSessionId },
+                signal!, errorCode)
+            : await requestHostTool({ feature, action: hasInputAction ? String(sourceAction) : action,
+                input: hasInputAction ? sourceInput : parameters, toolCallId, requestId: originalRun!.id, sessionId: boundSessionId },
+                signal!, errorCode)
+          ) as PersonalContextToolResult | CaseDecisionToolResult | SemanticContextToolResult | SapMethodSourceToolResult | StudioToolResult | ProjectFileToolResult;
           assertCurrent();
           const maximumContent = feature === 'project-files' ? 64 * 1024 : 32_768;
           if (Buffer.byteLength(JSON.stringify(value), 'utf8') > 256 * 1024 || !Array.isArray(value.content) || value.content.some(part => part.type !== 'text' || typeof part.text !== 'string') || value.content.reduce((n, part) => n + part.text.length, 0) > maximumContent) throw new Error('personal_context_payload_limit');
@@ -1225,6 +1255,9 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
     browserUI?.dispose(); await stop(cleanup);
     await protectedTools?.close(cleanup);
     await runtime?.dispose(); unsubscribe?.(); unsubscribe = undefined;
+    // Issue #155 v0.5 E01: stop new internal asset MCP calls, then close client/server.
+    // An in-flight semantic call rejects on close; late content is never delivered.
+    if (localAssetMcp) { const bridge = localAssetMcp; localAssetMcp = undefined; await bridge.close().catch(() => {}); }
     await transport.close();
   }
   process.on('message', (message: any) => {

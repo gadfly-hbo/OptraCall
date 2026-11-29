@@ -1,0 +1,176 @@
+// Issue #155 v0.5 · E01 内部本地资产 MCP 最小传输（local-asset-mcp-design-2026-11-30）。
+//
+// 产品自有的 Pi↔SDK MCP transport 适配器与 worker 内本地 MCP server/client 桥。
+// 只使用官方公开接口：@earendil-works/pi-mcp 的 McpClient（经 src/agent/sdk.ts 单一
+// 导入面）与 @modelcontextprotocol/sdk 的 McpServer/InMemoryTransport。绝不改动 Pi 的
+// 全局 MCP extension 工厂，绝不给任何官方实例/方法/原型赋值覆写（R2-06）。
+//
+// 适配器只做监听器注册/退订、消息转发和幂等关闭；send 前若 Pi signal 已 abort 则不派发。
+// `_meta` 只携带调用绑定（requestId/sessionId/toolCallId/feature/action），不是授权证明：
+// handler 仅把它转交原 requestHostTool，Host project-runtime 继续独立复核 owner/current
+// run/profile/取消/返回前资格。
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
+import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js';
+import type { JSONRPCMessage } from '@modelcontextprotocol/sdk/types.js';
+import { z } from 'zod';
+import { McpClient, type McpTransport } from './sdk.ts';
+
+export type SemanticContextArgs = Record<string, unknown>;
+export type SemanticContextMeta = { feature: string; action: string; toolCallId: string; requestId: string; sessionId: string };
+export type SemanticContextResult = { content: { type: 'text'; text: string }[]; details: unknown };
+export type SemanticContextInvoker = (
+  input: { feature: string; action: string; input: Record<string, unknown>; toolCallId: string; requestId: string; sessionId: string },
+  signal: AbortSignal,
+) => Promise<SemanticContextResult>;
+
+export interface LocalAssetMcpBridge {
+  /** Issue a real MCP `tools/call` for `semantic_context`; resolves with the original Host result. */
+  callSemanticContext(args: SemanticContextArgs, meta: SemanticContextMeta, signal: AbortSignal, errorCode: string): Promise<SemanticContextResult>;
+  /** Real `tools/list` round-trip; used to prove the protocol path is live. */
+  listTools(): Promise<{ name: string }[]>;
+  close(): Promise<void>;
+  readonly closed: boolean;
+  readonly stats: { clientCalls: number; serverHandlerCalls: number };
+}
+
+type PiJsonRpcMessage = Parameters<McpTransport['send']>[0];
+
+/**
+ * Adapt one official SDK `Transport` end (an InMemoryTransport) to the official Pi
+ * `McpTransport` interface. Interface adaptation only: it registers/unregisters
+ * listeners, forwards messages both ways, and closes idempotently. It never assigns
+ * over an official method or prototype; the SDK transport's `onmessage/onerror/onclose`
+ * are the documented callback properties the SDK itself expects a consumer to install.
+ */
+export function createPiTransportBridge(sdkTransport: Transport): McpTransport {
+  const messageListeners = new Set<(message: PiJsonRpcMessage) => void>();
+  const errorListeners = new Set<(error: Error) => void>();
+  const closeListeners = new Set<() => void>();
+  let closed = false;
+  let closeEmitted = false;
+
+  sdkTransport.onmessage = (message: JSONRPCMessage) => {
+    for (const listener of [...messageListeners]) listener(message as unknown as PiJsonRpcMessage);
+  };
+  sdkTransport.onerror = (error: Error) => {
+    for (const listener of [...errorListeners]) listener(error);
+  };
+  sdkTransport.onclose = () => {
+    closed = true;
+    if (closeEmitted) return;
+    closeEmitted = true;
+    for (const listener of [...closeListeners]) listener();
+  };
+
+  return {
+    async start() { await sdkTransport.start(); },
+    async send(message: PiJsonRpcMessage, options?: { signal?: AbortSignal }) {
+      // An aborted Pi signal means the sender no longer waits for a reply; do not dispatch.
+      if (options?.signal?.aborted) return;
+      await sdkTransport.send(message as unknown as JSONRPCMessage);
+    },
+    async close() {
+      if (closed) return;
+      closed = true;
+      await sdkTransport.close();
+    },
+    onMessage(listener: (message: PiJsonRpcMessage) => void) { messageListeners.add(listener); return () => { messageListeners.delete(listener); }; },
+    onError(listener: (error: Error) => void) { errorListeners.add(listener); return () => { errorListeners.delete(listener); }; },
+    onClose(listener: () => void) { closeListeners.add(listener); return () => { closeListeners.delete(listener); }; },
+  };
+}
+
+const SEMANTIC_CONTEXT_TOOL = 'semantic_context';
+
+/**
+ * Create the worker-local MCP server/client pair over an InMemoryTransport, register the
+ * read-only `semantic_context` tool, and connect the official Pi McpClient through the
+ * adapter. The registered handler is a thin pass-through: it reads the call binding from
+ * `extra._meta`, the cancellation from `extra.signal`, and forwards to the original
+ * `requestHostTool` (injected as `invoke`). Authorization stays entirely in the Host.
+ */
+export async function createLocalAssetMcpBridge(options: { invoke: SemanticContextInvoker; clientName?: string; clientVersion?: string }): Promise<LocalAssetMcpBridge> {
+  const invoke = options.invoke;
+  const stats = { clientCalls: 0, serverHandlerCalls: 0 };
+  let closed = false;
+
+  const server = new McpServer({ name: 'optracall-local-asset', version: '0.1.0' });
+  // Public registrar only; the handler wraps nothing official. `_meta` is untrusted input.
+  server.registerTool(SEMANTIC_CONTEXT_TOOL, {
+    title: SEMANTIC_CONTEXT_TOOL,
+    description: '内部只读语义资产查询：action=find/read/trace/graph 沿原参数；调用绑定经 _meta 由产品注入，Host 独立复核资格。',
+    inputSchema: z.looseObject({ action: z.string().optional() }),
+    annotations: { readOnlyHint: true },
+  }, async (rawArgs: unknown, extra: { _meta?: Record<string, unknown>; signal: AbortSignal }) => {
+    stats.serverHandlerCalls += 1;
+    const bound = (extra?._meta ?? {}) as Record<string, unknown>;
+    const str = (value: unknown) => (typeof value === 'string' ? value : '');
+    const args = (rawArgs && typeof rawArgs === 'object' && !Array.isArray(rawArgs) ? rawArgs : {}) as Record<string, unknown>;
+    // `action` is the call binding carried in _meta; strip it so the Host input matches the
+    // original requestHostTool contract (input excludes the action key).
+    const { action: _actionKey, ...input } = args;
+    try {
+      const result = await invoke(
+        { feature: str(bound.feature), action: str(bound.action), input, toolCallId: str(bound.toolCallId), requestId: str(bound.requestId), sessionId: str(bound.sessionId) },
+        extra.signal,
+      );
+      const content = Array.isArray(result?.content) ? result.content : [];
+      return { content, structuredContent: { details: result?.details } };
+    } catch (error) {
+      const code = (error as { code?: unknown })?.code;
+      const message = error instanceof Error ? error.message : String(error);
+      const details = (error as { details?: unknown })?.details;
+      const diagnosticId = (error as { diagnosticId?: unknown })?.diagnosticId;
+      return {
+        content: [{ type: 'text' as const, text: message }],
+        isError: true,
+        structuredContent: { error: { ...(typeof code === 'string' ? { code } : {}), message, ...(details !== undefined ? { details } : {}), ...(typeof diagnosticId === 'string' ? { diagnosticId } : {}) } },
+      };
+    }
+  });
+
+  const [clientSdkTransport, serverSdkTransport] = InMemoryTransport.createLinkedPair();
+  await server.connect(serverSdkTransport);
+  const client = new McpClient({ name: options.clientName ?? 'optracall-local-asset', version: options.clientVersion ?? '0.1.0' });
+  await client.connect(createPiTransportBridge(clientSdkTransport));
+
+  type CallResult = { content?: { type: 'text'; text: string }[]; isError?: boolean; structuredContent?: { details?: unknown; error?: { code?: string; message?: string; details?: unknown; diagnosticId?: string } } };
+
+  return {
+    async callSemanticContext(args, bound, signal, errorCode) {
+      if (closed) throw new Error(errorCode);
+      signal.throwIfAborted();
+      let result: CallResult;
+      try {
+        result = await client.request('tools/call', { name: SEMANTIC_CONTEXT_TOOL, arguments: args, _meta: bound }, { signal }) as CallResult;
+      } catch (error) {
+        const name = (error as Error)?.name;
+        if (closed || signal.aborted || name === 'AbortError' || name === 'McpConnectionClosedError' || name === 'McpTimeoutError') throw new Error(errorCode);
+        throw error;
+      }
+      stats.clientCalls += 1;
+      const fault = result?.structuredContent?.error;
+      if (result?.isError || fault) {
+        const error = new Error(fault?.message ?? errorCode) as Error & { code?: string; details?: unknown; diagnosticId?: string };
+        error.code = typeof fault?.code === 'string' ? fault.code : errorCode;
+        if (fault?.details !== undefined) error.details = fault.details;
+        if (typeof fault?.diagnosticId === 'string') error.diagnosticId = fault.diagnosticId;
+        throw error;
+      }
+      return { content: Array.isArray(result?.content) ? result.content : [], details: result?.structuredContent?.details };
+    },
+    async listTools() {
+      const tools = await client.listTools();
+      return tools.map(tool => ({ name: tool.name }));
+    },
+    async close() {
+      if (closed) return;
+      closed = true;
+      try { await client.close(); } catch { /* the client already tore down its transport */ }
+      try { await server.close(); } catch { /* the server transport is already closed */ }
+    },
+    get closed() { return closed; },
+    get stats() { return { ...stats }; },
+  };
+}
