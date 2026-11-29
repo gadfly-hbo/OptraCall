@@ -340,3 +340,36 @@
 - RED：`red/sec-rework-counterexamples.log`（11 测试 / 10 FAIL / 1 正向控制 PASS；逐项失败原因对应 PM 前置实际行为：S01 late:false、S02 preserved、S03 泄漏 A 收据、S04 领取成功、S05 缺失 expected rejection、S06 缺失 expected rejection、R03 跨 owner 实际 200）。
 - GREEN：`green/sec-rework-new-tests.log` 11/11；外派全套＋inset `green/sec-rework-regression-external.log` 212/212；`green/sec-rework-regression-service-connection.log` 15/15；`npm run check:agent-sessions` PASS（`green/sec-rework-check-agent-sessions.log`）；`npm run build`（tsc＋frontend＋stamp）PASS（`green/sec-rework-build.log`）；全量 `npm test` 见 `green/sec-rework-full-test.log`。
 - 未验证/待执行：真实账号/公网/E08 维持 NOT_RUN；PM 六项前置＋跨 Task 取消已由新回归永久覆盖，未以作者既有测试通过记录关闭任何反例；SDK/依赖/锁文件/冻结 Demo/spec 零改动；UI 无增量（本轮纯 Host/台账）。
+
+## PM 退回返工 R-W1：原 Task Agent 外派/核验业务工具（M5 caseDecisions 注入模式，2026-11-30）
+
+依据 `/tmp/pm-review-1/runtime-report.md` P1-R1 第 1 项（原 Agent 无外派业务 port/工具、recordReview 无生产调用者、补充晋升无入口）与 P1-R2 UI 观察（授权后停在准备发布）。候选基线 `57f0dcfc`（S01–S06/R03 已修）。本轮修复 R01 接线缺口与 R02 的「授权后原 Agent 推进」：原 Agent 经真实 Pi 工具即可读本任务外派台账、发起真实发布、读交付保全事实并记录核验结论，Host 只管 owner/权限/原子裁定，发布/核验/接受的业务判断由 Agent 在授权内自主完成。
+
+### 新增 Host port（src/host/external-agent-port.ts）
+- `createExternalAgentPort({projectId, taskId, store, dispatch, publicationBindingAvailable, assertOwner, isClosing?, now?})`：Host 构造的 owner-bound 外派业务 port，四个 action：
+  - `work-read`：经 `ExternalDispatch.summarize`＋台账合并本任务 work/claim/publication/delivery/review 与授权快照（goal/scope/forbidden/deliveryCriteria/有效期/允许执行者/仓库稳定 ID）。只读零外呼；跨 owner 不可见；输出有界（32 768 字符共享限内，超限降为紧凑摘要）。
+  - `publish`：对当前 work 的当前修订发起 issue-create/issue-comment。依次核：工具上下文仍当前→owner 写权限（`pair`）→work 归属/未取消/修订号匹配（`external_publish_revision_stale`）→未选内部路径（`external_internal_choice`）→grant 版本与有效窗口→已核验 GitHub 连接（`external_publish_binding_missing`，连接缺失时不留发布身份、可恢复）→再交 `ExternalDispatch.publish`（profile 门＋Host publisher）。出站后事实保持持久，迟到撤权不隐藏已发生的回执。
+  - `delivery-read`：按确切 deliveryId 读本任务交付的 manifest hash/保全状态与审计原因/已验字节条目（仅逻辑路径＋sha256＋bytes，Host 内部存储路径不跨越 port）/仅链接条目/实际使用资产精确引用/facts/迟到标记与该交付既有 reviews。跨 owner 一律 `external_delivery_not_found`。
+  - `review`：**recordReview 的生产调用者**。核 owner 写权限、work 归属、decision 合同、reason 文本与 64 位 hex hash 后，经原 Store 原子边界入账（hash 与 delivery/work 关联由 Store 复核，错 hash `external_review_hash_conflict`，绝不重写交付）。needs-supplement 时同轮触发补充版本晋升（下节）。
+- 不暴露 store/domain/凭据/任意 workspace；模型参数只给 workId/deliveryId/正文/结论，owner 由闭包锁定，`externalText(projectId/taskId)` 在构造期即校验。
+
+### 补充版本晋升入口（spec §8/§9）
+- needs-supplement review 入账后经 `ExternalWorkStore.mutate` 单原子变体完成：同一 workId `revision+1`、该旧修订 active claim 全部 `revoked(reason=supplement_promotion)`、旧交付保留、grant（执行者/资产/资源策略/版本）不动——不扩范围。幂等：仅当被审交付仍在当前修订才晋升，重放不双跳；崩溃恢复时本地晋升保持、追加沿发布身份合同重放。
+- 追加沿原 Issue：晋升后按持久化的本次 ReviewDecision 组装确定正文（引用旧 deliveryId/manifestHash＋补充要求），经同一 `ExternalDispatch.publish`（同 work/revision/action 一次身份）在原 anchor Issue 追加；grant 过窗/连接未核/发布失败分别如实落 `promotion.append` 事实（deferred/failed:code），不伪造成功、不回滚已发生的本地晋升。
+- S04 正例由测试锁定：晋升后新修订恢复有效领取资格。
+
+### M5 注入模式接线
+- `src/agent/project-session.ts`：四工具（`external_work_read`/`external_work_publish`/`external_delivery_read`/`external_delivery_review`，feature `external-work`）随 `legacy && o.externalWorkEnabled` 加入既有任务工具列，复用既有 requestHostTool IPC、取消与 call-local 资格路径；errorCode 链加 `external_work_run_unavailable`。参数 schema 在本文件定义（不接受 owner、凭据、仓库覆盖或本机路径）。
+- `src/agent/project-runtime.ts`：options 加 `externalWork?: ExternalAgentPort`；wire Omit＋`externalWorkEnabled`；`#personalRequest` 特征列/port 选择/errorCode/requiresToolIdentity/action 列（`work-read|publish|delivery-read|review`）与 dispatch 分支加 `external-work`，context 由 runtime 真实构造（signal/requestId/sessionId/toolCallId/assertCurrent）；`#open` wire 门 `Boolean(externalWork && ordinary && !o.memberPackWorkspaceRoot && !o.memberPackExecutionScope)`——protected/workspace/member-pack 一律不注入工具。
+- `src/host/server.ts`：project-tasks agentOptions 的普通分支注入 `createExternalAgentPort`（受限会员包不给）；`assertOwner(writable)` 走 `pair()`＋closing 检查，`publicationBindingAvailable` 走该任务自身已核验 GitHub 绑定；发布/取消/晋升与既有 HTTP 路由共用同一 dispatch/publisher/store 接缝，不建第二 Runtime 或队列。
+
+### 本轮验证（先真实 RED 后最小实现 GREEN）
+- RED：`red/agent-port-rw1.log` —— port 套件 9 测试 8 FAIL（失败原因逐条对应缺失行为：未产生 publication/review/晋升、跨 owner 未拒、撤销上下文未拒等）＋1 正向控制 PASS；runtime/Host 套件 3 测试全 FAIL（真实快照 tools 缺 `external_work_*` 断言）。
+- GREEN：`green/agent-port-rw1-new-tests.log` 12/12（含合成 transport 下原 Agent 真实 succeeded publication、recordReview 生产调用者、supplement→revision+1＋旧领取失效＋沿原 Issue 追加＋不扩范围＋不双跳、错 owner/过期/取消/内部选择/profile/连接缺失/错 hash/撤销上下文全负例零外呼零落账；真实 Pi＋合成 Provider 下工具注册、runtime 真实 tool context、native 会话持久回看 reviewId；startTestHost 真实 HTTP 链路上原 Agent 经工具产生 ReviewDecision 并晋升，无连接时追加如实 deferred）；受限 profile 无工具（fixed-draft workspace/member-pack scope/protected execution 三形态快照断言）。
+- 回归：`green/agent-port-rw1-regression.log` 163/163（agent-sessions、service-connection-runtime、case-decision-runtime、case-relations-runtime-host、external-dispatch/publish/work-store/resume/resume-host/e2e/security-rework/delivery/inbox/mcp-work 无破坏）；`npm run check:agent-sessions`＋`npm run build` PASS（`green/agent-port-rw1-checks.log`）；全量 `npm test` 见 `green/agent-port-rw1-full-test.log`。
+- 状态：PASS（实现者自测层；最终复核与验收由独立复核者/用户判定）。
+
+### 偏差与未验证（如实）
+- 越允许路径一项：`scripts/check-agent-session-boundary.mjs` 仅在 projectAgentOwners 列表加一行（`tests/external-agent-port-host.test.ts`，沿用 `case-decision-runtime`/`service-connection-runtime` 既有隔离 runtime 证明先例）。R-W1 要求「工具上下文不伪造（经 runtime 真实 tool context）」的测试必须直接构造 ProjectAgent，否则该完成条件无法在不弱化测试的前提下满足。待 PM 确认。
+- UI 无增量：本轮纯 Host/Agent 接线与测试，不触及页面；同视口 Demo/产品对照不适用本切片（P1-R2 的「停在准备发布」由本轮工具链在后端打通，前端入口沿用既有工作方式卡）。
+- 范围外未动（属 P1-R1 其余条目，待后续切片）：远端 MCP/OAuth 产品装配、ExternalInbox 实例化与 delivery 绑定、运行中续接 notify/markSettled、24h staging 清理与生命周期关闭。recordReview 的 Host HTTP 面此前无调用者，本轮由原 Agent 工具路径成为生产调用者；自动续接 turn 内的核验沿用同一 port。

@@ -1,0 +1,244 @@
+/**
+ * R-W1 (Issue #155): the owner-bound external-dispatch business port for the
+ * original Task Agent, injected through the existing M5 caseDecisions pattern
+ * (Host-built callback in the project-tasks agentOptions, real Pi tool calls
+ * crossing IPC with the runtime-provided tool context — spec §3/§8/§9, AB03/AB12).
+ *
+ * The port validates the exact owner (the closure's projectId/taskId, never a
+ * model argument), the work/grant/claim ledger facts and the current admission
+ * before any effect. It exposes no domain objects, no credentials, no arbitrary
+ * workspace paths and no direct store mutation: writes go through the same
+ * Host ledger boundaries the HTTP routes use (recordReview / ExternalPublisher),
+ * and the supplement promotion is one atomic `mutate` on the same ledger.
+ */
+import { ExternalWorkError, externalHash, externalText } from './external-work-types.ts';
+import type { ExternalReviewDecisionKind, ReviewDecision, WorkGrant } from './external-work-types.ts';
+import type { ExternalDispatch } from './external-dispatch.ts';
+import type { ExternalWorkStore } from './external-work-store.ts';
+
+export type ExternalAgentAction = 'work-read' | 'publish' | 'delivery-read' | 'review';
+export const EXTERNAL_AGENT_ACTIONS: readonly ExternalAgentAction[] = ['work-read', 'publish', 'delivery-read', 'review'];
+const REVIEW_KINDS: readonly ExternalReviewDecisionKind[] = ['accepted', 'needs-supplement', 'rejected'];
+const PUBLISH_ACTIONS = ['issue-create', 'issue-comment'] as const;
+/** The content envelope stays below the shared 32 768-character SDK text bound. */
+const MAX_TEXT_CHARS = 30_000;
+
+/** Real tool context only; the runtime supplies identity, cancellation and currentness. */
+export type ExternalAgentToolContext = { signal: AbortSignal; requestId: string; sessionId: string; toolCallId: string; assertCurrent: () => void };
+export type ExternalAgentToolResult = { content: { type: 'text'; text: string }[]; details: Record<string, unknown> };
+export type ExternalAgentPort = (action: ExternalAgentAction, input: Record<string, unknown>, context: ExternalAgentToolContext) => Promise<ExternalAgentToolResult>;
+
+export type ExternalAgentPortOptions = {
+  projectId: string;
+  taskId: string;
+  store: ExternalWorkStore;
+  dispatch: ExternalDispatch;
+  /** True only while the task has a verified GitHub binding; checked before any publication identity is reserved. */
+  publicationBindingAvailable: () => Promise<boolean>;
+  /** Fresh owner re-admission: writable=true for ledger writes, false for reads. */
+  assertOwner: (writable: boolean) => Promise<void>;
+  isClosing?: () => boolean;
+  now?: () => number;
+};
+
+const runUnavailable = () => new ExternalWorkError('external_work_run_unavailable', 409);
+const inputInvalid = () => new ExternalWorkError('external_agent_input_invalid', 400);
+
+function boundedText(payload: unknown, fallback: unknown): string {
+  const text = JSON.stringify(payload);
+  return text.length <= MAX_TEXT_CHARS ? text : JSON.stringify(fallback);
+}
+
+export function createExternalAgentPort(options: ExternalAgentPortOptions): ExternalAgentPort {
+  const projectId = externalText(options.projectId, 100);
+  const taskId = externalText(options.taskId, 100);
+  const { store, dispatch } = options;
+  const now = options.now ?? (() => Date.now());
+  const stamp = () => new Date(now()).toISOString();
+
+  const live = (context: ExternalAgentToolContext) => {
+    if (options.isClosing?.()) throw runUnavailable();
+    context.assertCurrent();
+    if (context.signal.aborted) throw runUnavailable();
+  };
+  const requiredText = (value: unknown, max: number) => {
+    try { return externalText(value, max); } catch { throw inputInvalid(); }
+  };
+  const grantWindow = (grant: WorkGrant | null, grantVersion: number) => {
+    if (!grant || grant.grantVersion !== grantVersion) return false;
+    const moment = now();
+    return Date.parse(grant.validFrom) <= moment && moment < Date.parse(grant.validUntil);
+  };
+
+  /**
+   * spec §8: a needs-supplement review keeps the same workId and the original
+   * Issue, adds one work revision referencing the exact old delivery, and the
+   * old active claim loses validity. Grant, executors, assets and the resource
+   * policy are untouched — a supplement never widens anything. Idempotent: the
+   * bump applies only while the reviewed delivery still sits on the current
+   * revision, so a replay after a crash or a repeat review cannot double-promote.
+   */
+  async function promoteSupplement(workId: string, review: ReviewDecision): Promise<{ promoted: boolean; revision: number }> {
+    const previous = await store.getWork(workId);
+    if (!previous || previous.projectId !== projectId || previous.taskId !== taskId) throw new ExternalWorkError('external_work_not_found', 404);
+    if (previous.status === 'cancelled') throw new ExternalWorkError('external_work_cancelled', 409);
+    return store.mutate(state => {
+      const current = state.works.find(item => item.workId === workId);
+      if (!current || current.projectId !== projectId || current.taskId !== taskId) throw new ExternalWorkError('external_work_not_found', 404);
+      if (current.status === 'cancelled') throw new ExternalWorkError('external_work_cancelled', 409);
+      const delivery = state.deliveries.find(item => item.deliveryId === review.deliveryId);
+      const stillPending = state.reviews.some(item => item.reviewId === review.reviewId && item.workId === workId && item.decision === 'needs-supplement')
+        && delivery !== undefined && delivery.revision === current.revision;
+      if (!stillPending) return { promoted: false, revision: current.revision };
+      const from = current.revision;
+      current.revision = from + 1;
+      current.updatedAt = stamp();
+      for (const claim of state.claims) {
+        if (claim.workId === workId && claim.revision === from && claim.status === 'active') { claim.status = 'revoked'; claim.reason = 'supplement_promotion'; claim.updatedAt = stamp(); }
+      }
+      return { promoted: true, revision: from + 1 };
+    });
+  }
+
+  async function readWorks(): Promise<ExternalAgentToolResult> {
+    const [summary, works] = await Promise.all([
+      dispatch.summarize(projectId, taskId),
+      store.listWorks({ projectId, taskId }),
+    ]);
+    const entries = [];
+    for (const entry of summary.works) {
+      const work = works.find(item => item.workId === entry.workId);
+      const grant = work ? await store.getGrant(work.grantId) : null;
+      const matched = grant && work && grant.grantVersion === work.grantVersion ? grant : null;
+      entries.push({
+        ...entry,
+        deliveryCriteria: work?.deliveryCriteria ?? null,
+        inputs: work?.inputs ?? [],
+        grant: matched ? {
+          goal: matched.goal, scope: matched.scope, forbidden: matched.forbidden,
+          allowedExecutors: matched.allowedExecutors, repository: matched.repository.stableId,
+          enterprise: matched.enterprise, validFrom: matched.validFrom, validUntil: matched.validUntil,
+          autoResumeAllowed: matched.autoResumeAllowed,
+        } : null,
+      });
+    }
+    const payload = { projectId, taskId, internalChoice: summary.internalChoice, works: entries };
+    const fallback = {
+      projectId, taskId, internalChoice: summary.internalChoice, truncated: true,
+      works: entries.map(item => ({ workId: item.workId, revision: item.revision, status: item.status, deliveryCount: item.deliveryCount, reviewCount: item.reviewCount, latestReview: item.latestReview })),
+    };
+    return { content: [{ type: 'text', text: boundedText(payload, fallback) }], details: { type: 'optracall.external-work-read', workCount: entries.length } };
+  }
+
+  async function publish(input: Record<string, unknown>, context: ExternalAgentToolContext): Promise<ExternalAgentToolResult> {
+    await options.assertOwner(true);
+    const workId = requiredText(input.workId, 100);
+    if (!Number.isSafeInteger(input.revision) || Number(input.revision) < 1) throw inputInvalid();
+    const revision = Number(input.revision);
+    const action = input.action;
+    if (typeof action !== 'string' || !PUBLISH_ACTIONS.includes(action as typeof PUBLISH_ACTIONS[number])) throw inputInvalid();
+    if (typeof input.body !== 'string' || !input.body.length || input.body.includes('\u0000') || input.body.length > 200_000) throw inputInvalid();
+    const work = await store.getWork(workId);
+    if (!work || work.projectId !== projectId || work.taskId !== taskId) throw new ExternalWorkError('external_work_not_found', 404);
+    if (work.status === 'cancelled') throw new ExternalWorkError('external_work_cancelled', 409);
+    if (revision !== work.revision) throw new ExternalWorkError('external_publish_revision_stale', 409);
+    if (await store.getInternalChoice(projectId, taskId)) throw new ExternalWorkError('external_internal_choice', 409);
+    const grant = await store.getGrant(work.grantId);
+    if (!grant || grant.grantVersion !== work.grantVersion) throw new ExternalWorkError('external_work_not_found', 404);
+    if (!grantWindow(grant, work.grantVersion)) throw new ExternalWorkError('external_grant_not_valid', 409);
+    if (!await options.publicationBindingAvailable()) throw new ExternalWorkError('external_publish_binding_missing', 409);
+    context.assertCurrent();
+    // From here the publisher owns the durable attempt identity; a late run
+    // revocation must not hide or replay an already-outbound fact.
+    const result = await dispatch.publish(projectId, taskId, { workId, revision, action: action as 'issue-create' | 'issue-comment', body: input.body });
+    const receipt = { operationId: result.attempt.operationId, status: result.attempt.status, dispatched: result.dispatched, ...(result.attempt.issueId === undefined ? {} : { issueId: result.attempt.issueId }) };
+    return {
+      content: [{ type: 'text', text: JSON.stringify(receipt) }],
+      details: { type: 'optracall.external-work-publish', workId, revision, action, attemptStatus: result.attempt.status, dispatched: result.dispatched },
+    };
+  }
+
+  async function readDelivery(input: Record<string, unknown>): Promise<ExternalAgentToolResult> {
+    await options.assertOwner(false);
+    const deliveryId = requiredText(input.deliveryId, 100);
+    const delivery = await store.getDelivery(deliveryId);
+    const work = delivery ? await store.getWork(delivery.workId) : null;
+    if (!delivery || !work || work.projectId !== projectId || work.taskId !== taskId) throw new ExternalWorkError('external_delivery_not_found', 404);
+    const claim = await store.getClaim(delivery.claimId);
+    const reviews = (await store.listReviews(delivery.workId)).filter(item => item.deliveryId === delivery.deliveryId);
+    const payload = {
+      deliveryId: delivery.deliveryId, workId: delivery.workId, revision: delivery.revision,
+      claimId: delivery.claimId, claimStatus: claim?.status ?? null,
+      manifestHash: delivery.manifestHash, preservation: delivery.preservation,
+      ...(delivery.preservationReason === undefined ? {} : { preservationReason: delivery.preservationReason }),
+      // 本机保全条目只出逻辑路径与 hash/字节数；Host 内部存储路径不跨越 port（spec §8）。
+      storage: (delivery.storage ?? []).map(({ logicalPath, sha256, bytes }) => ({ logicalPath, sha256, bytes })),
+      links: delivery.links ?? [],
+      assetsUsed: delivery.assetsUsed,
+      facts: delivery.facts,
+      late: delivery.late,
+      createdAt: delivery.createdAt,
+      reviews: reviews.map(item => ({ reviewId: item.reviewId, decision: item.decision, reason: item.reason, createdAt: item.createdAt })),
+    };
+    const fallback = { deliveryId: delivery.deliveryId, workId: delivery.workId, revision: delivery.revision, manifestHash: delivery.manifestHash, preservation: delivery.preservation, truncated: true };
+    return { content: [{ type: 'text', text: boundedText(payload, fallback) }], details: { type: 'optracall.external-delivery-read', deliveryId: delivery.deliveryId, preservation: delivery.preservation } };
+  }
+
+  async function reviewDelivery(input: Record<string, unknown>, context: ExternalAgentToolContext): Promise<ExternalAgentToolResult> {
+    await options.assertOwner(true);
+    const workId = requiredText(input.workId, 100);
+    const deliveryId = requiredText(input.deliveryId, 100);
+    const decision = input.decision;
+    if (typeof decision !== 'string' || !REVIEW_KINDS.includes(decision as ExternalReviewDecisionKind)) throw inputInvalid();
+    const reason = requiredText(input.reason, 2000);
+    let deliveryHash: string;
+    try { deliveryHash = externalHash(input.deliveryHash); } catch { throw inputInvalid(); }
+    const work = await store.getWork(workId);
+    if (!work || work.projectId !== projectId || work.taskId !== taskId) throw new ExternalWorkError('external_work_not_found', 404);
+    context.assertCurrent();
+    // The review itself is a durable business fact of this owner; hash binding
+    // and delivery/work association are re-checked inside the store atomically.
+    const review = await store.recordReview({ workId, deliveryId, decision: decision as ExternalReviewDecisionKind, reason, deliveryHash });
+    let promotion: { promoted: boolean; revision: number; append?: string } | undefined;
+    if (decision === 'needs-supplement') {
+      promotion = await promoteSupplement(workId, review);
+      const grant = await store.getGrant(work.grantId);
+      if (!grantWindow(grant ?? null, work.grantVersion)) promotion.append = 'deferred:external_grant_not_valid';
+      else if (!await options.publicationBindingAvailable()) promotion.append = 'deferred:external_publish_binding_missing';
+      else {
+        const delivery = await store.getDelivery(deliveryId);
+        const body = [
+          `[OptraCall 补充要求] work ${workId} 修订 ${promotion.revision - 1}→${promotion.revision}`,
+          `引用旧交付 ${deliveryId} manifest ${delivery?.manifestHash ?? review.deliveryHash}`,
+          `补充要求：${review.reason}`,
+          '旧交付保留可回看；旧领取已失去有效资格，新的有效领取按新修订执行；补充不扩大目标、执行者、资产与授权范围。',
+        ].join('\n');
+        try {
+          const result = await dispatch.publish(projectId, taskId, { workId, revision: promotion.revision, action: 'issue-comment', body });
+          promotion.append = `published:${result.attempt.status}`;
+        } catch (error) {
+          // The local promotion stays; the append fact is reported as it failed.
+          promotion.append = `failed:${error instanceof ExternalWorkError ? error.code : 'external_publish_failed'}`;
+        }
+      }
+    }
+    return {
+      content: [{ type: 'text', text: JSON.stringify({ reviewId: review.reviewId, decision: review.decision, workId, deliveryId, promotion: promotion ?? null }) }],
+      details: {
+        type: 'optracall.external-delivery-review', reviewId: review.reviewId, decision: review.decision,
+        workId, deliveryId, promotion: promotion ?? null,
+      },
+    };
+  }
+
+  return async (action, input, context) => {
+    live(context);
+    if (!EXTERNAL_AGENT_ACTIONS.includes(action)) throw new ExternalWorkError('external_agent_action_invalid', 400);
+    switch (action) {
+      case 'work-read': return readWorks();
+      case 'publish': return publish(input, context);
+      case 'delivery-read': return readDelivery(input);
+      case 'review': return reviewDelivery(input, context);
+    }
+  };
+}

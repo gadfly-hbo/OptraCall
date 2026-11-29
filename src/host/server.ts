@@ -89,6 +89,7 @@ import { ExternalWorkStore } from './external-work-store.ts';
 import { createExternalResumeCoordinator, parseExternalResumeIdentity } from './external-resume.ts';
 import { ExternalDispatch, type ExternalGrantInput, type ExternalTaskProfile } from './external-dispatch.ts';
 import { ExternalPublisher } from './external-publish.ts';
+import { createExternalAgentPort } from './external-agent-port.ts';
 import { WorkBuddyAdapter } from './workbuddy-adapter.ts';
 import { ExternalWorkError, externalAssetRefText } from './external-work-types.ts';
 import { ServiceConnectionError, isServiceId, serviceKeys, serviceRecord, servicePolicyFingerprint, type TaskServiceBindings } from './service-connection-types.ts';
@@ -832,7 +833,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
           await pair(project.id, task.id, true);
           context.signal.throwIfAborted();
           return { content: [{ type: 'text', text: result.text }], details: result.details };
-        }, semanticContext: semanticPort, caseSources: options.experienceLearningEnabled === false ? undefined : async (action, input, context) => {
+        }, semanticContext: semanticPort, externalWork: isRestrictedMemberPack ? undefined : createExternalAgentPort({ projectId: project.id, taskId: task.id, store: externalWorkStore, dispatch: externalDispatch, publicationBindingAvailable: async () => Boolean((await pair(project.id, task.id)).task.serviceConnections?.github), assertOwner: async (writable) => { if (closing) throw new RequestFault(409, 'host_closing'); await pair(project.id, task.id, writable); } }), caseSources: options.experienceLearningEnabled === false ? undefined : async (action, input, context) => {
           context.assertCurrent();
           const assertCurrent = () => { context.assertCurrent(); if (closing) throw new RequestFault(409, 'case_sources_run_unavailable'); };
           const authority = { projectId: project.id, taskId: task.id, signal: context.signal, assertCurrent };

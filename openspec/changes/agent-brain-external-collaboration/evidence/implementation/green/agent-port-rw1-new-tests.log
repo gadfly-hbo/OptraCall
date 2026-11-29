@@ -1,0 +1,22 @@
+GREEN R-W1 external agent port — 2026-11-29T04:54:41Z, node v25.9.0
+
+✔ R-W1: a real Pi task registers the four external tools and their calls publish and review through runtime-provided tool context (694.484417ms)
+✔ R-W1: restricted profiles never receive the external tools while an ordinary task does (2720.488792ms)
+✔ R-W1/AB03+AB12: the real Host task agent reads the ledger and records a supplement review that promotes the revision (1611.391833ms)
+✔ R-W1/AB03: external_work_read returns only the current task works with the grant snapshot, never a foreign task ledger (37.277375ms)
+✔ R-W1/AB03: external_work_publish through the port really produces a succeeded publication, not an authorized stop (40.24975ms)
+✔ R-W1/AB03: publish cross-checks owner, revision, binding, cancellation, grant window, internal choice, profile and write permission before any outbound call (73.737709ms)
+✔ R-W1/AB12: external_delivery_read returns preserved manifest, facts and actual asset refs for own deliveries only (128.035958ms)
+✔ R-W1/AB12: external_delivery_review is the production caller of recordReview with accept/reject and the exact hash (76.571375ms)
+✔ R-W1/AB12: a needs-supplement review promotes the same work revision+1, revokes the old claim, appends the original Issue and widens nothing (136.535208ms)
+✔ R-W1/AB12: the supplement append defers honestly without a verified binding and stays recoverable afterwards (101.5745ms)
+✔ R-W1: the port refuses a revoked tool context and forwards the real Host tool identity (74.77425ms)
+✔ R-W1: unknown actions fail closed without touching the ledger (18.1635ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5257.065125

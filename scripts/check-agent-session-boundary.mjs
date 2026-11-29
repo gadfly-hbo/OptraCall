@@ -42,6 +42,7 @@ const projectAgentOwners = new Set([
   'tests/model-pack-agent-flow.test.ts', // MP04/07: isolated real SDK/loopback provider proof; never product runtime ownership.
   'tests/deep-research-skill.test.ts', // DR03: isolated real SDK delegation through the shipped deep-research skill; never a product runtime owner.
   'tests/service-connection-runtime.test.ts', // GG: original task tool/approval/cancellation and cleanup proof only.
+  'tests/external-agent-port-host.test.ts', // RW1: isolated original-task external publish/review tool proof through the existing ProjectAgent seam only; never a product runtime owner.
 ]);
 const sdkConsumers = new Set(['src/agent/project-session.ts', 'src/agent/runtime.ts', 'src/agent/browser-ui-context.ts']);
 // Exact native tool/resource helpers, without session/runtime constructors.
