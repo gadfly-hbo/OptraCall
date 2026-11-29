@@ -294,3 +294,6 @@
 - B3：任务视图右栏 310px 常驻顶部为工作方式卡、下方本任务保留卡，与冻结 Demo 任务页一致（`product/r01-rework-task-rightrail-1440.png`）；390 堆叠到主列下、无横向溢出（`r03-rework-task-rightrail-390.png`）。B2：「查看本次授权」为只读快照（标题/只读 dl 含资源费用/资产留驻 callout/[返回]，非可编辑派单，`r02-rework-grant-snapshot-1440.png`）。B1：`tests/daily-case-projects-external-inset.test.ts` 通过（assignment.issue 匹配）。S1：authorize 在途 409 守卫实现并有负例。
 - 全量 `npm test` 3899/3788 PASS 0 FAIL（返工者日志）；check:agent-sessions＋build 主会话复跑 PASS。
 - 二审终审（SDD·TDD 独立复核者，非作者）已启动，结论待回。
+
+### 二审终审：通过（PASS，2026-11-29）
+非作者 SDD·TDD 独立复核者（独立于首审与返工全部作者）二审终审通过：B3 活体 DOM 实测 `.task-workspace-rail` 网格子（1440 cols 810/310、rail 常驻顶部、首卡工作方式次卡本任务保留，1024 双列无横溢、390 单列堆叠、明暗正常，与冻结 Demo 同构）；B2 `.ed-snapshot-drawer` 只读快照（0 表单控件、只读 dl、Issue#42/仓库/期限/资源费用/资产留驻/[返回]）；B1 inset 5 测试挂载真实 DailyCaseProjects 按 assignment.issue 匹配；S1 守卫在速率门前（活体 authorize 201→409→cancel 201）。check:agent-sessions＋build PASS；case daily 回归 20/20；独立变异 3 条均杀死（删 S1 守卫/回退 B2 接线/310→260px）。无残留必须修复项。建议级（非阻断，留后续）：N1 1024 侧栏展开时主列偏挤；N2 快照抽屉关闭后焦点未回触发按钮；N3 仓库绑定仅 UI 门控（publish 阶段 enforcing）；N4 首审建议级两项未做。报告 `/tmp/oc155-review2/report.md`。二审终审后不再退回。
