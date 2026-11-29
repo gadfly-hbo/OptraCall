@@ -1,0 +1,22 @@
+✖ R-W1: restricted profiles never receive the external tools while an ordinary task does (7092.292075ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7712.598323
+
+✖ failing tests:
+
+test at tests/external-agent-port-host.test.ts:112:1
+✖ R-W1: restricted profiles never receive the external tools while an ordinary task does (7092.292075ms)
+  Error: sdk_operation_failed
+      at ChildProcess.<anonymous> (file:///workspace/OptraCall-review-155-r2/src/agent/project-runtime.ts:343:40)
+      at ChildProcess.emit (node:events:521:24)
+      at emit (node:internal/child_process:956:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:91:21) {
+    code: 'sdk_operation_failed',
+    cause: { message: 'unsupported_protection' }
+  }
