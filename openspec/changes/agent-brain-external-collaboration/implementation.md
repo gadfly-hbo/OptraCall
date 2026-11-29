@@ -289,3 +289,8 @@
 - `npm run check:agent-sessions` PASS（`green/rework-check-agent-sessions.log`）；`npm run build` PASS（tsc＋frontend＋stamp，`green/rework-build.log`；构建在 TaskRetentionCard 的 caseTitle 可选类型修正后复跑通过）。
 - 定向回归：dispatch/delivery/snapshot/inset 5 套件 61/61（`green/rework-regression-dispatch-ui.log`）；case-daily/external 后端 10 套件 87/87（`green/rework-regression-case-external.log`）；全量 `npm test` 3899 测试 / 3788 PASS / 0 FAIL / 111 skipped，退出码 0（`green/rework-full-test.log`；全量运行含本轮全部源码状态，类型修正不影响运行时）。
 - 未验证/待执行：返工后的同视口 Demo/产品截图对照与真实产品入口实跑（主会话门禁职责）；SDK/依赖零改动（本轮未触碰）。
+
+### 返工后主会话视觉复验（2026-11-29）
+- B3：任务视图右栏 310px 常驻顶部为工作方式卡、下方本任务保留卡，与冻结 Demo 任务页一致（`product/r01-rework-task-rightrail-1440.png`）；390 堆叠到主列下、无横向溢出（`r03-rework-task-rightrail-390.png`）。B2：「查看本次授权」为只读快照（标题/只读 dl 含资源费用/资产留驻 callout/[返回]，非可编辑派单，`r02-rework-grant-snapshot-1440.png`）。B1：`tests/daily-case-projects-external-inset.test.ts` 通过（assignment.issue 匹配）。S1：authorize 在途 409 守卫实现并有负例。
+- 全量 `npm test` 3899/3788 PASS 0 FAIL（返工者日志）；check:agent-sessions＋build 主会话复跑 PASS。
+- 二审终审（SDD·TDD 独立复核者，非作者）已启动，结论待回。
