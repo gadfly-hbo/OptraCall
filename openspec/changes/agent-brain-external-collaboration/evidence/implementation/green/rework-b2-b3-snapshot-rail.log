@@ -1,0 +1,17 @@
+✔ B2 panel: 查看本次授权 opens the read-only grant snapshot drawer, never the editable dispatch drawer (32.433167ms)
+✔ B2 snapshot: the read-only drawer re-renders the persisted grant exactly like the frozen Demo viewAuth (6.195625ms)
+✔ B2 snapshot: a cancelled work shows the revoked snapshot without a second revoke action (3.957917ms)
+✔ B2 snapshot: revoke from the snapshot posts exactly one cancel and reports back (4.569666ms)
+✔ B2 panel: the no-work suggestion CTA still opens the editable dispatch drawer (3.167125ms)
+✔ B3 layout: external-dispatch.css carries the frozen 310px right-rail grid with a stacking breakpoint (0.6815ms)
+✔ B3 layout: App wires the work-mode card into the right rail above the retention card, out of the centered tools column (0.600458ms)
+✔ B3 retention card: real task facts render the three retained rows with working return paths (3.931292ms)
+✔ B3 retention card: without a source Case the row stays honest and offers no fake link (2.707083ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.320375

@@ -201,6 +201,14 @@ export class ExternalDispatch {
       }
     }
     const activeWorks = (await this.#store.listWorks({ projectId: owner.projectId, taskId: owner.taskId })).filter(work => work.status !== 'cancelled');
+    // In-flight guard (rework S1): a work that is not cancelled and has no accepted ReviewDecision is
+    // still being dispatched/followed up in the same task. A second authorize must be refused with the
+    // same external_work_active 409 as chooseInternal, before the rate gate could mask it with a 429.
+    // Accepted or cancelled works are no longer in flight, so sequential multi-work stays legal (spec §2).
+    for (const work of activeWorks) {
+      const reviews = await this.#store.listReviews(work.workId);
+      if (!reviews.some(review => review.decision === 'accepted')) throw new ExternalWorkError('external_work_active', 409);
+    }
     const windowMs = normalized.resourcePolicy.windowHours * HOUR_MS;
     const withinWindow = activeWorks.filter(work => this.#now() - Date.parse(work.createdAt) < windowMs).length;
     if (withinWindow >= normalized.resourcePolicy.maxWorks) throw new ExternalWorkError('external_policy_rate_limited', 429);

@@ -1,0 +1,141 @@
+✖ B2 panel: 查看本次授权 opens the read-only grant snapshot drawer, never the editable dispatch drawer (59.313375ms)
+✖ B2 snapshot: Escape closes the read-only drawer and the ledger view remains intact (10.5745ms)
+✖ B2 snapshot: a cancelled work shows the revoked snapshot without a second revoke action (8.393292ms)
+✖ B2 snapshot: revoke from the snapshot posts exactly one cancel and refreshes the ledger (14.246458ms)
+✔ B2 panel: the no-work suggestion CTA still opens the editable dispatch drawer (3.556417ms)
+✖ B3 layout: external-dispatch.css carries the frozen 310px right-rail grid with a stacking breakpoint (0.612792ms)
+✖ B3 layout: App wires the work-mode card into the right rail above the retention card, out of the centered tools column (0.546375ms)
+✖ B3 retention card: real task facts render the three retained rows with working return paths (2.728458ms)
+✖ B3 retention card: without a source Case the row stays honest and offers no fake link (2.757291ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 1
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 200.823917
+
+✖ failing tests:
+
+test at tests/external-grant-snapshot-ui.test.ts:115:1
+✖ B2 panel: 查看本次授权 opens the read-only grant snapshot drawer, never the editable dispatch drawer (59.313375ms)
+  AssertionError [ERR_ASSERTION]: the snapshot drawer heading matches the frozen Demo
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-grant-snapshot-ui.test.ts:127:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '任务对话结论报告外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录执行中GitHub Issue 渠道 · 授权版本 1 · 修订 r1指定执行者已取得 Host 台账中的唯一有效领取。我会在授权内跟进并核对交付。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T09:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T09:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #422026-11-28T10:15:00.000Z · OptraCall Host 台账有效领取principal executor-a · epoch 1 · 租约至 2026-11-28T10:15:00.000Z三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接',
+    expected: /本次必要授权/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-grant-snapshot-ui.test.ts:164:1
+✖ B2 snapshot: Escape closes the read-only drawer and the ledger view remains intact (10.5745ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /本次必要授权/. Input:
+  
+  '任务对话结论报告外部协作原任务 · 任务EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录执行中GitHub Issue 渠道 · 授权版本 1 · 修订 r1指定执行者已取得 Host 台账中的唯一有效领取。我会在授权内跟进并核对交付。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T09:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T09:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #422026-11-28T10:15:00.000Z · OptraCall Host 台账有效领取principal executor-a · epoch 1 · 租约至 2026-11-28T10:15:00.000Z三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-grant-snapshot-ui.test.ts:174:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '任务对话结论报告外部协作原任务 · 任务EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录执行中GitHub Issue 渠道 · 授权版本 1 · 修订 r1指定执行者已取得 Host 台账中的唯一有效领取。我会在授权内跟进并核对交付。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T09:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T09:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #422026-11-28T10:15:00.000Z · OptraCall Host 台账有效领取principal executor-a · epoch 1 · 租约至 2026-11-28T10:15:00.000Z三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接',
+    expected: /本次必要授权/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-grant-snapshot-ui.test.ts:182:1
+✖ B2 snapshot: a cancelled work shows the revoked snapshot without a second revoke action (8.393292ms)
+  AssertionError [ERR_ASSERTION]: the cancelled snapshot remains reviewable
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-grant-snapshot-ui.test.ts:192:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '任务对话结论报告外部协作原任务 · 任务EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录取消待核GitHub Issue 渠道 · 授权版本 1 · 修订 r1外派已取消：新的领取与资产访问资格已撤回；外部动作的实际停止状态以台账核定为准，不假称已停止。原任务不受影响。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收已取消 · 外部停止待核查看交付与验收查看资产取用查看本次授权外部停止请求已记录；迟到或未核事实保留在台账。工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T09:00:00.000Z · OptraCall Host 台账外派已取消授权范围内的领取与资产访问已撤回；等待外部停止核定。2026-11-28T09:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接',
+    expected: /本次必要授权/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-grant-snapshot-ui.test.ts:198:1
+✖ B2 snapshot: revoke from the snapshot posts exactly one cancel and refreshes the ledger (14.246458ms)
+  AssertionError [ERR_ASSERTION]: revoke uses the owner-bound cancel route once
+  + actual - expected
+  
+  + []
+  - [
+  -   '/api/projects/project-a/tasks/task-a/external-dispatch/works/work-1/cancel'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-grant-snapshot-ui.test.ts:211:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ '/api/projects/project-a/tasks/task-a/external-dispatch/works/work-1/cancel' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-grant-snapshot-ui.test.ts:233:1
+✖ B3 layout: external-dispatch.css carries the frozen 310px right-rail grid with a stacking breakpoint (0.612792ms)
+  AssertionError [ERR_ASSERTION]: the task grid mirrors the Demo minmax(0,1fr) 310px columns
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-grant-snapshot-ui.test.ts:235:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/* 外派协作 UI（Issue #155 S6a）：沿日常 workspace 生产令牌（--canvas/--ink/--muted/--line/--accent 等），\n   状态 pill 色系按冻结 Demo：绿=已接受/就绪，琥珀=待核/待处理，红=失败/取消待核，灰=未验证/未发布。 */\n\n.ed-card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }\n.ed-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--line); }\n.ed-card-head h2 { margin: 0; font-size: 15px; }\n.ed-card-body { padding: 16px 20px 20px; color: var(--ink); }\n.ed-card-body h3 { margin: 8px 0 10px; font-size: 14px; line-height: 1.6; }\n.ed-card-body p { margin: 6px 0; color: var(--ink); font-size: 13px; line-height: 1.7; }\n.ed-lead { color: var(--muted); }\n.ed-muted { color: var(--muted) !important; font-size: 12px; }\n.eyebrow { font-size: 10px; letter-spacing: 1.6px; color: var(--faint); text-transform: uppercase; }\n.section-space { margin-top: 14px; }\n.ed-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }\n\n.ed-pill { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 11px; color: var(--muted); background: var(--subtle); white-space: nowrap; }\n.ed-pill[data-tone="green"] { color: #28704e; background: #e4f3ea; border-color: #bfdcc9; }\n.ed-pill[data-tone="amber"] { color: #98631c; background: #f7ecd9; border-color: #e4cf9f; }\n.ed-pill[data-tone="red"] { color: #a64354; background: #f7e3e7; border-color: #e3bfc7; }\n.ed-pill[data-tone="gray"] { color: var(--muted); background: var(--subtle); border-color: var(--line); }\n.app[data-theme="dark"] .ed-pill[data-tone="green"] { color: #8bd6ac; background: #22382d; border-color: #3b624b; }\n.app[data-theme="dark"] .ed-pill[data-tone="amber"] { color: #e7c381; background: #3b3021; border-color: #6b5631; }\n.app[data-theme="dark"] .ed-pill[data-tone="red"] { color: #f0a2b1; background: #3f2630; border-color: #71434f; }\n.app[data-theme="dark"] .ed-pill[data-tone="gray"] { color: var(--muted); background: var(--subtle); border-color: var(--line); }\n\n.ed-callout { margin: 8px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--accent-wash); color: var(--muted); font-size: 12px; line-height: 1.8; }\n.ed-callout.amber { color: #98631c; background: #f7ecd9; border-color: #e4cf9f; }\n.app[data-theme="dark"] .ed-callout.amber { color: #e7c381; background: #3b3021; border-color: #6b5631; }\n.ed-callout.red { color: #a64354; background: #f7e3e7; border-color: #e3bfc7; }\n.app[data-theme="dark"] .ed-callout.red { color: #f0a2b1; background: #3f2630; border-color: #71434f; }\n.ed-callout[data-tone="green"] { color: #28704e; background: #e4f3ea; border-color: #bfdcc9; }\n.app[data-theme="dark"] .ed-callout[data-tone="green"] { color: #8bd6ac; background: #22382d; border-color: #3b624b; }\n\n.ed-notice { margin: 8px 0; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }\n.ed-notice[data-tone="error"] { border-color: #e3bfc7; background: #f7e3e7; color: #a64354; }\n.app[data-theme="dark"] .ed-notice[data-tone="error"] { border-color: #71434f; background: #3f2630; color: #f0a2b1; }\n\n.ed-tab-count { margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 10px; }\n\n.ed-meta { display: grid; gap: 8px; margin: 12px 0 0; }\n.ed-meta div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; font-size: 12px; }\n.ed-meta dt { color: var(--faint); }\n.ed-meta dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }\n\n.task-work-mode-card { margin: 0 0 14px; }\n.task-work-mode-card .primary-button { width: 100%; justify-content: center; display: inline-flex; }\n\n/* 外部协作页 */\n.external-work-page { display: flex; flex-direction: column; min-height: 0; flex: 1; }\n.external-work-scroll { flex: 1; min-height: 0; overflow: auto; padding: 26px 33px 40px; background: var(--canvas); }\n.external-work-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }\n.external-work-heading h1 { margin: 4px 0 6px; font-size: 26px; line-height: 1.4; }\n.external-work-heading p { margin: 0; color: var(--muted); font-size: 13px; }\n.external-work-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }\n.ed-stack { display: grid; gap: 18px; min-width: 0; }\n.ed-status-heading { display: flex; gap: 14px; align-items: flex-start; }\n.ed-status-symbol { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }\n.ed-status-heading h2 { margin: 0; font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }\n.ed-row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }\n.ed-muted-line { color: var(--muted); font-size: 12px; }\n.ed-status-text { color: var(--muted); line-height: 1.9; }\n.ed-resource { margin-top: 12px; }\n.ed-two-stat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }\n.ed-stat-box { padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--accent-wash); display: grid; gap: 4px; }\n.ed-stat-box small { color: var(--faint); font-size: 11px; }\n.ed-stat-box strong { font-size: 13px; color: var(--ink); font-weight: 600; }\n.ed-cancel-confirm { display: grid; gap: 10px; flex: 1; min-width: 240px; }\n.ed-danger { color: #a64354; border-color: #e3bfc7; }\n.app[data-theme="dark"] .ed-danger { color: #f0a2b1; border-color: #71434f; }\n.ed-danger-text { color: #a64354; }\n.app[data-theme="dark"] .ed-danger-text { color: #f0a2b1; }\n\n.ed-receipt { display: grid; gap: 12px; }\n.ed-receipt-row { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--accent-wash); }\n.ed-receipt-row strong { font-size: 13px; }\n.ed-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }\n.ed-preview summary { cursor: pointer; color: var(--muted); font-size: 12px; }\n.ed-preview dl { display: grid; gap: 6px; margin: 10px 0 0; }\n.ed-preview dl div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; font-size: 12px; }\n.ed-preview dt { color: var(--faint); }\n.ed-preview dd { margin: 0; overflow-wrap: anywhere; }\n\n.ed-event { padding: 10px 0; border-top: 1px solid var(--line); font-size: 12px; }\n.ed-event:first-of-type { border-top: 0; padding-top: 0; }\n.ed-event .ed-when { color: var(--faint); font-size: 11px; }\n.ed-event .ed-source { color: var(--faint); }\n.ed-event strong { display: block; margin: 2px 0; color: var(--ink); }\n.ed-event p { margin: 0; color: var(--muted); line-height: 1.7; }\n.ed-list-row { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }\n.ed-list-row:first-of-type { border-top: 0; }\n.ed-list-row strong { display: block; font-size: 13px; }\n.ed-list-row small { color: var(--muted); font-size: 11px; }\n\n/* 授权抽屉 */\n.ed-drawer-backdrop { position: fixed; inset: 0; z-index: 60; background: #24182b7d; display: flex; justify-content: flex-end; }\n.ed-drawer { width: 540px; max-width: 100vw; height: 100dvh; background: var(--surface); color: var(--ink); border-radius: 14px 0 0 14px; display: flex; flex-direction: column; box-shadow: 0 25px 100px #1e10284d; }\n.ed-drawer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--line); }\n.ed-drawer-head h2 { margin: 0 0 4px; font-size: 17px; }\n.ed-drawer-head p { margin: 0; color: var(--muted); font-size: 12px; }\n.ed-drawer-body { flex: 1; min-height: 0; overflow: auto; padding: 16px 22px 20px; display: grid; gap: 16px; align-content: start; }\n.ed-drawer-foot { display: flex; gap: 10px; padding: 14px 22px; border-top: 1px solid var(--line); flex-wrap: wrap; }\n.ed-drawer-foot .primary-button { margin-left: auto; }\n.ed-form-field { display: grid; gap: 6px; }\n.ed-form-field > label { font-size: 12px; color: var(--muted); }\n.ed-form-field > strong { font-size: 13px; color: var(--ink); }\n.ed-form-field textarea, .ed-form-field select, .ed-form-field input { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--canvas); color: var(--ink); font-size: 13px; }\n.ed-form-field p { margin: 0; font-size: 12px; color: var(--ink); line-height: 1.7; }\n.ed-check { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--canvas); font-size: 12px; }\n.ed-check span { display: grid; gap: 2px; }\n.ed-auth-preview { border: 1px solid var(--line-strong); border-radius: 10px; background: var(--accent-wash); padding: 14px 16px; }\n.ed-auth-preview h3 { margin: 0 0 10px; font-size: 13px; }\n.ed-auth-preview dl { display: grid; gap: 8px; margin: 0; }\n.ed-auth-preview dl div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; font-size: 12px; }\n.ed-auth-preview dt { color: var(--faint); }\n.ed-auth-preview dd { margin: 0; overflow-wrap: anywhere; color: var(--ink); }\n\n@media (max-width: 1130px) {\n  .external-work-grid { grid-template-columns: minmax(0, 1fr); }\n  .external-work-scroll { padding: 24px 25px 36px; }\n}\n@media (max-width: 620px) {\n  .external-work-scroll { padding: 20px 16px 30px; }\n  .ed-drawer { width: 100vw; border-radius: 0; }\n  .ed-two-stat { grid-template-columns: minmax(0, 1fr); }\n  .ed-drawer-foot .primary-button { margin-left: 0; width: 100%; }\n}\n\n/* S6b：交付与验收页 —— 核验表/manifest/旧交付保留（表格容器滚动，页面不横溢） */\n.ed-table-wrap { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow-x: auto; }\n.ed-table-wrap table { width: 100%; min-width: 520px; border-collapse: collapse;'... 2211 more characters,
+    expected: /\.task-workspace-layout\s*{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s+310px/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-grant-snapshot-ui.test.ts:240:1
+✖ B3 layout: App wires the work-mode card into the right rail above the retention card, out of the centered tools column (0.546375ms)
+  AssertionError [ERR_ASSERTION]: the task view renders a right rail aside
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-grant-snapshot-ui.test.ts:245:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/external-grant-snapshot-ui.test.ts:252:1
+✖ B3 retention card: real task facts render the three retained rows with working return paths (2.728458ms)
+  AssertionError [ERR_ASSERTION]: the rail card keeps the Demo heading
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-grant-snapshot-ui.test.ts:265:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /本任务保留/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-grant-snapshot-ui.test.ts:277:1
+✖ B3 retention card: without a source Case the row stays honest and offers no fake link (2.757291ms)
+  AssertionError [ERR_ASSERTION]: an unbound task never invents a Case link
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-grant-snapshot-ui.test.ts:285:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /未关联 Case/,
+    operator: 'match',
+    diff: 'simple'
+  }

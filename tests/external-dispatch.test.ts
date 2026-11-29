@@ -129,9 +129,48 @@ test('resource policy snapshots honor lower approved policies and refuse anythin
   assert.deepEqual(fallback.grant.resourcePolicy, { ...DEFAULT_EXTERNAL_RESOURCE_POLICY });
 });
 
+/** Publication→claim→delivery chain so a review can be recorded against a real delivery. */
+async function deliverWork(store: ExternalWorkStore, workId: string) {
+  const attempt = await store.recordPublication({ workId, revision: 1, action: 'issue-create', bodyHash: sha256('issue-body') });
+  await store.transitionPublication(attempt.operationId, 'submitted', { expectedStatus: 'prepared' });
+  await store.transitionPublication(attempt.operationId, 'succeeded', { expectedStatus: 'submitted', resultRef: { repositoryId: 'openai/synthetic', issueId: '101' } });
+  const claim = await store.recordClaim({ workId, revision: 1, principal: 'principal-a', leaseDeadline: iso(clock + 15 * 60_000) });
+  const delivery = await store.recordDelivery({ workId, revision: 1, claimId: claim.claim.claimId, idempotencyKey: `idem-${workId}`, manifestHash: sha256('manifest-1') });
+  return { claim, delivery };
+}
+
+test('authorize refuses a second dispatch while an earlier work of the same task is in flight', async t => {
+  const { store, dispatch } = await fixture(t);
+  const first = await dispatch.authorize('project-1', 'task-1', grantInput());
+  // In-flight (not cancelled, no accepted ReviewDecision): the guard answers 409 before the rate gate.
+  await assert.rejects(dispatch.authorize('project-1', 'task-1', grantInput({ summary: '第二份工作' })), expectCode('external_work_active'));
+  assert.equal((await store.listWorks({ projectId: 'project-1', taskId: 'task-1' })).length, 1, 'a refused in-flight authorize persists no second work');
+  // needs-supplement keeps the same work in flight: supplements continue on the original workId, not a new dispatch.
+  const { delivery } = await deliverWork(store, first.work.workId);
+  await store.recordReview({ workId: first.work.workId, deliveryId: delivery.delivery.deliveryId, decision: 'needs-supplement', reason: '缺合成依据', deliveryHash: sha256('manifest-1') });
+  await assert.rejects(dispatch.authorize('project-1', 'task-1', grantInput({ summary: '补充应走原工作' })), expectCode('external_work_active'));
+  // An accepted review ends the in-flight state: the guard passes and the 1work/24h quota answers instead (429, not 409).
+  await store.recordReview({ workId: first.work.workId, deliveryId: delivery.delivery.deliveryId, decision: 'accepted', reason: '片段可接受', deliveryHash: sha256('manifest-1') });
+  await assert.rejects(dispatch.authorize('project-1', 'task-1', grantInput({ summary: '窗口内已接受后仍受限' })), expectCode('external_policy_rate_limited'));
+  // After the quota window an accepted work allows the next sequential dispatch (spec §2 多 work 顺序进行).
+  clock += 24 * HOUR;
+  const second = await dispatch.authorize('project-1', 'task-1', grantInput({ summary: '已接受后的下一份工作' }));
+  assert.notEqual(second.work.workId, first.work.workId);
+  // A cancelled work is never in flight: re-dispatch is legal immediately.
+  await dispatch.cancelWork(second.work.workId, 'misdispatch');
+  const third = await dispatch.authorize('project-1', 'task-1', grantInput({ summary: '取消后重派' }));
+  assert.equal(third.work.status, 'authorized');
+  // The guard is owner-scoped: another task of the same project is unaffected.
+  const other = await dispatch.authorize('project-1', 'task-2', grantInput());
+  assert.equal(other.work.status, 'authorized');
+});
+
 test('default 1work/24h rate holds until the window passes or the work is cancelled', async t => {
   const { store, dispatch } = await fixture(t);
   const first = await dispatch.authorize('project-1', 'task-1', grantInput());
+  // the rate gate is exercised on an accepted (no longer in-flight) work, so it is not shadowed by the in-flight guard
+  const { delivery } = await deliverWork(store, first.work.workId);
+  await store.recordReview({ workId: first.work.workId, deliveryId: delivery.delivery.deliveryId, decision: 'accepted', reason: '片段可接受', deliveryHash: sha256('manifest-1') });
   await assert.rejects(dispatch.authorize('project-1', 'task-1', grantInput({ summary: '第二份工作' })), expectCode('external_policy_rate_limited'));
   assert.equal((await store.listWorks({ projectId: 'project-1', taskId: 'task-1' })).length, 1);
   clock += 23 * HOUR;

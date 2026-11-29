@@ -1,0 +1,13 @@
+✔ B1 inset: renders only on the row truly bound to this Case via assignment.issue, with the frozen wording (39.45825ms)
+✔ B1 inset: issue scope keeps the inset on the matching issue row only (6.361334ms)
+✔ B1 inset: an empty ledger renders no inset while the table stays intact (5.808792ms)
+✔ B1 inset: cancelled-only ledgers never re-surface an inset (6.120417ms)
+✔ B1 inset: a failed summary read keeps the Case rows and never blocks the table (5.54225ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.097084

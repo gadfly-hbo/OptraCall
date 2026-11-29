@@ -22,6 +22,31 @@ export type TaskWorkModeCardProps = {
   onOpenWork(): void;
 };
 
+export type TaskRetentionCardProps = {
+  taskName: string;
+  hasDraft: boolean;
+  sourceCase?: { caseId: string; caseTitle?: string };
+  onOpenReport(): void;
+  onOpenDraft(): void;
+  onOpenCase?(): void;
+};
+
+/**
+ * 右栏「本任务保留」卡（Issue #155 首审返工 B3，冻结 Demo 任务页 aside 第二卡）：
+ * 原报告／业务草稿／关联 Case 三行均来自真实任务数据，链接只走原返回路径，
+ * 不新建权威、不伪造关联。
+ */
+export function TaskRetentionCard({ taskName, hasDraft, sourceCase, onOpenReport, onOpenDraft, onOpenCase }: TaskRetentionCardProps) {
+  return <section className="ed-card task-retention-card" aria-label={`本任务保留 · ${taskName}`}>
+    <div className="ed-card-head"><h2>本任务保留</h2></div>
+    <div className="ed-card-body">
+      <div className="ed-list-row"><div><strong>原报告 · 结论与依据</strong><small>沿原任务保存，不被外派覆盖</small></div><button type="button" className="text-button" onClick={onOpenReport}>打开报告 ↗</button></div>
+      <div className="ed-list-row"><div><strong>业务草稿</strong><small>{hasDraft ? '草稿已随任务保留；未发送不发布' : '本任务尚无草稿'}</small></div><button type="button" className="text-button" onClick={onOpenDraft}>查看草稿</button></div>
+      <div className="ed-list-row"><div><strong>{sourceCase ? sourceCase.caseTitle || '关联 Case' : '关联 Case'}</strong><small>{sourceCase ? '来源 Case · 返回时保留页签与焦点' : '未关联 Case；任务仍属于原项目'}</small></div>{sourceCase && onOpenCase && <button type="button" className="text-button" onClick={onOpenCase}>打开 Case</button>}</div>
+    </div>
+  </section>;
+}
+
 export function TaskWorkModeCard({ projectId, taskId, suggestion, busy, archived, refreshToken, onSummary, onAuthorize, onOpenWork }: TaskWorkModeCardProps) {
   const [view, setView] = useState<ExternalTaskSummary>();
   const [error, setError] = useState('');

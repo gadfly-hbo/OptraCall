@@ -86,7 +86,8 @@ import type { RequirementContextSelection } from './requirement-types.ts';
 import { taskPurpose } from '../task-assignment.ts';
 import { FoundationOverview } from './FoundationOverview.tsx';
 import { TaskReportDesk, type TaskReportDeskPersistedState } from './TaskReportDesk.tsx';
-import { TaskWorkModeCard } from './TaskWorkModeCard.tsx';
+import { TaskWorkModeCard, TaskRetentionCard } from './TaskWorkModeCard.tsx';
+import { ExternalGrantSnapshotDrawer } from './ExternalGrantSnapshotDrawer.tsx';
 import { ExternalDispatchDrawer } from './ExternalDispatchDrawer.tsx';
 import { ExternalWorkPanel } from './ExternalWorkPanel.tsx';
 import { ExternalDeliveryPanel } from './ExternalDeliveryPanel.tsx';
@@ -219,6 +220,7 @@ export function App() {
   // S6a: external collaboration — right-column work-mode card, dispatch drawer and the external work page.
   const [externalSummaryByTask, setExternalSummaryByTask] = useState<Record<string, ExternalTaskSummary>>({});
   const [dispatchDrawerTask, setDispatchDrawerTask] = useState<{ projectId: string; taskId: string }>();
+  const [grantSnapshotWork, setGrantSnapshotWork] = useState<{ projectId: string; taskId: string; workId: string }>();
   const [dispatchNonce, setDispatchNonce] = useState(0);
   const [reportPreviewOpenByTask, setReportPreviewOpenByTask] = useState<Record<string, boolean>>({});
   const [deskStateByTask, setDeskStateByTask] = useState<Record<string, TaskReportDeskPersistedState>>({});
@@ -1105,8 +1107,10 @@ export function App() {
       archived={Boolean(active.archivedAt || activeTask.archivedAt)}
       panel={currentTaskPanel}
       externalCount={externalCount}
+      refreshToken={dispatchNonce}
       onSwitchPanel={switchTaskPanel}
       onOpenDrawer={() => setDispatchDrawerTask({ projectId: active.id, taskId: activeTask.id })}
+      onOpenGrantSnapshot={workId => setGrantSnapshotWork({ projectId: active.id, taskId: activeTask.id, workId })}
     />
   ) : view === 'chat' && currentTaskPanel === 'delivery' ? (
     <ExternalDeliveryPanel
@@ -1161,6 +1165,8 @@ export function App() {
       }}
     />
   ) : <div className={`chat-page ${view === 'chat' ? 'analysis-chat-page' : ''} ${messages.length || current?.streaming || current?.optimistic ? 'has-messages' : ''}`}>
+        <div className={view === 'studio' ? 'task-workspace-layout is-single' : 'task-workspace-layout'}>
+        <div className="task-workspace-main">
         {view !== 'studio' && (
           <div className="task-mode-strip" role="region" aria-label="任务视图与来源">
             <div className="task-mode-strip-inner">
@@ -1230,18 +1236,6 @@ export function App() {
         </ConversationDrawer>
         <div className="task-workspace-tools">
           {!archived && <><div className="report-action-row">{lastAssistant && !busy && <button className="secondary-button" type="button" onClick={async () => { const projectId = active.id, key = activeKey!; try { await saveReport(projectId, messageText(lastAssistant)); setFilesRevision(previous => previous + 1); changeUI(key, old => ({ ...old, notice: '这条回复已明确保存为 060_reports 中的最终报告。' })); } catch (error) { changeUI(key, old => ({ ...old, error: safeError(error) })); } }}>将最新回复保存为最终报告</button>}</div><details className="harness-panel task-account-panel"><summary>任务账号连接</summary><TaskServiceConnections key={`services-${activeKey}`} projectId={active.id} taskId={activeTask.id} bindings={activeTask.serviceConnections} unavailableReason={active.memberPackScoped ? '当前任务使用企业会员包的受限资源，个人账号连接不可用。' : current?.snapshot?.capabilities?.protectedExecution ? '当前任务采用受管执行环境，个人账号连接不可用。' : (current?.snapshot?.capabilities?.serviceConnections as { supported?: boolean; reason?: string } | undefined)?.supported === false ? (current?.snapshot?.capabilities?.serviceConnections as { reason?: string }).reason : undefined} disabled={contextLocked || capabilityUpdating} archived={archived} onSettings={() => openSettingsView('connection-settings')} onChanged={task => { updateTask(active.id, activeTask.id, () => task); void refreshTask(active.id, activeTask.id); }} /></details><details className="harness-panel task-pi-capabilities"><summary>Pi 能力与命令</summary><p>可用工具：{current?.snapshot?.tools.join(' · ') || '执行任务或打开会话后显示'}</p><TaskCapabilityList key={activeKey} settings={activeTask} disabled={contextLocked || capabilityUpdating || !current?.connected} context="session" onChange={(capability, enabled) => { const key = activeKey!; void toggleTaskCapability(capability, enabled).catch(error => changeUI(key, old => ({ ...old, error: safeError(error) }))); }} /><p>Python 通过 bash 执行。默认从 020_clean 读取分析资料并保存过程文件；最终报告由 Pi 写入 060_reports，也可明确保存。目录用途约定不提供敏感数据隔离。</p><div>{['/tools', '/skills', '/session', '/tree', '/compact', '/reload'].map(command => <button className="text-button" type="button" key={command} disabled={contextLocked || !current?.connected} onClick={() => { void persistDraft(active.id, activeTask.id, command).catch(() => {}); textarea.current?.focus(); }}>{command}</button>)}</div></details></>}
-          {view !== 'studio' && <TaskWorkModeCard
-            key={`work-mode-${activeKey}`}
-            projectId={active.id}
-            taskId={activeTask.id}
-            suggestion={activeTask.assignment ? taskPurpose[activeTask.assignment.type].deliverable : activeTask.name}
-            busy={contextLocked || capabilityUpdating}
-            archived={archived}
-            refreshToken={dispatchNonce}
-            onSummary={summary => setExternalSummaryByTask(previous => ({ ...previous, [activeKey!]: summary }))}
-            onAuthorize={() => setDispatchDrawerTask({ projectId: active.id, taskId: activeTask.id })}
-            onOpenWork={() => switchTaskPanel('external')}
-          />}
           {view !== 'studio' && <TaskAssignmentPanel key={activeKey} project={active} task={activeTask} busy={contextLocked || capabilityUpdating} onUpdated={task => updateTask(active.id, task.id, () => task)} onCreate={intent => showTaskDialog(active, document.activeElement as HTMLElement, intent)} />}
           {view !== 'studio' && <section ref={resultsPanel} tabIndex={-1} className="task-results" aria-label="结果与审查"><h2>结果与审查</h2><AutomaticActionLocalSwitch node="save" /><AutomaticActionLocalSwitch node="review" /><AutomaticActionLocalSwitch node="ir" /><AutomaticActionLocalSwitch node="case" /><AutomaticActionLocalSwitch node="assets" /><button type="button" className="text-button" onClick={() => openProjectPlan(active)}>项目需求与任务方案</button>
           <ReportCalculationReview projectId={active.id} taskId={activeTask.id} value={current?.snapshot?.capabilities?.reportCalculationReview} />
@@ -1253,6 +1247,37 @@ export function App() {
           <button type="button" className="text-button task-case-trigger" disabled={archived || busy} onClick={() => { setComparisonContexts(previous => ({ ...previous, [activeKey!]: { project: structuredClone(active), task: structuredClone(activeTask), personal: structuredClone(attachedPersonal) } })); setComparisonKey(activeKey); }}>准备增量验证</button>
           {!archived && <button type="button" className="text-button task-case-trigger" onClick={event => { event.currentTarget.focus({preventScroll:true}); showManagement({area:'gsa',stage:'adopt'},{kind:'task',projectId:active.id,taskId:activeTask.id}); }}>带着本任务去核对新增 Case</button>}
           </section>}
+        </div>
+        </div>
+        {view !== 'studio' && <aside className="task-workspace-rail" aria-label="工作方式与本任务保留">
+          <TaskWorkModeCard
+            key={`work-mode-${activeKey}`}
+            projectId={active.id}
+            taskId={activeTask.id}
+            suggestion={activeTask.assignment ? taskPurpose[activeTask.assignment.type].deliverable : activeTask.name}
+            busy={contextLocked || capabilityUpdating}
+            archived={archived}
+            refreshToken={dispatchNonce}
+            onSummary={summary => setExternalSummaryByTask(previous => ({ ...previous, [activeKey!]: summary }))}
+            onAuthorize={() => setDispatchDrawerTask({ projectId: active.id, taskId: activeTask.id })}
+            onOpenWork={() => switchTaskPanel('external')}
+          />
+          <TaskRetentionCard
+            taskName={activeTask.name}
+            hasDraft={Boolean(activeTask.draft.trim())}
+            sourceCase={currentTaskSourceCase}
+            onOpenReport={() => switchTaskPanel('report')}
+            onOpenDraft={() => { switchTaskPanel('chat'); requestAnimationFrame(() => textarea.current?.focus()); }}
+            onOpenCase={currentTaskSourceCase ? () => {
+              setCaseFocus(currentTaskSourceCase.caseId);
+              setCaseFocusSeq(seq => seq + 1);
+              setCaseIssueFocus(undefined);
+              setReportCaseReturn({ caseId: currentTaskSourceCase.caseId, projectId: active.id, taskId: activeTask.id });
+              lastWorkspace.current = 'cases';
+              setView('cases');
+            } : undefined}
+          />
+        </aside>}
         </div><footer className="workspace-footer">本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据</footer>
       </div>) : null;
   const sidebarWorkspaceLabel = sidebarEnterpriseName || '当前工作区';
@@ -1312,6 +1337,16 @@ export function App() {
           setTaskPanelByTask(previous => ({ ...previous, [key]: 'external' }));
           changeUI(key, old => ({ ...old, notice: `外派授权已确认（工作 ${result.work.workId.slice(0, 8)}…）；台账与取消入口见「外部协作」页。` }));
         }}
+      />}
+      {grantSnapshotWork && active && activeTask && grantSnapshotWork.projectId === active.id && grantSnapshotWork.taskId === activeTask.id && <ExternalGrantSnapshotDrawer
+        open
+        projectId={active.id}
+        taskId={activeTask.id}
+        taskName={activeTask.name}
+        workId={grantSnapshotWork.workId}
+        busy={capabilityUpdating || contextLocked}
+        onClose={() => setGrantSnapshotWork(undefined)}
+        onCancelled={() => { setGrantSnapshotWork(undefined); setDispatchNonce(value => value + 1); }}
       />}
       <HelpPage open={helpOpen} onBack={closeHelp} />
       <div hidden={helpOpen} className="workbench-content"><div className="workbench-view">

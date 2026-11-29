@@ -261,3 +261,31 @@
 - CNR-A4：经合并 main `418a8f8`（#156）后随 main 修复，不再阻断全量 check；原基线失败事实保留于上文，不追溯改写。
 - 连接存储竞态：经合并 main `418a8f8`（#157）官方修复，S2 派发侧的有界瞬态重试容错保留为兼容防御（不改变既有前台行为）；原范围外记录保留，不再建议另开返工项（已由 main 处理）。
 
+
+## 首审返工（2026-11-29，独立复核 FAIL 三阻断＋S1 应修）
+
+候选基线 `a7d055b`；复核报告 `/tmp/oc155-independent-review/report.md、matrix.md`。逐项先取真实失败再最小实现；证据 `evidence/implementation/{red,green}/rework-*.log`。
+
+### B2 只读授权快照抽屉（AB02 快照可回看）
+- 新增 `src/host/ui/ExternalGrantSnapshotDrawer.tsx`：冻结 Demo `viewAuth`（reading/28）形态——标题「本次必要授权」、副标「授权快照保留，可回看；不会因浏览而扩大」、只读 dl（原任务/目标/渠道/接单方式/执行者/仓库/只读资产含准确版本+hash 前缀/企业/期限/资源与费用（1 工作片段·24h·不触发不消耗 WorkBuddy 额度·费用未知不等于免费·较低已批准策略优先）/动作）、资产留驻 callout、底部 [取消外派并撤回访问]（沿原 amber 确认语义，仅未取消工作）＋[返回]；数据来自 deliveries 只读路由的持久 WorkGrant 视图，无任何表单控件。
+- `ExternalWorkPanel.tsx`：「查看本次授权」经新 prop `onOpenGrantSnapshot(workId)` 由 App 顶层挂载快照抽屉；无工作时的建议 CTA 仍打开可编辑新派单抽屉（语义不变）。App 增加 `grantSnapshotWork` 状态与快照内取消后的 `dispatchNonce` 刷新（面板新增可选 `refreshToken`）。
+- 兼容性说明：`onOpenGrantSnapshot` 为可选 prop，未接线调用方回退原 `onOpenDrawer`——生产 App 已接线，回看入口不再可达可编辑抽屉；既有 tests/external-dispatch-ui.test.ts 的旧断言（不在本次允许修改路径）依赖该回退，建议后续轮把该断言改为快照语义并移除回退。
+- RED：`red/rework-b2-b3-snapshot-rail.log`（8 项行为失败）；GREEN：`green/rework-b2-b3-snapshot-rail.log` 9/9（tests/external-grant-snapshot-ui.test.ts）。状态：PASS。
+
+### B3 工作方式卡移至 310px 右栏常驻＋本任务保留卡
+- `App.tsx` 任务视图改为冻结双栏：`.task-workspace-layout`（`grid-template-columns:minmax(0,1fr) 310px`，沿 Demo grid）＝主列 `.task-workspace-main`（原对话/工具列，`.task-workspace-tools` 其余面板与项目文件 inspector 不动）＋右栏 `<aside className="task-workspace-rail">` 顶部 `TaskWorkModeCard`、下方新组件 `TaskRetentionCard`（本任务保留：原报告→结论报告页签、业务草稿→真实草稿状态＋聚焦 composer、关联 Case→真实 sourceCase 返回链；未关联时不伪造链接）。
+- `external-dispatch.css`：新增布局块（含被包裹后需恢复的 `conversation-drawer.css:36`、`workspace-visual.css:148-162,184` 直接子选择器等价规则）；≤1023px 右栏堆叠到主列之下（不横溢）；studio 复用 chatContent 时走 `is-single` 单列。暗色沿既有令牌，无新色值。
+- 同视口对照：编码前主会话已完成冻结 Demo 浏览器阅读（reading/05/28/30＋receipt.md）；本返工后的产品侧 1440/1024/390 明暗对照截图按工程规范由主会话在 PR 门禁前执行（本代理完成构建与行为回归），未在本记录中声称视觉通过。状态：代码与布局合同 PASS，视觉对照待主会话执行。
+
+### B1 Case 行外派 inset UI 回归
+- 新增 `tests/daily-case-projects-external-inset.test.ts`（沿 delivery-ui esbuild+vm 模式）：仅 assignment.issue 命中本 Case 的行渲染 inset（状态/独立台账/不改待回应·轮次原文案）；他 Case、未绑定任务即便项目级台账含真实 work 也不渲染；issue 范围进一步收窄；空台账、仅取消台账、读失败均不渲染且不破坏表格。
+- 说明：inset 实现代码在候选 `a7d055b` 已存在，首轮直跑即通过（非实现缺陷 RED；首跑因测试辅助计数缺陷出现的失败不作为 RED 证据）；为证明测试可检出目标行为错误，做了变异哨兵——临时移除 `caseTasksInScope` 的 assignment.issue 匹配后 2 项失败（`red/rework-b1-inset-mutation-sentinel.log`），还原后 5/5 通过（`green/rework-b1-case-inset.log`）。状态：PASS（哨兵式 RED，如实标注）。
+
+### S1 authorize 在途守卫
+- `src/host/external-dispatch.ts` authorize：新增在途守卫——同任务存在未取消且无 accepted ReviewDecision 的 work 时拒绝 `external_work_active` 409（与 chooseInternal 一致，先于速率门）；accepted/cancelled 后允许再次外派（窗口内仍受默认 1work/24h 配额 429，窗口后成功）。既有 1work/24h 速率测试改为在 accepted 工作上验证配额语义。
+- RED：`red/rework-s1-authorize-inflight.log`（在途二次 authorize 实际 429 vs 期望 409）；GREEN：`green/rework-s1-authorize-inflight.log` 13/13。状态：PASS。
+
+### 本轮验证汇总
+- `npm run check:agent-sessions` PASS（`green/rework-check-agent-sessions.log`）；`npm run build` PASS（tsc＋frontend＋stamp，`green/rework-build.log`；构建在 TaskRetentionCard 的 caseTitle 可选类型修正后复跑通过）。
+- 定向回归：dispatch/delivery/snapshot/inset 5 套件 61/61（`green/rework-regression-dispatch-ui.log`）；case-daily/external 后端 10 套件 87/87（`green/rework-regression-case-external.log`）；全量 `npm test` 3899 测试 / 3788 PASS / 0 FAIL / 111 skipped，退出码 0（`green/rework-full-test.log`；全量运行含本轮全部源码状态，类型修正不影响运行时）。
+- 未验证/待执行：返工后的同视口 Demo/产品截图对照与真实产品入口实跑（主会话门禁职责）；SDK/依赖零改动（本轮未触碰）。

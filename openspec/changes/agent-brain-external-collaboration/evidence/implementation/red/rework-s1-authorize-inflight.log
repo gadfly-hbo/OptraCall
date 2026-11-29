@@ -1,0 +1,47 @@
+✔ authorize persists the grant snapshot and a revision-1 work without any external record (25.832625ms)
+✔ restricted profiles cannot authorize external work, but the internal path stays open (18.870417ms)
+✔ asset refs are granted only inside the original qualification intersection (20.013334ms)
+✔ missing explicit enterprise never falls back to a legacy default (9.093583ms)
+✔ resource policy snapshots honor lower approved policies and refuse anything above the default ceiling (27.8685ms)
+✖ authorize refuses a second dispatch while an earlier work of the same task is in flight (17.353791ms)
+✔ default 1work/24h rate holds until the window passes or the work is cancelled (116.378375ms)
+✔ grant validity must be explicitly confirmed in the future (11.741875ms)
+✔ chooseInternal records intent with zero external side effects (35.642209ms)
+✔ chooseInternal refuses a silent switch-back while external work is active; cancel unblocks (50.891333ms)
+✔ cancel preserves every fact, revokes the active claim and creates no external record (82.412709ms)
+✔ authorize input integrity: executors, repository identity, target executor and validation errors (12.469334ms)
+✔ summarize exposes separately recorded facts, never a merged success flag (72.00925ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 610.644541
+
+✖ failing tests:
+
+test at tests/external-dispatch.test.ts:142:1
+✖ authorize refuses a second dispatch while an earlier work of the same task is in flight (17.353791ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'external_policy_rate_limited'
+  - 'external_work_active'
+              ^
+  
+      at Object.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-dispatch.test.ts:21:10)
+      at expectedException (node:assert:553:17)
+      at expectsError (node:assert:678:21)
+      at strict.rejects (node:assert:744:3)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-dispatch.test.ts:146:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'external_policy_rate_limited',
+    expected: 'external_work_active',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

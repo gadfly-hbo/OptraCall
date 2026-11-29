@@ -76,11 +76,19 @@ export type ExternalWorkPanelProps = {
   archived?: boolean;
   panel: string;
   externalCount?: number;
+  /** Rework B2: bumped by the snapshot drawer's revoke so the ledger view refreshes from the Host receipt. */
+  refreshToken?: number;
   onSwitchPanel(panel: 'chat' | 'report' | 'external' | 'delivery' | 'assets'): void;
   onOpenDrawer(): void;
+  /**
+   * Rework B2: 查看本次授权 opens the read-only grant snapshot drawer (frozen Demo viewAuth).
+   * Optional for legacy mounts; the production App always wires it, so the editable
+   * new-dispatch drawer is never reachable from the review entry.
+   */
+  onOpenGrantSnapshot?(workId: string): void;
 };
 
-export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel, externalCount, onSwitchPanel, onOpenDrawer }: ExternalWorkPanelProps) {
+export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel, externalCount, refreshToken, onSwitchPanel, onOpenDrawer, onOpenGrantSnapshot }: ExternalWorkPanelProps) {
   const [view, setView] = useState<ExternalDispatchView>();
   const [error, setError] = useState('');
   const [actionError, setActionError] = useState('');
@@ -94,7 +102,7 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
       .then(value => { if (!controller.signal.aborted) { setView(value); setError(''); } })
       .catch(fault => { if (!controller.signal.aborted && (fault as Error).name !== 'AbortError') setError(externalDispatchErrorText(fault)); });
     return () => controller.abort();
-  }, [projectId, taskId, nonce]);
+  }, [projectId, taskId, nonce, refreshToken]);
   const refresh = () => setNonce(value => value + 1);
   const run = async (operation: () => Promise<unknown>) => {
     setBusy(true); setActionError('');
@@ -157,7 +165,7 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
                 <div className="ed-actions section-space">
                   <button type="button" className="text-button" onClick={() => onSwitchPanel('delivery')}>查看交付与验收</button>
                   <button type="button" className="text-button" onClick={() => onSwitchPanel('assets')}>查看资产取用</button>
-                  <button type="button" className="text-button" onClick={onOpenDrawer}>查看本次授权</button>
+                  <button type="button" className="text-button" onClick={() => onOpenGrantSnapshot ? onOpenGrantSnapshot(work.workId) : onOpenDrawer()}>查看本次授权</button>
                   {work.status === 'authorized' && !archived && (confirmCancel === work.workId
                     ? <span className="ed-cancel-confirm">
                         <span className="ed-callout amber" data-tone="amber">取消外派将撤回新的领取与资产访问资格，并记录外部停止请求；外部动作的实际停止状态以台账核定为准，不假称已停止。原任务不受影响。</span>

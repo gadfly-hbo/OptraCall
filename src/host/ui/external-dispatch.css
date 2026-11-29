@@ -147,8 +147,7 @@
 .ed-asset-choice.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .ed-asset-detail h3 { margin: 0 0 8px; font-size: 14px; }
 
-/* S6b：设置「外派与执行方式」分区 */
-.ed-settings { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; }
+/* S6b：设置「外派与执行方式」分区 */.ed-settings { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; }
 .ed-settings-intro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 14px; }
 .ed-settings-intro h3 { margin: 0; font-size: 15px; }
 .ed-settings-intro p { margin: 0; color: var(--muted); font-size: 12px; }
@@ -157,4 +156,31 @@
 @media (max-width: 620px) {
   .ed-settings-grid { grid-template-columns: minmax(0, 1fr); }
   .ed-table-wrap table { min-width: 460px; }
+}
+
+/* 首审返工 B2：只读授权快照抽屉（冻结 Demo viewAuth）。沿 ed-drawer 形态，只读 dl，无表单控件。 */
+.ed-snapshot-drawer .ed-auth-preview dl div { grid-template-columns: 96px minmax(0, 1fr); }
+.ed-snapshot-drawer .ed-drawer-foot .primary-button { margin-left: auto; }
+
+/* 首审返工 B3：任务页冻结双栏布局（Demo grid: minmax(0,1fr) 310px，右栏顶部工作方式卡）。
+   studio 复用同一 chatContent，无右栏时保持单列。 */
+.task-workspace-layout { display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0; flex: 1 0 auto; }
+.analysis-chat-page .task-workspace-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 20px; align-items: start; padding: 0 var(--task-gutter); }
+.analysis-chat-page .task-workspace-layout.is-single { grid-template-columns: minmax(0, 1fr); }
+.task-workspace-main { display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0; }
+.task-workspace-rail { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.task-workspace-rail .task-work-mode-card { margin: 0; }
+.task-retention-card .ed-list-row { align-items: center; }
+.task-retention-card .ed-list-row > div { min-width: 0; }
+/* 主列内恢复原直接子选择器规则（conversation-drawer.css:36 / workspace-visual.css:148-162,184） */
+.task-workspace-main > .workspace-conversation-task { flex: 1 0 auto; }
+.task-workspace-main > header.task-workflow { width: 100%; margin: 0; padding: 14px var(--task-gutter) 10px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.task-workspace-main > header.task-workflow > * { max-width: var(--task-column); margin-inline: auto; }
+.task-workspace-main > div.task-workflow { margin-top: 4px; width: min(var(--task-column), calc(100% - 2 * var(--task-gutter))); }
+@media (max-width: 1023px) {
+  .analysis-chat-page .task-workspace-layout { grid-template-columns: minmax(0, 1fr); }
+  .task-workspace-rail { width: min(var(--task-column), calc(100% - 2 * var(--task-gutter))); }
+}
+@media (max-width: 760px) {
+  .analysis-chat-page .task-workspace-layout { padding: 0; }
 }

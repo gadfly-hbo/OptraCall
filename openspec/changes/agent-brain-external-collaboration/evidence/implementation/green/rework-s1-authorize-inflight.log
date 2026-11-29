@@ -1,0 +1,21 @@
+✔ authorize persists the grant snapshot and a revision-1 work without any external record (28.917417ms)
+✔ restricted profiles cannot authorize external work, but the internal path stays open (18.904458ms)
+✔ asset refs are granted only inside the original qualification intersection (18.891167ms)
+✔ missing explicit enterprise never falls back to a legacy default (9.301292ms)
+✔ resource policy snapshots honor lower approved policies and refuse anything above the default ceiling (29.678083ms)
+✔ authorize refuses a second dispatch while an earlier work of the same task is in flight (133.9185ms)
+✔ default 1work/24h rate holds until the window passes or the work is cancelled (114.304ms)
+✔ grant validity must be explicitly confirmed in the future (11.377125ms)
+✔ chooseInternal records intent with zero external side effects (36.947166ms)
+✔ chooseInternal refuses a silent switch-back while external work is active; cancel unblocks (59.08025ms)
+✔ cancel preserves every fact, revokes the active claim and creates no external record (92.890917ms)
+✔ authorize input integrity: executors, repository identity, target executor and validation errors (11.426291ms)
+✔ summarize exposes separately recorded facts, never a merged success flag (93.211334ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 789.087125
