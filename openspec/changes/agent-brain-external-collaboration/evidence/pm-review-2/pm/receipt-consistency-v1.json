@@ -1,0 +1,73 @@
+{
+  "candidate": "2f6907bd0becb7d72ad52187259f051c2e1875a3",
+  "scope": "actual store API, synthetic valid same-owner context, no HTTP/network",
+  "first": {
+    "delivery": {
+      "deliveryId": "85b12223-abc8-41f3-8fe7-50d18ea53b9e",
+      "workId": "w",
+      "revision": 1,
+      "claimId": "d016bbcb-95ad-4c24-977d-97243b920f5e",
+      "idempotencyKey": "stable-request",
+      "manifestHash": "067103397a16022f544237fb1d781b3de6d8f23c87f2e9718d04de519d4e140e",
+      "preservation": "pending",
+      "assetsUsed": [],
+      "facts": {
+        "done": [
+          "revision-one-result"
+        ],
+        "notDone": [],
+        "failed": [],
+        "unknown": []
+      },
+      "late": false,
+      "createdAt": "2026-11-29T12:00:00.000Z"
+    },
+    "idempotent": false
+  },
+  "changedFacts": {
+    "delivery": {
+      "deliveryId": "85b12223-abc8-41f3-8fe7-50d18ea53b9e",
+      "workId": "w",
+      "revision": 1,
+      "claimId": "d016bbcb-95ad-4c24-977d-97243b920f5e",
+      "idempotencyKey": "stable-request",
+      "manifestHash": "067103397a16022f544237fb1d781b3de6d8f23c87f2e9718d04de519d4e140e",
+      "preservation": "pending",
+      "assetsUsed": [],
+      "facts": {
+        "done": [
+          "revision-one-result"
+        ],
+        "notDone": [],
+        "failed": [],
+        "unknown": []
+      },
+      "late": false,
+      "createdAt": "2026-11-29T12:00:00.000Z"
+    },
+    "idempotent": true
+  },
+  "newRevision": {
+    "delivery": {
+      "deliveryId": "85b12223-abc8-41f3-8fe7-50d18ea53b9e",
+      "workId": "w",
+      "revision": 1,
+      "claimId": "d016bbcb-95ad-4c24-977d-97243b920f5e",
+      "idempotencyKey": "stable-request",
+      "manifestHash": "067103397a16022f544237fb1d781b3de6d8f23c87f2e9718d04de519d4e140e",
+      "preservation": "pending",
+      "assetsUsed": [],
+      "facts": {
+        "done": [
+          "revision-one-result"
+        ],
+        "notDone": [],
+        "failed": [],
+        "unknown": []
+      },
+      "late": false,
+      "createdAt": "2026-11-29T12:00:00.000Z"
+    },
+    "idempotent": true
+  }
+}

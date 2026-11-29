@@ -1,0 +1,11 @@
+import {build} from '/workspace/OptraCall-review-155-r2/node_modules/esbuild/lib/main.js';
+import fs from 'node:fs/promises'; import path from 'node:path'; import {execFileSync} from 'node:child_process'; import {createHash} from 'node:crypto';
+const src='/workspace/OptraCall-review-155-r2',out='/workspace/OptraCall/.local/issue155-review-2/ui/dist';
+const app='src/host/ui/main.tsx',icon='src/host/ui/favicon.svg';
+const result=await build({absWorkingDir:src,entryPoints:{'assets/main':app,'assets/favicon':icon},outdir:out,entryNames:'[dir]/[name]-[hash]',assetNames:'assets/[name]-[hash]',loader:{'.svg':'copy','.png':'file','.jpg':'file','.webp':'file','.woff2':'file'},bundle:true,format:'esm',jsx:'automatic',jsxDev:false,target:'es2022',define:{'process.env.NODE_ENV':'"production"'},minify:true,write:false,logLevel:'warning',metafile:true});
+const outputs=Object.entries(result.metafile.outputs),[script,{cssBundle}]=outputs.find(([,x])=>x.entryPoint===app),[favicon]=outputs.find(([,x])=>x.entryPoint===icon),url=f=>'/'+path.relative(out,path.resolve(src,f)).split(path.sep).join('/');
+const html=(await fs.readFile(src+'/index.html','utf8')).replace('/'+app,url(script)).replace('/'+icon,url(favicon)).replace('</head>',`<link rel="stylesheet" href="${url(cssBundle)}" />\n</head>`);
+await fs.mkdir(out+'/assets',{recursive:true}); for(const f of result.outputFiles) await fs.writeFile(f.path,f.contents); await fs.writeFile(out+'/index.html',html);
+const files=[];async function collect(dir=''){for(const f of await fs.readdir(path.join(out,dir),{withFileTypes:true})){const p=path.posix.join(dir,f.name);if(f.isDirectory()) await collect(p);else if(f.name!=='optracall-build.json'){const b=await fs.readFile(path.join(out,p));files.push({path:p,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')});}}}await collect();
+const git=(...a)=>execFileSync('git',a,{cwd:src,encoding:'utf8'}).trim(),pkg=JSON.parse(await fs.readFile(src+'/package.json','utf8'));
+await fs.writeFile(out+'/optracall-build.json',JSON.stringify({schema:1,version:pkg.version,commit:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}'),builtAt:new Date().toISOString(),dirty:false,files},null,2));console.log('isolated build ready',out);

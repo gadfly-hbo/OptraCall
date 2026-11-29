@@ -1,0 +1,7 @@
+# Preserve the browser's raw DOM bytes, including its blank line indentation.
+product-1024-dark-task.html whitespace=-blank-at-eol
+product-1024-light-task.html whitespace=-blank-at-eol
+product-1440-dark-task.html whitespace=-blank-at-eol
+product-1440-light-task.html whitespace=-blank-at-eol
+product-390-dark-task.html whitespace=-blank-at-eol
+product-390-light-task.html whitespace=-blank-at-eol

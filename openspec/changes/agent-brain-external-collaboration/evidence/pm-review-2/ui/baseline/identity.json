@@ -1,0 +1,32 @@
+[
+  {
+    "path": "openspec/changes/agent-brain-external-collaboration/spec.md",
+    "commit": "2f6013fd759ebac5b37999c82817e3461a245107",
+    "sha256": "56522ef4db656ed047864cd9cc897fec0544bb627dd5fcf8bf26af82a27d9375",
+    "bytes": 37308
+  },
+  {
+    "path": "openspec/changes/agent-brain-external-collaboration/tasks.md",
+    "commit": "2f6013fd759ebac5b37999c82817e3461a245107",
+    "sha256": "fe12198ab553abc388b74dc3dc94818d09b358b2e27bde527b0b9fed45fbd9bd",
+    "bytes": 3221
+  },
+  {
+    "path": "openspec/changes/agent-brain-external-collaboration/ui-demo.html",
+    "commit": "2f6013fd759ebac5b37999c82817e3461a245107",
+    "sha256": "9a5626d5efe69f2d5a4c22ee234919a4abd07e4c190a0fb996a9449cd062fcb4",
+    "bytes": 157525
+  },
+  {
+    "path": "openspec/changes/agent-brain-external-collaboration/ui-mapping.md",
+    "commit": "2f6013fd759ebac5b37999c82817e3461a245107",
+    "sha256": "e81ca5e6874bd7dbfc791cfb2c582652c43672d5ea5ec61a4c13256e5e665e2e",
+    "bytes": 2246
+  },
+  {
+    "path": "openspec/changes/agent-brain-external-collaboration/demo-guide.md",
+    "commit": "2f6013fd759ebac5b37999c82817e3461a245107",
+    "sha256": "be419719f80c0e62d122cca7cb13daf957c252da41cb6622cd3528c5bf4daedd",
+    "bytes": 2297
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "url": "http://127.0.0.1:4187/api/projects/89baabcb-e4c3-4df1-869e-41c8165d905f/tasks/d2fe7999-b869-49a2-9c60-633918abdc72/external-dispatch/authorize",
+    "method": "POST",
+    "body": "{\"goal\":\"只核对第一份准则，保留跨店身份UNKNOWN；不改生产、不联系会员\",\"scope\":\"四店资料一致性核查\",\"forbidden\":\"\",\"allowedExecutors\":[\"generic-agent\"],\"repository\":{\"stableId\":\"synthetic-review/private-work\",\"visibility\":\"private\"},\"assetRefs\":[{\"authority\":\"enterprise\",\"id\":\"e3c98b28-7141-472c-acc7-2661e222ffa1\",\"version\":\"9e937f7c-3d71-42cc-85e5-21049e7557c9\",\"hash\":\"799dfeabaa60c69d5fe01ba465ee5f2a3ab89cb5945bba74539905b54fba8897\"}],\"enterprise\":\"89dbda97-c244-435c-bc8c-73603b46079b\",\"validUntil\":\"2026-11-30T08:38:21.823Z\",\"summary\":\"四店资料一致性核查\",\"deliveryCriteria\":\"按业务目标与范围核对交付；如实报告已做/未做/失败/未知事项与实际使用的资产引用；不代外部宣称完成。\",\"autoResumeAllowed\":true,\"mode\":\"github\"}"
+  }
+]

@@ -1,0 +1,495 @@
+{
+  "internal": [
+    {
+      "type": "requirement",
+      "draft": "明确四店资料核查需求原有草稿，不应被外派覆盖"
+    },
+    {
+      "type": "analysis",
+      "draft": "四店资料一致性核查原有草稿，不应被外派覆盖"
+    },
+    {
+      "type": "plan",
+      "draft": "字段治理计划原有草稿，不应被外派覆盖"
+    },
+    {
+      "type": "decision",
+      "draft": "资料治理方案取舍原有草稿，不应被外派覆盖"
+    },
+    {
+      "type": "do",
+      "draft": "核查执行记录原有草稿，不应被外派覆盖"
+    },
+    {
+      "type": "teach",
+      "draft": "试行反馈复盘原有草稿，不应被外派覆盖"
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "layout": {
+        "sidebar": {
+          "x": 0,
+          "y": 0,
+          "width": 180,
+          "height": 1000,
+          "grid": "none"
+        },
+        "head": {
+          "x": 222,
+          "y": 73.140625,
+          "width": 820,
+          "height": 91.4375,
+          "grid": "none"
+        },
+        "banner": {
+          "x": 222,
+          "y": 174.578125,
+          "width": 820,
+          "height": 73.84375,
+          "grid": "none"
+        },
+        "tabs": {
+          "x": 222,
+          "y": 260.421875,
+          "width": 820,
+          "height": 43.140625,
+          "grid": "none"
+        },
+        "grid": {
+          "x": 180,
+          "y": 317.5625,
+          "width": 904,
+          "height": 1152.984375,
+          "grid": "526px 310px"
+        },
+        "rail": {
+          "x": 750,
+          "y": 317.5625,
+          "width": 310,
+          "height": 736,
+          "grid": "310px"
+        },
+        "pageWidth": 1440,
+        "viewport": 1440
+      },
+      "openFocus": {
+        "tag": "TEXTAREA",
+        "id": "ed-goal",
+        "text": "",
+        "inDialog": true
+      },
+      "shiftFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "×",
+        "inDialog": true
+      },
+      "tabFocus": {
+        "tag": "TEXTAREA",
+        "id": "ed-goal",
+        "text": "",
+        "inDialog": true
+      },
+      "inert": 7,
+      "drawerWidth": 540,
+      "mode": "github",
+      "wbDisabled": true,
+      "candidateCount": 0,
+      "escapeFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "通过 GitHub 外派",
+        "inDialog": false
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "layout": {
+        "sidebar": {
+          "x": 0,
+          "y": 0,
+          "width": 180,
+          "height": 1000,
+          "grid": "none"
+        },
+        "head": {
+          "x": 222,
+          "y": 73.140625,
+          "width": 820,
+          "height": 91.4375,
+          "grid": "none"
+        },
+        "banner": {
+          "x": 222,
+          "y": 174.578125,
+          "width": 820,
+          "height": 73.84375,
+          "grid": "none"
+        },
+        "tabs": {
+          "x": 222,
+          "y": 260.421875,
+          "width": 820,
+          "height": 43.140625,
+          "grid": "none"
+        },
+        "grid": {
+          "x": 180,
+          "y": 317.5625,
+          "width": 904,
+          "height": 1152.984375,
+          "grid": "526px 310px"
+        },
+        "rail": {
+          "x": 750,
+          "y": 317.5625,
+          "width": 310,
+          "height": 736,
+          "grid": "310px"
+        },
+        "pageWidth": 1440,
+        "viewport": 1440
+      },
+      "openFocus": {
+        "tag": "TEXTAREA",
+        "id": "ed-goal",
+        "text": "",
+        "inDialog": true
+      },
+      "shiftFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "×",
+        "inDialog": true
+      },
+      "tabFocus": {
+        "tag": "TEXTAREA",
+        "id": "ed-goal",
+        "text": "",
+        "inDialog": true
+      },
+      "inert": 7,
+      "drawerWidth": 540,
+      "mode": "github",
+      "wbDisabled": true,
+      "candidateCount": 0,
+      "escapeFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "通过 GitHub 外派",
+        "inDialog": false
+      }
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "layout": {
+        "sidebar": {
+          "x": 0,
+          "y": 0,
+          "width": 180,
+          "height": 1000,
+          "grid": "none"
+        },
+        "head": {
+          "x": 204,
+          "y": 73.140625,
+          "width": 796,
+          "height": 91.4375,
+          "grid": "none"
+        },
+        "banner": {
+          "x": 204,
+          "y": 174.578125,
+          "width": 796,
+          "height": 73.84375,
+          "grid": "none"
+        },
+        "tabs": {
+          "x": 204,
+          "y": 260.421875,
+          "width": 796,
+          "height": 43.140625,
+          "grid": "none"
+        },
+        "grid": {
+          "x": 180,
+          "y": 317.5625,
+          "width": 844,
+          "height": 1186.3125,
+          "grid": "466px 310px"
+        },
+        "rail": {
+          "x": 690,
+          "y": 317.5625,
+          "width": 310,
+          "height": 736,
+          "grid": "310px"
+        },
+        "pageWidth": 1024,
+        "viewport": 1024
+      },
+      "openFocus": {
+        "tag": "TEXTAREA",
+        "id": "ed-goal",
+        "text": "",
+        "inDialog": true
+      },
+      "shiftFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "×",
+        "inDialog": true
+      },
+      "tabFocus": {
+        "tag": "TEXTAREA",
+        "id": "ed-goal",
+        "text": "",
+        "inDialog": true
+      },
+      "inert": 7,
+      "drawerWidth": 540,
+      "mode": "github",
+      "wbDisabled": true,
+      "candidateCount": 0,
+      "escapeFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "通过 GitHub 外派",
+        "inDialog": false
+      }
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "layout": {
+        "sidebar": {
+          "x": 0,
+          "y": 0,
+          "width": 180,
+          "height": 1000,
+          "grid": "none"
+        },
+        "head": {
+          "x": 204,
+          "y": 73.140625,
+          "width": 796,
+          "height": 91.4375,
+          "grid": "none"
+        },
+        "banner": {
+          "x": 204,
+          "y": 174.578125,
+          "width": 796,
+          "height": 73.84375,
+          "grid": "none"
+        },
+        "tabs": {
+          "x": 204,
+          "y": 260.421875,
+          "width": 796,
+          "height": 43.140625,
+          "grid": "none"
+        },
+        "grid": {
+          "x": 180,
+          "y": 317.5625,
+          "width": 844,
+          "height": 1186.3125,
+          "grid": "466px 310px"
+        },
+        "rail": {
+          "x": 690,
+          "y": 317.5625,
+          "width": 310,
+          "height": 736,
+          "grid": "310px"
+        },
+        "pageWidth": 1024,
+        "viewport": 1024
+      },
+      "openFocus": {
+        "tag": "TEXTAREA",
+        "id": "ed-goal",
+        "text": "",
+        "inDialog": true
+      },
+      "shiftFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "×",
+        "inDialog": true
+      },
+      "tabFocus": {
+        "tag": "TEXTAREA",
+        "id": "ed-goal",
+        "text": "",
+        "inDialog": true
+      },
+      "inert": 7,
+      "drawerWidth": 540,
+      "mode": "github",
+      "wbDisabled": true,
+      "candidateCount": 0,
+      "escapeFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "通过 GitHub 外派",
+        "inDialog": false
+      }
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "layout": {
+        "sidebar": null,
+        "head": {
+          "x": 14,
+          "y": 66,
+          "width": 362,
+          "height": 156.96875,
+          "grid": "none"
+        },
+        "banner": {
+          "x": 14,
+          "y": 232.96875,
+          "width": 362,
+          "height": 96.640625,
+          "grid": "none"
+        },
+        "tabs": {
+          "x": 14,
+          "y": 341.609375,
+          "width": 362,
+          "height": 41.59375,
+          "grid": "none"
+        },
+        "grid": {
+          "x": 0,
+          "y": 397.203125,
+          "width": 390,
+          "height": 2005.640625,
+          "grid": "390px"
+        },
+        "rail": {
+          "x": 0,
+          "y": 1711.03125,
+          "width": 362,
+          "height": 691.8125,
+          "grid": "362px"
+        },
+        "pageWidth": 390,
+        "viewport": 390
+      },
+      "openFocus": {
+        "tag": "TEXTAREA",
+        "id": "ed-goal",
+        "text": "",
+        "inDialog": true
+      },
+      "shiftFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "×",
+        "inDialog": true
+      },
+      "tabFocus": {
+        "tag": "TEXTAREA",
+        "id": "ed-goal",
+        "text": "",
+        "inDialog": true
+      },
+      "inert": 5,
+      "drawerWidth": 390,
+      "mode": "github",
+      "wbDisabled": true,
+      "candidateCount": 0,
+      "escapeFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "通过 GitHub 外派",
+        "inDialog": false
+      }
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "layout": {
+        "sidebar": null,
+        "head": {
+          "x": 14,
+          "y": 66,
+          "width": 362,
+          "height": 156.96875,
+          "grid": "none"
+        },
+        "banner": {
+          "x": 14,
+          "y": 232.96875,
+          "width": 362,
+          "height": 96.640625,
+          "grid": "none"
+        },
+        "tabs": {
+          "x": 14,
+          "y": 341.609375,
+          "width": 362,
+          "height": 41.59375,
+          "grid": "none"
+        },
+        "grid": {
+          "x": 0,
+          "y": 397.203125,
+          "width": 390,
+          "height": 2005.640625,
+          "grid": "390px"
+        },
+        "rail": {
+          "x": 0,
+          "y": 1711.03125,
+          "width": 362,
+          "height": 691.8125,
+          "grid": "362px"
+        },
+        "pageWidth": 390,
+        "viewport": 390
+      },
+      "openFocus": {
+        "tag": "TEXTAREA",
+        "id": "ed-goal",
+        "text": "",
+        "inDialog": true
+      },
+      "shiftFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "×",
+        "inDialog": true
+      },
+      "tabFocus": {
+        "tag": "TEXTAREA",
+        "id": "ed-goal",
+        "text": "",
+        "inDialog": true
+      },
+      "inert": 5,
+      "drawerWidth": 390,
+      "mode": "github",
+      "wbDisabled": true,
+      "candidateCount": 0,
+      "escapeFocus": {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "通过 GitHub 外派",
+        "inDialog": false
+      }
+    }
+  ],
+  "draftInitial": "四店资料一致性核查原有草稿，不应被外派覆盖",
+  "draftReturned": "二审跨页草稿：保留UNKNOWN不自动发布",
+  "settingsText": "外派与执行方式\n\n核心路径就绪后，获准通用 Agent 可在授权内认领外派工作；可选适配未验证时保持禁用。核心未配置不阻断内部任务。\n\n基础路径 · GitHub Issue＋资产工作 MCP\n核心路径未配置\n\n获准通用 Agent 自主领取；不需要可选适配的账号、在线助手或其 Connector。\n\nGitHub\n未配置（未配置） 未配置\n资产与工作 MCP\n未挂载（protected_mcp_endpoint_not_mounted） 待接入\n资源\n默认策略 1 work / 24 小时；较低已批准策略优先，超过默认需另行确认 默认生效\n通用联合测试\n未验证（executor_closed_loop_not_exercised） 未验证\n\n真实产品需要自己的 GitHub 连接、受保护 MCP 入口与认证接单者。未配置这些外派条件，不阻断内部任务。\n\n可选适配 · WorkBuddy 在线本机助手\n未验证，禁用\n\n不作为纯 GitHub 外派的前提。只在用户选用且该具体配置的真实联合测试通过后，才允许尝试远程触发；单项通过不足以启用。\n\nAPI/在线\n未验证 未验证\nWorkBuddy Connector\n未验证 未验证\n联合测试\n未验证，不允许启用 未验证 · 禁用\n触发额度\n每份授权最多 3 次 API 触发（含修订）；submitted/UNKNOWN 占额，不跨轮次或修订重置\n\n未验证状态由 Host 合同强制：任何触发请求都会被拒绝，纯 GitHub 路径不受影响、不消耗其额度。可跨机器调用，但目标助手须已授权在线且能访问受保护资产 MCP；不承诺唤醒睡眠电脑、启动退出应用或精确选定同账号多台设备。"
+}

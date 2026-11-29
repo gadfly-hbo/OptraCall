@@ -1,0 +1,73 @@
+{
+  "candidates": {
+    "projectId": "89baabcb-e4c3-4df1-869e-41c8165d905f",
+    "taskId": "d2fe7999-b869-49a2-9c60-633918abdc72",
+    "candidates": [
+      {
+        "authority": "enterprise",
+        "id": "e3c98b28-7141-472c-acc7-2661e222ffa1",
+        "version": "9e937f7c-3d71-42cc-85e5-21049e7557c9",
+        "hash": "799dfeabaa60c69d5fe01ba465ee5f2a3ab89cb5945bba74539905b54fba8897",
+        "title": "合成会员定义准则",
+        "scope": "enterprise · 企业 89dbda97-c244-435c-bc8c-73603b46079b · 当前资格目录精确版本"
+      },
+      {
+        "authority": "enterprise",
+        "id": "abe85681-55fe-4ce1-9074-005a5034d67e",
+        "version": "43b7dccf-23f0-46db-b604-aaa0b01c366d",
+        "hash": "799dfeabaa60c69d5fe01ba465ee5f2a3ab89cb5945bba74539905b54fba8897",
+        "title": "合成字段映射说明",
+        "scope": "enterprise · 企业 89dbda97-c244-435c-bc8c-73603b46079b · 当前资格目录精确版本"
+      }
+    ]
+  },
+  "nativeCandidates": [
+    "合成会员定义准则（e3c98b28-7141-472c-acc7-2661e222ffa1 9e937f7c-3d71-42cc-85e5-21049e7557c9）enterprise · 企业 89dbda97-c244-435c-bc8c-73603b46079b · 当前资格目录精确版本只读 · 精确版本 799dfeab",
+    "合成字段映射说明（abe85681-55fe-4ce1-9074-005a5034d67e 43b7dccf-23f0-46db-b604-aaa0b01c366d）enterprise · 企业 89dbda97-c244-435c-bc8c-73603b46079b · 当前资格目录精确版本只读 · 精确版本 799dfeab"
+  ],
+  "enterpriseDefault": "",
+  "assetDefaults": [
+    true,
+    true
+  ],
+  "authorizeMutations": [
+    {
+      "url": "http://127.0.0.1:4187/api/projects/89baabcb-e4c3-4df1-869e-41c8165d905f/tasks/d2fe7999-b869-49a2-9c60-633918abdc72/external-dispatch/authorize",
+      "method": "POST",
+      "body": "{\"goal\":\"只核对第一份准则，保留跨店身份UNKNOWN；不改生产、不联系会员\",\"scope\":\"四店资料一致性核查\",\"forbidden\":\"\",\"allowedExecutors\":[\"generic-agent\"],\"repository\":{\"stableId\":\"synthetic-review/private-work\",\"visibility\":\"private\"},\"assetRefs\":[{\"authority\":\"enterprise\",\"id\":\"e3c98b28-7141-472c-acc7-2661e222ffa1\",\"version\":\"9e937f7c-3d71-42cc-85e5-21049e7557c9\",\"hash\":\"799dfeabaa60c69d5fe01ba465ee5f2a3ab89cb5945bba74539905b54fba8897\"}],\"enterprise\":\"89dbda97-c244-435c-bc8c-73603b46079b\",\"validUntil\":\"2026-11-30T08:38:21.823Z\",\"summary\":\"四店资料一致性核查\",\"deliveryCriteria\":\"按业务目标与范围核对交付；如实报告已做/未做/失败/未知事项与实际使用的资产引用；不代外部宣称完成。\",\"autoResumeAllowed\":true,\"mode\":\"github\"}"
+    }
+  ],
+  "afterAuthorize": {
+    "summary": {
+      "projectId": "89baabcb-e4c3-4df1-869e-41c8165d905f",
+      "taskId": "d2fe7999-b869-49a2-9c60-633918abdc72",
+      "internalChoice": "2026-11-29T08:36:32.789Z",
+      "works": [
+        {
+          "workId": "2d7d492f-693b-444d-a4f9-25a02c79eec7",
+          "revision": 1,
+          "status": "authorized",
+          "summary": "四店资料一致性核查",
+          "grantId": "75ab0ed7-27b9-4c10-bc82-e0a184ec3b0f",
+          "grantVersion": 1,
+          "createdAt": "2026-11-29T08:38:21.850Z",
+          "publications": [],
+          "claim": null,
+          "deliveryCount": 0,
+          "reviewCount": 0,
+          "latestReview": null
+        }
+      ]
+    },
+    "pause": null
+  },
+  "workTabs": [],
+  "snapshotText": "本次必要授权\n\n授权快照保留，可回看；不会因浏览而扩大\n\n×\n已确认的确切授权\n原任务\n四店资料一致性核查 · 四店资料一致性核查\n目标\n只核对第一份准则，保留跨店身份UNKNOWN；不改生产、不联系会员\n渠道\nGitHub Issue\n接单方式\n通用 Agent 自主领取；不依赖 WorkBuddy\n执行者\ngeneric-agent\n仓库\nsynthetic-review/private-work · private\n只读资产\ne3c98b28-7141-472c-acc7-2661e222ffa1 9e937f7c-3d71-42cc-85e5-21049e7557c9（hash 799dfeab）\n企业范围\n89dbda97-c244-435c-bc8c-73603b46079b\n期限\n24 小时或工作结束，以先到为准\n资源与费用\n1 个工作片段；上限 24h；不触发 WorkBuddy、不申请也不消耗其额度；费用未知，不等于免费。较低已批准策略优先。\n动作\n按业务目标与范围核对交付；如实报告已做/未做/失败/未知事项与实际使用的资产引用；不代外部宣称完成。；不改生产、不扩大范围、不发布正式资产。\n资产留在实际 OptraCall 运行实例，执行者必须通过受保护入口、在本任务与有效期限内读取所选准确版本。增权或扩额须另行确认，本快照只回看不变更。\n取消外派并撤回访问\n返回",
+  "snapshotEditable": 0,
+  "syntheticJointReceipt": {
+    "configId": "df468b65-570a-46c7-ba2f-0c038d5407ec",
+    "evidence": "SYNTHETIC_UI_GATE_ONLY_NOT_E08"
+  },
+  "wbEnabled": false,
+  "error": "TimeoutError: locator.selectOption: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#ed-mode')\u001b[22m\n\u001b[2m    - locator resolved to <select id=\"ed-mode\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - option being selected is not enabled\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - option being selected is not enabled\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    14 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - option being selected is not enabled\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+}

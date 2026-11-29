@@ -1,0 +1,17 @@
+{
+  "scope": "synthetic loopback independent run only; excludes auth stores, private keys and configuration secrets",
+  "files": [
+    {
+      "source": "/workspace/OptraCall/.local/issue155-review-2/runtime/chain-1795941453674/host/projects/0c86f08a-fe03-4a34-82af-20d16fa038d6/tasks/b45db395-85c3-4184-b67c-4aeeb97bd15a/sessions/2026-11-29T08-37-35-784Z_01a22673-d7a8-75b9-b427-eb6831c694af.jsonl",
+      "saved": "runtime/native-receipts/original-session.jsonl",
+      "bytes": 165833,
+      "sha256": "fce3f062801b5daa68a9fa3e791f2c792a8b9213438b2f2ee2ca7c0040b93ea5"
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-review-2/runtime/chain-1795941453674/host/external-delivery/d/f81c0303-cc39-421a-ad1e-6c8aa2c7c5dd/synthetic-large-report.md",
+      "saved": "runtime/native-receipts/synthetic-large-report.md",
+      "bytes": 680030,
+      "sha256": "faa580ec7654358b0d668a428867a6ab79410b9c65305b69bc8b3749cf090790"
+    }
+  ]
+}
