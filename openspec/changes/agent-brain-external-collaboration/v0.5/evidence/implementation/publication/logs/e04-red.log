@@ -1,0 +1,418 @@
+✖ E04: work-read exposes the frozen publicationTemplate for v2 works and nothing for legacy works (53.552208ms)
+✖ E04: an oversized template is readable in exact chunks through workId + templateOffset (40.496584ms)
+✖ E04: port publish only accepts the byte-identical template; smuggled bodies stay zero-transport (33.009625ms)
+✖ E04: a v2 needs-supplement review appends the rendered revision template along the same Issue (29.287167ms)
+✔ E04: legacy needs-supplement keeps the original append text and legacy publish stays free-form (195.556791ms)
+✖ E04 e2e: the real Pi original Agent reads the frozen template and publishes exactly one Issue through the original connector (87.353375ms)
+✖ E04 e2e: a needs-supplement review appends the revision template along the same Issue through the connector (75.441666ms)
+✖ E04: a v2 publish accepts only the byte-identical frozen template and dispatches exactly once (73.30875ms)
+✖ E04: a smuggled v2 body (extra source / localhost MCP / internal path) is a disclosure conflict with zero transport and zero reservation (54.756708ms)
+✖ E04: an oversized v2 template is refused before publication, and a v2 issue-comment without a supplement review has no template (121.272334ms)
+✖ E04: a needs-supplement promotion publishes the revision template along the same Issue and keeps old facts (52.56925ms)
+✖ E04: a lost v2 response stays UNKNOWN, is never blindly re-sent and only a read-only probe settles it (33.355542ms)
+✔ E04: legacy works without a protocol keep the original free-form body contract (79.399708ms)
+✖ E04: the rendered issue body is deterministic and carries the readable authorization, exact disclosures and the claim rules (1.211333ms)
+✖ E04: the body embeds exactly one register machine block with the full publisher registration and it round-trips (0.097875ms)
+✖ E04: the rendered body never carries localhost MCP entries, internal library addresses, full directories or unconfirmed content (0.067792ms)
+✖ E04: several confirmed disclosures each appear verbatim with their own source and hash (0.078708ms)
+✖ E04: a disclosure containing markdown fences renders safely and stays a single parseable register block (0.066791ms)
+✖ E04: an oversized rendered body is refused before any authorization snapshot can be published (0.604583ms)
+✖ E04: only v2 grants render; a legacy grant or mismatched work/grant pairing is refused (0.089709ms)
+✖ E04: the revision body follows the same work/Issue, quotes the old delivery and never widens the authorization (0.080458ms)
+✖ E04: register is publisher-only — the comment parser still rejects it and keeps every executor rule unchanged (0.062709ms)
+✖ E04: the register parser is strict — one block, exact action, bounded fields and recomputed disclosure hashes (0.107583ms)
+✖ E04: issue_read get/get_comments reach the connector with the official arguments and never journal a foreground call (63.01775ms)
+✖ E04: page/perPage hard bounds are enforced before any call (46.16875ms)
+✖ E04: get_file_contents only accepts a full 40-hex commit ref and a safe bounded path (44.0705ms)
+✖ E04: repository scope, service, tool kind and read permission are checked against the binding (32.284125ms)
+✖ E04: cancellation fails closed before and during the call (27.308583ms)
+✖ E04: a disconnected or mid-call changed account refuses the read and discards the late value (26.880292ms)
+✖ E04: read results are scrubbed of credential material (26.04825ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 2
+ℹ fail 28
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 991.869792
+
+✖ failing tests:
+
+test at tests/external-agent-port-v2.test.ts:102:1
+✖ E04: work-read exposes the frozen publicationTemplate for v2 works and nothing for legacy works (53.552208ms)
+  TypeError: Cannot read properties of undefined (reading 'action')
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-agent-port-v2.test.ts:111:44)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests/external-agent-port-v2.test.ts:118:1
+✖ E04: an oversized template is readable in exact chunks through workId + templateOffset (40.496584ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-agent-port-v2.test.ts:124:16)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-agent-port-v2.test.ts:155:1
+✖ E04: port publish only accepts the byte-identical template; smuggled bodies stay zero-transport (33.009625ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-agent-port-v2.test.ts:159:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-agent-port-v2.test.ts:172:1
+✖ E04: a v2 needs-supplement review appends the rendered revision template along the same Issue (29.287167ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-agent-port-v2.test.ts:176:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-e2e-v2-issue.test.ts:130:1
+✖ E04 e2e: the real Pi original Agent reads the frozen template and publishes exactly one Issue through the original connector (87.353375ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-e2e-v2-issue.test.ts:135:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests/external-e2e-v2-issue.test.ts:171:1
+✖ E04 e2e: a needs-supplement review appends the revision template along the same Issue through the connector (75.441666ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-e2e-v2-issue.test.ts:176:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-publish-v2-template.test.ts:107:1
+✖ E04: a v2 publish accepts only the byte-identical frozen template and dispatches exactly once (73.30875ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-publish-v2-template.test.ts:109:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests/external-publish-v2-template.test.ts:124:1
+✖ E04: a smuggled v2 body (extra source / localhost MCP / internal path) is a disclosure conflict with zero transport and zero reservation (54.756708ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-publish-v2-template.test.ts:126:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-publish-v2-template.test.ts:142:1
+✖ E04: an oversized v2 template is refused before publication, and a v2 issue-comment without a supplement review has no template (121.272334ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-publish-v2-template.test.ts:150:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/external-publish-v2-template.test.ts:161:1
+✖ E04: a needs-supplement promotion publishes the revision template along the same Issue and keeps old facts (52.56925ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-publish-v2-template.test.ts:163:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-publish-v2-template.test.ts:196:1
+✖ E04: a lost v2 response stays UNKNOWN, is never blindly re-sent and only a read-only probe settles it (33.355542ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-publish-v2-template.test.ts:205:20)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-work-issue.test.ts:54:1
+✖ E04: the rendered issue body is deterministic and carries the readable authorization, exact disclosures and the claim rules (1.211333ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-issue.test.ts:56:17)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+
+test at tests/external-work-issue.test.ts:77:1
+✖ E04: the body embeds exactly one register machine block with the full publisher registration and it round-trips (0.097875ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-issue.test.ts:78:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests/external-work-issue.test.ts:106:1
+✖ E04: the rendered body never carries localhost MCP entries, internal library addresses, full directories or unconfirmed content (0.067792ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-issue.test.ts:107:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-work-issue.test.ts:120:1
+✖ E04: several confirmed disclosures each appear verbatim with their own source and hash (0.078708ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-issue.test.ts:122:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-work-issue.test.ts:130:1
+✖ E04: a disclosure containing markdown fences renders safely and stays a single parseable register block (0.066791ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-issue.test.ts:133:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-work-issue.test.ts:143:1
+✖ E04: an oversized rendered body is refused before any authorization snapshot can be published (0.604583ms)
+  AssertionError [ERR_ASSERTION]: expected ExternalWorkError(external_publication_invalid), got Error: E04 stub: not implemented
+      at Object.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-issue.test.ts:25:67)
+      at expectedException (node:assert:553:17)
+      at expectsError (node:assert:678:21)
+      at strict.throws (node:assert:734:3)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-issue.test.ts:150:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/external-work-issue.test.ts:153:1
+✖ E04: only v2 grants render; a legacy grant or mismatched work/grant pairing is refused (0.089709ms)
+  AssertionError [ERR_ASSERTION]: expected ExternalWorkError(external_publication_invalid), got Error: E04 stub: not implemented
+      at Object.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-issue.test.ts:25:67)
+      at expectedException (node:assert:553:17)
+      at expectsError (node:assert:678:21)
+      at strict.throws (node:assert:734:3)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-issue.test.ts:160:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/external-work-issue.test.ts:166:1
+✖ E04: the revision body follows the same work/Issue, quotes the old delivery and never widens the authorization (0.080458ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-issue.test.ts:168:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-work-issue.test.ts:185:1
+✖ E04: register is publisher-only — the comment parser still rejects it and keeps every executor rule unchanged (0.062709ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-issue.test.ts:186:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-work-issue.test.ts:200:1
+✖ E04: the register parser is strict — one block, exact action, bounded fields and recomputed disclosure hashes (0.107583ms)
+  Error: E04 stub: not implemented
+      at stub (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:9:35)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-issue.ts:11:194)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-issue.test.ts:201:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/service-connection-host-read.test.ts:52:1
+✖ E04: issue_read get/get_comments reach the connector with the official arguments and never journal a foreground call (63.01775ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'rejected'
+  - 'succeeded'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/service-connection-host-read.test.ts:55:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'rejected',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/service-connection-host-read.test.ts:69:1
+✖ E04: page/perPage hard bounds are enforced before any call (46.16875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'e04_stub'
+  - 'invalid_service_operation'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/service-connection-host-read.test.ts:81:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'e04_stub',
+    expected: 'invalid_service_operation',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/service-connection-host-read.test.ts:86:1
+✖ E04: get_file_contents only accepts a full 40-hex commit ref and a safe bounded path (44.0705ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'rejected'
+  - 'succeeded'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/service-connection-host-read.test.ts:89:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'rejected',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/service-connection-host-read.test.ts:107:1
+✖ E04: repository scope, service, tool kind and read permission are checked against the binding (32.284125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'e04_stub'
+  - 'service_repository_outside_scope'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/service-connection-host-read.test.ts:111:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'e04_stub',
+    expected: 'service_repository_outside_scope',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/service-connection-host-read.test.ts:129:1
+✖ E04: cancellation fails closed before and during the call (27.308583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'e04_stub'
+  - 'service_dispatch_context_invalid'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/service-connection-host-read.test.ts:133:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'e04_stub',
+    expected: 'service_dispatch_context_invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/service-connection-host-read.test.ts:147:1
+✖ E04: a disconnected or mid-call changed account refuses the read and discards the late value (26.880292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'rejected'
+  - 'succeeded'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/service-connection-host-read.test.ts:151:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'rejected',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/service-connection-host-read.test.ts:167:1
+✖ E04: read results are scrubbed of credential material (26.04825ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'rejected'
+  - 'succeeded'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/service-connection-host-read.test.ts:171:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'rejected',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
