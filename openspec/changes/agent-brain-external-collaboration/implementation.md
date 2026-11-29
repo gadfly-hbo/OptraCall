@@ -422,3 +422,9 @@
 ### 状态
 
 R-U1 四功能项：作者侧测试 PASS／回归无破坏／check+build PASS。UI 一致性验收与最终复核按工程规范由独立复核与用户确认，不在本记录宣称。
+
+### 返工后全量核验（2026-11-29，候选 fb16a0b）
+- 全量 `npm run check`：3954 测试 / 3843 PASS / **0 FAIL** / 111 skipped；check:agent-sessions PASS；build PASS（Trial build fb16a0b）；退出码 0（>log;echo EXIT:$? 读真实成败）。日志 /tmp/oc155-rework-fullcheck2.log。
+- 返工后主会话真实产品复验：四入口（任务对话/报告与成果/保留的草稿/外部协作，草稿/报告内容保留）、顶级标题＋原归属横条、侧栏实测 180px、TaskWorkflow 折叠让位、右栏 310px、390 无横溢（product/v01–v03）。
+- S4b 旧测试断言 accepted→settled 更新（R-W3 markSettled 接线的正确行为，非回归）。
+- 作者侧预检（SDD·TDD 独立复核者）进行中，结论待回；随后交回 PM 二审终审。
