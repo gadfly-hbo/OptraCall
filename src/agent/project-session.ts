@@ -44,7 +44,7 @@ import { createForegroundChildren } from './foreground-children.ts';
 import { PROJECT_FILE_TOOLS, readProjectFileText, type ProjectFileToolResult } from './project-files.ts';
 import { createDbLinkTools, DB_LINK_TOOL_NAMES, type DbLinkToolResult, type DbLinkToolName } from './db-link-tools.ts';
 import { reportCalculationTool, reportCalculationToolName, reportCalculationSystemPrompt, reportCalculationBundleSystemPrompt, reportCalculationBundleToolName, reportCalculationBundleReadParameters, parseReportCalculationBundleRead, reportCalculationGuidance, readReportCalculationRunReceipt, type ReportCalculationSelection, type ReportCalculationRunReceipt } from './report-calculation-review.ts';
-import { createLocalAssetMcpBridge, type LocalAssetMcpBridge } from './local-asset-mcp.ts';
+import { createLocalAssetMcpBridge, STUDIO_MCP_READ_ACTIONS, type LocalAssetMcpBridge, type LocalAssetToolName } from './local-asset-mcp.ts';
 
 type Outcome = 'completed' | 'cancelled' | 'failed';
 type LastRun = { requestId: string; outcome?: Outcome; diagnostic?: RunDiagnostic; reportCalculationReview?: ReportCalculationRunReceipt };
@@ -98,6 +98,35 @@ function appendConfirmed(nativeManager: SessionManager, customType: string, data
   return entryId;
 }
 
+// Issue #155 v0.5 E02: shared fixed-Skill package file reader. Used by both the
+// restricted member-pack direct tool and the worker-local MCP task_skill handler for an
+// ordinary task. Strictly read-only and package-scoped: the original in-package
+// anti-escape checks and pagination are preserved, a bundled script is returned as
+// literal text and never executed, and Skill loading/execution stays with the original
+// Pi mechanism.
+function taskSkillError(code: string) { const error = new Error(code) as Error & { code: string }; error.code = code; return error; }
+async function readTaskSkillPackageFile(input: { baseDir: string; file: unknown; offset?: number; limit?: number; signal: AbortSignal; toolCallId: string }) {
+  const rel = typeof input.file === 'string' && input.file.trim() ? input.file.trim() : 'SKILL.md';
+  if (rel.startsWith('/') || rel.includes('\\') || rel.includes('\0') || rel.split('/').some(seg => !seg || seg === '.' || seg === '..' || seg.startsWith('.'))) {
+    throw taskSkillError('task_skill_path_invalid');
+  }
+  const baseReal = realpathSync(input.baseDir);
+  const candidate = path.resolve(baseReal, rel);
+  if (!candidate.startsWith(baseReal + path.sep)) throw taskSkillError('task_skill_path_invalid');
+  let stat: ReturnType<typeof lstatSync>;
+  try { stat = lstatSync(candidate); } catch { throw taskSkillError('task_skill_file_unavailable'); }
+  if (stat.isSymbolicLink() || !stat.isFile() || stat.nlink !== 1 || stat.size > 4 * 1024 * 1024) throw taskSkillError('task_skill_file_unavailable');
+  if (!realpathSync(candidate).startsWith(baseReal + path.sep)) throw taskSkillError('task_skill_path_invalid');
+  const read = await readProjectFileText({
+    bytes: readFileSync(candidate),
+    signal: input.signal,
+    toolCallId: input.toolCallId,
+    ...(input.offset === undefined ? {} : { offset: input.offset }),
+    ...(input.limit === undefined ? {} : { limit: input.limit }),
+  });
+  return { rel, content: read.content, details: read.details as Record<string, unknown> };
+}
+
 export async function runProjectSession(transport: { close: () => Promise<void>; setHttpIdleTimeoutMs(value: number): void; settings(): Record<string, number>; observe(baseUrl: string, emit: (record: Record<string, unknown>) => void): () => void }) {
   let runtime: AgentSessionRuntime | undefined, session: AgentSession | undefined, manager: SessionManager | undefined;
   let options: ProjectAgentWireOptions, unsubscribe: (() => void) | undefined;
@@ -111,6 +140,9 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
   // the compatible read_semantic_context tool routes through a real MCP tools/call.
   let localAssetMcp: LocalAssetMcpBridge | undefined;
   let localAssetMcpFailure: string | undefined;
+  // Issue #155 v0.5 E02: the registered read-only tool names, exposed in the snapshot
+  // capabilities so the Host/UI can observe the bridge state without a second channel.
+  let localAssetMcpTools: string[] | undefined;
   let unavailableSkills: string[] = [];
   let analysisPython: AnalysisPythonAvailability | undefined;
   let executionId: string | undefined;
@@ -276,7 +308,7 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
         : isRestrictedMemberPack
           ? session!.resourceLoader.getSkills().skills.length > 0
           : (!protectedTools || Boolean(activeScope?.skillRoot));
-    return { sessionId: manager!.getSessionId(), sessionFile: manager!.getSessionFile(), messages: redact(presentContextMessages(session!.messages, manager!.getBranch(), manager!.getSessionId())) as Record<string, any>[], tools: session!.getActiveToolNames(), status: run ? 'running' : 'idle', sdkVersion: VERSION, ...(previous ? { lastRun: previous } : {}), uiRequests: browserUI?.pending() ?? [], capabilities: { ...(previous?.reportCalculationReview ? { reportCalculationReview: previous.reportCalculationReview } : {}), ...(analysisPython ? { analysisPython } : {}), nativeTools: !fixedInput() && !(isRestrictedMemberPack && !protectedTools), subagent: session!.getActiveToolNames().includes('subagent'), nativeSearch: publicSearch() || !fixedInput() && !options.workspace && (!protectedTools || ordinaryManaged()) && !options.webSearchEnabled ? nativeSearchMode(options.configuration) ?? false : false, python: fixedInput() || (isRestrictedMemberPack && !protectedTools) ? false : 'bash', powershell: fixedInput() || protectedTools || isRestrictedMemberPack ? false : 'Windows only (upstream)', compaction: session!.autoCompactionEnabled, retry: session!.settingsManager.getRetrySettings().enabled, httpTransport: transport.settings(), resources: options.resourceRoot, extensions: !fixedInput() && !protectedTools && !options.memberPackWorkspaceRoot, skills: skillsEnabled, ...(strategySkills ? { strategySkills } : {}), mcp: !fixedInput() && !protectedTools && !options.memberPackWorkspaceRoot, codemode: !fixedInput() && !(isRestrictedMemberPack && !protectedTools), sessionTree: !fixedInput() && (!protectedTools || ordinaryManaged() || Boolean(options.memberPackExecutionScope)), ...(protectedTools ? { protectedExecution: { id: protectedTools.scope.id, profile: activeScope?.profile ?? 'protected', cwd: protectedTools.scope.cwd, writeRoots: protectedTools.scope.writeRoots ?? [], journal: 'sdk-only', backgroundLifetime: 'scope', executionId, unsupportedResources: ['existing-or-remote-mcp', 'user-execution-extensions', ...(unavailableSkills.length ? ['unavailable-skills'] : [])], unavailableSkills, unavailableTools: protectedTools.unavailableTools, pythonRuntimes: protectedTools.pythonRuntimes, codemodeStore: 'execution-scope' } } : {}), ...(semanticProvision() ? { semanticContext: semanticProvision() } : {}), extensionUI: { dialogs: fixedInput() || protectedTools ? [] : ['select', 'confirm', 'input', 'editor'], status: !fixedInput() && !protectedTools, terminalComponents: false } } };
+    return { sessionId: manager!.getSessionId(), sessionFile: manager!.getSessionFile(), messages: redact(presentContextMessages(session!.messages, manager!.getBranch(), manager!.getSessionId())) as Record<string, any>[], tools: session!.getActiveToolNames(), status: run ? 'running' : 'idle', sdkVersion: VERSION, ...(previous ? { lastRun: previous } : {}), uiRequests: browserUI?.pending() ?? [], capabilities: { ...(previous?.reportCalculationReview ? { reportCalculationReview: previous.reportCalculationReview } : {}), ...(analysisPython ? { analysisPython } : {}), nativeTools: !fixedInput() && !(isRestrictedMemberPack && !protectedTools), subagent: session!.getActiveToolNames().includes('subagent'), nativeSearch: publicSearch() || !fixedInput() && !options.workspace && (!protectedTools || ordinaryManaged()) && !options.webSearchEnabled ? nativeSearchMode(options.configuration) ?? false : false, python: fixedInput() || (isRestrictedMemberPack && !protectedTools) ? false : 'bash', powershell: fixedInput() || protectedTools || isRestrictedMemberPack ? false : 'Windows only (upstream)', compaction: session!.autoCompactionEnabled, retry: session!.settingsManager.getRetrySettings().enabled, httpTransport: transport.settings(), resources: options.resourceRoot, extensions: !fixedInput() && !protectedTools && !options.memberPackWorkspaceRoot, skills: skillsEnabled, ...(strategySkills ? { strategySkills } : {}), mcp: !fixedInput() && !protectedTools && !options.memberPackWorkspaceRoot, codemode: !fixedInput() && !(isRestrictedMemberPack && !protectedTools), sessionTree: !fixedInput() && (!protectedTools || ordinaryManaged() || Boolean(options.memberPackExecutionScope)), ...(protectedTools ? { protectedExecution: { id: protectedTools.scope.id, profile: activeScope?.profile ?? 'protected', cwd: protectedTools.scope.cwd, writeRoots: protectedTools.scope.writeRoots ?? [], journal: 'sdk-only', backgroundLifetime: 'scope', executionId, unsupportedResources: ['existing-or-remote-mcp', 'user-execution-extensions', ...(unavailableSkills.length ? ['unavailable-skills'] : [])], unavailableSkills, unavailableTools: protectedTools.unavailableTools, pythonRuntimes: protectedTools.pythonRuntimes, codemodeStore: 'execution-scope' } } : {}), ...(semanticProvision() ? { semanticContext: semanticProvision() } : {}), ...(localAssetMcp ? { localAssetMcp: { tools: localAssetMcpTools ?? [], clientCalls: localAssetMcp.stats.clientCalls, serverHandlerCalls: localAssetMcp.stats.serverHandlerCalls } } : localAssetMcpFailure ? { localAssetMcp: { failure: localAssetMcpFailure } } : {}), extensionUI: { dialogs: fixedInput() || protectedTools ? [] : ['select', 'confirm', 'input', 'editor'], status: !fixedInput() && !protectedTools, terminalComponents: false } } };
   };
   const environmentExtension: ExtensionFactory = pi => {
     pi.on('before_provider_request', (event, ctx) => {
@@ -497,21 +529,57 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
     const studioReader = o.studioReadEnabled && !o.workspace && (!o.protectedExecution || ordinaryManaged());
     const studioWriter = !o.protectedExecution && o.studioEnabled;
     const dbLinkAvailable = Boolean(o.dbLinkEnabled && !o.workspace && (!o.protectedExecution || ordinaryManaged()) && o.projectId && o.taskId);
-    // Issue #155 v0.5 E01: create the worker-local internal asset MCP only for an ordinary
-    // unmanaged original project-task whose semantic/graph capability is actually injected.
-    // The compatible read_semantic_context find/read/trace/graph then routes through a real
-    // MCP tools/call whose handler forwards to the same requestHostTool; the Host recheck and
-    // native receipt are unchanged, and _meta is never an authorization. Excluded: fixedInput
-    // (fixed-draft/text-only/source-reader/…), protectedExecution (incl. managed ordinary),
-    // member pack, subagents, and sessions without a semantic port. A bridge construction
-    // failure makes the semantic read fail explicitly without blocking other tools; it never
-    // silently takes the direct Host path because the confirmed contract requires real MCP IO.
-    const localAssetMcpEligible = !fixedInput() && !o.protectedExecution && !o.memberPackWorkspaceRoot && !o.memberPackExecutionScope && !o.workspace && Boolean(o.projectId) && Boolean(o.taskId) && (o.semanticContextEnabled || graphReader);
+    // Issue #155 v0.5 E01/E02: worker-local internal asset MCP, registered per capability
+    // the Host actually injected (profile whitelist, not a global switch):
+    // - ordinary unmanaged original project-task: semantic find/read/trace(/graph), studio
+    //   catalog/read/read-source, and the pinned Skill package when the assignment carries
+    //   the approved fixed Skill;
+    // - source-reader workspace: only the original scoped find/read/trace and the read-only
+    //   sap-method-source actions; never graph/Studio/Skill.
+    // Excluded (no bridge, original direct contracts unchanged): fixedInput other than
+    // source-reader (fixed-draft/text-only/…), protectedExecution incl. managed ordinary
+    // (which keeps only its original graph-only/narrowed Host read), member packs,
+    // subagents, and sessions without any of the ports above. Routed reads are real MCP
+    // tools/call whose handler forwards to the same requestHostTool; the Host recheck and
+    // native receipts are unchanged, and _meta is never an authorization. A bridge
+    // construction failure makes the routed reads fail explicitly without blocking other
+    // tools; it never silently takes the direct Host path because the confirmed contract
+    // requires real MCP IO.
+    const ordinaryUnmanagedSession = !fixedInput() && !o.protectedExecution && !o.memberPackWorkspaceRoot && !o.memberPackExecutionScope && !o.workspace && Boolean(o.projectId);
+    const mcpSemantic = ordinaryUnmanagedSession && Boolean(o.taskId) && Boolean(o.semanticContextEnabled || graphReader)
+      || Boolean(sourceWorkspace && semanticSourceReader && o.projectId);
+    const mcpStudio = ordinaryUnmanagedSession && (studioWriter || studioReader);
+    const mcpSap = Boolean(sourceWorkspace && sourceReader);
+    const fixedSkill = ordinaryUnmanagedSession && Boolean(o.taskId) && o.assignment?.skill && approvedTaskSkills[o.assignment.type] && approvedTaskSkills[o.assignment.type]!.sha256 === o.assignment.skill.sha256 && approvedTaskSkills[o.assignment.type]!.version === o.assignment.skill.version ? o.assignment.skill : undefined;
+    const mcpSkill = Boolean(fixedSkill);
+    const localAssetMcpEligible = mcpSemantic || mcpStudio || mcpSap || mcpSkill;
+    // The pinned-package reader stays worker-local: original packageIdentity/selection
+    // order, in-package anti-escape and pagination; scripts are read as literal text and
+    // never executed; Skill loading/execution remains with the original Pi mechanism.
+    const taskSkillRead = fixedSkill ? async (input: { file?: string; offset?: number; limit?: number }, signal: AbortSignal, toolCallId: string) => {
+      const fixedPath = path.join(path.resolve(o.codeRoot, 'extensions/analysis-assets'), fixedSkill.id, 'SKILL.md');
+      let loaded: { filePath: string; baseDir: string } | undefined;
+      try { loaded = loadSkills({ cwd, agentDir: o.resourceRoot, skillPaths: [fixedPath], includeDefaults: false }).skills.find(item => item.name === fixedSkill.id); } catch { loaded = undefined; }
+      if (!loaded || path.resolve(loaded.filePath) !== fixedPath || packageIdentity(loaded.filePath) !== fixedSkill.sha256) throw taskSkillError('task_skill_version_changed');
+      const read = await readTaskSkillPackageFile({ baseDir: loaded.baseDir, file: input.file, signal, toolCallId,
+        ...(input.offset === undefined ? {} : { offset: input.offset }), ...(input.limit === undefined ? {} : { limit: input.limit }) });
+      return { content: read.content, details: { ...read.details, skillId: fixedSkill.id, version: fixedSkill.version, sha256: fixedSkill.sha256, file: read.rel } };
+    } : undefined;
     if (localAssetMcpEligible && !localAssetMcp) {
       try {
-        localAssetMcp = await createLocalAssetMcpBridge({ invoke: (invocation, signal) => requestHostTool(invocation, signal, 'semantic_context_run_unavailable') as Promise<{ content: { type: 'text'; text: string }[]; details: unknown }> });
+        localAssetMcp = await createLocalAssetMcpBridge({
+          invoke: (invocation, signal) => requestHostTool(invocation, signal,
+            invocation.feature === 'studio' ? 'studio_run_unavailable'
+              : invocation.feature === 'sap-method-source' ? 'sap_method_source_run_unavailable'
+                : 'semantic_context_run_unavailable') as Promise<{ content: { type: 'text'; text: string }[]; details: unknown }>,
+          semanticContext: mcpSemantic,
+          studioAssets: mcpStudio,
+          sapMethodSource: mcpSap,
+          ...(taskSkillRead ? { taskSkill: taskSkillRead } : {}),
+        });
+        localAssetMcpTools = [...(mcpSemantic ? ['semantic_context'] : []), ...(mcpStudio ? ['studio_assets'] : []), ...(mcpSap ? ['sap_method_source'] : []), ...(taskSkillRead ? ['task_skill'] : [])];
         localAssetMcpFailure = undefined;
-      } catch { localAssetMcp = undefined; localAssetMcpFailure = 'local_asset_mcp_unavailable'; }
+      } catch { localAssetMcp = undefined; localAssetMcpTools = undefined; localAssetMcpFailure = 'local_asset_mcp_unavailable'; }
     }
     const recordSourceDelivery = (native:SessionManager, current:ActiveRun, name:string, toolCallId:string, details:unknown) => {
       if (!o.taskId || o.workspace || !tracksTaskSource(name)) return;
@@ -599,14 +667,19 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
           };
           assertCurrent();
           if (feature === 'case-relations' && Buffer.byteLength(JSON.stringify(parameters), 'utf8') > 64 * 1024) throw new Error('case_relation_payload_limit');
-          // Issue #155 v0.5 E01: an ordinary unmanaged original project-task with the semantic
-          // capability routes read_semantic_context find/read/trace/graph through a real local
-          // MCP tools/call. The MCP handler forwards to the same requestHostTool, so the Host
-          // recheck, payload limits, native receipt and error codes below are unchanged.
-          const viaLocalMcp = feature === 'semantic-context' && action === 'read' && localAssetMcpEligible;
-          if (viaLocalMcp && !localAssetMcp) throw new Error(localAssetMcpFailure ?? 'local_asset_mcp_unavailable');
-          const value = (viaLocalMcp
-            ? await localAssetMcp!.callSemanticContext(
+          // Issue #155 v0.5 E01/E02: reads inside the profile whitelist route through a real
+          // local MCP tools/call: semantic find/read/trace(/graph), studio catalog/read/read-source
+          // and the read-only sap-method-source actions. The MCP handler forwards to the same
+          // requestHostTool, so the Host recheck, payload limits, native receipt and error codes
+          // below are unchanged. Studio reason/pack-read and every write action keep their
+          // original direct Host path; the local MCP surface grants nothing new.
+          const mcpTool: LocalAssetToolName | undefined = feature === 'semantic-context' && action === 'read' && mcpSemantic ? 'semantic_context'
+            : feature === 'studio' && mcpStudio && (STUDIO_MCP_READ_ACTIONS as readonly string[]).includes(String(sourceAction)) ? 'studio_assets'
+              : feature === 'sap-method-source' && mcpSap ? 'sap_method_source'
+                : undefined;
+          if (mcpTool && !localAssetMcp) throw new Error(localAssetMcpFailure ?? 'local_asset_mcp_unavailable');
+          const value = (mcpTool
+            ? await localAssetMcp!.callTool(mcpTool,
                 { action: String(sourceAction), ...sourceInput },
                 { feature, action: String(sourceAction), toolCallId, requestId: originalRun!.id, sessionId: boundSessionId },
                 signal!, errorCode)
@@ -644,6 +717,39 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
           return value;
         },
       }));
+    };
+    // Issue #155 v0.5 E02: an ordinary unmanaged task whose Host-injected assignment carries
+    // the approved fixed Skill reads SKILL.md and same-package references through the
+    // internal asset MCP `task_skill` tool, keeping the original read_task_skill name and
+    // parameters. The restricted member-pack reader below keeps its original direct path
+    // (that profile never creates the bridge); Skill loading/execution stays with Pi.
+    const createOrdinaryTaskSkillTools = (boundManager: SessionManager) => {
+      if (!taskSkillRead || !fixedSkill) return [];
+      const boundSessionId = boundManager.getSessionId();
+      return [defineTool({
+        name: 'read_task_skill',
+        label: '读取任务固定 Skill',
+        description: `Read the pinned built-in Task Skill (${fixedSkill.id}@${fixedSkill.version}) SKILL.md or a relative reference file inside its immutable package directory. Strictly read-only; bundled scripts are returned as literal text and never executed; Skill loading and execution remain with Pi.`,
+        parameters: Type.Object({
+          file: Type.Optional(Type.String({ minLength: 1, maxLength: 200, description: 'Relative path inside the pinned Skill directory (default: SKILL.md).' })),
+          offset: Type.Optional(Type.Integer({ minimum: 1 })),
+          limit: Type.Optional(Type.Integer({ minimum: 1 })),
+        }, { additionalProperties: false }),
+        execute: async (toolCallId: string, params: { file?: string; offset?: number; limit?: number }, signal: AbortSignal | undefined, _update: unknown, ctx?: ExtensionToolContext) => {
+          const originalRun = run;
+          const assertCurrent = () => {
+            if (!originalRun || run !== originalRun || originalRun.kind !== 'prompt' || originalRun.cancelled || closing || manager !== boundManager || session?.sessionManager !== boundManager || boundManager.getSessionId() !== boundSessionId || (ctx && ctx.sessionManager !== boundManager) || !toolCallId.trim()) throw new Error('task_skill_run_unavailable');
+          };
+          assertCurrent();
+          if (!localAssetMcp) throw new Error(localAssetMcpFailure ?? 'local_asset_mcp_unavailable');
+          const value = await localAssetMcp.callTool('task_skill',
+            { ...(typeof params.file === 'string' && params.file.trim() ? { file: params.file } : {}), ...(params.offset === undefined ? {} : { offset: params.offset }), ...(params.limit === undefined ? {} : { limit: params.limit }) },
+            { feature: 'task-skill', action: 'read', toolCallId, requestId: originalRun!.id, sessionId: boundSessionId },
+            signal ?? new AbortController().signal, 'task_skill_run_unavailable');
+          assertCurrent();
+          return value;
+        },
+      })];
     };
     const loadMcpConfig = !fixedInput() && !o.protectedExecution && !restrictedMemberPack ? await getSdkMcpConfigLoader() : undefined;
     const mcpExtension = loadMcpConfig ? createMcpExtension({ loadConfig: context => {
@@ -927,7 +1033,7 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
               path.join(analysisAssetsDir, 'data-analysis', 'SKILL.md'),
             ]
           : undefined;
-      const customTools = [...createBoundServiceTools(sessionManager), ...createGoalContextTools(sessionManager), ...createStrategyTools(sessionManager), ...(simulationTools ?? []), ...(modelPackTools ?? []), ...createCandidateTools(sessionManager), ...createPersonalContextTools(sessionManager), ...createBoundDbLinkTools(sessionManager), ...(o.reportCalculationReviewEnabled ? [createReportReviewTool(() => parent)] : [])];
+      const customTools = [...createBoundServiceTools(sessionManager), ...createGoalContextTools(sessionManager), ...createStrategyTools(sessionManager), ...(simulationTools ?? []), ...(modelPackTools ?? []), ...createCandidateTools(sessionManager), ...createPersonalContextTools(sessionManager), ...createOrdinaryTaskSkillTools(sessionManager), ...createBoundDbLinkTools(sessionManager), ...(o.reportCalculationReviewEnabled ? [createReportReviewTool(() => parent)] : [])];
       const delegation = !fixedInput() && !o.workspace && !restrictedMemberPack && (!o.protectedExecution || ordinaryManaged());
       const searchGuidance: ExtensionFactory = pi => {
         pi.on('before_agent_start', event => {
@@ -1062,27 +1168,16 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
         execute: async (toolCallId, params, signal) => {
           const expected = o.assignment!.skill!;
           if (packageIdentity(loadedRestrictedSkill.filePath) !== expected.sha256) throw new Error('task_skill_version_changed');
-          const rel = typeof params.file === 'string' && params.file.trim() ? params.file.trim() : 'SKILL.md';
-          if (rel.startsWith('/') || rel.includes('\\') || rel.includes('\0') || rel.split('/').some(seg => !seg || seg === '.' || seg === '..' || seg.startsWith('.'))) {
-            throw new Error('task_skill_path_invalid');
-          }
-          const baseReal = realpathSync(loadedRestrictedSkill.baseDir);
-          const candidate = path.resolve(baseReal, rel);
-          if (!candidate.startsWith(baseReal + path.sep)) throw new Error('task_skill_path_invalid');
-          let stat: ReturnType<typeof lstatSync>;
-          try { stat = lstatSync(candidate); } catch { throw new Error('task_skill_file_unavailable'); }
-          if (stat.isSymbolicLink() || !stat.isFile() || stat.nlink !== 1 || stat.size > 4 * 1024 * 1024) throw new Error('task_skill_file_unavailable');
-          if (!realpathSync(candidate).startsWith(baseReal + path.sep)) throw new Error('task_skill_path_invalid');
-          const read = await readProjectFileText({
-            bytes: readFileSync(candidate),
-            signal: signal ?? new AbortController().signal,
-            toolCallId,
+          // Shared E02 package reader: identical anti-escape/pagination contract; the
+          // restricted member pack keeps this original direct path (no internal MCP).
+          const read = await readTaskSkillPackageFile({
+            baseDir: loadedRestrictedSkill.baseDir, file: params.file, signal: signal ?? new AbortController().signal, toolCallId,
             ...(params.offset === undefined ? {} : { offset: params.offset }),
             ...(params.limit === undefined ? {} : { limit: params.limit }),
           });
           return {
             content: read.content,
-            details: { ...read.details, skillId: expected.id, version: expected.version, sha256: expected.sha256, file: rel },
+            details: { ...read.details, skillId: expected.id, version: expected.version, sha256: expected.sha256, file: read.rel },
           };
         },
       })] : [];
@@ -1261,7 +1356,7 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
     await runtime?.dispose(); unsubscribe?.(); unsubscribe = undefined;
     // Issue #155 v0.5 E01: stop new internal asset MCP calls, then close client/server.
     // An in-flight semantic call rejects on close; late content is never delivered.
-    if (localAssetMcp) { const bridge = localAssetMcp; localAssetMcp = undefined; await bridge.close().catch(() => {}); }
+    if (localAssetMcp) { const bridge = localAssetMcp; localAssetMcp = undefined; localAssetMcpTools = undefined; await bridge.close().catch(() => {}); }
     await transport.close();
   }
   process.on('message', (message: any) => {
