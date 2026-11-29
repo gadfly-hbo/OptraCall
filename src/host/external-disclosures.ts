@@ -162,7 +162,9 @@ export function createDisclosureCandidateReader(host: DisclosureReaderHost): { c
           const read = ref.authority === 'studio-source'
             ? await readStudioSource(owner, item, ref)
             : await readSemantic(owner, ref);
-          const { text, truncated } = capText(read.body);
+          // the grant/store contract only accepts trimmed disclosure text; trim before capping and
+          // hashing so every candidate stays authorizable with its exact displayed bytes
+          const { text, truncated } = capText(read.body.trim());
           if (!text.length) throw Object.assign(new Error('the original store returned an empty body for this exact ref'), { code: 'source_unavailable' });
           candidates.push({
             ref, title: item.title || ref.id, text, sha256: sha256Hex(text),

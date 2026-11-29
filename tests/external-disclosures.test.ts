@@ -167,3 +167,12 @@ test('a studio read failure is a locatable fault and never an empty candidate', 
   assert.equal(fault?.code, 'read_failed');
   assert.match(fault!.detail, /studio port refused/);
 });
+
+test('candidate text is trimmed before hashing so it stays acceptable to the v2 grant/store contract', async () => {
+  const { reader } = hostFixture({ semanticBody: () => ({ state: 'available', body: '\n  带首尾空白的正文  \n', gaps: [] }) });
+  const result = await reader.candidates('project-1', 'task-1');
+  const candidate = result.candidates.find(entry => entry.ref.id === 'member-definition')!;
+  assert.equal(candidate.text, '带首尾空白的正文');
+  assert.equal(candidate.text, candidate.text.trim(), 'the disclosed bytes satisfy the trimmed-text disclosure contract');
+  assert.equal(candidate.sha256, sha256(candidate.text));
+});
