@@ -1,0 +1,17 @@
+{
+  "time": "2026-11-29T09:54:13.915116+00:00",
+  "head": "7dbfee3fd09915c9209aef3a720ac53ecee0f0ef",
+  "files": {
+    "openspec/changes/agent-brain-external-collaboration/v0.4/spec.md": "f693c231bcff9e147c7d031abe553843af5e55a9ea5accb0f47b489b752a5d05",
+    "openspec/changes/agent-brain-external-collaboration/v0.4/tasks.md": "63a2d34e6bbd5102de0852611176fc0ab8ceadf5ec27285afd511102422f5a9c",
+    "openspec/changes/agent-brain-external-collaboration/v0.4/demo-guide.md": "8779e418ba20b6c1a108a10b08be2a68226f8f1e75e14a7603f549db178b618d",
+    "openspec/changes/agent-brain-external-collaboration/v0.4/ui-demo.html": "287d3f6db2665135e0fbe2426f2bb0f8d76c4968700246a2d9be864ef027d627"
+  },
+  "runtime_script_sha256": {
+    "initial": "caf1780fc9f7f0a676dbba68bc2d11616eb01b93d0a43d74cef1bc4274cb1723",
+    "matrix": "56f15144822411f491334440ec7c4e7fdf36324a21adf3d500d8eb2386bc6b97",
+    "fixed": "9f643727a867eee88f726dcea28b19f2c76fae8c727e0dd32f20e1288b998cec",
+    "finalnav": "5ebc25599dbe63fa0674ba61e1342225975a4ddf67192d7ea37cf078d338791f"
+  },
+  "source_script_sha256": "5ebc25599dbe63fa0674ba61e1342225975a4ddf67192d7ea37cf078d338791f"
+}

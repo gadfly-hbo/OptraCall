@@ -1,0 +1,16 @@
+{
+  "time": "2026-11-29T12:55:27.380663+00:00",
+  "head": "7dbfee3fd09915c9209aef3a720ac53ecee0f0ef",
+  "files": {
+    "spec.md": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c",
+    "tasks.md": "584cc3075a7434c6216ad68f2896dbd9ea478157b25e56d6bb6dfda83af5e43e",
+    "demo-guide.md": "a7ae06c1a0b652a055fdd87afec717c82461782fde72a5c03bc26f0ac527fed4",
+    "cloud-receiver-research.md": "0997440027b1f7caa0eaf10e68d76a07e752560bce1a47e1be16a1f30afb760f",
+    "ui-demo.html": "8795253cfde52e94b58a2d8aa96544cd842d1af0ae5f819013e89f497e542676"
+  },
+  "v04_preservation": {
+    "spec.md": "94735ea7d215957f5b1079605f903b3b825e6182664e158a41c23bc6d37abf06",
+    "tasks.md": "10867947a30580b0199680b851e99cbac62e1f6c3f304acce03de25b328e4085",
+    "ui-demo.html": "f4c59835d735e6cdb2bbe17e14b0520fbb1ddbfd761826906e5aabb383e3d159"
+  }
+}

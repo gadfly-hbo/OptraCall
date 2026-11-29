@@ -1,0 +1,38 @@
+{
+  "timeUtc": "2026-11-29T10:00:01.913495+00:00",
+  "path": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.4/preparation-result.md",
+  "sha256": "94a877a4671a1c6955df2c46bd21ae4c3ca075781588561501eeec82eaa5e1a5",
+  "scope": "Content/range declaration only; no re-performance of PM or UI tests",
+  "localLinkExistenceOnly": [
+    {
+      "target": "spec.md",
+      "exists": true
+    },
+    {
+      "target": "tasks.md",
+      "exists": true
+    },
+    {
+      "target": "ui-demo.html",
+      "exists": true
+    },
+    {
+      "target": "confirmation-manifest.json",
+      "exists": false
+    },
+    {
+      "target": "evidence/preparation/independent-spec/final-report.md",
+      "exists": true
+    },
+    {
+      "target": "evidence/preparation/independent-ui/",
+      "exists": false
+    },
+    {
+      "target": "evidence/preparation/manifest.json",
+      "exists": false
+    }
+  ],
+  "doesNotChangeProductContractOrRunInputs": true,
+  "noNewAuthorizationOrApprovalGate": true
+}

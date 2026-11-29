@@ -1,0 +1,938 @@
+[
+  {
+    "id": "published-not-yet-pulled",
+    "ok": true
+  },
+  {
+    "id": "issue-machine-protocol-v2",
+    "ok": true
+  },
+  {
+    "id": "cloud-claim-not-local-snapshot",
+    "ok": true
+  },
+  {
+    "id": "claimed-is-not-running",
+    "ok": true
+  },
+  {
+    "id": "start-is-independent",
+    "ok": true
+  },
+  {
+    "id": "cloud-register-not-local-preservation",
+    "ok": true
+  },
+  {
+    "id": "pull-before-independent-review",
+    "ok": true
+  },
+  {
+    "id": "review-independent-control-pending",
+    "ok": true
+  },
+  {
+    "id": "cloud-feedback-not-implicitly-imported",
+    "ok": true
+  },
+  {
+    "id": "manual-pull-confirms-feedback",
+    "ok": true
+  },
+  {
+    "id": "repeat-pull-no-review-or-publish",
+    "ok": true
+  },
+  {
+    "id": "offline-cloud-claim",
+    "ok": true
+  },
+  {
+    "id": "offline-cloud-delivery-not-local",
+    "ok": true
+  },
+  {
+    "id": "restore-no-auto-pull",
+    "ok": true
+  },
+  {
+    "id": "restore-explicit-pull-accepts",
+    "ok": true
+  },
+  {
+    "id": "single-sync-disabled",
+    "ok": true
+  },
+  {
+    "id": "sync-cancel-preserves-old",
+    "ok": true
+  },
+  {
+    "id": "close-during-sync-prevents-import",
+    "ok": true
+  },
+  {
+    "id": "new-sync-after-cancel-imports-current",
+    "ok": true
+  },
+  {
+    "id": "reload-open-focus-online-no-auto-pull",
+    "ok": true
+  },
+  {
+    "id": "failed-sync-preserves-snapshot",
+    "ok": true
+  },
+  {
+    "id": "network-recovery-no-auto-pull",
+    "ok": true
+  },
+  {
+    "id": "failure-explicit-retry-recovers",
+    "ok": true
+  },
+  {
+    "id": "queued-not-effective-claim",
+    "ok": true
+  },
+  {
+    "id": "queue-recovery-does-not-update-local",
+    "ok": true
+  },
+  {
+    "id": "queue-recovery-explicit-pull",
+    "ok": true
+  },
+  {
+    "id": "queued-and-helper",
+    "ok": false,
+    "actual": {
+      "error": "locator.click: Error: strict mode violation: locator('[data-act=internal]') resolved to 2 elements:\n    1) <button class=\"btn primary\" data-act=\"internal\">在 OptraCall 内完成</button> aka getByRole('button', { name: '在 OptraCall 内完成' })\n    2) <button class=\"btn \" data-act=\"internal\">在 OptraCall 内完成</button> aka getByLabel('确认 GitHub 外派范围').getByText('在 OptraCall 内完成')\n\nCall log:\n\u001b[2m  - waiting for locator('[data-act=internal]')\u001b[22m\n"
+    }
+  },
+  {
+    "id": "cancel-request-not-cloud-confirm",
+    "ok": true
+  },
+  {
+    "id": "old-inflight-snapshot-not-control-ack",
+    "ok": true
+  },
+  {
+    "id": "cancel-next-pull-confirms",
+    "ok": true
+  },
+  {
+    "id": "ontime-cloud-accepted-local-unpulled",
+    "ok": true
+  },
+  {
+    "id": "late-local-pull-preserves-ontime",
+    "ok": true
+  },
+  {
+    "id": "current-local-manual-review-allowed",
+    "ok": true
+  },
+  {
+    "id": "auto-false-waits-normal",
+    "ok": true
+  },
+  {
+    "id": "manual-does-not-enable-auto-normal",
+    "ok": true
+  },
+  {
+    "id": "auto-false-waits-busy",
+    "ok": true
+  },
+  {
+    "id": "manual-respects-busy",
+    "ok": true
+  },
+  {
+    "id": "idle-still-false-no-auto-review",
+    "ok": true
+  },
+  {
+    "id": "manual-does-not-enable-auto-busy",
+    "ok": true
+  },
+  {
+    "id": "unknown-pull-no-republish",
+    "ok": true
+  },
+  {
+    "id": "scene-duplicate",
+    "ok": true,
+    "actual": {
+      "local": "accepted",
+      "cloud": "delivered",
+      "delivery": {
+        "revision": 1,
+        "submittedAt": "2026-11-29T12:58:39.723Z",
+        "onTime": true,
+        "preserved": true,
+        "files": [
+          {
+            "name": "member-differences-r1.csv",
+            "state": "本次拉取已保全 · 合成",
+            "text": "row,item,result\n12,核查项A,仅按本 Issue 获准说明核查\n26,核查项B,对应关系UNKNOWN\n版本 r1：不自动合并身份，不修改生产。",
+            "bytes": 153
+          },
+          {
+            "name": "verification-notes-r1.md",
+            "state": "本次拉取已保全 · 合成",
+            "text": "# 核查说明 r1\n唯一正文标识：DELIVERY_BODY_R1_READABLE\n依据：会员与有效会员定义 v2.1：本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。；四店字段映射 v0.5：仅使用脱敏合成字段：甲店 member_key、乙店 member_id；掩码差异不能作为身份合并证据。。未读取 OptraCall 原资产库或 MCP。\n限制：未提供的资料未读取、未核验；身份对应关系保留未知。\n未做：生产修改、联系会员、正式资产发布。",
+            "bytes": 541
+          }
+        ],
+        "bad": null
+      },
+      "previous": [],
+      "controlPending": {
+        "requestId": "demo-control-1795957121443-accepted",
+        "decision": "accepted"
+      },
+      "events": [
+        {
+          "title": "云端登记工作",
+          "text": "受审接单器按已批准策略记账；没有本地常驻轮询。",
+          "who": "GitHub 云端 / 模拟",
+          "n": 1,
+          "id": "C-1"
+        },
+        {
+          "title": "云端已确认领取",
+          "text": "核验 demo-executor-a，先保存唯一领取再发确认。本地是否在线不影响。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 2,
+          "id": "C-2"
+        },
+        {
+          "title": "第二份领取请求被拒绝",
+          "text": "原领取不变，同账户另一实例不能接管。",
+          "who": "Host · 模拟回执",
+          "n": 3,
+          "id": "C-3"
+        },
+        {
+          "title": "执行者已报告开工",
+          "text": "同有效领取的独立开工回执；不凭领取确认推断开工。",
+          "who": "外部执行者 / GitHub 模拟",
+          "n": 4,
+          "id": "C-4"
+        },
+        {
+          "title": "云端收到交付登记",
+          "text": "按云端有效领取和提交时点登记；本地尚未拉取/保全/核验。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 5,
+          "id": "C-5"
+        },
+        {
+          "title": "一次授权已保存",
+          "text": "目标、工作片段、禁做、验收及确切外发摘录已固定。",
+          "who": "用户 / 模拟授权",
+          "n": 1,
+          "id": "L-1"
+        },
+        {
+          "title": "GitHub 发布回执已保存",
+          "text": "云端进展尚未拉取；此后变化由云端继续记录。",
+          "who": "原 Agent / 合成 GitHub",
+          "n": 2,
+          "id": "L-2"
+        },
+        {
+          "title": "手动拉取已完成",
+          "text": "只导入本次可信快照与交付；云端提交时间和本地保存时间分开。",
+          "who": "Host · 模拟回执",
+          "n": 8,
+          "id": "L-3"
+        },
+        {
+          "title": "原 Agent 读取本地已保全正文",
+          "text": "这是拉取之后独立的本地 Agent 运行；不是云端代验，也不是拉取 API 自己调用模型。",
+          "who": "原 Agent / 模拟工具调用",
+          "n": 9,
+          "id": "L-4"
+        },
+        {
+          "title": "接受片段并保存原任务新报告",
+          "text": "本地判断/保存已完成；向云端提交核验反馈，待后续拉取确认登记。",
+          "who": "原 Agent / 模拟判断与原工具保存",
+          "n": 10,
+          "id": "L-5"
+        }
+      ]
+    }
+  },
+  {
+    "id": "scene-supplement",
+    "ok": true,
+    "actual": {
+      "local": "supplement",
+      "cloud": "delivered",
+      "delivery": {
+        "revision": 1,
+        "submittedAt": "2026-11-29T12:58:44.517Z",
+        "onTime": true,
+        "preserved": true,
+        "files": [
+          {
+            "name": "member-differences-r1.csv",
+            "state": "本次拉取已保全 · 合成",
+            "text": "row,item,result\n12,核查项A,仅按本 Issue 获准说明核查\n26,核查项B,对应关系UNKNOWN\n版本 r1：不自动合并身份，不修改生产。",
+            "bytes": 153
+          },
+          {
+            "name": "verification-notes-r1.md",
+            "state": "本次拉取已保全 · 合成",
+            "text": "# 核查说明 r1\n唯一正文标识：DELIVERY_BODY_R1_READABLE\n依据：会员与有效会员定义 v2.1：本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。；四店字段映射 v0.5：仅使用脱敏合成字段：甲店 member_key、乙店 member_id；掩码差异不能作为身份合并证据。。未读取 OptraCall 原资产库或 MCP。\n限制：未提供的资料未读取、未核验；身份对应关系保留未知。\n未做：生产修改、联系会员、正式资产发布。",
+            "bytes": 541
+          }
+        ],
+        "bad": null
+      },
+      "previous": [
+        {
+          "revision": 1,
+          "reason": "缺准确行号和映射出处，待同 Issue 第二版"
+        }
+      ],
+      "controlPending": {
+        "requestId": "demo-control-1795957126243-supplement",
+        "decision": "supplement"
+      },
+      "events": [
+        {
+          "title": "云端登记工作",
+          "text": "受审接单器按已批准策略记账；没有本地常驻轮询。",
+          "who": "GitHub 云端 / 模拟",
+          "n": 1,
+          "id": "C-1"
+        },
+        {
+          "title": "云端已确认领取",
+          "text": "核验 demo-executor-a，先保存唯一领取再发确认。本地是否在线不影响。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 2,
+          "id": "C-2"
+        },
+        {
+          "title": "执行者已报告开工",
+          "text": "同有效领取的独立开工回执；不凭领取确认推断开工。",
+          "who": "外部执行者 / GitHub 模拟",
+          "n": 3,
+          "id": "C-3"
+        },
+        {
+          "title": "云端收到交付登记",
+          "text": "按云端有效领取和提交时点登记；本地尚未拉取/保全/核验。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 4,
+          "id": "C-4"
+        },
+        {
+          "title": "一次授权已保存",
+          "text": "目标、工作片段、禁做、验收及确切外发摘录已固定。",
+          "who": "用户 / 模拟授权",
+          "n": 1,
+          "id": "L-1"
+        },
+        {
+          "title": "GitHub 发布回执已保存",
+          "text": "云端进展尚未拉取；此后变化由云端继续记录。",
+          "who": "原 Agent / 合成 GitHub",
+          "n": 2,
+          "id": "L-2"
+        },
+        {
+          "title": "手动拉取已完成",
+          "text": "只导入本次可信快照与交付；云端提交时间和本地保存时间分开。",
+          "who": "Host · 模拟回执",
+          "n": 7,
+          "id": "L-3"
+        },
+        {
+          "title": "原 Agent 读取本地已保全正文",
+          "text": "这是拉取之后独立的本地 Agent 运行；不是云端代验，也不是拉取 API 自己调用模型。",
+          "who": "原 Agent / 模拟工具调用",
+          "n": 8,
+          "id": "L-4"
+        },
+        {
+          "title": "原 Agent 要求补充",
+          "text": "原交付保留，云端新修订待确认；不是本地另分配领取。",
+          "who": "原 Agent / 模拟判断",
+          "n": 9,
+          "id": "L-5"
+        }
+      ]
+    }
+  },
+  {
+    "id": "supplement-cloud-not-local-revision",
+    "ok": true
+  },
+  {
+    "id": "supplement-same-work-second-revision",
+    "ok": true
+  },
+  {
+    "id": "scene-link-only",
+    "ok": true,
+    "actual": {
+      "local": "failed",
+      "cloud": "delivered",
+      "delivery": {
+        "revision": 1,
+        "submittedAt": "2026-11-29T12:58:52.138Z",
+        "onTime": true,
+        "preserved": false,
+        "files": [
+          {
+            "name": "member-differences-r1.csv",
+            "state": "未保全：link",
+            "text": "row,item,result\n12,核查项A,仅按本 Issue 获准说明核查\n26,核查项B,对应关系UNKNOWN\n版本 r1：不自动合并身份，不修改生产。",
+            "bytes": 153
+          },
+          {
+            "name": "verification-notes-r1.md",
+            "state": "未保全：link",
+            "text": "# 核查说明 r1\n唯一正文标识：DELIVERY_BODY_R1_READABLE\n依据：会员与有效会员定义 v2.1：本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。；四店字段映射 v0.5：仅使用脱敏合成字段：甲店 member_key、乙店 member_id；掩码差异不能作为身份合并证据。。未读取 OptraCall 原资产库或 MCP。\n限制：未提供的资料未读取、未核验；身份对应关系保留未知。\n未做：生产修改、联系会员、正式资产发布。",
+            "bytes": 541
+          }
+        ],
+        "bad": "link"
+      },
+      "previous": [],
+      "events": [
+        {
+          "title": "云端登记工作",
+          "text": "受审接单器按已批准策略记账；没有本地常驻轮询。",
+          "who": "GitHub 云端 / 模拟",
+          "n": 1,
+          "id": "C-1"
+        },
+        {
+          "title": "云端已确认领取",
+          "text": "核验 demo-executor-a，先保存唯一领取再发确认。本地是否在线不影响。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 2,
+          "id": "C-2"
+        },
+        {
+          "title": "执行者已报告开工",
+          "text": "同有效领取的独立开工回执；不凭领取确认推断开工。",
+          "who": "外部执行者 / GitHub 模拟",
+          "n": 3,
+          "id": "C-3"
+        },
+        {
+          "title": "云端收到交付登记",
+          "text": "按云端有效领取和提交时点登记；本地尚未拉取/保全/核验。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 4,
+          "id": "C-4"
+        },
+        {
+          "title": "一次授权已保存",
+          "text": "目标、工作片段、禁做、验收及确切外发摘录已固定。",
+          "who": "用户 / 模拟授权",
+          "n": 1,
+          "id": "L-1"
+        },
+        {
+          "title": "GitHub 发布回执已保存",
+          "text": "云端进展尚未拉取；此后变化由云端继续记录。",
+          "who": "原 Agent / 合成 GitHub",
+          "n": 2,
+          "id": "L-2"
+        },
+        {
+          "title": "手动拉取已完成",
+          "text": "只导入本次可信快照与交付；云端提交时间和本地保存时间分开。",
+          "who": "Host · 模拟回执",
+          "n": 7,
+          "id": "L-3"
+        }
+      ]
+    }
+  },
+  {
+    "id": "link-only-no-preservation",
+    "ok": true
+  },
+  {
+    "id": "link-only-no-model-buttons",
+    "ok": true
+  },
+  {
+    "id": "scene-bad-hash",
+    "ok": true,
+    "actual": {
+      "local": "failed",
+      "cloud": "delivered",
+      "delivery": {
+        "revision": 1,
+        "submittedAt": "2026-11-29T12:58:57.049Z",
+        "onTime": true,
+        "preserved": false,
+        "files": [
+          {
+            "name": "member-differences-r1.csv",
+            "state": "未保全：hash",
+            "text": "row,item,result\n12,核查项A,仅按本 Issue 获准说明核查\n26,核查项B,对应关系UNKNOWN\n版本 r1：不自动合并身份，不修改生产。",
+            "bytes": 153
+          },
+          {
+            "name": "verification-notes-r1.md",
+            "state": "未保全：hash",
+            "text": "# 核查说明 r1\n唯一正文标识：DELIVERY_BODY_R1_READABLE\n依据：会员与有效会员定义 v2.1：本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。；四店字段映射 v0.5：仅使用脱敏合成字段：甲店 member_key、乙店 member_id；掩码差异不能作为身份合并证据。。未读取 OptraCall 原资产库或 MCP。\n限制：未提供的资料未读取、未核验；身份对应关系保留未知。\n未做：生产修改、联系会员、正式资产发布。",
+            "bytes": 541
+          }
+        ],
+        "bad": "hash"
+      },
+      "previous": [],
+      "events": [
+        {
+          "title": "云端登记工作",
+          "text": "受审接单器按已批准策略记账；没有本地常驻轮询。",
+          "who": "GitHub 云端 / 模拟",
+          "n": 1,
+          "id": "C-1"
+        },
+        {
+          "title": "云端已确认领取",
+          "text": "核验 demo-executor-a，先保存唯一领取再发确认。本地是否在线不影响。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 2,
+          "id": "C-2"
+        },
+        {
+          "title": "执行者已报告开工",
+          "text": "同有效领取的独立开工回执；不凭领取确认推断开工。",
+          "who": "外部执行者 / GitHub 模拟",
+          "n": 3,
+          "id": "C-3"
+        },
+        {
+          "title": "云端收到交付登记",
+          "text": "按云端有效领取和提交时点登记；本地尚未拉取/保全/核验。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 4,
+          "id": "C-4"
+        },
+        {
+          "title": "一次授权已保存",
+          "text": "目标、工作片段、禁做、验收及确切外发摘录已固定。",
+          "who": "用户 / 模拟授权",
+          "n": 1,
+          "id": "L-1"
+        },
+        {
+          "title": "GitHub 发布回执已保存",
+          "text": "云端进展尚未拉取；此后变化由云端继续记录。",
+          "who": "原 Agent / 合成 GitHub",
+          "n": 2,
+          "id": "L-2"
+        },
+        {
+          "title": "手动拉取已完成",
+          "text": "只导入本次可信快照与交付；云端提交时间和本地保存时间分开。",
+          "who": "Host · 模拟回执",
+          "n": 7,
+          "id": "L-3"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bad-hash-no-preservation",
+    "ok": true
+  },
+  {
+    "id": "bad-hash-no-model-buttons",
+    "ok": true
+  },
+  {
+    "id": "scene-identity",
+    "ok": true,
+    "actual": {
+      "local": "published",
+      "cloud": "published",
+      "delivery": null,
+      "previous": [],
+      "events": [
+        {
+          "title": "一次授权已保存",
+          "text": "目标、工作片段、禁做、验收及确切外发摘录已固定。",
+          "who": "用户 / 模拟授权",
+          "n": 1,
+          "id": "L-1"
+        },
+        {
+          "title": "GitHub 发布回执已保存",
+          "text": "云端进展尚未拉取；此后变化由云端继续记录。",
+          "who": "原 Agent / 合成 GitHub",
+          "n": 2,
+          "id": "L-2"
+        }
+      ]
+    }
+  },
+  {
+    "id": "scene-expired",
+    "ok": true,
+    "actual": {
+      "local": "expired",
+      "cloud": "expired",
+      "delivery": null,
+      "previous": [],
+      "events": [
+        {
+          "title": "云端登记工作",
+          "text": "受审接单器按已批准策略记账；没有本地常驻轮询。",
+          "who": "GitHub 云端 / 模拟",
+          "n": 1,
+          "id": "C-1"
+        },
+        {
+          "title": "云端已确认领取",
+          "text": "核验 demo-executor-a，先保存唯一领取再发确认。本地是否在线不影响。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 2,
+          "id": "C-2"
+        },
+        {
+          "title": "执行者已报告开工",
+          "text": "同有效领取的独立开工回执；不凭领取确认推断开工。",
+          "who": "外部执行者 / GitHub 模拟",
+          "n": 3,
+          "id": "C-3"
+        },
+        {
+          "title": "云端拒绝过期交付",
+          "text": "没有把这次逾期提交记成按时有效。",
+          "who": "Host · 模拟回执",
+          "n": 4,
+          "id": "C-4"
+        },
+        {
+          "title": "一次授权已保存",
+          "text": "目标、工作片段、禁做、验收及确切外发摘录已固定。",
+          "who": "用户 / 模拟授权",
+          "n": 1,
+          "id": "L-1"
+        },
+        {
+          "title": "GitHub 发布回执已保存",
+          "text": "云端进展尚未拉取；此后变化由云端继续记录。",
+          "who": "原 Agent / 合成 GitHub",
+          "n": 2,
+          "id": "L-2"
+        },
+        {
+          "title": "手动拉取已完成",
+          "text": "只导入本次可信快照与交付；云端提交时间和本地保存时间分开。",
+          "who": "Host · 模拟回执",
+          "n": 7,
+          "id": "L-3"
+        }
+      ]
+    }
+  },
+  {
+    "id": "scene-late",
+    "ok": true,
+    "actual": {
+      "local": "cancelled",
+      "cloud": "cancelled",
+      "delivery": null,
+      "previous": [],
+      "events": [
+        {
+          "title": "云端登记工作",
+          "text": "受审接单器按已批准策略记账；没有本地常驻轮询。",
+          "who": "GitHub 云端 / 模拟",
+          "n": 1,
+          "id": "C-1"
+        },
+        {
+          "title": "云端已确认领取",
+          "text": "核验 demo-executor-a，先保存唯一领取再发确认。本地是否在线不影响。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 2,
+          "id": "C-2"
+        },
+        {
+          "title": "执行者已报告开工",
+          "text": "同有效领取的独立开工回执；不凭领取确认推断开工。",
+          "who": "外部执行者 / GitHub 模拟",
+          "n": 3,
+          "id": "C-3"
+        },
+        {
+          "title": "云端已取消",
+          "text": "后续资格结束，对方实际停止待核。",
+          "who": "Host · 模拟回执",
+          "n": 4,
+          "id": "C-4"
+        },
+        {
+          "title": "迟到交付另存历史",
+          "text": "旧领取无效，不覆盖当前有效记录，也不启动本地模型。",
+          "who": "Host · 模拟回执",
+          "n": 5,
+          "id": "C-5"
+        },
+        {
+          "title": "一次授权已保存",
+          "text": "目标、工作片段、禁做、验收及确切外发摘录已固定。",
+          "who": "用户 / 模拟授权",
+          "n": 1,
+          "id": "L-1"
+        },
+        {
+          "title": "GitHub 发布回执已保存",
+          "text": "云端进展尚未拉取；此后变化由云端继续记录。",
+          "who": "原 Agent / 合成 GitHub",
+          "n": 2,
+          "id": "L-2"
+        },
+        {
+          "title": "手动拉取已完成",
+          "text": "只导入本次可信快照与交付；云端提交时间和本地保存时间分开。",
+          "who": "Host · 模拟回执",
+          "n": 8,
+          "id": "L-3"
+        }
+      ]
+    }
+  },
+  {
+    "id": "scene-conflict",
+    "ok": true,
+    "actual": {
+      "local": "accepted",
+      "cloud": "delivered",
+      "delivery": {
+        "revision": 1,
+        "submittedAt": "2026-11-29T12:59:16.647Z",
+        "onTime": true,
+        "preserved": true,
+        "files": [
+          {
+            "name": "member-differences-r1.csv",
+            "state": "本次拉取已保全 · 合成",
+            "text": "row,item,result\n12,核查项A,仅按本 Issue 获准说明核查\n26,核查项B,对应关系UNKNOWN\n版本 r1：不自动合并身份，不修改生产。",
+            "bytes": 153
+          },
+          {
+            "name": "verification-notes-r1.md",
+            "state": "本次拉取已保全 · 合成",
+            "text": "# 核查说明 r1\n唯一正文标识：DELIVERY_BODY_R1_READABLE\n依据：会员与有效会员定义 v2.1：本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。；四店字段映射 v0.5：仅使用脱敏合成字段：甲店 member_key、乙店 member_id；掩码差异不能作为身份合并证据。。未读取 OptraCall 原资产库或 MCP。\n限制：未提供的资料未读取、未核验；身份对应关系保留未知。\n未做：生产修改、联系会员、正式资产发布。",
+            "bytes": 541
+          }
+        ],
+        "bad": null
+      },
+      "previous": [],
+      "controlPending": {
+        "requestId": "demo-control-1795957158392-accepted",
+        "decision": "accepted"
+      },
+      "events": [
+        {
+          "title": "云端登记工作",
+          "text": "受审接单器按已批准策略记账；没有本地常驻轮询。",
+          "who": "GitHub 云端 / 模拟",
+          "n": 1,
+          "id": "C-1"
+        },
+        {
+          "title": "云端已确认领取",
+          "text": "核验 demo-executor-a，先保存唯一领取再发确认。本地是否在线不影响。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 2,
+          "id": "C-2"
+        },
+        {
+          "title": "执行者已报告开工",
+          "text": "同有效领取的独立开工回执；不凭领取确认推断开工。",
+          "who": "外部执行者 / GitHub 模拟",
+          "n": 3,
+          "id": "C-3"
+        },
+        {
+          "title": "云端收到交付登记",
+          "text": "按云端有效领取和提交时点登记；本地尚未拉取/保全/核验。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 4,
+          "id": "C-4"
+        },
+        {
+          "title": "同键不同内容已拒绝",
+          "text": "新 facts/版本不能返回旧成功，原交付保持。",
+          "who": "Host · 模拟回执",
+          "n": 5,
+          "id": "C-5"
+        },
+        {
+          "title": "一次授权已保存",
+          "text": "目标、工作片段、禁做、验收及确切外发摘录已固定。",
+          "who": "用户 / 模拟授权",
+          "n": 1,
+          "id": "L-1"
+        },
+        {
+          "title": "GitHub 发布回执已保存",
+          "text": "云端进展尚未拉取；此后变化由云端继续记录。",
+          "who": "原 Agent / 合成 GitHub",
+          "n": 2,
+          "id": "L-2"
+        },
+        {
+          "title": "手动拉取已完成",
+          "text": "只导入本次可信快照与交付；云端提交时间和本地保存时间分开。",
+          "who": "Host · 模拟回执",
+          "n": 8,
+          "id": "L-3"
+        },
+        {
+          "title": "原 Agent 读取本地已保全正文",
+          "text": "这是拉取之后独立的本地 Agent 运行；不是云端代验，也不是拉取 API 自己调用模型。",
+          "who": "原 Agent / 模拟工具调用",
+          "n": 9,
+          "id": "L-4"
+        },
+        {
+          "title": "接受片段并保存原任务新报告",
+          "text": "本地判断/保存已完成；向云端提交核验反馈，待后续拉取确认登记。",
+          "who": "原 Agent / 模拟判断与原工具保存",
+          "n": 10,
+          "id": "L-5"
+        }
+      ]
+    }
+  },
+  {
+    "id": "scene-human",
+    "ok": true,
+    "actual": {
+      "local": "intervention",
+      "cloud": "delivered",
+      "delivery": {
+        "revision": 1,
+        "submittedAt": "2026-11-29T12:59:21.530Z",
+        "onTime": true,
+        "preserved": true,
+        "files": [
+          {
+            "name": "member-differences-r1.csv",
+            "state": "本次拉取已保全 · 合成",
+            "text": "row,item,result\n12,核查项A,仅按本 Issue 获准说明核查\n26,核查项B,对应关系UNKNOWN\n版本 r1：不自动合并身份，不修改生产。",
+            "bytes": 153
+          },
+          {
+            "name": "verification-notes-r1.md",
+            "state": "本次拉取已保全 · 合成",
+            "text": "# 核查说明 r1\n唯一正文标识：DELIVERY_BODY_R1_READABLE\n依据：会员与有效会员定义 v2.1：本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。；四店字段映射 v0.5：仅使用脱敏合成字段：甲店 member_key、乙店 member_id；掩码差异不能作为身份合并证据。。未读取 OptraCall 原资产库或 MCP。\n限制：未提供的资料未读取、未核验；身份对应关系保留未知。\n未做：生产修改、联系会员、正式资产发布。",
+            "bytes": 541
+          }
+        ],
+        "bad": null
+      },
+      "previous": [],
+      "events": [
+        {
+          "title": "云端登记工作",
+          "text": "受审接单器按已批准策略记账；没有本地常驻轮询。",
+          "who": "GitHub 云端 / 模拟",
+          "n": 1,
+          "id": "C-1"
+        },
+        {
+          "title": "云端已确认领取",
+          "text": "核验 demo-executor-a，先保存唯一领取再发确认。本地是否在线不影响。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 2,
+          "id": "C-2"
+        },
+        {
+          "title": "执行者已报告开工",
+          "text": "同有效领取的独立开工回执；不凭领取确认推断开工。",
+          "who": "外部执行者 / GitHub 模拟",
+          "n": 3,
+          "id": "C-3"
+        },
+        {
+          "title": "云端收到交付登记",
+          "text": "按云端有效领取和提交时点登记；本地尚未拉取/保全/核验。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 4,
+          "id": "C-4"
+        },
+        {
+          "title": "一次授权已保存",
+          "text": "目标、工作片段、禁做、验收及确切外发摘录已固定。",
+          "who": "用户 / 模拟授权",
+          "n": 1,
+          "id": "L-1"
+        },
+        {
+          "title": "GitHub 发布回执已保存",
+          "text": "云端进展尚未拉取；此后变化由云端继续记录。",
+          "who": "原 Agent / 合成 GitHub",
+          "n": 2,
+          "id": "L-2"
+        },
+        {
+          "title": "手动拉取已完成",
+          "text": "只导入本次可信快照与交付；云端提交时间和本地保存时间分开。",
+          "who": "Host · 模拟回执",
+          "n": 7,
+          "id": "L-3"
+        },
+        {
+          "title": "原 Agent 读取本地已保全正文",
+          "text": "这是拉取之后独立的本地 Agent 运行；不是云端代验，也不是拉取 API 自己调用模型。",
+          "who": "原 Agent / 模拟工具调用",
+          "n": 8,
+          "id": "L-4"
+        },
+        {
+          "title": "发现超范围补充请求",
+          "text": "未增加门店或披露资料，等待用户决定。",
+          "who": "原 Agent / 模拟判断",
+          "n": 9,
+          "id": "L-5"
+        }
+      ]
+    }
+  },
+  {
+    "id": "browser-errors",
+    "ok": true,
+    "actual": []
+  },
+  {
+    "id": "network-loopback-only",
+    "ok": true,
+    "actual": [
+      {
+        "url": "http://127.0.0.1:4190/openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html",
+        "method": "GET",
+        "allowed": true
+      },
+      {
+        "url": "http://127.0.0.1:4190/openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html",
+        "method": "GET",
+        "allowed": true
+      }
+    ]
+  }
+]

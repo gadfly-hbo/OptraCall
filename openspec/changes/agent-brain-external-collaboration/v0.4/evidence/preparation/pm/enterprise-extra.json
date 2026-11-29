@@ -1,0 +1,4 @@
+{
+  "status": "PASS",
+  "scope": "synthetic prototype only; choose existing enterprise by name -> original auth, cancel yields zero work"
+}

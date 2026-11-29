@@ -1,0 +1,29 @@
+{
+  "version": "0.4",
+  "status": "AWAITING_USER_CONFIRMATION",
+  "issue_number": 155,
+  "issue_updated_by_this_preparation": false,
+  "product_implementation_started": false,
+  "pushed": false,
+  "main": "418a8f8a2d6c627cd1984a4e87924b1349228bb2",
+  "implementation_candidate": "2f6907bd0becb7d72ad52187259f051c2e1875a3",
+  "review_record_base": "7dbfee3fd09915c9209aef3a720ac53ecee0f0ef",
+  "files": [
+    {
+      "path": "spec.md",
+      "bytes": 26612,
+      "sha256": "94735ea7d215957f5b1079605f903b3b825e6182664e158a41c23bc6d37abf06"
+    },
+    {
+      "path": "tasks.md",
+      "bytes": 5775,
+      "sha256": "10867947a30580b0199680b851e99cbac62e1f6c3f304acce03de25b328e4085"
+    },
+    {
+      "path": "ui-demo.html",
+      "bytes": 98292,
+      "sha256": "f4c59835d735e6cdb2bbe17e14b0520fbb1ddbfd761826906e5aabb383e3d159"
+    }
+  ],
+  "notes": "Source HEAD is the review-record base, not the identity of these uncommitted new files. Authorize Issue synchronization only after user confirmation of this package."
+}

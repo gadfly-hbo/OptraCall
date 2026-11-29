@@ -1,0 +1,80 @@
+{
+  "inputSha256": "f8e10296d1855ab479229085f0d38561daa761d4b3c87212831f6cfee177fb4d",
+  "boundary": "synthetic prototype only, no real cloud or GitHub/Host/MCP/model proof",
+  "results": [
+    {
+      "case": "manual-cloud-claim-start-delivery-local-review-repeat-b-zero",
+      "status": "PASS"
+    },
+    {
+      "case": "local-closed-cloud-continues-reopen-no-auto-pull",
+      "status": "PASS"
+    },
+    {
+      "case": "pull-failure-preserves-snapshot-manual-retry",
+      "status": "PASS"
+    },
+    {
+      "case": "cancel-sync-and-close-invalidates-old-response",
+      "status": "PASS"
+    },
+    {
+      "case": "control-pending-only-matching-cloud-confirmation-clears",
+      "status": "PASS"
+    },
+    {
+      "case": "on-time-cloud-accept-later-pull-not-late",
+      "status": "PASS"
+    },
+    {
+      "case": "explicit-auto-review-after-pull-no-reclaim-delivered",
+      "status": "PASS"
+    },
+    {
+      "case": "cloud-queue-not-fake-claim-explicit-recovery-pull",
+      "status": "PASS"
+    },
+    {
+      "case": "helper-offline",
+      "status": "PASS"
+    },
+    {
+      "case": "unknown",
+      "status": "PASS"
+    },
+    {
+      "case": "busy",
+      "status": "PASS"
+    },
+    {
+      "case": "link-only",
+      "status": "PASS"
+    },
+    {
+      "case": "bad-hash",
+      "status": "PASS"
+    },
+    {
+      "case": "expired",
+      "status": "PASS"
+    },
+    {
+      "case": "late",
+      "status": "PASS"
+    },
+    {
+      "case": "supplement",
+      "status": "PASS"
+    },
+    {
+      "case": "failure-after-success-keeps-known-time-and-state",
+      "status": "PASS"
+    },
+    {
+      "case": "accepted-vs-preserved-time-and-repeated-sync-stability",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "external": []
+}

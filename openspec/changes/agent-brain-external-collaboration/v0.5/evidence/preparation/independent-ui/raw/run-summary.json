@@ -1,0 +1,28 @@
+{
+  "r01": {
+    "checks": 57,
+    "false_ids": [
+      "queued-and-helper"
+    ]
+  },
+  "r02": {
+    "checks": 105,
+    "false_ids": []
+  },
+  "r03": {
+    "checks": 25,
+    "false_ids": [
+      "visible-accepted-local-preserved-times"
+    ]
+  },
+  "r04": {
+    "checks": 15,
+    "false_ids": [
+      "pending-reason-busy"
+    ]
+  },
+  "r05": {
+    "checks": 4,
+    "false_ids": []
+  }
+}

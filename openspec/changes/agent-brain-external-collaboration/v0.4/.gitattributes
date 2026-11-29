@@ -1,0 +1,24 @@
+# Preserve exact synthetic raw evidence bytes; individual capture paths only.
+"evidence/preparation/independent-ui/dom/asset-graph-1440-light.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/asset-mapping-1440-light.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/asset-method-1440-light.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/asset-semantic-1440-light.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/asset-skill-1440-light.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/assets-1024-dark.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/assets-1024-light.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/assets-1440-dark.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/assets-1440-light.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/assets-390-dark.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/assets-390-light.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/assets-empty-1440-light.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/assets-error-1440-light.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/assets-no-github-1440-light.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/assets-offline-1440-light.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/confirmed-asset-missing-status.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/confirmed-asset-revoked-status.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/confirmed-skill-version-package-identity.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/final-asset-missing.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/final-asset-revoked.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/final-skill-detail.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/final-skill-reference.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/matrix.tsv" -text whitespace=cr-at-eol

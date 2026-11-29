@@ -1,0 +1,429 @@
+[
+  {
+    "id": "case-four-tabs",
+    "ok": true
+  },
+  {
+    "id": "case-exact-return",
+    "ok": true
+  },
+  {
+    "id": "independent-task-requirement",
+    "ok": true
+  },
+  {
+    "id": "report-unknown-requirement",
+    "ok": true
+  },
+  {
+    "id": "draft-requirement",
+    "ok": true
+  },
+  {
+    "id": "draft-after-tabs-requirement",
+    "ok": true
+  },
+  {
+    "id": "independent-task-analysis",
+    "ok": true
+  },
+  {
+    "id": "report-unknown-analysis",
+    "ok": true
+  },
+  {
+    "id": "draft-analysis",
+    "ok": true
+  },
+  {
+    "id": "draft-after-tabs-analysis",
+    "ok": true
+  },
+  {
+    "id": "independent-task-plan",
+    "ok": true
+  },
+  {
+    "id": "report-unknown-plan",
+    "ok": true
+  },
+  {
+    "id": "draft-plan",
+    "ok": true
+  },
+  {
+    "id": "draft-after-tabs-plan",
+    "ok": true
+  },
+  {
+    "id": "independent-task-decision",
+    "ok": true
+  },
+  {
+    "id": "report-unknown-decision",
+    "ok": true
+  },
+  {
+    "id": "draft-decision",
+    "ok": true
+  },
+  {
+    "id": "draft-after-tabs-decision",
+    "ok": true
+  },
+  {
+    "id": "independent-task-trial",
+    "ok": true
+  },
+  {
+    "id": "report-unknown-trial",
+    "ok": true
+  },
+  {
+    "id": "draft-trial",
+    "ok": true
+  },
+  {
+    "id": "draft-after-tabs-trial",
+    "ok": true
+  },
+  {
+    "id": "independent-task-review",
+    "ok": true
+  },
+  {
+    "id": "report-unknown-review",
+    "ok": true
+  },
+  {
+    "id": "draft-review",
+    "ok": true
+  },
+  {
+    "id": "draft-after-tabs-review",
+    "ok": true
+  },
+  {
+    "id": "six-internal-zero-work",
+    "ok": true
+  },
+  {
+    "id": "no-gh-local-assets",
+    "ok": true
+  },
+  {
+    "id": "empty-is-success",
+    "ok": true
+  },
+  {
+    "id": "asset-retry",
+    "ok": true
+  },
+  {
+    "id": "mcp-retry",
+    "ok": true
+  },
+  {
+    "id": "asset-missing-no-read",
+    "ok": true
+  },
+  {
+    "id": "asset-revoked-no-read",
+    "ok": true
+  },
+  {
+    "id": "enterprise-returns-auth",
+    "ok": true
+  },
+  {
+    "id": "enterprise-cancel-zero",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-task/analysis-1440-light",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-case/projects-1440-light",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-assets-1440-light",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-setup-1440-light",
+    "ok": true
+  },
+  {
+    "id": "initial-focus-1440-light",
+    "ok": true
+  },
+  {
+    "id": "drawer-width-1440-light",
+    "ok": true
+  },
+  {
+    "id": "tab-contained-1440-light",
+    "ok": true
+  },
+  {
+    "id": "shift-tab-wrap-1440-light",
+    "ok": true
+  },
+  {
+    "id": "escape-return-1440-light",
+    "ok": true
+  },
+  {
+    "id": "unpulled-work-no-overflow-1440-light",
+    "ok": true
+  },
+  {
+    "id": "delivery-no-overflow-1440-light",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-task/analysis-1440-dark",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-case/projects-1440-dark",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-assets-1440-dark",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-setup-1440-dark",
+    "ok": true
+  },
+  {
+    "id": "initial-focus-1440-dark",
+    "ok": true
+  },
+  {
+    "id": "drawer-width-1440-dark",
+    "ok": true
+  },
+  {
+    "id": "tab-contained-1440-dark",
+    "ok": true
+  },
+  {
+    "id": "shift-tab-wrap-1440-dark",
+    "ok": true
+  },
+  {
+    "id": "escape-return-1440-dark",
+    "ok": true
+  },
+  {
+    "id": "unpulled-work-no-overflow-1440-dark",
+    "ok": true
+  },
+  {
+    "id": "delivery-no-overflow-1440-dark",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-task/analysis-1024-light",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-case/projects-1024-light",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-assets-1024-light",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-setup-1024-light",
+    "ok": true
+  },
+  {
+    "id": "initial-focus-1024-light",
+    "ok": true
+  },
+  {
+    "id": "drawer-width-1024-light",
+    "ok": true
+  },
+  {
+    "id": "tab-contained-1024-light",
+    "ok": true
+  },
+  {
+    "id": "shift-tab-wrap-1024-light",
+    "ok": true
+  },
+  {
+    "id": "escape-return-1024-light",
+    "ok": true
+  },
+  {
+    "id": "unpulled-work-no-overflow-1024-light",
+    "ok": true
+  },
+  {
+    "id": "delivery-no-overflow-1024-light",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-task/analysis-1024-dark",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-case/projects-1024-dark",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-assets-1024-dark",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-setup-1024-dark",
+    "ok": true
+  },
+  {
+    "id": "initial-focus-1024-dark",
+    "ok": true
+  },
+  {
+    "id": "drawer-width-1024-dark",
+    "ok": true
+  },
+  {
+    "id": "tab-contained-1024-dark",
+    "ok": true
+  },
+  {
+    "id": "shift-tab-wrap-1024-dark",
+    "ok": true
+  },
+  {
+    "id": "escape-return-1024-dark",
+    "ok": true
+  },
+  {
+    "id": "unpulled-work-no-overflow-1024-dark",
+    "ok": true
+  },
+  {
+    "id": "delivery-no-overflow-1024-dark",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-task/analysis-390-light",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-case/projects-390-light",
+    "ok": true
+  },
+  {
+    "id": "local-table-scroll-light",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-assets-390-light",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-setup-390-light",
+    "ok": true
+  },
+  {
+    "id": "initial-focus-390-light",
+    "ok": true
+  },
+  {
+    "id": "drawer-width-390-light",
+    "ok": true
+  },
+  {
+    "id": "tab-contained-390-light",
+    "ok": true
+  },
+  {
+    "id": "shift-tab-wrap-390-light",
+    "ok": true
+  },
+  {
+    "id": "escape-return-390-light",
+    "ok": true
+  },
+  {
+    "id": "unpulled-work-no-overflow-390-light",
+    "ok": true
+  },
+  {
+    "id": "delivery-no-overflow-390-light",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-task/analysis-390-dark",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-case/projects-390-dark",
+    "ok": true
+  },
+  {
+    "id": "local-table-scroll-dark",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-assets-390-dark",
+    "ok": true
+  },
+  {
+    "id": "no-overflow-setup-390-dark",
+    "ok": true
+  },
+  {
+    "id": "initial-focus-390-dark",
+    "ok": true
+  },
+  {
+    "id": "drawer-width-390-dark",
+    "ok": true
+  },
+  {
+    "id": "tab-contained-390-dark",
+    "ok": true
+  },
+  {
+    "id": "shift-tab-wrap-390-dark",
+    "ok": true
+  },
+  {
+    "id": "escape-return-390-dark",
+    "ok": true
+  },
+  {
+    "id": "unpulled-work-no-overflow-390-dark",
+    "ok": true
+  },
+  {
+    "id": "delivery-no-overflow-390-dark",
+    "ok": true
+  },
+  {
+    "id": "r02-browser-errors",
+    "ok": true,
+    "actual": []
+  },
+  {
+    "id": "r02-loopback-only",
+    "ok": true,
+    "actual": [
+      {
+        "url": "http://127.0.0.1:4190/openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html",
+        "allowed": true
+      }
+    ]
+  }
+]

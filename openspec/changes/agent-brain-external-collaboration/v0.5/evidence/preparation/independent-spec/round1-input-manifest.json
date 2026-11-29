@@ -1,0 +1,30 @@
+{
+  "timeUtc": "2026-11-29T12:52:23.342597+00:00",
+  "reviewer": "issue155_v04_spec_review; non-author v0.5 preparation reviewer",
+  "root": "/workspace/OptraCall-issue155-v04",
+  "head": "7dbfee3fd09915c9209aef3a720ac53ecee0f0ef",
+  "firstReadSha256": {
+    "spec.md": "4cb840243c4545f22ff70534b9e35eefa31ca509706d82f9f0a2ceb89424e83f",
+    "tasks.md": "e8a4b999ad7b6cacc6704e396c4ff02061bc90afdaaa4381cf171f2fba0305ec",
+    "cloud-receiver-research.md": "0997440027b1f7caa0eaf10e68d76a07e752560bce1a47e1be16a1f30afb760f"
+  },
+  "reportTimeFiles": [
+    {
+      "name": "spec.md",
+      "sha256": "4cb840243c4545f22ff70534b9e35eefa31ca509706d82f9f0a2ceb89424e83f",
+      "bytes": 30741
+    },
+    {
+      "name": "tasks.md",
+      "sha256": "e8a4b999ad7b6cacc6704e396c4ff02061bc90afdaaa4381cf171f2fba0305ec",
+      "bytes": 6425
+    },
+    {
+      "name": "cloud-receiver-research.md",
+      "sha256": "0997440027b1f7caa0eaf10e68d76a07e752560bce1a47e1be16a1f30afb760f",
+      "bytes": 5279
+    }
+  ],
+  "uiStatus": "copied old draft at task start; root modifying; no final UI conclusion",
+  "scope": "Read-only spec/tasks/research and independent public official GitHub documentation; no accounts, services, workflows, products or model calls"
+}

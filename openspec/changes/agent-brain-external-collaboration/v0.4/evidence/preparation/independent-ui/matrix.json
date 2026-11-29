@@ -1,0 +1,746 @@
+[
+  {
+    "基准条目": "spec §1/§12",
+    "预期": "方向与三件待确认；不推送/Issue/产品实施",
+    "实际Demo入口/代码": "显著合成/待确认标记；只读访问本目录",
+    "证据": "input-identity.json; frozen-input-identity.json; screenshots/initial-home-1440-light.png",
+    "差异或边界": "产品源码未作为本轮UI验收对象；所有读写仅指定证据根与浏览器内存/sessionStorage",
+    "结论": "准备边界符合"
+  },
+  {
+    "基准条目": "spec §2 Host",
+    "预期": "环境/权限/状态事实与Agent模拟判断分开",
+    "实际Demo入口/代码": "taskPage/workPage/deliveryPage；模拟标签与事实回执",
+    "证据": "raw/results.json scene-normal; screenshots/accepted-work-390-light.png",
+    "差异或边界": "实际Host/Pi判断和原工具调用未运行",
+    "结论": "设计层通过"
+  },
+  {
+    "基准条目": "spec §2 Agent/Pi",
+    "预期": "查读可选，无固定推理前置；Pi原Skill职责",
+    "实际Demo入口/代码": "Task内部选择无需查读；资产页说明；Skill正文",
+    "证据": "raw/results.json six-internal-zero-works; screenshots/confirmed-skill-version-package-identity.png",
+    "差异或边界": "无实际Runtime/SDK检查，官方包/版本/复用待工程最终复核",
+    "结论": "设计层通过"
+  },
+  {
+    "基准条目": "spec §2 减少操作",
+    "预期": "合理默认、名称选择、一次确认、自动收件演示",
+    "实际Demo入口/代码": "authorize/enterprise selection；默认已关联项目企业",
+    "证据": "raw/enterprise-results.json; screenshots/enterprise-final-unlinked-390-dark.png",
+    "差异或边界": "无所测差异；实际产品/服务待工程阶段验证",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §3.1",
+    "预期": "六Task可内部完成，外部全无仍保草稿、原报告、来源",
+    "实际Demo入口/代码": "project→六类Task→internal→四页签；no-github与mcp-offline场景",
+    "证据": "raw/results.json project-independent-*/draft-retained-*/four-tabs-draft-*; screenshots/task-review-internal-1440-light.png",
+    "差异或边界": "无所测差异；实际产品/服务待工程阶段验证",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §3.2",
+    "预期": "GitHub工作片段交回原Task；无WB/第三方MCP",
+    "实际Demo入口/代码": "work/issue/delivery",
+    "证据": "raw/results.json scene-normal; screenshots/accepted-work-1440-light.png",
+    "差异或边界": "无所测差异；实际产品/服务待工程阶段验证",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §4.1 语义/图",
+    "预期": "准确版本正文、来源/图；原库权威",
+    "实际Demo入口/代码": "assets→read-semantic/mapping/method；graph",
+    "证据": "screenshots/asset-semantic-1440-light.png; screenshots/asset-mapping-1440-light.png; screenshots/asset-graph-1440-light.png",
+    "差异或边界": "只读合成内容；来源SHA为示例，不证明真实Store版本",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §4.1 Skill",
+    "预期": "准确合成包版本/身份，说明及配套参考可读",
+    "实际Demo入口/代码": "read-skill→details/skill-ref",
+    "证据": "raw/supplement-results.json confirmed-skill-version-package-identity; screenshots/confirmed-skill-version-package-identity.png; screenshots/final-skill-reference.png",
+    "差异或边界": "首轮泛称固定包版本缺口见UI-02，保留旧截图",
+    "结论": "UI准备通过（已补齐）"
+  },
+  {
+    "基准条目": "spec §4.2 故障",
+    "预期": "离线/目录失败/空/准确版缺失/撤回区分；恢复不伪读",
+    "实际Demo入口/代码": "mcp-offline/asset-error/empty query/asset-missing/asset-revoked",
+    "证据": "raw/results.json asset-error-distinct/asset-success-empty/mcp-recovery; raw/supplement-results.json; screenshots/confirmed-asset-revoked-status.png",
+    "差异或边界": "无所测差异；实际产品/服务待工程阶段验证",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §4.2 权限",
+    "预期": "owner/profile/current-run/前后复核/分页；无写权",
+    "实际Demo入口/代码": "Demo仅说明，模拟阻止不可用内容",
+    "证据": "spec.md §4.2; raw/supplement-results.json",
+    "差异或边界": "权限负例、分页/返回前撤权均未实际验证",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec §5 范围字段",
+    "预期": "goal/scope/forbidden/criteria可改；名称/可信库账户/期限额度；零摘录",
+    "实际Demo入口/代码": "authorize→live preview→snapshot/issue",
+    "证据": "raw/results.json auth-live-preview/snapshot-read-only; screenshots/auth-custom-zero-disclosures-1440-light.png; screenshots/final-b-only-claim.png",
+    "差异或边界": "无所测差异；实际产品/服务待工程阶段验证",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §5 披露边界",
+    "预期": "只发所选确切摘录；未选不被交付冒称采用",
+    "实际Demo入口/代码": "b-only+零摘录→Issue/snapshot→file-1",
+    "证据": "raw/final-results.json fixed-zero-disclosure-file-basis; screenshots/final-zero-disclosure-file.png",
+    "差异或边界": "真实出站内容校验待工程；无MCP地址/令牌或外部原库访问",
+    "结论": "UI准备通过（已补齐）"
+  },
+  {
+    "基准条目": "spec §5 企业缺失",
+    "预期": "名称选已有企业；取消/内部零发单；关联后授权",
+    "实际Demo入口/代码": "enterprise-unlinked→associate-enterprise",
+    "证据": "raw/enterprise-results.json; screenshots/enterprise-final-unlinked-1440-light.png; screenshots/enterprise-final-selected-auth-390-dark.png",
+    "差异或边界": "只合成单企业选项；真实多企业/歧义/稳定身份与权限待工程",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §5 autoResume",
+    "预期": "默认true；false保全待手动单次，不改后续；busy/paused不能绕过",
+    "实际Demo入口/代码": "auth-auto=false→pending→review；busy/pause/reject",
+    "证据": "raw/final-results.json auto-review-false-no-model-read/manual-single-review-keeps-false/manual-review-respects-busy/reject-respects-busy; raw/supplement-results.json; screenshots/final-auto-false-pending.png",
+    "差异或边界": "无所测差异；实际产品/服务待工程阶段验证",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §5 确认前取消",
+    "预期": "Escape/关闭/取消回原触发；无work/发布",
+    "实际Demo入口/代码": "授权取消和企业关联取消",
+    "证据": "raw/results.json authorization-cancel-zero; raw/final-results.json final-close-return-*; raw/enterprise-results.json",
+    "差异或边界": "无所测差异；实际产品/服务待工程阶段验证",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §6.1 身份/领取",
+    "预期": "允许账户准确；单有效claim；机器段与用户说明分开",
+    "实际Demo入口/代码": "b-only→simulate；duplicate→issue preview",
+    "证据": "raw/final-results.json fixed-allowed-account-b-only; raw/results.json scene-duplicate; screenshots/final-b-only-claim.png",
+    "差异或边界": "真实GitHub API stable ID/CAS/lease/旧epoch/恶意实例未验证",
+    "结论": "UI准备通过（已修）"
+  },
+  {
+    "基准条目": "spec §6.1 question/renew/release",
+    "预期": "窄协议、当前资格、超范围决定",
+    "实际Demo入口/代码": "Issue规则说明；无逐动作模拟表单",
+    "证据": "spec.md §6.1",
+    "差异或边界": "未逐一演示question/renew/release/续租/释放/编辑伪造；非本轮真实服务检查",
+    "结论": "文档合同通过；工程/逐动作UI待执行"
+  },
+  {
+    "基准条目": "spec §6.2",
+    "预期": "正文/固定提交交付，每件失败不假保全，不执行代码",
+    "实际Demo入口/代码": "delivery→file；link-only/bad-hash",
+    "证据": "raw/results.json link-only-no-readable-files/bad-hash-no-readable-files; raw/supplement-results.json unpreserved-no-review-or-reject; screenshots/delivery-link-only-1440-light.png",
+    "差异或边界": "无所测差异；实际产品/服务待工程阶段验证",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §6.3",
+    "预期": "UNKNOWN只读核定不重发；换号停止；重开保全",
+    "实际Demo入口/代码": "unknown→reload→resolve；identity；prepared reload",
+    "证据": "raw/results.json unknown-reload-no-republish/unknown-readonly-resolve/scene-identity; raw/supplement-results.json prepared-reload-no-replay",
+    "差异或边界": "持久游标/分页/限流/事件编辑删除/实际后台订阅待工程",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §7 正文与判断",
+    "预期": "示例正文可读；接受/补充/不接受分开；同Issue修订保留旧不足",
+    "实际Demo入口/代码": "file-0/file-1；supplement→v2；manual reject idle",
+    "证据": "raw/results.json supplement-same-issue-history; raw/supplement-results.json confirmed-reject-idle-ends-work; screenshots/scenario-supplement-v2-1440-light.png",
+    "差异或边界": "无所测差异；实际产品/服务待工程阶段验证",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §7 同任务续接",
+    "预期": "busy/pause pending；恢复核验；Case/目标/资产权威不随接受改变",
+    "实际Demo入口/代码": "busy→idle；pause→simulate→resume；reports/Case",
+    "证据": "raw/results.json busy-idle-accepted/paused-not-accepted/resume-no-republish; raw/final-results.json; screenshots/scenario-paused-pending-1440-light.png",
+    "差异或边界": "无所测差异；实际产品/服务待工程阶段验证",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §8 停止/终态",
+    "预期": "取消/到期/迟到/冲突；UNKNOWN额度不抹；旧事实保留",
+    "实际Demo入口/代码": "cancel/expired/late/conflict/rejected",
+    "证据": "raw/results.json scene-expired/scene-late/scene-conflict/cancel-separates-stop; raw/supplement-results.json confirmed-reject-idle-ends-work",
+    "差异或边界": "实际停止/清理/跨期原子性与旧远端数据迁移/回退未运行",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §9 主布局",
+    "预期": "180侧栏/310右栏；标题来源tabs工作区同边界；无默认文件栏",
+    "实际Demo入口/代码": "Task .rail/.grid；三宽亮暗",
+    "证据": "dom/final-task-*.json; screenshots/task-analysis-1440-light.png; screenshots/task-analysis-1024-dark.png; screenshots/task-analysis-390-dark.png",
+    "差异或边界": "无所测差异；实际产品/服务待工程阶段验证",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §9 响应式",
+    "预期": "1440/1024/390亮暗；单列/局部表格滚动；无整页横溢",
+    "实际Demo入口/代码": "Task/Case/project/assets/setup/work/delivery响应式",
+    "证据": "raw/results.json no-page-overflow-*; raw/final-results.json final-*-overflow-*/final-table-local-scroll-*; screenshots/final-case-390-light.png",
+    "差异或边界": "全页截图在正常scrollTo(0,0)后生成；未采用拼接偏移当布局缺陷",
+    "结论": "UI准备通过（表格已修）"
+  },
+  {
+    "基准条目": "spec §9 授权键盘",
+    "预期": "540px/窄屏全宽；初始焦点/Tab/ShiftTab/背景不可操作/Escape返回",
+    "实际Demo入口/代码": "native dialog drawer",
+    "证据": "raw/results.json authorization-initial-focus/authorization-tab-contained/authorization-shifttab-wrap/authorization-background-inert; raw/final-results.json final-tab-contained-*/final-close-return-*; screenshots/final-authorization-bottom-390-dark.png",
+    "差异或边界": "无所测差异；实际产品/服务待工程阶段验证",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §9 Case/Task导航",
+    "预期": "四Case页签；六Task四入口；事项范围准确返回及焦点；独立打开不继承",
+    "实际Demo入口/代码": "casePage/taskRows/origin/back-case/render",
+    "证据": "raw/results.json; raw/final-results.json fixed-case-return-focus/fixed-case-report-return-focus; raw/finalnav-results.json; screenshots/finalnav-trial-all-report-source.png",
+    "差异或边界": "直接hash另一Task与按事项原报告已补验；来源最后变更不影响既有布局",
+    "结论": "UI准备通过（已修）"
+  },
+  {
+    "基准条目": "spec §9 设置/模拟边界",
+    "预期": "GitHub/MCP状态，WB/云端仅后续；不手填技术身份",
+    "实际Demo入口/代码": "setup；显著合成标签；新STORE命名空间",
+    "证据": "screenshots/setup-1440-light.png; screenshots/setup-390-dark.png; raw/*network*.json",
+    "差异或边界": "所有实际请求只有127.0.0.1静态GET；没有真实连接/模型/MCP",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "spec §10/§11/§12",
+    "预期": "旧问题去向/AB验收/实施范围和确认门禁不混淆",
+    "实际Demo入口/代码": "新三件文档与顶部待确认标记",
+    "证据": "frozen-input-identity.json; raw/frozen-spec.md; raw/frozen-tasks.md",
+    "差异或边界": "未开始产品实施；下述AB均不以合成UI代替工程通过",
+    "结论": "准备边界通过"
+  },
+  {
+    "基准条目": "spec AB01",
+    "预期": "六Task内部保全",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB02",
+    "预期": "正式启动本地MCP实际调用",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB03",
+    "预期": "精确语义/图/Skill及负例",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB04",
+    "预期": "owner/profile/current-run权限",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB05",
+    "预期": "本地服务故障恢复",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB06",
+    "预期": "完整准确授权",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB07",
+    "预期": "内部读取与确切披露分开",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB08",
+    "预期": "真实唯一发布/修订及UNKNOWN",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB09",
+    "预期": "真实账户与有效claim/CAS",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB10",
+    "预期": "后台订阅/游标/分页/撤权",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB11",
+    "预期": "实际字节读/校验/保存",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB12",
+    "预期": "实际正文进入原Agent",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB13",
+    "预期": "完整内容/跨主体幂等与原子性",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB14",
+    "预期": "真正阅读后判断与原工具保存",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB15",
+    "预期": "原native生命周期/auto false/busy/pause",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB16",
+    "预期": "终态结束资格、迟到保留",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB17",
+    "预期": "旧资料兼容/回退",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB18",
+    "预期": "Demo与实际产品逐项一致/三宽亮暗",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB19",
+    "预期": "实际四原则/官方SDK/统一Runtime",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB20",
+    "预期": "Host/Pi/MCP/Store及GitHub完整工程路径",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "spec AB21",
+    "预期": "完整非作者矩阵/真实产品截图确认/CI",
+    "实际Demo入口/代码": "本轮仅静态Demo，不存在新产品候选",
+    "证据": "见对应spec UI行及原始运行记录",
+    "差异或边界": "UI相关内容已核；不能将Demo模拟映射成此工程验收项PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准条目": "tasks P01",
+    "预期": "核基线/规范/准备目录",
+    "实际Demo入口/代码": "本轮只读UI准备复核",
+    "证据": "frozen-input-identity.json; report.md; matrix.tsv",
+    "差异或边界": "P03/P04后续仅进度勾选由作者负责；P05未确认；P06禁止提前执行",
+    "结论": "不独立核Git/Issue"
+  },
+  {
+    "基准条目": "tasks P02",
+    "预期": "三件范围与两条路径",
+    "实际Demo入口/代码": "本轮只读UI准备复核",
+    "证据": "frozen-input-identity.json; report.md; matrix.tsv",
+    "差异或边界": "P03/P04后续仅进度勾选由作者负责；P05未确认；P06禁止提前执行",
+    "结论": "文档范围符合"
+  },
+  {
+    "基准条目": "tasks P03",
+    "预期": "完整可点击Demo",
+    "实际Demo入口/代码": "本轮只读UI准备复核",
+    "证据": "frozen-input-identity.json; report.md; matrix.tsv",
+    "差异或边界": "作者已仅勾选P03/P04进度，另核spec固定等价历史链接；package-metadata-identity.json记录无运行影响映射。P05/P06及工程项仍未完成。",
+    "结论": "UI准备材料符合（限定本轮）"
+  },
+  {
+    "基准条目": "tasks P04",
+    "预期": "浏览器三宽亮暗/键盘导航草稿/原图DOM/独立复核",
+    "实际Demo入口/代码": "本轮只读UI准备复核",
+    "证据": "frozen-input-identity.json; report.md; matrix.tsv",
+    "差异或边界": "作者已仅勾选P03/P04进度，另核spec固定等价历史链接；package-metadata-identity.json记录无运行影响映射。P05/P06及工程项仍未完成。",
+    "结论": "UI准备材料符合（限定本轮）"
+  },
+  {
+    "基准条目": "tasks P05",
+    "预期": "三件交用户确认",
+    "实际Demo入口/代码": "本轮只读UI准备复核",
+    "证据": "frozen-input-identity.json; report.md; matrix.tsv",
+    "差异或边界": "P03/P04后续仅进度勾选由作者负责；P05未确认；P06禁止提前执行",
+    "结论": "待用户/后续执行"
+  },
+  {
+    "基准条目": "tasks P06",
+    "预期": "确认后推送并更新原Issue",
+    "实际Demo入口/代码": "本轮只读UI准备复核",
+    "证据": "frozen-input-identity.json; report.md; matrix.tsv",
+    "差异或边界": "P03/P04后续仅进度勾选由作者负责；P05未确认；P06禁止提前执行",
+    "结论": "待用户/后续执行"
+  },
+  {
+    "基准条目": "tasks E01",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks E02",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks E03",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks E04",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks E05",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks E06",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks E07",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks E08",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks E09",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks E10",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks E11",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks D01",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks D02",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks D03",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks D04",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks L01",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks L02",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks L03",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "tasks L04",
+    "预期": "按确认后的任务清单执行",
+    "实际Demo入口/代码": "本轮无产品实施/发布/部署",
+    "证据": "raw/frozen-tasks.md",
+    "差异或边界": "静态准备复核不将工程、真实服务、用户确认、CI、设备采用勾为完成",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准条目": "Demo 状态 waiting",
+    "预期": "waiting",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 normal",
+    "预期": "accepted",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 no-github",
+    "预期": "内部成功/外派未就绪",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 mcp-offline",
+    "预期": "内部可继续/恢复可查",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 asset-error",
+    "预期": "失败/重试恢复",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 unknown",
+    "预期": "unknown→只读waiting，不重发",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 duplicate",
+    "预期": "单claim有效，重复拒绝",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 supplement",
+    "预期": "需补充→同Issue r2，旧理由保留",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 busy",
+    "预期": "pending→idle接受",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 link-only",
+    "预期": "failed，无正文/判断",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 bad-hash",
+    "预期": "failed，无正文/判断",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 identity",
+    "预期": "blocked",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 expired",
+    "预期": "expired",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 late",
+    "预期": "cancelled+迟到历史",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 conflict",
+    "预期": "原有效交付保持/冲突拒绝",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 human",
+    "预期": "超范围阻断→保原范围",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 asset-missing",
+    "预期": "缺准确版本，不补latest",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 asset-revoked",
+    "预期": "无正文/参考/图成功",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准条目": "Demo 状态 enterprise-unlinked",
+    "预期": "按企业名关联或取消/内部",
+    "实际Demo入口/代码": "顶部演示控制选择对应场景，按guide操作",
+    "证据": "raw/results.json; raw/final-results.json; raw/supplement-results.json; raw/enterprise-results.json",
+    "差异或边界": "仅合成状态，无真实协议/服务效果",
+    "结论": "UI准备通过"
+  }
+]

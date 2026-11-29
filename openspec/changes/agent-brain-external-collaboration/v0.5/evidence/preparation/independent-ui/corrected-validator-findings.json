@@ -1,0 +1,17 @@
+[
+  {
+    "raw": "r01 queued-and-helper=false",
+    "classification": "Validator strict selector matched main plus hidden old dialog internal button.",
+    "resolution": "r03 scopes main; helper offline block/internal recovery assertions passed."
+  },
+  {
+    "raw": "r03 visible-accepted-local-preserved-times=false",
+    "classification": "Validator demanded raw ISO strings from localized visible date fields.",
+    "resolution": "r04 rendered-localized-time-values computes browser-localized expected dates and passed; original TIME finding remains separate."
+  },
+  {
+    "raw": "r04 pending-reason-busy=false",
+    "classification": "Validator literal expected 原任务忙 and did not allow 原任务正忙.",
+    "resolution": "Directly viewed r04-pending-reason-busy.png and DOM/state: scene busy, pending, visible 原任务正忙; semantic UI result PASS. No source change."
+  }
+]

@@ -1,0 +1,480 @@
+{
+  "timeUtc": "2026-11-29T13:35:03.461373+00:00",
+  "scope": "Read-only exact raw publication preservation and metadata additions; no run/permission policy expansion",
+  "branch": "codex/issue-155-v05-confirmed",
+  "head": "7dbfee3fd09915c9209aef3a720ac53ecee0f0ef",
+  "stagedRaw": {
+    "count": 1413,
+    "objectFormat": "sha1",
+    "modes": {
+      "100644": 1413
+    },
+    "rawVsIndexMismatches": [],
+    "outsideChangePrefix": []
+  },
+  "attributes": [
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.4/.gitattributes",
+      "sha256": "7e1b3f5c0139b4567d9a823f8b37aff170e0047107b60c0c7f48425334c7e561",
+      "ruleCount": 23,
+      "rules": [
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/asset-graph-1440-light.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/asset-mapping-1440-light.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/asset-method-1440-light.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/asset-semantic-1440-light.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/asset-skill-1440-light.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/assets-1024-dark.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/assets-1024-light.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/assets-1440-dark.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/assets-1440-light.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/assets-390-dark.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/assets-390-light.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/assets-empty-1440-light.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/assets-error-1440-light.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/assets-no-github-1440-light.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/assets-offline-1440-light.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/confirmed-asset-missing-status.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/confirmed-asset-revoked-status.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/confirmed-skill-version-package-identity.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/final-asset-missing.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/final-asset-revoked.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/final-skill-detail.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/final-skill-reference.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/matrix.tsv",
+          "attributes": [
+            "-text",
+            "whitespace=cr-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        }
+      ]
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/.gitattributes",
+      "sha256": "ea6de81af551f13495c58a250382fbf9de5db6f40a9b82a1681e7691e888926b",
+      "ruleCount": 20,
+      "rules": [
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-asset-error.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-asset-mapping.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-asset-method.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-asset-missing.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-asset-revoked.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-asset-semantic.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-asset-skill.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-assets-1024-dark.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-assets-1024-light.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-assets-1440-dark.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-assets-1440-light.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-assets-390-dark.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-assets-390-light.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-assets-empty.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-graph.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-mcp-offline.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-skill-identity.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/dom/r02-skill-reference.txt",
+          "attributes": [
+            "whitespace=-blank-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/matrix.tsv",
+          "attributes": [
+            "-text",
+            "whitespace=cr-at-eol"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        },
+        {
+          "relativePath": "evidence/preparation/independent-ui/raw/tasks-metadata.diff",
+          "attributes": [
+            "whitespace=-blank-at-eol,-blank-at-eof"
+          ],
+          "exists": true,
+          "exactNoGlob": true,
+          "insideRawEvidence": true
+        }
+      ]
+    }
+  ],
+  "originalManifestChecks": [
+    {
+      "version": "v0.4",
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.4/evidence/preparation/manifest.json",
+      "manifestSha256": "e1eea17bad14c472f0638256bf16f82ff5f92fa0b1482979649b77dddd200787",
+      "entries": 655,
+      "mismatches": []
+    },
+    {
+      "version": "v0.5",
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/preparation/manifest.json",
+      "manifestSha256": "71e6881efb054297abdc0bb8798098fb6e48ed3a889de8bfdf29735b25711280",
+      "entries": 736,
+      "mismatches": []
+    }
+  ],
+  "template": {
+    "workspacePath": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+    "repoCopy": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/publication/inputs/issue-body-template.md",
+    "sha256": "6fcbfb3426092bcbcbf2d3b309f1c1947bb0881a96493bb296db4f24d88cb7d8",
+    "copySha256": "6fcbfb3426092bcbcbf2d3b309f1c1947bb0881a96493bb296db4f24d88cb7d8",
+    "exactMatch": true
+  },
+  "pmChecks": {
+    "path": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/publication/pm-checks.json",
+    "sha256": "ddbe9bc4e5e302a2b283cef1d5f8d9f6e2cdd4b884384bb853f83744d8f0c4a6",
+    "contents": {
+      "scope": "Confirmation/publication preparation only; no product code or real service changes",
+      "at_utc": "2026-11-29T13:33:34.074714+00:00",
+      "main": "418a8f8a2d6c627cd1984a4e87924b1349228bb2",
+      "candidate": "2f6907bd0becb7d72ad52187259f051c2e1875a3",
+      "source_head": "7dbfee3fd09915c9209aef3a720ac53ecee0f0ef",
+      "confirmed_triple_unchanged": true,
+      "v04_v05_original_evidence_manifests_verified": true,
+      "staged_raw_bytes_verified_before_this_record": 1413,
+      "tracked_product_changes": false,
+      "git_cached_diff_check": "PASS after exact raw capture attributes",
+      "original_issue_body_exact_snapshot": true,
+      "product_Check": "NOT_RUN: publication-only, no PR; prior failed/unfinished candidate check remains unchanged",
+      "changes_to_git_attributes": "Exact synthetic evidence paths only. Preserve CRLF matrix bytes and original whitespace; no product paths or global rules changed.",
+      "attribute_files": [
+        {
+          "path": "openspec/changes/agent-brain-external-collaboration/v0.4/.gitattributes",
+          "sha256": "7e1b3f5c0139b4567d9a823f8b37aff170e0047107b60c0c7f48425334c7e561"
+        },
+        {
+          "path": "openspec/changes/agent-brain-external-collaboration/v0.5/.gitattributes",
+          "sha256": "ea6de81af551f13495c58a250382fbf9de5db6f40a9b82a1681e7691e888926b"
+        }
+      ],
+      "template_sha256": "6fcbfb3426092bcbcbf2d3b309f1c1947bb0881a96493bb296db4f24d88cb7d8"
+    },
+    "reviewScope": "Metadata/result declaration only; no new product requirement or executed product check"
+  },
+  "cachedDiffCheck": {
+    "command": "git diff --cached --check",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

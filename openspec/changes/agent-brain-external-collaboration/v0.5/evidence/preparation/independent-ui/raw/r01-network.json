@@ -1,0 +1,12 @@
+[
+  {
+    "url": "http://127.0.0.1:4190/openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html",
+    "method": "GET",
+    "allowed": true
+  },
+  {
+    "url": "http://127.0.0.1:4190/openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html",
+    "method": "GET",
+    "allowed": true
+  }
+]

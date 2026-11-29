@@ -1,0 +1,136 @@
+{
+  "time": "2026-11-29T13:02:01.048Z",
+  "url": "http://127.0.0.1:4190/openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html#setup",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "scroll": {
+    "x": 0,
+    "y": 0
+  },
+  "document": {
+    "width": 1440,
+    "height": 1000
+  },
+  "theme": "light",
+  "active": {
+    "id": "",
+    "text": "跳到主要内容\nOptraCall\n持续做出更好的决策\n▣\n当前工作区\nCase 与项目工作空间\n日常工作\n▦　工作台首页\n◫　Decision Case\n基础建设总览\n语义资产\n分析资产\n项目空间 (1)\n▱　四店会员资料核查\n四店资料一致性核查\n⚙ 设置与连接v0.5 · 合成原型说明 ↗\n设置与连接\n分析\n决策\n明 / 暗\nGitHub 可用 · 合成\n◈ v0.5 · 待确认交互提案\n全部合成 / 不连接账号、模型或 MCP\n演示控制\n云端等待领取 / 本地手动拉取\n云端交付后，一键拉取并核验\n领取已确认，尚未开工\n本地关闭，云端继续接单\n拉取失败，保留旧快照\n仓库云端接单未启用\n领取请求在云端排队\nGitHub 未连接\n本地 MCP 离线\n本地资产目录失败\n发布回执未知，只读核定\n并发重复领取\n同一 Issue 补充第二版\n拉取后原任务忙\n交付仅链接，未保全\n交付摘要不一致\n账号资格变化\n云端拒绝过期交付\n按时提交，稍后本地拉取\n云端取消后迟到\n同键内容冲突\n补充请求超范围\n项目未关联企业\n准确版本缺失\n原资产资格撤回\n模拟云端确认领取\n模拟开工与交付\n模拟云端队列恢复\n模拟关闭/恢复本地\n模拟拉取失败/恢复\n重置演示\nSETTINGS\n设置与连接\n\n沿已有连接设置；本地 MCP 由产品自动管理，日常不填写技术字段。\n\nGitHub 外派连接\n合成连接可用\n\n云杉零售 / private-member-audit · 私有合成仓库\n\n允许账户：demo-executor-a、demo-executor-b。实际产品沿已核验 GitHub 账户与仓库权限。\n\n查看连接检查说明\n\n本页不输入真实令牌，演示没有连接账号。\n\nGitHub 云端接单器\n尚未启用\n\n仓库维护者一次性安装受审接单工作流与可信状态存储/保护，核对权限和 Actions 额度。启用后本机关闭也可接单。\n\n本地仅按用户点击拉取；没有每分钟状态轮询，也不要求填写证书或端口。\n\n演示维护者完成接入验证\n\n本页只模拟设置，不修改真实仓库 workflow 或权限。\n\n本地语义与分析资产 MCP\n运行中 · 模拟\n\n随产品启动，绑定当前任务已有读取资格，无需外派领取。\n\n语义原文/来源/已有图查询；分析方法、Skill 与参考读取。创建和发布仍走原业务流程。\n\n查看本地资产\n后续范围\n\nWorkBuddy 自动触发\n本期暂不提供。\n\n第三方资产 MCP / 云端入口\n后续接入并联调；本期 Issue 不提供可调用地址。\n\n这两项不作为一期 GitHub 外派的使用门槛。\n\n该仓库云端接单器未就绪；内部工作仍可继续。",
+    "tag": "BODY"
+  },
+  "elements": [
+    {
+      "tag": "ASIDE",
+      "cls": "rail",
+      "id": "",
+      "x": 0,
+      "y": 0,
+      "width": 180,
+      "height": 1000,
+      "display": "flex",
+      "grid": "none",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "color": "rgb(216, 207, 232)",
+      "background": "rgb(30, 25, 40)",
+      "fontSize": "14px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "shell",
+      "id": "",
+      "x": 180,
+      "y": 0,
+      "width": 1260,
+      "height": 909.546875,
+      "display": "block",
+      "grid": "none",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "color": "rgb(41, 38, 54)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px"
+    },
+    {
+      "tag": "MAIN",
+      "cls": "",
+      "id": "main",
+      "x": 180,
+      "y": 102,
+      "width": 1260,
+      "height": 807.546875,
+      "display": "block",
+      "grid": "none",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "color": "rgb(41, 38, 54)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "page-head",
+      "id": "",
+      "x": 212,
+      "y": 130,
+      "width": 1196,
+      "height": 87.828125,
+      "display": "flex",
+      "grid": "none",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "color": "rgb(41, 38, 54)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "grid",
+      "id": "",
+      "x": 212,
+      "y": 239.828125,
+      "width": 1196,
+      "height": 629.71875,
+      "display": "grid",
+      "grid": "869px 310px",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "color": "rgb(41, 38, 54)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "stack",
+      "id": "",
+      "x": 212,
+      "y": 239.828125,
+      "width": 869,
+      "height": 629.71875,
+      "display": "grid",
+      "grid": "869px",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "color": "rgb(41, 38, 54)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px"
+    },
+    {
+      "tag": "ASIDE",
+      "cls": "",
+      "id": "",
+      "x": 1098,
+      "y": 239.828125,
+      "width": 310,
+      "height": 629.71875,
+      "display": "block",
+      "grid": "none",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "color": "rgb(41, 38, 54)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px"
+    }
+  ]
+}

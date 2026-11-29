@@ -1,0 +1,19 @@
+{
+  "time": "2026-11-29T09:57:42.997338+00:00",
+  "head": "7dbfee3fd09915c9209aef3a720ac53ecee0f0ef",
+  "source_root": "/workspace/OptraCall-issue155-v04",
+  "scope": "Static synthetic UI preparation only; source read-only; no product code implementation/review, external network, real accounts, Issue/Git writes.",
+  "files": {
+    "spec.md": "f693c231bcff9e147c7d031abe553843af5e55a9ea5accb0f47b489b752a5d05",
+    "tasks.md": "63a2d34e6bbd5102de0852611176fc0ab8ceadf5ec27285afd511102422f5a9c",
+    "demo-guide.md": "66a1c5d5b0a9772e6423c20565c2d9e73cfca896a5edb42605e088f269b433be",
+    "ui-demo.html": "f4c59835d735e6cdb2bbe17e14b0520fbb1ddbfd761826906e5aabb383e3d159"
+  },
+  "environment": {
+    "node": "v24.22.1",
+    "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "source_script_sha256": "12bba280b9b520f5b3cc7efecc58e2308db42928f104e31865d9dce440691e00",
+  "runtime_script_sha256": "12bba280b9b520f5b3cc7efecc58e2308db42928f104e31865d9dce440691e00"
+}

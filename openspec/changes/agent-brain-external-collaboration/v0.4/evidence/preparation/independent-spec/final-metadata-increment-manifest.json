@@ -1,0 +1,84 @@
+{
+  "timeUtc": "2026-11-29T09:59:31.257782+00:00",
+  "scope": "Actual checkbox-only P03/P04 progress and equivalent fixed permalink pointer changes; static read-only incremental correspondence",
+  "files": [
+    {
+      "name": "spec.md",
+      "bytes": 26612,
+      "sha256": "94735ea7d215957f5b1079605f903b3b825e6182664e158a41c23bc6d37abf06",
+      "normalizedSha256": "f693c231bcff9e147c7d031abe553843af5e55a9ea5accb0f47b489b752a5d05",
+      "originalReviewedSha256": "f693c231bcff9e147c7d031abe553843af5e55a9ea5accb0f47b489b752a5d05",
+      "onlyExpectedChange": true
+    },
+    {
+      "name": "tasks.md",
+      "bytes": 5775,
+      "sha256": "10867947a30580b0199680b851e99cbac62e1f6c3f304acce03de25b328e4085",
+      "normalizedSha256": "63a2d34e6bbd5102de0852611176fc0ab8ceadf5ec27285afd511102422f5a9c",
+      "originalReviewedSha256": "63a2d34e6bbd5102de0852611176fc0ab8ceadf5ec27285afd511102422f5a9c",
+      "onlyExpectedChange": true
+    },
+    {
+      "name": "demo-guide.md",
+      "bytes": 6193,
+      "sha256": "66a1c5d5b0a9772e6423c20565c2d9e73cfca896a5edb42605e088f269b433be"
+    },
+    {
+      "name": "ui-demo.html",
+      "bytes": 98292,
+      "sha256": "f4c59835d735e6cdb2bbe17e14b0520fbb1ddbfd761826906e5aabb383e3d159"
+    },
+    {
+      "name": "README.md",
+      "bytes": 1066,
+      "sha256": "31a985d3ce5b000e36b03ff6993553ea0be6c1ea38f9278609be5b280ea41493",
+      "normalizedSha256": "ba6ac7552b337584c20cfdd2a9739260a67981774cdeb156eb11aa49f39bbf53",
+      "originalReviewedSha256": "ba6ac7552b337584c20cfdd2a9739260a67981774cdeb156eb11aa49f39bbf53",
+      "onlyExpectedChange": true
+    }
+  ],
+  "fixedReviewPointer": {
+    "url": "https://github.com/gadfly-hbo/OptraCall/blob/7dbfee3fd09915c9209aef3a720ac53ecee0f0ef/openspec/changes/agent-brain-external-collaboration/pm-review-2.md",
+    "fixedObjectSha256": "6a40252c46ca2f881d64daec149ae3e202c4101b1d40fe08632123bf88bbca10",
+    "localReferencedFileSha256": "6a40252c46ca2f881d64daec149ae3e202c4101b1d40fe08632123bf88bbca10",
+    "sameBytes": true,
+    "networkAccessed": false
+  },
+  "remainingStatus": {
+    "p03p04Checked": true,
+    "p05p06LAndDUnchecked": true,
+    "allEngineeringPending": true
+  },
+  "preservedReports": [
+    {
+      "name": "final-report.md",
+      "sha256": "40a63d9fd6e1d95d7e9e802601c40d715e1151c94b8837781646f274fe00632a",
+      "matchesOriginal": true
+    },
+    {
+      "name": "final-matrix.md",
+      "sha256": "8e4ff18bc30f572da1d812bd88aba3abea74674c5d708d8cc17d3f48fa8fc930",
+      "matchesOriginal": true
+    },
+    {
+      "name": "final-input-manifest.json",
+      "sha256": "1716d28bbf4c935baec6864259ca11922f6745a87dafdbe54be9aa12b118c867",
+      "matchesOriginal": true
+    },
+    {
+      "name": "round1-report.md",
+      "sha256": "8d9571abf61f4fdd17f7eee7252733779a91eddecc1f9df425fbcd2b2ac9a69c",
+      "matchesOriginal": true
+    },
+    {
+      "name": "round1-matrix.md",
+      "sha256": "a9f6f4e67ab0943bb2360c8d2ed92874d5474677336ec271e0a98900f27847a1",
+      "matchesOriginal": true
+    },
+    {
+      "name": "round1-input-manifest.json",
+      "sha256": "a0e698070117171381a0abee33dc6e6847b6d781123ab32b741e569a63f566ad",
+      "matchesOriginal": true
+    }
+  ]
+}

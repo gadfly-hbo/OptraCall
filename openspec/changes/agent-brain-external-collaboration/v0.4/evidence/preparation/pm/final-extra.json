@@ -1,0 +1,41 @@
+{
+  "boundary": "prototype only",
+  "results": [
+    {
+      "case": "exact-skill-and-reference",
+      "status": "PASS"
+    },
+    {
+      "case": "asset-missing",
+      "status": "PASS"
+    },
+    {
+      "case": "asset-revoked",
+      "status": "PASS"
+    },
+    {
+      "case": "rejection-honors-busy-and-pause",
+      "status": "PASS"
+    },
+    {
+      "case": "case-exact-return-focus-scope-draft",
+      "status": "PASS"
+    },
+    {
+      "case": "narrow-table-local-scroll-no-page-overflow",
+      "status": "PASS",
+      "metrics": {
+        "client": 324,
+        "scroll": 560,
+        "doc": 390,
+        "width": 390
+      }
+    },
+    {
+      "case": "file-protocol",
+      "status": "BLOCKED",
+      "message": "page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.4/ui-demo.html#task/analysis\nCall log:\n\u001b[2m  - navigatin"
+    }
+  ],
+  "errors": []
+}

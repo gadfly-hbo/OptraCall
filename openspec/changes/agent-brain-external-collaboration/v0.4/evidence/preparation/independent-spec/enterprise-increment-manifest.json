@@ -1,0 +1,61 @@
+{
+  "timeUtc": "2026-11-29T09:58:30.100708+00:00",
+  "scope": "Static enterprise-unlinked branch and Demo guide increment; P03/P04 checkbox-only progress correspondence",
+  "inputs": [
+    {
+      "name": "spec.md",
+      "bytes": 26612,
+      "sha256": "94735ea7d215957f5b1079605f903b3b825e6182664e158a41c23bc6d37abf06"
+    },
+    {
+      "name": "tasks.md",
+      "bytes": 5775,
+      "sha256": "10867947a30580b0199680b851e99cbac62e1f6c3f304acce03de25b328e4085"
+    },
+    {
+      "name": "demo-guide.md",
+      "bytes": 6193,
+      "sha256": "66a1c5d5b0a9772e6423c20565c2d9e73cfca896a5edb42605e088f269b433be"
+    },
+    {
+      "name": "ui-demo.html",
+      "bytes": 98292,
+      "sha256": "f4c59835d735e6cdb2bbe17e14b0520fbb1ddbfd761826906e5aabb383e3d159"
+    }
+  ],
+  "preservedReports": [
+    {
+      "name": "final-report.md",
+      "sha256": "40a63d9fd6e1d95d7e9e802601c40d715e1151c94b8837781646f274fe00632a"
+    },
+    {
+      "name": "final-matrix.md",
+      "sha256": "8e4ff18bc30f572da1d812bd88aba3abea74674c5d708d8cc17d3f48fa8fc930"
+    },
+    {
+      "name": "final-input-manifest.json",
+      "sha256": "1716d28bbf4c935baec6864259ca11922f6745a87dafdbe54be9aa12b118c867"
+    },
+    {
+      "name": "round1-report.md",
+      "sha256": "8d9571abf61f4fdd17f7eee7252733779a91eddecc1f9df425fbcd2b2ac9a69c"
+    },
+    {
+      "name": "round1-matrix.md",
+      "sha256": "a9f6f4e67ab0943bb2360c8d2ed92874d5474677336ec271e0a98900f27847a1"
+    },
+    {
+      "name": "round1-input-manifest.json",
+      "sha256": "a0e698070117171381a0abee33dc6e6847b6d781123ab32b741e569a63f566ad"
+    }
+  ],
+  "tasksProgress": {
+    "actualSha256": "10867947a30580b0199680b851e99cbac62e1f6c3f304acce03de25b328e4085",
+    "p03Checked": true,
+    "p04Checked": true,
+    "expectedOnlyP03P04CheckedSha256": "10867947a30580b0199680b851e99cbac62e1f6c3f304acce03de25b328e4085",
+    "normalizedP03P04Sha256": "63a2d34e6bbd5102de0852611176fc0ab8ceadf5ec27285afd511102422f5a9c",
+    "p05P06AndLDRemainUnchecked": true,
+    "allEStillPending": true
+  }
+}

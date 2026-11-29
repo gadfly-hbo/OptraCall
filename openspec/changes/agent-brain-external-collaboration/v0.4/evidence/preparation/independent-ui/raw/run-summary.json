@@ -1,0 +1,30 @@
+{
+  "results.json": {
+    "checks": 111,
+    "false_ids": [
+      "case-return-exact",
+      "claim-respects-selected-account"
+    ]
+  },
+  "final-results.json": {
+    "checks": 201,
+    "false_ids": [
+      "auto-review-false-preview",
+      "skill-exact-version-and-content",
+      "asset-missing-no-read-success",
+      "asset-revoked-no-read-success"
+    ]
+  },
+  "supplement-results.json": {
+    "checks": 14,
+    "false_ids": []
+  },
+  "finalnav-results.json": {
+    "checks": 8,
+    "false_ids": []
+  },
+  "enterprise-results.json": {
+    "checks": 13,
+    "false_ids": []
+  }
+}

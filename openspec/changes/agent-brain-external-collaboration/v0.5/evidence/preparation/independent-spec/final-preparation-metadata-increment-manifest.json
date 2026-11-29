@@ -1,0 +1,90 @@
+{
+  "timeUtc": "2026-11-29T13:10:22.115284+00:00",
+  "scope": "Actual P03/P04 checkbox-only progress and preparation-result content/range record; no browser/product/service verification",
+  "files": [
+    {
+      "name": "spec.md",
+      "bytes": 31571,
+      "sha256": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c"
+    },
+    {
+      "name": "tasks.md",
+      "bytes": 6482,
+      "sha256": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703"
+    },
+    {
+      "name": "demo-guide.md",
+      "bytes": 5352,
+      "sha256": "0c66e3361289f38d1b59e27c0bd597e821d1eb213e6a4254c3d70b1c2700585f"
+    },
+    {
+      "name": "ui-demo.html",
+      "bytes": 108566,
+      "sha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "name": "cloud-receiver-research.md",
+      "bytes": 5279,
+      "sha256": "0997440027b1f7caa0eaf10e68d76a07e752560bce1a47e1be16a1f30afb760f"
+    },
+    {
+      "name": "preparation-result.md",
+      "bytes": 4296,
+      "sha256": "7dc4747c1a67b71d12d642f1dd2723a083cf149d970693712f97a4f380994db0"
+    }
+  ],
+  "tasks": {
+    "actualSha256": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703",
+    "normalizedP03P04Sha256": "584cc3075a7434c6216ad68f2896dbd9ea478157b25e56d6bb6dfda83af5e43e",
+    "matchesPreviouslyReviewedContract": true,
+    "matchesPredictedOnlyProgressSha256": true,
+    "p03p04Checked": true,
+    "laterStillPending": true
+  },
+  "preparationRecord": {
+    "currentSha256": "7dc4747c1a67b71d12d642f1dd2723a083cf149d970693712f97a4f380994db0",
+    "firstReadSha256": "813d01319d0a629adc9edf08c13c958911cbe268e4f26d185654dbf58eb9f4f4",
+    "normalizedCandidateWordingSha256": "813d01319d0a629adc9edf08c13c958911cbe268e4f26d185654dbf58eb9f4f4",
+    "onlyCandidateIdentityWordingCorrection": true,
+    "doesNotChangeProductContractOrRunInputs": true,
+    "linksToBePackaged": "Parent states preparation evidence links will be supplied in packaging; not treated as proof of browser verification by this reviewer"
+  },
+  "preservedReviewReports": [
+    {
+      "name": "final-report.md",
+      "sha256": "4e2798a59696337f174fba6fce675bcbbe9b82de8f46a15344fb0e8e5fec9149"
+    },
+    {
+      "name": "final-matrix.md",
+      "sha256": "e10ecfbb1a9769cee60407edc65816917c8c15b30df16ae4abce175135c2537f"
+    },
+    {
+      "name": "final-input-manifest.json",
+      "sha256": "08d23483948a4bec009866ed3fcab109b44f8a955f46b1058c6a4547317b90c7"
+    },
+    {
+      "name": "round1-report.md",
+      "sha256": "bf109d8ad1eb7fc6768bd4e2c1e8fbdf140fa201e19917fc20bb2bd538296047"
+    },
+    {
+      "name": "round1-input-manifest.json",
+      "sha256": "78a5ba0d4d9c200a8166b456f6dd62a96b542fd88baf66f65edba3a8aad905bc"
+    },
+    {
+      "name": "round2-static-findings.md",
+      "sha256": "d67b90490803722a914c10b7495d83a3af9d773ec5892fb248d75161f547a5d9"
+    },
+    {
+      "name": "expected-matrix.md",
+      "sha256": "1cf56a62406dc819b21513ddd83a81fdc503598aaba06770699950440e5f7e8d"
+    },
+    {
+      "name": "pending-reason-increment.md",
+      "sha256": "7e60b18fdc714c3d6bf3c2d29c64ec7b650c998f2210c8b7a545f11cacaacf9b"
+    },
+    {
+      "name": "pending-reason-increment-manifest.json",
+      "sha256": "af394ecba62f53cb839a75b2af14e47f2764f22d2d3c312b2acfb2f4c39b85fd"
+    }
+  ]
+}

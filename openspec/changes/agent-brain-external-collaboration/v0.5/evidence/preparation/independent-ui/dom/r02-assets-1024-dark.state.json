@@ -1,0 +1,82 @@
+{
+  "theme": "dark",
+  "task": "analysis",
+  "scene": "waiting",
+  "github": true,
+  "mcp": true,
+  "assetError": false,
+  "assetIssue": null,
+  "enterpriseAssigned": true,
+  "origin": null,
+  "caseIssue": "trial",
+  "caseTab": "projects",
+  "caseScope": "all",
+  "drafts": {
+    "requirement": "v05独立草稿-requirement",
+    "analysis": "v05独立草稿-analysis",
+    "plan": "v05独立草稿-plan",
+    "decision": "v05独立草稿-decision",
+    "trial": "v05独立草稿-trial",
+    "review": "v05独立草稿-review"
+  },
+  "internal": {
+    "requirement": true,
+    "analysis": true,
+    "plan": true,
+    "decision": true,
+    "trial": true,
+    "review": true
+  },
+  "works": {},
+  "cloudWorks": {},
+  "localOpen": true,
+  "cloudHelper": true,
+  "syncFails": false,
+  "reads": [
+    {
+      "id": "semantic",
+      "kind": "语义",
+      "name": "会员与有效会员定义",
+      "v": "v2.1",
+      "source": "SAP 已发布定义",
+      "text": "会员身份按合成 member_key 核查。有效状态仅解释本快照，不等同活跃或有消费。跨店对应关系未知时保留 UNKNOWN，不自动合并。",
+      "excerpt": "本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。",
+      "task": "analysis"
+    },
+    {
+      "id": "method",
+      "kind": "分析",
+      "name": "资料一致性检查方法",
+      "v": "v1.2",
+      "source": "已发布 SAP 分析方法",
+      "text": "可按需要比较字段、状态和来源，保留不确定项。方法供参考，由 Agent 判断适用性，不强制固定步骤。",
+      "excerpt": "交付需列明差异位置、采用依据与未知事项；无法判断的内容保留未知。",
+      "task": "analysis"
+    },
+    {
+      "id": "skill",
+      "kind": "分析",
+      "name": "data-analysis · Skill 与参考",
+      "v": "v1.0.0（合成）",
+      "source": "Pi 原 Skill 包 · 固定启用版本",
+      "text": "# data-analysis · v1.0.0（合成说明）\n用途：在当前授权内进行可追溯的数据核查。\n由 Agent 判断方法适用性，保留未知、来源与限制。\n按需要读取 references/method.md；执行和工具权限沿 Pi 原机制。\n不自动写业务系统，不把资料读取成功当成分析正确。",
+      "excerpt": "",
+      "task": "analysis"
+    },
+    {
+      "id": "mapping",
+      "kind": "语义",
+      "name": "四店字段映射",
+      "v": "v0.5",
+      "source": "企业资料 · 原准确修订",
+      "text": "甲店 member_key、乙店 member_id 对应合成会员标识。手机号掩码不同不作为身份合并证据。本示例无真实联系方式。",
+      "excerpt": "仅使用脱敏合成字段：甲店 member_key、乙店 member_id；掩码差异不能作为身份合并证据。",
+      "task": "analysis"
+    }
+  ],
+  "assetKind": "全部",
+  "assetQuery": "",
+  "selectedAsset": "semantic",
+  "seq": 45,
+  "notice": "已切换合成场景；原草稿保留。"
+}

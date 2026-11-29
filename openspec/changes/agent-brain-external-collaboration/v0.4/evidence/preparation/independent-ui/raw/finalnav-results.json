@@ -1,0 +1,41 @@
+[
+  {
+    "id": "finalnav-case-quality-current",
+    "ok": true
+  },
+  {
+    "id": "finalnav-direct-other-task-no-case",
+    "ok": true
+  },
+  {
+    "id": "finalnav-case-trial-report-exact",
+    "ok": true
+  },
+  {
+    "id": "finalnav-report-return-focus",
+    "ok": true
+  },
+  {
+    "id": "finalnav-quality-report-exact",
+    "ok": true
+  },
+  {
+    "id": "finalnav-analysis-draft-retained",
+    "ok": true
+  },
+  {
+    "id": "finalnav-browser-errors",
+    "ok": true,
+    "actual": []
+  },
+  {
+    "id": "finalnav-loopback-only",
+    "ok": true,
+    "actual": [
+      {
+        "url": "http://127.0.0.1:4190/openspec/changes/agent-brain-external-collaboration/v0.4/ui-demo.html",
+        "allowed": true
+      }
+    ]
+  }
+]
