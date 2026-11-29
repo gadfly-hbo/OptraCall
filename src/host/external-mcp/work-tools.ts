@@ -184,13 +184,19 @@ export function registerWorkTools(server: McpServer, options: WorkToolsOptions):
       }
       if (claim.status === 'active') {
         if (claim.epoch !== args.epoch) throw denied('external_delivery_epoch_conflict', 409, 'the delivery epoch does not match the current lease');
-        if (claim.revision !== work.revision) throw denied('external_work_claim_stale_revision', 409, 'an old-revision claim lost validity; claim the current revision');
-        if (work.status === 'cancelled') throw denied('external_work_cancelled', 409, 'the work has been cancelled');
-        const result = await store.recordDelivery({ workId: work.workId, revision: args.revision, claimId: claim.claimId, idempotencyKey: args.idempotencyKey, manifestHash, assetsUsed, facts, late: false });
-        return {
-          structuredContent: { kind: 'work-delivery', deliveryId: result.delivery.deliveryId, workId: result.delivery.workId, revision: result.delivery.revision, idempotencyKey: result.delivery.idempotencyKey, manifestHash: result.delivery.manifestHash, preservation: result.delivery.preservation, late: result.delivery.late, idempotent: result.idempotent, facts: result.delivery.facts, claim: RECEIPT_CLAIM },
-          content: [{ type: 'text', text: `ok: delivery ${result.delivery.deliveryId}` }],
-        };
+        if (Date.parse(claim.leaseDeadline) <= now()) {
+          // 返工 S01（AB06/AB11/AB14）：租约已过期但台账未标准化——先持久过期事实，再走
+          // 隔离迟到证据路径；绝不把过期领取记为 late:false 的当前交付。
+          await store.expireClaimIfLapsed({ workId: args.workId, revision: args.revision, claimId: claim.claimId, epoch: args.epoch });
+        } else {
+          if (claim.revision !== work.revision) throw denied('external_work_claim_stale_revision', 409, 'an old-revision claim lost validity; claim the current revision');
+          if (work.status === 'cancelled') throw denied('external_work_cancelled', 409, 'the work has been cancelled');
+          const result = await store.recordDelivery({ workId: work.workId, revision: args.revision, claimId: claim.claimId, idempotencyKey: args.idempotencyKey, manifestHash, assetsUsed, facts, late: false });
+          return {
+            structuredContent: { kind: 'work-delivery', deliveryId: result.delivery.deliveryId, workId: result.delivery.workId, revision: result.delivery.revision, idempotencyKey: result.delivery.idempotencyKey, manifestHash: result.delivery.manifestHash, preservation: result.delivery.preservation, late: result.delivery.late, idempotent: result.idempotent, facts: result.delivery.facts, claim: RECEIPT_CLAIM },
+            content: [{ type: 'text', text: `ok: delivery ${result.delivery.deliveryId}` }],
+          };
+        }
       }
       // 旧 epoch/工作撤销后的历史已授权身份（同一核验 principal）→ 隔离迟到证据（台账单一不变式来源）。
       const late = await store.recordLateDelivery({ workId: work.workId, revision: args.revision, claimId: claim.claimId, idempotencyKey: args.idempotencyKey, manifestHash, assetsUsed, facts });

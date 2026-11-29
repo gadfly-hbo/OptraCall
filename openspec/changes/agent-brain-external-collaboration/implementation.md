@@ -297,3 +297,46 @@
 
 ### 二审终审：通过（PASS，2026-11-29）
 非作者 SDD·TDD 独立复核者（独立于首审与返工全部作者）二审终审通过：B3 活体 DOM 实测 `.task-workspace-rail` 网格子（1440 cols 810/310、rail 常驻顶部、首卡工作方式次卡本任务保留，1024 双列无横溢、390 单列堆叠、明暗正常，与冻结 Demo 同构）；B2 `.ed-snapshot-drawer` 只读快照（0 表单控件、只读 dl、Issue#42/仓库/期限/资源费用/资产留驻/[返回]）；B1 inset 5 测试挂载真实 DailyCaseProjects 按 assignment.issue 匹配；S1 守卫在速率门前（活体 authorize 201→409→cancel 201）。check:agent-sessions＋build PASS；case daily 回归 20/20；独立变异 3 条均杀死（删 S1 守卫/回退 B2 接线/310→260px）。无残留必须修复项。建议级（非阻断，留后续）：N1 1024 侧栏展开时主列偏挤；N2 快照抽屉关闭后焦点未回触发按钮；N3 仓库绑定仅 UI 门控（publish 阶段 enforcing）；N4 首审建议级两项未做。报告 `/tmp/oc155-review2/report.md`。二审终审后不再退回。
+
+
+## PM 首审退回返工：权限/状态缺陷 S01–S06＋跨 Task 取消 R03（2026-11-30）
+
+候选基线 `be15a589b8e099d3073bca3ae88094b22ceed135`（固定候选续修，不重做）；复核依据 `/tmp/pm-review-1/security-report.md`（S01–S06）与 `/tmp/pm-review-1/runtime-report.md`（P1-R2/R03）。逐项先以 PM 前置反例取得真实 RED（`evidence/implementation/red/sec-rework-counterexamples.log`：11 测试 10 FAIL，正向控制 1 PASS），再最小实现转 GREEN（`green/sec-rework-new-tests.log` 11/11）。永久回归集中在 `tests/external-security-rework.test.ts`：S01/S01b/S02/S02b/S03/S03b/S04/S05/S06/R03/R03b，含 A/B 不共享 allowedExecutors 的跨 Task 场景、过期时钟推进、跨 work 幂等键、accepted 后重领、取消后再派、过期发布、跨 owner 取消与零错误外呼断言。
+
+### S01 work.deliver 不再把过期领取当当前交付
+- `src/host/external-work-store.ts` `recordDelivery`：原子变体内新增全部当前资格复核——grant 窗口先于 leaseDeadline（`external_grant_not_valid`/`external_claim_expired` 409）；幂等短路限身份域后前置，保证已受理交付的重放不受后续过期影响。
+- `src/host/external-mcp/work-tools.ts` `work.deliver`：active 领取发现租约已跨期时先经 `store.expireClaimIfLapsed` 持久过期事实，再走隔离迟到证据路径（late:true、pending），不再产出 late:false 的当前交付；epoch 检查保持最先。
+- 反例固化：PM 前置（不重启不 renew、12:00→12:16、旧 claimId/epoch 交付）→ 断言 late:true＋台账 claim=expired＋无 late:false 当前交付＋新执行者当前路径不受影响。AB06/AB11/AB14。状态：PASS。
+
+### S02 异步保全跨租约到期后落账前复核全部当前资格
+- `external-work-store.ts` `recordPreservedDelivery`：claim active/epoch/grant 之外补核 `leaseDeadline`（grant 先于租约，保持既有拒绝优先级）；`external-delivery.ts` commit 的三处落账改经 `#recordLedger` 辅助：`external_claim_expired` 与既有失效码同样先持久过期、再转隔离迟到证据（不标完整），preserved 路径跨期时回滚已保全字节。
+- 反例固化：注入真实异步 blob 接缝在返回字节前推进 16 分钟 → late:true/pending/无 storage/`d/` 树回滚为空/claim 持久 expired；S02b 同租约内提交仍 preserved（正向控制）。AB06/AB11/AB14。状态：PASS。
+
+### S03 幂等键限定授权主体与工作身份域
+- `external-work-store.ts` 新增 `#idempotencyHit`：同键命中先核 work 身份与 claim principal——跨 work 或跨主体一律 `external_delivery_idempotency_foreign` 409，绝不返回他人的 deliveryId/facts/storage/links；同主体同 work 同内容回原收据、异文冲突。接入 `recordDelivery`/`recordPreservedDelivery`/`recordLateDelivery` 三个原子边界。
+- `external-delivery.ts` commit 的 `findDeliveryByIdempotencyKey` 短路同样限定（work＋服务端核验 principal），`findDeliveryByIdempotencyKey` 注释明确为需调用方限域的原始探针。
+- 反例固化：work-a/grant-a 仅允许 A、work-b/grant-b 仅允许 B；B 以合法 work-b/claim-b＋同键同 manifest 提交 → 拒绝且响应不含 A 的 deliveryId/私有 facts；A 重放仍回自己原收据；S03b 覆盖 commit 与两条台账直路。AB07/AB11。状态：PASS。
+
+### S04 已接受工作不得重新领取
+- `external-work-store.ts` `recordClaim`：当前 revision 存在 accepted ReviewDecision（经 delivery 关联）时新领取拒绝 `external_work_accepted_review` 409；同主体对既有 active claim 的幂等重放不受影响。
+- 反例固化：A 交付→原 Agent accepted review→A release→B 立即 `work.claim` 同 work/revision → 拒绝（工具与台账双层断言）；补充晋升 revision 2 并追加发布后新领取恢复可用（spec §6/§8 正向控制）。AB06/AB14。状态：PASS。
+
+### S05 取消不消除已占用/可能已执行的外部动作
+- `external-dispatch.ts` `authorize`：在途守卫之后新增取消工作核定——同任务任一 cancelled work 存在未核外部动作（publication/trigger 处于 submitted/unknown，或 stopRequest=requested/unknown/failed）时拒绝再委派 `external_work_pending_verification` 409（停止待核，先于速率门）；额度统计不再过滤 cancelled：有真实出站历史（submitted/succeeded/unknown）的取消工作继续占用 24h 窗口，零外部历史的取消仍按既有合同同窗可重派（spec §3 资源合同/§9）。
+- 反例固化：PM 前置（UNKNOWN 发布＋unsupported stop，同时间同目标再 authorize）→ 409 且不落第二份工作；只读核定 UNKNOWN 后窗口内仍 429（历史占额），窗口过后放行；无外部历史的取消同窗重派不受影响。AB04/AB14。状态：PASS。
+- 边界说明（如实记录）：`unsupported`＝平台无停止接缝的诚实事实，单独不永久封死该任务；封死待核的是 requested/unknown/failed 与未核 publication/trigger。PM 反例场景（unsupported＋UNKNOWN）被 UNKNOWN 条款阻断。
+
+### S06 授权到期后禁止新外部写入
+- `external-work-store.ts` `recordPublication`：新发布预留前核当前 grant 窗口（注入服务端时钟）`external_grant_not_valid` 409；`transitionPublication` 进入 submitted（出站调用的原子前置）同样复核窗口。终态收据回看与 UNKNOWN 只读核定不受影响。`external-publish.ts` 构造器的 `now` 已实际注入保存（不再丢弃）。
+- 偏差说明：窗口裁定放在台账边界而非 publisher 本地时钟——publisher 注入时钟与 store 时钟可能不同源（合成时钟测试即证明），出站前必经的 reserved→submitted 两步都在原子边界内核窗，PM 反例（过期后 issue-comment 新操作）在 `recordPublication` 即被拒，`dispatch` 调用数为 0；已有终态收据的重复请求仍原样回原收据。
+- 反例固化：48h grant 推进 49h 后新 issue-comment → 拒绝＋零外呼＋台账不再预留新身份；终态回看正向控制通过。AB05/AB14。状态：PASS。
+
+### R03 跨 Task URL 不再能取消另一 owner 的 work
+- `external-dispatch.ts` `cancelWork(workId, reason, owner?)`：给定 owner 上下文时先核 work 的准确 projectId/taskId，不符即 `external_work_not_found` 404，台账与 stopRequest 零变更；`src/host/server.ts` cancel 路由把 URL 的 `{projectId, taskId}` 传入（pair() 的 URL 可写核验＋facade 归属交叉核验，与 publish/trigger 路由同构）。
+- 反例固化：facade 层跨 owner 拒绝＋原 work 保持 authorized＋无 stopRequest；真实测试 Host 路由层经两个独立 Task 复现 PM 前置——B 的 URL POST A 的 workId → 修复前实测 200（RED 日志），修复后 404 且 A 台账不变，本人取消路径继续 200。AB14/AB17、spec §4/§9。状态：PASS。
+- 兼容边界（如实记录）：facade 的 2 参形态保留给既有非路由调用与既有测试（不在允许修改路径）；生产 HTTP 面已全量传 owner。建议后续轮把 owner 提为必填并迁移剩余调用点。
+
+### 本轮验证汇总
+- RED：`red/sec-rework-counterexamples.log`（11 测试 / 10 FAIL / 1 正向控制 PASS；逐项失败原因对应 PM 前置实际行为：S01 late:false、S02 preserved、S03 泄漏 A 收据、S04 领取成功、S05 缺失 expected rejection、S06 缺失 expected rejection、R03 跨 owner 实际 200）。
+- GREEN：`green/sec-rework-new-tests.log` 11/11；外派全套＋inset `green/sec-rework-regression-external.log` 212/212；`green/sec-rework-regression-service-connection.log` 15/15；`npm run check:agent-sessions` PASS（`green/sec-rework-check-agent-sessions.log`）；`npm run build`（tsc＋frontend＋stamp）PASS（`green/sec-rework-build.log`）；全量 `npm test` 见 `green/sec-rework-full-test.log`。
+- 未验证/待执行：真实账号/公网/E08 维持 NOT_RUN；PM 六项前置＋跨 Task 取消已由新回归永久覆盖，未以作者既有测试通过记录关闭任何反例；SDK/依赖/锁文件/冻结 Demo/spec 零改动；UI 无增量（本轮纯 Host/台账）。

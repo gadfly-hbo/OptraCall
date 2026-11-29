@@ -1,0 +1,23 @@
+✔ host-only dispatch journals a stable work-derived operation without any foreground session identity (72.870083ms)
+✔ a repeated host dispatch for the same work revision returns the original operation without a second call (80.528125ms)
+✔ host dispatch refuses other services, unsupported actions, outside repositories and forged hashes before journaling (37.347167ms)
+✔ a lost response stays UNKNOWN in the service journal and is never blindly re-invoked (77.44025ms)
+✔ a known pre-effect rejection after the submit mark settles as rejected and is never re-invoked (79.70125ms)
+✔ a disconnected or changed account refuses host dispatch (63.534666ms)
+✔ outbound bodies carrying credential material are refused before journaling or dispatch (70.546458ms)
+✔ the host context gate fails closed: a stale assertCurrent or aborted signal refuses the dispatch (50.259333ms)
+✔ the host context receives the dispatch cleanup, and concurrent dispatches of one identity invoke exactly once (165.115709ms)
+✔ foreground port behavior is unchanged: reads work and the write operation identity still derives from requestId/toolCallId (152.55025ms)
+✔ GG06 actual Host/Pi worker/native MCP completes repository read and one collaboration write with an actor-bound native receipt (1171.645083ms)
+✔ GG09 actual model retry with a new tool-call ID cannot repeat a lost native MCP write (855.2405ms)
+✔ GG07/08 actual Host BrowserUI approval continues one unchanged Gmail MRTR call without a second confirmation (874.895083ms)
+✔ GG11 actual account revocation cancels the original MCP read and prevents late content or a replacement model turn (777.627666ms)
+✔ GG01/03/05/12 original Host routes keep secrets private and persist only explicit per-task narrowed grants (1797.156625ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4536.016708

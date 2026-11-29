@@ -200,7 +200,8 @@ export class ExternalDispatch {
         if (!qualified.has(externalAssetRefText(ref))) throw new ExternalWorkError('external_asset_not_qualified', 403);
       }
     }
-    const activeWorks = (await this.#store.listWorks({ projectId: owner.projectId, taskId: owner.taskId })).filter(work => work.status !== 'cancelled');
+    const taskWorks = await this.#store.listWorks({ projectId: owner.projectId, taskId: owner.taskId });
+    const activeWorks = taskWorks.filter(work => work.status !== 'cancelled');
     // In-flight guard (rework S1): a work that is not cancelled and has no accepted ReviewDecision is
     // still being dispatched/followed up in the same task. A second authorize must be refused with the
     // same external_work_active 409 as chooseInternal, before the rate gate could mask it with a 429.
@@ -209,8 +210,29 @@ export class ExternalDispatch {
       const reviews = await this.#store.listReviews(work.workId);
       if (!reviews.some(review => review.decision === 'accepted')) throw new ExternalWorkError('external_work_active', 409);
     }
+    // Rework S05 (AB04/AB14, spec §3/§9): cancellation never erases an already-occupied or possibly
+    // executed external action. A cancelled work with an unverified in-flight external action
+    // (publication/trigger submitted or UNKNOWN, or a stop request still requested/unknown/failed)
+    // blocks re-dispatch until reconciled ("停止待核"); a cancelled work whose external action is
+    // confirmed executed keeps occupying the real quota window instead of silently freeing it.
+    // A cancelled work with zero outbound history frees nothing and blocks nothing: no side effect
+    // ever left this Host.
+    const cancelledWithHistory = new Set<string>();
+    for (const work of taskWorks) {
+      if (work.status !== 'cancelled') continue;
+      const publications = await this.#store.listPublications(work.workId);
+      const attempts = await this.#store.listExecutorAttempts(work.workId);
+      const stopRequests = await this.#store.listStopRequests(work.workId);
+      const unverifiedAction = publications.some(publication => publication.status === 'submitted' || publication.status === 'unknown')
+        || attempts.some(attempt => attempt.status === 'submitted' || attempt.status === 'unknown')
+        || stopRequests.some(stop => stop.status === 'requested' || stop.status === 'unknown' || stop.status === 'failed');
+      if (unverifiedAction) throw new ExternalWorkError('external_work_pending_verification', 409);
+      const executedHistory = publications.some(publication => publication.status === 'submitted' || publication.status === 'succeeded' || publication.status === 'unknown')
+        || attempts.some(attempt => attempt.status === 'submitted' || attempt.status === 'succeeded' || attempt.status === 'unknown');
+      if (executedHistory) cancelledWithHistory.add(work.workId);
+    }
     const windowMs = normalized.resourcePolicy.windowHours * HOUR_MS;
-    const withinWindow = activeWorks.filter(work => this.#now() - Date.parse(work.createdAt) < windowMs).length;
+    const withinWindow = taskWorks.filter(work => (work.status !== 'cancelled' || cancelledWithHistory.has(work.workId)) && this.#now() - Date.parse(work.createdAt) < windowMs).length;
     if (withinWindow >= normalized.resourcePolicy.maxWorks) throw new ExternalWorkError('external_policy_rate_limited', 429);
     const now = this.#now();
     const stamp = new Date(now).toISOString();
@@ -258,10 +280,22 @@ export class ExternalDispatch {
    * durably before the injected seam runs. An unconfirmed or failing request is
    * kept pending verification ('unknown') — never reported as stopped. Terminal
    * records are never re-sent for the same work.
+   * Rework R03 (AB14/AB17, spec §4/§9): when an owner context is supplied (the
+   * task-scoped HTTP route always does), the work must belong to exactly this
+   * projectId/taskId before anything is cancelled — a foreign work id addressed
+   * through another task's URL is refused with 404 and leaves the ledger
+   * untouched. The URL task's write permission is never a qualification to
+   * manage someone else's work.
    */
-  async cancelWork(workId: string, reason: string): Promise<{ work: ExternalWork; stopRequest: ExternalStopRequestRecord }> {
+  async cancelWork(workId: string, reason: string, owner?: { projectId: string; taskId: string }): Promise<{ work: ExternalWork; stopRequest: ExternalStopRequestRecord }> {
     const why = externalText(reason, 500);
-    const work = await this.#store.cancelWork(externalText(workId, 100), why);
+    const target = externalText(workId, 100);
+    if (owner) {
+      const scoped = { projectId: externalText(owner.projectId, 100), taskId: externalText(owner.taskId, 100) };
+      const work = await this.#store.getWork(target);
+      if (!work || work.projectId !== scoped.projectId || work.taskId !== scoped.taskId) throw new ExternalWorkError('external_work_not_found', 404);
+    }
+    const work = await this.#store.cancelWork(target, why);
     const stopRequestId = externalStopRequestId(work.workId);
     const existing = await this.#store.getStopRequest(stopRequestId);
     if (existing && existing.status !== 'requested') return { work, stopRequest: existing };

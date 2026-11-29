@@ -690,6 +690,10 @@ export class ExternalWorkStore {
         if (existing.bodyHash !== request.bodyHash) throw new ExternalWorkError('external_publication_conflict', 409);
         return structuredClone(existing);
       }
+      // 返工 S06：新的发布预留是外部写入的前置账，须在当前有效授权窗口内（终态收据回看不受影响）。
+      const grant = state.grants.find(item => item.grantId === work.grantId && item.grantVersion === work.grantVersion);
+      const now = this.#now();
+      if (!grant || !(Date.parse(grant.validFrom) <= now && now < Date.parse(grant.validUntil))) throw new ExternalWorkError('external_grant_not_valid', 409);
       this.#capacity(state);
       const attempt: PublicationAttempt = { operationId: randomUUID(), ...request, status: 'prepared', createdAt: this.#stamp(), updatedAt: this.#stamp() };
       state.publications.push(attempt);
@@ -705,7 +709,15 @@ export class ExternalWorkStore {
       if (options.expectedStatus !== undefined && attempt.status !== options.expectedStatus) throw new ExternalWorkError('external_publication_conflict', 409);
       const allowed: Record<ExternalPublicationStatus, ExternalPublicationStatus[]> = { prepared: ['submitted', 'rejected'], submitted: ['succeeded', 'rejected', 'unknown'], unknown: options.reconciled === true ? ['succeeded', 'rejected'] : [], succeeded: [], rejected: [] };
       if (!allowed[attempt.status].includes(status)) throw new ExternalWorkError('external_publication_transition_forbidden', 409);
-      if (status === 'submitted') attempt.submissionProcess = this.#instance;
+      if (status === 'submitted') {
+        // 返工 S06（AB05/AB14, spec §7）：submitted 是出站调用的原子前置——新外部写入必须
+        // 处于当前有效授权窗口（服务端注入时钟）；终态收据与 UNKNOWN 核定回看不受影响。
+        const work = state.works.find(item => item.workId === attempt.workId);
+        const grant = work ? state.grants.find(item => item.grantId === work.grantId && item.grantVersion === work.grantVersion) : undefined;
+        const moment = this.#now();
+        if (!work || !grant || !(Date.parse(grant.validFrom) <= moment && moment < Date.parse(grant.validUntil))) throw new ExternalWorkError('external_grant_not_valid', 409);
+        attempt.submissionProcess = this.#instance;
+      }
       if (status === 'succeeded') {
         if (!options.resultRef?.repositoryId) throw new ExternalWorkError('external_publication_result_required', 400);
         if (options.resultRef.serviceRef !== undefined) attempt.serviceRef = externalText(options.resultRef.serviceRef, 300);
@@ -731,6 +743,10 @@ export class ExternalWorkStore {
       if (request.revision > work.revision) throw new ExternalWorkError('external_claim_not_permitted', 403);
       const published = state.publications.some(item => item.workId === request.workId && item.revision === request.revision && item.status === 'succeeded');
       if (!published) throw new ExternalWorkError('external_claim_not_permitted', 403);
+      // spec §6：已接受（准确 revision 存在 accepted ReviewDecision）不能直接重新领取；
+      // 补充晋升的新 revision 才有新的有效领取资格（§8）。幂等重放在下方先行返回原收据。
+      const acceptedRevision = state.reviews.some(review => review.workId === request.workId && review.decision === 'accepted'
+        && state.deliveries.some(delivery => delivery.deliveryId === review.deliveryId && delivery.revision === request.revision));
       const grant = state.grants.find(item => item.grantId === work.grantId && item.grantVersion === work.grantVersion);
       if (!grant || Date.parse(grant.validUntil) <= this.#now()) throw new ExternalWorkError('external_grant_not_valid', 409);
       if (!grant.allowedExecutors.includes(request.principal)) throw new ExternalWorkError('external_claim_not_permitted', 403);
@@ -740,6 +756,7 @@ export class ExternalWorkStore {
         if (active.principal !== request.principal) throw new ExternalWorkError('external_claim_conflict', 409);
         return { claim: structuredClone(active), idempotent: true };
       }
+      if (acceptedRevision) throw new ExternalWorkError('external_work_accepted_review', 409);
       this.#capacity(state);
       const epoch = state.claims.filter(item => item.workId === request.workId && item.revision === request.revision).reduce((max, item) => Math.max(max, item.epoch), 0) + 1;
       const claim: Claim = { claimId: randomUUID(), workId: request.workId, revision: request.revision, principal: request.principal, epoch, leaseDeadline: Date.parse(grant.validUntil) < Date.parse(requestedDeadline) ? grant.validUntil : requestedDeadline, status: 'active', createdAt: this.#stamp(), updatedAt: this.#stamp() };
@@ -758,8 +775,9 @@ export class ExternalWorkStore {
    * Persist the expiry fact before reporting it, so a late release/renewal
    * leaves a durable expired record instead of discarding the fact with the
    * failed mutation. Only the matching epoch can trigger this normalization.
+   * Public for the delivery paths that discover a lapsed lease at commit time.
    */
-  async #expireIfLapsed(input: { workId: string; revision: number; claimId: string; epoch: number }): Promise<boolean> {
+  async expireClaimIfLapsed(input: { workId: string; revision: number; claimId: string; epoch: number }): Promise<boolean> {
     return this.#change(state => {
       const claim = state.claims.find(item => item.claimId === externalId(input.claimId) && item.workId === externalId(input.workId) && item.revision === externalRevision(input.revision));
       if (!claim || claim.epoch !== externalEpoch(input.epoch)) return false;
@@ -772,7 +790,7 @@ export class ExternalWorkStore {
   }
   async renewClaim(input: { workId: string; revision: number; claimId: string; epoch: number; leaseDeadline: string }): Promise<Claim> {
     const requestedDeadline = externalDate(input.leaseDeadline);
-    if (await this.#expireIfLapsed(input)) throw new ExternalWorkError('external_claim_expired', 409);
+    if (await this.expireClaimIfLapsed(input)) throw new ExternalWorkError('external_claim_expired', 409);
     return this.#change(state => {
       const claim = this.#claimForMutation(state, input);
       const work = state.works.find(item => item.workId === claim.workId)!;
@@ -786,12 +804,26 @@ export class ExternalWorkStore {
   }
   async releaseClaim(input: { workId: string; revision: number; claimId: string; epoch: number; reason: string }): Promise<Claim> {
     const reason = externalText(input.reason, 500);
-    if (await this.#expireIfLapsed(input)) throw new ExternalWorkError('external_claim_expired', 409);
+    if (await this.expireClaimIfLapsed(input)) throw new ExternalWorkError('external_claim_expired', 409);
     return this.#change(state => {
       const claim = this.#claimForMutation(state, input);
       claim.status = 'released'; claim.reason = reason; claim.updatedAt = this.#stamp();
       return structuredClone(claim);
     });
+  }
+  /**
+   * 幂等键身份域（返工 S03）：键属于授权主体＋工作身份（work/claim principal）。跨 work 或
+   * 跨主体的同键命中是明确冲突，绝不返回他人/他任务的收据、facts、storage 或 links；
+   * 同主体同 work 的同内容重放回原收据、异文冲突。调用方须在原子变体内使用。
+   */
+  #idempotencyHit(state: StoredExternalState, request: { workId: string; claimId: string; idempotencyKey: string; manifestHash: string }): { delivery: ExternalDeliveryRef; idempotent: boolean } | null {
+    const hit = state.deliveries.find(item => item.idempotencyKey === request.idempotencyKey);
+    if (!hit) return null;
+    const hitClaim = state.claims.find(item => item.claimId === hit.claimId);
+    const ownClaim = state.claims.find(item => item.claimId === request.claimId);
+    if (hit.workId !== request.workId || !hitClaim || !ownClaim || hitClaim.principal !== ownClaim.principal) throw new ExternalWorkError('external_delivery_idempotency_foreign', 409);
+    if (hit.manifestHash !== request.manifestHash) throw new ExternalWorkError('external_delivery_conflict', 409);
+    return { delivery: structuredClone(hit), idempotent: true };
   }
   /** Deliveries bind to the current active claim; the idempotency key admits exactly one content. */
   async recordDelivery(input: { workId: string; revision: number; claimId: string; idempotencyKey: string; manifestHash: string; assetsUsed?: ExternalDeliveryRef['assetsUsed']; facts?: ExternalDeliveryFacts; late?: boolean }): Promise<{ delivery: ExternalDeliveryRef; idempotent: boolean }> {    const request = { workId: externalId(input.workId), revision: externalRevision(input.revision), claimId: externalId(input.claimId), idempotencyKey: externalText(input.idempotencyKey, 200), manifestHash: externalHash(input.manifestHash) };
@@ -801,13 +833,15 @@ export class ExternalWorkStore {
     return this.#change(state => {
       const work = state.works.find(item => item.workId === request.workId);
       if (!work || request.revision > work.revision) throw new ExternalWorkError('external_delivery_invalid', 400);
+      const existing = this.#idempotencyHit(state, request);
+      if (existing) return existing;
       const claim = state.claims.find(item => item.claimId === request.claimId);
       if (!claim || claim.workId !== request.workId || claim.revision !== request.revision || claim.status !== 'active') throw new ExternalWorkError('external_delivery_claim_invalid', 409);
-      const existing = state.deliveries.find(item => item.idempotencyKey === request.idempotencyKey);
-      if (existing) {
-        if (existing.manifestHash !== request.manifestHash) throw new ExternalWorkError('external_delivery_conflict', 409);
-        return { delivery: structuredClone(existing), idempotent: true };
-      }
+      // 返工 S01：当前交付在原子台账边界复核全部当前资格——grant 窗口先于租约（§7/§9）。
+      const now = this.#now();
+      const grant = state.grants.find(item => item.grantId === work.grantId && item.grantVersion === work.grantVersion);
+      if (!grant || !(Date.parse(grant.validFrom) <= now && now < Date.parse(grant.validUntil))) throw new ExternalWorkError('external_grant_not_valid', 409);
+      if (Date.parse(claim.leaseDeadline) <= now) throw new ExternalWorkError('external_claim_expired', 409);
       this.#capacity(state);
       const delivery: ExternalDeliveryRef = { deliveryId: randomUUID(), ...request, preservation: 'pending', assetsUsed, facts, late, createdAt: this.#stamp() };
       state.deliveries.push(delivery);
@@ -956,6 +990,9 @@ export class ExternalWorkStore {
 
   // —— S4a 交付保全扩展（schema 兼容；S1 recordDelivery 语义保持不动） ——
 
+  /** Raw ledger probe by global idempotency key. Callers MUST scope the hit to their own
+   * work/authorization identity (返工 S03) before returning anything; never surface the
+   * result of a foreign hit. Record paths use #idempotencyHit inside their atomic mutation. */
   async findDeliveryByIdempotencyKey(key: string): Promise<ExternalDeliveryRef | null> {
     this.#assertReady();
     const idempotencyKey = externalText(key, 200);
@@ -964,9 +1001,10 @@ export class ExternalWorkStore {
   }
 
   /**
-   * 字节保全交付落账（delivery.commit 当前领取路径）。幂等键先回原收据/异文冲突；新记录
-   * 在同一原子变体内复核当前领取/授权（claim active、epoch、grant 窗口）——即"异步保存后
-   * 提交前核当前领取/授权"，过期/撤销不可在此刻标完整。preservation 仅允许
+   * 字节保全交付落账（delivery.commit 当前领取路径）。幂等键先按授权主体与工作身份域裁定
+   * （返工 S03）；新记录在同一原子变体内复核当前领取/授权全部资格（claim active、epoch、
+   * grant 窗口、leaseDeadline）——即"异步保存后提交前核当前领取/授权"（返工 S02），
+   * 过期/撤销不可在此刻标完整。preservation 仅允许
    * preserved（须带非空 storage）/failed/link-only；late 恒为 false（迟到证据走
    * recordLateDelivery，绝不保字节）。
    */
@@ -987,17 +1025,16 @@ export class ExternalWorkStore {
     return this.#change(state => {
       const work = state.works.find(item => item.workId === request.workId);
       if (!work || request.revision > work.revision) throw new ExternalWorkError('external_delivery_invalid', 400);
-      const existing = state.deliveries.find(item => item.idempotencyKey === request.idempotencyKey);
-      if (existing) {
-        if (existing.manifestHash !== request.manifestHash) throw new ExternalWorkError('external_delivery_conflict', 409);
-        return { delivery: structuredClone(existing), idempotent: true };
-      }
+      const existing = this.#idempotencyHit(state, request);
+      if (existing) return existing;
       const claim = state.claims.find(item => item.claimId === request.claimId);
       if (!claim || claim.workId !== request.workId || claim.revision !== request.revision || claim.status !== 'active') throw new ExternalWorkError('external_delivery_claim_invalid', 409);
       if (claim.epoch !== request.epoch) throw new ExternalWorkError('external_delivery_epoch_conflict', 409);
       const grant = state.grants.find(item => item.grantId === work.grantId && item.grantVersion === work.grantVersion);
       const now = this.#now();
       if (!grant || !(Date.parse(grant.validFrom) <= now && now < Date.parse(grant.validUntil))) throw new ExternalWorkError('external_grant_not_valid', 409);
+      // 返工 S02：异步保存后、落账前复核全部当前资格——租约同样必须仍有效。
+      if (Date.parse(claim.leaseDeadline) <= now) throw new ExternalWorkError('external_claim_expired', 409);
       this.#capacity(state);
       const delivery: ExternalDeliveryRef = {
         deliveryId: randomUUID(), workId: request.workId, revision: request.revision, claimId: request.claimId,
@@ -1027,11 +1064,8 @@ export class ExternalWorkStore {
       const claim = state.claims.find(item => item.claimId === request.claimId);
       if (!claim || claim.workId !== request.workId || claim.revision !== request.revision) throw new ExternalWorkError('external_delivery_claim_invalid', 409);
       if (claim.status === 'active') throw new ExternalWorkError('external_delivery_epoch_conflict', 409);
-      const existing = state.deliveries.find(item => item.idempotencyKey === request.idempotencyKey);
-      if (existing) {
-        if (existing.manifestHash !== request.manifestHash) throw new ExternalWorkError('external_delivery_conflict', 409);
-        return { delivery: structuredClone(existing), idempotent: true };
-      }
+      const existing = this.#idempotencyHit(state, request);
+      if (existing) return existing;
       this.#capacity(state);
       const delivery: ExternalDeliveryRef = {
         deliveryId: randomUUID(), workId: request.workId, revision: request.revision, claimId: request.claimId,

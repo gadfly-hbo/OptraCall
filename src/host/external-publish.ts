@@ -62,11 +62,13 @@ export class ExternalPublisher {
   readonly #transport: GithubDispatchTransport;
   readonly #probe?: PublicationProbe;
   readonly #hostContext?: () => GithubDispatchRequest['hostContext'];
+  readonly #now: () => number;
   constructor(options: { store: ExternalWorkStore; transport: GithubDispatchTransport; probe?: PublicationProbe; now?: () => number; hostContext?: () => GithubDispatchRequest['hostContext'] }) {
     this.#store = options.store;
     this.#transport = options.transport;
     this.#probe = options.probe;
     this.#hostContext = options.hostContext;
+    this.#now = options.now ?? (() => Date.now());
   }
 
   /** One issue per work: the succeeded create is the anchor every revision comment appends to. */
@@ -95,7 +97,8 @@ export class ExternalPublisher {
     const repositoryId = grant.repository.stableId;
 
     // An already-reserved identity returns its original attempt — repeats and
-    // restarts never re-run the anchor guards and never re-dispatch.
+    // restarts never re-run the anchor guards and never re-dispatch. Terminal
+    // receipts stay readable even after the authorization window (rework S06).
     const existing = (await this.#store.listPublications(workId)).find(item => item.revision === revision && item.action === input.action);
     if (existing && existing.status !== 'prepared') {
       if (existing.bodyHash !== bodyHash) await this.#store.recordPublication({ workId, revision, action: input.action, bodyHash });

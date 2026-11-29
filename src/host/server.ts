@@ -4000,7 +4000,9 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
             if (workId && request.method === 'POST' && externalDispatchRoute[3] === 'cancel') {
               const input = await body(request);
               const reason = typeof input.reason === 'string' && input.reason.trim().length ? input.reason.trim().slice(0, 500) : 'cancelled from the original task';
-              json(response, 200, await externalDispatch.cancelWork(workId, reason));
+              // Rework R03: the URL owner is passed to the facade, which cross-checks the exact
+              // work projectId/taskId ownership; a foreign work id is 404, never a 200 mutation.
+              json(response, 200, await externalDispatch.cancelWork(workId, reason, { projectId, taskId }));
               return;
             }
             if (workId && request.method === 'POST' && externalDispatchRoute[3] === 'publish') {

@@ -336,8 +336,14 @@ export class ExternalDeliveryPreservation {
     }
     // 迟到隔离路径（与 S3b work.deliver 回并到 store 同一不变式）：非 active 领取只落隔离证据，不保字节。
     // 幂等短路先于 active/迟到分支：已受理的交付重放同键同内容回原收据（含领取已释放后的重试）。
+    // 返工 S03（AB07/AB11）：幂等键命中必须先限定到调用者自己的 work＋授权主体身份域，
+    // 跨 work/跨主体的同键明确冲突拒绝，绝不回带其他 Task 的收据、facts、storage 或 links。
     const existing = await this.#store.findDeliveryByIdempotencyKey(input.idempotencyKey);
     if (existing) {
+      const existingClaim = await this.#store.getClaim(existing.claimId);
+      if (existing.workId !== auth.work.workId || !existingClaim || existingClaim.principal !== input.principal) {
+        throw denied('external_delivery_idempotency_foreign', 409, 'the idempotency key already belongs to another work or authorized subject; a foreign receipt is never returned');
+      }
       if (existing.manifestHash !== manifestHash) throw denied('external_delivery_conflict', 409, 'the idempotency key was used with different content');
       return { delivery: existing, idempotent: true, late: existing.late };
     }
@@ -381,11 +387,10 @@ export class ExternalDeliveryPreservation {
       break;
     }
     if (failureReason !== undefined) {
-      const failed = await this.#store.recordPreservedDelivery({
+      return this.#recordLedger({
         workId: auth.work.workId, revision: auth.claim.revision, claimId: auth.claim.claimId, epoch: input.epoch,
         idempotencyKey: input.idempotencyKey, manifestHash, preservation: 'failed', preservationReason: failureReason, assetsUsed, facts,
       });
-      return { delivery: failed.delivery, idempotent: failed.idempotent, late: false };
     }
     // 原子宿主保存：镜像 writeBoundReport（staging tmp O_EXCL|O_NOFOLLOW 0600 → write+fsync →
     // 目录身份核 → hardlink publish → re-read hash 核对）；任一文件失败回滚本次全部链接。
@@ -400,38 +405,57 @@ export class ExternalDeliveryPreservation {
       await this.#rollback(commitId, saved);
     }
     if (saveFailed) {
-      const failed = await this.#store.recordPreservedDelivery({
+      return this.#recordLedger({
         workId: auth.work.workId, revision: auth.claim.revision, claimId: auth.claim.claimId, epoch: input.epoch,
         idempotencyKey: input.idempotencyKey, manifestHash, preservation: 'failed', preservationReason: 'save_failed', assetsUsed, facts,
       });
-      return { delivery: failed.delivery, idempotent: failed.idempotent, late: false };
     }
     const storage = saved.length ? saved.map(({ ino: _ino, dev: _dev, ...entry }) => entry) : undefined;
-    let recorded: { delivery: ExternalDeliveryRef; idempotent: boolean };
+    let recorded: { delivery: ExternalDeliveryRef; idempotent: boolean; late: boolean };
     try {
-      // store 原子变体内复核当前领取/授权（异步保存后提交前核，spec §8）。
-      recorded = await this.#store.recordPreservedDelivery({
+      // store 原子变体内复核当前领取/授权（异步保存后提交前核，spec §8；返工 S02 含 leaseDeadline）。
+      recorded = await this.#recordLedger({
         workId: auth.work.workId, revision: auth.claim.revision, claimId: auth.claim.claimId, epoch: input.epoch,
         idempotencyKey: input.idempotencyKey, manifestHash,
         preservation: links.length ? 'link-only' : 'preserved',
         storage, links: links.length ? links : undefined, assetsUsed, facts,
       });
     } catch (error) {
-      // 保存后领取/授权失效：不可标完整——回滚已发布链接，转隔离迟到证据（若领取确已失效）。
+      // 保存后领取/授权失效：不可标完整——回滚已发布链接；能转迟到的在辅助内完成。
       await this.#rollback(commitId, saved);
-      if (error instanceof ExternalWorkError && ['external_delivery_claim_invalid', 'external_delivery_epoch_conflict'].includes(error.code)) {
-        try {
-          const late = await this.#store.recordLateDelivery({ workId: auth.work.workId, revision: auth.claim.revision, claimId: auth.claim.claimId, idempotencyKey: input.idempotencyKey, manifestHash, assetsUsed, facts });
-          return { delivery: late.delivery, idempotent: late.idempotent, late: true };
-        } catch { /* 领取仍 active（如仅 grant 过期）→ 原错误为准 */ }
-      }
       throw error;
+    }
+    if (recorded.late) {
+      // 落账时领取已跨期：转隔离迟到证据，回滚已保全字节（返工 S02，保留台账证据）。
+      await this.#rollback(commitId, saved);
+      return recorded;
     }
     // 已保全交付：引用过的上传会话分片即刻清理；未引用会话留待 TTL 清理。
     for (const entry of entries) {
       if ('uploadId' in entry) await rm(path.join(this.#staging, entry.uploadId), { recursive: true, force: true }).catch(() => {});
     }
     return { delivery: recorded.delivery, idempotent: recorded.idempotent, late: false };
+  }
+
+  /**
+   * 落账辅助（返工 S02）：recordPreservedDelivery 在台账原子变体内复核全部当前资格
+   * （active/epoch/grant 窗口/leaseDeadline）；任一资格跨期或领取已失效时不得标完整，
+   * 先持久过期事实再转隔离迟到证据（late:true，preservation pending，不保字节）。
+   */
+  async #recordLedger(input: Parameters<ExternalWorkStore['recordPreservedDelivery']>[0]): Promise<{ delivery: ExternalDeliveryRef; idempotent: boolean; late: boolean }> {
+    try {
+      const recorded = await this.#store.recordPreservedDelivery(input);
+      return { delivery: recorded.delivery, idempotent: recorded.idempotent, late: false };
+    } catch (error) {
+      if (error instanceof ExternalWorkError && ['external_delivery_claim_invalid', 'external_delivery_epoch_conflict', 'external_claim_expired'].includes(error.code)) {
+        try {
+          await this.#store.expireClaimIfLapsed({ workId: input.workId, revision: input.revision, claimId: input.claimId, epoch: input.epoch });
+          const late = await this.#store.recordLateDelivery({ workId: input.workId, revision: input.revision, claimId: input.claimId, idempotencyKey: input.idempotencyKey, manifestHash: input.manifestHash, assetsUsed: input.assetsUsed, facts: input.facts });
+          return { delivery: late.delivery, idempotent: late.idempotent, late: true };
+        } catch { /* 领取仍 active（如仅 grant 过期）→ 原错误为准 */ }
+      }
+      throw error;
+    }
   }
 
   /** 24h 清理：仅删除过期未完成分片会话与孤儿临时文件；台账与已保全字节永不触碰。 */
