@@ -30,7 +30,7 @@ export interface DeliveryToolsOptions {
 
 const RECEIPT_CLAIM = 'delivery-receipt-proves-recorded-facts-and-scope-only';
 
-export function registerDeliveryTools(server: McpServer, options: DeliveryToolsOptions): void {
+export function registerDeliveryTools(server: Pick<McpServer, 'registerTool'>, options: DeliveryToolsOptions): void {
   const preservation = new ExternalDeliveryPreservation({ store: options.store, dataRoot: options.dataRoot, now: options.now, readGithubBlob: options.readGithubBlob });
 
   server.registerTool('delivery.begin', {

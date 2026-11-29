@@ -72,19 +72,16 @@ export function createResumeTimerRegistry(): ResumeTimerRegistry {
   };
 }
 
-/** 把 McpServer 的每个工具 handler 包进服务端核验主体的 AsyncLocalStorage 上下文。 */
-export function wrapMcpServerWithCallScope(server: McpServer): void {
-  const register = server.registerTool.bind(server) as unknown as (...args: unknown[]) => unknown;
-  (server as unknown as { registerTool: unknown }).registerTool = (...args: unknown[]) => {
-    const index = args.length - 1;
-    const handler = args[index];
-    if (typeof handler !== 'function') return register(...args);
-    args[index] = (toolArgs: unknown, extra: unknown) => {
-      const authInfo = (extra as { authInfo?: { clientId?: string; scopes?: string[] } } | undefined)?.authInfo;
-      return externalMcpCallScope.run({ principal: authInfo?.clientId ?? null, scopes: authInfo?.scopes ?? [] }, () => (handler as (a: unknown, e: unknown) => unknown)(toolArgs, extra));
+/** 产品自有注册器：只包装 handler，不修改官方 McpServer 实例或原型。 */
+function callScopeRegistrar(server: McpServer): Pick<McpServer, 'registerTool'> {
+  const registerTool = ((name: string, config: any, handler: (args: any, extra: any) => any) => {
+    const wrapped = (args: any, extra: any) => {
+      const authInfo = (extra as { authInfo?: { clientId?: string; scopes?: string[] } })?.authInfo;
+      return externalMcpCallScope.run({ principal: authInfo?.clientId ?? null, scopes: authInfo?.scopes ?? [] }, () => handler(args, extra));
     };
-    return register(...args);
-  };
+    return server.registerTool<any, any>(name, config, wrapped);
+  }) as McpServer['registerTool'];
+  return { registerTool };
 }
 
 export function createExternalMcpBootstrap(options: { config: ExternalMcpHostConfig; store: ExternalWorkStore; dataRoot: string; readerHost: OriginalAssetReaderHost; deliveryCommitted?: import('./delivery-tools.ts').DeliveryToolsOptions['onDeliveryCommitted'] }): ExternalMcpBootstrap {
@@ -94,12 +91,12 @@ export function createExternalMcpBootstrap(options: { config: ExternalMcpHostCon
   const intersection = createAssetIntersection({ store, qualify: built.qualify });
   let entry: ExternalMcpServerEntry | undefined;
   const registerTools = (server: McpServer): void => {
-    wrapMcpServerWithCallScope(server);
-    registerWorkTools(server, { store, lease: config.lease });
-    registerAssetTools(server, { intersection, reader: built.reader });
+    const registrar = callScopeRegistrar(server);
+    registerWorkTools(registrar, { store, lease: config.lease });
+    registerAssetTools(registrar, { intersection, reader: built.reader });
     // R-W3: the commit→InboxEvent→notifyEvent seam reaches the product coordinator
     // through this injected callback (createHost wires externalResume.notifyEvent).
-    registerDeliveryTools(server, { store, dataRoot, ...(options.deliveryCommitted ? { onDeliveryCommitted: options.deliveryCommitted } : {}) });
+    registerDeliveryTools(registrar, { store, dataRoot, ...(options.deliveryCommitted ? { onDeliveryCommitted: options.deliveryCommitted } : {}) });
   };
   return {
     async start() {

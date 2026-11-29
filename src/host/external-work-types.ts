@@ -10,6 +10,8 @@
  */
 export type ExternalAssetRef = { authority: string; id: string; version: string; hash: string };
 export type ExternalRepositoryRef = { stableId: string; visibility: 'private' | 'public' };
+export type ExternalConnectionRef = { stableId: string; accountId: string };
+export type ExternalDisclosure = { source: ExternalAssetRef; text: string; sha256: string; mediaType?: string };
 export type ExternalResourcePolicy = { maxWorks: number; windowHours: number };
 
 /** Per-dispatch default ceiling (1 work / 24h). An explicitly approved lower policy wins; anything above needs separate confirmation. */
@@ -31,6 +33,11 @@ export type WorkGrant = {
   validUntil: string;
   resourcePolicy: ExternalResourcePolicy;
   autoResumeAllowed: boolean;
+  protocol?: 'optracall-work/v2';
+  enterpriseId?: string;
+  connection?: ExternalConnectionRef;
+  allowedGitHubAccounts?: string[];
+  disclosures?: ExternalDisclosure[];
   sourceCaseRef?: { caseId: string; issueId: string };
   sourceConvention?: string;
   createdAt: string;

@@ -1,11 +1,11 @@
 import { constants } from 'node:fs';
 import { chmod, lstat, mkdir, open, rename, unlink } from 'node:fs/promises';
 import path from 'node:path';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import {
   ExternalWorkError,
   externalDate, externalEpoch, externalHash, externalId, externalKeys, externalRecord,
-  externalRevision, externalText, parseExternalAssetRefs,
+  externalRevision, externalText, parseExternalAssetRef, parseExternalAssetRefs,
 } from './external-work-types.ts';
 import type {
   Claim, ClaimStatus, ExternalDeliveryFacts, ExternalDeliveryRef, ExternalPublicationAction,
@@ -15,7 +15,7 @@ import type {
 } from './external-work-types.ts';
 
 export type StoredExternalState = {
-  schema: 1;
+  schema: 1 | 2;
   version: number;
   grants: WorkGrant[];
   works: ExternalWork[];
@@ -121,10 +121,26 @@ function parseSourceCaseRef(value: unknown): { caseId: string; issueId: string }
   return { caseId: externalText(value.caseId, 200), issueId: externalText(value.issueId, 200) };
 }
 
+function parseConnection(value: unknown): NonNullable<WorkGrant['connection']> {
+  if (!externalRecord(value)) throw new ExternalWorkError('external_record_invalid', 503);
+  externalKeys(value, ['stableId', 'accountId']);
+  return { stableId: externalText(value.stableId, 300), accountId: externalText(value.accountId, 100) };
+}
+function parseDisclosures(value: unknown): NonNullable<WorkGrant['disclosures']> {
+  if (!Array.isArray(value) || value.length > 50) throw new ExternalWorkError('external_record_invalid', 503);
+  return value.map(item => {
+    if (!externalRecord(item)) throw new ExternalWorkError('external_record_invalid', 503);
+    externalKeys(item, ['source', 'text', 'sha256', 'mediaType']);
+    const text = item.text;
+    if (typeof text !== 'string' || !text.length || text !== text.trim() || text.includes('\u0000') || Buffer.byteLength(text, 'utf8') > 64 * 1024 || createHash('sha256').update(text).digest('hex') !== externalHash(item.sha256)) throw new ExternalWorkError('external_record_invalid', 503);
+    return { source: parseExternalAssetRef(item.source), text, sha256: externalHash(item.sha256), ...(item.mediaType === undefined ? {} : { mediaType: externalText(item.mediaType, 100) }) };
+  });
+}
+
 function parseGrant(input: unknown, corrupt = 'external_record_invalid'): WorkGrant {
   try {
     if (!externalRecord(input)) throw new Error();
-    externalKeys(clean(input), ['grantId', 'grantVersion', 'projectId', 'taskId', 'goal', 'scope', 'forbidden', 'allowedExecutors', 'repository', 'assetRefs', 'enterprise', 'validFrom', 'validUntil', 'resourcePolicy', 'autoResumeAllowed', 'createdAt', 'sourceCaseRef', 'sourceConvention']);
+    externalKeys(clean(input), ['grantId', 'grantVersion', 'projectId', 'taskId', 'goal', 'scope', 'forbidden', 'allowedExecutors', 'repository', 'assetRefs', 'enterprise', 'validFrom', 'validUntil', 'resourcePolicy', 'autoResumeAllowed', 'createdAt', 'sourceCaseRef', 'sourceConvention', 'protocol', 'enterpriseId', 'connection', 'allowedGitHubAccounts', 'disclosures']);
     const allowedExecutors = strings(input.allowedExecutors, 200, 50);
     if (!allowedExecutors.length || new Set(allowedExecutors).size !== allowedExecutors.length) throw new Error();
     const grant: WorkGrant = {
@@ -145,6 +161,16 @@ function parseGrant(input: unknown, corrupt = 'external_record_invalid'): WorkGr
     if (grant.assetRefs.length > 50) throw new Error();
     if (input.sourceCaseRef !== undefined) grant.sourceCaseRef = parseSourceCaseRef(input.sourceCaseRef);
     if (input.sourceConvention !== undefined) grant.sourceConvention = externalText(input.sourceConvention, 2000);
+    const extensionKeys = ['enterpriseId', 'connection', 'allowedGitHubAccounts', 'disclosures'] as const;
+    if (input.protocol !== undefined) {
+      if (input.protocol !== 'optracall-work/v2' || extensionKeys.some(key => input[key] === undefined) || !grant.forbidden) throw new Error();
+      grant.protocol = 'optracall-work/v2';
+      grant.enterpriseId = externalId(input.enterpriseId);
+      grant.connection = parseConnection(input.connection);
+      grant.allowedGitHubAccounts = strings(input.allowedGitHubAccounts, 100, 50);
+      if (!grant.allowedGitHubAccounts.length || new Set(grant.allowedGitHubAccounts).size !== grant.allowedGitHubAccounts.length || JSON.stringify(grant.allowedExecutors) !== JSON.stringify(grant.allowedGitHubAccounts) || !grant.allowedGitHubAccounts.includes(grant.connection.accountId)) throw new Error();
+      grant.disclosures = parseDisclosures(input.disclosures);
+    } else if (extensionKeys.some(key => input[key] !== undefined)) throw new Error();
     return grant;
   } catch (error) { if (error instanceof ExternalWorkError && error.code !== 'external_record_invalid') throw error; throw new ExternalWorkError(corrupt, corrupt === 'external_store_corrupt' ? 503 : 400); }
 }
@@ -380,14 +406,14 @@ function workBuddyExecutionPhase(state: StoredExternalState, connection: string,
 
 function parseState(input: unknown): StoredExternalState {  const corrupt = (message = 'external_store_corrupt'): ExternalWorkError => new ExternalWorkError(message, 503);
   try {
-    if (!externalRecord(input) || input.schema !== 1 || !Number.isSafeInteger(input.version) || Number(input.version) < 0) throw corrupt();
+    if (!externalRecord(input) || (input.schema !== 1 && input.schema !== 2) || !Number.isSafeInteger(input.version) || Number(input.version) < 0) throw corrupt();
     externalKeys(input, ['schema', 'version', 'grants', 'works', 'claims', 'publications', 'deliveries', 'reviews', 'inboxEvents', 'resumeReceipts', 'internalChoices', 'resumePauses', 'stopRequests', 'workbuddyConfigs', 'executorAttempts']);
     // S4b/S5 optional keys: ledgers written before them stay readable (missing → empty).
     const lists = ['grants', 'works', 'claims', 'publications', 'deliveries', 'reviews', 'inboxEvents', 'resumeReceipts', 'internalChoices', 'resumePauses', 'stopRequests', 'workbuddyConfigs', 'executorAttempts'] as const;
     for (const key of lists) { const raw = input[key] ?? []; if (!Array.isArray(raw) || (raw as unknown[]).length > MAX_RECORDS) throw corrupt(); }
     const total = lists.reduce((sum, key) => sum + ((input[key] ?? []) as unknown[]).length, 0);
     if (total > MAX_RECORDS) throw corrupt('external_store_full');
-    const state: StoredExternalState = { schema: 1, version: Number(input.version), grants: [], works: [], claims: [], publications: [], deliveries: [], reviews: [], inboxEvents: [], resumeReceipts: [], internalChoices: [], resumePauses: [], stopRequests: [], workbuddyConfigs: [], executorAttempts: [] };
+    const state: StoredExternalState = { schema: input.schema, version: Number(input.version), grants: [], works: [], claims: [], publications: [], deliveries: [], reviews: [], inboxEvents: [], resumeReceipts: [], internalChoices: [], resumePauses: [], stopRequests: [], workbuddyConfigs: [], executorAttempts: [] };
     state.workbuddyConfigs = ((input.workbuddyConfigs ?? []) as unknown[]).map(item => parseWorkBuddyConfig(item, 'external_store_corrupt'));
     state.executorAttempts = ((input.executorAttempts ?? []) as unknown[]).map(item => parseExecutorAttempt(item, 'external_store_corrupt'));
     state.grants = (input.grants as unknown[]).map(item => parseGrant(item, 'external_store_corrupt'));
@@ -647,6 +673,7 @@ export class ExternalWorkStore {
     return this.mutate(state => {
       if (state.grants.some(item => item.grantId === grant.grantId) || state.works.some(item => item.workId === work.workId)) throw new ExternalWorkError('external_record_conflict', 409);
       this.#capacity(state, 2);
+      if (grant.protocol === 'optracall-work/v2') state.schema = 2;
       state.grants.push(grant); state.works.push(work);
       return { grant: structuredClone(grant), work: structuredClone(work) };
     }, expectedVersion);

@@ -78,7 +78,7 @@ function textResult(payload: Record<string, unknown>): { structuredContent: Reco
   return { structuredContent: payload, content: [{ type: 'text', text: `ok: ${String(payload.kind ?? 'asset-read')}` }] };
 }
 
-export function registerAssetTools(server: McpServer, options: AssetToolsOptions): void {
+export function registerAssetTools(server: Pick<McpServer, 'registerTool'>, options: AssetToolsOptions): void {
   const maxArgsBytes = options.limits?.maxArgsBytes ?? DEFAULT_MAX_ARGS_BYTES;
   const maxFragmentBytes = options.limits?.maxFragmentBytes ?? DEFAULT_MAX_FRAGMENT_BYTES;
   const intersection: AssetIntersection = options.intersection;

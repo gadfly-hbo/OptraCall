@@ -49,7 +49,7 @@ interface DeliverArgs extends IdentityArgs {
 
 function iso(ms: number): string { return new Date(ms).toISOString(); }
 
-export function registerWorkTools(server: McpServer, options: WorkToolsOptions): void {
+export function registerWorkTools(server: Pick<McpServer, 'registerTool'>, options: WorkToolsOptions): void {
   const store = options.store;
   const now = options.now ?? Date.now;
   const lease = { ...DEFAULT_LEASE, ...options.lease };

@@ -145,7 +145,7 @@ test('startup keeps own submissions and marks foreign submitted publications unk
 
 test('strict schema parsing rejects corrupt ledgers instead of guessing', async t => {
   const variants: Array<[string, (raw: any) => void | string]> = [
-    ['schema bump', raw => { raw.schema = 2; }],
+    ['schema bump', raw => { raw.schema = 3; }],
     ['unknown top-level key', raw => { raw.extra = 1; }],
     ['dangling claim reference', raw => { raw.claims[0].workId = 'work-missing'; }],
     ['malformed body hash', raw => { raw.publications[0].bodyHash = 'deadbeef'; }],
