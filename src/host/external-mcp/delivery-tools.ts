@@ -20,6 +20,12 @@ export interface DeliveryToolsOptions {
   dataRoot: string;
   now?: () => number;
   readGithubBlob?: import('../external-delivery.ts').GithubBlobReader;
+  /**
+   * R-W3（Issue #155 返工，spec §5/§9）：保全成功后的续接通知接缝。产品装配
+   * （external-mcp bootstrap ← createHost）注入 externalResume.notifyEvent 的生产调用者；
+   * 通知失败不改变已保全交付事实本身（台账扫描仍可续接）。
+   */
+  onDeliveryCommitted?: (delivery: ExternalDeliveryRef, owner: { projectId: string; taskId: string }) => Promise<void>;
 }
 
 const RECEIPT_CLAIM = 'delivery-receipt-proves-recorded-facts-and-scope-only';
@@ -88,12 +94,25 @@ export function registerDeliveryTools(server: McpServer, options: DeliveryToolsO
         idempotencyKey: args.idempotencyKey, manifest: args.manifest, facts: args.facts, assetsUsed: args.assetsUsed,
       });
       const delivery = committed.delivery as ExternalDeliveryRef;
+      // R-W3：保全成功的交付立即落收件事实（绑定准确 workId/deliveryId，按交付幂等去重），
+      // 再经装配注入的接缝通知同 owner 续接 coordinator；两者失败都不改写已保全交付本身。
+      let inboxRecorded = false;
+      if (!committed.late && delivery.preservation === 'preserved') {
+        try {
+          const work = await options.store.getWork(delivery.workId);
+          if (work) {
+            await options.store.recordInboxEvent({ eventKey: `delivery:${delivery.deliveryId}`, projectId: work.projectId, taskId: work.taskId, workId: work.workId, deliveryId: delivery.deliveryId });
+            inboxRecorded = true;
+            await options.onDeliveryCommitted?.(delivery, { projectId: work.projectId, taskId: work.taskId });
+          }
+        } catch { /* 收件/通知待核：交付保全事实已落账，由产品周期扫描补续接，绝不回滚保全 */ }
+      }
       return {
         structuredContent: {
           kind: 'external-delivery', deliveryId: delivery.deliveryId, workId: delivery.workId, revision: delivery.revision,
           idempotencyKey: delivery.idempotencyKey, manifestHash: delivery.manifestHash, preservation: delivery.preservation,
           storage: delivery.storage, links: delivery.links, preservationReason: delivery.preservationReason,
-          late: delivery.late, idempotent: committed.idempotent, facts: delivery.facts, claim: RECEIPT_CLAIM,
+          late: delivery.late, idempotent: committed.idempotent, facts: delivery.facts, inboxRecorded, claim: RECEIPT_CLAIM,
         },
         content: [{ type: 'text', text: committed.late ? `ok: late evidence ${delivery.deliveryId} (isolated; never overrides the current delivery)` : `ok: delivery ${delivery.deliveryId} preserved as ${delivery.preservation}` }],
       };

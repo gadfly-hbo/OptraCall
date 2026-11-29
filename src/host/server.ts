@@ -88,9 +88,11 @@ import { ServiceConnectionManager } from './service-connection-manager.ts';
 import { ExternalWorkStore } from './external-work-store.ts';
 import { createExternalResumeCoordinator, parseExternalResumeIdentity } from './external-resume.ts';
 import { ExternalDispatch, type ExternalGrantInput, type ExternalTaskProfile } from './external-dispatch.ts';
-import { ExternalPublisher } from './external-publish.ts';
+import { ExternalPublisher, type PublicationProbe } from './external-publish.ts';
 import { createExternalAgentPort } from './external-agent-port.ts';
 import { createExternalMcpBootstrap, createResumeTimerRegistry, type ExternalMcpHostConfig } from './external-mcp/bootstrap.ts';
+import { ExternalInbox, type InboxReadTransport } from './external-inbox.ts';
+import { ExternalDeliveryPreservation } from './external-delivery.ts';
 import { WorkBuddyAdapter } from './workbuddy-adapter.ts';
 import { ExternalWorkError, externalAssetRefText } from './external-work-types.ts';
 import { ServiceConnectionError, isServiceId, serviceKeys, serviceRecord, servicePolicyFingerprint, type TaskServiceBindings } from './service-connection-types.ts';
@@ -221,7 +223,7 @@ function heartbeat(response: ServerResponse, intervalMs: number) {
   response.once('close', clear); response.once('finish', clear);
 }
 
-export function createHost(options: { cwd: string; uiPorts: number[]; transportVersion: string; connectionTimeoutMs?: number; dataRoot?: string; projectsRoot?: string; staticUiRoot?: string; webSearchFetch?: typeof fetch; instanceId?: string; heartbeatIntervalMs?: number; caseDecisionsEnabled?: boolean; caseRelationsEnabled?: boolean; experienceLearningEnabled?: boolean; sapMethodsEnabled?: boolean; memberPackEnabled?: boolean; goalDecompositionEnabled?: boolean; goalDecompositionPreCommitFault?: (goalId: string, operationId: string) => void; memberPackPublishHook?: import('./member-pack-host.ts').MemberPackHostOptions['publishAuthorityDependency']; resolveOperator?: (request: IncomingMessage) => import('./member-pack-host.ts').TrustedHostOperator; studioPython?: string; reviewAdmission?: ReviewAdmissionContract; externalMcp?: ExternalMcpHostConfig; semanticGraph?: { bindingFor: (projectId: string, taskId: string) => SemanticGraphBinding | undefined; configuration?: { enabled: boolean; configurationSha256: string; assets: readonly { projectId: string; snapshotId: string }[] } } }) {
+export function createHost(options: { cwd: string; uiPorts: number[]; transportVersion: string; connectionTimeoutMs?: number; dataRoot?: string; projectsRoot?: string; staticUiRoot?: string; webSearchFetch?: typeof fetch; instanceId?: string; heartbeatIntervalMs?: number; caseDecisionsEnabled?: boolean; caseRelationsEnabled?: boolean; experienceLearningEnabled?: boolean; sapMethodsEnabled?: boolean; memberPackEnabled?: boolean; goalDecompositionEnabled?: boolean; goalDecompositionPreCommitFault?: (goalId: string, operationId: string) => void; memberPackPublishHook?: import('./member-pack-host.ts').MemberPackHostOptions['publishAuthorityDependency']; resolveOperator?: (request: IncomingMessage) => import('./member-pack-host.ts').TrustedHostOperator; studioPython?: string; reviewAdmission?: ReviewAdmissionContract; externalMcp?: ExternalMcpHostConfig; externalInbox?: { transport?: InboxReadTransport; pollIntervalMs?: number }; externalPublicationProbe?: PublicationProbe; externalMaintenance?: { stagingCleanupIntervalMs?: number }; semanticGraph?: { bindingFor: (projectId: string, taskId: string) => SemanticGraphBinding | undefined; configuration?: { enabled: boolean; configurationSha256: string; assets: readonly { projectId: string; snapshotId: string }[] } } }) {
   const dataRoot = options.dataRoot ?? path.join(os.homedir(), '.optracall'), projectsRoot = options.projectsRoot ?? path.join(os.homedir(), 'OptraCallProjects');
   const configuration = new ConfigurationStore({ dataRoot }), projects = new ProjectStore({ dataRoot, projectsRoot }), cases = new CaseStore({ dataRoot, decisionsEnabled: options.caseDecisionsEnabled !== false, relationsEnabled: options.caseRelationsEnabled !== false });
   const serviceConnections = new ServiceConnectionManager({
@@ -2198,6 +2200,68 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     },
     schedule: externalResumeTimers.schedule,
   });
+  // R-W3 (Issue #155): the restricted inbox poller is a product service. It is
+  // assembled here from ledger grants only (authorized account/repositories),
+  // polls bounded windows, records each real event only after the store-level
+  // cross-check binds the exact work/delivery, dedupes, and never pulls again
+  // once a work is cancelled or the host closes. Without an injected read
+  // transport the assembly stays honestly unconfigured (spec §5: no fabricated
+  // foreground context, no replay of external writes).
+  const bindExternalInboxEvent = async (context: { event: { eventKey: string; issueNumber?: number }; projectId: string; taskId: string; workId?: string; repositoryId: string }) => {
+    const bound = new Set((await externalWorkStore.listInboxEvents(context.projectId, context.taskId)).map(event => event.deliveryId).filter((id): id is string => id !== undefined));
+    const moment = Date.now();
+    const candidates: import('./external-work-types.ts').ExternalWork[] = [];
+    if (context.workId !== undefined) { const work = await externalWorkStore.getWork(context.workId); if (work) candidates.push(work); }
+    else candidates.push(...await externalWorkStore.listWorks({ projectId: context.projectId, taskId: context.taskId }));
+    for (const work of candidates.sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt))) {
+      if (work.status !== 'authorized' || work.projectId !== context.projectId || work.taskId !== context.taskId) continue;
+      const grant = await externalWorkStore.getGrant(work.grantId);
+      if (!grant || grant.grantVersion !== work.grantVersion || grant.repository.stableId !== context.repositoryId) continue;
+      if (!(Date.parse(grant.validFrom) <= moment && moment < Date.parse(grant.validUntil))) continue;
+      if (context.event.issueNumber !== undefined) {
+        const publications = await externalWorkStore.listPublications(work.workId);
+        if (!publications.some(publication => publication.status === 'succeeded' && publication.issueId === String(context.event.issueNumber))) continue;
+      }
+      const unbound = (await externalWorkStore.listDeliveries(work.workId))
+        .filter(delivery => delivery.preservation === 'preserved' && delivery.late !== true && !bound.has(delivery.deliveryId))
+        .sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
+      if (unbound.length) return { workId: work.workId, deliveryId: unbound[0]!.deliveryId };
+    }
+    return undefined;
+  };
+  const externalInbox = options.externalInbox ? new ExternalInbox({
+    store: externalWorkStore,
+    transport: options.externalInbox.transport ?? { read: () => Promise.reject(new ExternalWorkError('external_inbox_transport_unconfigured', 503)) },
+    subscriptions: [],
+    ...(options.externalInbox.pollIntervalMs !== undefined ? { pollIntervalMs: options.externalInbox.pollIntervalMs } : {}),
+    schedule: externalResumeTimers.schedule,
+    deliveryBinding: bindExternalInboxEvent,
+    onEventsSaved: async saved => {
+      for (const target of new Set(saved.filter(event => event.deliveryId !== undefined).map(event => `${event.projectId}/${event.taskId}`))) {
+        const [projectId, taskId] = target.split('/') as [string, string];
+        await externalResume.notifyEvent(projectId, taskId).catch(() => { /* the ledger fact stays pending for the next trigger */ });
+      }
+    },
+  }) : undefined;
+  async function syncExternalInboxSubscriptions(): Promise<void> {
+    if (!externalInbox) return;
+    const moment = Date.now();
+    for (const work of await externalWorkStore.listWorks()) {
+      if (work.status !== 'authorized') continue;
+      const grant = await externalWorkStore.getGrant(work.grantId);
+      if (!grant || grant.grantVersion !== work.grantVersion) continue;
+      if (!(Date.parse(grant.validFrom) <= moment && moment < Date.parse(grant.validUntil))) continue;
+      const anchor = (await externalWorkStore.listPublications(work.workId)).find(publication => publication.status === 'succeeded' && publication.action === 'issue-create' && /^\d+$/.test(publication.issueId ?? ''));
+      externalInbox.addSubscription({ projectId: work.projectId, taskId: work.taskId, workId: work.workId, repositoryId: grant.repository.stableId, ...(anchor ? { issueNumber: Number(anchor.issueId) } : {}) });
+    }
+  }
+  // R-W3: the 24h staging sweep gets its production caller: one pass after the
+  // ledger is ready plus a periodic pass on the product-owned timer registry
+  // (cancelled by host.close). Only expired incomplete sessions are removed.
+  const externalDeliveryMaintenance = new ExternalDeliveryPreservation({ store: externalWorkStore, dataRoot });
+  const stagingCleanupIntervalMs = Math.max(1_000, options.externalMaintenance?.stagingCleanupIntervalMs ?? 3_600_000);
+  const scheduleStagingCleanup = () => { externalResumeTimers.schedule(stagingCleanupIntervalMs, () => { void externalDeliveryMaintenance.cleanupExpiredStaging().catch(() => { /* the next pass retries; the ledger never changes here */ }); scheduleStagingCleanup(); }); };
+  void ready.then(async () => { await syncExternalInboxSubscriptions(); externalInbox?.start(); await externalDeliveryMaintenance.cleanupExpiredStaging().catch(() => {}); scheduleStagingCleanup(); }).catch(() => { });
   const savedHistory = (project: ProjectRecord, task: TaskRecord, capabilities: Record<string, unknown> = {}) => savedTaskHistory(project, task, SDK_VERSION, capabilities);
   async function taskServiceEligibility(projectId: string, taskId: string): Promise<{ supported: boolean; reason?: string }> {
     if (studio.memberPack.getProjectToolScope(projectId)) return { supported: false, reason: '当前任务使用企业会员包的受限资源，个人账号连接不可用。' };
@@ -2223,6 +2287,32 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       getMessages: () => Promise.reject(new ExternalWorkError('external_workbuddy_transport_unconfigured', 503)),
     },
   });
+  // R-W3: the publisher is Host-owned and carries the read-only reconciliation
+  // probe (injected by the management plane, honestly absent until a real
+  // verified GitHub read connector is configured); the product reconcile entry
+  // below is the only way an UNKNOWN attempt settles — never a blind re-send.
+  const externalPublisher = new ExternalPublisher({
+    store: externalWorkStore,
+    ...(options.externalPublicationProbe ? { probe: options.externalPublicationProbe } : {}),
+    transport: {
+      dispatch: async request => {
+        const work = await externalWorkStore.getWork(request.workId);
+        if (!work) return { outcome: 'rejected' };
+        const owner = await pair(work.projectId, work.taskId);
+        const binding = owner.task.serviceConnections?.github;
+        if (!binding) return { outcome: 'rejected' };
+        const result = await serviceConnections.dispatchHostOperation(binding, {
+          projectId: work.projectId, taskId: work.taskId, workId: request.workId, revision: request.revision,
+          action: request.action, repositoryId: request.repositoryId,
+          ...(request.title !== undefined ? { title: request.title } : {}),
+          ...(request.issueNumber !== undefined ? { issueNumber: request.issueNumber } : {}),
+          body: request.body, bodyHash: request.bodyHash,
+        });
+        return { outcome: result.outcome, ...(result.repositoryId !== undefined ? { repositoryId: result.repositoryId } : {}), ...(result.issueNumber !== undefined ? { issueNumber: result.issueNumber } : {}), ...(result.resultId !== undefined ? { serviceRef: result.resultId } : {}) };
+      },
+    },
+    hostContext: () => ({ assertCurrent: () => { if (closing) throw new RequestFault(409, 'host_closing'); } }),
+  });
   const externalDispatch = new ExternalDispatch({
     store: externalWorkStore,
     profiles: (projectId, taskId) => externalProfileByTask.get(`${projectId}/${taskId}`)
@@ -2241,27 +2331,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       }
       return qualified;
     },
-    publisher: new ExternalPublisher({
-      store: externalWorkStore,
-      transport: {
-        dispatch: async request => {
-          const work = await externalWorkStore.getWork(request.workId);
-          if (!work) return { outcome: 'rejected' };
-          const owner = await pair(work.projectId, work.taskId);
-          const binding = owner.task.serviceConnections?.github;
-          if (!binding) return { outcome: 'rejected' };
-          const result = await serviceConnections.dispatchHostOperation(binding, {
-            projectId: work.projectId, taskId: work.taskId, workId: request.workId, revision: request.revision,
-            action: request.action, repositoryId: request.repositoryId,
-            ...(request.title !== undefined ? { title: request.title } : {}),
-            ...(request.issueNumber !== undefined ? { issueNumber: request.issueNumber } : {}),
-            body: request.body, bodyHash: request.bodyHash,
-          });
-          return { outcome: result.outcome, ...(result.repositoryId !== undefined ? { repositoryId: result.repositoryId } : {}), ...(result.issueNumber !== undefined ? { issueNumber: result.issueNumber } : {}), ...(result.resultId !== undefined ? { serviceRef: result.resultId } : {}) };
-        },
-      },
-      hostContext: () => ({ assertCurrent: () => { if (closing) throw new RequestFault(409, 'host_closing'); } }),
-    }),
+    publisher: externalPublisher,
     workbuddy: externalWorkbuddy,
   });
   async function externalDispatchProfile(projectId: string, taskId: string): Promise<ExternalTaskProfile> {
@@ -2292,6 +2362,9 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       enterpriseScopes: studio.enterpriseScopes,
       isClosing: () => closing,
     },
+    // R-W3: production caller of externalResume.notifyEvent — a preserved commit
+    // resumes the same-owner task while the host is live, not only on restart scans.
+    deliveryCommitted: async (_delivery, owner) => { await externalResume.notifyEvent(owner.projectId, owner.taskId); },
   }) : undefined;
   const externalMcpStart = protectedMcp ? ready.then(() => protectedMcp.start()) : undefined;
   let externalMcpFailure: unknown;
@@ -2348,6 +2421,11 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       if (file) await projects.setSession(project.id, task.id, file);
       const diagnostic = readRunDiagnostic(result?.diagnostic ?? result?.snapshot?.lastRun?.diagnostic);
       await projects.markRun(project.id, task.id, { id: requestId, status: ['completed', 'cancelled', 'failed'].includes(outcome) ? outcome : 'interrupted', startedAt, settledAt: new Date().toISOString(), ...(diagnostic ? { diagnostic } : {}) });
+      // R-W3: the original run reaching its terminal state settles the accepted
+      // resume receipt (markSettled), so a restart reads a settled fact instead
+      // of treating the completed delivery as still-accepted and skipping wrongly.
+      const resumeReceipts = await externalWorkStore.listResumeReceipts(project.id, task.id);
+      if (resumeReceipts.some(receipt => receipt.requestId === requestId && receipt.status !== 'settled')) await externalResume.markSettled(project.id, task.id, requestId);
     });
   }
   const stableActionId = (value: unknown) => { const hash = createHash('sha256').update(JSON.stringify(value)).digest('hex'); return `${hash.slice(0,8)}-${hash.slice(8,12)}-8${hash.slice(13,16)}-${((parseInt(hash[16]!,16)&3)|8).toString(16)}${hash.slice(17,20)}-${hash.slice(20,32)}`; };
@@ -3964,13 +4042,13 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
             }
             throw new RequestFault(404, 'not_found');
           }
-          const externalDispatchRoute = /^external-dispatch(?:\/(authorize|choose-internal|pause-resume|resume-resume|deliveries|assets|works\/([a-f0-9-]{36})\/(cancel|publish)))?$/.exec(operation ?? '');
+          const externalDispatchRoute = /^external-dispatch(?:\/(authorize|choose-internal|pause-resume|resume-resume|deliveries|assets|works\/([a-f0-9-]{36})\/(cancel|publish|reconcile)))?$/.exec(operation ?? '');
           if (externalDispatchRoute) {
             const dispatchOwner = await pair(projectId, taskId, request.method !== 'GET');
             const summaryRoute = `/api/projects/${projectId}/tasks/${taskId}/external-dispatch`;
             if (!externalDispatchRoute[1] && request.method === 'GET') {
               const [summary, pause] = await Promise.all([externalDispatch.summarize(projectId, taskId), externalWorkStore.getResumePause(projectId, taskId)]);
-              json(response, 200, { summary, pause });
+              json(response, 200, { summary, pause, ...(externalInbox ? { inbox: externalInbox.diagnostics() } : {}) });
               return;
             }
             // S6b additive read-only views: delivery details and the asset allowlist/references.
@@ -4015,7 +4093,10 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
               if (externalDispatchRoute[1] === 'authorize') {
                 const profile = await externalDispatchProfile(projectId, taskId);
                 if (!profile.externalDispatchAllowed) throw new RequestFault(403, 'external_profile_forbidden');
-                json(response, 201, await externalDispatch.authorize(projectId, taskId, input as unknown as ExternalGrantInput));
+                const authorized = await externalDispatch.authorize(projectId, taskId, input as unknown as ExternalGrantInput);
+                // R-W3: a fresh grant enters the restricted polling set at once.
+                externalInbox?.addSubscription({ projectId, taskId, workId: authorized.work.workId, repositoryId: authorized.grant.repository.stableId });
+                json(response, 201, authorized);
                 return;
               }
               if (externalDispatchRoute[1] === 'choose-internal') { json(response, 200, { choice: await externalDispatch.chooseInternal(projectId, taskId) }); return; }
@@ -4025,7 +4106,10 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                 return;
               }
               const resumed = await externalResume.resumeResume(projectId, taskId);
-              json(response, 200, { pause: null, ...(resumed ? { resumed } : {}) });
+              // R-W3 (spec §9/AB13): clearing the pause must also drive the coordinator —
+              // idle resumes now, a busy task keeps the delivery pending with one bounded retry.
+              const resume = await externalResume.resumeDue(projectId, taskId);
+              json(response, 200, { pause: null, ...(resumed ? { resumed } : {}), resume });
               return;
             }
             const workId = externalDispatchRoute[2];
@@ -4034,7 +4118,25 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
               const reason = typeof input.reason === 'string' && input.reason.trim().length ? input.reason.trim().slice(0, 500) : 'cancelled from the original task';
               // Rework R03: the URL owner is passed to the facade, which cross-checks the exact
               // work projectId/taskId ownership; a foreign work id is 404, never a 200 mutation.
-              json(response, 200, await externalDispatch.cancelWork(workId, reason, { projectId, taskId }));
+              const cancelled = await externalDispatch.cancelWork(workId, reason, { projectId, taskId });
+              // R-W3 (spec §5): losing the grant revokes the inbox pull for this work.
+              externalInbox?.revoke({ projectId, taskId, workId });
+              json(response, 200, cancelled);
+              return;
+            }
+            if (workId && request.method === 'POST' && externalDispatchRoute[3] === 'reconcile') {
+              // R-W3 (spec §5/§7, AB05): the product reconciliation entry. Read-only probe
+              // only; the work must belong to the URL owner, and a missing match never
+              // re-dispatches the outbound call.
+              const input = await body(request);
+              if (typeof input.operationId !== 'string' || !/^[a-f0-9-]{36}$/.test(input.operationId)) throw new RequestFault(400, 'external_publication_invalid');
+              if (typeof input.author !== 'string' || !input.author.trim().length || input.author.trim().length > 300) throw new RequestFault(400, 'external_publication_invalid');
+              const attempt = await externalWorkStore.getPublication(input.operationId);
+              const work = await externalWorkStore.getWork(workId);
+              if (!work || work.projectId !== projectId || work.taskId !== taskId) throw new RequestFault(404, 'external_work_not_found');
+              if (!attempt || attempt.workId !== workId) throw new RequestFault(404, 'external_publication_not_found');
+              const reconciled = await externalPublisher.reconcile({ operationId: input.operationId, author: input.author.trim() });
+              json(response, 200, { publication: reconciled });
               return;
             }
             if (workId && request.method === 'POST' && externalDispatchRoute[3] === 'publish') {
@@ -4330,6 +4432,9 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     // lifecycle: shutdown stops serving /mcp, OAuth and discovery, releases every
     // MCP session and cancels queued external-resume retries.
     await release(async () => { if (externalMcpStart) await externalMcpStart.catch(() => {}); await protectedMcp?.close(); });
+    // R-W3: the inbox polling loop and the staging sweep ride the product-owned
+    // timer registry; close stops the adapter first so no read is issued afterwards.
+    await release(() => externalInbox?.stop('host-close'));
     await release(() => externalResumeTimers.cancelAll());
     await release(() => closeAgents());
     await release(() => serviceConnections.close());

@@ -22,6 +22,10 @@ export type InboxReadTransport = {
   read(request: InboxTransportRequest): Promise<{ events: InboxTransportEvent[]; nextAfterEventKey?: string; retryAfterMs?: number }>;
 };
 export type InboxPollOutcome = { pulled: number; saved: number; duplicates: number; retryAfterMs?: number };
+/** R-W3: Host-supplied work/delivery cross-check binding (ledger facts only, never the transport text). */
+export type InboxBindingContext = { event: InboxTransportEvent; projectId: string; taskId: string; workId?: string; repositoryId: string; issueNumber?: number };
+export type InboxDeliveryBinding = { workId?: string; deliveryId?: string };
+export type InboxSavedEvent = { projectId: string; taskId: string; eventKey: string; workId?: string; deliveryId?: string };
 
 type ActiveSubscription = {
   projectId: string;
@@ -53,12 +57,14 @@ export class ExternalInbox {
   readonly #now: () => number;
   readonly #interval: number;
   readonly #schedule: (delayMs: number, task: () => void) => () => void;
+  readonly #deliveryBinding?: (context: InboxBindingContext) => Promise<InboxDeliveryBinding | undefined>;
+  readonly #onEventsSaved?: (saved: InboxSavedEvent[]) => Promise<void> | void;
   #stopped = false;
   #stopReason = 'stopped';
   #cancelScheduled?: () => void;
   #failures = 0;
 
-  constructor(options: { store: ExternalWorkStore; transport: InboxReadTransport; subscriptions: readonly InboxSubscription[]; now?: () => number; pollIntervalMs?: number; schedule?: (delayMs: number, task: () => void) => () => void }) {
+  constructor(options: { store: ExternalWorkStore; transport: InboxReadTransport; subscriptions: readonly InboxSubscription[]; now?: () => number; pollIntervalMs?: number; schedule?: (delayMs: number, task: () => void) => () => void; deliveryBinding?: (context: InboxBindingContext) => Promise<InboxDeliveryBinding | undefined>; onEventsSaved?: (saved: InboxSavedEvent[]) => Promise<void> | void }) {
     this.#store = options.store;
     this.#transport = options.transport;
     if (!Array.isArray(options.subscriptions)) throw new ExternalWorkError('external_inbox_invalid', 400);
@@ -71,6 +77,8 @@ export class ExternalInbox {
       const handle = setTimeout(task, delayMs);
       return () => clearTimeout(handle);
     });
+    this.#deliveryBinding = options.deliveryBinding;
+    this.#onEventsSaved = options.onEventsSaved;
   }
 
   /** Schedule the bounded polling loop; a stopped adapter never schedules again. */
@@ -116,10 +124,25 @@ export class ExternalInbox {
     });
   }
 
+  /**
+   * R-W3: register one more authorized read scope (grant issued after start).
+   * A stopped adapter never pulls again; duplicates of an active subscription are ignored.
+   */
+  addSubscription(input: InboxSubscription): boolean {
+    if (this.#stopped) return false;
+    const active = subscription(input);
+    const same = (item: ActiveSubscription) => !item.revoked && item.projectId === active.projectId && item.taskId === active.taskId
+      && item.workId === active.workId && item.repositoryId === active.repositoryId && item.issueNumber === active.issueNumber;
+    if (this.#subscriptions.some(same)) return false;
+    this.#subscriptions.push(active);
+    return true;
+  }
+
   /** One bounded round over the still-authorized subscriptions. */
   async pollOnce(): Promise<InboxPollOutcome> {
     if (this.#stopped) throw new ExternalWorkError('external_inbox_stopped', 409);
     let pulled = 0, saved = 0, duplicates = 0, roundRetryAfter: number | undefined;
+    const fresh: InboxSavedEvent[] = [];
     for (const active of this.#subscriptions) {
       if (active.revoked) continue;
       const batch = await this.#read(active);
@@ -129,17 +152,34 @@ export class ExternalInbox {
       }
       for (const event of batch.events) {
         // Store-level dedupe by the event key; a failed save throws before the cursor moves.
+        // R-W3: the Host binder cross-checks the work/delivery association in the ledger,
+        // so a transport event is recorded with its exact deliveryId (never issue-number only).
+        const binding = await this.#deliveryBinding?.({
+          event, projectId: active.projectId, taskId: active.taskId, repositoryId: active.repositoryId,
+          ...(active.workId !== undefined ? { workId: active.workId } : {}),
+          ...(active.issueNumber !== undefined ? { issueNumber: active.issueNumber } : {}),
+        }) ?? {};
         const outcome = await this.#store.recordInboxEvent({
           eventKey: event.eventKey,
           projectId: active.projectId,
           taskId: active.taskId,
-          ...(active.workId !== undefined ? { workId: active.workId } : {}),
+          ...(binding.workId !== undefined ? { workId: binding.workId } : active.workId !== undefined ? { workId: active.workId } : {}),
+          ...(binding.deliveryId !== undefined ? { deliveryId: binding.deliveryId } : {}),
         });
-        if (outcome.idempotent) duplicates += 1; else saved += 1;
+        if (outcome.idempotent) duplicates += 1; else {
+          saved += 1;
+          fresh.push({
+            projectId: active.projectId, taskId: active.taskId, eventKey: event.eventKey,
+            ...(outcome.event.workId !== undefined ? { workId: outcome.event.workId } : {}),
+            ...(outcome.event.deliveryId !== undefined ? { deliveryId: outcome.event.deliveryId } : {}),
+          });
+        }
       }
       // The cursor advances only after every event of this window is persisted.
       active.cursor = batch.nextAfterEventKey ?? (batch.events.length ? batch.events[batch.events.length - 1]!.eventKey : active.cursor);
     }
+    // Only newly persisted facts notify the continuation coordinator (dedupes never re-trigger).
+    if (fresh.length) await this.#onEventsSaved?.(fresh);
     return { pulled, saved, duplicates, ...(roundRetryAfter !== undefined ? { retryAfterMs: roundRetryAfter } : {}) };
   }
 

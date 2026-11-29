@@ -87,7 +87,7 @@ export function wrapMcpServerWithCallScope(server: McpServer): void {
   };
 }
 
-export function createExternalMcpBootstrap(options: { config: ExternalMcpHostConfig; store: ExternalWorkStore; dataRoot: string; readerHost: OriginalAssetReaderHost }): ExternalMcpBootstrap {
+export function createExternalMcpBootstrap(options: { config: ExternalMcpHostConfig; store: ExternalWorkStore; dataRoot: string; readerHost: OriginalAssetReaderHost; deliveryCommitted?: import('./delivery-tools.ts').DeliveryToolsOptions['onDeliveryCommitted'] }): ExternalMcpBootstrap {
   const { config, store, dataRoot } = options;
   if (!config.signingKey || !config.managementApprovalToken) throw new Error('external_mcp_bootstrap requires management-plane-injected signingKey and managementApprovalToken');
   const built = createOriginalAssetReader(options.readerHost);
@@ -97,7 +97,9 @@ export function createExternalMcpBootstrap(options: { config: ExternalMcpHostCon
     wrapMcpServerWithCallScope(server);
     registerWorkTools(server, { store, lease: config.lease });
     registerAssetTools(server, { intersection, reader: built.reader });
-    registerDeliveryTools(server, { store, dataRoot });
+    // R-W3: the commit→InboxEvent→notifyEvent seam reaches the product coordinator
+    // through this injected callback (createHost wires externalResume.notifyEvent).
+    registerDeliveryTools(server, { store, dataRoot, ...(options.deliveryCommitted ? { onDeliveryCommitted: options.deliveryCommitted } : {}) });
   };
   return {
     async start() {
