@@ -90,6 +90,7 @@ import { createExternalResumeCoordinator, parseExternalResumeIdentity } from './
 import { ExternalDispatch, type ExternalGrantInput, type ExternalTaskProfile } from './external-dispatch.ts';
 import { ExternalPublisher } from './external-publish.ts';
 import { createExternalAgentPort } from './external-agent-port.ts';
+import { createExternalMcpBootstrap, createResumeTimerRegistry, type ExternalMcpHostConfig } from './external-mcp/bootstrap.ts';
 import { WorkBuddyAdapter } from './workbuddy-adapter.ts';
 import { ExternalWorkError, externalAssetRefText } from './external-work-types.ts';
 import { ServiceConnectionError, isServiceId, serviceKeys, serviceRecord, servicePolicyFingerprint, type TaskServiceBindings } from './service-connection-types.ts';
@@ -220,7 +221,7 @@ function heartbeat(response: ServerResponse, intervalMs: number) {
   response.once('close', clear); response.once('finish', clear);
 }
 
-export function createHost(options: { cwd: string; uiPorts: number[]; transportVersion: string; connectionTimeoutMs?: number; dataRoot?: string; projectsRoot?: string; staticUiRoot?: string; webSearchFetch?: typeof fetch; instanceId?: string; heartbeatIntervalMs?: number; caseDecisionsEnabled?: boolean; caseRelationsEnabled?: boolean; experienceLearningEnabled?: boolean; sapMethodsEnabled?: boolean; memberPackEnabled?: boolean; goalDecompositionEnabled?: boolean; goalDecompositionPreCommitFault?: (goalId: string, operationId: string) => void; memberPackPublishHook?: import('./member-pack-host.ts').MemberPackHostOptions['publishAuthorityDependency']; resolveOperator?: (request: IncomingMessage) => import('./member-pack-host.ts').TrustedHostOperator; studioPython?: string; reviewAdmission?: ReviewAdmissionContract; semanticGraph?: { bindingFor: (projectId: string, taskId: string) => SemanticGraphBinding | undefined; configuration?: { enabled: boolean; configurationSha256: string; assets: readonly { projectId: string; snapshotId: string }[] } } }) {
+export function createHost(options: { cwd: string; uiPorts: number[]; transportVersion: string; connectionTimeoutMs?: number; dataRoot?: string; projectsRoot?: string; staticUiRoot?: string; webSearchFetch?: typeof fetch; instanceId?: string; heartbeatIntervalMs?: number; caseDecisionsEnabled?: boolean; caseRelationsEnabled?: boolean; experienceLearningEnabled?: boolean; sapMethodsEnabled?: boolean; memberPackEnabled?: boolean; goalDecompositionEnabled?: boolean; goalDecompositionPreCommitFault?: (goalId: string, operationId: string) => void; memberPackPublishHook?: import('./member-pack-host.ts').MemberPackHostOptions['publishAuthorityDependency']; resolveOperator?: (request: IncomingMessage) => import('./member-pack-host.ts').TrustedHostOperator; studioPython?: string; reviewAdmission?: ReviewAdmissionContract; externalMcp?: ExternalMcpHostConfig; semanticGraph?: { bindingFor: (projectId: string, taskId: string) => SemanticGraphBinding | undefined; configuration?: { enabled: boolean; configurationSha256: string; assets: readonly { projectId: string; snapshotId: string }[] } } }) {
   const dataRoot = options.dataRoot ?? path.join(os.homedir(), '.optracall'), projectsRoot = options.projectsRoot ?? path.join(os.homedir(), 'OptraCallProjects');
   const configuration = new ConfigurationStore({ dataRoot }), projects = new ProjectStore({ dataRoot, projectsRoot }), cases = new CaseStore({ dataRoot, decisionsEnabled: options.caseDecisionsEnabled !== false, relationsEnabled: options.caseRelationsEnabled !== false });
   const serviceConnections = new ServiceConnectionManager({
@@ -2176,6 +2177,9 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
   // ever reaches turns through startProjectMessage with { userText: false };
   // pause state, reservations and stop requests live in the external ledger.
   const externalWorkStore = new ExternalWorkStore({ dataRoot });
+  // R-W2: coordinator retry timers ride the product-owned registry so host.close
+  // cancels every queued resume retry (no dangling timers after shutdown).
+  const externalResumeTimers = createResumeTimerRegistry();
   const externalResume = createExternalResumeCoordinator({
     store: externalWorkStore,
     startMessage: (projectId, taskId, input, origin) => startProjectMessage(projectId, taskId, input, origin),
@@ -2192,7 +2196,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       const owner = await pair(projectId, taskId);
       return priorRequest(owner.project, owner.task, requestId, undefined);
     },
-    schedule: (delayMs, task) => { const handle = setTimeout(task, delayMs); handle.unref(); return () => clearTimeout(handle); },
+    schedule: externalResumeTimers.schedule,
   });
   const savedHistory = (project: ProjectRecord, task: TaskRecord, capabilities: Record<string, unknown> = {}) => savedTaskHistory(project, task, SDK_VERSION, capabilities);
   async function taskServiceEligibility(projectId: string, taskId: string): Promise<{ supported: boolean; reason?: string }> {
@@ -2212,7 +2216,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
   const externalWorkbuddy = new WorkBuddyAdapter({
     store: externalWorkStore,
     connection: 'local-workbuddy',
-    mcpEndpoint: 'unavailable (protected MCP endpoint not mounted in this slice)',
+    mcpEndpoint: options.externalMcp ? 'pending-on-listen: protected MCP entry (loopback HTTPS engineering isolation; exact origin assigned at start)' : 'unavailable (protected MCP endpoint not mounted)',
     transport: {
       getLocalAssistant: () => Promise.reject(new ExternalWorkError('external_workbuddy_transport_unconfigured', 503)),
       postMessage: () => Promise.reject(new ExternalWorkError('external_workbuddy_transport_unconfigured', 503)),
@@ -2267,6 +2271,31 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     externalProfileByTask.set(`${projectId}/${taskId}`, profile);
     return profile;
   }
+  // R-W2 (Issue #155): the protected remote MCP/OAuth entry is assembled into product
+  // startup. The trusted management plane injects TLS material, the token signing key
+  // and the pre-registered client table (never public config, never UI-visible secrets);
+  // the ledger store, the real OriginalAssetReader (semantic reads via the original
+  // SemanticContextService, studio-source via studio.port({analysisOnly:true})), the
+  // asset/work/delivery tool face and the intersection ruling all ride
+  // createExternalMcpServer through bootstrap. Actual public/device deployment stays
+  // E08 and needs separate user authorization; this assembly is startable in isolation.
+  const protectedMcp = options.externalMcp ? createExternalMcpBootstrap({
+    config: options.externalMcp,
+    store: externalWorkStore,
+    dataRoot,
+    readerHost: {
+      store: externalWorkStore,
+      semantic: semanticContext,
+      studioPort: (projectId: string, taskId: string) => studio.port(projectId, taskId, { analysisOnly: true }),
+      enterpriseCatalog: { catalog: (enterpriseId: string, consumingProjectId?: string) => studio.enterpriseCatalog.catalog(enterpriseId, consumingProjectId) },
+      enterpriseScope: studio.enterpriseScope,
+      enterpriseScopes: studio.enterpriseScopes,
+      isClosing: () => closing,
+    },
+  }) : undefined;
+  const externalMcpStart = protectedMcp ? ready.then(() => protectedMcp.start()) : undefined;
+  let externalMcpFailure: unknown;
+  externalMcpStart?.catch(error => { externalMcpFailure = error; });
   async function taskState(projectId: string, taskId: string, activate = false, inMutation = false) {
     let { project, task } = await pair(projectId, taskId);
     await checkReceivedHistory({ project, task }, { signal: AbortSignal.timeout(30000), assertCurrent() { if (closing) throw new RequestFault(409, 'host_closing'); } });
@@ -3303,7 +3332,9 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
         json(response, 200, {
           core: {
             github: { status: github?.status ?? 'disconnected', verified: github?.status === 'verified', ...(github?.accountLabel ? { accountLabel: github.accountLabel } : {}) },
-            protectedMcp: { available: false, reason: 'protected_mcp_endpoint_not_mounted' },
+            protectedMcp: protectedMcp && protectedMcp.listening
+              ? { available: true, endpoint: protectedMcp.origin }
+              : { available: false, reason: protectedMcp ? (externalMcpFailure ? 'protected_mcp_start_failed' : 'protected_mcp_starting') : 'protected_mcp_endpoint_not_mounted' },
             executorClosedLoop: { verified: false, reason: 'executor_closed_loop_not_exercised' },
           },
           optional: await externalWorkbuddy.settingsView(),
@@ -4288,13 +4319,18 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       json(response, status, { code, ...rejectedSend(status), message: ['automatic_unmanaged_history', 'unmanaged_execution_unknown'].includes(code) ? '本项目或任务缺少可信的受管执行起点或完整收尾证明，暂不能开启自动核算；原项目和会话保留，关闭自动核算后可继续普通分析。' : code === 'automatic_unsupported_protection' ? '当前系统不支持所需执行保护，未启动自动核算或修订。' : code === 'verification_revision_materials_too_large' ? '修订固定材料全文超过20,000字符，请缩小本次核算所选资料后新建核算；未启动修订模型，不会截断或恢复执行工具。' : code === 'verification_revision_text_required' ? '修订出稿仅接收完整UTF-8文本材料；所选文件不能解码，未启动修订模型。' : code === 'artifact_version_changed' ? '文件内容与所选采用版本不同，已停止下载；请刷新核对后重新选择。' : code === 'configuration_required' ? '请先在模型设置中配置此模型。' : code === 'configuration_not_found' ? '原模型配置已不可用，请选择可用模型。' : code === 'invalid_search_order' ? '搜索顺序必须包含 MiniMax 和 DeepSeek 各一次。' : code === 'session_busy' ? '任务正在运行，请等待完成或停止后操作。' : code === 'project_busy' ? '项目中仍有执行、打开或等待回应的任务，请先停止或等待后归档。' : code === 'project_archived' ? '项目已归档，请先恢复后继续操作。' : error instanceof CaseStoreError && status === 409 ? 'Case背景或项目进度已经变化，请刷新核对后再发送或保存。' : '请求未完成，请检查输入或本地服务后重试。', ...(error instanceof ConfigurationStoreError ? { fields: error.fields } : {}), ...(error instanceof CaseRouteError && error.details ? { details: error.details } : {}) });
     }
   })(); });
-  return { server, ready, configuration, projects, cases, activateConclusionReviews: () => mutate(() => reviewTransition.activate()), close: async () => {
+  return { server, ready, configuration, projects, cases, externalMcp: protectedMcp && externalMcpStart ? { ready: externalMcpStart, get origin() { return protectedMcp.origin; }, get listening() { return protectedMcp.listening; } } : undefined, activateConclusionReviews: () => mutate(() => reviewTransition.activate()), close: async () => {
     closing = true;
     for (const entry of projectGrantExpiry.values()) clearTimeout(entry.timer);
     projectGrantExpiry.clear();
     const errors: unknown[] = [];
     const release = async (operation: () => unknown | Promise<unknown>) => { try { await operation(); } catch (error) { errors.push(error); } };
     await release(() => gate);
+    // R-W2: the protected MCP entry and the resume retry timers are product-owned
+    // lifecycle: shutdown stops serving /mcp, OAuth and discovery, releases every
+    // MCP session and cancels queued external-resume retries.
+    await release(async () => { if (externalMcpStart) await externalMcpStart.catch(() => {}); await protectedMcp?.close(); });
+    await release(() => externalResumeTimers.cancelAll());
     await release(() => closeAgents());
     await release(() => serviceConnections.close());
     await release(() => { for (const responses of requirementStreams.values()) for (const response of responses) response.end(); requirementStreams.clear(); endStreams(); });

@@ -1,0 +1,59 @@
+✖ R-W2 产品装配：/mcp 与 OAuth 发现端点在真实 Host 启动后可用且不再 404（AB09） (143.973542ms)
+✖ R-W2 真实闭环：通用 MCP 客户端经 TLS/OAuth 完成 claim→真实原资产读取→分块交付保全（AB07/AB08/AB11） (92.705042ms)
+✖ R-W2 交集拒绝：未领取、错版/错 hash、越权 principal、跨企业与不支持 authority 均明确拒绝且不泄露正文（AB07/AB08/AB10） (95.478917ms)
+✖ R-W2 生命周期：host.close 关闭受保护 MCP 入口与续接 retry timer，不泄漏句柄 (93.790833ms)
+✖ R-W2 原 reader：studio-source 沿 studio.port({analysisOnly:true}) 真实读取，资格撤回后不再返回正文 (317.150791ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1508.028042
+
+✖ failing tests:
+
+test at tests/external-mcp-bootstrap.test.ts:181:1
+✖ R-W2 产品装配：/mcp 与 OAuth 发现端点在真实 Host 启动后可用且不再 404（AB09） (143.973542ms)
+  TypeError: Cannot read properties of undefined (reading 'ready')
+      at productFixture (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-mcp-bootstrap.test.ts:125:38)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-mcp-bootstrap.test.ts:182:13)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests/external-mcp-bootstrap.test.ts:202:1
+✖ R-W2 真实闭环：通用 MCP 客户端经 TLS/OAuth 完成 claim→真实原资产读取→分块交付保全（AB07/AB08/AB11） (92.705042ms)
+  TypeError: Cannot read properties of undefined (reading 'ready')
+      at productFixture (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-mcp-bootstrap.test.ts:125:38)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-mcp-bootstrap.test.ts:203:13)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-mcp-bootstrap.test.ts:247:1
+✖ R-W2 交集拒绝：未领取、错版/错 hash、越权 principal、跨企业与不支持 authority 均明确拒绝且不泄露正文（AB07/AB08/AB10） (95.478917ms)
+  TypeError: Cannot read properties of undefined (reading 'ready')
+      at productFixture (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-mcp-bootstrap.test.ts:125:38)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-mcp-bootstrap.test.ts:248:13)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-mcp-bootstrap.test.ts:279:1
+✖ R-W2 生命周期：host.close 关闭受保护 MCP 入口与续接 retry timer，不泄漏句柄 (93.790833ms)
+  TypeError: Cannot read properties of undefined (reading 'ready')
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-mcp-bootstrap.test.ts:288:38)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-mcp-bootstrap.test.ts:313:1
+✖ R-W2 原 reader：studio-source 沿 studio.port({analysisOnly:true}) 真实读取，资格撤回后不再返回正文 (317.150791ms)
+  Error: not_implemented: R-W2 original asset reader
+      at createOriginalAssetReader (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-mcp/original-asset-reader.ts:25:9)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-mcp-bootstrap.test.ts:360:22)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+exit=1

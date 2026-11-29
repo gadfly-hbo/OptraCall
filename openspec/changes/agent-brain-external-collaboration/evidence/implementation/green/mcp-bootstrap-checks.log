@@ -1,0 +1,14 @@
+# R-W2 checks (node v25.9.0, isolated TMPDIR)
+
+## npm run check:agent-sessions
+
+Agent session integration boundary and pinned SDK materials: PASS (official archive check is separate)
+
+## npm run build
+
+Trial build: 0.1.0-mvp.4 430fd8d+local-changes
+
+## node --test tests/external-mcp-bootstrap.test.ts
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0

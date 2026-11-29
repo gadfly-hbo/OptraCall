@@ -373,3 +373,29 @@
 - 越允许路径一项：`scripts/check-agent-session-boundary.mjs` 仅在 projectAgentOwners 列表加一行（`tests/external-agent-port-host.test.ts`，沿用 `case-decision-runtime`/`service-connection-runtime` 既有隔离 runtime 证明先例）。R-W1 要求「工具上下文不伪造（经 runtime 真实 tool context）」的测试必须直接构造 ProjectAgent，否则该完成条件无法在不弱化测试的前提下满足。待 PM 确认。
 - UI 无增量：本轮纯 Host/Agent 接线与测试，不触及页面；同视口 Demo/产品对照不适用本切片（P1-R2 的「停在准备发布」由本轮工具链在后端打通，前端入口沿用既有工作方式卡）。
 - 范围外未动（属 P1-R1 其余条目，待后续切片）：远端 MCP/OAuth 产品装配、ExternalInbox 实例化与 delivery 绑定、运行中续接 notify/markSettled、24h staging 清理与生命周期关闭。recordReview 的 Host HTTP 面此前无调用者，本轮由原 Agent 工具路径成为生产调用者；自动续接 turn 内的核验沿用同一 port。
+
+## PM 退回返工 R-W2：受保护 MCP/OAuth 与原资产 reader 进入产品启动（2026-11-30）
+
+依据 `/tmp/pm-review-1/runtime-report.md` P1-R1 第 2 点（`createExternalMcpServer`/`register*Tools` 只有定义无生产装配、主 Host `/mcp` 与 OAuth 发现实测 404、`OriginalAssetReader` 无实现、README 只有手工构造）与第 4 点（MCP/OAuth 与 coordinator retry timer 无生命周期关闭）。候选基线 `430fd8d6`（R-W1 已注入原 Agent 工具）。本轮把受保护远端 MCP/OAuth 与真实原资产 reader 装配进 `createHost` 产品启动，Host 管身份/权限/交集/生命周期，资产只读、不建第二资产库。
+
+### 真实 OriginalAssetReader（src/host/external-mcp/original-asset-reader.ts）
+- 不重实现 reader：enterprise/sap-metric/sap-method 沿 `SemanticContextService.query`（audience=agent、精确 version/hash、typed 降级态、sourceAllowed 前后复核，seam-report §4 同款 createSemanticContextReadPort 收窄模式）；studio-source 沿 `studio.port(projectId,taskId,{analysisOnly:true})` 的 `read-source` 白名单 action＋continuation 分页（上限 4MiB 组装）；enterprise 的 storeId 经原 `EnterpriseMaterialsStore.referenceIndex` 解析。`reason`/`pack-read`/任何写路径不进入本面。
+- 每调用复核：调用方 principal 只来自服务端核验的 MCP 认证上下文（bootstrap 以 AsyncLocalStorage 包裹每个工具 handler 注入，自报身份无效，未绑定即 `external_asset_principal_unbound`）；工作上下文经原台账「当前 active claim∩有效 grant∩allowlist 覆盖该 refs」解析（未领取 `external_asset_no_claim`）；显式企业∩grant.enterprise∩项目归属（`external_asset_enterprise_mismatch`/legacy `external_asset_legacy_not_exposed`）∩原 Studio 当前资格（`enterpriseScope.sourceAllowed` ∩ `enterpriseCatalog` eligible，撤回 `external_asset_qualification_revoked`）逐一复核，异步读取后/返回前再核一次。
+- 精确性：版本缺失 `external_asset_version_missing`（绝不落 latest）、hash 不符 `external_asset_hash_mismatch`、非共享 authority（业务数据/Skill/脚本等）不进目录且读取一律 `external_asset_authority_unsupported`；`qualify` 回调同时供 `createAssetIntersection` 的调用前/后裁定。
+
+### 产品启动装配（src/host/external-mcp/bootstrap.ts ＋ src/host/server.ts）
+- `createHost` 新增 `options.externalMcp`（tls/signingKey/managementApprovalToken/预注册 clients/port/hostname/rateLimit/lease）：受信管理面注入密钥与客户端登记，不进公共配置、不下发 UI。`createExternalMcpBootstrap` 把台账 store、真实 reader、交集与 asset/work/delivery 工具面经 `registerTools` 注册进 `createExternalMcpServer`（缺省 ping 不再是产品面）；随 `ready`（台账 init 后）listen，实际公网/设备部署属 E08。
+- `/mcp`、`/.well-known/oauth-protected-resource`、`/.well-known/oauth-authorization-server`、`/authorize`、`/token`、`/approve` 随产品启动可用（此前 404）；localhost/Origin 管理面守卫保留且不回退；白名单外仍 404，不把整 Host API 转公网。
+- 生命周期：`host.close()` 先 gate 再关闭 MCP 会话/HTTPS 入口/OAuth，`createResumeTimerRegistry` 承接 external-resume 的 schedule 并在 close 时 cancelAll（无悬挂 retry timer）；`/api/external-dispatch/settings` 如实报告：已装配且 listening→`{available:true,endpoint}`，启动中/失败→`starting`/`start_failed`，未配置→沿用 `protected_mcp_endpoint_not_mounted`（既有 UI 合同不变）。WorkBuddy 行仍为诚实未配置（其 transport 属后续切片）。
+
+### 本轮验证（先真实 RED 后最小实现 GREEN）
+- RED：`red/mcp-bootstrap-red.log` —— `tests/external-mcp-bootstrap.test.ts` 5 测试 0 PASS／5 FAIL，原因逐条对应缺失：产品装配 4 项 `TypeError: Cannot read properties of undefined (reading 'ready')`（createHost 无 externalMcp 装配），reader 项 `not_implemented: R-W2 original asset reader`。
+- GREEN：`green/mcp-bootstrap-green.log` 5/5 PASS——真实 `createHost`（与 scripts/host-entry/main.ts 同一装配函数）＋真实台账/指标库/企业资料库/Studio 装配下：①发现端点 200 且 metadata 绑定实际 origin、Host API 经 MCP 端口 404、无 Bearer 401＋resource_metadata、错误管理令牌 403、settings 报 available＋endpoint；②通用 MCP 客户端经真实 TLS/OAuth/PKCE/Bearer 完成 work.claim→asset.catalog/asset.read（真实原资产：SAP 指标 canonicalYaml 字节级＋精确 hash、企业资料正文、read-source 精确片段＋locator）→delivery.begin/upload-chunk×2/commit `preserved`（Host 分配路径下字节回读 hash 相等）；③拒绝面：未领取 principal/越权 claim、错版 `external_asset_version_missing`、错 hash、越目录 ref、跨企业 `external_asset_enterprise_mismatch`、非共享 authority 目录零泄露＋读取拒绝、无 reason/pack-read/写类工具（AB10）；④`host.close()` 后 MCP 端口拒连、listening=false、retry timer 注册表 cancelAll 生效（含已排队任务不再触发、触发后自移除）；⑤studio-source 沿 `studio.port({analysisOnly:true})` 对真实已发布正式版本读取＋`markAssetIssue` 撤回后目录剔除/读取拒绝（真实 ProjectStore/StudioStore/EnterpriseMaterialsStore，reader 单元接缝）。
+- 回归：`green/mcp-bootstrap-regression-external-family.log` 224/224（external-* 全家族含 external-mcp-oauth/server/asset/work/delivery、external-e2e-closed-loop、external-delivery-ui settings 合同、service-connection-host、external-agent-port-host、external-resume(-host) 无破坏）；`npm run check:agent-sessions`＋`npm run build` PASS（`green/mcp-bootstrap-checks.log`）；全量 `npm test` 见 `green/mcp-bootstrap-full-test.log`。
+- 状态：PASS（实现者自测层；最终复核与验收由独立复核者/用户判定）。
+
+### 偏差与未验证（如实）
+- 闭环测试的项目/台账播种为白盒（真实 `ExternalWorkStore.createGrantWithWork`＋publication succeeded，沿用既有 e2e 播种接缝）；claim/asset/delivery 全部经真实 MCP 客户端在 TLS/OAuth 下走生产工具面。真实 GitHub 发布与 WorkBuddy 联调属 E08。
+- reader 的工作上下文按「当前 active claim∩allowlist」从原台账解析（`OriginalAssetReader` 接口不带 workId，S3b 接口文件未在本轮允许路径内，未改）；ALS principal 为服务端核验注入，非模型自报。
+- createSemanticContextReadPort 依赖前台 run 的 legacy port＋graph service 实例；远端面沿其同一收窄合同直接调 `SemanticContextService.query`（audience=agent＋每步 assertCurrent＋sourceAllowed 相交），未新建 reader 或第二资产库。studio 上下文身份字段（requestId/sessionId/toolCallId）由 Host 在调用侧铸造为 `external-mcp-*`，仅用于原 port 的 owner/时效复核，不伪造前台 Pi tool context（本轮无任何写路径使用）。
+- 未验证/范围外：ExternalInbox 实例化与运行中续接 notify/markSettled、24h staging 清理调用者、`reconcile` 产品入口（属后续返工切片）；真实公网/设备部署与 WorkBuddy 实连属 E08；本轮无 UI 增量，同视口 Demo/产品对照不适用。

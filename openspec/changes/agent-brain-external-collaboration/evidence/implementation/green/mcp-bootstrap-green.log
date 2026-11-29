@@ -1,0 +1,13 @@
+✔ R-W2 产品装配：/mcp 与 OAuth 发现端点在真实 Host 启动后可用且不再 404（AB09） (1069.826958ms)
+✔ R-W2 真实闭环：通用 MCP 客户端经 TLS/OAuth 完成 claim→真实原资产读取→分块交付保全（AB07/AB08/AB11） (1915.795625ms)
+✔ R-W2 交集拒绝：未领取、错版/错 hash、越权 principal、跨企业与不支持 authority 均明确拒绝且不泄露正文（AB07/AB08/AB10） (1616.172583ms)
+✔ R-W2 生命周期：host.close 关闭受保护 MCP 入口与续接 retry timer，不泄漏句柄 (257.25625ms)
+✔ R-W2 原 reader：studio-source 沿 studio.port({analysisOnly:true}) 真实读取，资格撤回后不再返回正文 (837.540292ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9252.984375
