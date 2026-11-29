@@ -1,0 +1,156 @@
+✖ R2-06: external MCP bootstrap never overwrites the official McpServer instance or prototype (3.2635ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.568542
+
+✖ failing tests:
+
+test at tests/external-mcp-no-override.test.ts:5:1
+✖ R2-06: external MCP bootstrap never overwrites the official McpServer instance or prototype (3.2635ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /wrapMcpServerWithCallScope/. Input:
+  
+  "import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';\n" +
+    "import { createExternalMcpServer } from './server.ts';\n" +
+    "import type { ExternalMcpServerEntry } from './server.ts';\n" +
+    "import { createExternalMcpOAuth } from './oauth.ts';\n" +
+    "import type { ExternalMcpClientRegistration } from './types.ts';\n" +
+    "import { createAssetIntersection } from './intersection.ts';\n" +
+    "import { registerAssetTools } from './asset-tools.ts';\n" +
+    "import { registerWorkTools } from './work-tools.ts';\n" +
+    "import { registerDeliveryTools } from './delivery-tools.ts';\n" +
+    "import { createOriginalAssetReader, externalMcpCallScope } from './original-asset-reader.ts';\n" +
+    "import type { OriginalAssetReaderHost } from './original-asset-reader.ts';\n" +
+    "import type { ExternalWorkStore } from '../external-work-store.ts';\n" +
+    '\n' +
+    '/**\n' +
+    ' * R-W2（Issue #155 返工）：受保护远端 MCP/OAuth 的产品启动装配（bootstrap）。\n' +
+    ' *\n' +
+    ' * createHost 在配置了 `options.externalMcp` 时调用本模块（R01「createExternalMcpServer\n' +
+    ' * 只有定义无生产装配」缺口）：台账 store、真实 OriginalAssetReader、交集裁定与\n' +
+    ' * asset/work/delivery 工具面经 registerTools 注册进 createExternalMcpServer；每个工具\n' +
+    ' * 调用外层注入服务端核验主体（ALS），reader 只认这一身份。OAuth 预注册客户端与签名密钥\n' +
+    ' * 由受信管理面注入（不进公共配置、不放 secret 到 UI）。传输/发现/授权端点合同见\n' +
+    ' * external-mcp/README.md。实际公网/设备部署属 E08，须用户另行授权；本装配保证隔离环境\n' +
+    ' * 可启动、可复现闭环。\n' +
+    ' */\n' +
+    '\n' +
+    'export interface ExternalMcpHostConfig {\n' +
+    '  tls: { key: string | Buffer; cert: string | Buffer };\n' +
+    '  signingKey: string;\n' +
+    '  managementApprovalToken: string;\n' +
+    '  clients: readonly ExternalMcpClientRegistration[];\n' +
+    '  port?: number;\n' +
+    '  hostname?: string;\n' +
+    '  requiredScopes?: readonly string[];\n' +
+    '  rateLimit?: { windowMs: number; max: number };\n' +
+    '  lease?: { claimMinutes?: number; renewMinutes?: number; maxMinutes?: number };\n' +
+    '}\n' +
+    '\n' +
+    'export interface ExternalMcpBootstrap {\n' +
+    '  start(): Promise<{ port: number; origin: string }>;\n' +
+    '  close(): Promise<void>;\n' +
+    '  readonly origin: string | undefined;\n' +
+    '  readonly listening: boolean;\n' +
+    '  readonly entry: ExternalMcpServerEntry | undefined;\n' +
+    '}\n' +
+    '\n' +
+    '/**\n' +
+    ' * coordinator retry timer 的关闭入口：createHost 把 externalResume 的 schedule 接经\n' +
+    ' * 本注册表，host.close 时 cancelAll 取消全部在途重试（seam P1-R1#4 生命周期缺口）。\n' +
+    ' */\n' +
+    'export interface ResumeTimerRegistry {\n' +
+    '  schedule(delayMs: number, task: () => void): () => void;\n' +
+    '  cancelAll(): void;\n' +
+    '  active(): number;\n' +
+    '}\n' +
+    '\n' +
+    'export function createResumeTimerRegistry(): ResumeTimerRegistry {\n' +
+    '  const timers = new Map<number, NodeJS.Timeout>();\n' +
+    '  let nextId = 1;\n' +
+    '  return {\n' +
+    '    schedule(delayMs, task) {\n' +
+    '      const id = nextId++;\n' +
+    '      const handle = setTimeout(() => { timers.delete(id); task(); }, delayMs);\n' +
+    '      handle.unref();\n' +
+    '      timers.set(id, handle);\n' +
+    '      return () => { const pending = timers.get(id); if (pending !== undefined) { clearTimeout(pending); timers.delete(id); } };\n' +
+    '    },\n' +
+    '    cancelAll() {\n' +
+    '      for (const handle of timers.values()) clearTimeout(handle);\n' +
+    '      timers.clear();\n' +
+    '    },\n' +
+    '    active() { return timers.size; },\n' +
+    '  };\n' +
+    '}\n' +
+    '\n' +
+    '/** 把 McpServer 的每个工具 handler 包进服务端核验主体的 AsyncLocalStorage 上下文。 */\n' +
+    'export function wrapMcpServerWithCallScope(server: McpServer): void {\n' +
+    '  const register = server.registerTool.bind(server) as unknown as (...args: unknown[]) => unknown;\n' +
+    '  (server as unknown as { registerTool: unknown }).registerTool = (...args: unknown[]) => {\n' +
+    '    const index = args.length - 1;\n' +
+    '    const handler = args[index];\n' +
+    "    if (typeof handler !== 'function') return register(...args);\n" +
+    '    args[index] = (toolArgs: unknown, extra: unknown) => {\n' +
+    '      const authInfo = (extra as { authInfo?: { clientId?: string; scopes?: string[] } } | undefined)?.authInfo;\n' +
+    '      return externalMcpCallScope.run({ principal: authInfo?.clientId ?? null, scopes: authInfo?.scopes ?? [] }, () => (handler as (a: unknown, e: unknown) => unknown)(toolArgs, extra));\n' +
+    '    };\n' +
+    '    return register(...args);\n' +
+    '  };\n' +
+    '}\n' +
+    '\n' +
+    "export function createExternalMcpBootstrap(options: { config: ExternalMcpHostConfig; store: ExternalWorkStore; dataRoot: string; readerHost: OriginalAssetReaderHost; deliveryCommitted?: import('./delivery-tools.ts').DeliveryToolsOptions['onDeliveryCommitted'] }): ExternalMcpBootstrap {\n" +
+    '  const { config, store, dataRoot } = options;\n' +
+    "  if (!config.signingKey || !config.managementApprovalToken) throw new Error('external_mcp_bootstrap requires management-plane-injected signingKey and managementApprovalToken');\n" +
+    '  const built = createOriginalAssetReader(options.readerHost);\n' +
+    '  const intersection = createAssetIntersection({ store, qualify: built.qualify });\n' +
+    '  let entry: ExternalMcpServerEntry | undefined;\n' +
+    '  const registerTools = (server: McpServer): void => {\n' +
+    '    wrapMcpServerWithCallScope(server);\n' +
+    '    registerWorkTools(server, { store, lease: config.lease });\n' +
+    '    registerAssetTools(server, { intersection, reader: built.reader });\n' +
+    '    // R-W3: the commit→InboxEvent→notifyEvent seam reaches the product coordinator\n' +
+    '    // through this injected callback (createHost wires externalResume.notifyEvent).\n' +
+    '    registerDeliveryTools(server, { store, dataRoot, ...(options.deliveryCommitted ? { onDeliveryCommitted: options.deliveryCommitted } : {}) });\n' +
+    '  };\n' +
+    '  return {\n' +
+    '    async start() {\n' +
+    "      if (entry) throw new Error('external_mcp_bootstrap already started');\n" +
+    '      entry = createExternalMcpServer({\n' +
+    '        tls: config.tls,\n' +
+    '        managementApprovalToken: config.managementApprovalToken,\n' +
+    '        ...(config.requiredScopes !== undefined ? { requiredScopes: config.requiredScopes } : {}),\n' +
+    '        ...(config.rateLimit !== undefined ? { rateLimit: config.rateLimit } : {}),\n' +
+    '        registerTools,\n' +
+    '        createOauth: origin => createExternalMcpOAuth({\n' +
+    '          issuer: origin,\n' +
+    '          resource: `${origin}/mcp`,\n' +
+    '          clients: config.clients,\n' +
+    '          signingKey: config.signingKey,\n' +
+    '          managementApprovalToken: config.managementApprovalToken,\n' +
+    '        }),\n' +
+    '      });\n' +
+    "      const { port } = await entry.listen({ ...(config.port !== undefined ? { port: config.port } : {}), hostname: config.hostname ?? '127.0.0.1' });\n" +
+    '      return { port, origin: entry.origin };\n' +
+    '    },\n' +
+    '    async close() { await entry?.close(); },\n' +
+    '    get origin() { return entry?.oauth ? entry.origin : undefined; },\n' +
+    '    get listening() { return entry !== undefined && entry.oauth !== undefined; },\n' +
+    '    get entry() { return entry; },\n' +
+    '  };\n' +
+    '}\n'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-mcp-no-override.test.ts:7:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';\nimport { createExternalMcpServer } from './server.ts';\nimport type { ExternalMcpServerEntry } from './server.ts';\nimport { createExternalMcpOAuth } from './oauth.ts';\nimport type { ExternalMcpClientRegistration } from './types.ts';\nimport { createAssetIntersection } from './intersection.ts';\nimport { registerAssetTools } from './asset-tools.ts';\nimport { registerWorkTools } from './work-tools.ts';\nimport { registerDeliveryTools } from './delivery-tools.ts';\nimport { createOriginalAssetReader, externalMcpCallScope } from './original-asset-reader.ts';\nimport type { OriginalAssetReaderHost } from './original-asset-reader.ts';\nimport type { ExternalWorkStore } from '../external-work-store.ts';\n\n/**\n * R-W2（Issue #155 返工）：受保护远端 MCP/OAuth 的产品启动装配（bootstrap）。\n *\n * createHost 在配置了 `options.externalMcp` 时调用本模块（R01「createExternalMcpServer\n * 只有定义无生产装配」缺口）：台账 store、真实 OriginalAssetReader、交集裁定与\n * asset/work/delivery 工具面经 registerTools 注册进 createExternalMcpServer；每个工具\n * 调用外层注入服务端核验主体（ALS），reader 只认这一身份。OAuth 预注册客户端与签名密钥\n * 由受信管理面注入（不进公共配置、不放 secret 到 UI）。传输/发现/授权端点合同见\n * external-mcp/README.md。实际公网/设备部署属 E08，须用户另行授权；本装配保证隔离环境\n * 可启动、可复现闭环。\n */\n\nexport interface ExternalMcpHostConfig {\n  tls: { key: string | Buffer; cert: string | Buffer };\n  signingKey: string;\n  managementApprovalToken: string;\n  clients: readonly ExternalMcpClientRegistration[];\n  port?: number;\n  hostname?: string;\n  requiredScopes?: readonly string[];\n  rateLimit?: { windowMs: number; max: number };\n  lease?: { claimMinutes?: number; renewMinutes?: number; maxMinutes?: number };\n}\n\nexport interface ExternalMcpBootstrap {\n  start(): Promise<{ port: number; origin: string }>;\n  close(): Promise<void>;\n  readonly origin: string | undefined;\n  readonly listening: boolean;\n  readonly entry: ExternalMcpServerEntry | undefined;\n}\n\n/**\n * coordinator retry timer 的关闭入口：createHost 把 externalResume 的 schedule 接经\n * 本注册表，host.close 时 cancelAll 取消全部在途重试（seam P1-R1#4 生命周期缺口）。\n */\nexport interface ResumeTimerRegistry {\n  schedule(delayMs: number, task: () => void): () => void;\n  cancelAll(): void;\n  active(): number;\n}\n\nexport function createResumeTimerRegistry(): ResumeTimerRegistry {\n  const timers = new Map<number, NodeJS.Timeout>();\n  let nextId = 1;\n  return {\n    schedule(delayMs, task) {\n      const id = nextId++;\n      const handle = setTimeout(() => { timers.delete(id); task(); }, delayMs);\n      handle.unref();\n      timers.set(id, handle);\n      return () => { const pending = timers.get(id); if (pending !== undefined) { clearTimeout(pending); timers.delete(id); } };\n    },\n    cancelAll() {\n      for (const handle of timers.values()) clearTimeout(handle);\n      timers.clear();\n    },\n    active() { return timers.size; },\n  };\n}\n\n/** 把 McpServer 的每个工具 handler 包进服务端核验主体的 AsyncLocalStorage 上下文。 */\nexport function wrapMcpServerWithCallScope(server: McpServer): void {\n  const register = server.registerTool.bind(server) as unknown as (...args: unknown[]) => unknown;\n  (server as unknown as { registerTool: unknown }).registerTool = (...args: unknown[]) => {\n    const index = args.length - 1;\n    const handler = args[index];\n    if (typeof handler !== 'function') return register(...args);\n    args[index] = (toolArgs: unknown, extra: unknown) => {\n      const authInfo = (extra as { authInfo?: { clientId?: string; scopes?: string[] } } | undefined)?.authInfo;\n      return externalMcpCallScope.run({ principal: authInfo?.clientId ?? null, scopes: authInfo?.scopes ?? [] }, () => (handler as (a: unknown, e: unknown) => unknown)(toolArgs, extra));\n    };\n    return register(...args);\n  };\n}\n\nexport function createExternalMcpBootstrap(options: { config: ExternalMcpHostConfig; store: ExternalWorkStore; dataRoot: string; readerHost: OriginalAssetReaderHost; deliveryCommitted?: import('./delivery-tools.ts').DeliveryToolsOptions['onDeliveryCommitted'] }): ExternalMcpBootstrap {\n  const { config, store, dataRoot } = options;\n  if (!config.signingKey || !config.managementApprovalToken) throw new Error('external_mcp_bootstrap requires management-plane-injected signingKey and managementApprovalToken');\n  const built = createOriginalAssetReader(options.readerHost);\n  const intersection = createAssetIntersection({ store, qualify: built.qualify });\n  let entry: ExternalMcpServerEntry | undefined;\n  const registerTools = (server: McpServer): void => {\n    wrapMcpServerWithCallScope(server);\n    registerWorkTools(server, { store, lease: config.lease });\n    registerAssetTools(server, { intersection, reader: built.reader });\n    // R-W3: the commit→InboxEvent→notifyEvent seam reaches the product coordinator\n    // through this injected callback (createHost wires externalResume.notifyEvent).\n    registerDeliveryTools(server, { store, dataRoot, ...(options.deliveryCommitted ? { onDeliveryCommitted: options.deliveryCommitted } : {}) });\n  };\n  return {\n    async start() {\n      if (entry) throw new Error('external_mcp_bootstrap already started');\n      entry = createExternalMcpServer({\n        tls: config.tls,\n        managementApprovalToken: config.managementApprovalToken,\n        ...(config.requiredScopes !== undefined ? { requiredScopes: config.requiredScopes } : {}),\n        ...(config.rateLimit !== undefined ? { rateLimit: config.rateLimit } : {}),\n        registerTools,\n        createOauth: origin => createExternalMcpOAuth({\n          issuer: origin,\n          resource: `${origin}/mcp`,\n          clients: config.clients,\n          signingKey: config.signingKey,\n          managementApprovalToken: config.managementApprovalToken,\n        }),\n      });\n      const { port } = await entry.listen({ ...(config.port !== undefined ? { port: config.port } : {}), hostname: config.hostname ?? '127.0.0.1' });\n      return { port, origin: entry.origin };\n    },\n    async close() { await entry?.close(); },\n    get origin() { return entry?.oauth ? entry.origin : undefined; },\n    get listening() { return entry !== undefined && entry.oauth !== undefined; },\n    get entry() { return entry; },\n  };\n}\n",
+    expected: /wrapMcpServerWithCallScope/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

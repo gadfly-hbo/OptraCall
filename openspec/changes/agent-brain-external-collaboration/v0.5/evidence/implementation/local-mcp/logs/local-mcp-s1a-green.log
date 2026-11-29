@@ -1,0 +1,111 @@
+✔ R2-06: external MCP bootstrap never overwrites the official McpServer instance or prototype (3.49725ms)
+✔ #155 E01: an ordinary unmanaged task routes read_semantic_context find/read/trace through the local MCP and returns exact Host body/version/hash (722.3465ms)
+✔ #155 E01: graph action routes through the local MCP only when the original graphReader capability is present (619.510416ms)
+✔ #155 E01: a task without the semantic capability registers no compatible tool and performs zero semantic IO (622.527667ms)
+✔ #155 E01: a source-reader workspace keeps its original scoped contract and is not widened to graph (607.850042ms)
+✔ adapter forwards SDK transport messages to Pi listeners and unsubscribes (0.869708ms)
+✔ adapter send dispatches to the linked SDK end and fans out errors/close (0.110791ms)
+✔ adapter does not dispatch a send after the Pi signal is already aborted (0.085083ms)
+✔ bridge performs a real initialize + tools/list and exposes semantic_context (7.165458ms)
+✔ bridge callSemanticContext passes action/input/_meta binding and returns Host body/version/hash (2.861375ms)
+✔ bridge exposes an observable tools/call count proving the compatible tool is actually invoked (1.098333ms)
+✔ bridge propagates a Host denial code without letting _meta bypass it (0.831458ms)
+✔ bridge maps a mid-call cancellation to the semantic error code (31.954167ms)
+✔ bridge rejects new and in-flight calls after close, refusing late content (0.824041ms)
+✔ bridge source uses only public registration and never overwrites official instances/prototypes (0.850833ms)
+▶ M4 RU02/RU03 SDK seam: direct and ctx.executeTool nested reads use actual native hooks and deliver visible body without a child transcript
+  ✔ direct (706.566166ms)
+  ✔ nested (743.549041ms)
+✔ M4 RU02/RU03 SDK seam: direct and ctx.executeTool nested reads use actual native hooks and deliver visible body without a child transcript (1450.791583ms)
+✔ M4 RU08: callback-only ordinary unmanaged capability; zero reads and unavailable profiles preserve native tools (2986.787916ms)
+▶ M4 RU02/RU10: stop aborts pending Host read; late old result cannot reach native or the next run
+  ✔ direct (564.29775ms)
+  ✔ nested (597.661084ms)
+✔ M4 RU02/RU10: stop aborts pending Host read; late old result cannot reach native or the next run (1162.33975ms)
+▶ M4 RU02: SDK parameter and permission hooks reject direct and nested requests before Host IO
+  ✔ direct (609.203833ms)
+  ✔ nested (653.917125ms)
+✔ M4 RU02: SDK parameter and permission hooks reject direct and nested requests before Host IO (1779.352416ms)
+✔ M4 RU08: real managed ordinary/protected profiles never gain autonomous personal-context tools (2056.228375ms)
+✔ M4 RU05/RU08/RU10: optional human fixed text remains native prompt and receipt only; sealed profiles reject it (1452.88175ms)
+✔ M4 RU02/RU10: native fork rebinds the current SDK manager; an old SDK ctx cannot dispatch into its replacement (651.821792ms)
+✔ M4 RU02/RU10: closing aborts pending Host IO; a new worker and another owner stay isolated from late replies (1542.396959ms)
+✔ M4 RU02: command turns cannot invoke the personal Host port (545.125292ms)
+✔ M4 RU02/RU10: unexpected worker exit aborts only its pending personal read without replay (593.201083ms)
+✔ M4 RU08: human context is admitted only on an actual ordinary project task, including managed ordinary (3007.478625ms)
+▶ M4 RU02 independent P2 regression: actual SDK ctx from a completed successful run cannot read in the next run on the same manager, even with reused IDs or a new signal
+  ✔ reused-id=false,new-signal=false (644.752167ms)
+  ✔ reused-id=false,new-signal=true (648.492083ms)
+  ✔ reused-id=true,new-signal=false (638.470125ms)
+  ✔ reused-id=true,new-signal=true (593.645667ms)
+✔ M4 RU02 independent P2 regression: actual SDK ctx from a completed successful run cannot read in the next run on the same manager, even with reused IDs or a new signal (2525.749375ms)
+✔ M4 RU02: completed parent invocation cannot reuse its SDK ctx in a later tool turn of the same run (575.496667ms)
+✔ M4 RU02: current SDK ctx keeps legal multilevel parallel reads and nested caller-specific signals (561.163292ms)
+✔ R3 SDK isolation: public Pi transport carries visible reminders through multilevel parallel delegation (680.009542ms)
+ℹ R3 SDK transport evidence: /Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/.local/memory-source-governance/sdk/021b9fe5-acef-4e00-bc89-9393b8716024
+▶ R3 real reader: current direct-source correction reaches actual SDK continuation for direct and nested reads
+  ✔ direct (1067.459208ms)
+  ℹ R3 SDK reader evidence: /Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/.local/memory-source-governance/sdk/22e15320-357c-49c8-8654-47bb47c263ca
+  ✔ multilevel-parallel (1163.177959ms)
+  ℹ R3 SDK reader evidence: /Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/.local/memory-source-governance/sdk/67aec1d0-00fc-4b22-aec2-a60c66ace0c1
+✔ R3 real reader: current direct-source correction reaches actual SDK continuation for direct and nested reads (2230.89375ms)
+▶ Issue 115 shared IPC forwards only explicit safe details and uses a neutral unknown-error contract
+  ✔ safe (513.415667ms)
+  ✔ valid (516.686833ms)
+  ✔ unknown (510.695666ms)
+✔ Issue 115 shared IPC forwards only explicit safe details and uses a neutral unknown-error contract (1541.219667ms)
+✔ Issue 115 shared IPC preserves the Method uppercase exception without exposing its raw message (512.466416ms)
+✔ L1 L107/L110: an ordinary project task with the Host capability advertises explicit query and source-save tools (624.53575ms)
+▶ L1 L101/L102/L107: direct and SDK nested calls keep exact query/save arguments, real run identity, hooks and native results
+  ✔ direct (1258.964083ms)
+  ✔ nested (1291.868083ms)
+✔ L1 L101/L102/L107: direct and SDK nested calls keep exact query/save arguments, real run identity, hooks and native results (2551.165667ms)
+✔ L1 L109/L110/L113: callback-free and forbidden profiles keep original tools; no-query work performs zero semantic IO (6086.24025ms)
+ℹ ordinary without SAP query port: SAP hint occurrences 0; original question preserved
+ℹ without project owner: SAP hint occurrences 0; original question preserved
+ℹ without task owner: SAP hint occurrences 0; original question preserved
+ℹ dedicated workspace: SAP hint occurrences 0; original question preserved
+ℹ fixed-draft: SAP hint occurrences 0; original question preserved
+ℹ text-only: SAP hint occurrences 0; original question preserved
+ℹ managed ordinary: SAP hint occurrences 0; original question preserved
+ℹ managed protected: SAP hint occurrences 0; original question preserved
+ℹ ordinary with SAP query port: remaining system prompt and tool declarations sha256 df32e2edcbff1f3fd4042298ea115f3e2a894f3fa85b11c07406dd7b4e85d768
+ℹ ordinary with SAP query port: SAP hint occurrences 1; original question preserved
+ℹ ordinary follow-up with SAP query port: remaining system prompt and tool declarations sha256 df32e2edcbff1f3fd4042298ea115f3e2a894f3fa85b11c07406dd7b4e85d768
+ℹ ordinary follow-up with SAP query port: SAP hint occurrences 1; original question preserved
+▶ L1 L113: absent/empty/error queries and rejected/unknown saves do not block actual original Python analysis
+  ✔ no-query (570.593333ms)
+  ✔ empty (579.690084ms)
+  ✔ query-error (589.429625ms)
+  ✔ save-rejected (587.9045ms)
+  ✔ save-unknown (591.295291ms)
+✔ L1 L113: absent/empty/error queries and rejected/unknown saves do not block actual original Python analysis (2919.450958ms)
+▶ L1 L107/L110: stop revokes direct/nested query and save callbacks; late results cannot enter a new request
+  ✔ direct read (587.87675ms)
+  ✔ direct save (568.786083ms)
+  ✔ nested read (621.465708ms)
+  ✔ nested save (617.106291ms)
+✔ L1 L107/L110: stop revokes direct/nested query and save callbacks; late results cannot enter a new request (2395.6025ms)
+▶ L1 L101/L107/L110: SDK rejects incomplete exact targets and forged save identity before Host IO
+  ✔ direct (565.719667ms)
+  ✔ nested (647.829834ms)
+✔ L1 L101/L107/L110: SDK rejects incomplete exact targets and forged save identity before Host IO (1213.791167ms)
+▶ L1 L110: original SDK permission hooks can deny direct/nested semantic reads and writes before Host IO
+  ✔ direct (616.931083ms)
+  ✔ nested (704.718459ms)
+✔ L1 L110: original SDK permission hooks can deny direct/nested semantic reads and writes before Host IO (1321.894333ms)
+✔ L1 L110: a settled SDK caller cannot reuse its captured executeTool in a subsequent run (626.063ms)
+▶ L1 wire: semantic Union fields reach the original Anthropic SDK without changing argument conversion
+  ✔ L1 capability (572.398125ms)
+  ✔ L2 capability (559.715042ms)
+✔ L1 wire: semantic Union fields reach the original Anthropic SDK without changing argument conversion (1132.445292ms)
+✔ L1 wire: serialization projection preserves original schema identity and does not inject absent or restricted capabilities (4.740958ms)
+✔ RAF-A1: Pi requirement source workspace can call only the authorized read tool with its actual run identity (537.489917ms)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 76
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26503.732208

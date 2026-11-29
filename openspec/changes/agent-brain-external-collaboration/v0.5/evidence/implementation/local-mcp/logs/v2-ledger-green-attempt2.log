@@ -1,0 +1,35 @@
+✔ ledger stays one private atomic file with no lock or temp residue (38.90525ms)
+✔ expectedVersion CAS admits exactly one competing writer (56.065209ms)
+✔ startup keeps own submissions and marks foreign submitted publications unknown without retrying (72.354416ms)
+▶ strict schema parsing rejects corrupt ledgers instead of guessing
+  ✔ schema bump (96.478667ms)
+  ✔ unknown top-level key (106.375792ms)
+  ✔ dangling claim reference (122.332208ms)
+  ✔ malformed body hash (114.856084ms)
+  ✔ duplicate delivery identity (112.790708ms)
+  ✔ non-ISO timestamp (117.54925ms)
+  ✔ review hash mismatch (115.65375ms)
+  ✔ invalid internal choice mode (114.725375ms)
+  ✔ broken json (96.237792ms)
+✔ strict schema parsing rejects corrupt ledgers instead of guessing (1004.938ms)
+✔ a failed mutation leaves the ledger byte-identical with no half records (22.549541ms)
+✔ one work revision keeps at most one active claim; the winner gets idempotent duplicates (72.066375ms)
+✔ renew and release verify the exact epoch; released revisions can be claimed again with a new epoch (142.173167ms)
+✔ claim eligibility: unpublished work, unlisted principal and cancelled work are all rejected (73.764792ms)
+✔ lease deadlines are bounded by grant validity and expired claims cannot be released or renewed (144.32225ms)
+✔ publication identity is unique per work revision and action; transitions follow the guarded table (98.293542ms)
+✔ deliveries dedupe by idempotency key, reviews bind the exact delivery hash, and inbox/resume identities are unique (143.860333ms)
+✔ cancel revokes active claims and keeps every recorded fact without creating external records (68.474292ms)
+✔ empty ledgers read like legacy tasks and grant validation rejects overreach (11.164834ms)
+✔ asset references and summaries round-trip without losing identity separation (29.019875ms)
+✔ schema 1 stays legacy until the first v2 grant, then schema 2 preserves every old fact (50.938708ms)
+✔ schema 2 reader accepts v2 grants and rejects disclosure or principal inconsistencies (19.897334ms)
+✔ unversioned grant extensions are rejected instead of silently changing legacy meaning (10.198417ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2112.683459

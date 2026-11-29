@@ -1,0 +1,41 @@
+✖ schema 1 stays legacy until the first v2 grant, then schema 2 preserves every old fact (24.73825ms)
+✖ schema 2 reader accepts v2 grants and rejects disclosure or principal inconsistencies (10.380291ms)
+✔ unversioned grant extensions are rejected instead of silently changing legacy meaning (11.054333ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 175.048458
+
+✖ failing tests:
+
+test at tests/external-work-v2-ledger.test.ts:40:1
+✖ schema 1 stays legacy until the first v2 grant, then schema 2 preserves every old fact (24.73825ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at parseGrant (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-store.ts:149:124)
+      at ExternalWorkStore.createGrantWithWork (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-store.ts:641:19)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-v2-ledger.test.ts:46:15)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    code: 'external_grant_invalid',
+    status: 400
+  }
+
+test at tests/external-work-v2-ledger.test.ts:58:1
+✖ schema 2 reader accepts v2 grants and rejects disclosure or principal inconsistencies (10.380291ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at corrupt (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-store.ts:381:136)
+      at parseState (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-store.ts:383:130)
+      at #load (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-store.ts:540:14)
+      at async file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-store.ts:507:21
+      at async #locked (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-store.ts:576:126)
+      at async ExternalWorkStore.init (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-store.ts:505:5)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-v2-ledger.test.ts:63:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_store_corrupt',
+    status: 503
+  }

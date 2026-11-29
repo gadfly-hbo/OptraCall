@@ -1,0 +1,12 @@
+✔ #155 E01: an ordinary unmanaged task routes read_semantic_context find/read/trace through the local MCP and returns exact Host body/version/hash (551.670042ms)
+✔ #155 E01: graph action routes through the local MCP only when the original graphReader capability is present (516.171583ms)
+✔ #155 E01: a task without the semantic capability registers no compatible tool and performs zero semantic IO (507.457042ms)
+✔ #155 E01: a source-reader workspace keeps its original scoped contract and is not widened to graph (487.299125ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2269.170542

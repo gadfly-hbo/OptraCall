@@ -1,0 +1,140 @@
+✖ adapter forwards SDK transport messages to Pi listeners and unsubscribes (1.021833ms)
+✖ adapter send dispatches to the linked SDK end and fans out errors/close (0.079375ms)
+✖ adapter does not dispatch a send after the Pi signal is already aborted (0.056834ms)
+✖ bridge performs a real initialize + tools/list and exposes semantic_context (0.068625ms)
+✖ bridge callSemanticContext passes action/input/_meta binding and returns Host body/version/hash (0.083416ms)
+✖ bridge exposes an observable tools/call count proving the compatible tool is actually invoked (0.054125ms)
+✖ bridge propagates a Host denial code without letting _meta bypass it (0.066042ms)
+✖ bridge maps a mid-call cancellation to the semantic error code (0.080334ms)
+✖ bridge rejects new and in-flight calls after close, refusing late content (0.089125ms)
+✖ bridge source uses only public registration and never overwrites official instances/prototypes (4.373583ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 0
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99.332292
+
+✖ failing tests:
+
+test at tests/local-asset-mcp.test.ts:18:1
+✖ adapter forwards SDK transport messages to Pi listeners and unsubscribes (1.021833ms)
+  Error: local_asset_mcp_not_implemented
+      at createPiTransportBridge (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/agent/local-asset-mcp.ts:22:9)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:20:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+
+test at tests/local-asset-mcp.test.ts:33:1
+✖ adapter send dispatches to the linked SDK end and fans out errors/close (0.079375ms)
+  Error: local_asset_mcp_not_implemented
+      at createPiTransportBridge (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/agent/local-asset-mcp.ts:22:9)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:35:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests/local-asset-mcp.test.ts:48:1
+✖ adapter does not dispatch a send after the Pi signal is already aborted (0.056834ms)
+  Error: local_asset_mcp_not_implemented
+      at createPiTransportBridge (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/agent/local-asset-mcp.ts:22:9)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:50:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/local-asset-mcp.test.ts:65:1
+✖ bridge performs a real initialize + tools/list and exposes semantic_context (0.068625ms)
+  Error: local_asset_mcp_not_implemented
+      at createLocalAssetMcpBridge (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/agent/local-asset-mcp.ts:26:9)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:66:24)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/local-asset-mcp.test.ts:74:1
+✖ bridge callSemanticContext passes action/input/_meta binding and returns Host body/version/hash (0.083416ms)
+  Error: local_asset_mcp_not_implemented
+      at createLocalAssetMcpBridge (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/agent/local-asset-mcp.ts:26:9)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:76:24)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/local-asset-mcp.test.ts:103:1
+✖ bridge exposes an observable tools/call count proving the compatible tool is actually invoked (0.054125ms)
+  Error: local_asset_mcp_not_implemented
+      at createLocalAssetMcpBridge (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/agent/local-asset-mcp.ts:26:9)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:104:24)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/local-asset-mcp.test.ts:113:1
+✖ bridge propagates a Host denial code without letting _meta bypass it (0.066042ms)
+  Error: local_asset_mcp_not_implemented
+      at createLocalAssetMcpBridge (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/agent/local-asset-mcp.ts:26:9)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:114:24)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/local-asset-mcp.test.ts:125:1
+✖ bridge maps a mid-call cancellation to the semantic error code (0.080334ms)
+  Error: local_asset_mcp_not_implemented
+      at createLocalAssetMcpBridge (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/agent/local-asset-mcp.ts:26:9)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:127:24)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/local-asset-mcp.test.ts:139:1
+✖ bridge rejects new and in-flight calls after close, refusing late content (0.089125ms)
+  Error: local_asset_mcp_not_implemented
+      at createLocalAssetMcpBridge (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/agent/local-asset-mcp.ts:26:9)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:141:24)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/local-asset-mcp.test.ts:159:1
+✖ bridge source uses only public registration and never overwrites official instances/prototypes (4.373583ms)
+  AssertionError [ERR_ASSERTION]: must register through the public registrar
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:167:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: "// STUB - to be implemented (TDD RED phase)\nimport type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js';\nimport type { McpTransport } from './sdk.ts';\n\nexport type SemanticContextArgs = Record<string, unknown>;\nexport type SemanticContextMeta = { feature: string; action: string; toolCallId: string; requestId: string; sessionId: string };\nexport type SemanticContextResult = { content: { type: 'text'; text: string }[]; details: unknown };\nexport type SemanticContextInvoker = (\n  input: { feature: string; action: string; input: Record<string, unknown>; toolCallId: string; requestId: string; sessionId: string },\n  signal: AbortSignal,\n) => Promise<SemanticContextResult>;\n\nexport interface LocalAssetMcpBridge {\n  callSemanticContext(args: SemanticContextArgs, meta: SemanticContextMeta, signal: AbortSignal, errorCode: string): Promise<SemanticContextResult>;\n  listTools(): Promise<{ name: string }[]>;\n  close(): Promise<void>;\n  readonly closed: boolean;\n  readonly stats: { clientCalls: number; serverHandlerCalls: number };\n}\n\nexport function createPiTransportBridge(_sdkTransport: Transport): McpTransport {\n  throw new Error('local_asset_mcp_not_implemented');\n}\n\nexport async function createLocalAssetMcpBridge(_options: { invoke: SemanticContextInvoker; clientName?: string; clientVersion?: string }): Promise<LocalAssetMcpBridge> {\n  throw new Error('local_asset_mcp_not_implemented');\n}\n",
+    expected: /\.registerTool\(/,
+    operator: 'match',
+    diff: 'simple'
+  }

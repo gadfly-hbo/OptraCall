@@ -1,0 +1,66 @@
+✔ R-W2 产品装配：/mcp 与 OAuth 发现端点在真实 Host 启动后可用且不再 404（AB09） (501.298584ms)
+✔ R-W2 真实闭环：通用 MCP 客户端经 TLS/OAuth 完成 claim→真实原资产读取→分块交付保全（AB07/AB08/AB11） (408.848333ms)
+✔ R-W2 交集拒绝：未领取、错版/错 hash、越权 principal、跨企业与不支持 authority 均明确拒绝且不泄露正文（AB07/AB08/AB10） (415.902833ms)
+✔ R-W2 生命周期：host.close 关闭受保护 MCP 入口与续接 retry timer，不泄漏句柄 (158.377333ms)
+✔ R-W2 原 reader：studio-source 沿 studio.port({analysisOnly:true}) 真实读取，资格撤回后不再返回正文 (213.30875ms)
+✔ PP01/02: unmanaged ordinary task sends v2 and native tools on first use and pre-v2 resume (1175.123041ms)
+ℹ Provider tools: read, bash, edit, write, grep, find, ls, codemode, tool_search, subagent; schema sha256 3823c559af60d1b03dcf4737f36ff3e0d4d12da1e2b3112fd2748cdf4ae3c2f1
+✔ PP01/02: managed ordinary task sends v2 and native tools on first use and pre-v2 resume (2139.695416ms)
+ℹ Provider tools: read, write, edit, bash, grep, ls, codemode, tool_search, subagent; schema sha256 bddd3e1b24e85c43124e5edc845f2d4680da6603a36ec6482dc804fe59c0e00c
+✔ runtime execution mode is a read-only Host option fact, never a snapshot declaration (0.3025ms)
+✔ protected runtime cleanup requires an explicit successful driver acknowledgement (139.711ms)
+▶ managed stop and turn retirement share one driver close and retain failed cleanup for explicit retry
+  ✔ stop-first (80.637792ms)
+  ✔ close-first (77.343291ms)
+  ✔ cleanup-fails (102.126208ms)
+✔ managed stop and turn retirement share one driver close and retain failed cleanup for explicit retry (260.472459ms)
+✔ managed stop interrupts a pending drain without creating or replaying an SDK turn (64.494958ms)
+✔ SDK-04: a project exposes the complete native macOS toolset and bundled harness (440.048792ms)
+✔ SDK-04: fork creates an actual native session, restores the selected branch and rebinds its event stream (538.671666ms)
+✔ SDK-04: SDK custom run records survive reopen and preserve known completion (926.20125ms)
+✔ SDK-04: streamed split secrets and completed native history are masked before IPC and persistence (495.854292ms)
+✔ SDK-04: cancellation settles once, stores its known outcome, and soft directory guidance reaches the provider (487.819ms)
+✔ SDK-04: actual Host configuration and project stores open a UUID custom provider with a literal key (512.453625ms)
+✔ SDK-04: native resource reload keeps tools active and inspection commands do not issue model calls (522.693208ms)
+✔ SDK-04: native error messages are masked in events and JSONL and do not reuse an old successful reply (520.211083ms)
+✔ SDK-04: an unfinished native marker reopens as unknown without replaying a model request (931.333209ms)
+✔ SDK-04: closing an SDK child already terminated by a signal completes without waiting for another exit (500.231792ms)
+✔ SDK-04: the first inspect command persists its Host request identity and emits acceptance and one terminal (889.599291ms)
+✔ SDK-04: a slash prompt keeps the Host request id, streams under it and can be stopped (490.726791ms)
+✔ SDK-04: installed extension dialogs wait for browser responses and restore all pending questions in snapshots (535.222541ms)
+✔ SDK-04: stop dismisses a waiting browser question, rejects stale answers and settles cancelled exactly once (506.736083ms)
+✔ SDK-04: an empty native fork preserves its original header lineage and never rewrites the existing source tree (991.567791ms)
+✔ SDK-04: a session-start extension can receive a browser answer before open has completed (510.307875ms)
+✔ SDK-04: multiple browser questions retain their ids and user cancellation is not a false confirmation (505.611417ms)
+✔ SDK-04: terminal-only custom UI reports unsupported instead of pretending to render successfully (513.076042ms)
+✔ SDK-04: a native compact command owns the Host run and public stop aborts its actual model request (524.684875ms)
+✔ SDK-04: dialog timeout and project close both dismiss pending UI without turning cancellation into an answer (559.214458ms)
+✔ SDK-04: stop aborts the native branch summary requested by an installed extension (590.165625ms)
+✔ SDK-04: the RPC editor mirror replaces text and Host synchronization does not emit another editor update (0.29175ms)
+✔ SDK-04: a native extension can decorate notifications and use the RPC editor without failing its command (507.321416ms)
+✔ SDK-04: the child receives initial and newer Host draft state without an editor event feedback loop (958.123916ms)
+✔ ER01: native failure diagnostics survive result, event and reopen without exposing provider details (927.297959ms)
+✔ ER01: command failure has a command stage while cancellation is not relabelled as failure (554.688958ms)
+✔ ER01: native prompt retry summary fails without Host retry or model changes (512.653667ms)
+✔ ER01: native prompt retry summary recovers without Host retry or model changes (513.788375ms)
+✔ ER01: native command retry summary fails without Host retry or model changes (522.209583ms)
+✔ ER01: native command retry summary recovers without Host retry or model changes (525.922709ms)
+✔ typed task default and cancellation use the real Pi skill resource selection (989.659625ms)
+✔ typed default skill keeps the fixed built-in when an ancestor supplies the same name (996.33625ms)
+✔ the optional product source client reaches the real Host through its existing client qualification (1087.986125ms)
+▶ the real Host preserves typed validation and stale-continuation feedback for optional source queries
+  ✔ invalid request is a typed 400 (1.88475ms)
+  ✔ a changed original directory is a typed 409 (185.353625ms)
+✔ the real Host preserves typed validation and stale-continuation feedback for optional source queries (1222.305375ms)
+▶ the product source client keeps the actual Host error code and status for corrected-query feedback
+  ✔ invalid input retains the Host validation code (1.37625ms)
+  ✔ stale continuation retains the Host conflict code (1.57125ms)
+✔ the product source client keeps the actual Host error code and status for corrected-query feedback (1039.255625ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23737.259459

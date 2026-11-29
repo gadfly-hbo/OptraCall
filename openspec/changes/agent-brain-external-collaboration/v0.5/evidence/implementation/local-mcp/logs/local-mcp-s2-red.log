@@ -1,0 +1,239 @@
+✔ #155 E01: an ordinary unmanaged task routes read_semantic_context find/read/trace through the local MCP and returns exact Host body/version/hash (556.404375ms)
+✔ #155 E01: graph action routes through the local MCP only when the original graphReader capability is present (529.538542ms)
+✔ #155 E01: a task without the semantic capability registers no compatible tool and performs zero semantic IO (507.212375ms)
+✖ #155 E01: a source-reader workspace keeps its original scoped contract and is not widened to graph (495.5835ms)
+✖ #155 E02: an analysisOnly studio reader routes catalog/read/read-source through the local MCP; reason stays direct and writes are refused (517.927125ms)
+✖ #155 E02: a studio construction owner keeps write actions on the original direct path while reads still route through MCP (519.135667ms)
+✖ #155 E02: a source-reader SAP extraction workspace routes the read-only method-source actions through the local MCP (486.714542ms)
+✖ #155 E02: an ordinary task with the pinned analysis Skill reads SKILL.md and same-package references through the local MCP without executing scripts (441.085792ms)
+✖ #155 E02: a failed semantic read stays a typed failure and the same bridge retries without crossing states (512.385708ms)
+✔ #155 E02: a managed ordinary execution keeps the original narrowed Host graph read and creates no internal MCP (1404.225833ms)
+✔ #155 E02: sealed fixed-input profiles create no internal MCP and perform zero asset IO (464.645875ms)
+✔ adapter forwards SDK transport messages to Pi listeners and unsubscribes (0.794792ms)
+✔ adapter send dispatches to the linked SDK end and fans out errors/close (0.102708ms)
+✔ adapter does not dispatch a send after the Pi signal is already aborted (0.08275ms)
+✔ bridge performs a real initialize + tools/list and exposes semantic_context (6.9395ms)
+✔ bridge callSemanticContext passes action/input/_meta binding and returns Host body/version/hash (2.523167ms)
+✔ bridge exposes an observable tools/call count proving the compatible tool is actually invoked (0.785875ms)
+✔ bridge propagates a Host denial code without letting _meta bypass it (0.753625ms)
+✔ bridge maps a mid-call cancellation to the semantic error code (32.853125ms)
+✔ bridge rejects new and in-flight calls after close, refusing late content (0.781959ms)
+✖ an eligible worker never silently bypasses MCP after bridge construction fails (1.198542ms)
+✖ bridge registers exactly the capability-selected read-only tools (1.517917ms)
+✖ studio_assets forwards catalog/read/read-source and refuses write or non-listed actions with zero Host IO (0.347084ms)
+✖ sap_method_source forwards every read-only action and refuses anything else with zero Host IO (0.325875ms)
+✖ task_skill routes through the MCP handler, keeps pagination params and preserves typed failure codes (0.516958ms)
+✖ calling a tool the capability set did not register fails instead of widening the surface (0.272458ms)
+✔ bridge source uses only public registration and never overwrites official instances/prototypes (1.363042ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 15
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6648.004959
+
+✖ failing tests:
+
+test at tests/local-asset-mcp-runtime.test.ts:126:1
+✖ #155 E01: a source-reader workspace keeps its original scoped contract and is not widened to graph (495.5835ms)
+  AssertionError [ERR_ASSERTION]: the scoped source-reader find still runs through the worker-local MCP
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp-runtime.test.ts:146:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/local-asset-mcp-runtime.test.ts:165:1
+✖ #155 E02: an analysisOnly studio reader routes catalog/read/read-source through the local MCP; reason stays direct and writes are refused (517.927125ms)
+  AssertionError [ERR_ASSERTION]: the bridge capability is observable
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp-runtime.test.ts:192:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/local-asset-mcp-runtime.test.ts:198:1
+✖ #155 E02: a studio construction owner keeps write actions on the original direct path while reads still route through MCP (519.135667ms)
+  AssertionError [ERR_ASSERTION]: only the read action passes through the read-only MCP surface; the write stays on the original path
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp-runtime.test.ts:219:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/local-asset-mcp-runtime.test.ts:222:1
+✖ #155 E02: a source-reader SAP extraction workspace routes the read-only method-source actions through the local MCP (486.714542ms)
+  AssertionError [ERR_ASSERTION]: the refused action stays an observable typed failure
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp-runtime.test.ts:251:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/local-asset-mcp-runtime.test.ts:258:1
+✖ #155 E02: an ordinary task with the pinned analysis Skill reads SKILL.md and same-package references through the local MCP without executing scripts (441.085792ms)
+  AssertionError [ERR_ASSERTION]: the pinned-Skill reader keeps its original tool name for an ordinary task
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp-runtime.test.ts:276:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/local-asset-mcp-runtime.test.ts:294:1
+✖ #155 E02: a failed semantic read stays a typed failure and the same bridge retries without crossing states (512.385708ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(caps && 'tools' in caps)
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp-runtime.test.ts:325:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/local-asset-mcp.test.ts:155:1
+✖ an eligible worker never silently bypasses MCP after bridge construction fails (1.198542ms)
+  AssertionError [ERR_ASSERTION]: eligible asset reads must fail explicitly when the bridge is unavailable
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:159:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'import { createServiceConnectionTools } from \'./service-connection-tools.ts\';\nimport { taskSourceDeliveryType, taskSourceDeliveryDetails, tracksTaskSource } from \'./task-source-delivery.ts\';\nimport { packageIdentity } from \'./skill-catalog.ts\';\nimport { taskPurpose, approvedTaskSkills } from \'../host/task-assignment.ts\';\nimport {goalContextSourceTool} from \'./goal-context-source.ts\';\nimport { strategyDiscussionTool, projectDiscussionSourceTool, editableGoalTool, caseDeclarationsTool, goalEstimateTool, goalDecompositionTool, goalPlanTool, goalReviewTool, explainGoalProposalError, explainCaseDeclarationError, STRATEGY_DISCUSSION_ACTIONS } from \'./strategy-discussion.ts\';\nimport { methodIssueTool } from \'./method-issue.ts\';\nimport { quotedDecisionTool } from \'./quoted-decisions.ts\';\nimport type { AnalysisDeliveryReceipt } from \'../host/analysis-delivery.ts\';\nimport { ANALYSIS_DELIVERY_TOOL, ANALYSIS_DELIVERY_GUIDANCE } from \'./analysis-delivery.ts\';\nimport { PROJECT_TASK_RESULTS_TOOL } from \'./project-task-results.ts\';\nimport { prepareStudioArguments, studioParameters, studioReadParameters, STUDIO_ACTIONS, STUDIO_READ_ACTIONS, type StudioToolResult } from \'./studio.ts\';\nimport { inspectAnalysisPython, analysisPythonGuidance, type AnalysisPythonAvailability } from \'./analysis-python.ts\';\nimport { semanticContextAnthropicPayload } from \'./semantic-context-wire.ts\';\nimport { sapMethodSourceParameters, sapMethodSourceToolName, type SapMethodSourceToolResult } from \'./sap-method-extraction.ts\';\nimport { readCaseSourcesParameters } from \'./case-sources.ts\';\nimport { readSemanticContextParameters, legacyReadSemanticContextParameters, semanticGraphParameters, recordAnalysisSourcesParameters, type SemanticContextToolResult } from \'./semantic-context.ts\';\nimport { candidateDetailsVersion } from \'./agent-candidate.ts\';\nimport { presentContextMessages } from \'./context-presentation.ts\';\nimport path from \'node:path\';\nimport { existsSync, readFileSync, realpathSync, writeFileSync, mkdirSync, chmodSync, renameSync, unlinkSync, constants, openSync, fstatSync, fsyncSync, closeSync, readSync, lstatSync } from \'node:fs\';\nimport { createHash, randomUUID } from \'node:crypto\';\nimport { Type } from \'typebox\';\nimport { createAgentSessionRuntime, createAgentSessionServices, createAgentSessionFromServices, ModelRuntime, SessionManager, SettingsManager, createCodemodeExtension, createToolSearchExtension, createMcpExtension, getSdkMcpConfigLoader, getAgentDir, getDocsPath, VERSION, defineTool, loadSkills, type AgentSession, type AgentSessionRuntime, type CreateAgentSessionRuntimeFactory, type ExtensionFactory, type ExtensionToolContext } from \'./sdk.ts\';\nimport type { ProjectAgentWireOptions, ProjectSnapshot, ProvidedContextInput } from \'./project-runtime.ts\';\nimport { runDiagnostic, readRunDiagnostic, type RunDiagnostic } from \'./run-diagnostics.ts\';\nimport { createBrowserUIContext, type BrowserUIResponse } from \'./browser-ui-context.ts\';\nimport { OUTPUT_EVIDENCE_GUIDANCE } from \'./output-evidence.ts\';\nimport { projectSystemPrompt } from \'./project-system-prompt.ts\';\nimport { createProtectedTools } from \'./protected-tools.ts\';\nimport { resolveProtectedSkillSnapshot, snapshotProtectedSkills } from \'./protected-skills.ts\';\nimport { createSimulationTools } from \'../../extensions/business-plugins/sim-lab/tools/simulation-tools.ts\';\nimport { agentCandidateParameters, candidateToolName, candidateCustomType, candidateReceiptType, canonicalCandidateJson, parseAgentCandidateInput, agentCandidateDetailsSha256, type AgentCandidateDetails, type AgentCandidateReceipt } from \'./agent-candidate.ts\';\nimport { findPersonalContextParameters, readPersonalContextParameters, type PersonalContextToolResult } from \'./personal-context.ts\';\nimport { readCaseDecisionsParameters, saveCaseDecisionParameters, saveCaseIssueEdgeParameters, saveCaseDecisionRequestParameters, type CaseDecisionToolResult } from \'./case-decisions.ts\';\nimport { readCaseRelationsParameters, saveCaseRelationParameters } from \'./case-relations.ts\';\nimport { canonical } from \'../../extensions/connectors/trade-area-mcp/snapshot.ts\';\nimport { createSubagentTool, discoverSubagentRoles, type SubagentRole } from \'./subagent.ts\';\nimport { createNativeSearchExtension, createPublicNativeSearchObservation, nativeSearchMode, type PublicNativeSearchResult } from \'./native-search.ts\';\nimport { createWebSearchExtension, WEB_SEARCH_TOOL_NAMES, type WebSearchToolName } from \'./web-search-tools.ts\';\nimport { createModelPackTools } from \'./model-pack-tools.ts\';\nimport { createToolContextAdapter } from \'./tool-context-adapter.ts\';\nimport { createForegroundChildren } from \'./foreground-children.ts\';\nimport { PROJECT_FILE_TOOLS, readProjectFileText, type ProjectFileToolResult } from \'./project-files.ts\';\nimport { createDbLinkTools, DB_LINK_TOOL_NAMES, type DbLinkToolResult, type DbLinkToolName } from \'./db-link-tools.ts\';\nimport { reportCalculationTool, reportCalculationToolName, reportCalculationSystemPrompt, reportCalculationBundleSystemPrompt, reportCalculationBundleToolName, reportCalculationBundleReadParameters, parseReportCalculationBundleRead, reportCalculationGuidance, readReportCalculationRunReceipt, type ReportCalculationSelection, type ReportCalculationRunReceipt } from \'./report-calculation-review.ts\';\nimport { createLocalAssetMcpBridge, type LocalAssetMcpBridge } from \'./local-asset-mcp.ts\';\n\ntype Outcome = \'completed\' | \'cancelled\' | \'failed\';\ntype LastRun = { requestId: string; outcome?: Outcome; diagnostic?: RunDiagnostic; reportCalculationReview?: ReportCalculationRunReceipt };\ntype Assistant = Extract<AgentSession[\'messages\'][number], { role: \'assistant\' }>;\ntype ActiveRun = { id: string; kind: \'prompt\' | \'command\'; requestFingerprint?: string; providedContext?: Record<string, unknown>; cancelled: boolean; commandFailed?: boolean; retryCount: number; last?: Assistant; pending: string; managers: Set<SessionManager>; publicSearch?: ReturnType<typeof createPublicNativeSearchObservation>; reportReview?: ReportCalculationRunReceipt; reportReviewPreparing?: boolean; reportReviewDelegated?: boolean; childCleanupUnknown?: boolean; strategyReadLoop?: { action: string; fingerprint: string; count: number }; strategyLoopStopped?: boolean };\nconst STRATEGY_READ_ACTIONS = new Set([\'read-goals\', \'find-sources\', \'read-source\', \'read-import-source\', \'read-map\']);\nconst STRATEGY_READ_LOOP_LIMIT = 6;\n// R-W1 (Issue #155): the original Task Agent\'s external dispatch/review tools.\n// The Host port validates owner/grant/claim/current qualification; the schema\n// never accepts owner, credentials, repository overrides or local paths.\nconst externalWorkReadParameters = Type.Object({}, { additionalProperties: false });\nconst externalWorkPublishParameters = Type.Object({\n  workId: Type.String({ minLength: 1, maxLength: 100 }), revision: Type.Integer({ minimum: 1 }),\n  action: Type.Union([Type.Literal(\'issue-create\'), Type.Literal(\'issue-comment\')]),\n  body: Type.String({ minLength: 1, maxLength: 200_000 }),\n}, { additionalProperties: false });\nconst externalDeliveryReadParameters = Type.Object({ deliveryId: Type.String({ minLength: 1, maxLength: 100 }) }, { additionalProperties: false });\nconst externalDeliveryReviewParameters = Type.Object({\n  workId: Type.String({ minLength: 1, maxLength: 100 }), deliveryId: Type.String({ minLength: 1, maxLength: 100 }),\n  decision: Type.Union([Type.Literal(\'accepted\'), Type.Literal(\'needs-supplement\'), Type.Literal(\'rejected\')]),\n  reason: Type.String({ minLength: 1, maxLength: 2000 }),\n  deliveryHash: Type.String({ pattern: \'^[a-f0-9]{64}$\' }),\n}, { additionalProperties: false });\nfunction strategyReadFingerprint(value: unknown): string { return createHash(\'sha256\').update(JSON.stringify(value ?? null)).digest(\'hex\'); }\nfunction noteStrategyRead(run: ActiveRun, action: string, fingerprint: string) { const prev = run.strategyReadLoop; if (prev && prev.action === action && prev.fingerprint === fingerprint) prev.count += 1; else run.strategyReadLoop = { action, fingerprint, count: 1 }; }\ntype RunResult = { outcome: Outcome; text: string; result?: unknown; snapshot: ProjectSnapshot; diagnostic?: RunDiagnostic; publicSearch?: PublicNativeSearchResult & { requestId: string }; reportCalculationReview?: ReportCalculationRunReceipt };\nconst RUN_ENTRY = \'optracall.run\';\nconst EXECUTION_ENTRY = \'optracall.execution\';\nclass NativeRunStartRejected extends Error {}\nconst PI_1_4_0_DEFAULT_ROLE = \'You are an expert coding assistant operating inside pi, a coding agent harness.\';\nconst PI_1_4_0_DEFAULT_PREAMBLE = `${PI_1_4_0_DEFAULT_ROLE} You help users by reading files, executing commands, editing code, and writing new files.\\n\\n`;\nconst OPTRACALL_ROLE = "You are OptraCall\'s analysis and decision-support assistant running on Pi.";\n\n\n/** Confirm the original SDK append before returning a native save observation. */\nfunction appendConfirmed(nativeManager: SessionManager, customType: string, data: unknown): string {\n  const entryId = nativeManager.appendCustomEntry(customType, data);\n  const file = nativeManager.getSessionFile(), entry = nativeManager.getEntry(entryId);\n  if (!file || !entry) throw new Error(\'candidate_native_missing\');\n  const expected = Buffer.from(JSON.stringify(entry) + \'\\n\');\n  const fd = openSync(file, constants.O_RDONLY | constants.O_NOFOLLOW);\n  try {\n    const before = fstatSync(fd);\n    if (!before.isFile() || before.nlink !== 1 || before.size < expected.length) throw new Error(\'candidate_native_unsafe\');\n    fsyncSync(fd);\n    const bytes = Buffer.alloc(expected.length);\n    if (readSync(fd, bytes, 0, bytes.length, before.size - bytes.length) !== bytes.length || !bytes.equals(expected)) throw new Error(\'candidate_native_changed\');\n    const after = fstatSync(fd), named = lstatSync(file);\n    if (after.size !== before.size || after.mtimeMs !== before.mtimeMs || after.ctimeMs !== before.ctimeMs || named.ino !== before.ino || named.dev !== before.dev || !named.isFile() || named.nl'... 117984 more characters,
+    expected: /if\s*\(mcpTool\s*&&\s*!localAssetMcp\)\s*throw new Error\(localAssetMcpFailure/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/local-asset-mcp.test.ts:167:1
+✖ bridge registers exactly the capability-selected read-only tools (1.517917ms)
+  AssertionError [ERR_ASSERTION]: an ordinary unmanaged bridge exposes every injected capability and nothing more
+  + actual - expected
+  
+    [
+  -   'sap_method_source',
+      'semantic_context',
+  -   'studio_assets',
+  -   'task_skill'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:170:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'semantic_context' ],
+    expected: [ 'sap_method_source', 'semantic_context', 'studio_assets', 'task_skill' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/local-asset-mcp.test.ts:180:1
+✖ studio_assets forwards catalog/read/read-source and refuses write or non-listed actions with zero Host IO (0.347084ms)
+  TypeError: bridge.callTool is not a function
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:187:33)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/local-asset-mcp.test.ts:206:1
+✖ sap_method_source forwards every read-only action and refuses anything else with zero Host IO (0.325875ms)
+  TypeError: bridge.callTool is not a function
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:213:33)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/local-asset-mcp.test.ts:225:1
+✖ task_skill routes through the MCP handler, keeps pagination params and preserves typed failure codes (0.516958ms)
+  AssertionError [ERR_ASSERTION]: a skill-only bridge registers just the fixed-Skill reader
+  + actual - expected
+  
+    [
+  +   'semantic_context'
+  -   'task_skill'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:236:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'semantic_context' ],
+    expected: [ 'task_skill' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/local-asset-mcp.test.ts:258:1
+✖ calling a tool the capability set did not register fails instead of widening the surface (0.272458ms)
+  TypeError: bridge.callTool is not a function
+      at file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:262:18
+      at waitForActual (node:assert:607:21)
+      at strict.rejects (node:assert:744:31)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp.test.ts:261:16)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+✖ #155 E02/AB02/AB03: an ordinary Host task reads the real published SAP metric, SAP method, enterprise material and the fixed Skill package through the local asset MCP (1820.089625ms)
+✔ #155 E02/AB03: the real SAP method-extraction source-reader session reads the bound session record through the local asset MCP (2074.399791ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4050.27025
+
+✖ failing tests:
+
+test at tests/local-asset-mcp-host.test.ts:38:1
+✖ #155 E02/AB02/AB03: an ordinary Host task reads the real published SAP metric, SAP method, enterprise material and the fixed Skill package through the local asset MCP (1820.089625ms)
+  AssertionError [ERR_ASSERTION]: the task snapshot must expose the worker-local asset MCP state
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp-host.test.ts:97:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
