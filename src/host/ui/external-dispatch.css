@@ -113,6 +113,10 @@
 .ed-auth-preview dl div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; font-size: 12px; }
 .ed-auth-preview dt { color: var(--faint); }
 .ed-auth-preview dd { margin: 0; overflow-wrap: anywhere; color: var(--ink); }
+/* v0.5 E03：确切外发披露的正文预览（候选与只读快照共用），保持亮暗主题下的可读边界。 */
+.ed-disclosure-preview { display: grid; gap: 4px; padding: 10px 0; border-top: 1px dashed var(--line-strong); font-size: 12px; }
+.ed-disclosure-preview:first-of-type { border-top: none; }
+.ed-disclosure-pre { margin: 4px 0 0; padding: 8px 10px; max-height: 180px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 @media (max-width: 1130px) {
   .external-work-grid { grid-template-columns: minmax(0, 1fr); }

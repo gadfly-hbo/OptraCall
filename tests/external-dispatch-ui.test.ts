@@ -351,18 +351,14 @@ test('S6a card: backend refusal on choose-internal is shown, never silently retr
   } finally { ui.close(); }
 });
 
-test('S6a drawer: frozen fields render with workbuddy disabled and the exact-content snapshot, and confirm posts the grant', async t => {
+test('E03 drawer: frozen fields render four editable sections without the WB entry, and confirm posts the v2 grant', async t => {
   const bodies: unknown[] = [];
-  const h = await harness(async (url: string, init: any) => {
-    if (String(url).endsWith('/authorize') && init.method === 'POST') { bodies.push(JSON.parse(String(init.body))); return Response.json({ grant: { grantId: 'g-1', goal: 'x' }, work: { workId: 'w-9' } }); }
-    return Response.json({});
-  });
+  const h = await harness(v2OptionsFetcher(bodies));
   const events: { closed: number; authorized: string[]; internal: number } = { closed: 0, authorized: [], internal: 0 };
   const ui = h.mount(h.ExternalDispatchDrawer, {
     open: true, projectId: 'project-a', taskId: 'task-a', taskName: '四店会员资料一致性核查', piece: '核查四店会员字段映射与重复记录',
-    repositories: ['example-org/private-work'], enterprise: 'ent-1',
-    assets: [{ authority: 'studio-source', id: 'member-definition', version: 'v2.1', hash: 'b'.repeat(64) }],
-    workbuddyReady: false,
+    repositories: ['example-org/private-work'],
+    sourceCaseRef: { caseId: 'case-1', issueId: 'issue-3' },
     onClose: () => { events.closed += 1; },
     onChooseInternal: () => { events.internal += 1; },
     onAuthorized: (result: { work: { workId: string } }) => { events.authorized.push(result.work.workId); },
@@ -370,24 +366,54 @@ test('S6a drawer: frozen fields render with workbuddy disabled and the exact-con
   try {
     await ui.settle();
     assert.match(ui.text(), /业务目标/);
-    assert.match(ui.text(), /核查四店会员字段映射与重复记录/);
-    assert.match(ui.text(), /接单方式/);
-    assert.match(ui.text(), /WorkBuddy.*联合验证未通过|联合验证未通过/);
-    assert.match(ui.text(), /已批准通用 Agent 集合|通用 Agent/);
+    assert.match(ui.text(), /核查四店会员字段映射与重复记录/, 'the scope section is seeded from the real work piece');
+    assert.ok(!/WorkBuddy/i.test(ui.text()), 'the WB intake entry is removed from the v0.5 drawer');
     assert.match(ui.text(), /example-org\/private-work/);
-    assert.match(ui.text(), /确切内容|授权快照/);
-    const workbuddyOption = findAll(ui.tree(), node => node.type === 'option' && text(node).includes('WorkBuddy')).at(-1);
-    assert.equal(workbuddyOption?.props.disabled, true, 'unverified workbuddy stays disabled');
-    const memberAsset = findAll(ui.tree(), node => node.type === 'input' && node.props.type === 'checkbox').length;
-    assert.ok(memberAsset >= 1, 'qualified assets are offered as shrinkable checkboxes');
-    const goalBox = findAll(ui.tree(), node => node.type === 'textarea').at(-1)!;
+    assert.match(ui.text(), /确切内容|确切外发内容预览/);
+    assert.match(ui.text(), /90210/, 'the trusted binding account is displayed instead of a generic-agent label');
+    const goalBox = findAll(ui.tree(), node => node.type === 'textarea' && node.props.id === 'ed-goal').at(-1)!;
     goalBox.props.onChange?.({ target: { value: '核对四店会员口径' } });
     ui.render();
+    fillSections(ui);
     click(ui.tree(), node => node.type === 'button' && text(node).includes('确认外派'));
     await ui.settle();
-    assert.deepEqual(bodies.length, 1, 'confirm posts the composed grant');
+    assert.deepEqual(events.authorized, ['w-9']);
+    assert.deepEqual(bodies.length, 1, 'confirm posts the composed v2 grant');
+    assert.equal((bodies[0] as Record<string, any>).protocol, 'optracall-work/v2');
   } finally { ui.close(); }
 });
+
+/** v0.5 E03 fetcher: trusted binding, enterprise names, ready receiver and two exact disclosure candidates. */
+function v2OptionsFetcher(bodies: unknown[], overrides: { github?: unknown; cloudReceiver?: unknown; candidates?: unknown[]; catalog?: string } = {}) {
+  const candidates = overrides.candidates ?? [
+    { ref: { authority: 'studio-source', id: 'member-definition', version: 'v2.1', hash: 'b'.repeat(64) }, title: '会员主数据定义', text: '会员定义：连续 90 天内有购买行为的会员。', sha256: 'd'.repeat(64), source: 'Studio 体系 system-1 · 正式源版本 v2.1', limitations: [], truncated: false },
+    { ref: { authority: 'sap-metric', id: 'repurchase-rate', version: '1.3.0', hash: 'c'.repeat(64) }, title: '复购率口径', text: '复购率：90 天窗口内再次购买会员占比。', sha256: 'e'.repeat(64), source: 'SAP·已发布指标库', limitations: [], truncated: false },
+  ];
+  return async (url: string, init: any) => {
+    const target = String(url);
+    if (target.endsWith('/dispatch-options')) return Response.json({
+      projectId: 'project-a', taskId: 'task-a',
+      github: overrides.github === undefined ? { connectionId: 'conn-uuid-1', accountId: '90210', accountLabel: 'synthetic-bot', repositories: ['example-org/private-work'] } : overrides.github,
+      enterprises: [{ id: 'ent-uuid-1', name: '合成企业甲' }],
+      associatedEnterpriseId: 'ent-uuid-1',
+      cloudReceiver: overrides.cloudReceiver ?? { ready: true },
+    });
+    if (target.endsWith('/disclosure-candidates')) return Response.json({ projectId: 'project-a', taskId: 'task-a', candidates, faults: [], catalog: overrides.catalog ?? (candidates.length ? 'ok' : 'empty') });
+    if (target.endsWith('/authorize') && init.method === 'POST') { bodies.push(JSON.parse(String(init.body))); return Response.json({ grant: { grantId: 'g-1' }, work: { workId: 'w-9' } }); }
+    return Response.json({});
+  };
+}
+
+/** The v2 drawer requires all four explicit sections; tests fill the rest after their own edits. */
+function fillSections(ui: any) {
+  const byId = (id: string) => findAll(ui.tree(), node => node.type === 'textarea' && node.props.id === id).at(-1);
+  for (const [id, value] of Object.entries({ 'ed-goal': '核对四店会员口径', 'ed-scope': '核查四店会员字段映射与重复记录', 'ed-forbidden': '禁止读取真实业务数据', 'ed-criteria': '按业务目标与范围核对交付' })) {
+    const box = byId(id);
+    if (!box || String(box.props.value ?? '').trim().length > 0) continue;
+    box!.props.onChange?.({ target: { value } });
+    ui.render();
+  }
+}
 
 test('S6a drawer: escape closes and focus restore hooks register', async t => {
   const h = await harness(async () => Response.json({}));
@@ -409,40 +435,48 @@ test('S6a drawer: escape closes and focus restore hooks register', async t => {
   } finally { ui.close(); }
 });
 
-test('S6a drawer: confirm composes the real grant input (goal/scope/enterprise/repo/assets/expiry) and reports the result', async t => {
+test('E03 drawer: confirm composes the real v2 grant input (four sections/enterprise name/trusted repo+account/exact disclosures/expiry/autoResume)', async t => {
   const bodies: unknown[] = [];
-  const h = await harness(async (url: string, init: any) => {
-    if (String(url).endsWith('/authorize') && init.method === 'POST') { bodies.push(JSON.parse(String(init.body))); return Response.json({ grant: { grantId: 'g-1' }, work: { workId: 'w-9' } }); }
-    return Response.json({});
-  });
+  const h = await harness(v2OptionsFetcher(bodies));
   const authorized: string[] = [];
   const ui = h.mount(h.ExternalDispatchDrawer, {
     open: true, projectId: 'project-a', taskId: 'task-a', taskName: '四店会员核查', piece: '核查四店会员字段映射与重复记录',
-    repositories: ['example-org/private-work'], enterprise: 'ent-1',
-    assets: [{ authority: 'studio-source', id: 'member-definition', version: 'v2.1', hash: 'b'.repeat(64) }],
+    repositories: ['example-org/private-work'],
     sourceCaseRef: { caseId: 'case-1', issueId: 'issue-3' },
     onClose: () => {}, onChooseInternal: () => {}, onAuthorized: (result: { work: { workId: string } }) => { authorized.push(result.work.workId); },
   });
   try {
     await ui.settle();
-    const checkbox = findAll(ui.tree(), node => node.type === 'input' && node.props.type === 'checkbox').at(-1)!;
+    const checkbox = [...new Set(findAll(ui.tree(), node => node.type === 'input' && typeof node.props['data-disclosure'] === 'string'))].at(-1)!;
     checkbox.props.onChange?.({ target: { checked: false } });
     ui.render();
-    const goalBox = findAll(ui.tree(), node => node.type === 'textarea').at(-1)!;
-    goalBox.props.onChange?.({ target: { value: '核对四店会员口径' } });
+    fillSections(ui);
+    const autoResume = findAll(ui.tree(), node => node.type === 'input' && node.props.id === 'ed-auto-resume').at(-1)!;
+    assert.equal(autoResume.props.checked, true, 'autoResumeAllowed defaults to true');
+    autoResume.props.onChange?.({ target: { checked: false } });
     ui.render();
     click(ui.tree(), node => node.type === 'button' && text(node).includes('确认外派'));
     await ui.settle();
     assert.deepEqual(authorized, ['w-9']);
     assert.equal(bodies.length, 1);
     const grant = bodies[0] as Record<string, any>;
+    assert.equal(grant.protocol, 'optracall-work/v2', 'the new UI only sends v2');
     assert.equal(grant.goal, '核对四店会员口径');
     assert.equal(grant.scope, '核查四店会员字段映射与重复记录');
     assert.equal(grant.summary, '核查四店会员字段映射与重复记录');
-    assert.equal(grant.enterprise, 'ent-1');
+    assert.equal(grant.enterpriseId, 'ent-uuid-1', 'the client submits the enterpriseId, never a typed UUID or name');
+    assert.equal(grant.enterprise, undefined, 'no client-side enterprise display name rides along');
     assert.deepEqual(grant.repository, { stableId: 'example-org/private-work', visibility: 'private' });
-    assert.deepEqual(grant.assetRefs, [], 'unchecked asset is not granted');
-    assert.deepEqual(grant.allowedExecutors, ['generic-agent']);
+    assert.deepEqual(grant.connection, { stableId: 'conn-uuid-1', accountId: '90210' });
+    assert.deepEqual(grant.allowedGitHubAccounts, ['90210']);
+    assert.deepEqual(grant.allowedExecutors, ['90210']);
+    assert.deepEqual(grant.assetRefs, [], 'v2 never reuses remote asset-read refs');
+    assert.deepEqual(grant.inputs, []);
+    assert.equal(grant.disclosures.length, 1, 'the unchecked disclosure is not granted');
+    assert.deepEqual(grant.disclosures[0], { source: { authority: 'studio-source', id: 'member-definition', version: 'v2.1', hash: 'b'.repeat(64) }, text: '会员定义：连续 90 天内有购买行为的会员。', sha256: 'd'.repeat(64) });
+    assert.equal(grant.autoResumeAllowed, false, 'the toggled-off autoResume is persisted');
+    assert.equal(grant.forbidden, '禁止读取真实业务数据');
+    assert.equal(grant.deliveryCriteria, '按业务目标与范围核对交付；如实报告已做/未做/失败/未知事项；不代外部宣称完成。', 'the criteria section defaults to the honest verification text and is editable');
     assert.ok(Number.isFinite(Date.parse(grant.validUntil)), 'expiry select becomes an explicit ISO deadline');
     assert.ok(Date.parse(grant.validUntil) > Date.now());
     assert.deepEqual(grant.sourceCaseRef, { caseId: 'case-1', issueId: 'issue-3' });
@@ -613,124 +647,77 @@ function dialogDocument(dialogId: 'authorize' | 'snapshot') {
   return { doc, dialog, autofocus, focusables, backgroundMain, backgroundNav, main, trigger };
 }
 
-test('R-U1 drawer: loads real asset candidates from the qualified-directory route and posts the shrunk selection', async t => {
+test('E03 drawer: loads the exact disclosure candidates from the disclosure-candidates route and posts the shrunk selection', async t => {
   const bodies: unknown[] = [];
-  const candidates = [
-    { authority: 'studio-source', id: 'member-definition', version: 'v2.1', hash: 'b'.repeat(64), title: '会员主数据定义', scope: 'studio · 企业 ent-1' },
-    { authority: 'sap-metric', id: 'repurchase-rate', version: '1.3.0', hash: 'c'.repeat(64), title: '复购率口径', scope: 'sap-metric · 企业 ent-1' },
-  ];
-  const h = await harness(async (url: string, init: any) => {
-    const target = String(url);
-    if (target.endsWith('/asset-candidates')) return Response.json({ projectId: 'project-a', taskId: 'task-a', candidates });
-    if (target.endsWith('/external-dispatch/settings')) return Response.json({ core: { github: { status: 'connected', verified: true }, protectedMcp: { available: true }, executorClosedLoop: { verified: false } }, optional: { optional: true, defaultState: 'integration_unverified', connection: 'local-workbuddy', ready: false, verification: { apiOnline: 'unverified', connector: 'unverified', joint: 'unverified' }, quota: { limit: 3 } } });
-    if (target.endsWith('/authorize') && init.method === 'POST') { bodies.push(JSON.parse(String(init.body))); return Response.json({ grant: { grantId: 'g-1' }, work: { workId: 'w-9' } }); }
-    return Response.json({});
-  });
+  const h = await harness(v2OptionsFetcher(bodies));
   const ui = h.mount(h.ExternalDispatchDrawer, {
     open: true, projectId: 'project-a', taskId: 'task-a', taskName: '四店会员核查', piece: '核查四店会员字段映射与重复记录',
-    repositories: ['example-org/private-work'], enterprise: 'ent-1',
+    repositories: ['example-org/private-work'],
     onClose: () => {}, onChooseInternal: () => {}, onAuthorized: () => {},
   });
   try {
     await ui.settle();
-    assert.match(ui.text(), /会员主数据定义/, 'real candidate titles come from the qualified-directory route, not the fixed empty prop');
+    assert.match(ui.text(), /会员主数据定义/, 'real candidate titles come from the disclosure-candidates route');
     assert.match(ui.text(), /复购率口径/);
-    const checkboxes = [...new Set(findAll(ui.tree(), node => node.type === 'input' && node.props.type === 'checkbox'))];
+    assert.match(ui.text(), /会员定义：连续 90 天内有购买行为的会员。/, 'the exact outward text is rendered for inspection');
+    assert.match(ui.text(), /dddddddd/, 'the exact hash is visible');
+    const checkboxes = [...new Set(findAll(ui.tree(), node => node.type === 'input' && typeof node.props['data-disclosure'] === 'string'))];
     assert.equal(checkboxes.length, 2, 'every qualified candidate is offered, default-selected and shrinkable');
     checkboxes[1]!.props.onChange?.({ target: { checked: false } });
     ui.render();
-    const goalBox = findAll(ui.tree(), node => node.type === 'textarea').at(-1)!;
-    goalBox.props.onChange?.({ target: { value: '核对四店会员口径' } });
-    ui.render();
+    fillSections(ui);
     click(ui.tree(), node => node.type === 'button' && text(node).includes('确认外派'));
     await ui.settle();
     assert.equal(bodies.length, 1);
     const grant = bodies[0] as Record<string, any>;
-    assert.deepEqual(grant.assetRefs, [{ authority: candidates[0]!.authority, id: candidates[0]!.id, version: candidates[0]!.version, hash: candidates[0]!.hash }], 'the outbound grant carries exactly the kept selection as plain asset refs');
+    assert.deepEqual(grant.disclosures, [{ source: { authority: 'studio-source', id: 'member-definition', version: 'v2.1', hash: 'b'.repeat(64) }, text: '会员定义：连续 90 天内有购买行为的会员。', sha256: 'd'.repeat(64) }], 'the outbound grant carries exactly the kept disclosures');
+    assert.deepEqual(grant.assetRefs, []);
   } finally { ui.close(); }
 });
 
-test('R-U1 drawer: honest empty candidates never fabricate assets', async t => {
-  const h = await harness(async (url: string) => {
-    if (String(url).endsWith('/asset-candidates')) return Response.json({ projectId: 'project-a', taskId: 'task-a', candidates: [] });
-    return Response.json({ core: { github: { status: 'disconnected', verified: false }, protectedMcp: { available: false }, executorClosedLoop: { verified: false } }, optional: { optional: true, defaultState: 'integration_unverified', connection: 'local-workbuddy', ready: false, verification: { apiOnline: 'unverified', connector: 'unverified', joint: 'unverified' }, quota: { limit: 3 } } });
-  });
+test('E03 drawer: honest empty candidates never fabricate disclosures', async t => {
+  const bodies: unknown[] = [];
+  const h = await harness(v2OptionsFetcher(bodies, { candidates: [] }));
   const ui = h.mount(h.ExternalDispatchDrawer, {
     open: true, projectId: 'project-a', taskId: 'task-a', taskName: '任务', piece: '片段',
-    repositories: ['example-org/private-work'], enterprise: 'ent-1',
+    repositories: ['example-org/private-work'],
     onClose: () => {}, onChooseInternal: () => {}, onAuthorized: () => {},
   });
   try {
     await ui.settle();
-    assert.match(ui.text(), /本轮未提供可授资产|未提供/, 'no qualified assets is shown honestly');
-    assert.equal(findAll(ui.tree(), node => node.type === 'input' && node.props.type === 'checkbox').length, 0);
+    assert.match(ui.text(), /没有可外发|零摘录/, 'an empty catalog is shown honestly');
+    assert.equal([...new Set(findAll(ui.tree(), node => node.type === 'input' && typeof node.props['data-disclosure'] === 'string'))].length, 0);
+    fillSections(ui);
+    click(ui.tree(), node => node.type === 'button' && text(node).includes('确认外派'));
+    await ui.settle();
+    assert.equal(bodies.length, 1, 'zero excerpts stays a valid v2 authorization');
+    assert.deepEqual((bodies[0] as Record<string, any>).disclosures, []);
   } finally { ui.close(); }
 });
 
-test('R-U1 drawer: verified WorkBuddy becomes selectable and the chosen mode is persisted in the grant', async t => {
+test('E03 drawer: the WB selection entry is gone even when the legacy settings ledger says verified', async t => {
   const bodies: unknown[] = [];
   const h = await harness(async (url: string, init: any) => {
     const target = String(url);
-    if (target.endsWith('/asset-candidates')) return Response.json({ projectId: 'project-a', taskId: 'task-a', candidates: [] });
     if (target.endsWith('/external-dispatch/settings')) return Response.json({ core: { github: { status: 'connected', verified: true }, protectedMcp: { available: true }, executorClosedLoop: { verified: true } }, optional: { optional: true, defaultState: 'integration_unverified', connection: 'local-workbuddy', ready: true, verification: { apiOnline: 'passed', connector: 'passed', joint: 'passed' }, quota: { limit: 3 } } });
-    if (target.endsWith('/authorize') && init.method === 'POST') { bodies.push(JSON.parse(String(init.body))); return Response.json({ grant: { grantId: 'g-1' }, work: { workId: 'w-9' } }); }
-    return Response.json({});
+    return v2OptionsFetcher(bodies)(url, init);
   });
   const ui = h.mount(h.ExternalDispatchDrawer, {
     open: true, projectId: 'project-a', taskId: 'task-a', taskName: '任务', piece: '片段',
-    repositories: ['example-org/private-work'], enterprise: 'ent-1',
+    repositories: ['example-org/private-work'],
     onClose: () => {}, onChooseInternal: () => {}, onAuthorized: () => {},
   });
   try {
     await ui.settle();
-    const wbOption = findAll(ui.tree(), node => node.type === 'option' && text(node).includes('WorkBuddy')).at(-1);
-    assert.equal(wbOption?.props.disabled, false, 'joint-verified workbuddy is selectable');
-    assert.match(ui.text(), /已验证配置|已验证/, 'the real verification state is surfaced');
-    const modeSelect = findAll(ui.tree(), node => node.type === 'select' && node.props.id === 'ed-mode').at(-1)!;
-    assert.equal(modeSelect.props.value, 'github', 'pure GitHub stays the default');
-    modeSelect.props.onChange?.({ target: { value: 'workbuddy' } });
-    ui.render();
-    assert.match(ui.text(), /WorkBuddy.*3 次|3 次.*触发|额度/, 'the snapshot shows the extra WorkBuddy trigger quota');
-    const goalBox = findAll(ui.tree(), node => node.type === 'textarea').at(-1)!;
-    goalBox.props.onChange?.({ target: { value: '目标' } });
-    ui.render();
+    assert.ok(!/WorkBuddy/i.test(ui.text()), 'the drawer never offers the postponed WB intake');
+    assert.equal(findAll(ui.tree(), node => node.type === 'select' && node.props.id === 'ed-mode').length, 0, 'the mode select is removed');
+    fillSections(ui);
     click(ui.tree(), node => node.type === 'button' && text(node).includes('确认外派'));
     await ui.settle();
     assert.equal(bodies.length, 1);
     const grant = bodies[0] as Record<string, any>;
-    assert.equal(grant.mode, 'workbuddy', 'the chosen mode is posted for persistence');
-    assert.ok(grant.allowedExecutors.includes('workbuddy'), 'workbuddy mode names the optional executor');
-  } finally { ui.close(); }
-});
-
-test('R-U1 drawer: unverified WorkBuddy stays disabled and a forced change never leaves github mode', async t => {
-  const bodies: unknown[] = [];
-  const h = await harness(async (url: string, init: any) => {
-    const target = String(url);
-    if (target.endsWith('/asset-candidates')) return Response.json({ projectId: 'project-a', taskId: 'task-a', candidates: [] });
-    if (target.endsWith('/external-dispatch/settings')) return Response.json({ core: { github: { status: 'connected', verified: true }, protectedMcp: { available: true }, executorClosedLoop: { verified: false } }, optional: { optional: true, defaultState: 'integration_unverified', connection: 'local-workbuddy', ready: false, verification: { apiOnline: 'unverified', connector: 'unverified', joint: 'unverified' }, quota: { limit: 3 } } });
-    if (target.endsWith('/authorize') && init.method === 'POST') { bodies.push(JSON.parse(String(init.body))); return Response.json({ grant: { grantId: 'g-1' }, work: { workId: 'w-9' } }); }
-    return Response.json({});
-  });
-  const ui = h.mount(h.ExternalDispatchDrawer, {
-    open: true, projectId: 'project-a', taskId: 'task-a', taskName: '任务', piece: '片段',
-    repositories: ['example-org/private-work'], enterprise: 'ent-1',
-    onClose: () => {}, onChooseInternal: () => {}, onAuthorized: () => {},
-  });
-  try {
-    await ui.settle();
-    const wbOption = findAll(ui.tree(), node => node.type === 'option' && text(node).includes('WorkBuddy')).at(-1);
-    assert.equal(wbOption?.props.disabled, true, 'unverified workbuddy stays disabled from the real settings state');
-    const modeSelect = findAll(ui.tree(), node => node.type === 'select' && node.props.id === 'ed-mode').at(-1)!;
-    modeSelect.props.onChange?.({ target: { value: 'workbuddy' } });
-    ui.render();
-    const goalBox = findAll(ui.tree(), node => node.type === 'textarea').at(-1)!;
-    goalBox.props.onChange?.({ target: { value: '目标' } });
-    ui.render();
-    click(ui.tree(), node => node.type === 'button' && text(node).includes('确认外派'));
-    await ui.settle();
-    assert.equal(bodies.length, 1);
-    assert.equal((bodies[0] as Record<string, any>).mode, 'github', 'a disabled option can never be posted');
+    assert.equal(grant.mode, undefined, 'no intake mode rides the v2 grant');
+    assert.deepEqual(grant.allowedExecutors, ['90210'], 'the trusted binding account replaces generic-agent');
   } finally { ui.close(); }
 });
 

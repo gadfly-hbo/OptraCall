@@ -88,6 +88,7 @@ import { ServiceConnectionManager } from './service-connection-manager.ts';
 import { ExternalWorkStore } from './external-work-store.ts';
 import { createExternalResumeCoordinator, parseExternalResumeIdentity } from './external-resume.ts';
 import { ExternalDispatch, type ExternalGrantInput, type ExternalTaskProfile } from './external-dispatch.ts';
+import { createDisclosureCandidateReader } from './external-disclosures.ts';
 import { ExternalPublisher, type PublicationProbe } from './external-publish.ts';
 import { createExternalAgentPort } from './external-agent-port.ts';
 import { createExternalMcpBootstrap, createResumeTimerRegistry, type ExternalMcpHostConfig } from './external-mcp/bootstrap.ts';
@@ -223,7 +224,7 @@ function heartbeat(response: ServerResponse, intervalMs: number) {
   response.once('close', clear); response.once('finish', clear);
 }
 
-export function createHost(options: { cwd: string; uiPorts: number[]; transportVersion: string; connectionTimeoutMs?: number; dataRoot?: string; projectsRoot?: string; staticUiRoot?: string; webSearchFetch?: typeof fetch; instanceId?: string; heartbeatIntervalMs?: number; caseDecisionsEnabled?: boolean; caseRelationsEnabled?: boolean; experienceLearningEnabled?: boolean; sapMethodsEnabled?: boolean; memberPackEnabled?: boolean; goalDecompositionEnabled?: boolean; goalDecompositionPreCommitFault?: (goalId: string, operationId: string) => void; memberPackPublishHook?: import('./member-pack-host.ts').MemberPackHostOptions['publishAuthorityDependency']; resolveOperator?: (request: IncomingMessage) => import('./member-pack-host.ts').TrustedHostOperator; studioPython?: string; reviewAdmission?: ReviewAdmissionContract; externalMcp?: ExternalMcpHostConfig; externalInbox?: { transport?: InboxReadTransport; pollIntervalMs?: number }; externalPublicationProbe?: PublicationProbe; externalMaintenance?: { stagingCleanupIntervalMs?: number }; semanticGraph?: { bindingFor: (projectId: string, taskId: string) => SemanticGraphBinding | undefined; configuration?: { enabled: boolean; configurationSha256: string; assets: readonly { projectId: string; snapshotId: string }[] } } }) {
+export function createHost(options: { cwd: string; uiPorts: number[]; transportVersion: string; connectionTimeoutMs?: number; dataRoot?: string; projectsRoot?: string; staticUiRoot?: string; webSearchFetch?: typeof fetch; instanceId?: string; heartbeatIntervalMs?: number; caseDecisionsEnabled?: boolean; caseRelationsEnabled?: boolean; experienceLearningEnabled?: boolean; sapMethodsEnabled?: boolean; memberPackEnabled?: boolean; goalDecompositionEnabled?: boolean; goalDecompositionPreCommitFault?: (goalId: string, operationId: string) => void; memberPackPublishHook?: import('./member-pack-host.ts').MemberPackHostOptions['publishAuthorityDependency']; resolveOperator?: (request: IncomingMessage) => import('./member-pack-host.ts').TrustedHostOperator; studioPython?: string; reviewAdmission?: ReviewAdmissionContract; externalMcp?: ExternalMcpHostConfig; externalInbox?: { transport?: InboxReadTransport; pollIntervalMs?: number }; externalPublicationProbe?: PublicationProbe; externalMaintenance?: { stagingCleanupIntervalMs?: number }; externalCloudReceiverReady?: () => Promise<{ ready: boolean; reason?: string }> | { ready: boolean; reason?: string }; semanticGraph?: { bindingFor: (projectId: string, taskId: string) => SemanticGraphBinding | undefined; configuration?: { enabled: boolean; configurationSha256: string; assets: readonly { projectId: string; snapshotId: string }[] } } }) {
   const dataRoot = options.dataRoot ?? path.join(os.homedir(), '.optracall'), projectsRoot = options.projectsRoot ?? path.join(os.homedir(), 'OptraCallProjects');
   const configuration = new ConfigurationStore({ dataRoot }), projects = new ProjectStore({ dataRoot, projectsRoot }), cases = new CaseStore({ dataRoot, decisionsEnabled: options.caseDecisionsEnabled !== false, relationsEnabled: options.caseRelationsEnabled !== false });
   const serviceConnections = new ServiceConnectionManager({
@@ -2313,6 +2314,10 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     },
     hostContext: () => ({ assertCurrent: () => { if (closing) throw new RequestFault(409, 'host_closing'); } }),
   });
+  // v0.5 E03 (spec §5): the cloud receiver readiness seam. The honest product default is
+  // not-configured until the E12 receiver is really installed and proven; isolated engineering
+  // tests may inject a synthetic ready adapter, which never claims a real repository is ready.
+  const externalCloudReceiverReadiness = options.externalCloudReceiverReady ?? (() => ({ ready: false, reason: 'cloud_receiver_not_configured' }));
   const externalDispatch = new ExternalDispatch({
     store: externalWorkStore,
     profiles: (projectId, taskId) => externalProfileByTask.get(`${projectId}/${taskId}`)
@@ -2335,6 +2340,31 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     workbuddy: externalWorkbuddy,
     // R-U1: the authorize-time mode gate reads the same real joint-verification state the settings view shows.
     workbuddyReady: async () => (await externalWorkbuddy.settingsView()).ready,
+    // v0.5 E03: v2 authorize seams — cloud receiver readiness, the task's trusted GitHub binding
+    // and the original enterprise directory (name back-fill + original associateProject entry).
+    cloudReceiverReady: externalCloudReceiverReadiness,
+    trustedGithubBinding: async (projectId, taskId) => {
+      const { task } = await pair(projectId, taskId);
+      const binding = task.serviceConnections?.github;
+      if (!binding) return undefined;
+      return { connectionId: binding.connectionId, accountId: binding.accountId, accountLabel: binding.accountLabel, repositories: [...(binding.repositories ?? [])] };
+    },
+    enterpriseDirectory: {
+      get: id => { try { const record = studio.enterpriseScopes.get(id); return { id: record.id, name: record.name }; } catch { return undefined; } },
+      enterpriseIdForProject: projectId => studio.enterpriseScopes.enterpriseIdForProject(projectId),
+      associateProject: (projectId, enterpriseId) => studio.enterpriseScopes.associateProject(projectId, enterpriseId),
+    },
+  });
+  // v0.5 E03 (authorization-publish-design §2): Host-only disclosure candidate reader — the exact
+  // outward texts for the authorization drawer, read through the original semantic/studio ports and
+  // intersected with the same qualification seam authorize applies. Never the claim-bound MCP reader.
+  const disclosureCandidateReader = createDisclosureCandidateReader({
+    semantic: semanticContext,
+    studioPort: (projectId: string, taskId: string) => studio.port(projectId, taskId, { analysisOnly: true }),
+    enterpriseCatalog: { catalog: (enterpriseId: string, consumingProjectId?: string) => studio.enterpriseCatalog.catalog(enterpriseId, consumingProjectId) },
+    enterpriseScopes: studio.enterpriseScopes,
+    qualify: (projectId, refs) => externalDispatch.qualifiedRefs(projectId, refs),
+    isClosing: () => closing,
   });
   // R-U1 (spec §3/§10, AB03/AB16): after the authorization lands, the Host gives the ORIGINAL
   // Task Agent one new turn carrying only the ledger facts (startProjectMessage with
@@ -4093,7 +4123,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
             }
             throw new RequestFault(404, 'not_found');
           }
-          const externalDispatchRoute = /^external-dispatch(?:\/(authorize|choose-internal|pause-resume|resume-resume|deliveries|assets|asset-candidates|works\/([a-f0-9-]{36})\/(cancel|publish|reconcile)))?$/.exec(operation ?? '');
+          const externalDispatchRoute = /^external-dispatch(?:\/(authorize|choose-internal|pause-resume|resume-resume|deliveries|assets|asset-candidates|dispatch-options|disclosure-candidates|works\/([a-f0-9-]{36})\/(cancel|publish|reconcile)))?$/.exec(operation ?? '');
           if (externalDispatchRoute) {
             const dispatchOwner = await pair(projectId, taskId, request.method !== 'GET');
             const summaryRoute = `/api/projects/${projectId}/tasks/${taskId}/external-dispatch`;
@@ -4121,6 +4151,29 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
               json(response, 200, { projectId, taskId, candidates });
               return;
             }
+            // v0.5 E03 (spec §5, AB06): the authorization drawer's trusted inputs — the task's real
+            // GitHub binding (never a self-declared identity), the original enterprise directory as
+            // names (no UUID typing) and the honest cloud-receiver readiness. Read-only.
+            if (request.method === 'GET' && externalDispatchRoute[1] === 'dispatch-options') {
+              const binding = dispatchOwner.task.serviceConnections?.github;
+              const enterprises = studio.enterpriseScopes.list().enterprises.map(record => ({ id: record.id, name: record.name }));
+              const associatedEnterpriseId = studio.enterpriseScopes.enterpriseIdForProject(projectId) ?? null;
+              json(response, 200, {
+                projectId, taskId,
+                github: binding ? { connectionId: binding.connectionId, accountId: binding.accountId, accountLabel: binding.accountLabel, repositories: [...(binding.repositories ?? [])] } : null,
+                enterprises,
+                associatedEnterpriseId,
+                cloudReceiver: await externalCloudReceiverReadiness(),
+              });
+              return;
+            }
+            // v0.5 E03 (authorization-publish-design §2): exact outward-text disclosure candidates,
+            // read through the original ports and the same qualification seam authorize applies.
+            // Failures/withdrawals stay locatable; a truly empty catalog is reported as empty.
+            if (request.method === 'GET' && externalDispatchRoute[1] === 'disclosure-candidates') {
+              json(response, 200, { projectId, taskId, ...(await disclosureCandidateReader.candidates(projectId, taskId)) });
+              return;
+            }
             // S6b additive read-only views: delivery details and the asset allowlist/references.
             if (request.method === 'GET' && (externalDispatchRoute[1] === 'deliveries' || externalDispatchRoute[1] === 'assets')) {
               const works = await externalWorkStore.listWorks({ projectId, taskId });
@@ -4131,6 +4184,13 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                   ? {
                       grantId: grant.grantId, grantVersion: grant.grantVersion, goal: grant.goal, scope: grant.scope, enterprise: grant.enterprise,
                       allowedExecutors: grant.allowedExecutors, repository: grant.repository, validFrom: grant.validFrom, validUntil: grant.validUntil, assetRefs: grant.assetRefs,
+                      // v0.5 E03: the read-only snapshot shows the complete frozen authorization —
+                      // forbidden/criteria context, policy, autoResume and the exact v2 disclosures.
+                      forbidden: grant.forbidden, resourcePolicy: grant.resourcePolicy, autoResumeAllowed: grant.autoResumeAllowed,
+                      ...(grant.protocol === undefined ? {} : {
+                        protocol: grant.protocol, enterpriseId: grant.enterpriseId, connection: grant.connection,
+                        allowedGitHubAccounts: grant.allowedGitHubAccounts, disclosures: grant.disclosures,
+                      }),
                     }
                   : null;
                 if (externalDispatchRoute[1] === 'deliveries') {

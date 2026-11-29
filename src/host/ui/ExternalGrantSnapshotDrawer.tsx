@@ -106,7 +106,30 @@ export function ExternalGrantSnapshotDrawer({ open, projectId, taskId, taskName,
         {error && <p className="ed-notice" data-tone="error" role="alert">{error}</p>}
         {actionError && <p className="ed-notice" data-tone="error" role="alert">{actionError}</p>}
         {!loading && !error && !grant && <p className="ed-notice" data-tone="error" role="alert">授权快照暂不可读取；台账保留原记录，本页不代其宣称内容。</p>}
-        {!loading && grant && entry && <section className="ed-auth-preview" aria-label="授权快照">
+        {!loading && grant && entry && grant.protocol === 'optracall-work/v2' && <section className="ed-auth-preview" aria-label="授权快照">
+          <h3>已确认的确切授权 · optracall-work/v2</h3>
+          <dl>
+            <div><dt>原任务</dt><dd>{taskName} · {entry.summary}</dd></div>
+            <div><dt>目标</dt><dd>{grant.goal}</dd></div>
+            <div><dt>工作片段</dt><dd>{grant.scope}</dd></div>
+            <div><dt>禁做事项</dt><dd>{grant.forbidden || '（无）'}</dd></div>
+            <div><dt>验收标准</dt><dd>{entry.deliveryCriteria}</dd></div>
+            <div><dt>企业</dt><dd>{grant.enterprise}{grant.enterpriseId ? <small className="ed-muted"> · 服务器 ID 绑定 {grant.enterpriseId.slice(0, 8)}…</small> : null}</dd></div>
+            <div><dt>渠道</dt><dd>GitHub Issue{issueId ? ` · Issue #${issueId}` : ''}</dd></div>
+            <div><dt>仓库</dt><dd>{grant.repository.stableId} · {grant.repository.visibility}</dd></div>
+            <div><dt>连接/账户</dt><dd>{grant.connection ? `连接 ${grant.connection.stableId.slice(0, 8)}… · 账户 ${grant.connection.accountId}` : '（旧记录无连接身份）'}</dd></div>
+            <div><dt>允许 GitHub 账户</dt><dd>{(grant.allowedGitHubAccounts ?? []).join(' · ') || '（无）'}</dd></div>
+            <div><dt>期限</dt><dd>{deadline}</dd></div>
+            <div><dt>资源与费用</dt><dd data-testid="resource-policy-summary">{grant.resourcePolicy ? `${grant.resourcePolicy.maxWorks} 个工作片段 / ${grant.resourcePolicy.windowHours} 小时窗口` : '1 个工作片段；上限 24h'}；费用未知，不等于免费。较低已批准策略优先。</dd></div>
+            <div><dt>自动核验</dt><dd>{grant.autoResumeAllowed ? '拉取新交付后允许原任务自动核验' : '不自动核验（自动核验：否，已关闭）；交付保留待手动处理'}</dd></div>
+          </dl>
+          <h3>确切外发披露（{(grant.disclosures ?? []).length} 条）</h3>
+          {(grant.disclosures ?? []).length ? (grant.disclosures ?? []).map((disclosure, index) => <div className="ed-disclosure-preview" key={index}>
+            <strong>{disclosure.source.authority}/{disclosure.source.id}@{disclosure.source.version} · sha256 {disclosure.sha256.slice(0, 8)}</strong>
+            <pre className="ed-disclosure-pre">{disclosure.text}</pre>
+          </div>) : <p className="ed-muted">零摘录：本次授权不含任何外发正文。</p>}
+        </section>}
+        {!loading && grant && entry && grant.protocol !== 'optracall-work/v2' && <section className="ed-auth-preview" aria-label="授权快照">
           <h3>已确认的确切授权</h3>
           <dl>
             <div><dt>原任务</dt><dd>{taskName} · {entry.summary}</dd></div>
@@ -122,7 +145,9 @@ export function ExternalGrantSnapshotDrawer({ open, projectId, taskId, taskName,
             <div><dt>动作</dt><dd>{entry.deliveryCriteria}；不改生产、不扩大范围、不发布正式资产。</dd></div>
           </dl>
         </section>}
-        <div className="ed-callout section-space">资产留在实际 OptraCall 运行实例，执行者必须通过受保护入口、在本任务与有效期限内读取所选准确版本。增权或扩额须另行确认，本快照只回看不变更。</div>
+        {grant?.protocol === 'optracall-work/v2'
+          ? <div className="ed-callout section-space">以上披露正文是本次授权确切允许发到 GitHub 的内容；已外发内容不可凭撤销追回。本地可读不代表允许外发，本快照只读回看，不变更授权。</div>
+          : <div className="ed-callout section-space">资产留在实际 OptraCall 运行实例，执行者必须通过受保护入口、在本任务与有效期限内读取所选准确版本。增权或扩额须另行确认，本快照只回看不变更。</div>}
       </div>
       <footer className="ed-drawer-foot">
         {entry && !revoked && (confirmRevoke

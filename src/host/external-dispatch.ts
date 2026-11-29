@@ -1,11 +1,11 @@
 import { randomUUID, createHash } from 'node:crypto';
 import {
   DEFAULT_EXTERNAL_RESOURCE_POLICY, ExternalWorkError,
-  externalAssetRefText, externalDate, externalText, parseExternalAssetRef,
+  externalAssetRefText, externalDate, externalHash, externalText, parseExternalAssetRef,
 } from './external-work-types.ts';
 import type {
-  ExternalAssetRef, ExternalRepositoryRef, ExternalResourcePolicy, ExternalTaskSummary,
-  ExternalWork, ExternalWorkSummaryEntry, InternalChoice, WorkGrant,
+  ExternalAssetRef, ExternalConnectionRef, ExternalDisclosure, ExternalRepositoryRef, ExternalResourcePolicy,
+  ExternalTaskSummary, ExternalWork, ExternalWorkSummaryEntry, InternalChoice, WorkGrant,
 } from './external-work-types.ts';
 import type { ExternalStopRequestRecord, ExternalStopRequestStatus, ExecutorAttempt, ExternalWorkStore } from './external-work-store.ts';
 import type { ExternalPublisher, PublishAction, PublishResult } from './external-publish.ts';
@@ -24,6 +24,21 @@ export type ExternalTaskProfile = { externalDispatchAllowed: boolean; reason?: s
 export type ExternalProfileLookup = (projectId: string, taskId: string) => ExternalTaskProfile | undefined;
 /** Injected original-qualification seam: returns the qualified exact asset ref keys for this project. */
 export type ExternalAssetQualification = (projectId: string, refs: ExternalAssetRef[]) => Promise<Set<string>> | Set<string>;
+
+/**
+ * v0.5 E03 (spec §5): the cloud receiver readiness seam. A v2 authorize must pass
+ * through it; the honest default (no seam) is not-configured, which blocks new
+ * external dispatch while the internal path and the local MCP stay open.
+ */
+export type CloudReceiverReadiness = { ready: boolean; reason?: string };
+/** The task's trusted GitHub binding, projected from `dispatchOwner.task.serviceConnections.github`; never a self-declared identity. */
+export type ExternalTrustedGithubBinding = { connectionId: string; accountId: string; accountLabel?: string; repositories: readonly string[] };
+/** Original enterprise directory seam (EnterpriseScopeStore): the name is back-filled by the Host, association goes through the original entry. */
+export type ExternalEnterpriseDirectory = {
+  get(enterpriseId: string): { id: string; name: string } | undefined;
+  enterpriseIdForProject(projectId: string): string | undefined;
+  associateProject(projectId: string, enterpriseId: string): unknown;
+};
 
 export type ExternalGrantInput = {
   goal: string;
@@ -44,6 +59,16 @@ export type ExternalGrantInput = {
   sourceConvention?: string;
   /** R-U1 (spec §3/AB02/AB03): the optional intake mode. 'workbuddy' only for a joint-verified configuration; the default stays pure GitHub. */
   mode?: 'github' | 'workbuddy';
+  /** v0.5 E03: new UI work is always 'optracall-work/v2'; absent protocol keeps legacy work readable. */
+  protocol?: 'optracall-work/v2';
+  /** v2: the client submits only the enterpriseId; the display name is back-filled by the Host directory. */
+  enterpriseId?: string;
+  /** v2: must match the task's trusted GitHub binding (connectionId + accountId). */
+  connection?: ExternalConnectionRef;
+  /** v2: stable GitHub account IDs from the trusted binding; identical to allowedExecutors. */
+  allowedGitHubAccounts?: string[];
+  /** v2: the exact texts allowed to leave for GitHub, with source refs and UTF-8 sha256; empty is valid. */
+  disclosures?: ExternalDisclosure[];
 };
 
 type NormalizedGrant = {
@@ -59,6 +84,12 @@ type NormalizedGrant = {
   autoResumeAllowed: boolean;
   sourceCaseRef?: { caseId: string; issueId: string };
   sourceConvention?: string;
+  /** v0.5 E03: present exactly when the input declared protocol 'optracall-work/v2'. */
+  protocol?: 'optracall-work/v2';
+  enterpriseId?: string;
+  connection?: ExternalConnectionRef;
+  allowedGitHubAccounts?: string[];
+  disclosures?: ExternalDisclosure[];
 };
 
 const HOUR_MS = 3_600_000;
@@ -79,8 +110,11 @@ export class ExternalDispatch {
   readonly #requestExternalStop?: (input: { workId: string; reason: string }) => Promise<{ outcome: 'confirmed' | 'unknown' | 'failed' | 'unsupported'; detail?: string }>;
   readonly #workbuddy?: WorkBuddyTriggerPort;
   readonly #workbuddyReady?: () => Promise<boolean>;
+  readonly #cloudReceiverReady?: () => Promise<CloudReceiverReadiness> | CloudReceiverReadiness;
+  readonly #trustedGithubBinding?: (projectId: string, taskId: string) => Promise<ExternalTrustedGithubBinding | undefined>;
+  readonly #enterpriseDirectory?: ExternalEnterpriseDirectory;
   readonly #now: () => number;
-  constructor(options: { store: ExternalWorkStore; profiles: ExternalProfileLookup; qualifyAssets: ExternalAssetQualification; now?: () => number; publisher?: ExternalPublisher; requestExternalStop?: (input: { workId: string; reason: string }) => Promise<{ outcome: 'confirmed' | 'unknown' | 'failed' | 'unsupported'; detail?: string }>; workbuddy?: WorkBuddyTriggerPort; workbuddyReady?: () => Promise<boolean> }) {
+  constructor(options: { store: ExternalWorkStore; profiles: ExternalProfileLookup; qualifyAssets: ExternalAssetQualification; now?: () => number; publisher?: ExternalPublisher; requestExternalStop?: (input: { workId: string; reason: string }) => Promise<{ outcome: 'confirmed' | 'unknown' | 'failed' | 'unsupported'; detail?: string }>; workbuddy?: WorkBuddyTriggerPort; workbuddyReady?: () => Promise<boolean>; cloudReceiverReady?: () => Promise<CloudReceiverReadiness> | CloudReceiverReadiness; trustedGithubBinding?: (projectId: string, taskId: string) => Promise<ExternalTrustedGithubBinding | undefined>; enterpriseDirectory?: ExternalEnterpriseDirectory }) {
     this.#store = options.store;
     this.#profiles = options.profiles;
     this.#qualifyAssets = options.qualifyAssets;
@@ -88,6 +122,9 @@ export class ExternalDispatch {
     this.#requestExternalStop = options.requestExternalStop;
     this.#workbuddy = options.workbuddy;
     this.#workbuddyReady = options.workbuddyReady;
+    this.#cloudReceiverReady = options.cloudReceiverReady;
+    this.#trustedGithubBinding = options.trustedGithubBinding;
+    this.#enterpriseDirectory = options.enterpriseDirectory;
     this.#now = options.now ?? (() => Date.now());
   }
 
@@ -103,6 +140,9 @@ export class ExternalDispatch {
   #normalizeGrantInput(input: ExternalGrantInput): NormalizedGrant {
     const fail = (code: string, status = 400): never => { throw new ExternalWorkError(code, status); };
     if (typeof input !== 'object' || input === null) fail('external_grant_invalid');
+    // v0.5 E03: the protocol switch is validated first so every v2-only rule below has a single gate.
+    const isV2 = (input as { protocol?: unknown }).protocol !== undefined;
+    if (isV2 && input.protocol !== 'optracall-work/v2') fail('external_grant_invalid');
     const text = (value: unknown, max: number, code = 'external_grant_invalid'): string => { try { return externalText(value, max); } catch { return fail(code); } };
     const allowedExecutors = Array.isArray(input.allowedExecutors) ? input.allowedExecutors.map(item => text(item, 200)) : fail('external_grant_invalid');
     if (!allowedExecutors.length || allowedExecutors.length > 50 || new Set(allowedExecutors).size !== allowedExecutors.length) fail('external_grant_invalid');
@@ -115,7 +155,8 @@ export class ExternalDispatch {
     if (assetRefs.length > 50) fail('external_grant_invalid');
     const inputs = input.inputs === undefined ? [] : Array.isArray(input.inputs) ? input.inputs.map(assetRef) : fail('external_grant_invalid');
     if (inputs.length > 50) fail('external_grant_invalid');
-    const enterprise = text(input.enterprise, 200, 'external_enterprise_required');
+    // v2 clients submit only the enterpriseId; the display name is back-filled by the Host directory in authorize.
+    const enterprise = isV2 ? '' : text(input.enterprise, 200, 'external_enterprise_required');
     let validUntil = '';
     try { validUntil = externalDate(input.validUntil); } catch { fail('external_grant_invalid'); }
     if (Date.parse(validUntil) <= this.#now()) fail('external_grant_expired');
@@ -151,6 +192,39 @@ export class ExternalDispatch {
     if (mode === 'workbuddy') {
       if (!normalized.allowedExecutors.includes('workbuddy')) normalized.allowedExecutors.push('workbuddy');
       if (normalized.targetExecutor === undefined) normalized.targetExecutor = 'workbuddy';
+    }
+    // v0.5 E03 (spec §5, AB06/AB07): the v2 grant contract. The synchronous field rules live
+    // here; the trusted-identity/enterprise/readiness checks that need Host seams run in authorize.
+    if (isV2) {
+      if (mode !== 'github') fail('external_grant_invalid'); // v2 never rides the WorkBuddy intake
+      if (normalized.assetRefs.length || normalized.inputs.length) fail('external_grant_invalid'); // no remote asset-read qualification in v2
+      if (!normalized.forbidden) fail('external_grant_invalid'); // an explicit forbidden list is part of the v2 contract
+      normalized.protocol = 'optracall-work/v2';
+      normalized.enterpriseId = text(input.enterpriseId, 100);
+      const connection = input.connection;
+      normalized.connection = typeof connection === 'object' && connection !== null
+        ? { stableId: text(connection.stableId, 300), accountId: text(connection.accountId, 100) }
+        : fail('external_grant_invalid');
+      const accounts = Array.isArray(input.allowedGitHubAccounts) ? input.allowedGitHubAccounts.map(item => text(item, 100)) : fail('external_grant_invalid');
+      if (!accounts.length || accounts.length > 50 || new Set(accounts).size !== accounts.length) fail('external_grant_invalid');
+      // executors and GitHub accounts must be identical, in the same order (the store re-checks byte equality)
+      if (JSON.stringify(normalized.allowedExecutors) !== JSON.stringify(accounts)) fail('external_grant_invalid');
+      normalized.allowedGitHubAccounts = accounts;
+      const disclosures = Array.isArray(input.disclosures) ? input.disclosures : fail('external_grant_invalid');
+      if (disclosures.length > 50) fail('external_grant_invalid');
+      normalized.disclosures = disclosures.map((item): ExternalDisclosure => {
+        if (typeof item !== 'object' || item === null) fail('external_grant_invalid');
+        const source = assetRef(item.source);
+        const body = item.text;
+        if (typeof body !== 'string' || !body.length || body !== body.trim() || body.includes('\u0000') || Buffer.byteLength(body, 'utf8') > 64 * 1024) fail('external_disclosure_invalid');
+        let hash = '';
+        try { hash = externalHash(item.sha256); } catch { fail('external_disclosure_invalid'); }
+        // the Host always recomputes the UTF-8 hash of the exact text; a mismatch is a hard refusal
+        if (createHash('sha256').update(body, 'utf8').digest('hex') !== hash) fail('external_disclosure_hash_mismatch');
+        return { source, text: body, sha256: hash, ...(item.mediaType === undefined ? {} : { mediaType: text(item.mediaType, 100) }) };
+      });
+    } else if (input.enterpriseId !== undefined || input.connection !== undefined || input.allowedGitHubAccounts !== undefined || input.disclosures !== undefined) {
+      fail('external_grant_invalid'); // v2 extension fields without the protocol are a corrupt request
     }
     if (input.sourceCaseRef !== undefined) {
       const source = input.sourceCaseRef;
@@ -211,12 +285,46 @@ export class ExternalDispatch {
     // R-U1 (spec §3/§4, AB03): the optional WorkBuddy intake mode is only acceptable for the
     // concrete configuration whose real joint verification passed. Unverified, offline or
     // absent adapters keep their 403 and record nothing; the GitHub default is untouched.
-    if (grantInput && typeof grantInput === 'object' && grantInput.mode === 'workbuddy') {
+    if (grantInput && typeof grantInput === 'object' && grantInput.mode === 'workbuddy' && grantInput.protocol === undefined) {
       const ready = this.#workbuddyReady ? await this.#workbuddyReady() : false;
       if (ready !== true) throw new ExternalWorkError('external_workbuddy_not_ready', 403);
     }
+    // v0.5 E03 (spec §5): a v2 authorize must pass the injectable cloud-receiver readiness seam.
+    // The honest default (no adapter) is cloud_receiver_not_configured: new external dispatch is
+    // blocked, while the internal path, the legacy works and the local MCP stay open.
+    if (grantInput && typeof grantInput === 'object' && grantInput.protocol !== undefined) {
+      const readiness = this.#cloudReceiverReady ? await this.#cloudReceiverReady() : { ready: false, reason: 'cloud_receiver_not_configured' };
+      if (!readiness || readiness.ready !== true) throw new ExternalWorkError('external_cloud_receiver_not_ready', 409);
+    }
     const normalized = this.#normalizeGrantInput(grantInput);
-    const combined = [...normalized.assetRefs, ...normalized.inputs];
+    // v0.5 E03: the trusted-identity checks run against Host seams only — the enterprise name comes
+    // from the original directory (association through the original entry, a different existing
+    // association is refused), and connection/account/repository must match the task's verified
+    // GitHub binding. generic-agent labels or self-declared names never qualify.
+    if (normalized.protocol === 'optracall-work/v2') {
+      if (!this.#enterpriseDirectory) throw new ExternalWorkError('external_enterprise_directory_unavailable', 503);
+      const enterprise = this.#enterpriseDirectory.get(normalized.enterpriseId!);
+      if (!enterprise) throw new ExternalWorkError('external_enterprise_not_found', 400);
+      // a different existing association is refused (never a silent switch); an unassociated
+      // project goes through the original associateProject entry.
+      const associated = this.#enterpriseDirectory.enterpriseIdForProject(owner.projectId);
+      if (associated !== undefined && associated !== normalized.enterpriseId) throw new ExternalWorkError('external_enterprise_mismatch', 409);
+      if (associated === undefined) {
+        try { await this.#enterpriseDirectory.associateProject(owner.projectId, normalized.enterpriseId!); }
+        catch { throw new ExternalWorkError('external_enterprise_mismatch', 409); }
+      }
+      normalized.enterprise = enterprise.name;
+      if (!this.#trustedGithubBinding) throw new ExternalWorkError('external_connection_unavailable', 409);
+      const binding = await this.#trustedGithubBinding(owner.projectId, owner.taskId);
+      if (!binding) throw new ExternalWorkError('external_connection_unavailable', 409);
+      if (normalized.connection!.stableId !== binding.connectionId || normalized.connection!.accountId !== binding.accountId) throw new ExternalWorkError('external_connection_mismatch', 409);
+      const boundRepositories = new Set(binding.repositories.map(repository => repository.toLowerCase()));
+      if (!boundRepositories.has(normalized.repository.stableId.toLowerCase())) throw new ExternalWorkError('external_repository_not_allowed', 403);
+      for (const account of normalized.allowedGitHubAccounts!) {
+        if (account !== binding.accountId) throw new ExternalWorkError('external_account_not_trusted', 403);
+      }
+    }
+    const combined = [...normalized.assetRefs, ...normalized.inputs, ...(normalized.disclosures?.map(disclosure => disclosure.source) ?? [])];
     if (combined.length) {
       const qualified = await this.#qualifyAssets(owner.projectId, combined);
       for (const ref of combined) {
@@ -279,6 +387,15 @@ export class ExternalDispatch {
     };
     if (normalized.sourceCaseRef !== undefined) grant.sourceCaseRef = normalized.sourceCaseRef;
     if (normalized.sourceConvention !== undefined) grant.sourceConvention = normalized.sourceConvention;
+    // v0.5 E03: the v2 extension fields are persisted with the grant; the store's strict
+    // schema:2 validator re-checks the full contract (hash recomputation included).
+    if (normalized.protocol === 'optracall-work/v2') {
+      grant.protocol = 'optracall-work/v2';
+      grant.enterpriseId = normalized.enterpriseId!;
+      grant.connection = normalized.connection!;
+      grant.allowedGitHubAccounts = normalized.allowedGitHubAccounts!;
+      grant.disclosures = normalized.disclosures!;
+    }
     const work: ExternalWork = {
       workId: randomUUID(),
       projectId: owner.projectId,

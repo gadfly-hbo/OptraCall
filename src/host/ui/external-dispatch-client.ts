@@ -1,4 +1,4 @@
-import type { ExternalWork, WorkGrant, PublicationAttempt, ExternalTaskSummary, InternalChoice, ExternalAssetRef, ExternalDeliveryRef, ExternalWorkSummaryEntry, ExternalWorkStatus, ExternalPublicationAction, ExternalPublicationStatus, ReviewDecision, ClaimStatus } from '../external-work-types.ts';
+import type { ExternalWork, WorkGrant, PublicationAttempt, ExternalTaskSummary, InternalChoice, ExternalAssetRef, ExternalConnectionRef, ExternalDisclosure, ExternalDeliveryRef, ExternalWorkSummaryEntry, ExternalWorkStatus, ExternalPublicationAction, ExternalPublicationStatus, ExternalResourcePolicy, ReviewDecision, ClaimStatus } from '../external-work-types.ts';
 import type { ExternalStopRequestRecord, ResumePauseRecord } from '../external-work-store.ts';
 
 /** S6a browser client for the owner-bound external dispatch routes (same pattern as service-connections-client). */
@@ -10,7 +10,8 @@ export type ExternalDispatchGrantInput = {
   allowedExecutors: string[];
   repository: { stableId: string; visibility: 'private' | 'public' };
   assetRefs: ExternalAssetRef[];
-  enterprise: string;
+  /** Legacy grants only; a v2 grant carries no remote asset-read refs. */
+  enterprise?: string;
   validUntil: string;
   summary: string;
   deliveryCriteria: string;
@@ -20,6 +21,16 @@ export type ExternalDispatchGrantInput = {
   sourceCaseRef?: { caseId: string; issueId: string };
   /** R-U1: intake mode persisted on the grant; 'workbuddy' only for a joint-verified configuration. */
   mode?: 'github' | 'workbuddy';
+  /** v0.5 E03: the new UI only sends optracall-work/v2 grants. */
+  protocol?: 'optracall-work/v2';
+  /** v2: only the enterpriseId is submitted; the Host back-fills the display name. */
+  enterpriseId?: string;
+  /** v2: must match the task's trusted GitHub binding. */
+  connection?: ExternalConnectionRef;
+  /** v2: stable GitHub account IDs from the trusted binding; identical to allowedExecutors. */
+  allowedGitHubAccounts?: string[];
+  /** v2: the exact texts allowed to leave for GitHub; zero excerpts is valid. */
+  disclosures?: ExternalDisclosure[];
 };
 export type ExternalDispatchView = { summary: ExternalTaskSummary; pause: ResumePauseRecord | null };
 export type ExternalAuthorizeResult = { grant: WorkGrant; work: ExternalWork };
@@ -50,6 +61,16 @@ const errorMessages: Record<string, string> = {
   external_workbuddy_unconfigured: 'WorkBuddy 适配未装配；纯 GitHub 路径不受影响。',
   external_workbuddy_not_ready: 'WorkBuddy 联合验证未通过，保持禁用。',
   external_dispatch_owner_mismatch: '返回的外派台账属于其他任务或项目；已拒绝显示。请刷新核对归属。',
+  external_cloud_receiver_not_ready: '云端接单器未就绪（尚未完成一次性接入），本次未创建新外派；内部完成与本地资产读取不受影响。',
+  external_enterprise_not_found: '所选企业不存在；请刷新后重新选择。',
+  external_enterprise_mismatch: '项目已关联其他企业；不能静默切换企业范围，请先在原企业入口核对。',
+  external_enterprise_directory_unavailable: '企业目录暂不可用；本次未产生任何外派记录。',
+  external_connection_mismatch: 'GitHub 连接身份已变化或与所选连接不匹配；请刷新任务账号连接后重试。',
+  external_connection_unavailable: '本任务还没有可信的 GitHub 协作绑定；请先在任务账号连接开启 GitHub 协作。',
+  external_repository_not_allowed: '所选仓库不在当前可信连接的授权范围内。',
+  external_account_not_trusted: '允许的 GitHub 账户必须来自当前可信连接；不接受 generic-agent 或自报名称。',
+  external_disclosure_hash_mismatch: '披露摘录的正文与 hash 不一致；请重新读取候选后再确认。',
+  external_disclosure_invalid: '披露摘录内容不合法（为空、超过 64KiB 或含控制字符）。',
 };
 export class ExternalDispatchRequestError extends Error {
   readonly code: string;
@@ -126,6 +147,31 @@ export async function readExternalAssetCandidates(projectId: string, taskId: str
   return value;
 }
 
+/** v0.5 E03: trusted drawer inputs — the task's real GitHub binding, the enterprise directory as names, and the honest cloud-receiver state. */
+export type ExternalDispatchOptions = {
+  projectId: string;
+  taskId: string;
+  github: { connectionId: string; accountId: string; accountLabel?: string; repositories: string[] } | null;
+  enterprises: { id: string; name: string }[];
+  associatedEnterpriseId: string | null;
+  cloudReceiver: { ready: boolean; reason?: string };
+};
+export async function readExternalDispatchOptions(projectId: string, taskId: string, signal?: AbortSignal): Promise<ExternalDispatchOptions> {
+  const value = await request<ExternalDispatchOptions>(`${owner(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`)}/dispatch-options`, 'GET', undefined, signal);
+  if (!value || value.projectId !== projectId || value.taskId !== taskId || !Array.isArray(value.enterprises)) throw new ExternalDispatchRequestError('external_dispatch_owner_mismatch', 409);
+  return value;
+}
+
+/** v0.5 E03: exact outward-text disclosure candidates with real source/limitations; faults stay locatable, an empty catalog is honest. */
+export type ExternalDisclosureCandidate = { ref: ExternalAssetRef; title: string; text: string; sha256: string; source: string; limitations: string[]; truncated: boolean };
+export type ExternalDisclosureCandidateFault = { ref: ExternalAssetRef | null; code: string; detail: string };
+export type ExternalDisclosureCandidatesView = { projectId: string; taskId: string; candidates: ExternalDisclosureCandidate[]; faults: ExternalDisclosureCandidateFault[]; catalog: 'ok' | 'empty' | 'unavailable' | 'no-enterprise' };
+export async function readExternalDisclosureCandidates(projectId: string, taskId: string, signal?: AbortSignal): Promise<ExternalDisclosureCandidatesView> {
+  const value = await request<ExternalDisclosureCandidatesView>(`${owner(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`)}/disclosure-candidates`, 'GET', undefined, signal);
+  if (!value || value.projectId !== projectId || value.taskId !== taskId || !Array.isArray(value.candidates) || !Array.isArray(value.faults)) throw new ExternalDispatchRequestError('external_dispatch_owner_mismatch', 409);
+  return value;
+}
+
 /** S6b read-only delivery view: per-work ledger facts (publications/claim/grant/deliveries/reviews), never a merged success flag. */
 export type ExternalDeliveryGrantView = {
   grantId: string;
@@ -138,6 +184,15 @@ export type ExternalDeliveryGrantView = {
   validFrom: string;
   validUntil: string;
   assetRefs: ExternalAssetRef[];
+  /** v0.5 E03: the complete frozen authorization for the read-only snapshot. */
+  forbidden?: string;
+  resourcePolicy?: ExternalResourcePolicy;
+  autoResumeAllowed?: boolean;
+  protocol?: 'optracall-work/v2';
+  enterpriseId?: string;
+  connection?: ExternalConnectionRef;
+  allowedGitHubAccounts?: string[];
+  disclosures?: ExternalDisclosure[];
 };
 export type ExternalDeliveryWorkEntry = {
   workId: string;
