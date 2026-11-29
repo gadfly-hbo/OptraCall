@@ -1,0 +1,94 @@
+{
+  "internal": [
+    {
+      "type": "requirement",
+      "draft": "明确四店资料核查需求原有草稿，不应被外派覆盖",
+      "mutations": [
+        {
+          "url": "http://127.0.0.1:4185/api/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/49d37168-5bb6-47cb-8c3a-5a9371e72f6e/external-dispatch/choose-internal",
+          "method": "POST",
+          "body": "{}"
+        }
+      ]
+    },
+    {
+      "type": "plan",
+      "draft": "字段治理计划原有草稿，不应被外派覆盖",
+      "mutations": [
+        {
+          "url": "http://127.0.0.1:4185/api/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/ec7253b5-4d1c-4348-adc3-b8d8793e69bc/external-dispatch/choose-internal",
+          "method": "POST",
+          "body": "{}"
+        }
+      ]
+    },
+    {
+      "type": "decision",
+      "draft": "资料治理方案取舍原有草稿，不应被外派覆盖",
+      "mutations": [
+        {
+          "url": "http://127.0.0.1:4185/api/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/d59e3daa-325f-4a0d-8ee6-c20013eb7b86/external-dispatch/choose-internal",
+          "method": "POST",
+          "body": "{}"
+        }
+      ]
+    },
+    {
+      "type": "do",
+      "draft": "核查执行记录原有草稿，不应被外派覆盖",
+      "mutations": [
+        {
+          "url": "http://127.0.0.1:4185/api/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/79babb2d-b432-4f7f-9524-f9325c94cdf2/external-dispatch/choose-internal",
+          "method": "POST",
+          "body": "{}"
+        }
+      ]
+    },
+    {
+      "type": "teach",
+      "draft": "试行反馈复盘原有草稿，不应被外派覆盖",
+      "mutations": [
+        {
+          "url": "http://127.0.0.1:4185/api/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/200658bc-faf1-44c1-ac38-e9d577cd75ad/external-dispatch/choose-internal",
+          "method": "POST",
+          "body": "{}"
+        }
+      ]
+    }
+  ],
+  "authorizeMutations": [],
+  "workText": "任务对话\n结论报告\n外部协作\n1\n原任务 · 四店资料一致性核查\n\nEXTERNAL COLLABORATION\n\n一段工作，始终回到原任务\n\nHost 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。\n\n← 继续查看原任务\n⇄\n四店资料一致性核查\n准备发布\n\nGitHub Issue 渠道 · 授权版本 1 · 修订 r1\n\n我正把已确认的目标和准确资产引用整理为外派工作。\n\n通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。\nGitHub 通信 / 证据\n准备发布\nHost 台账 / 原任务验收\n尚未接受\n查看交付与验收\n查看资产取用\n查看本次授权\n取消外派并撤回访问\n工作交接与回执\n\n授权范围已固定，正在准备外派内容；还没有对外发布记录。\n\nHost 工作台账 · 自主推进\n2026-11-29T03:58:21.153Z · OptraCall Host 台账\n外派授权已确认\n\n授权版本 1 · 工作片段：四店资料一致性核查\n\n三个边界\n工单 / GitHub\n传递要求、领取、评论与回传\n远端 MCP / 两组权限\n资产只读；工作领取、续租与交付\n验收 / 原任务 Agent\n空闲且授权有效时核验并沿原工具保存\n本 Task 自动续接\n\n外部交付到达后，原任务在空闲且授权有效时自动核验续接。\n\n暂停本 Task 续接",
+  "summary": {
+    "code": "client_rejected",
+    "message": "请求未完成，请检查输入或本地服务后重试。"
+  },
+  "buttons": [
+    "任务对话",
+    "结论报告",
+    "外部协作1",
+    "← 继续查看原任务",
+    "查看交付与验收",
+    "查看资产取用",
+    "查看本次授权",
+    "取消外派并撤回访问",
+    "暂停本 Task 续接"
+  ],
+  "snapshot": {
+    "text": "本次必要授权\n\n授权快照保留，可回看；不会因浏览而扩大\n\n×\n已确认的确切授权\n原任务\n四店资料一致性核查 · 四店资料一致性核查\n目标\n核查四店会员字段映射与重复记录\n渠道\nGitHub Issue\n接单方式\n通用 Agent 自主领取；不依赖 WorkBuddy\n执行者\ngeneric-agent\n仓库\nsynthetic-review/private-work · private\n只读资产\n不开放资产读取\n企业范围\nsynthetic-enterprise\n期限\n24 小时或工作结束，以先到为准\n资源与费用\n1 个工作片段；上限 24h；不触发 WorkBuddy、不申请也不消耗其额度；费用未知，不等于免费。较低已批准策略优先。\n动作\n按业务目标与范围核对交付；如实报告已做/未做/失败/未知事项与实际使用的资产引用；不代外部宣称完成。；不改生产、不扩大范围、不发布正式资产。\n资产留在实际 OptraCall 运行实例，执行者必须通过受保护入口、在本任务与有效期限内读取所选准确版本。增权或扩额须另行确认，本快照只回看不变更。\n取消外派并撤回访问\n返回",
+    "editable": 0
+  },
+  "assetPage": "ASSET ACCESS\n\n外部读取的是获准依据\n\n语义、指标、方法与数据映射留在实际 OptraCall 运行端；经受保护入口只读提供。原任务：四店资料一致性核查\n\n← 协作进展\n本次获准资产\n准确版本 · 只读\n外部执行者在本任务范围内按需读取，无需你逐条批准。这里只读提供获准依据，不分发凭据、Skill 包或执行工具。\n\n本次未授权外部读取任何资产。\n\n实际引用记录\n0 条\n\n尚无外部读取回执；资产被列出不等于已经读取或采用。\n\n入口与可用性\n入口待接入\n资产所在\n当前实际运行的 OptraCall 实例\n对外入口\n受保护入口尚未挂载（protected_mcp_endpoint_not_mounted）\n运行条件\n实例在线，执行者身份与本任务授权均有效\n开放能力\n资产只读；另有工作领取、续租与交付权限，不开放任意文件或执行\n按需查看连接与执行方式设置 →\n失败时保留已有依据\n\n错版本、撤回或离线都有明确结果，不会静默取最新版；也不会用另一项目的资产填补。原报告和历史引用继续保留。\n\n查看交付与验收 →\n返回原任务",
+  "settings": "外派与执行方式\n\n核心路径就绪后，获准通用 Agent 可在授权内认领外派工作；可选适配未验证时保持禁用。核心未配置不阻断内部任务。\n\n基础路径 · GitHub Issue＋资产工作 MCP\n核心路径未配置\n\n获准通用 Agent 自主领取；不需要可选适配的账号、在线助手或其 Connector。\n\nGitHub\n未配置（未配置） 未配置\n资产与工作 MCP\n未挂载（protected_mcp_endpoint_not_mounted） 待接入\n资源\n默认策略 1 work / 24 小时；较低已批准策略优先，超过默认需另行确认 默认生效\n通用联合测试\n未验证（executor_closed_loop_not_exercised） 未验证\n\n真实产品需要自己的 GitHub 连接、受保护 MCP 入口与认证接单者。未配置这些外派条件，不阻断内部任务。\n\n可选适配 · WorkBuddy 在线本机助手\n未验证，禁用\n\n不作为纯 GitHub 外派的前提。只在用户选用且该具体配置的真实联合测试通过后，才允许尝试远程触发；单项通过不足以启用。\n\nAPI/在线\n未验证 未验证\nWorkBuddy Connector\n未验证 未验证\n联合测试\n未验证，不允许启用 未验证 · 禁用\n触发额度\n每份授权最多 3 次 API 触发（含修订）；submitted/UNKNOWN 占额，不跨轮次或修订重置\n\n未验证状态由 Host 合同强制：任何触发请求都会被拒绝，纯 GitHub 路径不受影响、不消耗其额度。可跨机器调用，但目标助手须已授权在线且能访问受保护资产 MCP；不承诺唤醒睡眠电脑、启动退出应用或精确选定同账号多台设备。",
+  "overflow-1440-light": {
+    "page": 1440,
+    "viewport": 1440,
+    "dialog": 540
+  },
+  "overflow-1440-dark": {
+    "page": 1440,
+    "viewport": 1440,
+    "dialog": 540
+  },
+  "failure": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '明 / 暗', exact: true })\u001b[22m\n",
+  "errors": []
+}

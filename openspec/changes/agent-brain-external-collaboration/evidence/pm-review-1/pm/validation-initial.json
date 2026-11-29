@@ -1,0 +1,4 @@
+{
+  "result": "HARNESS_FAIL",
+  "reason": "相对链接检查误遍历移位保存的frozen-spec/tasks原始快照；其链接按原change目录解析，本次不改冻结快照来迁就检查。当前报告/索引相对链接另行核定。"
+}

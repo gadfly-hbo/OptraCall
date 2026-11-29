@@ -1,0 +1,1 @@
+import http from 'node:http'; import fs from 'node:fs/promises'; const html=await fs.readFile('/workspace/OptraCall/.local/issue155-review/ui/demo/ui-demo.html');http.createServer((req,res)=>{res.writeHead(200,{'content-type':'text/html; charset=utf-8'});res.end(html);}).listen(4186,'127.0.0.1',()=>console.log('frozen Demo http://127.0.0.1:4186'));

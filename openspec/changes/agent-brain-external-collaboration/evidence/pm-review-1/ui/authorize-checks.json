@@ -1,0 +1,81 @@
+{
+  "taskId": "02aa5102-e4c2-4d10-a591-7f0752a845c2",
+  "authTaskId": "a0cec2e2-4684-4fa9-8da8-a1ba3d692823",
+  "internal": {
+    "summary": {
+      "projectId": "b474e52b-7459-4f61-8987-1872ecaef246",
+      "taskId": "02aa5102-e4c2-4d10-a591-7f0752a845c2",
+      "internalChoice": "2026-11-29T03:59:54.004Z",
+      "works": []
+    },
+    "pause": null
+  },
+  "focusOnOpen": {
+    "tag": "BUTTON",
+    "text": "通过 GitHub 外派",
+    "inDialog": false
+  },
+  "focusAfterTab": {
+    "tag": "BUTTON",
+    "text": "打开报告 ↗",
+    "inDialog": false
+  },
+  "mode": {
+    "value": "github",
+    "options": [
+      {
+        "value": "github",
+        "disabled": false,
+        "text": "GitHub Issue 通用接单（默认）"
+      },
+      {
+        "value": "workbuddy",
+        "disabled": true,
+        "text": "可选：远程触发已在线的 WorkBuddy（联合验证未通过，不可启用）"
+      }
+    ]
+  },
+  "assets": 0,
+  "afterAuthorizeMutations": [
+    {
+      "url": "http://127.0.0.1:4185/api/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/a0cec2e2-4684-4fa9-8da8-a1ba3d692823/external-dispatch/authorize",
+      "method": "POST",
+      "body": "{\"goal\":\"在范围内核查四店字段映射与重复记录\",\"scope\":\"独立UI · 授权接线复现\",\"forbidden\":\"\",\"allowedExecutors\":[\"generic-agent\"],\"repository\":{\"stableId\":\"synthetic-review/private-work\",\"visibility\":\"private\"},\"assetRefs\":[],\"enterprise\":\"synthetic-enterprise\",\"validUntil\":\"2026-11-30T03:59:54.852Z\",\"summary\":\"独立UI · 授权接线复现\",\"deliveryCriteria\":\"按业务目标与范围核对交付；如实报告已做/未做/失败/未知事项与实际使用的资产引用；不代外部宣称完成。\",\"autoResumeAllowed\":true}"
+    }
+  ],
+  "summary": {
+    "summary": {
+      "projectId": "b474e52b-7459-4f61-8987-1872ecaef246",
+      "taskId": "a0cec2e2-4684-4fa9-8da8-a1ba3d692823",
+      "internalChoice": null,
+      "works": [
+        {
+          "workId": "b9a968a5-39d1-4535-a480-7d55f7e320cd",
+          "revision": 1,
+          "status": "authorized",
+          "summary": "独立UI · 授权接线复现",
+          "grantId": "135c5485-2dd9-4b30-9427-38acd2590a14",
+          "grantVersion": 1,
+          "createdAt": "2026-11-29T03:59:54.871Z",
+          "publications": [],
+          "claim": null,
+          "deliveryCount": 0,
+          "reviewCount": 0,
+          "latestReview": null
+        }
+      ]
+    },
+    "pause": null
+  },
+  "buttons": [
+    "任务对话",
+    "结论报告",
+    "外部协作",
+    "← 继续查看原任务",
+    "查看交付与验收",
+    "查看资产取用",
+    "查看本次授权",
+    "取消外派并撤回访问",
+    "暂停本 Task 续接"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "candidate": "be15a589b8e099d3073bca3ae88094b22ceed135",
+  "frozen": [
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/spec.md",
+      "commit": "2f6013fd759ebac5b37999c82817e3461a245107",
+      "sha256": "56522ef4db656ed047864cd9cc897fec0544bb627dd5fcf8bf26af82a27d9375",
+      "bytes": 37308
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/tasks.md",
+      "commit": "2f6013fd759ebac5b37999c82817e3461a245107",
+      "sha256": "fe12198ab553abc388b74dc3dc94818d09b358b2e27bde527b0b9fed45fbd9bd",
+      "bytes": 3221
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/ui-demo.html",
+      "commit": "2f6013fd759ebac5b37999c82817e3461a245107",
+      "sha256": "9a5626d5efe69f2d5a4c22ee234919a4abd07e4c190a0fb996a9449cd062fcb4",
+      "bytes": 157525
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/ui-mapping.md",
+      "commit": "2f6013fd759ebac5b37999c82817e3461a245107",
+      "sha256": "e81ca5e6874bd7dbfc791cfb2c582652c43672d5ea5ec61a4c13256e5e665e2e",
+      "bytes": 2246
+    }
+  ],
+  "environment": {
+    "node": "25.9.0",
+    "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "port": 4185,
+    "syntheticDataOnly": true,
+    "sourceReadOnly": true
+  },
+  "build": {
+    "schema": 1,
+    "version": "0.1.0-mvp.4",
+    "commit": "be15a589b8e099d3073bca3ae88094b22ceed135",
+    "tree": "4bee9294fab42bab365e1a945a5e068b7f028180",
+    "builtAt": "2026-11-29T03:55:46.527Z",
+    "dirty": false,
+    "files": [
+      {
+        "path": "assets/favicon-E4MYU2T6.svg",
+        "bytes": 278,
+        "sha256": "95a5a1b4a7f74b683e11655f73fece2a7920dfb0615859cad802513f9acf69c5"
+      },
+      {
+        "path": "assets/main-6W6KMNIY.js",
+        "bytes": 3646448,
+        "sha256": "6d09eadddf9ca9b6dff233d5c306a3a5540a3d37446c117f9325c57716bf60d3"
+      },
+      {
+        "path": "assets/main-WNI4ORKS.css",
+        "bytes": 416757,
+        "sha256": "8a2be3a6e26b2dfc4422e2efc5101160c8eab8ce8766101e2b0bb98e038ee4f3"
+      },
+      {
+        "path": "index.html",
+        "bytes": 582,
+        "sha256": "e11cfeb9c36f6e054ba114afd3b910d244cd0dddbcb0719d4db576baa9c44a27"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "candidate": "be15a589b8e099d3073bca3ae88094b22ceed135",
+  "origin_main": "418a8f8a2d6c627cd1984a4e87924b1349228bb2",
+  "confirmed_design": "2f6013fd759ebac5b37999c82817e3461a245107",
+  "frozen_files": {
+    "spec.md": "56522ef4db656ed047864cd9cc897fec0544bb627dd5fcf8bf26af82a27d9375",
+    "tasks.md": "fe12198ab553abc388b74dc3dc94818d09b358b2e27bde527b0b9fed45fbd9bd",
+    "ui-demo.html": "9a5626d5efe69f2d5a4c22ee234919a4abd07e4c190a0fb996a9449cd062fcb4"
+  },
+  "candidate_tracked_status": "",
+  "runtime_node": "25.9.0",
+  "dependency_install": "npm ci --ignore-scripts, unchanged lockfile; installer Node24 engine warning kept separately",
+  "scope": "PM first review; no product modification or device/real account use"
+}

@@ -1,0 +1,182 @@
+{
+  "project": {
+    "schemaVersion": 2,
+    "id": "b474e52b-7459-4f61-8987-1872ecaef246",
+    "name": "四店会员资料核查 · 独立UI复核",
+    "createdAt": "2026-11-29T03:56:24.365Z",
+    "updatedAt": "2026-11-29T03:56:24.430Z",
+    "configuration": {
+      "id": "96ace81f-4542-4d73-9cb3-7c34cb34da27",
+      "name": "独立UI合成配置",
+      "provider": "custom-96ace81f-4542-4d73-9cb3-7c34cb34da27",
+      "model": "synthetic-review-no-provider",
+      "baseUrl": "http://127.0.0.1:1",
+      "revision": 1,
+      "api": "openai-completions"
+    },
+    "uploads": [],
+    "archivedAt": null,
+    "tasks": [
+      {
+        "id": "49d37168-5bb6-47cb-8c3a-5a9371e72f6e",
+        "name": "明确四店资料核查需求",
+        "createdAt": "2026-11-29T03:56:24.430Z",
+        "updatedAt": "2026-11-29T03:56:24.430Z",
+        "draft": "",
+        "configuration": {
+          "id": "96ace81f-4542-4d73-9cb3-7c34cb34da27",
+          "name": "独立UI合成配置",
+          "provider": "custom-96ace81f-4542-4d73-9cb3-7c34cb34da27",
+          "model": "synthetic-review-no-provider",
+          "baseUrl": "http://127.0.0.1:1",
+          "revision": 1,
+          "api": "openai-completions"
+        },
+        "sessionStorage": "task",
+        "assignment": {
+          "type": "requirement",
+          "skill": null
+        },
+        "sessionDirectory": "/workspace/OptraCall/.local/issue155-review/ui/host/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/49d37168-5bb6-47cb-8c3a-5a9371e72f6e/sessions"
+      }
+    ],
+    "rootPath": "/workspace/OptraCall/.local/issue155-review/ui/projects/b474e52b-7459-4f61-8987-1872ecaef246",
+    "memberPackScoped": false,
+    "work": null,
+    "workUnavailable": true
+  },
+  "tasks": [
+    {
+      "id": "49d37168-5bb6-47cb-8c3a-5a9371e72f6e",
+      "name": "明确四店资料核查需求",
+      "createdAt": "2026-11-29T03:56:24.430Z",
+      "updatedAt": "2026-11-29T03:56:24.430Z",
+      "draft": "",
+      "configuration": {
+        "id": "96ace81f-4542-4d73-9cb3-7c34cb34da27",
+        "name": "独立UI合成配置",
+        "provider": "custom-96ace81f-4542-4d73-9cb3-7c34cb34da27",
+        "model": "synthetic-review-no-provider",
+        "baseUrl": "http://127.0.0.1:1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "assignment": {
+        "type": "requirement",
+        "skill": null
+      },
+      "sessionDirectory": "/workspace/OptraCall/.local/issue155-review/ui/host/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/49d37168-5bb6-47cb-8c3a-5a9371e72f6e/sessions"
+    },
+    {
+      "assignment": {
+        "type": "analysis",
+        "skill": null
+      },
+      "id": "b05b4d9d-11f8-4fb7-b6c8-8742a40986ac",
+      "name": "四店资料一致性核查",
+      "createdAt": "2026-11-29T03:57:03.823Z",
+      "updatedAt": "2026-11-29T03:57:03.823Z",
+      "configuration": {
+        "id": "96ace81f-4542-4d73-9cb3-7c34cb34da27",
+        "name": "独立UI合成配置",
+        "provider": "custom-96ace81f-4542-4d73-9cb3-7c34cb34da27",
+        "model": "synthetic-review-no-provider",
+        "baseUrl": "http://127.0.0.1:1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "draft": "",
+      "sessionStorage": "task",
+      "sessionDirectory": "/workspace/OptraCall/.local/issue155-review/ui/host/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/b05b4d9d-11f8-4fb7-b6c8-8742a40986ac/sessions"
+    },
+    {
+      "assignment": {
+        "type": "plan",
+        "skill": null
+      },
+      "id": "ec7253b5-4d1c-4348-adc3-b8d8793e69bc",
+      "name": "字段治理计划",
+      "createdAt": "2026-11-29T03:57:03.883Z",
+      "updatedAt": "2026-11-29T03:57:03.883Z",
+      "configuration": {
+        "id": "96ace81f-4542-4d73-9cb3-7c34cb34da27",
+        "name": "独立UI合成配置",
+        "provider": "custom-96ace81f-4542-4d73-9cb3-7c34cb34da27",
+        "model": "synthetic-review-no-provider",
+        "baseUrl": "http://127.0.0.1:1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "draft": "",
+      "sessionStorage": "task",
+      "sessionDirectory": "/workspace/OptraCall/.local/issue155-review/ui/host/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/ec7253b5-4d1c-4348-adc3-b8d8793e69bc/sessions"
+    },
+    {
+      "assignment": {
+        "type": "decision",
+        "skill": null
+      },
+      "id": "d59e3daa-325f-4a0d-8ee6-c20013eb7b86",
+      "name": "资料治理方案取舍",
+      "createdAt": "2026-11-29T03:57:03.906Z",
+      "updatedAt": "2026-11-29T03:57:03.906Z",
+      "configuration": {
+        "id": "96ace81f-4542-4d73-9cb3-7c34cb34da27",
+        "name": "独立UI合成配置",
+        "provider": "custom-96ace81f-4542-4d73-9cb3-7c34cb34da27",
+        "model": "synthetic-review-no-provider",
+        "baseUrl": "http://127.0.0.1:1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "draft": "",
+      "sessionStorage": "task",
+      "sessionDirectory": "/workspace/OptraCall/.local/issue155-review/ui/host/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/d59e3daa-325f-4a0d-8ee6-c20013eb7b86/sessions"
+    },
+    {
+      "assignment": {
+        "type": "do",
+        "skill": null
+      },
+      "id": "79babb2d-b432-4f7f-9524-f9325c94cdf2",
+      "name": "核查执行记录",
+      "createdAt": "2026-11-29T03:57:03.933Z",
+      "updatedAt": "2026-11-29T03:57:03.933Z",
+      "configuration": {
+        "id": "96ace81f-4542-4d73-9cb3-7c34cb34da27",
+        "name": "独立UI合成配置",
+        "provider": "custom-96ace81f-4542-4d73-9cb3-7c34cb34da27",
+        "model": "synthetic-review-no-provider",
+        "baseUrl": "http://127.0.0.1:1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "draft": "",
+      "sessionStorage": "task",
+      "sessionDirectory": "/workspace/OptraCall/.local/issue155-review/ui/host/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/79babb2d-b432-4f7f-9524-f9325c94cdf2/sessions"
+    },
+    {
+      "assignment": {
+        "type": "teach",
+        "skill": null
+      },
+      "id": "200658bc-faf1-44c1-ac38-e9d577cd75ad",
+      "name": "试行反馈复盘",
+      "createdAt": "2026-11-29T03:57:03.970Z",
+      "updatedAt": "2026-11-29T03:57:03.970Z",
+      "configuration": {
+        "id": "96ace81f-4542-4d73-9cb3-7c34cb34da27",
+        "name": "独立UI合成配置",
+        "provider": "custom-96ace81f-4542-4d73-9cb3-7c34cb34da27",
+        "model": "synthetic-review-no-provider",
+        "baseUrl": "http://127.0.0.1:1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "draft": "",
+      "sessionStorage": "task",
+      "sessionDirectory": "/workspace/OptraCall/.local/issue155-review/ui/host/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/200658bc-faf1-44c1-ac38-e9d577cd75ad/sessions"
+    }
+  ]
+}

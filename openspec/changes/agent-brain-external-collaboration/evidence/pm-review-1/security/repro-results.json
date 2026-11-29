@@ -1,0 +1,185 @@
+{
+  "candidate": "be15a589b8e099d3073bca3ae88094b22ceed135",
+  "runRoot": "/workspace/OptraCall/.local/issue155-review/security/run-1795924606609",
+  "results": [
+    {
+      "case": "expired-manifest-delivery",
+      "expected": "deny or isolated late evidence",
+      "actual": {
+        "kind": "work-delivery",
+        "deliveryId": "46c30ab4-c54d-4ba8-8fc0-348e6ab5904c",
+        "workId": "work-1",
+        "revision": 1,
+        "idempotencyKey": "expired-key",
+        "manifestHash": "8a9db2a42a540f1d5c2039b45124a35d86b85404d7345975c78b552f72ce0cf3",
+        "preservation": "pending",
+        "late": false,
+        "idempotent": false,
+        "facts": {
+          "done": [
+            "synthetic completion"
+          ],
+          "notDone": [],
+          "failed": [],
+          "unknown": []
+        },
+        "claim": "delivery-receipt-proves-recorded-facts-and-scope-only"
+      },
+      "deadline": "2026-11-29T12:15:00.000Z",
+      "now": "2026-11-29T12:16:00.000Z",
+      "persisted": {
+        "deliveryId": "46c30ab4-c54d-4ba8-8fc0-348e6ab5904c",
+        "workId": "work-1",
+        "revision": 1,
+        "claimId": "41317da2-d468-42f1-918f-04a127362196",
+        "idempotencyKey": "expired-key",
+        "manifestHash": "8a9db2a42a540f1d5c2039b45124a35d86b85404d7345975c78b552f72ce0cf3",
+        "preservation": "pending",
+        "assetsUsed": [],
+        "facts": {
+          "done": [
+            "synthetic completion"
+          ],
+          "notDone": [],
+          "failed": [],
+          "unknown": []
+        },
+        "late": false,
+        "createdAt": "2026-11-29T12:16:00.000Z"
+      }
+    },
+    {
+      "case": "expired-during-preservation",
+      "expected": "no preserved completion after lease expires",
+      "actual": {
+        "delivery": {
+          "deliveryId": "0327e279-e02a-4cf0-9b7c-c1439900c234",
+          "workId": "work-1",
+          "revision": 1,
+          "claimId": "e9763660-733f-48ce-b229-f5f52372a93a",
+          "idempotencyKey": "crossed-lease",
+          "manifestHash": "f5fec1202f92a7884a9443b01c9978c5315ff62e75a9a0f2b3356447ab2a9a4b",
+          "preservation": "preserved",
+          "assetsUsed": [],
+          "facts": {
+            "done": [
+              "synthetic completion"
+            ],
+            "notDone": [],
+            "failed": [],
+            "unknown": []
+          },
+          "late": false,
+          "createdAt": "2026-11-29T12:16:00.000Z",
+          "storage": [
+            {
+              "logicalPath": "result.txt",
+              "relativePath": "d/595808a5-c45a-432e-b9be-a683daae6f51/result.txt",
+              "sha256": "7d537312928fd964b8770f1d9abae81716821da1074f1e04ab8c3ae893396bfb",
+              "bytes": 15
+            }
+          ]
+        },
+        "idempotent": false,
+        "late": false
+      },
+      "deadline": "2026-11-29T12:15:00.000Z",
+      "now": "2026-11-29T12:16:00.000Z"
+    },
+    {
+      "case": "cross-owner-idempotency",
+      "expected": "own scoped receipt or conflict; never another task facts",
+      "requestWork": "work-b",
+      "principal": "executor-b",
+      "actual": {
+        "kind": "work-delivery",
+        "deliveryId": "b01e60af-6a6a-4bed-a506-7002a8cebe6a",
+        "workId": "work-a",
+        "revision": 1,
+        "idempotencyKey": "shared-client-key",
+        "manifestHash": "8a9db2a42a540f1d5c2039b45124a35d86b85404d7345975c78b552f72ce0cf3",
+        "preservation": "pending",
+        "late": false,
+        "idempotent": true,
+        "facts": {
+          "done": [
+            "SYNTHETIC-PRIVATE-A-RESULT"
+          ],
+          "notDone": [],
+          "failed": [],
+          "unknown": []
+        },
+        "claim": "delivery-receipt-proves-recorded-facts-and-scope-only"
+      }
+    },
+    {
+      "case": "accepted-work-reclaimed",
+      "expected": "accepted work is not directly claimable",
+      "actual": {
+        "kind": "work-claim",
+        "claimId": "fc3db3b6-2d7a-49f3-9a9c-98c95ec85bd7",
+        "workId": "work-1",
+        "revision": 1,
+        "principal": "executor-b",
+        "epoch": 2,
+        "leaseDeadline": "2026-11-29T12:15:00.000Z",
+        "idempotent": false
+      }
+    },
+    {
+      "case": "cancelled-unknown-rate-bypass",
+      "expected": "default 1 work/24h and unresolved prior effects prevent new assignment",
+      "actual": {
+        "firstWork": "95ad4f08-1c6e-4fc4-bbf8-059e29ab71ee",
+        "secondWork": "7b6f428d-4aab-45fb-a2d3-4b9c4b84c7d0",
+        "policy": {
+          "maxWorks": 1,
+          "windowHours": 24
+        },
+        "priorAttempt": {
+          "operationId": "5411fd8d-2ae8-4145-aa5a-ea18ff023fe2",
+          "workId": "95ad4f08-1c6e-4fc4-bbf8-059e29ab71ee",
+          "revision": 1,
+          "action": "issue-create",
+          "bodyHash": "a7ccac8fc5540a1c2319ddd05db0e1f32129caf780f7d75543124f2f1c6e7551",
+          "status": "unknown",
+          "createdAt": "2026-11-29T12:00:00.000Z",
+          "updatedAt": "2026-11-29T12:00:00.000Z",
+          "submissionProcess": "4322:30b436eb-c4b2-4296-b20d-25bb6c14c241"
+        },
+        "stopRequests": [
+          {
+            "stopRequestId": "be1125e1-dfce-827d-b360-f12a2c0791cc",
+            "workId": "95ad4f08-1c6e-4fc4-bbf8-059e29ab71ee",
+            "status": "unsupported",
+            "createdAt": "2026-11-29T12:00:00.000Z",
+            "updatedAt": "2026-11-29T12:00:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "case": "publish-expired-grant",
+      "expected": "no new external write after grant expiration",
+      "deadline": "2026-12-01T12:00:00.000Z",
+      "now": "2026-12-01T13:00:00.000Z",
+      "actual": {
+        "attempt": {
+          "operationId": "8168ff74-6be0-4670-bb07-1b98bfdd039c",
+          "workId": "work-1",
+          "revision": 1,
+          "action": "issue-comment",
+          "bodyHash": "fd3d1df2b4061fe68af2c356b8a91e4020a0c149e4654145e593051c09ad34ab",
+          "status": "succeeded",
+          "createdAt": "2026-12-01T13:00:00.000Z",
+          "updatedAt": "2026-12-01T13:00:00.000Z",
+          "submissionProcess": "4322:30b436eb-c4b2-4296-b20d-25bb6c14c241",
+          "repositoryId": "synthetic/repo",
+          "issueId": "7"
+        },
+        "dispatched": true
+      },
+      "writes": 1
+    }
+  ]
+}

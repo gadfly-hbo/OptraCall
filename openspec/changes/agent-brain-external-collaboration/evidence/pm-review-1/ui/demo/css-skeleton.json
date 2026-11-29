@@ -1,0 +1,92 @@
+[
+  {
+    "tag": "ASIDE",
+    "class": "rail",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 180,
+      "height": 1000
+    },
+    "display": "flex",
+    "grid": "none",
+    "color": "rgb(216, 207, 232)",
+    "background": "rgb(30, 25, 40) none repeat scroll 0% 0% / auto padding-box border-box",
+    "padding": "24px 13px 12px"
+  },
+  {
+    "tag": "DIV",
+    "class": "shell",
+    "rect": {
+      "x": 180,
+      "y": 0,
+      "width": 1260,
+      "height": 1113.828125
+    },
+    "display": "block",
+    "grid": "none",
+    "color": "rgb(41, 38, 54)",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "padding": "0px"
+  },
+  {
+    "tag": "MAIN",
+    "class": "",
+    "rect": {
+      "x": 180,
+      "y": 102,
+      "width": 1260,
+      "height": 1011.828125
+    },
+    "display": "block",
+    "grid": "none",
+    "color": "rgb(41, 38, 54)",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "padding": "28px 32px 40px"
+  },
+  {
+    "tag": "SECTION",
+    "class": "card",
+    "rect": {
+      "x": 212,
+      "y": 366.421875,
+      "width": 869,
+      "height": 707.40625
+    },
+    "display": "block",
+    "grid": "none",
+    "color": "rgb(41, 38, 54)",
+    "background": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+    "padding": "0px"
+  },
+  {
+    "tag": "SECTION",
+    "class": "card collab",
+    "rect": {
+      "x": 1098,
+      "y": 366.421875,
+      "width": 310,
+      "height": 388.8125
+    },
+    "display": "block",
+    "grid": "none",
+    "color": "rgb(41, 38, 54)",
+    "background": "rgba(0, 0, 0, 0) linear-gradient(140deg, rgb(255, 255, 255), rgb(251, 249, 255)) repeat scroll 0% 0% / auto padding-box border-box",
+    "padding": "0px"
+  },
+  {
+    "tag": "SECTION",
+    "class": "card",
+    "rect": {
+      "x": 1098,
+      "y": 787.234375,
+      "width": 310,
+      "height": 286.59375
+    },
+    "display": "block",
+    "grid": "none",
+    "color": "rgb(41, 38, 54)",
+    "background": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+    "padding": "0px"
+  }
+]

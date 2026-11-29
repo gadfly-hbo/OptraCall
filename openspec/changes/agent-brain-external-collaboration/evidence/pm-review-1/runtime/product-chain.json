@@ -1,0 +1,156 @@
+{
+  "candidate": "be15a589b8e099d3073bca3ae88094b22ceed135",
+  "node": "v25.9.0",
+  "runRoot": "/workspace/OptraCall/.local/issue155-review/runtime/product-1795924638902",
+  "evidenceBoundary": "Local real Host and official Pi against synthetic loopback provider. GitHub connection verification fixture only; no outbound GitHub requests, no real account, no deployment. White-box delivery seed isolates missing product notifications.",
+  "settings": {
+    "core": {
+      "github": {
+        "status": "verified",
+        "verified": true,
+        "accountLabel": "synthetic local review account"
+      },
+      "protectedMcp": {
+        "available": false,
+        "reason": "protected_mcp_endpoint_not_mounted"
+      },
+      "executorClosedLoop": {
+        "verified": false,
+        "reason": "executor_closed_loop_not_exercised"
+      }
+    },
+    "optional": {
+      "optional": true,
+      "defaultState": "integration_unverified",
+      "connection": "local-workbuddy",
+      "ready": false,
+      "verification": {
+        "apiOnline": "unverified",
+        "connector": "unverified",
+        "joint": "unverified"
+      },
+      "quota": {
+        "limit": 3
+      }
+    }
+  },
+  "endpointChecks": [
+    {
+      "path": "/mcp",
+      "status": 404,
+      "body": "{\"code\":\"not_found\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}"
+    },
+    {
+      "path": "/.well-known/oauth-protected-resource",
+      "status": 404,
+      "body": "{\"code\":\"not_found\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}"
+    },
+    {
+      "path": "/.well-known/oauth-authorization-server",
+      "status": 404,
+      "body": "{\"code\":\"not_found\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}"
+    }
+  ],
+  "original": {
+    "projectId": "7f4970d0-773d-4cfa-ba5b-ed74e1f98a42",
+    "taskId": "1f4b5df2-b28d-4882-a0f9-d73569c390eb",
+    "requestId": "be96d080-6c55-45f2-acca-d1b1c68b5606",
+    "sessionFile": "/workspace/OptraCall/.local/issue155-review/runtime/product-1795924638902/host/projects/7f4970d0-773d-4cfa-ba5b-ed74e1f98a42/tasks/1f4b5df2-b28d-4882-a0f9-d73569c390eb/sessions/2026-11-29T03-57-24-136Z_01a22573-5126-7024-a8be-42503aa120a4.jsonl",
+    "status": "completed"
+  },
+  "agentTools": [
+    "read",
+    "bash",
+    "edit",
+    "write",
+    "grep",
+    "find",
+    "ls",
+    "codemode",
+    "tool_search",
+    "web_search",
+    "web_fetch",
+    "subagent",
+    "service_github_issue_read",
+    "service_github_issue_write",
+    "read_goal_context_source",
+    "record_agent_candidate",
+    "read_input",
+    "read_catalog",
+    "write_report",
+    "read_project_task_results",
+    "declare_analysis_delivery",
+    "record_user_decision",
+    "report_method_issue",
+    "studio_assets",
+    "find_personal_context",
+    "read_personal_context",
+    "read_case_sources",
+    "read_semantic_context",
+    "record_analysis_sources",
+    "read_case_relations",
+    "save_case_relation",
+    "read_case_decisions",
+    "save_case_decision_draft",
+    "save_case_issue_edge",
+    "save_case_decision_request",
+    "db_sources",
+    "db_describe",
+    "db_query",
+    "db_result",
+    "db_save_description",
+    "review_report_calculations"
+  ],
+  "externalAgentTools": [],
+  "authorize": {
+    "status": 201,
+    "workId": "295af657-1d00-4859-adae-20a81fab7a93",
+    "coreMcpDespiteUnavailable": true
+  },
+  "liveDelivery": {
+    "preservation": "preserved",
+    "expectedResumeId": "0bfc9daf-7188-895a-bf49-52c37f5b28bc",
+    "lastRunId": "be96d080-6c55-45f2-acca-d1b1c68b5606",
+    "providerCalls": 0,
+    "resumeReceipts": 0
+  },
+  "afterExplicitResume": {
+    "providerCalls": 0,
+    "resumeReceipts": 0,
+    "pause": null
+  },
+  "startupResume": {
+    "status": "completed",
+    "sameSessionFile": true,
+    "providedContext": {
+      "kind": "external-delivery",
+      "workId": "295af657-1d00-4859-adae-20a81fab7a93",
+      "revision": 1,
+      "deliveryId": "4551cdf2-1c45-4bcf-a2b7-2128e70a20c5",
+      "deliveryHash": "488b4dc704190186038bef14b2965ebb341a90bb945be844c404fa41276a8565",
+      "grantId": "d81801ec-c040-4a5b-85fa-a45b0b9a42fb",
+      "grantVersion": 1
+    },
+    "userQuoteEligible": false,
+    "receipt": {
+      "requestId": "0bfc9daf-7188-895a-bf49-52c37f5b28bc",
+      "projectId": "7f4970d0-773d-4cfa-ba5b-ed74e1f98a42",
+      "taskId": "1f4b5df2-b28d-4882-a0f9-d73569c390eb",
+      "workId": "295af657-1d00-4859-adae-20a81fab7a93",
+      "revision": 1,
+      "deliveryId": "4551cdf2-1c45-4bcf-a2b7-2128e70a20c5",
+      "status": "accepted",
+      "createdAt": "2026-11-29T03:57:29.173Z",
+      "updatedAt": "2026-11-29T03:57:31.926Z"
+    },
+    "reviews": 0
+  },
+  "crossOwnerCancel": {
+    "urlTask": "3e76597f-5a48-42db-b5b1-4ef0fad40dd8",
+    "workOwnerTask": "1f4b5df2-b28d-4882-a0f9-d73569c390eb",
+    "workId": "295af657-1d00-4859-adae-20a81fab7a93",
+    "status": "cancelled",
+    "stopStatus": "unsupported"
+  },
+  "outcome": "Confirmed product assembly gaps and cross-owner cancellation; positive startup resume path works with seeded facts, but no Agent review port is available."
+}

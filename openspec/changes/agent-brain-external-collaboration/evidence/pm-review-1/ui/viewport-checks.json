@@ -1,0 +1,102 @@
+[
+  {
+    "source": "product",
+    "width": 1440,
+    "theme": "light",
+    "page": 1440,
+    "viewport": 1440,
+    "drawerWidth": 540,
+    "sidebarWidth": 252
+  },
+  {
+    "source": "demo",
+    "width": 1440,
+    "theme": "light",
+    "page": 1440,
+    "viewport": 1440,
+    "sidebarWidth": 180
+  },
+  {
+    "source": "product",
+    "width": 1440,
+    "theme": "dark",
+    "page": 1440,
+    "viewport": 1440,
+    "drawerWidth": 540,
+    "sidebarWidth": 252
+  },
+  {
+    "source": "demo",
+    "width": 1440,
+    "theme": "dark",
+    "page": 1440,
+    "viewport": 1440,
+    "sidebarWidth": 180
+  },
+  {
+    "source": "product",
+    "width": 1024,
+    "theme": "light",
+    "page": 1024,
+    "viewport": 1024,
+    "drawerWidth": 540,
+    "sidebarWidth": 252
+  },
+  {
+    "source": "demo",
+    "width": 1024,
+    "theme": "light",
+    "page": 1024,
+    "viewport": 1024,
+    "sidebarWidth": 180
+  },
+  {
+    "source": "product",
+    "width": 1024,
+    "theme": "dark",
+    "page": 1024,
+    "viewport": 1024,
+    "drawerWidth": 540,
+    "sidebarWidth": 252
+  },
+  {
+    "source": "demo",
+    "width": 1024,
+    "theme": "dark",
+    "page": 1024,
+    "viewport": 1024,
+    "sidebarWidth": 180
+  },
+  {
+    "source": "product",
+    "width": 390,
+    "theme": "light",
+    "page": 390,
+    "viewport": 390,
+    "drawerWidth": 390
+  },
+  {
+    "source": "demo",
+    "width": 390,
+    "theme": "light",
+    "page": 390,
+    "viewport": 390,
+    "sidebarWidth": 0
+  },
+  {
+    "source": "product",
+    "width": 390,
+    "theme": "dark",
+    "page": 390,
+    "viewport": 390,
+    "drawerWidth": 390
+  },
+  {
+    "source": "demo",
+    "width": 390,
+    "theme": "dark",
+    "page": 390,
+    "viewport": 390,
+    "sidebarWidth": 0
+  }
+]

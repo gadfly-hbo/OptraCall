@@ -1,0 +1,3 @@
+# Preserve browser-captured raw DOM bytes; do not reformat original evidence.
+product-task.html whitespace=-blank-at-eol
+product-drawer.html whitespace=-blank-at-eol

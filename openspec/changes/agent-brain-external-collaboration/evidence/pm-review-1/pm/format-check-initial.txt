@@ -1,0 +1,1 @@
+Initial git diff --cached --check rejected captured product-task.html/product-drawer.html line 13 whitespace. Both are raw browser DOM snapshots; original bytes preserved. A two-file .gitattributes whitespace scope permits those original snapshots only. No product or report whitespace rule was weakened.

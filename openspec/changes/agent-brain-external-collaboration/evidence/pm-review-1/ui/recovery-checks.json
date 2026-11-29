@@ -1,0 +1,11 @@
+{
+  "errorDraft": "字段治理计划原有草稿，不应被外派覆盖",
+  "recoveredDraft": "字段治理计划原有草稿，不应被外派覆盖",
+  "afterEscape": 0,
+  "focusAfterEscape": {
+    "tag": "BUTTON",
+    "text": "通过 GitHub 外派"
+  },
+  "draftFocus": true,
+  "pageOverflow": false
+}

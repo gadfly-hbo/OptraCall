@@ -1,0 +1,92 @@
+[
+  {
+    "tag": "MAIN",
+    "class": "main",
+    "rect": {
+      "x": 252,
+      "y": 0,
+      "width": 1188,
+      "height": 1000
+    },
+    "display": "flex",
+    "grid": "none",
+    "color": "rgb(31, 30, 40)",
+    "background": "rgba(0, 0, 0, 0)",
+    "padding": "0px"
+  },
+  {
+    "tag": "DIV",
+    "class": "task-workspace-layout",
+    "rect": {
+      "x": 252,
+      "y": 55.140625,
+      "width": 1188,
+      "height": 1330.65625
+    },
+    "display": "grid",
+    "grid": "810px 310px",
+    "color": "rgb(31, 30, 40)",
+    "background": "rgba(0, 0, 0, 0)",
+    "padding": "0px 24px"
+  },
+  {
+    "tag": "DIV",
+    "class": "task-workspace-main",
+    "rect": {
+      "x": 276,
+      "y": 55.140625,
+      "width": 810,
+      "height": 1330.65625
+    },
+    "display": "flex",
+    "grid": "none",
+    "color": "rgb(31, 30, 40)",
+    "background": "rgba(0, 0, 0, 0)",
+    "padding": "0px"
+  },
+  {
+    "tag": "ASIDE",
+    "class": "task-workspace-rail",
+    "rect": {
+      "x": 1106,
+      "y": 55.140625,
+      "width": 310,
+      "height": 566.890625
+    },
+    "display": "grid",
+    "grid": "310px",
+    "color": "rgb(31, 30, 40)",
+    "background": "rgba(0, 0, 0, 0)",
+    "padding": "0px"
+  },
+  {
+    "tag": "SECTION",
+    "class": "ed-card task-work-mode-card",
+    "rect": {
+      "x": 1106,
+      "y": 55.140625,
+      "width": 310,
+      "height": 273.15625
+    },
+    "display": "block",
+    "grid": "none",
+    "color": "rgb(31, 30, 40)",
+    "background": "rgb(255, 255, 255)",
+    "padding": "0px"
+  },
+  {
+    "tag": "SECTION",
+    "class": "ed-card task-retention-card",
+    "rect": {
+      "x": 1106,
+      "y": 344.296875,
+      "width": 310,
+      "height": 277.734375
+    },
+    "display": "block",
+    "grid": "none",
+    "color": "rgb(31, 30, 40)",
+    "background": "rgb(255, 255, 255)",
+    "padding": "0px"
+  }
+]

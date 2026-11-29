@@ -1,0 +1,27 @@
+[
+  {
+    "url": "http://127.0.0.1:4185/api/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/49d37168-5bb6-47cb-8c3a-5a9371e72f6e/external-dispatch/choose-internal",
+    "method": "POST",
+    "body": "{}"
+  },
+  {
+    "url": "http://127.0.0.1:4185/api/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/ec7253b5-4d1c-4348-adc3-b8d8793e69bc/external-dispatch/choose-internal",
+    "method": "POST",
+    "body": "{}"
+  },
+  {
+    "url": "http://127.0.0.1:4185/api/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/d59e3daa-325f-4a0d-8ee6-c20013eb7b86/external-dispatch/choose-internal",
+    "method": "POST",
+    "body": "{}"
+  },
+  {
+    "url": "http://127.0.0.1:4185/api/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/79babb2d-b432-4f7f-9524-f9325c94cdf2/external-dispatch/choose-internal",
+    "method": "POST",
+    "body": "{}"
+  },
+  {
+    "url": "http://127.0.0.1:4185/api/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/200658bc-faf1-44c1-ac38-e9d577cd75ad/external-dispatch/choose-internal",
+    "method": "POST",
+    "body": "{}"
+  }
+]

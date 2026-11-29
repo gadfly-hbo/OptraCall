@@ -1,0 +1,12 @@
+[
+  {
+    "url": "http://127.0.0.1:4185/api/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/02aa5102-e4c2-4d10-a591-7f0752a845c2/external-dispatch/choose-internal",
+    "method": "POST",
+    "body": "{}"
+  },
+  {
+    "url": "http://127.0.0.1:4185/api/projects/b474e52b-7459-4f61-8987-1872ecaef246/tasks/a0cec2e2-4684-4fa9-8da8-a1ba3d692823/external-dispatch/authorize",
+    "method": "POST",
+    "body": "{\"goal\":\"在范围内核查四店字段映射与重复记录\",\"scope\":\"独立UI · 授权接线复现\",\"forbidden\":\"\",\"allowedExecutors\":[\"generic-agent\"],\"repository\":{\"stableId\":\"synthetic-review/private-work\",\"visibility\":\"private\"},\"assetRefs\":[],\"enterprise\":\"synthetic-enterprise\",\"validUntil\":\"2026-11-30T03:59:54.852Z\",\"summary\":\"独立UI · 授权接线复现\",\"deliveryCriteria\":\"按业务目标与范围核对交付；如实报告已做/未做/失败/未知事项与实际使用的资产引用；不代外部宣称完成。\",\"autoResumeAllowed\":true}"
+  }
+]
