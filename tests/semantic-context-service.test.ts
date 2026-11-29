@@ -71,6 +71,18 @@ test('RAF-A1/A4: published SAP and enabled enterprise reads pin exact versions; 
   assert.doesNotMatch(JSON.stringify(revoked), /SYNTHETIC_ENTERPRISE_BODY|Synthetic currently approved concept|frameworkSourceIds/);
 });
 
+test('a confirmed SAP method issue is excluded with its governance rather than merely disabled', async t => {
+  const f = await fixture(t), methodLibrary = createSapMethodStore(path.join(f.projects.dataRoot, 'metric-assets'));
+  const saved = await methodLibrary.save({ requestId: randomUUID(), origin: 'other', title: 'Known-error method', sources: [], content: { conditions: 'Synthetic', logic: 'Known error', judgment: 'Do not use', limits: 'Confirmed error' } });
+  await methodLibrary.publish(saved.method.id, { requestId: randomUUID(), version: 1, expectedSha256: saved.version.contentSha256 });
+  methodLibrary.markIssue(saved.method.id, { requestId: randomUUID(), version: 1, expectedRevision: 0, status: 'confirmed', note: 'Synthetic confirmed error' });
+  const semantic = new SemanticContextService({ ...f.service.options, methodLibrary });
+  const result = await semantic.query(f.project.id, f.taskId, { action: 'read', target: { kind: 'sap-method', methodId: saved.method.id, version: 1, publishedHash: saved.version.contentSha256 } }, { audience: 'agent' });
+  assert.equal(result.items[0]?.state, 'excluded');
+  assert.equal(result.items[0]?.body, null, 'a known-error method cannot serve as current evidence');
+  assert.equal((result.items[0]?.governance?.issue as { status?: string } | undefined)?.status, 'confirmed', 'the original governance must remain visible to the graph authority');
+});
+
 test('RAF-A1/A4: prior case records are accessible; a project report or input needs a separate exact grant', async t => {
   const f = await fixture(t);
   await f.cases.initialize();
