@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { startTestHost } from './fixtures/host-process.ts';
 import { readJson } from './fixtures/joint-context.ts';
-import { startToolProvider, providerMessageText, type SyntheticToolCall } from './fixtures/tool-provider.ts';
+import { startToolProvider, providerMessageText, type SyntheticToolCall, type ToolProviderContext, type ToolProviderReply } from './fixtures/tool-provider.ts';
 import { sessionEvents } from './fixtures/session-events.ts';
 import { approvedTaskSkills } from '../src/host/task-assignment.ts';
 
@@ -125,6 +125,154 @@ test('#155 E02/AB02/AB03: an ordinary Host task reads the real published SAP met
   assert.ok(deliveries.length >= 5, 'each MCP-routed semantic read records its original native source-delivery receipt');
   const recorded = JSON.stringify(deliveries.map(entry => entry.data.details));
   assert.ok(recorded.includes('"1.0.0"') && recorded.includes(entry.bytesSha256), 'the exact published version and hash reach the native receipt');
+});
+
+test('#155 E02/AB03: an ordinary analysis task reads the real published formal Studio body through the local asset MCP', { timeout: 240_000 }, async t => {
+  // Real Host entry, real Studio system/source Stores: a construction task saves a
+  // candidate over a real uploaded original source, a human publication confirms the
+  // exact formal revision, and an ordinary analysis task in another project then reads
+  // catalog/read/read-source through the worker-local asset MCP. The unique formal body,
+  // the exact ref/version/sha256 and the original continuation contract must reach the
+  // model tool results and the native session; write/reason/pack-read must gain no MCP
+  // routing. Synthetic data only; engineering evidence, not professional adoption.
+  const provider = await startToolProvider(); t.after(() => provider.close());
+  const host = await startTestHost({ timeoutMs: 10_000 }); t.after(() => host.close());
+  await readJson(await host.request('/api/configuration', 'PUT', { name: 'E02 studio body proof', provider: 'openai-compatible', baseUrl: provider.baseUrl, model: 'synthetic-e02-studio', apiKey: 'synthetic-e02-only' }));
+
+  const settled = async (route: string, requestId: string) => {
+    const deadline = Date.now() + 90_000;
+    for (;;) {
+      const response = await host.request(route);
+      // The running SDK can be between native appends; only this exact GET observation is temporarily unreadable.
+      if (response.status === 409 && (await response.clone().json()).code === 'native_snapshot_incomplete') { await new Promise(resolve => setTimeout(resolve, 25)); continue; }
+      const state = await readJson(response);
+      if (state.task.lastRun?.id === requestId && state.task.lastRun.status !== 'running' && state.snapshot.status === 'idle') return state;
+      assert.ok(Date.now() < deadline, `studio turn did not settle: ${JSON.stringify(state.task.lastRun)}`);
+      await new Promise(resolve => setTimeout(resolve, 25));
+    }
+  };
+  const runTurn = async (projectId: string, taskId: string, systemId: string, purpose: 'construction' | 'analysis', responder: (context: ToolProviderContext) => ToolProviderReply, text: string) => {
+    provider.setResponder(responder);
+    const route = `/api/projects/${projectId}/tasks/${taskId}`;
+    const requestId = randomUUID();
+    await readJson(await host.request(route + '/messages', 'POST', { requestId, text, studioContext: { systemId, purpose } }), 202);
+    const state = await settled(route, requestId);
+    assert.equal(state.task.lastRun.status, 'completed', JSON.stringify({ lastRun: state.task.lastRun, providerErrors: provider.errors, toolMessages: state.snapshot.messages.filter((message: any) => message.role === 'toolResult').map((message: any) => ({ toolName: message.toolName, isError: message.isError, text: providerMessageText(message.content).slice(0, 400) })) }));
+    assert.deepEqual(provider.errors, []);
+    return state;
+  };
+
+  // 1. A real uploaded original source and a real Studio system through the original Store.
+  const { project } = await readJson(await host.request('/api/projects', 'POST', { name: 'E02 体系建设' }), 201);
+  const policyLine = 'E02_POLICY_UNIQUE_成功退款归原销售门店，按退款成功发生期间统计。';
+  await readJson(await host.request(`/api/projects/${project.id}/files/upload`, 'POST', { directory: '020_clean', name: 'refund-policy.md', content: Buffer.from(`# 合成退款制度\n${policyLine}\n`).toString('base64') }), 201);
+  const { materials } = await readJson(await host.request(`/api/studio/materials?projectId=${project.id}`));
+  const policyMaterial = materials.find((item: any) => item.ref.title === 'refund-policy.md');
+  assert.ok(policyMaterial, 'the uploaded original source must appear in the real Studio material inventory');
+  const policyRef = policyMaterial.ref;
+  const { system } = await readJson(await host.request('/api/studio/systems', 'POST', { requestId: randomUUID(), name: 'E02 合成退款体系', projectId: project.id, goal: '合成退款归属规则', topicTitle: '销售与退款', materials: [policyMaterial] }), 201);
+
+  // 2. The construction task reads the real original source through MCP and saves a candidate.
+  const formalBody = 'E02_FORMAL_UNIQUE_正式规则正文：成功退款归原销售门店并按退款成功期间计入。';
+  const constructionRoute = `/api/projects/${project.id}/tasks/${system.taskId}`;
+  await runTurn(project.id, system.taskId, system.id, 'construction', ({ recentToolResults }) => {
+    const index = recentToolResults.length;
+    if (index === 0) return { calls: [{ name: 'studio_assets', arguments: { action: 'read-source', systemId: system.id, payload: { ref: policyRef } } }] };
+    if (index === 1) {
+      const first = JSON.parse(providerMessageText(recentToolResults[0].content));
+      assert.match(first.text, /E02_POLICY_UNIQUE_/, 'the real original source body must reach the construction Agent through the read-only MCP surface');
+      assert.ok(first.ref, 'read-source keeps the original source ref');
+      return { calls: [{ name: 'studio_assets', arguments: { action: 'save-asset', systemId: system.id, payload: { kind: 'rule', title: '退款归属规则', body: formalBody, scope: '合成企业本期发生口径', sources: [policyRef], checks: [{ name: 'Synthetic fixture check', status: 'pass', detail: 'Protocol fixture only, not business truth' }], readyForPublication: true } } }] };
+    }
+    return { text: 'E02_CONSTRUCTION_SAVED' };
+  }, '请读取来源并保存候选规则。');
+  const constructionState = await readJson(await host.request(constructionRoute));
+  const constructionCaps = constructionState.snapshot.capabilities.localAssetMcp as { tools: string[]; clientCalls: number; serverHandlerCalls: number } | undefined;
+  assert.ok(constructionCaps?.tools.includes('studio_assets'), 'the construction worker also creates the studio read surface');
+  assert.equal(constructionCaps!.clientCalls, 1, 'only read-source routes through MCP; save-asset stays on the original direct write path');
+
+  // 3. prepare-publication through the Agent, then the human publication decision through the original HTTP authority.
+  const candidateAsset = (await readJson(await host.request(`/api/studio/systems/${system.id}`))).system.assets[0];
+  await runTurn(project.id, system.taskId, system.id, 'construction', ({ recentToolResults }) => recentToolResults.length === 0
+    ? { calls: [{ name: 'studio_assets', arguments: { action: 'prepare-publication', systemId: system.id, payload: { assetIds: [candidateAsset.id], refs: [], summary: '合成退款归属规则发布', scope: '合成企业本期口径', checks: [{ name: 'Synthetic readiness', status: 'pass', detail: 'Engineering fixture only' }], limitations: ['专业质量未评估'] } } }] }
+    : { text: 'E02_PREVIEW_PREPARED' }, '准备集中发布。');
+  const preview = (await readJson(await host.request(`/api/studio/systems/${system.id}`))).system.publications.at(-1);
+  assert.ok(preview?.preview.fingerprint);
+  const published = await readJson(await host.request(`/api/studio/systems/${system.id}/publications`, 'POST', { requestId: randomUUID(), previewId: preview.preview.id, fingerprint: preview.preview.fingerprint }));
+  const publishedAsset = published.system.assets.find((asset: any) => asset.id === candidateAsset.id);
+  assert.equal(publishedAsset.formalRevision, 1, 'the human publication created the exact formal revision in the real Store');
+  const publishedSha = publishedAsset.revisions.find((revision: any) => revision.revision === publishedAsset.formalRevision).sha256;
+  const formalRef = { authority: 'studio-source', id: candidateAsset.id, version: String(publishedAsset.formalRevision), sha256: publishedSha, projectId: project.id, locator: system.id };
+
+  // 4. An ordinary analysis task in another project reads the formal body through the local MCP.
+  const { project: using } = await readJson(await host.request('/api/projects', 'POST', { name: 'E02 普通分析' }), 201);
+  const useTask = await readJson(await host.request(`/api/studio/systems/${system.id}/use`, 'POST', { requestId: randomUUID(), projectId: using.id }));
+  const analysisRoute = `/api/projects/${using.id}/tasks/${useTask.task.id}`;
+  const total = Array.from(formalBody).length;
+  let readFormal: any, fullPage: any, partialPage: any, followPage: any, packReply: any;
+  await runTurn(using.id, useTask.task.id, system.id, 'analysis', ({ recentToolResults }) => {
+    const index = recentToolResults.length;
+    const parse = (position: number) => JSON.parse(providerMessageText(recentToolResults[position].content));
+    if (index === 0) return { calls: [{ name: 'studio_assets', arguments: { action: 'catalog', systemId: system.id, payload: {} } }] };
+    if (index === 1) return { calls: [{ name: 'studio_assets', arguments: { action: 'read', systemId: system.id, payload: { assetId: candidateAsset.id } } }] };
+    if (index === 2) { readFormal = parse(1); return { calls: [{ name: 'studio_assets', arguments: { action: 'read-source', systemId: system.id, payload: { ref: formalRef } } }] }; }
+    if (index === 3) { fullPage = parse(2); return { calls: [{ name: 'studio_assets', arguments: { action: 'read-source', systemId: system.id, payload: { ref: formalRef, start: 0, length: total - 5 } } }] }; }
+    if (index === 4) { partialPage = parse(3); return { calls: [{ name: 'studio_assets', arguments: { action: 'read-source', systemId: system.id, payload: partialPage.continuation } }] }; }
+    if (index === 5) { followPage = parse(4); return { calls: [{ name: 'studio_assets', arguments: { action: 'reason', systemId: system.id, payload: { ref: formalRef, itemId: 'synthetic-item', purpose: 'rule-execution', factsRef: formalRef } } }] }; }
+    if (index === 6) return { calls: [{ name: 'studio_assets', arguments: { action: 'save-asset', systemId: system.id, payload: { kind: 'rule', title: 'E02 越权写入', body: 'E02_MUST_NEVER_BE_SAVED', scope: '合成', sources: [formalRef], checks: [] } } }] };
+    if (index === 7) return { calls: [{ name: 'studio_assets', arguments: { action: 'pack-read', systemId: system.id, payload: {} } }] };
+    packReply = parse(7);
+    return { text: 'E02_ANALYSIS_DONE' };
+  }, '请核对正式规则、分页读取来源，并尝试越权动作。');
+
+  // 5. Exactly the five read actions ran through real MCP tools/call; reason/save-asset/pack-read did not.
+  const analysisState = await readJson(await host.request(analysisRoute));
+  const caps = analysisState.snapshot.capabilities.localAssetMcp as { tools: string[]; clientCalls: number; serverHandlerCalls: number } | undefined;
+  assert.ok(caps, 'the analysis task snapshot must expose the worker-local asset MCP state');
+  assert.ok(caps.tools.includes('studio_assets'), `registered tools: ${JSON.stringify(caps.tools)}`);
+  assert.equal(caps.clientCalls, 5, 'catalog + read + three read-source pages ran through MCP; reason/save-asset/pack-read gained no MCP routing');
+  assert.equal(caps.serverHandlerCalls, 5);
+
+  // 6. The unique formal body and exact identity reached the model through MCP tool results.
+  assert.equal(readFormal.ref.version, String(publishedAsset.formalRevision), 'read returns the exact formal version');
+  assert.equal(readFormal.ref.sha256, publishedSha, 'read returns the exact published hash');
+  assert.equal(fullPage.ref.sha256, publishedSha, 'read-source keeps the exact original ref identity');
+  assert.equal(fullPage.text, formalBody, 'the unique formal body from the real Store reaches the model in one complete page');
+  assert.equal(fullPage.range.total, total);
+  const seen = JSON.stringify(provider.requests.map(request => request.body.messages));
+  assert.ok(seen.includes(formalBody), 'the unique formal body reaches the model transcript');
+  assert.ok(seen.includes('E02_POLICY_UNIQUE_'), 'the real original source body reached the construction model transcript');
+
+  // 7. The original continuation contract survives the MCP round-trip exactly.
+  assert.deepEqual(partialPage.range, { start: 0, end: total - 5, total, unit: 'unicode-codepoints' });
+  assert.equal(partialPage.continuation.start, total - 5, 'the continuation carries the exact original selector');
+  assert.deepEqual(partialPage.continuation.ref, fullPage.ref);
+  assert.equal(followPage.text, formalBody.slice(total - 5), 'following the exact continuation recovers the remaining body');
+  assert.equal(partialPage.text + followPage.text, formalBody);
+  assert.equal(followPage.range.end, total);
+  assert.equal(followPage.continuation, null, 'the final page ends the original continuation chain');
+
+  // 8. The native session keeps the original receipts and typed refusals.
+  const entries = await nativeEntries(analysisState.task.sessionFile);
+  const studioResults = entries.filter(entry => entry.message?.role === 'toolResult' && entry.message.toolName === 'studio_assets').map(entry => entry.message);
+  assert.equal(studioResults.length, 8);
+  for (const message of studioResults.slice(0, 5)) {
+    assert.equal(message.isError, false);
+    assert.equal(message.details.type, 'optracall.studio', 'each MCP-routed read keeps its original native receipt shape');
+  }
+  assert.equal(studioResults[2].details.action, 'read-source');
+  assert.equal(studioResults[2].details.result.ref.sha256, publishedSha, 'the exact published hash reaches the native receipt');
+  assert.equal(studioResults[5].isError, true, 'reason without a rule-execution publication stays a typed refusal on its original direct path');
+  assert.match(providerMessageText(studioResults[5].content), /studio_rule_execution_not_published/);
+  assert.equal(studioResults[6].isError, true, 'a write action from an analysis task never reaches the Store');
+  assert.equal(studioResults[7].isError, false, 'pack-read keeps its original direct contract');
+  assert.equal(packReply.enterpriseId, null);
+
+  // 9. The refused write created nothing in the real Store.
+  const afterAnalysis = (await readJson(await host.request(`/api/studio/systems/${system.id}`))).system;
+  assert.equal(afterAnalysis.assets.length, 1);
+  assert.equal(afterAnalysis.assets[0].revisions.length, 1);
+  assert.equal(JSON.stringify(afterAnalysis).includes('E02_MUST_NEVER_BE_SAVED'), false, 'the refused write left no trace in the real Studio Store');
 });
 
 test('#155 E02/AB03: the real SAP method-extraction source-reader session reads the bound session record through the local asset MCP', { timeout: 180_000 }, async t => {
