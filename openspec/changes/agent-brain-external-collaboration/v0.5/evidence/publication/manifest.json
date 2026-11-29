@@ -1,5 +1,5 @@
 {
-  "scope": "Publication-only confirmation, history and independent review evidence; excludes this manifest. No product acceptance.",
+  "scope": "Publication-only confirmation, history, remote readback and independent review evidence; excludes this manifest. No product acceptance.",
   "files": [
     {
       "path": "independent/checks.json",
@@ -32,6 +32,16 @@
       "sha256": "60459dbf8aaa34ad787d51775854923ccefe784b8a0754e0065cdb4ec76c7012"
     },
     {
+      "path": "independent/result-increment-inputs.json",
+      "bytes": 6834,
+      "sha256": "bdd53ea312ec9048162c8a8c6afac3166cdd5f441d76e991c4cf3bff7676c96c"
+    },
+    {
+      "path": "independent/result-increment.md",
+      "bytes": 4237,
+      "sha256": "2bb1c17f345103a083e3394bc36730a339c7e8d0014acab10abb458bc0160c3f"
+    },
+    {
       "path": "inputs/issue-body-template.md",
       "bytes": 12853,
       "sha256": "6fcbfb3426092bcbcbf2d3b309f1c1947bb0881a96493bb296db4f24d88cb7d8"
@@ -40,6 +50,11 @@
       "path": "pm-checks.json",
       "bytes": 1389,
       "sha256": "ddbe9bc4e5e302a2b283cef1d5f8d9f6e2cdd4b884384bb853f83744d8f0c4a6"
+    },
+    {
+      "path": "remote-verification.json",
+      "bytes": 955,
+      "sha256": "784063d6a8bfe5d30299b54ff7e96711510f5c716e912fee08b67ad6e6d30bf9"
     }
   ]
 }
