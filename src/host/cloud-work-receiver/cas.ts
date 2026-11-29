@@ -7,6 +7,7 @@
 import { ExternalWorkError } from '../external-work-types.ts';
 import type { CloudCommitValue, CloudRunIdentity, CloudTreeEntry, CloudWorkReceiverAdapter, CloudWorkState } from './types.ts';
 import { CLOUD_WORK_STATE_SCHEMA, CloudRefConflictError } from './types.ts';
+import { assertCloudStateCapacity } from './state.ts';
 
 export const CLOUD_STATE_PATH_PREFIX = 'optracall-cloud-work';
 const DEFAULT_MAX_CAS_ATTEMPTS = 8;
@@ -71,6 +72,7 @@ export async function persistCloudState(
     const built = build(base);
     if (!built) return null;
     const nextState = built.state;
+    assertCloudStateCapacity(nextState);
     nextState.lastWriter = {
       runId: writer.run.runId,
       eventId: writer.run.eventId,

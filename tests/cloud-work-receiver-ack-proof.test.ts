@@ -51,6 +51,24 @@ test('提交成功但 ACK 丢失：恢复只核原提交与回执并补同一通
   assert.equal(report.processed.filter(item => item.commentId === claim.id && item.outcome === 'accepted').length, 0);
 });
 
+test('a lost conflict ACK is recovered from the persisted conflict event without issuing a second claim', async () => {
+  const { cloud, fire, rescan } = setup();
+  const original = cloud.addComment({ body: v2CommentBody('claim', { requestId: 'ack-conflict' }), userId: WORKER_A });
+  await fire(original.id);
+  const replay = cloud.addComment({ body: v2CommentBody('claim', { requestId: 'ack-conflict', agentInstance: 'other-instance' }), userId: WORKER_A });
+  cloud.hooks.createCommentMode = 'throw';
+  const report = await fire(replay.id);
+  assert.equal(report.processed[0]!.outcome, 'conflict');
+  assert.equal(report.processed[0]!.ack, undefined);
+  cloud.hooks.createCommentMode = 'ok';
+  await rescan();
+  const conflictAcks = cloud.ackComments().filter(item => item.payload.requestId === 'ack-conflict' && item.payload.outcome === 'conflict');
+  assert.equal(conflictAcks.length, 1, 'the lost conflict confirmation is restored exactly once');
+  const state = cloud.stateAt(null, cloud.issue.number)!;
+  assert.equal(state.claim!.epoch, 1, 'conflict recovery cannot issue a second claim');
+  assert.equal(state.receipts.filter(receipt => receipt.requestId === 'ack-conflict').length, 1, 'the original receipt is not duplicated');
+});
+
 test('评论已创建但响应不明：重读核定既有 ACK，不双发通知、不双发状态', async () => {
   const { cloud, fire, rescan } = setup();
   const claim = cloud.addComment({ body: v2CommentBody('claim', { requestId: 'ack-unknown' }), userId: WORKER_A });

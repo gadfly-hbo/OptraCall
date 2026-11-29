@@ -326,6 +326,19 @@ export class CloudWorkReceiver {
         return; // 响应仍不明：留给下一次恢复，不重试风暴。
       }
     }
+    // 冲突也是已持久化的确认事实：ACK 丢失时按 conflict event 的 seq 定位原提交，
+    // 只补同一冲突通知，不新增 receipt、claim 或任何新资格。
+    for (const event of base.state.events) {
+      if (event.outcome !== 'conflict' || !event.requestId || findAckComment(comments, event.requestId, event.seq)) continue;
+      const commit = await findCommitBySeq(this.#adapter, base.tipCommit, event.seq);
+      if (!commit) continue;
+      const payload = conflictAckPayload(event.requestId, event.seq, base.state.work.workId, base.state.revision, commit.sha);
+      try {
+        await this.#adapter.createComment(issueNumber, ackBody(payload));
+      } catch {
+        return; // 响应仍不明：留给下一次恢复，不重试风暴。
+      }
+    }
   }
 
   /**

@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { CloudWorkReceiver } from '../src/host/cloud-work-receiver/receiver.ts';
+import { applyCloudWorkRequest } from '../src/host/cloud-work-receiver/state.ts';
 import { CLOUD_WORK_STATE_REF } from '../src/host/cloud-work-receiver/types.ts';
 import {
   createMemoryCloud, makeIssueBody, makeRegister, makeRun, receiverConfig, v2CommentBody,
@@ -202,17 +203,55 @@ test('supplement 是同 Issue 新 revision；旧失败/claim/交付保留；canc
   assert.equal(oldReport.processed[0]!.reason, 'revision-mismatch');
   assert.equal(cloud.stateAt(null, cloud.issue.number)!.revision, 2);
 
+  // review 必须显式携带 accepted/rejected；没有 decision 的旧格式只留痕，不授控制资格。
+  const missingDecision = cloud.addComment({ body: v2CommentBody('review', { requestId: 's-review-missing', revision: 2, deliveryId: 'delivery-1' }), userId: PUBLISHER_ID });
+  const missingDecisionReport = await fire(missingDecision.id);
+  assert.equal(missingDecisionReport.processed[0]!.outcome, 'trace');
+  assert.equal(missingDecisionReport.processed[0]!.reason, 'protocol-invalid');
+
   // review（publisher）针对既有交付，终止后续资格。
-  const review = cloud.addComment({ body: v2CommentBody('review', { requestId: 's-review', revision: 2, deliveryId: 'delivery-1' }), userId: PUBLISHER_ID });
+  const review = cloud.addComment({ body: v2CommentBody('review', { requestId: 's-review', revision: 2, deliveryId: 'delivery-1', decision: 'accepted' }), userId: PUBLISHER_ID });
   const reviewReport = await fire(review.id);
   assert.equal(reviewReport.processed[0]!.outcome, 'accepted');
   state = cloud.stateAt(null, cloud.issue.number)!;
-  assert.equal(state.phase, 'reviewed');
-  assert.equal(state.controls.some(control => control.kind === 'review'), true);
+  assert.equal(state.phase, 'accepted');
+  assert.equal(state.controls.find(control => control.kind === 'review')!.decision, 'accepted');
   const afterReview = cloud.addComment({ body: v2CommentBody('claim', { requestId: 's-after', revision: 2 }), userId: WORKER_A });
   const afterReport = await fire(afterReview.id);
   assert.equal(afterReport.processed[0]!.outcome, 'rejected');
   assert.equal(afterReport.processed[0]!.reason, 'work-closed');
+});
+
+test('review rejected ends the work and claim without creating a new revision or erasing delivery history', async () => {
+  const { cloud, fire } = setup();
+  const claim = cloud.addComment({ body: v2CommentBody('claim', { requestId: 'rj-claim' }), userId: WORKER_A });
+  await fire(claim.id);
+  const claimId = cloud.stateAt(null, cloud.issue.number)!.claim!.claimId;
+  const deliver = cloud.addComment({ body: `正文\n${v2CommentBody('deliver', { requestId: 'rj-deliver', claimId, epoch: 1, deliveryId: 'rj-delivery-1' })}`, userId: WORKER_A });
+  await fire(deliver.id);
+  const review = cloud.addComment({ body: v2CommentBody('review', { requestId: 'rj-review', deliveryId: 'rj-delivery-1', decision: 'rejected' }), userId: PUBLISHER_ID });
+  const report = await fire(review.id);
+  assert.equal(report.processed[0]!.outcome, 'accepted');
+  const state = cloud.stateAt(null, cloud.issue.number)!;
+  assert.equal(state.phase, 'rejected');
+  assert.equal(state.revision, 1);
+  assert.equal(state.deliveries.length, 1);
+  assert.equal(state.controls.find(control => control.kind === 'review')!.decision, 'rejected');
+  const late = cloud.addComment({ body: v2CommentBody('claim', { requestId: 'rj-after' }), userId: WORKER_A });
+  const lateReport = await fire(late.id);
+  assert.equal(lateReport.processed[0]!.outcome, 'rejected');
+  assert.equal(lateReport.processed[0]!.reason, 'work-closed');
+});
+
+test('cloud state capacity fails closed instead of growing without a bound', async () => {
+  const { cloud, fire } = setup();
+  const initial = cloud.addComment({ body: v2CommentBody('claim', { requestId: 'capacity-initial' }), userId: WORKER_A });
+  await fire(initial.id);
+  const state = cloud.stateAt(null, cloud.issue.number)!;
+  state.events = Array.from({ length: 10_000 }, () => ({ seq: 1, commentId: 1, commentStatus: 'created' as const, kind: 'request' as const, acceptedAt: iso(clock.t), runId: 'run-1', eventId: 'event-run-1' }));
+  const request = { action: 'claim' as const, workId: 'work-1', revision: 1, requestId: 'capacity', principal: String(WORKER_A), commentText: '', commentTextSha256: 'a'.repeat(64), requestHash: 'b'.repeat(64), commentId: 999, commentCreatedAt: iso(clock.t) };
+  assert.throws(() => applyCloudWorkRequest(state, request, { acceptedAt: iso(clock.t), nowMillis: clock.t, leaseMinutes: 30, run: makeRun('run-1') }), (error: unknown) => (error as { code?: string }).code === 'cloud_receiver_state_full');
+  assert.equal(state.events.length, 10_000, 'a full state cannot append another event');
 });
 
 test('cancel 由 publisher 终止；执行者请求与迟到评论只入历史', async () => {

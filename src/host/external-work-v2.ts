@@ -14,6 +14,7 @@ export type ExternalWorkV2Request = {
   claimId?: string;
   epoch?: number;
   deliveryId?: string;
+  decision?: 'accepted' | 'rejected';
   facts?: { done: string[]; notDone: string[]; failed: string[]; unknown: string[] };
   files?: ExternalWorkV2File[];
   commentText: string;
@@ -21,7 +22,7 @@ export type ExternalWorkV2Request = {
 };
 
 const ACTIONS: readonly ExternalWorkV2Action[] = ['claim', 'start', 'progress', 'renew', 'release', 'question', 'deliver', 'supplement', 'review', 'cancel'];
-const COMMON_KEYS = ['protocol', 'action', 'workId', 'revision', 'requestId', 'principal', 'agentInstance', 'claimId', 'epoch', 'deliveryId', 'facts', 'files'];
+const COMMON_KEYS = ['protocol', 'action', 'workId', 'revision', 'requestId', 'principal', 'agentInstance', 'claimId', 'epoch', 'deliveryId', 'decision', 'facts', 'files'];
 const MAX_COMMENT_BYTES = 64 * 1024;
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
 const MAX_TOTAL_BYTES = 50 * 1024 * 1024;
@@ -100,11 +101,16 @@ export function parseOptraCallWorkV2Comment(input: { envelope: 'created' | 'edit
   if (raw.claimId !== undefined) request.claimId = text(raw.claimId, 100);
   if (raw.epoch !== undefined) request.epoch = positive(raw.epoch);
   if (raw.deliveryId !== undefined) request.deliveryId = text(raw.deliveryId, 100);
+  if (raw.decision !== undefined) {
+    if (action !== 'review' || raw.decision !== 'accepted' && raw.decision !== 'rejected') throw invalid();
+    request.decision = raw.decision;
+  }
   if (['start', 'progress', 'renew', 'release', 'deliver'].includes(action) && (!request.claimId || !request.epoch)) throw invalid();
-  if (action === 'claim' && (raw.claimId !== undefined || raw.epoch !== undefined || raw.deliveryId !== undefined || raw.facts !== undefined || raw.files !== undefined)) throw invalid();
+  if (action === 'claim' && (raw.claimId !== undefined || raw.epoch !== undefined || raw.deliveryId !== undefined || raw.decision !== undefined || raw.facts !== undefined || raw.files !== undefined)) throw invalid();
   if (action === 'deliver' || action === 'review') {
     if (!request.deliveryId) throw invalid();
   } else if (raw.deliveryId !== undefined) throw invalid();
+  if (action === 'review' && !request.decision) throw invalid();
   if (action === 'deliver') {
     if (raw.facts !== undefined) request.facts = facts(raw.facts);
     request.files = files(raw.files);

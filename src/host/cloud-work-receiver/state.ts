@@ -6,6 +6,7 @@
  * 资格裁定，不做专业核验；接受/不接受的业务判断仍在本地原 Agent。
  */
 import type { ExternalWorkV2Register } from '../external-work-v2.ts';
+import { ExternalWorkError } from '../external-work-types.ts';
 import type {
   CloudApplyResult,
   CloudClaimRecord,
@@ -22,6 +23,12 @@ const PUBLISHER_ACTIONS = ['supplement', 'review', 'cancel'] as const;
 
 function clone(state: CloudWorkState): CloudWorkState {
   return structuredClone(state);
+}
+
+export const MAX_CLOUD_STATE_RECORDS = 10_000;
+export function assertCloudStateCapacity(state: CloudWorkState): void {
+  const count = state.events.length + state.deliveries.length + state.controls.length + state.receipts.length + state.history.length;
+  if (count >= MAX_CLOUD_STATE_RECORDS) throw new ExternalWorkError('cloud_receiver_state_full', 413);
 }
 
 export function initialCloudWorkState(register: ExternalWorkV2Register, issueNumber: number, repository: string, registerSha256: string): CloudWorkState {
@@ -124,6 +131,7 @@ function closeActiveClaim(m: Mutable, context: CloudRequestContext, status: Clou
  * 每次裁定的 seq 由调用方保证基于最新持久 base（CAS 冲突后必须重读重算再调用本函数）。
  */
 export function applyCloudWorkRequest(state: CloudWorkState, request: ParsedCloudRequest, context: CloudRequestContext): CloudApplyResult {
+  assertCloudStateCapacity(state);
   const next = clone(state);
   const m: Mutable = { state: next, seq: next.seq + 1 };
 
@@ -294,17 +302,18 @@ export function applyCloudWorkRequest(state: CloudWorkState, request: ParsedClou
       return accept(m, request, context, { revision: next.revision });
     }
     case 'review': {
+      if (!request.decision) return reject(m, request, context, 'decision-required');
       if (!request.deliveryId || !next.deliveries.some(delivery => delivery.deliveryId === request.deliveryId)) {
         return reject(m, request, context, 'delivery-unknown');
       }
       closeActiveClaim(m, context, 'superseded', 'closed-claim');
       next.controls.push({
-        kind: 'review', revision: next.revision, principal: request.principal,
+        kind: 'review', decision: request.decision, revision: next.revision, principal: request.principal,
         requestId: request.requestId, requestHash: request.requestHash, deliveryId: request.deliveryId,
         commentTextSha256: request.commentTextSha256, acceptedAt: context.acceptedAt, inputCommentId: request.commentId,
       });
       // 接受/不接受的专业结论在本地原 Agent；云端只登记发布者控制并终止后续外部资格。
-      next.phase = 'reviewed';
+      next.phase = request.decision;
       return accept(m, request, context, { deliveryId: request.deliveryId });
     }
     case 'cancel': {

@@ -1,4 +1,4 @@
-# E12 受审 GitHub Actions 接单器实施设计（待纳入工作树）
+# E12 受审 GitHub Actions 接单器实施设计
 
 ## 1. 官方事实
 
@@ -10,7 +10,7 @@
 ## 2. 文件与运行身份
 
 - Workflow：`.github/workflows/optracall-work-receiver.yml`。`on.issue_comment.types=[created,edited,deleted]`，可选 `workflow_dispatch` 仅作维护者显式补扫（输入 issueNumber），本地拉取不 dispatch。
-- Handler：`scripts/cloud-work-receiver/` 内的纯协议/状态/CAS 模块和入口；不读取 OptraCall 数据根、令牌、资产库或 Pi 会话。
+- 核心模块：`src/host/cloud-work-receiver/` 内的纯协议/状态/CAS/证明代码；Actions 入口：`scripts/cloud-work-receiver/`。不读取 OptraCall 数据根、令牌、资产库或 Pi 会话。
 - Workflow 权限：`contents:write`、`issues:write`、`actions:read`；不申请无关权限。Action 依赖在实施时从官方来源核精确 SHA，不猜版本。
 - 并发组：`optracall-work-${repositoryId}-${issueNumber}`，`cancel-in-progress:false`、`queue:max`。它只减少竞争，所有正确性仍由持久 CAS/去重保证。
 

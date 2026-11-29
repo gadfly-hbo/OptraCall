@@ -13,8 +13,8 @@ export const CLOUD_WORK_STATE_REF = 'refs/heads/optracall-work-state';
 export const DEFAULT_CLOUD_LEASE_MINUTES = 30;
 
 /** 云端工作阶段。claimed（已领取待开工）与 running（执行中，start 后）严格分开；终局阶段终止后续资格。 */
-export type CloudWorkPhase = 'awaiting-claim' | 'claimed' | 'running' | 'delivered' | 'reviewed' | 'cancelled' | 'expired';
-export const TERMINAL_CLOUD_WORK_PHASES: readonly CloudWorkPhase[] = ['reviewed', 'cancelled', 'expired'];
+export type CloudWorkPhase = 'awaiting-claim' | 'claimed' | 'running' | 'delivered' | 'accepted' | 'rejected' | 'cancelled' | 'expired';
+export const TERMINAL_CLOUD_WORK_PHASES: readonly CloudWorkPhase[] = ['accepted', 'rejected', 'cancelled', 'expired'];
 
 export type CloudRunIdentity = {
   repository: string;
@@ -137,6 +137,7 @@ export type CloudDeliveryRecord = {
 
 export type CloudControlRecord = {
   kind: 'supplement' | 'review' | 'cancel';
+  decision?: 'accepted' | 'rejected';
   revision: number;
   principal: string;
   requestId: string;
@@ -270,6 +271,7 @@ export type ParsedCloudRequest = {
   claimId?: string;
   epoch?: number;
   deliveryId?: string;
+  decision?: 'accepted' | 'rejected';
   facts?: { done: string[]; notDone: string[]; failed: string[]; unknown: string[] };
   files?: ExternalWorkV2File[];
   commentText: string;
