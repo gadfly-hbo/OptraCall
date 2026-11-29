@@ -152,6 +152,13 @@ test('bridge rejects new and in-flight calls after close, refusing late content'
   );
 });
 
+test('an eligible worker never silently bypasses MCP after bridge construction fails', async () => {
+  const source = await readFile(new URL('../src/agent/project-session.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(source, /catch\s*\{\s*localAssetMcp\s*=\s*undefined;\s*\}/, 'a failed bridge must not disappear into the direct Host path');
+  assert.match(source, /localAssetMcpFailure\s*=\s*['"]local_asset_mcp_unavailable['"]/, 'the failure must remain observable');
+  assert.match(source, /if\s*\(viaLocalMcp\s*&&\s*!localAssetMcp\)\s*throw new Error\(localAssetMcpFailure/, 'eligible semantic reads must fail explicitly when the bridge is unavailable');
+});
+
 // ---------------------------------------------------------------------------
 // 3. Static guard: the bridge never overwrites official Pi/MCP instances.
 // ---------------------------------------------------------------------------

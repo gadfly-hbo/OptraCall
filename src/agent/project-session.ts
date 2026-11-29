@@ -110,6 +110,7 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
   // original project-task only). Created in open(), closed in dispose(). When present,
   // the compatible read_semantic_context tool routes through a real MCP tools/call.
   let localAssetMcp: LocalAssetMcpBridge | undefined;
+  let localAssetMcpFailure: string | undefined;
   let unavailableSkills: string[] = [];
   let analysisPython: AnalysisPythonAvailability | undefined;
   let executionId: string | undefined;
@@ -503,12 +504,14 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
     // native receipt are unchanged, and _meta is never an authorization. Excluded: fixedInput
     // (fixed-draft/text-only/source-reader/…), protectedExecution (incl. managed ordinary),
     // member pack, subagents, and sessions without a semantic port. A bridge construction
-    // failure degrades to the original direct Host path without blocking other tools.
+    // failure makes the semantic read fail explicitly without blocking other tools; it never
+    // silently takes the direct Host path because the confirmed contract requires real MCP IO.
     const localAssetMcpEligible = !fixedInput() && !o.protectedExecution && !o.memberPackWorkspaceRoot && !o.memberPackExecutionScope && !o.workspace && Boolean(o.projectId) && Boolean(o.taskId) && (o.semanticContextEnabled || graphReader);
     if (localAssetMcpEligible && !localAssetMcp) {
       try {
         localAssetMcp = await createLocalAssetMcpBridge({ invoke: (invocation, signal) => requestHostTool(invocation, signal, 'semantic_context_run_unavailable') as Promise<{ content: { type: 'text'; text: string }[]; details: unknown }> });
-      } catch { localAssetMcp = undefined; }
+        localAssetMcpFailure = undefined;
+      } catch { localAssetMcp = undefined; localAssetMcpFailure = 'local_asset_mcp_unavailable'; }
     }
     const recordSourceDelivery = (native:SessionManager, current:ActiveRun, name:string, toolCallId:string, details:unknown) => {
       if (!o.taskId || o.workspace || !tracksTaskSource(name)) return;
@@ -600,7 +603,8 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
           // capability routes read_semantic_context find/read/trace/graph through a real local
           // MCP tools/call. The MCP handler forwards to the same requestHostTool, so the Host
           // recheck, payload limits, native receipt and error codes below are unchanged.
-          const viaLocalMcp = feature === 'semantic-context' && action === 'read' && localAssetMcp !== undefined;
+          const viaLocalMcp = feature === 'semantic-context' && action === 'read' && localAssetMcpEligible;
+          if (viaLocalMcp && !localAssetMcp) throw new Error(localAssetMcpFailure ?? 'local_asset_mcp_unavailable');
           const value = (viaLocalMcp
             ? await localAssetMcp!.callSemanticContext(
                 { action: String(sourceAction), ...sourceInput },
