@@ -116,3 +116,133 @@ export function parseOptraCallWorkV2Comment(input: { envelope: 'created' | 'edit
 export function externalWorkV2RequestHash(request: ExternalWorkV2Request): string {
   return sha256(canonical(request));
 }
+
+// E04 register metadata: publisher-only registration carried inside the frozen Issue body.
+// It is NOT an executor action; the ordinary claim/start/renew/release/deliver comment rules above
+// stay unchanged, and a register block never grants a claim.
+export type ExternalWorkV2RegisterDisclosure = { source: { authority: string; id: string; version: string; hash: string }; text: string; sha256: string; mediaType?: string };
+export type ExternalWorkV2Register = {
+  protocol: 'optracall-work/v2';
+  action: 'register';
+  workId: string;
+  revision: number;
+  projectId: string;
+  taskId: string;
+  repository: string;
+  publisherAccountId: string;
+  allowedGitHubAccounts: string[];
+  goal: string;
+  scope: string;
+  forbidden: string;
+  criteria: string;
+  disclosures: ExternalWorkV2RegisterDisclosure[];
+  validFrom: string;
+  validUntil: string;
+  resourcePolicy: { maxWorks: number; windowHours: number };
+};
+
+const REGISTER_KEYS = ['protocol', 'action', 'workId', 'revision', 'projectId', 'taskId', 'repository', 'publisherAccountId', 'allowedGitHubAccounts', 'goal', 'scope', 'forbidden', 'criteria', 'validFrom', 'validUntil', 'resourcePolicy', 'disclosures'];
+const registerDisclosureHashMismatch = () => new ExternalWorkError('external_v2_disclosure_hash_mismatch', 400);
+
+/** Deterministic canonical serialization: fixed key order, then wrapped in exactly one machine block. */
+export function serializeExternalWorkV2Register(register: ExternalWorkV2Register): string {
+  const canonicalRegister = {
+    protocol: 'optracall-work/v2' as const,
+    action: 'register' as const,
+    workId: register.workId,
+    revision: register.revision,
+    projectId: register.projectId,
+    taskId: register.taskId,
+    repository: register.repository,
+    publisherAccountId: register.publisherAccountId,
+    allowedGitHubAccounts: register.allowedGitHubAccounts,
+    goal: register.goal,
+    scope: register.scope,
+    forbidden: register.forbidden,
+    criteria: register.criteria,
+    validFrom: register.validFrom,
+    validUntil: register.validUntil,
+    resourcePolicy: { maxWorks: register.resourcePolicy.maxWorks, windowHours: register.resourcePolicy.windowHours },
+    disclosures: register.disclosures.map(disclosure => ({
+      source: { authority: disclosure.source.authority, id: disclosure.source.id, version: disclosure.source.version, hash: disclosure.source.hash },
+      text: disclosure.text,
+      sha256: disclosure.sha256,
+      ...(disclosure.mediaType === undefined ? {} : { mediaType: disclosure.mediaType }),
+    })),
+  };
+  return `\`\`\`optracall-work/v2\n${JSON.stringify(canonicalRegister)}\n\`\`\``;
+}
+
+function registerDate(value: unknown): string {
+  const text = registerText(value, 40);
+  if (!Number.isFinite(Date.parse(text)) || new Date(text).toISOString() !== text) throw invalid();
+  return text;
+}
+function registerText(value: unknown, max: number): string {
+  if (typeof value !== 'string' || !value.length || value !== value.trim() || value.length > max || /[\u0000-\u001f\u007f]/.test(value)) throw invalid();
+  return value;
+}
+/** Disclosure text may be multi-line (newlines allowed) but never carries NUL and stays bounded. */
+function registerDisclosureText(value: unknown): string {
+  if (typeof value !== 'string' || !value.length || value !== value.trim() || value.includes('\u0000') || Buffer.byteLength(value, 'utf8') > 64 * 1024) throw invalid();
+  return value;
+}
+function registerDisclosure(value: unknown): ExternalWorkV2RegisterDisclosure {
+  if (!isRecord(value) || Object.keys(value).some(key => !['source', 'text', 'sha256', 'mediaType'].includes(key))) throw invalid();
+  const source = value.source;
+  if (!isRecord(source) || Object.keys(source).some(key => !['authority', 'id', 'version', 'hash'].includes(key))) throw invalid();
+  const parsedSource = { authority: registerText(source.authority, 200), id: registerText(source.id, 300), version: registerText(source.version, 200), hash: registerText(source.hash, 64) };
+  if (!/^[a-f0-9]{64}$/.test(parsedSource.hash)) throw invalid();
+  const text = registerDisclosureText(value.text);
+  const hash = registerText(value.sha256, 64);
+  if (!/^[a-f0-9]{64}$/.test(hash)) throw invalid();
+  // The Host always recomputes the UTF-8 hash of the exact text; a mismatch is a hard refusal.
+  if (sha256(text) !== hash) throw registerDisclosureHashMismatch();
+  return { source: parsedSource, text, sha256: hash, ...(value.mediaType === undefined ? {} : { mediaType: registerText(value.mediaType, 100) }) };
+}
+
+/**
+ * Parse exactly one register machine block out of a frozen Issue/revision body. It is strict: a
+ * second block, an executor action, an unknown key or a bad disclosure hash is refused. This never
+ * authorizes a claim — it only reads back the publisher registration the Host itself rendered.
+ */
+export function parseOptraCallWorkV2Register(body: string): ExternalWorkV2Register {
+  if (typeof body !== 'string') throw invalid();
+  const blocks = [...body.matchAll(/```optracall-work\/v2\s*\n([\s\S]*?)\n```/g)];
+  if (blocks.length !== 1) throw invalid();
+  let raw: unknown;
+  try { raw = JSON.parse(blocks[0]![1]!); } catch { throw invalid(); }
+  if (!isRecord(raw) || Object.keys(raw).some(key => !REGISTER_KEYS.includes(key))) throw invalid();
+  if (raw.protocol !== 'optracall-work/v2' || raw.action !== 'register') throw invalid();
+  const accounts = raw.allowedGitHubAccounts;
+  if (!Array.isArray(accounts) || !accounts.length || accounts.length > 50) throw invalid();
+  const allowedGitHubAccounts = accounts.map(account => registerText(account, 100));
+  if (new Set(allowedGitHubAccounts).size !== allowedGitHubAccounts.length) throw invalid();
+  const publisherAccountId = registerText(raw.publisherAccountId, 100);
+  if (!allowedGitHubAccounts.includes(publisherAccountId)) throw invalid();
+  const repository = registerText(raw.repository, 300);
+  if (!/^[a-z0-9][a-z0-9_.-]*\/[a-z0-9_.-]+$/i.test(repository)) throw invalid();
+  const disclosures = raw.disclosures;
+  if (!Array.isArray(disclosures) || disclosures.length > 50) throw invalid();
+  const policy = raw.resourcePolicy;
+  if (!isRecord(policy) || Object.keys(policy).some(key => !['maxWorks', 'windowHours'].includes(key))) throw invalid();
+  return {
+    protocol: 'optracall-work/v2',
+    action: 'register',
+    workId: registerText(raw.workId, 100),
+    revision: positive(raw.revision),
+    projectId: registerText(raw.projectId, 100),
+    taskId: registerText(raw.taskId, 100),
+    repository,
+    publisherAccountId,
+    allowedGitHubAccounts,
+    goal: registerText(raw.goal, 4000),
+    scope: registerText(raw.scope, 4000),
+    forbidden: registerText(raw.forbidden, 4000),
+    criteria: registerText(raw.criteria, 4000),
+    disclosures: disclosures.map(registerDisclosure),
+    validFrom: registerDate(raw.validFrom),
+    validUntil: registerDate(raw.validUntil),
+    resourcePolicy: { maxWorks: positive(policy.maxWorks), windowHours: positive(policy.windowHours) },
+  };
+}

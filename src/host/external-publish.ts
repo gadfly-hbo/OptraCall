@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { ExternalWorkError, externalText } from './external-work-types.ts';
 import type { ExternalPublicationAction, PublicationAttempt } from './external-work-types.ts';
 import type { ExternalWorkStore } from './external-work-store.ts';
+import { deriveExternalWorkSupplement, renderExternalWorkIssue } from './external-work-issue.ts';
 
 /**
  * Host-owned publication orchestration for external GitHub work (Issue #155 S2/E02).
@@ -95,6 +96,24 @@ export class ExternalPublisher {
     const grant = await this.#store.getGrant(work.grantId);
     if (!grant || grant.grantVersion !== work.grantVersion) throw new ExternalWorkError('external_work_not_found', 404);
     const repositoryId = grant.repository.stableId;
+
+    // v0.5 E04 (spec §5/AB07/AB08): a v2 publication is a frozen contract. The body must be
+    // byte-identical to the deterministic template rendered from the same snapshot; anything else —
+    // a smuggled extra source, a localhost MCP entry, an internal path or a one-character edit — is
+    // refused before any identity is reserved and before any outbound, so transport stays at zero.
+    // An oversized template surfaces as external_publication_invalid from the renderer. Legacy works
+    // (no protocol) keep the original free-form body contract untouched.
+    if (grant.protocol === 'optracall-work/v2') {
+      let expected: string;
+      if (input.action === 'issue-comment') {
+        const supplement = await deriveExternalWorkSupplement(this.#store, workId, revision);
+        if (!supplement) throw new ExternalWorkError('external_publication_disclosure_conflict', 409);
+        expected = renderExternalWorkIssue(grant, work, revision, 'issue-comment', supplement);
+      } else {
+        expected = renderExternalWorkIssue(grant, work, revision, 'issue-create');
+      }
+      if (body !== expected) throw new ExternalWorkError('external_publication_disclosure_conflict', 409);
+    }
 
     // An already-reserved identity returns its original attempt — repeats and
     // restarts never re-run the anchor guards and never re-dispatch. Terminal

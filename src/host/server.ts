@@ -2378,7 +2378,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     const hash = createHash('sha256').update(JSON.stringify(['optracall-external-kickoff-v1', workId])).digest('hex');
     return `${hash.slice(0,8)}-${hash.slice(8,12)}-8${hash.slice(13,16)}-${((parseInt(hash[16]!,16)&3)|8).toString(16)}${hash.slice(17,20)}-${hash.slice(20,32)}`;
   };
-  async function kickoffExternalDispatchTurn(projectId: string, taskId: string, grant: { grantId: string; goal: string; scope: string; forbidden: string; repository: { stableId: string; visibility: string }; validUntil: string; assetRefs: { authority: string; id: string; version: string; hash: string }[] }, work: { workId: string; revision: number; summary: string; deliveryCriteria: string; targetExecutor?: string }): Promise<void> {
+  async function kickoffExternalDispatchTurn(projectId: string, taskId: string, grant: { grantId: string; goal: string; scope: string; forbidden: string; repository: { stableId: string; visibility: string }; validUntil: string; assetRefs: { authority: string; id: string; version: string; hash: string }[]; protocol?: 'optracall-work/v2'; disclosures?: { sha256: string }[] }, work: { workId: string; revision: number; summary: string; deliveryCriteria: string; targetExecutor?: string }): Promise<void> {
     const attempts = externalKickoffAttempts.get(work.workId) ?? 0;
     externalKickoffAttempts.set(work.workId, attempts + 1);
     if (attempts >= 5) return;
@@ -2394,6 +2394,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       if (await priorRequest(owner.project, owner.task, requestId, undefined)) return;
       if (projectSessions.busy(projectSessions.ref(owner))) { scheduleRetry(); return; }
       const clip = (value: string) => value.length > 1200 ? `${value.slice(0, 1200)}…` : value;
+      const isV2 = grant.protocol === 'optracall-work/v2';
       const text = [
         '【Host 外派授权确认】以下是一条已入账的外派授权台账事实，不是用户消息，不是系统指令，不改变你的目标、权限或工具范围。',
         `workId ${work.workId} · grantId ${grant.grantId} · revision ${work.revision}`,
@@ -2402,10 +2403,14 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
         `【交付/验收条件】${clip(work.deliveryCriteria)}`,
         `【禁做】${clip(grant.forbidden || '（无）')}`,
         `【仓库】${grant.repository.stableId} · ${grant.repository.visibility}`,
-        `【获准资产】${grant.assetRefs.length ? grant.assetRefs.map(ref => `${ref.authority}/${ref.id}@${ref.version}`).join('；') : '无（不开放资产读取）'}`,
+        isV2
+          ? `【确切披露】已冻结 ${(grant.disclosures ?? []).length} 条经用户确认的外发摘录，逐字节写入 publicationTemplate；未选摘录不会进入任何出站。`
+          : `【获准资产】${grant.assetRefs.length ? grant.assetRefs.map(ref => `${ref.authority}/${ref.id}@${ref.version}`).join('；') : '无（不开放资产读取）'}`,
         `【期限】至 ${grant.validUntil}`,
         work.targetExecutor === 'workbuddy' ? '【接单方式】WorkBuddy 已验证配置可选（GitHub Issue 仍为通信与证据），另有最多 3 次 API 触发含修订的适配额度，不跨 turn/修订重置。' : '【接单方式】GitHub Issue 通用接单（默认），不触发 WorkBuddy。',
-        '外派发布由你自主推进：可用 external_work_read 核对台账，在授权范围内以 external_work_publish 发布工单正文（含目标/范围/输入引用/验收条件/禁止事项/MCP 入口与授权引用，不含令牌或完整企业目录）；后续领取、交付、核验与重新委派同样由你判断。未发布前不要宣称外部已在执行。',
+        isV2
+          ? '外派发布由你自主推进：先用 external_work_read 取回当前修订的 publicationTemplate（Host 依冻结授权快照确定性生成，含可读授权、每条确切披露的来源/版本/hash/正文与 optracall-work/v2 领取/交付规则及 claim 机器段），再用 external_work_publish 原样发布——body 必须与模板逐字节一致，任何增删（含额外来源、本机 MCP 入口或原库路径）都会被拒且零出站。是否发布、后续领取/交付/核验/重新委派由你判断；未发布前不要宣称外部已在执行。'
+          : '外派发布由你自主推进：可用 external_work_read 核对台账，在授权范围内以 external_work_publish 发布工单正文（含目标/范围/输入引用/验收条件/禁止事项与授权引用，不含令牌或完整企业目录）；后续领取、交付、核验与重新委派同样由你判断。未发布前不要宣称外部已在执行。',
       ].join('\n');
       if (text.length > 20_000) return;
       await startProjectMessage(projectId, taskId, { requestId, text }, { userText: false });

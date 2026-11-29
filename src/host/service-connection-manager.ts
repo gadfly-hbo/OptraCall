@@ -150,6 +150,24 @@ export type HostDispatchResult = {
   code?: string;
 };
 
+/** Host-only bounded read (E04). No foreground session identity is fabricated. */
+export type HostReadRequest = {
+  repositoryId: string;
+  tool: 'issue_read' | 'get_file_contents';
+  issueNumber?: number;
+  /** Validated at runtime against the exact allowed read methods; typed loosely so a bad caller value is refused, not a compile-time fiction. */
+  method?: string;
+  page?: number;
+  perPage?: number;
+  path?: string;
+  ref?: string;
+  hostContext?: { signal?: AbortSignal; assertCurrent?(): void; registerCleanup?(cleanup: (options: { retryFailed?: boolean }) => Promise<void>): void };
+};
+export type HostReadResult = { outcome: 'succeeded'; repositoryId: string; value: unknown; code?: undefined } | { outcome: 'rejected'; code: string; repositoryId?: string };
+/** Hard bounds for a Host-only read: caller-driven pagination and a bounded result, never a default loop. */
+const HOST_READ_MAX_PAGE = 100;
+const HOST_READ_MAX_RESULT_BYTES = 20 * 1024 * 1024;
+
 export class ServiceConnectionManager {
   readonly store: ServiceConnectionStore;
   readonly #options: Options;
@@ -534,6 +552,80 @@ export class ServiceConnectionManager {
       }
       if (error instanceof ServiceConnectionError) return refused(error.code, { operationId });
       throw error;
+    }
+  }
+  /**
+   * Host-only bounded read over the original connector (Issue #155 v0.5 E04,
+   * authorization-publish-design §5). It exposes exactly the read shapes the external-work pull and
+   * reconciliation need — `issue_read(method=get|get_comments)` and `get_file_contents(ref=full
+   * 40-hex commit)` — and nothing else. It re-checks the original tool read scope, the bound
+   * repository, the tool schema, the connection epoch, the AbortSignal and currentness before
+   * returning. It fabricates no foreground sessionId/toolCallId and journals no operation: a read is
+   * not a user call. Pagination is caller-driven (explicit page/perPage with hard bounds), never a
+   * default loop; a changed/disconnected account or a late response after the epoch moved is refused
+   * and its value discarded.
+   */
+  async dispatchHostRead(binding: TaskServiceBinding, request: HostReadRequest): Promise<HostReadResult> {
+    const refused = (code: string, extra: { repositoryId?: string } = {}): HostReadResult => ({ outcome: 'rejected', code, ...extra });
+    if (!binding || binding.service !== 'github') return refused('invalid_service');
+    let repositoryId: string;
+    try { repositoryId = serviceText(request.repositoryId, 300).toLowerCase(); } catch { return refused('invalid_service_operation'); }
+    const allowed = new Set(binding.repositories?.map(item => item.toLowerCase()) ?? []);
+    if (!/^[a-z0-9][a-z0-9_.-]*\/[a-z0-9_.-]+$/.test(repositoryId) || !allowed.size || !allowed.has(repositoryId)) return refused('service_repository_outside_scope', { repositoryId });
+    const owner = repositoryId.split('/')[0]!, repo = repositoryId.split('/')[1] ?? '';
+    const toolName = request.tool;
+    if (toolName !== 'issue_read' && toolName !== 'get_file_contents') return refused('invalid_service_operation', { repositoryId });
+    const tool = binding.tools.find(item => item.name === toolName);
+    if (!tool || tool.write || tool.scope !== 'read' || !binding.scopes.includes(tool.scope)) return refused('service_permission_missing', { repositoryId });
+
+    const boundedPage = (value: number | undefined): value is number => value === undefined || (Number.isSafeInteger(value) && Number(value) >= 1 && Number(value) <= HOST_READ_MAX_PAGE);
+    let args: Record<string, JsonValue>;
+    if (toolName === 'issue_read') {
+      const method = request.method;
+      if (method !== 'get' && method !== 'get_comments') return refused('invalid_service_operation', { repositoryId });
+      if (!Number.isSafeInteger(request.issueNumber) || Number(request.issueNumber) < 1) return refused('invalid_service_operation', { repositoryId });
+      if (!boundedPage(request.page) || !boundedPage(request.perPage)) return refused('invalid_service_operation', { repositoryId });
+      args = { owner, repo, issue_number: Number(request.issueNumber), method, ...(request.page === undefined ? {} : { page: Number(request.page) }), ...(request.perPage === undefined ? {} : { perPage: Number(request.perPage) }) };
+    } else {
+      const path = request.path, ref = request.ref;
+      if (typeof path !== 'string' || !path.length || path.length > 300) return refused('invalid_service_operation', { repositoryId });
+      if (path.startsWith('/') || path.includes('\\') || path.includes(':') || path.split('/').some(part => !part.length || part === '.' || part === '..')) return refused('invalid_service_operation', { repositoryId });
+      // A pinned full commit only: a branch, tag, shortened sha or URL is refused (mutable/unverifiable).
+      if (typeof ref !== 'string' || !/^[a-f0-9]{40}$/i.test(ref)) return refused('service_ref_not_pinned_commit', { repositoryId });
+      args = { owner, repo, path, ref: ref.toLowerCase() };
+    }
+    try { validateServiceConnectionToolArguments(tool, args); } catch { return refused('service_connection_invalid_arguments', { repositoryId }); }
+
+    const epoch = this.#epochs.get('github') ?? 0;
+    const current = () => {
+      request.hostContext?.signal?.throwIfAborted();
+      request.hostContext?.assertCurrent?.();
+      this.#eligible('github');
+      if (epoch !== (this.#epochs.get('github') ?? 0)) throw new ServiceConnectionError('service_binding_changed', 409);
+    };
+    try { current(); } catch { return refused('service_dispatch_context_invalid', { repositoryId }); }
+
+    let credentials: ServiceConnectionCredentials;
+    try { credentials = this.#remember('github', (await this.store.privateConnectionSnapshot('github')).credentials); }
+    catch (error) { if (error instanceof ServiceConnectionError) return refused(error.code, { repositoryId }); throw error; }
+
+    const resources = verificationResource();
+    request.hostContext?.registerCleanup?.(resources.cleanup);
+    try {
+      const check = await this.store.validateBinding(binding);
+      if (!check.available) return refused('service_binding_changed', { repositoryId });
+      const connection: ServiceConnection = { ...check.connection, scopes: [...binding.scopes], tools: structuredClone([...binding.tools]), ...(binding.repositories ? { repositories: [...binding.repositories] } : {}) };
+      const value = await this.#backend!.invoke({ connection, credentials, toolName, arguments: args, signal: request.hostContext?.signal, registerCleanup: resources.registerCleanup, isCurrent: () => { try { current(); return true; } catch { return false; } } });
+      this.#remember('github', credentials);
+      // Re-check currentness before returning: a late response after an account/epoch change is discarded.
+      try { current(); } catch { return refused('service_binding_changed', { repositoryId }); }
+      const scrubbed = this.#scrub('github', value);
+      if (Buffer.byteLength(JSON.stringify(scrubbed), 'utf8') > HOST_READ_MAX_RESULT_BYTES) return refused('service_response_too_large', { repositoryId });
+      return { outcome: 'succeeded', repositoryId, value: scrubbed };
+    } catch (error) {
+      if (request.hostContext?.signal?.aborted) return refused('service_dispatch_context_invalid', { repositoryId });
+      try { current(); } catch { return refused('service_binding_changed', { repositoryId }); }
+      return refused(this.#error('github', error).code, { repositoryId });
     }
   }
   async #call(projectId: string, taskId: string, bindings: TaskServiceBindings, input: Parameters<ServiceConnectionsPort['call']>[0], context: ServiceConnectionCallContext): Promise<ServiceConnectionToolResult> {

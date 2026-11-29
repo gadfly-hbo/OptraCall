@@ -11,7 +11,13 @@ import { startToolProvider, providerMessageText } from './fixtures/tool-provider
 import { ExternalWorkStore } from '../src/host/external-work-store.ts';
 import { ExternalDispatch } from '../src/host/external-dispatch.ts';
 import { ExternalPublisher } from '../src/host/external-publish.ts';
+import type { GithubDispatchRequest, GithubDispatchResult } from '../src/host/external-publish.ts';
 import { createExternalAgentPort } from '../src/host/external-agent-port.ts';
+import { ServiceConnectionManager } from '../src/host/service-connection-manager.ts';
+import type { ServiceTool, ServiceConnection } from '../src/host/service-connection-types.ts';
+import type { RemoteServiceInvoke } from '../src/host/service-connection-mcp.ts';
+import { renderExternalWorkIssue } from '../src/host/external-work-issue.ts';
+import type { ExternalWork, WorkGrant } from '../src/host/external-work-types.ts';
 
 const sha = (value: string) => createHash('sha256').update(value).digest('hex');
 const HOUR = 3_600_000;
@@ -197,4 +203,195 @@ test('R-W1/AB03+AB12: the real Host task agent reads the ledger and records a su
   const view = await request(`${route}/external-dispatch`);
   assert.equal(view.summary.works[0]!.latestReview?.decision, 'needs-supplement', 'the business ledger shows the Agent review');
   void providerMessageText;
+});
+
+// ---------------------------------------------------------------------------
+// Issue #155 v0.5 E04 端到端：真实 Pi 原 Agent ＋ 原 connector 传输夹具
+// （ServiceConnectionManager.dispatchHostOperation）＋合成 Provider ＋合成 GitHub 后端，
+// 证明 v2 冻结发布合同贯穿真实运行链：读模板 → 唯一发布 → 修订沿同 Issue → 夹带零出站。
+// 不经 HTTP host 的 v2 授权门禁（那由 external-dispatch-v2.test.ts 覆盖），而是把已冻结的
+// v2 grant/work 直接入账，专注真实 Pi＋真实 connector 链路。
+// ---------------------------------------------------------------------------
+const e2eSha = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
+const e2eIso = (ms: number) => new Date(ms).toISOString();
+const E2E_REPO = 'owner/one';
+const E2E_DISCLOSURE = '会员定义：连续 90 天内有购买行为的会员。';
+// The e2e uses the real store clock (no injected now), so the grant window is anchored to Date.now().
+const E2E_NOW = Date.now();
+const E2E_VALID_FROM = e2eIso(E2E_NOW - HOUR);
+const E2E_VALID_UNTIL = e2eIso(E2E_NOW + 48 * HOUR);
+const e2eIssueWriteSchema = { type: 'object', properties: { owner: { type: 'string' }, repo: { type: 'string' }, title: { type: 'string' }, body: { type: 'string' } }, required: ['owner', 'repo', 'title', 'body'], additionalProperties: false };
+const e2eCommentSchema = { type: 'object', properties: { owner: { type: 'string' }, repo: { type: 'string' }, issueNumber: { type: 'number' }, body: { type: 'string' } }, required: ['owner', 'repo', 'issueNumber', 'body'], additionalProperties: false };
+const e2eIssueWrite: ServiceTool = { name: 'issue_write', semanticName: 'issue_write', scope: 'collaborate', action: 'collaborate', write: true, requiresConfirmation: false, inputSchema: e2eIssueWriteSchema };
+const e2eAddComment: ServiceTool = { ...e2eIssueWrite, name: 'add_issue_comment', inputSchema: e2eCommentSchema };
+type E2EConnectorCall = { toolName: string; arguments: Record<string, unknown> };
+
+async function e2eConnectorFixture(t: TestContext) {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'optracall-e2e-conn-'));
+  const calls: E2EConnectorCall[] = [];
+  const issues = new Map<number, { title: string; body: string; comments: string[] }>();
+  let nextIssue = 101;
+  const backend = {
+    verify: async (connection: ServiceConnection) => ({ accountId: '90210', accountLabel: 'fixture-account', scopes: connection.scopes, tools: [e2eIssueWrite, e2eAddComment].filter(tool => connection.scopes.includes(tool.scope)), repositories: connection.repositories }),
+    invoke: async (input: RemoteServiceInvoke) => {
+      // record only the clone-safe subset; the live input carries functions/AbortSignal
+      calls.push({ toolName: input.toolName, arguments: input.arguments as Record<string, unknown> });
+      const args = input.arguments as Record<string, unknown>;
+      if (input.toolName === 'issue_write') {
+        const number = nextIssue++;
+        issues.set(number, { title: String(args.title ?? ''), body: String(args.body ?? ''), comments: [] });
+        return { structuredContent: { number, html_url: `https://github.invalid/${E2E_REPO}/issues/${number}` }, content: [{ type: 'text', text: `created issue ${number}` }] };
+      }
+      const number = Number(args.issueNumber);
+      const issue = issues.get(number);
+      if (!issue) return { content: [{ type: 'text', text: 'no such issue' }], isError: true };
+      issue.comments.push(String(args.body ?? ''));
+      return { structuredContent: { id: 5000 + issue.comments.length }, content: [{ type: 'text', text: 'commented' }] };
+    },
+    close: async () => {},
+  };
+  const manager = new ServiceConnectionManager({ dataRoot: path.join(root, 'conn'), invalidate: async () => {}, assertOwner: async () => {}, backend });
+  await manager.init();
+  const saved = await manager.save('github', { expectedRevision: 0, config: { scopes: ['read', 'collaborate'], repositories: [E2E_REPO] }, credentials: { accessToken: 'synthetic-secret-123' } });
+  const verified = await manager.verify('github', saved.connection.revision);
+  const binding = await manager.binding('github', { expectedConnectionRevision: verified.connection.revision, scopes: ['read', 'collaborate'], repositories: [E2E_REPO] });
+  t.after(async () => { await manager.close().catch(() => {}); await rm(root, { recursive: true, force: true }); });
+  return { root, manager, binding, calls, issues };
+}
+
+function e2eV2Grant(projectId: string, taskId: string): WorkGrant {
+  return {
+    grantId: randomUUID(), grantVersion: 1, projectId, taskId,
+    goal: '合成外派目标', scope: '仅限合成数据范围', forbidden: '禁止读取真实业务数据',
+    allowedExecutors: ['90210'],
+    repository: { stableId: E2E_REPO, visibility: 'private' },
+    assetRefs: [], enterprise: '合成企业甲',
+    validFrom: E2E_VALID_FROM, validUntil: E2E_VALID_UNTIL,
+    resourcePolicy: { maxWorks: 1, windowHours: 24 },
+    autoResumeAllowed: true, createdAt: E2E_VALID_FROM,
+    protocol: 'optracall-work/v2', enterpriseId: 'ent-uuid-1',
+    connection: { stableId: 'conn-uuid-1', accountId: '90210' },
+    allowedGitHubAccounts: ['90210'],
+    disclosures: [{ source: { authority: 'studio-source', id: 'metric-1', version: 'published-v1', hash: e2eSha('asset:metric-1') }, text: E2E_DISCLOSURE, sha256: e2eSha(E2E_DISCLOSURE) }],
+  } as WorkGrant;
+}
+
+async function e2eAgentFixture(t: TestContext, grant: WorkGrant, work: ExternalWork) {
+  const conn = await e2eConnectorFixture(t);
+  const projectDirectory = path.join(conn.root, 'project'), resourceRoot = path.join(conn.root, 'resources'), dataRoot = path.join(conn.root, 'host');
+  for (const dir of ['010_draw', '020_clean', '060_reports']) await mkdir(path.join(projectDirectory, dir), { recursive: true });
+  await mkdir(resourceRoot, { recursive: true });
+  await writeFile(path.join(resourceRoot, 'settings.json'), JSON.stringify({ retry: { enabled: false } }));
+  const provider = await startToolProvider();
+  const store = new ExternalWorkStore({ dataRoot });
+  await store.init();
+  await store.createGrantWithWork(grant, work);
+  const transport = {
+    dispatch: async (request: GithubDispatchRequest): Promise<GithubDispatchResult> => {
+      const stored = await store.getWork(request.workId);
+      if (!stored) return { outcome: 'rejected' };
+      const result = await conn.manager.dispatchHostOperation(conn.binding, {
+        projectId: stored.projectId, taskId: stored.taskId, workId: request.workId, revision: request.revision,
+        action: request.action, repositoryId: request.repositoryId,
+        ...(request.title !== undefined ? { title: request.title } : {}),
+        ...(request.issueNumber !== undefined ? { issueNumber: request.issueNumber } : {}),
+        body: request.body, bodyHash: request.bodyHash,
+      });
+      return { outcome: result.outcome, ...(result.repositoryId !== undefined ? { repositoryId: result.repositoryId } : {}), ...(result.issueNumber !== undefined ? { issueNumber: result.issueNumber } : {}), ...(result.resultId !== undefined ? { serviceRef: result.resultId } : {}) };
+    },
+  };
+  const dispatch = new ExternalDispatch({ store, publisher: new ExternalPublisher({ store, transport }), profiles: () => ({ externalDispatchAllowed: true }), qualifyAssets: () => new Set<string>() });
+  const port = createExternalAgentPort({ projectId: grant.projectId, taskId: grant.taskId, store, dispatch, publicationBindingAvailable: async () => true, assertOwner: async () => {} });
+  const agents: ProjectAgent[] = [];
+  const baseOptions: ProjectAgentOptions = {
+    projectId: grant.projectId, taskId: grant.taskId, projectDirectory, resourceRoot,
+    sessionDirectory: path.join(conn.root, 'sessions'), codeRoot: process.cwd(), managementPorts: [],
+    configuration: { id: 'e2e-synthetic', revision: 1, name: 'E2E fixture', provider: 'openai-compatible', api: 'openai-completions', baseUrl: provider.baseUrl, model: 'e2e-synthetic', apiKey: 'synthetic-e2e-key' },
+  };
+  t.after(async () => { for (const agent of agents) await agent.close(); await provider.close(); });
+  return { ...conn, store, dispatch, port, provider, create: (overrides: Partial<ProjectAgentOptions> = {}) => { const agent = new ProjectAgent({ ...baseOptions, externalWork: port, ...overrides }); agents.push(agent); return agent; } };
+}
+
+test('E04 e2e: the real Pi original Agent reads the frozen template and publishes exactly one Issue through the original connector', { timeout: 90_000 }, async t => {
+  const projectId = `e2e-project-${randomUUID()}`, taskId = 'e2e-task';
+  const grant = e2eV2Grant(projectId, taskId);
+  const work: ExternalWork = { workId: randomUUID(), projectId, taskId, revision: 1, summary: '合成外派工单标题', deliveryCriteria: '按验收条件核对并列出未核', inputs: [], grantId: grant.grantId, grantVersion: 1, status: 'authorized', createdAt: E2E_VALID_FROM, updatedAt: E2E_VALID_FROM };
+  const f = await e2eAgentFixture(t, grant, work);
+  const template = renderExternalWorkIssue(grant, work, 1, 'issue-create');
+  const smuggled = `${template}\n## 额外来源（未确认）\nUNCONFIRMED_EXTRA 门店经营明细\n本地 MCP 入口：http://localhost:3000/mcp\n原库地址：/Users/someone/OptraCall/data/010_draw`;
+
+  f.provider.setResponder(({ recentToolResults }) => {
+    if (recentToolResults.length === 0) return { calls: [{ name: 'external_work_read', arguments: {} }] };
+    if (recentToolResults.length === 1) {
+      const payload = JSON.parse(providerMessageText(recentToolResults[0]!.content));
+      const entry = payload.works.find((item: { workId: string }) => item.workId === work.workId);
+      assert.equal(entry.publicationTemplate.body, template, 'the tool hands the Agent the exact frozen template');
+      return { calls: [{ name: 'external_work_publish', arguments: { workId: work.workId, revision: 1, action: 'issue-create', body: smuggled } }] };
+    }
+    if (recentToolResults.length === 2) {
+      assert.ok(providerMessageText(recentToolResults[1]!.content).includes('external_publication_disclosure_conflict'), 'the smuggled body is refused');
+      return { calls: [{ name: 'external_work_publish', arguments: { workId: work.workId, revision: 1, action: 'issue-create', body: template } }] };
+    }
+    return { text: 'DONE' };
+  });
+
+  const agent = f.create();
+  await agent.open();
+  const result = await agent.start('请读取模板并发布外派工单。', 'e2e-publish-1').completion;
+  assert.equal(result.outcome, 'completed');
+
+  const writes = f.calls.filter(call => call.toolName === 'issue_write');
+  assert.equal(writes.length, 1, 'exactly one Issue is created — the smuggled body never reached the connector');
+  assert.equal((writes[0]!.arguments as { body: string }).body, template, 'the connector receives the byte-exact frozen template');
+  assert.equal(f.issues.size, 1);
+  assert.equal(f.issues.get(101)!.body, template);
+  assert.ok(!JSON.stringify([...f.issues.values()]).includes('localhost'), 'no localhost MCP entry ever leaves the Host');
+  assert.ok(!JSON.stringify([...f.issues.values()]).includes('UNCONFIRMED_EXTRA'), 'no unconfirmed source ever leaves the Host');
+  const publications = await f.store.listPublications(work.workId);
+  assert.equal(publications.length, 1, 'the refused body reserved no publication identity');
+  assert.equal(publications[0]!.status, 'succeeded');
+  assert.equal(publications[0]!.action, 'issue-create');
+});
+
+test('E04 e2e: a needs-supplement review appends the revision template along the same Issue through the connector', { timeout: 90_000 }, async t => {
+  const projectId = `e2e-project-${randomUUID()}`, taskId = 'e2e-task';
+  const grant = e2eV2Grant(projectId, taskId);
+  const work: ExternalWork = { workId: randomUUID(), projectId, taskId, revision: 1, summary: '合成外派工单标题', deliveryCriteria: '按验收条件核对并列出未核', inputs: [], grantId: grant.grantId, grantVersion: 1, status: 'authorized', createdAt: E2E_VALID_FROM, updatedAt: E2E_VALID_FROM };
+  const f = await e2eAgentFixture(t, grant, work);
+  const template = renderExternalWorkIssue(grant, work, 1, 'issue-create');
+  const manifestHash = e2eSha('report-bytes');
+  let deliveryId = '';
+  // the claim + preserved delivery the review acts on can only be seeded AFTER the Issue is published
+  // (recordClaim requires a succeeded publication for the revision), so seed them inside the responder.
+  f.provider.setResponder(async ({ recentToolResults }) => {
+    if (recentToolResults.length === 0) return { calls: [{ name: 'external_work_publish', arguments: { workId: work.workId, revision: 1, action: 'issue-create', body: template } }] };
+    if (recentToolResults.length === 1) {
+      const { claim } = await f.store.recordClaim({ workId: work.workId, revision: 1, principal: '90210', leaseDeadline: e2eIso(E2E_NOW + HOUR) });
+      const { delivery } = await f.store.recordPreservedDelivery({ workId: work.workId, revision: 1, claimId: claim.claimId, epoch: claim.epoch, idempotencyKey: `k-${randomUUID()}`, manifestHash, preservation: 'preserved', storage: [{ logicalPath: 'r.md', relativePath: 'd/r.md', sha256: e2eSha('x'), bytes: 1 }], facts: { done: ['整理完成'], notDone: [], failed: [], unknown: ['华南未核'] } });
+      deliveryId = delivery.deliveryId;
+      return { calls: [{ name: 'external_delivery_review', arguments: { workId: work.workId, deliveryId, decision: 'needs-supplement', reason: '华南区口径未核，需要补充。', deliveryHash: manifestHash } }] };
+    }
+    return { text: 'DONE' };
+  });
+
+  const agent = f.create();
+  await agent.open();
+  const result = await agent.start('请发布并按需补充。', 'e2e-revise-1').completion;
+  assert.equal(result.outcome, 'completed');
+
+  const writes = f.calls.filter(call => call.toolName === 'issue_write');
+  const comments = f.calls.filter(call => call.toolName === 'add_issue_comment');
+  assert.equal(writes.length, 1);
+  assert.equal(comments.length, 1, 'the revision is one comment, not a second Issue');
+  assert.equal(f.issues.size, 1, 'still exactly one Issue for the work');
+  const work2 = (await f.store.getWork(work.workId))!;
+  assert.equal(work2.revision, 2, 'the supplement promoted the revision');
+  const expectedComment = renderExternalWorkIssue(grant, work2, 2, 'issue-comment', { fromRevision: 1, deliveryId, deliveryHash: manifestHash, reason: '华南区口径未核，需要补充。' });
+  assert.equal((comments[0]!.arguments as { body: string }).body, expectedComment, 'the connector receives the byte-exact revision template');
+  assert.equal((comments[0]!.arguments as { issueNumber: number }).issueNumber, 101, 'the revision follows the same Issue');
+  assert.equal(f.issues.get(101)!.body, template, 'the original Issue body is untouched');
+  assert.deepEqual(f.issues.get(101)!.comments, [expectedComment]);
+  // old facts stay readable
+  assert.equal((await f.store.listDeliveries(work.workId)).length, 1);
+  assert.equal((await f.store.listReviews(work.workId)).length, 1);
 });

@@ -15,6 +15,8 @@ import { ExternalWorkError, externalHash, externalText } from './external-work-t
 import type { ExternalReviewDecisionKind, ReviewDecision, WorkGrant } from './external-work-types.ts';
 import type { ExternalDispatch } from './external-dispatch.ts';
 import type { ExternalWorkStore } from './external-work-store.ts';
+import { externalWorkPublicationTemplate, renderExternalWorkIssue } from './external-work-issue.ts';
+import type { ExternalWorkPublicationTemplate } from './external-work-issue.ts';
 
 export type ExternalAgentAction = 'work-read' | 'publish' | 'delivery-read' | 'review';
 export const EXTERNAL_AGENT_ACTIONS: readonly ExternalAgentAction[] = ['work-read', 'publish', 'delivery-read', 'review'];
@@ -22,6 +24,8 @@ const REVIEW_KINDS: readonly ExternalReviewDecisionKind[] = ['accepted', 'needs-
 const PUBLISH_ACTIONS = ['issue-create', 'issue-comment'] as const;
 /** The content envelope stays below the shared 32 768-character SDK text bound. */
 const MAX_TEXT_CHARS = 30_000;
+/** A publicationTemplate body is handed back in bounded chunks; each stays inside one envelope. */
+const TEMPLATE_CHUNK_CHARS = 8_000;
 
 /** Real tool context only; the runtime supplies identity, cancellation and currentness. */
 export type ExternalAgentToolContext = { signal: AbortSignal; requestId: string; sessionId: string; toolCallId: string; assertCurrent: () => void };
@@ -100,16 +104,48 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
     });
   }
 
-  async function readWorks(): Promise<ExternalAgentToolResult> {
+  /**
+   * v0.5 E04: a focused read of one work's frozen publicationTemplate, handed back in bounded chunks
+   * (workId + templateOffset). The body is byte-stable, so the Agent can reassemble the exact bytes to
+   * publish. A missing/legacy/already-published work reports publicationTemplate: null.
+   */
+  async function readPublicationTemplate(workId: string, offset: number): Promise<ExternalAgentToolResult> {
+    const work = await store.getWork(workId);
+    if (!work || work.projectId !== projectId || work.taskId !== taskId) throw new ExternalWorkError('external_work_not_found', 404);
+    const grant = await store.getGrant(work.grantId);
+    const matched = grant && grant.grantVersion === work.grantVersion ? grant : null;
+    const template: ExternalWorkPublicationTemplate | null = matched ? await externalWorkPublicationTemplate(store, matched, work) : null;
+    if (!template) {
+      const payload = { projectId, taskId, workId: work.workId, publicationTemplate: null };
+      return { content: [{ type: 'text', text: JSON.stringify(payload) }], details: { type: 'optracall.external-work-read', workId: work.workId, template: false } };
+    }
+    const bodyChars = template.body.length;
+    if (!Number.isSafeInteger(offset) || offset < 0 || offset >= bodyChars) throw inputInvalid();
+    const body = template.body.slice(offset, offset + TEMPLATE_CHUNK_CHARS);
+    const nextOffset = offset + body.length < bodyChars ? offset + body.length : null;
+    const payload = { projectId, taskId, workId: work.workId, publicationTemplate: { action: template.action, revision: template.revision, bodySha256: template.bodySha256, bodyChars, offset, body, nextOffset } };
+    return { content: [{ type: 'text', text: JSON.stringify(payload) }], details: { type: 'optracall.external-work-read', workId: work.workId, template: true, action: template.action, offset, ...(nextOffset === null ? {} : { nextOffset }) } };
+  }
+
+  async function readWorks(input: Record<string, unknown>): Promise<ExternalAgentToolResult> {
+    if (input.templateOffset !== undefined && input.workId === undefined) throw inputInvalid();
+    if (input.workId !== undefined) {
+      const workId = requiredText(input.workId, 100);
+      if (input.templateOffset !== undefined && !Number.isSafeInteger(input.templateOffset)) throw inputInvalid();
+      return readPublicationTemplate(workId, input.templateOffset === undefined ? 0 : Number(input.templateOffset));
+    }
     const [summary, works] = await Promise.all([
       dispatch.summarize(projectId, taskId),
       store.listWorks({ projectId, taskId }),
     ]);
-    const entries = [];
+    const entries: Array<Record<string, unknown>> = [];
     for (const entry of summary.works) {
       const work = works.find(item => item.workId === entry.workId);
       const grant = work ? await store.getGrant(work.grantId) : null;
       const matched = grant && work && grant.grantVersion === work.grantVersion ? grant : null;
+      // v0.5 E04: a v2 work carries the frozen publicationTemplate for its current revision so the
+      // original Agent publishes byte-exactly; legacy works carry none and keep the free-form contract.
+      const template = matched && work ? await externalWorkPublicationTemplate(store, matched, work) : null;
       entries.push({
         ...entry,
         deliveryCriteria: work?.deliveryCriteria ?? null,
@@ -120,14 +156,23 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
           enterprise: matched.enterprise, validFrom: matched.validFrom, validUntil: matched.validUntil,
           autoResumeAllowed: matched.autoResumeAllowed,
         } : null,
+        ...(template ? { publicationTemplate: { action: template.action, revision: template.revision, bodySha256: template.bodySha256, bodyChars: template.body.length, body: template.body } } : {}),
       });
     }
-    const payload = { projectId, taskId, internalChoice: summary.internalChoice, works: entries };
+    const base = { projectId, taskId, internalChoice: summary.internalChoice };
+    const details = { type: 'optracall.external-work-read', workCount: entries.length };
+    const fullText = JSON.stringify({ ...base, works: entries });
+    if (fullText.length <= MAX_TEXT_CHARS) return { content: [{ type: 'text', text: fullText }], details };
+    // Too large to inline the template bodies: keep the metadata (sha256/chars) and drop the body so the
+    // Agent re-reads it exactly through workId + templateOffset. Never silently truncate the frozen bytes.
+    const slim = entries.map(item => item.publicationTemplate ? { ...item, publicationTemplate: { action: (item.publicationTemplate as Record<string, unknown>).action, revision: (item.publicationTemplate as Record<string, unknown>).revision, bodySha256: (item.publicationTemplate as Record<string, unknown>).bodySha256, bodyChars: (item.publicationTemplate as Record<string, unknown>).bodyChars, bodyOmitted: true } } : item);
+    const slimText = JSON.stringify({ ...base, works: slim });
+    if (slimText.length <= MAX_TEXT_CHARS) return { content: [{ type: 'text', text: slimText }], details };
     const fallback = {
-      projectId, taskId, internalChoice: summary.internalChoice, truncated: true,
-      works: entries.map(item => ({ workId: item.workId, revision: item.revision, status: item.status, deliveryCount: item.deliveryCount, reviewCount: item.reviewCount, latestReview: item.latestReview })),
+      ...base, truncated: true,
+      works: slim.map(item => ({ workId: item.workId, revision: item.revision, status: item.status, deliveryCount: item.deliveryCount, reviewCount: item.reviewCount, latestReview: item.latestReview, ...(item.publicationTemplate ? { publicationTemplate: item.publicationTemplate } : {}) })),
     };
-    return { content: [{ type: 'text', text: boundedText(payload, fallback) }], details: { type: 'optracall.external-work-read', workCount: entries.length } };
+    return { content: [{ type: 'text', text: JSON.stringify(fallback) }], details };
   }
 
   async function publish(input: Record<string, unknown>, context: ExternalAgentToolContext): Promise<ExternalAgentToolResult> {
@@ -207,12 +252,16 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
       else if (!await options.publicationBindingAvailable()) promotion.append = 'deferred:external_publish_binding_missing';
       else {
         const delivery = await store.getDelivery(deliveryId);
-        const body = [
-          `[OptraCall 补充要求] work ${workId} 修订 ${promotion.revision - 1}→${promotion.revision}`,
-          `引用旧交付 ${deliveryId} manifest ${delivery?.manifestHash ?? review.deliveryHash}`,
-          `补充要求：${review.reason}`,
-          '旧交付保留可回看；旧领取已失去有效资格，新的有效领取按新修订执行；补充不扩大目标、执行者、资产与授权范围。',
-        ].join('\n');
+        // v0.5 E04: a v2 revision is the frozen template rendered from the same snapshot the publisher
+        // will re-derive, so the append is byte-identical and never widens scope. Legacy keeps its text.
+        const body = grant?.protocol === 'optracall-work/v2'
+          ? renderExternalWorkIssue(grant, work, promotion.revision, 'issue-comment', { fromRevision: promotion.revision - 1, deliveryId, deliveryHash: review.deliveryHash, reason: review.reason })
+          : [
+            `[OptraCall 补充要求] work ${workId} 修订 ${promotion.revision - 1}→${promotion.revision}`,
+            `引用旧交付 ${deliveryId} manifest ${delivery?.manifestHash ?? review.deliveryHash}`,
+            `补充要求：${review.reason}`,
+            '旧交付保留可回看；旧领取已失去有效资格，新的有效领取按新修订执行；补充不扩大目标、执行者、资产与授权范围。',
+          ].join('\n');
         try {
           const result = await dispatch.publish(projectId, taskId, { workId, revision: promotion.revision, action: 'issue-comment', body });
           promotion.append = `published:${result.attempt.status}`;
@@ -235,7 +284,7 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
     live(context);
     if (!EXTERNAL_AGENT_ACTIONS.includes(action)) throw new ExternalWorkError('external_agent_action_invalid', 400);
     switch (action) {
-      case 'work-read': return readWorks();
+      case 'work-read': return readWorks(input);
       case 'publish': return publish(input, context);
       case 'delivery-read': return readDelivery(input);
       case 'review': return reviewDelivery(input, context);
