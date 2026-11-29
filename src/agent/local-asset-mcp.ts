@@ -136,6 +136,7 @@ const successResult = (result: SemanticContextResult | undefined) => ({
 export async function createLocalAssetMcpBridge(options: {
   invoke: SemanticContextInvoker;
   semanticContext?: boolean;
+  semanticActions?: readonly string[];
   studioAssets?: boolean;
   sapMethodSource?: boolean;
   taskSkill?: TaskSkillReadHandler;
@@ -175,7 +176,7 @@ export async function createLocalAssetMcpBridge(options: {
       description: '内部只读语义资产查询：action=find/read/trace/graph 沿原参数；调用绑定经 _meta 由产品注入，Host 独立复核资格。',
       inputSchema: z.looseObject({ action: z.string().optional() }),
       annotations: { readOnlyHint: true },
-    }, (rawArgs, extra) => forwardToHost(rawArgs, extra));
+    }, (rawArgs, extra) => forwardToHost(rawArgs, extra, options.semanticActions, 'invalid_semantic_context_action'));
   }
   if (options.studioAssets) {
     server.registerTool(STUDIO_ASSETS_TOOL, {

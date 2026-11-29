@@ -537,17 +537,18 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
     // - source-reader workspace: only the original scoped find/read/trace and the read-only
     //   sap-method-source actions; never graph/Studio/Skill.
     // Excluded (no bridge, original direct contracts unchanged): fixedInput other than
-    // source-reader (fixed-draft/text-only/…), protectedExecution incl. managed ordinary
-    // (which keeps only its original graph-only/narrowed Host read), member packs,
-    // subagents, and sessions without any of the ports above. Routed reads are real MCP
+    // source-reader (fixed-draft/text-only/…), protected profiles other than the
+    // graph-only managed ordinary subset, member packs, subagents, and sessions without
+    // any of the ports above. Managed ordinary permits only its original graph action. Routed reads are real MCP
     // tools/call whose handler forwards to the same requestHostTool; the Host recheck and
     // native receipts are unchanged, and _meta is never an authorization. A bridge
     // construction failure makes the routed reads fail explicitly without blocking other
     // tools; it never silently takes the direct Host path because the confirmed contract
     // requires real MCP IO.
     const ordinaryUnmanagedSession = !fixedInput() && !o.protectedExecution && !o.memberPackWorkspaceRoot && !o.memberPackExecutionScope && !o.workspace && Boolean(o.projectId);
+    const managedGraphSession = Boolean(o.protectedExecution && ordinaryManaged() && graphReader && o.projectId && o.taskId);
     const mcpSemantic = ordinaryUnmanagedSession && Boolean(o.taskId) && Boolean(o.semanticContextEnabled || graphReader)
-      || Boolean(sourceWorkspace && semanticSourceReader && o.projectId);
+      || Boolean(sourceWorkspace && semanticSourceReader && o.projectId) || managedGraphSession;
     const mcpStudio = ordinaryUnmanagedSession && (studioWriter || studioReader);
     const mcpSap = Boolean(sourceWorkspace && sourceReader);
     const fixedSkill = ordinaryUnmanagedSession && Boolean(o.taskId) && o.assignment?.skill && approvedTaskSkills[o.assignment.type] && approvedTaskSkills[o.assignment.type]!.sha256 === o.assignment.skill.sha256 && approvedTaskSkills[o.assignment.type]!.version === o.assignment.skill.version ? o.assignment.skill : undefined;
@@ -573,6 +574,7 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
               : invocation.feature === 'sap-method-source' ? 'sap_method_source_run_unavailable'
                 : 'semantic_context_run_unavailable') as Promise<{ content: { type: 'text'; text: string }[]; details: unknown }>,
           semanticContext: mcpSemantic,
+          ...(managedGraphSession ? { semanticActions: ['graph'] } : {}),
           studioAssets: mcpStudio,
           sapMethodSource: mcpSap,
           ...(taskSkillRead ? { taskSkill: taskSkillRead } : {}),

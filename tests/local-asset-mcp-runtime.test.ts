@@ -331,7 +331,7 @@ test('#155 E02: a failed semantic read stays a typed failure and the same bridge
   assert.equal(caps.serverHandlerCalls, 2);
 });
 
-test('#155 E02: a managed ordinary execution keeps the original narrowed Host graph read and creates no internal MCP', { skip: process.platform !== 'darwin' }, async t => {
+test('#155 E02: a managed ordinary execution routes only its original graph read through the internal MCP', { skip: process.platform !== 'darwin' }, async t => {
   const f = await fixture(t);
   const managedCwd = path.join(f.root, 'managed');
   await mkdir(managedCwd, { recursive: true });
@@ -347,9 +347,12 @@ test('#155 E02: a managed ordinary execution keeps the original narrowed Host gr
   const run = agent.start('Synthetic managed ordinary graph query.', randomUUID());
   await run.accepted;
   assert.equal((await run.completion).outcome, 'completed');
-  assert.deepEqual(calls, ['graph'], 'the narrowed Host read still works');
+  assert.deepEqual(calls, ['graph'], 'only the narrowed graph action reaches the Host');
   assert.ok(transcript(f).includes('SYNTHETIC_MANAGED_GRAPH_BODY'));
-  assert.equal(await localMcp(agent), undefined, 'managed ordinary never creates the internal asset MCP');
+  const caps = await localMcp(agent);
+  assert.ok(caps && 'tools' in caps && caps.tools.includes('semantic_context'), 'managed ordinary creates only the graph-capable internal MCP');
+  assert.equal(caps.clientCalls, 1, 'the graph read uses a real MCP tools/call rather than the direct Host fallback');
+  assert.equal(caps.serverHandlerCalls, 1);
 });
 
 test('#155 E02: sealed fixed-input profiles create no internal MCP and perform zero asset IO', async t => {
