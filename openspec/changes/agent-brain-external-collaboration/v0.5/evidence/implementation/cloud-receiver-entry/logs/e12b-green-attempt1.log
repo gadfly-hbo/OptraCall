@@ -1,0 +1,22 @@
+✖ issue_comment(created) 真实事件形状：调用 E12a handleIssueCommentEvent 完成 register+claim (8.493625ms)
+✔ 缺配置文件/无效配置：失败关闭，零适配器调用 (2.232208ms)
+✔ 运行环境核对：错仓库/错 workflow ref/错代码版本/缺令牌均失败关闭 (9.270792ms)
+✔ 事件文件超上限/结构非法/未知 action：失败关闭 (9.390833ms)
+✔ PR 评论防御性跳过：零写入零确认（workflow 层已排除，入口再兜底） (2.665083ms)
+✖ workflow_dispatch 显式补扫：走 rescanIssue，处理全部未处理评论；输入非法失败关闭 (1.080417ms)
+✔ run 身份证明不可得：失败关闭（非零退出），零写入 (0.432541ms)
+✔ 普通非工单 Issue：register 无效按 skipped 退出 0（不使每次评论都失败） (0.332958ms)
+✔ 任意异常只记录受控 reason：错误消息中的敏感文本不进日志 (0.311292ms)
+✔ loadCloudReceiverConfig/readIssueCommentEventFile 直接合同 (1.392458ms)
+✔ 全部证明可得时 ready:true，且逐项 checks pass (3.732083ms)
+✔ Host 默认未配置：ready:false 且零探针调用——不猜测、不自动安装、不扩大权限 (0.196125ms)
+✔ 配置缺失字段/错版本格式/空受信写者/写者用显示名：config-invalid 失败关闭 (0.320916ms)
+✔ 受审版本上 workflow 文件缺失或证明不可得：不 ready，原因分开 (2.041208ms)
+✔ 状态 ref 缺失或不可读：不 ready (0.406834ms)
+✔ 保护撤销（未强制/允许 force/未限制写者）与保护证明不可得：不 ready (0.332125ms)
+✔ run 关系不可证明（无可读 run／错仓库／错 workflow／错代码版本／不受信写者）：不 ready (0.533792ms)
+
+Interrupted while running:
+
+⚠ tests/cloud-work-receiver-rest.test.ts (tests/cloud-work-receiver-rest.test.ts:1:1)
+⚠ tests/cloud-work-receiver-workflow.test.ts (tests/cloud-work-receiver-workflow.test.ts:1:1)

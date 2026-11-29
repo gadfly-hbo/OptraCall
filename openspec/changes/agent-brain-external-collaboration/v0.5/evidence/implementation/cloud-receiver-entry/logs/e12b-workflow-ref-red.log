@@ -1,0 +1,172 @@
+✖ issue_comment(created) 真实事件形状：调用 E12a handleIssueCommentEvent 完成 register+claim (3.4835ms)
+✔ 缺配置文件/无效配置：失败关闭，零适配器调用 (4.260583ms)
+✖ 运行环境核对：错仓库/错 workflow ref/错代码版本/缺令牌均失败关闭 (3.090208ms)
+✖ 事件文件超上限/结构非法/未知 action：失败关闭 (3.651583ms)
+✖ PR 评论防御性跳过：零写入零确认（workflow 层已排除，入口再兜底） (0.640666ms)
+✖ workflow_dispatch 显式补扫：走 rescanIssue，处理全部未处理评论；输入非法失败关闭 (0.445ms)
+✖ run 身份证明不可得：失败关闭（非零退出），零写入 (0.449834ms)
+✖ 普通非工单 Issue：register 无效按 skipped 退出 0（不使每次评论都失败） (0.709792ms)
+✖ 任意异常只记录受控 reason：错误消息中的敏感文本不进日志 (0.484667ms)
+✔ loadCloudReceiverConfig/readIssueCommentEventFile 直接合同 (1.272458ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 2
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.821667
+
+✖ failing tests:
+
+test at tests/cloud-work-receiver-entry.test.ts:123:1
+✖ issue_comment(created) 真实事件形状：调用 E12a handleIssueCommentEvent 完成 register+claim (3.4835ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'failed'
+  - 'processed'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-entry.test.ts:127:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'processed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/cloud-work-receiver-entry.test.ts:164:1
+✖ 运行环境核对：错仓库/错 workflow ref/错代码版本/缺令牌均失败关闭 (3.090208ms)
+  AssertionError [ERR_ASSERTION]: {"GITHUB_WORKFLOW_REF":".github/workflows/optracall-work-receiver.yml@refs/heads/main"}
+  + actual - expected
+  
+  + 'processed'
+  - 'failed'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-entry.test.ts:177:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'processed',
+    expected: 'failed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/cloud-work-receiver-entry.test.ts:187:1
+✖ 事件文件超上限/结构非法/未知 action：失败关闭 (3.651583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'workflow-ref-mismatch'
+  - 'event-file-too-large'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-entry.test.ts:190:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'workflow-ref-mismatch',
+    expected: 'event-file-too-large',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/cloud-work-receiver-entry.test.ts:202:1
+✖ PR 评论防御性跳过：零写入零确认（workflow 层已排除，入口再兜底） (0.640666ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'failed'
+  - 'skipped'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-entry.test.ts:206:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'skipped',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/cloud-work-receiver-entry.test.ts:214:1
+✖ workflow_dispatch 显式补扫：走 rescanIssue，处理全部未处理评论；输入非法失败关闭 (0.445ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'failed'
+  - 'processed'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-entry.test.ts:221:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'processed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/cloud-work-receiver-entry.test.ts:239:1
+✖ run 身份证明不可得：失败关闭（非零退出），零写入 (0.449834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'workflow-ref-mismatch'
+  - 'run-identity-invalid'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-entry.test.ts:245:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'workflow-ref-mismatch',
+    expected: 'run-identity-invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/cloud-work-receiver-entry.test.ts:250:1
+✖ 普通非工单 Issue：register 无效按 skipped 退出 0（不使每次评论都失败） (0.709792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'failed'
+  - 'skipped'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-entry.test.ts:254:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'skipped',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/cloud-work-receiver-entry.test.ts:260:1
+✖ 任意异常只记录受控 reason：错误消息中的敏感文本不进日志 (0.484667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'workflow-ref-mismatch'
+  - 'receiver-error'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-entry.test.ts:275:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'workflow-ref-mismatch',
+    expected: 'receiver-error',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
