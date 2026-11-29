@@ -138,7 +138,7 @@ test('B2 snapshot: the read-only drawer re-renders the persisted grant exactly l
   try {
     await ui.settle();
     // frozen Demo viewAuth: heading + sub + read-only dl + callout + footer
-    assert.match(ui.text(), /本次必要授权/, 'the snapshot drawer heading matches the frozen Demo');
+    assert.match(ui.text(), /本次授权快照/, 'the snapshot drawer heading matches the frozen Demo');
     assert.match(ui.text(), /授权快照保留，可回看；不会因浏览而扩大/, 'the snapshot sub-line is exact');
     assert.match(ui.text(), /原任务/, 'the snapshot starts from the real task');
     assert.match(ui.text(), /四店会员资料一致性核查/);
@@ -184,7 +184,7 @@ test('B2 snapshot: a cancelled work shows the revoked snapshot without a second 
   });
   try {
     await ui.settle();
-    assert.match(ui.text(), /本次必要授权/, 'the cancelled snapshot remains reviewable');
+    assert.match(ui.text(), /本次授权快照/, 'the cancelled snapshot remains reviewable');
     assert.match(ui.text(), /已撤回/, 'the revoked state is disclosed in the snapshot');
     assert.ok(!findAll(ui.tree(), node => node.type === 'button' && text(node).includes('取消外派并撤回访问')).length, 'a cancelled work never offers a second revoke');
   } finally { ui.close(); }

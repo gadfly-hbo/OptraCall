@@ -388,7 +388,7 @@ test('E03 snapshot: the read-only drawer shows the complete v2 authorization wit
   const ui = h.mount(h.ExternalGrantSnapshotDrawer, { open: true, projectId: 'project-a', taskId: 'task-a', taskName: '四店会员资料一致性核查', workId: 'work-1', onClose: () => {}, onCancelled: () => {} });
   try {
     await ui.settle();
-    assert.match(ui.text(), /本次必要授权/);
+    assert.match(ui.text(), /本次授权快照/);
     assert.match(ui.text(), /optracall-work\/v2/, 'the protocol version is part of the complete v2 snapshot');
     assert.match(ui.text(), /合成企业甲/, 'the enterprise name is displayed');
     assert.match(ui.text(), /90210/, 'the trusted account is displayed');

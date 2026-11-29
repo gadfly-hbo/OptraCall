@@ -96,9 +96,9 @@ export function ExternalGrantSnapshotDrawer({ open, projectId, taskId, taskName,
     finally { setWorking(false); }
   };
   return <div className="ed-drawer-backdrop" role="presentation">
-    <section className="ed-drawer ed-snapshot-drawer" role="dialog" aria-modal="true" aria-label="本次必要授权" data-ed-dialog="snapshot" tabIndex={-1}>
+    <section className="ed-drawer ed-snapshot-drawer" role="dialog" aria-modal="true" aria-label="本次授权快照" data-ed-dialog="snapshot" tabIndex={-1}>
       <header className="ed-drawer-head">
-        <div><h2>本次必要授权</h2><p>授权快照保留，可回看；不会因浏览而扩大</p></div>
+        <div><h2>本次授权快照</h2><p>授权快照保留，可回看；不会因浏览而扩大</p></div>
         <button type="button" className="icon-button" aria-label="关闭授权快照" disabled={working} onClick={onClose}>×</button>
       </header>
       <div className="ed-drawer-body">

@@ -110,10 +110,10 @@ export function createDisclosureCandidateReader(host: DisclosureReaderHost): { c
     return { kind: 'enterprise', storeId: index.storeId, materialId: ref.id, revisionId: ref.version };
   }
 
-  function semanticSource(ref: ExternalAssetRef, item: SemanticItem): string {
+  function semanticSource(ref: ExternalAssetRef): string {
     if (ref.authority === 'sap-metric') return 'SAP·已发布指标库（原实例 metric-assets）';
     if (ref.authority === 'sap-method') return 'SAP·已发布方法库（原实例 metric-assets）';
-    return `企业资料库 ${item.target.kind === 'enterprise' ? item.target.storeId : ''} · 原实例修订 ${ref.version}`;
+    return `企业资料库 · 原实例修订 ${ref.version}`;
   }
 
   function stateFaultCode(state: string): string {
@@ -129,7 +129,7 @@ export function createDisclosureCandidateReader(host: DisclosureReaderHost): { c
     const item = result.items[0];
     if (!item) throw Object.assign(new Error('the exact asset is no longer present in the original store'), { code: 'source_missing' });
     if (item.state !== 'available' || item.body === null) throw Object.assign(new Error(`the original store reports the exact asset as ${item.state}; nothing was substituted`), { code: stateFaultCode(item.state) });
-    return { body: item.body, source: semanticSource(ref, item), limitations: [...item.gaps] };
+    return { body: item.body, source: semanticSource(ref), limitations: [...item.gaps] };
   }
 
   return {

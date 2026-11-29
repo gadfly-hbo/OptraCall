@@ -476,7 +476,7 @@ test('E03 drawer: confirm composes the real v2 grant input (four sections/enterp
     assert.deepEqual(grant.disclosures[0], { source: { authority: 'studio-source', id: 'member-definition', version: 'v2.1', hash: 'b'.repeat(64) }, text: '会员定义：连续 90 天内有购买行为的会员。', sha256: 'd'.repeat(64) });
     assert.equal(grant.autoResumeAllowed, false, 'the toggled-off autoResume is persisted');
     assert.equal(grant.forbidden, '禁止读取真实业务数据');
-    assert.equal(grant.deliveryCriteria, '按业务目标与范围核对交付；如实报告已做/未做/失败/未知事项；不代外部宣称完成。', 'the criteria section defaults to the honest verification text and is editable');
+    assert.equal(grant.deliveryCriteria, '列出准确差异位置、采用依据及版本、已做/未做/失败/未知事项，并交回可读取的报告正文或固定提交文件。', 'the criteria section defaults to the frozen delivery contract and is editable');
     assert.ok(Number.isFinite(Date.parse(grant.validUntil)), 'expiry select becomes an explicit ISO deadline');
     assert.ok(Date.parse(grant.validUntil) > Date.now());
     assert.deepEqual(grant.sourceCaseRef, { caseId: 'case-1', issueId: 'issue-3' });

@@ -31,7 +31,7 @@ export type ExternalDispatchDrawerProps = {
 };
 
 const refKey = (ref: { authority: string; id: string; version: string; hash: string }): string => `${ref.authority}/${ref.id}@${ref.version}#${ref.hash}`;
-const DEFAULT_CRITERIA = '按业务目标与范围核对交付；如实报告已做/未做/失败/未知事项；不代外部宣称完成。';
+const DEFAULT_CRITERIA = '列出准确差异位置、采用依据及版本、已做/未做/失败/未知事项，并交回可读取的报告正文或固定提交文件。';
 
 /** modal 焦点接管：背景 inert（沿祖先链标记兄弟节点），关闭时仅释放本轮标记的节点。 */
 function inertOutside(dialog: HTMLElement): () => void {
@@ -226,7 +226,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
           {catalogState === 'unavailable' && <p className="ed-notice" data-tone="error" role="alert">资格目录暂不可读取；请重试。<button type="button" className="text-button" onClick={() => setRetryNonce(value => value + 1)}>重试</button></p>}
           {candidates.map(candidate => <label className="ed-check" key={refKey(candidate.ref)}>
             <input type="checkbox" data-disclosure={refKey(candidate.ref)} checked={selected.includes(refKey(candidate.ref))} onChange={event => setSelected(previous => event.target.checked ? [...previous, refKey(candidate.ref)] : previous.filter(key => key !== refKey(candidate.ref)))} />
-            <span>{candidate.title}（{candidate.ref.id} {candidate.ref.version}）<small className="ed-muted">确切来源：{candidate.source} · sha256 {candidate.sha256.slice(0, 8)}{candidate.truncated ? ' · 已按 64KiB 截断' : ''}</small><pre className="ed-disclosure-pre">{candidate.text}</pre>{candidate.limitations.map((note, index) => <small className="ed-muted" key={index}>{note}</small>)}</span>
+            <span>{candidate.title}（版本 {candidate.ref.version}）<small className="ed-muted">确切来源：{candidate.source} · sha256 {candidate.sha256.slice(0, 8)}{candidate.truncated ? ' · 已按 64KiB 截断' : ''}</small><pre className="ed-disclosure-pre">{candidate.text}</pre>{candidate.limitations.map((note, index) => <small className="ed-muted" key={index}>{note}</small>)}</span>
           </label>)}
           {candidateFaults.map((fault, index) => <p className="ed-notice amber" data-tone="amber" key={index} role="status">候选 {fault.ref ? refKey(fault.ref as { authority: string; id: string; version: string; hash: string }) : '目录'} 读取未完成（{fault.code}）：{fault.detail}</p>)}
         </div>
@@ -262,7 +262,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
         <section className="ed-auth-preview" aria-label="确切外发内容预览">
           <h3>确切外发内容预览（{selectedCandidates.length} 条）</h3>
           {selectedCandidates.length ? selectedCandidates.map(candidate => <div className="ed-disclosure-preview" key={refKey(candidate.ref)}>
-            <strong>{candidate.title} · {candidate.ref.id}@{candidate.ref.version} · sha256 {candidate.sha256.slice(0, 8)}</strong>
+            <strong>{candidate.title} · 版本 {candidate.ref.version} · sha256 {candidate.sha256.slice(0, 8)}</strong>
             <pre className="ed-disclosure-pre">{candidate.text}</pre>
           </div>) : <p className="ed-muted">零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。</p>}
         </section>
