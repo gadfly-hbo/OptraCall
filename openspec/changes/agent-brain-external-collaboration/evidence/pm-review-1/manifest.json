@@ -42,6 +42,16 @@
       "sha256": "2935160d9f8d477b32aa078db82b85cef1229c4931306d510f9e2f7c96243c27"
     },
     {
+      "path": "pm/issue-readback.json",
+      "bytes": 788,
+      "sha256": "b9e9e4f43c4b925f385151eb03669abf5ad5608498f103c7320e5bb2fd56e6f5"
+    },
+    {
+      "path": "pm/issue-review-comment.md",
+      "bytes": 4291,
+      "sha256": "70ee2323cb57b908c145d7b80a48fb0a4949cfea2310388bf39c812a4550d4f5"
+    },
+    {
       "path": "pm/validation-initial.json",
       "bytes": 245,
       "sha256": "a00dcd2759e6d49d511cf5d7665aab62ec938b3ee810713d6b89df7ab9ee07cc"
@@ -70,6 +80,16 @@
       "path": "runtime/matrix.md",
       "bytes": 10580,
       "sha256": "318f776640c0a61300f5b311f408218c3e879131b2eda77fed68bd6cddde6fe8"
+    },
+    {
+      "path": "runtime/native-receipts/README.md",
+      "bytes": 359,
+      "sha256": "b0484e70f32624e93591062ff980686ec1ec626a83d39a5b4eee71d0b5df7f1d"
+    },
+    {
+      "path": "runtime/native-receipts/product-1795924638902/host/projects/7f4970d0-773d-4cfa-ba5b-ed74e1f98a42/tasks/1f4b5df2-b28d-4882-a0f9-d73569c390eb/sessions/2026-11-29T03-57-24-136Z_01a22573-5126-7024-a8be-42503aa120a4.jsonl",
+      "bytes": 128477,
+      "sha256": "4e40da4b2a4495bc4b2ac6eb8f260c03e0bdd94469cb9ecb96cf8f537a8262f9"
     },
     {
       "path": "runtime/product-chain-fixture-error.log",

@@ -1,0 +1,18 @@
+{
+  "issue": "https://github.com/gadfly-hbo/OptraCall/issues/155",
+  "title": "[开发任务] 任务市场一期：GitHub Issue 通用外派与资产远端 MCP（WorkBuddy 可选适配）",
+  "state": "open",
+  "comment_id": 7250472913,
+  "comment_url": "https://github.com/gadfly-hbo/OptraCall/issues/155#issuecomment-7250472913",
+  "body_exact_readback": true,
+  "comment_exact_readback": true,
+  "product_candidate": "be15a589b8e099d3073bca3ae88094b22ceed135",
+  "review_report_commit": "699d8502f59a09741d28b33c2f6222005c0f488d",
+  "main": "418a8f8a2d6c627cd1984a4e87924b1349228bb2",
+  "stage": "PM_FIRST_REVIEW_FAIL_RETURN_ONCE",
+  "first_claim_released": true,
+  "next_stage": "PM_SECOND_REVIEW_AFTER_REWORK",
+  "product_modified": false,
+  "pr_created": false,
+  "merged": false
+}
