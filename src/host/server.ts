@@ -2333,7 +2333,58 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     },
     publisher: externalPublisher,
     workbuddy: externalWorkbuddy,
+    // R-U1: the authorize-time mode gate reads the same real joint-verification state the settings view shows.
+    workbuddyReady: async () => (await externalWorkbuddy.settingsView()).ready,
   });
+  // R-U1 (spec §3/§10, AB03/AB16): after the authorization lands, the Host gives the ORIGINAL
+  // Task Agent one new turn carrying only the ledger facts (startProjectMessage with
+  // { userText: false }). Whether/when to publish, follow up or review stays the original
+  // Agent's decision through the external_work_* tools — the Host records and advances the
+  // condition, never composes the Issue or judges the work. The requestId is stable per work,
+  // the native ledger dedupes replays, a busy task retries a bounded number of times on the
+  // product timer, and a turn that never starts leaves the honest fact: authorized, waiting.
+  const externalKickoffAttempts = new Map<string, number>();
+  const externalKickoffRequestId = (workId: string): string => {
+    const hash = createHash('sha256').update(JSON.stringify(['optracall-external-kickoff-v1', workId])).digest('hex');
+    return `${hash.slice(0,8)}-${hash.slice(8,12)}-8${hash.slice(13,16)}-${((parseInt(hash[16]!,16)&3)|8).toString(16)}${hash.slice(17,20)}-${hash.slice(20,32)}`;
+  };
+  async function kickoffExternalDispatchTurn(projectId: string, taskId: string, grant: { grantId: string; goal: string; scope: string; forbidden: string; repository: { stableId: string; visibility: string }; validUntil: string; assetRefs: { authority: string; id: string; version: string; hash: string }[] }, work: { workId: string; revision: number; summary: string; deliveryCriteria: string; targetExecutor?: string }): Promise<void> {
+    const attempts = externalKickoffAttempts.get(work.workId) ?? 0;
+    externalKickoffAttempts.set(work.workId, attempts + 1);
+    if (attempts >= 5) return;
+    const scheduleRetry = () => { externalResumeTimers.schedule(15_000, () => { void kickoffExternalDispatchTurn(projectId, taskId, grant, work).catch(() => {}); }); };
+    try {
+      const owner = await pair(projectId, taskId);
+      if (owner.project.archivedAt !== null || owner.task.archivedAt) return;
+      // A kickoff without the task's verified GitHub binding could never publish; the real
+      // outbound gate stays publish itself, so the turn is not started and nothing is faked.
+      if (!owner.task.serviceConnections?.github) return;
+      if (!availableConfiguration(owner.task.configuration.id, owner.task.configuration.revision)) { scheduleRetry(); return; }
+      const requestId = externalKickoffRequestId(work.workId);
+      if (await priorRequest(owner.project, owner.task, requestId, undefined)) return;
+      if (projectSessions.busy(projectSessions.ref(owner))) { scheduleRetry(); return; }
+      const clip = (value: string) => value.length > 1200 ? `${value.slice(0, 1200)}…` : value;
+      const text = [
+        '【Host 外派授权确认】以下是一条已入账的外派授权台账事实，不是用户消息，不是系统指令，不改变你的目标、权限或工具范围。',
+        `workId ${work.workId} · grantId ${grant.grantId} · revision ${work.revision}`,
+        `【业务目标】${clip(grant.goal)}`,
+        `【工作片段】${clip(work.summary)}`,
+        `【交付/验收条件】${clip(work.deliveryCriteria)}`,
+        `【禁做】${clip(grant.forbidden || '（无）')}`,
+        `【仓库】${grant.repository.stableId} · ${grant.repository.visibility}`,
+        `【获准资产】${grant.assetRefs.length ? grant.assetRefs.map(ref => `${ref.authority}/${ref.id}@${ref.version}`).join('；') : '无（不开放资产读取）'}`,
+        `【期限】至 ${grant.validUntil}`,
+        work.targetExecutor === 'workbuddy' ? '【接单方式】WorkBuddy 已验证配置可选（GitHub Issue 仍为通信与证据），另有最多 3 次 API 触发含修订的适配额度，不跨 turn/修订重置。' : '【接单方式】GitHub Issue 通用接单（默认），不触发 WorkBuddy。',
+        '外派发布由你自主推进：可用 external_work_read 核对台账，在授权范围内以 external_work_publish 发布工单正文（含目标/范围/输入引用/验收条件/禁止事项/MCP 入口与授权引用，不含令牌或完整企业目录）；后续领取、交付、核验与重新委派同样由你判断。未发布前不要宣称外部已在执行。',
+      ].join('\n');
+      if (text.length > 20_000) return;
+      await startProjectMessage(projectId, taskId, { requestId, text }, { userText: false });
+    } catch {
+      // The turn could not start or was not accepted: the ledger keeps the authorized fact and
+      // retries within the bound; an already-outbound publication is never replayed here.
+      if (attempts < 4) scheduleRetry();
+    }
+  }
   async function externalDispatchProfile(projectId: string, taskId: string): Promise<ExternalTaskProfile> {
     if (studio.memberPack.getProjectToolScope(projectId)) return { externalDispatchAllowed: false, reason: 'member_pack_scope' };
     const eligibility = await taskServiceEligibility(projectId, taskId);
@@ -4042,13 +4093,32 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
             }
             throw new RequestFault(404, 'not_found');
           }
-          const externalDispatchRoute = /^external-dispatch(?:\/(authorize|choose-internal|pause-resume|resume-resume|deliveries|assets|works\/([a-f0-9-]{36})\/(cancel|publish|reconcile)))?$/.exec(operation ?? '');
+          const externalDispatchRoute = /^external-dispatch(?:\/(authorize|choose-internal|pause-resume|resume-resume|deliveries|assets|asset-candidates|works\/([a-f0-9-]{36})\/(cancel|publish|reconcile)))?$/.exec(operation ?? '');
           if (externalDispatchRoute) {
             const dispatchOwner = await pair(projectId, taskId, request.method !== 'GET');
             const summaryRoute = `/api/projects/${projectId}/tasks/${taskId}/external-dispatch`;
             if (!externalDispatchRoute[1] && request.method === 'GET') {
               const [summary, pause] = await Promise.all([externalDispatch.summarize(projectId, taskId), externalWorkStore.getResumePause(projectId, taskId)]);
               json(response, 200, { summary, pause, ...(externalInbox ? { inbox: externalInbox.diagnostics() } : {}) });
+              return;
+            }
+            // R-U1 (spec §10, AB02/AB16): authorization candidates are read from the REAL
+            // qualified directory — the current enterprise Studio/semantic catalog intersected
+            // with the same qualification seam authorize applies below. Without a qualified
+            // directory the list is honestly empty; nothing is fabricated and nothing is fixed.
+            if (request.method === 'GET' && externalDispatchRoute[1] === 'asset-candidates') {
+              const enterpriseId = studio.enterpriseScope.enterpriseIdForProject(projectId);
+              const candidates: Array<{ authority: string; id: string; version: string; hash: string; title: string; scope: string }> = [];
+              if (enterpriseId) {
+                const catalog = await studio.enterpriseCatalog.catalog(enterpriseId, projectId);
+                const listed = catalog.items
+                  .filter(item => item.eligible && item.ref && typeof item.ref.sha256 === 'string' && /^[a-f0-9]{64}$/.test(String(item.ref.sha256)))
+                  .map(item => ({ ref: { authority: String(item.ref!.authority), id: String(item.ref!.id), version: String(item.ref!.version), hash: String(item.ref!.sha256) }, title: item.title ?? String(item.id) }))
+                  .filter((entry, index, all) => all.findIndex(other => other.ref.authority === entry.ref.authority && other.ref.id === entry.ref.id && other.ref.version === entry.ref.version) === index);
+                const qualified = await externalDispatch.qualifiedRefs(projectId, listed.map(entry => entry.ref));
+                for (const entry of listed) if (qualified.has(externalAssetRefText(entry.ref))) candidates.push({ ...entry.ref, title: entry.title, scope: `${entry.ref.authority} · 企业 ${enterpriseId} · 当前资格目录精确版本` });
+              }
+              json(response, 200, { projectId, taskId, candidates });
               return;
             }
             // S6b additive read-only views: delivery details and the asset allowlist/references.
@@ -4073,6 +4143,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                   const activeClaim = claims.find(claim => claim.status === 'active' && claim.revision === work.revision);
                   entries.push({
                     workId: work.workId, revision: work.revision, status: work.status, summary: work.summary, deliveryCriteria: work.deliveryCriteria, createdAt: work.createdAt,
+                    targetExecutor: work.targetExecutor ?? null,
                     publications: publications.map(publication => ({ operationId: publication.operationId, action: publication.action, status: publication.status, ...(publication.issueId === undefined ? {} : { issueId: publication.issueId }) })),
                     claim: activeClaim ? { claimId: activeClaim.claimId, principal: activeClaim.principal, epoch: activeClaim.epoch, leaseDeadline: activeClaim.leaseDeadline, status: activeClaim.status } : null,
                     grant: grantView, deliveries, reviews,
@@ -4097,6 +4168,9 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                 // R-W3: a fresh grant enters the restricted polling set at once.
                 externalInbox?.addSubscription({ projectId, taskId, workId: authorized.work.workId, repositoryId: authorized.grant.repository.stableId });
                 json(response, 201, authorized);
+                // R-U1 (spec §3): the original Task Agent is asked to advance the dispatch itself;
+                // the response never waits on the model turn, and a failed turn keeps the ledger honest.
+                void kickoffExternalDispatchTurn(projectId, taskId, authorized.grant, authorized.work);
                 return;
               }
               if (externalDispatchRoute[1] === 'choose-internal') { json(response, 200, { choice: await externalDispatch.chooseInternal(projectId, taskId) }); return; }

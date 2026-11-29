@@ -258,9 +258,9 @@ const click = (tree: Element[], predicate: (node: Element) => boolean) => {
 };
 
 let bundle: string | undefined;
-async function harness(fetcher: (url: string, init?: RequestInit) => Promise<Response>) {
+async function harness(fetcher: (url: string, init?: RequestInit) => Promise<Response>, options: { document?: Record<string, any> } = {}) {
   const built = await build({
-    stdin: { contents: `export {TaskWorkModeCard} from './src/host/ui/TaskWorkModeCard.tsx';export {ExternalDispatchDrawer} from './src/host/ui/ExternalDispatchDrawer.tsx';export {ExternalWorkPanel, externalWorkStatusView} from './src/host/ui/ExternalWorkPanel.tsx';`, resolveDir: process.cwd(), loader: 'tsx' },
+    stdin: { contents: `export {TaskWorkModeCard} from './src/host/ui/TaskWorkModeCard.tsx';export {ExternalDispatchDrawer} from './src/host/ui/ExternalDispatchDrawer.tsx';export {ExternalGrantSnapshotDrawer} from './src/host/ui/ExternalGrantSnapshotDrawer.tsx';export {ExternalWorkPanel, externalWorkStatusView} from './src/host/ui/ExternalWorkPanel.tsx';`, resolveDir: process.cwd(), loader: 'tsx' },
     bundle: true, write: false, platform: 'browser', format: 'iife', loader: { '.css': 'empty' }, globalName: 'DispatchUiTest',
     plugins: [{ name: 'dispatch-fixture', setup(plugin) {
       plugin.onResolve({ filter: /^react(?:\/jsx-runtime)?$/ }, args => ({ path: args.path, namespace: 'dispatch-hooks' }));
@@ -269,7 +269,7 @@ async function harness(fetcher: (url: string, init?: RequestInit) => Promise<Res
   });
   bundle ??= built.outputFiles[0].text;
   const listeners: Record<string, ((event: unknown) => void)[]> = {};
-  const documentStub = { addEventListener(kind: string, handler: (event: unknown) => void) { (listeners[kind] ??= []).push(handler); }, removeEventListener(kind: string, handler: (event: unknown) => void) { listeners[kind] = (listeners[kind] ?? []).filter(item => item !== handler); }, activeElement: null, body: {} };
+  const documentStub = options.document ?? { addEventListener(kind: string, handler: (event: unknown) => void) { (listeners[kind] ??= []).push(handler); }, removeEventListener(kind: string, handler: (event: unknown) => void) { listeners[kind] = (listeners[kind] ?? []).filter(item => item !== handler); }, activeElement: null, body: {} };
   const sandbox: Record<string, any> = { fetch: fetcher as typeof fetch, document: documentStub, structuredClone, crypto, Response, Request, Headers, URL, URLSearchParams, setTimeout, clearTimeout, AbortController, window: { addEventListener() {}, removeEventListener() {}, location: { href: 'http://127.0.0.1:4183/' } } };
   runInNewContext(bundle, sandbox);
   function mount(Component: (props: any) => Element, props: Record<string, any>) {
@@ -567,4 +567,235 @@ test('S6a status view: ledger facts map to the frozen tone system without invent
   assert.deepEqual(view({ claim: null, deliveryCount: 1, reviewCount: 1, latestReview: { decision: 'accepted' as const, reason: 'r' } }), { label: '已接受', tone: 'green' });
   assert.deepEqual(view({ claim: null, deliveryCount: 1, reviewCount: 1, latestReview: { decision: 'needs-supplement' as const, reason: 'r' } }), { label: '需补充', tone: 'amber' });
   assert.deepEqual(view({ status: 'cancelled' as const, claim: null }), { label: '取消待核', tone: 'red' });
+});
+
+// ---------------------------------------------------------------------------
+// Part D: R-U1 rework — real asset candidates, WorkBuddy verified-mode, modal focus takeover.
+// ---------------------------------------------------------------------------
+
+/** Minimal DOM stub for the modal focus contract: ancestor-chain inert, Tab containment, focus restore. */
+function dialogDocument(dialogId: 'authorize' | 'snapshot') {
+  const handlers: Record<string, ((event: any) => void)[]> = {};
+  const mk = (name: string, extra: Record<string, unknown> = {}) => ({
+    name, inert: false, disabled: false, children: [] as any[], parentElement: null as any,
+    focus() { (doc as any).activeElement = this; },
+    getClientRects: () => [{}],
+    matches: () => false,
+    contains(node: any) { let cur = node; while (cur) { if (cur === this) return true; cur = cur.parentElement; } return false; },
+    querySelector: () => null as any, querySelectorAll: () => [] as any[],
+    ...extra,
+  });
+  const trigger = mk('trigger');
+  const autofocus = mk('autofocus-goal');
+  const focusables = [mk('close-button'), autofocus, mk('mode-select'), mk('confirm-button')];
+  const dialog = mk('dialog', {
+    querySelector: (selector: string) => selector === '[data-ed-autofocus]' ? autofocus : null,
+    querySelectorAll: () => focusables,
+  });
+  const backdrop = mk('backdrop', { children: [dialog], });
+  backdrop.children.forEach(child => { child.parentElement = backdrop; });
+  const backgroundMain = mk('background-main');
+  const backgroundNav = mk('background-nav');
+  const main = mk('main-col', { children: [backgroundMain, backgroundNav, backdrop] });
+  main.children.forEach(child => { child.parentElement = main; });
+  const body = mk('body', { children: [main] });
+  main.parentElement = body;
+  dialog.parentElement = backdrop;
+  const doc: Record<string, any> = {
+    activeElement: trigger,
+    body,
+    querySelector: (selector: string) => selector.includes(dialogId) ? dialog : null,
+    addEventListener(kind: string, handler: (event: any) => void) { (handlers[kind] ??= []).push(handler); },
+    removeEventListener(kind: string, handler: (event: any) => void) { handlers[kind] = (handlers[kind] ?? []).filter(item => item !== handler); },
+    key(event: Record<string, unknown>) { for (const handler of handlers.keydown ?? []) handler(event); },
+    preventDefaults: [] as number[],
+  };
+  return { doc, dialog, autofocus, focusables, backgroundMain, backgroundNav, main, trigger };
+}
+
+test('R-U1 drawer: loads real asset candidates from the qualified-directory route and posts the shrunk selection', async t => {
+  const bodies: unknown[] = [];
+  const candidates = [
+    { authority: 'studio-source', id: 'member-definition', version: 'v2.1', hash: 'b'.repeat(64), title: '会员主数据定义', scope: 'studio · 企业 ent-1' },
+    { authority: 'sap-metric', id: 'repurchase-rate', version: '1.3.0', hash: 'c'.repeat(64), title: '复购率口径', scope: 'sap-metric · 企业 ent-1' },
+  ];
+  const h = await harness(async (url: string, init: any) => {
+    const target = String(url);
+    if (target.endsWith('/asset-candidates')) return Response.json({ projectId: 'project-a', taskId: 'task-a', candidates });
+    if (target.endsWith('/external-dispatch/settings')) return Response.json({ core: { github: { status: 'connected', verified: true }, protectedMcp: { available: true }, executorClosedLoop: { verified: false } }, optional: { optional: true, defaultState: 'integration_unverified', connection: 'local-workbuddy', ready: false, verification: { apiOnline: 'unverified', connector: 'unverified', joint: 'unverified' }, quota: { limit: 3 } } });
+    if (target.endsWith('/authorize') && init.method === 'POST') { bodies.push(JSON.parse(String(init.body))); return Response.json({ grant: { grantId: 'g-1' }, work: { workId: 'w-9' } }); }
+    return Response.json({});
+  });
+  const ui = h.mount(h.ExternalDispatchDrawer, {
+    open: true, projectId: 'project-a', taskId: 'task-a', taskName: '四店会员核查', piece: '核查四店会员字段映射与重复记录',
+    repositories: ['example-org/private-work'], enterprise: 'ent-1',
+    onClose: () => {}, onChooseInternal: () => {}, onAuthorized: () => {},
+  });
+  try {
+    await ui.settle();
+    assert.match(ui.text(), /会员主数据定义/, 'real candidate titles come from the qualified-directory route, not the fixed empty prop');
+    assert.match(ui.text(), /复购率口径/);
+    const checkboxes = [...new Set(findAll(ui.tree(), node => node.type === 'input' && node.props.type === 'checkbox'))];
+    assert.equal(checkboxes.length, 2, 'every qualified candidate is offered, default-selected and shrinkable');
+    checkboxes[1]!.props.onChange?.({ target: { checked: false } });
+    ui.render();
+    const goalBox = findAll(ui.tree(), node => node.type === 'textarea').at(-1)!;
+    goalBox.props.onChange?.({ target: { value: '核对四店会员口径' } });
+    ui.render();
+    click(ui.tree(), node => node.type === 'button' && text(node).includes('确认外派'));
+    await ui.settle();
+    assert.equal(bodies.length, 1);
+    const grant = bodies[0] as Record<string, any>;
+    assert.deepEqual(grant.assetRefs, [{ authority: candidates[0]!.authority, id: candidates[0]!.id, version: candidates[0]!.version, hash: candidates[0]!.hash }], 'the outbound grant carries exactly the kept selection as plain asset refs');
+  } finally { ui.close(); }
+});
+
+test('R-U1 drawer: honest empty candidates never fabricate assets', async t => {
+  const h = await harness(async (url: string) => {
+    if (String(url).endsWith('/asset-candidates')) return Response.json({ projectId: 'project-a', taskId: 'task-a', candidates: [] });
+    return Response.json({ core: { github: { status: 'disconnected', verified: false }, protectedMcp: { available: false }, executorClosedLoop: { verified: false } }, optional: { optional: true, defaultState: 'integration_unverified', connection: 'local-workbuddy', ready: false, verification: { apiOnline: 'unverified', connector: 'unverified', joint: 'unverified' }, quota: { limit: 3 } } });
+  });
+  const ui = h.mount(h.ExternalDispatchDrawer, {
+    open: true, projectId: 'project-a', taskId: 'task-a', taskName: '任务', piece: '片段',
+    repositories: ['example-org/private-work'], enterprise: 'ent-1',
+    onClose: () => {}, onChooseInternal: () => {}, onAuthorized: () => {},
+  });
+  try {
+    await ui.settle();
+    assert.match(ui.text(), /本轮未提供可授资产|未提供/, 'no qualified assets is shown honestly');
+    assert.equal(findAll(ui.tree(), node => node.type === 'input' && node.props.type === 'checkbox').length, 0);
+  } finally { ui.close(); }
+});
+
+test('R-U1 drawer: verified WorkBuddy becomes selectable and the chosen mode is persisted in the grant', async t => {
+  const bodies: unknown[] = [];
+  const h = await harness(async (url: string, init: any) => {
+    const target = String(url);
+    if (target.endsWith('/asset-candidates')) return Response.json({ projectId: 'project-a', taskId: 'task-a', candidates: [] });
+    if (target.endsWith('/external-dispatch/settings')) return Response.json({ core: { github: { status: 'connected', verified: true }, protectedMcp: { available: true }, executorClosedLoop: { verified: true } }, optional: { optional: true, defaultState: 'integration_unverified', connection: 'local-workbuddy', ready: true, verification: { apiOnline: 'passed', connector: 'passed', joint: 'passed' }, quota: { limit: 3 } } });
+    if (target.endsWith('/authorize') && init.method === 'POST') { bodies.push(JSON.parse(String(init.body))); return Response.json({ grant: { grantId: 'g-1' }, work: { workId: 'w-9' } }); }
+    return Response.json({});
+  });
+  const ui = h.mount(h.ExternalDispatchDrawer, {
+    open: true, projectId: 'project-a', taskId: 'task-a', taskName: '任务', piece: '片段',
+    repositories: ['example-org/private-work'], enterprise: 'ent-1',
+    onClose: () => {}, onChooseInternal: () => {}, onAuthorized: () => {},
+  });
+  try {
+    await ui.settle();
+    const wbOption = findAll(ui.tree(), node => node.type === 'option' && text(node).includes('WorkBuddy')).at(-1);
+    assert.equal(wbOption?.props.disabled, false, 'joint-verified workbuddy is selectable');
+    assert.match(ui.text(), /已验证配置|已验证/, 'the real verification state is surfaced');
+    const modeSelect = findAll(ui.tree(), node => node.type === 'select' && node.props.id === 'ed-mode').at(-1)!;
+    assert.equal(modeSelect.props.value, 'github', 'pure GitHub stays the default');
+    modeSelect.props.onChange?.({ target: { value: 'workbuddy' } });
+    ui.render();
+    assert.match(ui.text(), /WorkBuddy.*3 次|3 次.*触发|额度/, 'the snapshot shows the extra WorkBuddy trigger quota');
+    const goalBox = findAll(ui.tree(), node => node.type === 'textarea').at(-1)!;
+    goalBox.props.onChange?.({ target: { value: '目标' } });
+    ui.render();
+    click(ui.tree(), node => node.type === 'button' && text(node).includes('确认外派'));
+    await ui.settle();
+    assert.equal(bodies.length, 1);
+    const grant = bodies[0] as Record<string, any>;
+    assert.equal(grant.mode, 'workbuddy', 'the chosen mode is posted for persistence');
+    assert.ok(grant.allowedExecutors.includes('workbuddy'), 'workbuddy mode names the optional executor');
+  } finally { ui.close(); }
+});
+
+test('R-U1 drawer: unverified WorkBuddy stays disabled and a forced change never leaves github mode', async t => {
+  const bodies: unknown[] = [];
+  const h = await harness(async (url: string, init: any) => {
+    const target = String(url);
+    if (target.endsWith('/asset-candidates')) return Response.json({ projectId: 'project-a', taskId: 'task-a', candidates: [] });
+    if (target.endsWith('/external-dispatch/settings')) return Response.json({ core: { github: { status: 'connected', verified: true }, protectedMcp: { available: true }, executorClosedLoop: { verified: false } }, optional: { optional: true, defaultState: 'integration_unverified', connection: 'local-workbuddy', ready: false, verification: { apiOnline: 'unverified', connector: 'unverified', joint: 'unverified' }, quota: { limit: 3 } } });
+    if (target.endsWith('/authorize') && init.method === 'POST') { bodies.push(JSON.parse(String(init.body))); return Response.json({ grant: { grantId: 'g-1' }, work: { workId: 'w-9' } }); }
+    return Response.json({});
+  });
+  const ui = h.mount(h.ExternalDispatchDrawer, {
+    open: true, projectId: 'project-a', taskId: 'task-a', taskName: '任务', piece: '片段',
+    repositories: ['example-org/private-work'], enterprise: 'ent-1',
+    onClose: () => {}, onChooseInternal: () => {}, onAuthorized: () => {},
+  });
+  try {
+    await ui.settle();
+    const wbOption = findAll(ui.tree(), node => node.type === 'option' && text(node).includes('WorkBuddy')).at(-1);
+    assert.equal(wbOption?.props.disabled, true, 'unverified workbuddy stays disabled from the real settings state');
+    const modeSelect = findAll(ui.tree(), node => node.type === 'select' && node.props.id === 'ed-mode').at(-1)!;
+    modeSelect.props.onChange?.({ target: { value: 'workbuddy' } });
+    ui.render();
+    const goalBox = findAll(ui.tree(), node => node.type === 'textarea').at(-1)!;
+    goalBox.props.onChange?.({ target: { value: '目标' } });
+    ui.render();
+    click(ui.tree(), node => node.type === 'button' && text(node).includes('确认外派'));
+    await ui.settle();
+    assert.equal(bodies.length, 1);
+    assert.equal((bodies[0] as Record<string, any>).mode, 'github', 'a disabled option can never be posted');
+  } finally { ui.close(); }
+});
+
+test('R-U1 drawer modal focus: initial focus enters the dialog, background siblings become inert, Tab stays contained, close restores the trigger', async t => {
+  const dom = dialogDocument('authorize');
+  const h = await harness(async (url: string) => {
+    if (String(url).endsWith('/asset-candidates')) return Response.json({ projectId: 'project-a', taskId: 'task-a', candidates: [] });
+    return Response.json({ core: { github: { status: 'connected', verified: true }, protectedMcp: { available: true }, executorClosedLoop: { verified: false } }, optional: { optional: true, defaultState: 'integration_unverified', connection: 'local-workbuddy', ready: false, verification: { apiOnline: 'unverified', connector: 'unverified', joint: 'unverified' }, quota: { limit: 3 } } });
+  }, { document: dom.doc });
+  const ui = h.mount(h.ExternalDispatchDrawer, {
+    open: true, projectId: 'project-a', taskId: 'task-a', taskName: '任务', piece: '片段',
+    repositories: ['example-org/private-work'], enterprise: 'ent-1', assets: [],
+    onClose: () => {}, onChooseInternal: () => {}, onAuthorized: () => {},
+  });
+  try {
+    await ui.settle();
+    assert.equal(dom.doc.activeElement, dom.autofocus, 'opening moves the initial focus into the dialog');
+    assert.equal(dom.backgroundNav.inert, true, 'background outside the dialog chain is inert');
+    assert.equal(dom.backgroundMain.inert, true);
+    dom.doc.activeElement = dom.trigger;
+    dom.doc.key({ key: 'Tab', shiftKey: false, preventDefault() { dom.doc.preventDefaults.push(1); } });
+    assert.equal(dom.doc.activeElement, dom.focusables[0], 'Tab from a background element is pulled back into the dialog');
+    dom.doc.activeElement = dom.focusables[dom.focusables.length - 1];
+    dom.doc.key({ key: 'Tab', shiftKey: false, preventDefault() { dom.doc.preventDefaults.push(1); } });
+    assert.equal(dom.doc.activeElement, dom.focusables[0], 'Tab at the last control wraps to the first');
+    dom.doc.activeElement = dom.focusables[0];
+    dom.doc.key({ key: 'Tab', shiftKey: true, preventDefault() { dom.doc.preventDefaults.push(1); } });
+    assert.equal(dom.doc.activeElement, dom.focusables[dom.focusables.length - 1], 'shift-Tab at the first control wraps to the last');
+    dom.doc.key({ key: 'Escape', preventDefault() { dom.doc.preventDefaults.push(1); } });
+    assert.ok(dom.doc.preventDefaults.length >= 3, 'contained Tab events are prevented from escaping');
+  } finally {
+    ui.close();
+    assert.equal(dom.backgroundNav.inert, false, 'closing releases the background inert mark');
+    assert.equal(dom.backgroundMain.inert, false);
+    assert.equal(dom.doc.activeElement, dom.trigger, 'closing restores focus to the trigger');
+  }
+});
+
+test('R-U1 snapshot drawer modal focus: read-only snapshot also contains keyboard focus and restores the trigger', async t => {
+  const dom = dialogDocument('snapshot');
+  const entry = {
+    workId: 'work-1', revision: 1, status: 'authorized' as const, summary: '片段', deliveryCriteria: '标准', createdAt: '2026-11-28T10:00:00.000Z',
+    publications: [], claim: null, targetExecutor: 'workbuddy',
+    grant: { grantId: 'g-1', grantVersion: 1, goal: '目标', scope: '片段', enterprise: 'ent-1', allowedExecutors: ['generic-agent'], repository: { stableId: 'example-org/private-work', visibility: 'private' as const }, validFrom: new Date(Date.now() - HOUR).toISOString(), validUntil: new Date(Date.now() + HOUR).toISOString(), assetRefs: [] },
+    deliveries: [], reviews: [],
+  };
+  const h = await harness(async (url: string) => {
+    if (String(url).includes('/deliveries')) return Response.json({ projectId: 'project-a', taskId: 'task-a', works: [entry] });
+    return Response.json({});
+  }, { document: dom.doc });
+  const ui = h.mount(h.ExternalGrantSnapshotDrawer, {
+    open: true, projectId: 'project-a', taskId: 'task-a', taskName: '任务', workId: 'work-1',
+    onClose: () => {}, onCancelled: () => {},
+  });
+  try {
+    await ui.settle();
+    assert.match(ui.text(), /WorkBuddy.*3 次|3 次.*触发/, 'the persisted workbuddy mode shows its extra trigger quota in the read-only snapshot');
+    assert.notEqual(dom.doc.activeElement, dom.trigger, 'focus enters the snapshot dialog');
+    assert.equal(dom.backgroundNav.inert, true, 'background is inert behind the snapshot dialog');
+    dom.doc.activeElement = dom.focusables[dom.focusables.length - 1];
+    dom.doc.key({ key: 'Tab', shiftKey: false, preventDefault() {} });
+    assert.equal(dom.doc.activeElement, dom.focusables[0], 'Tab wraps inside the snapshot dialog');
+  } finally {
+    ui.close();
+    assert.equal(dom.backgroundNav.inert, false);
+    assert.equal(dom.doc.activeElement, dom.trigger, 'closing restores the trigger focus');
+  }
 });

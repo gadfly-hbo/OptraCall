@@ -42,6 +42,8 @@ export type ExternalGrantInput = {
   autoResumeAllowed?: boolean;
   sourceCaseRef?: { caseId: string; issueId: string };
   sourceConvention?: string;
+  /** R-U1 (spec §3/AB02/AB03): the optional intake mode. 'workbuddy' only for a joint-verified configuration; the default stays pure GitHub. */
+  mode?: 'github' | 'workbuddy';
 };
 
 type NormalizedGrant = {
@@ -76,15 +78,22 @@ export class ExternalDispatch {
   readonly #publisher?: ExternalPublisher;
   readonly #requestExternalStop?: (input: { workId: string; reason: string }) => Promise<{ outcome: 'confirmed' | 'unknown' | 'failed' | 'unsupported'; detail?: string }>;
   readonly #workbuddy?: WorkBuddyTriggerPort;
+  readonly #workbuddyReady?: () => Promise<boolean>;
   readonly #now: () => number;
-  constructor(options: { store: ExternalWorkStore; profiles: ExternalProfileLookup; qualifyAssets: ExternalAssetQualification; now?: () => number; publisher?: ExternalPublisher; requestExternalStop?: (input: { workId: string; reason: string }) => Promise<{ outcome: 'confirmed' | 'unknown' | 'failed' | 'unsupported'; detail?: string }>; workbuddy?: WorkBuddyTriggerPort }) {
+  constructor(options: { store: ExternalWorkStore; profiles: ExternalProfileLookup; qualifyAssets: ExternalAssetQualification; now?: () => number; publisher?: ExternalPublisher; requestExternalStop?: (input: { workId: string; reason: string }) => Promise<{ outcome: 'confirmed' | 'unknown' | 'failed' | 'unsupported'; detail?: string }>; workbuddy?: WorkBuddyTriggerPort; workbuddyReady?: () => Promise<boolean> }) {
     this.#store = options.store;
     this.#profiles = options.profiles;
     this.#qualifyAssets = options.qualifyAssets;
     this.#publisher = options.publisher;
     this.#requestExternalStop = options.requestExternalStop;
     this.#workbuddy = options.workbuddy;
+    this.#workbuddyReady = options.workbuddyReady;
     this.#now = options.now ?? (() => Date.now());
+  }
+
+  /** R-U1: the real qualification seam, exposed read-only so the UI candidate list is exactly what authorize would accept. */
+  async qualifiedRefs(projectId: string, refs: ExternalAssetRef[]): Promise<Set<string>> {
+    return this.#qualifyAssets(externalText(projectId, 100), refs);
   }
 
   #owner(projectId: string, taskId: string): { projectId: string; taskId: string } {
@@ -136,6 +145,13 @@ export class ExternalDispatch {
       summary: text(input.summary, 4000), deliveryCriteria: text(input.deliveryCriteria, 4000),
       targetExecutor, resourcePolicy, autoResumeAllowed,
     };
+    // R-U1: the intake mode is a persisted grant choice. WorkBuddy mode names the
+    // optional executor and defaults its target; the pure GitHub path stays byte-identical.
+    const mode = input.mode === undefined ? 'github' : input.mode === 'github' || input.mode === 'workbuddy' ? input.mode : fail('external_grant_invalid');
+    if (mode === 'workbuddy') {
+      if (!normalized.allowedExecutors.includes('workbuddy')) normalized.allowedExecutors.push('workbuddy');
+      if (normalized.targetExecutor === undefined) normalized.targetExecutor = 'workbuddy';
+    }
     if (input.sourceCaseRef !== undefined) {
       const source = input.sourceCaseRef;
       if (typeof source !== 'object' || source === null) fail('external_grant_invalid');
@@ -192,6 +208,13 @@ export class ExternalDispatch {
     const owner = this.#owner(projectId, taskId);
     const profile = this.#profiles(owner.projectId, owner.taskId);
     if (!profile || profile.externalDispatchAllowed !== true) throw new ExternalWorkError('external_profile_forbidden', 403);
+    // R-U1 (spec §3/§4, AB03): the optional WorkBuddy intake mode is only acceptable for the
+    // concrete configuration whose real joint verification passed. Unverified, offline or
+    // absent adapters keep their 403 and record nothing; the GitHub default is untouched.
+    if (grantInput && typeof grantInput === 'object' && grantInput.mode === 'workbuddy') {
+      const ready = this.#workbuddyReady ? await this.#workbuddyReady() : false;
+      if (ready !== true) throw new ExternalWorkError('external_workbuddy_not_ready', 403);
+    }
     const normalized = this.#normalizeGrantInput(grantInput);
     const combined = [...normalized.assetRefs, ...normalized.inputs];
     if (combined.length) {

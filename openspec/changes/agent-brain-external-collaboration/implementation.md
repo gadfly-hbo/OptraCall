@@ -399,3 +399,26 @@
 - reader 的工作上下文按「当前 active claim∩allowlist」从原台账解析（`OriginalAssetReader` 接口不带 workId，S3b 接口文件未在本轮允许路径内，未改）；ALS principal 为服务端核验注入，非模型自报。
 - createSemanticContextReadPort 依赖前台 run 的 legacy port＋graph service 实例；远端面沿其同一收窄合同直接调 `SemanticContextService.query`（audience=agent＋每步 assertCurrent＋sourceAllowed 相交），未新建 reader 或第二资产库。studio 上下文身份字段（requestId/sessionId/toolCallId）由 Host 在调用侧铸造为 `external-mcp-*`，仅用于原 port 的 owner/时效复核，不伪造前台 Pi tool context（本轮无任何写路径使用）。
 - 未验证/范围外：ExternalInbox 实例化与运行中续接 notify/markSettled、24h staging 清理调用者、`reconcile` 产品入口（属后续返工切片）；真实公网/设备部署与 WorkBuddy 实连属 E08；本轮无 UI 增量，同视口 Demo/产品对照不适用。
+
+## PM 退回返工 R-U1：UI 功能修复——授权后原 Agent 推进、真实合格资产、WorkBuddy 验证后选用、modal 焦点接管（2026-11-30）
+
+对应 PM 独立 UI 复核（候选 be15a58）第 1–4 项 P1/P2。本轮为功能修复；布局导航对齐（四入口/标题横条/180px 侧栏）属下一切片 R-U2，未在本轮实施。
+
+### 修复与实现
+
+1. **授权后原 Agent 真实推进（复核第 1 项）**：`server.ts` authorize 路由落账后调用 `kickoffExternalDispatchTurn`，沿既有 `startProjectMessage(..., { userText: false })` 给原 Task Agent 发起一轮仅含台账事实的外派指令 turn（`【Host 外派授权确认】` 标题声明非用户消息；携带 workId/grantId/目标/片段/交付标准/禁做/仓库/资产/期限/接单方式，并要求由 Agent 经 `external_work_read`/`external_work_publish` 自主发布与跟进）。requestId 按 workId 稳定派生，native 台账去重；原任务忙或配置暂不可用时沿产品计时器 15s 有界重试（上限 5 次）；任务无已核验 GitHub 绑定或已归档时不发起（该轮无法外呼，不造假推进）；HTTP 响应不等待模型 turn。Host 不代判断、不代填工单正文（spec §3 原 Agent 自主派单）。
+2. **真实合格资产（第 2 项）**：新增 GET `.../external-dispatch/asset-candidates`：从真实企业 Studio/语义资格目录（`studio.enterpriseCatalog.catalog`，eligible 且携带精确 sha256 的条目）读取，并与 authorize 使用的同一 `qualifyAssets` 接缝相交（`ExternalDispatch.qualifiedRefs` 公开只读入口），同名/版本/出处/范围出站；无企业或无合格资产时如实返回空列表。抽屉不再由 `App.tsx` 固定传 `assets={[]}`：无显式覆盖 prop 时自行拉取候选、默认全选可缩小，出站 `grant.assetRefs` 为真实勾选集合（plain refs，无展示字段）。
+3. **WorkBuddy 验证后选用（第 3 项）**：抽屉无显式 prop 时从 `/api/external-dispatch/settings` 读取真实联合验证状态驱动 select（未验证禁用负例保留，验证后可选正例接线）；`mode` 进入 grantInput/POST 并由 Host 持久（`ExternalDispatch` normalize：workbuddy mode 落 `work.targetExecutor='workbuddy'` 并把可选执行者并入 `allowedExecutors`；缺省/未选择仍为纯 GitHub 且记录逐字节不变）。授权期服务端 gate：mode workbuddy 且真实 settingsView 未 ready 时 403 `external_workbuddy_not_ready` 且零落账（facade 与 HTTP 双核，注入 seam `workbuddyReady` 同源 settingsView）。选 WB 时抽屉确切内容快照与只读快照抽屉分别显示「最多 3 次 API 触发（含修订）· 不跨 turn/修订重置」叠加额度；deliveries 视图新增 `targetExecutor` 真值字段供快照回看。
+4. **modal 焦点接管（第 4 项）**：授权抽屉与只读快照抽屉打开时：初始焦点入对话框（`data-ed-dialog`/`data-ed-autofocus`），背景沿祖先链兄弟节点标 `inert`（关闭仅释放本轮标记），Tab/shift-Tab 圈定在对话框可聚焦元素（首尾回环、焦点逃逸回收），Escape 关闭且焦点回触发按钮（cleanup 恢复 `previous`）。沿用既有 dialog/焦点体系（ResponsiveWorkspacePanel 同型 containTab 语义）。
+
+### 实际命令与结果（证据 `evidence/implementation/{red,green}/ui-rework-*.log`）
+
+- RED：`node --test tests/external-authorize-progression.test.ts tests/external-dispatch-ui.test.ts` → 新测试 23 处失败（`red/ui-rework-r-u1.log`；失败原因：无 asset-candidates 路由、mode 未接线、无焦点接管、authorize 后无推进 turn）。
+- GREEN：`node --test tests/external-dispatch-ui.test.ts` → 27/27 pass；`node --test tests/external-authorize-progression.test.ts` → 6/6 pass（含真实 Host 合成链路：authorize→原 Agent `external_work_publish`→合成 GitHub MCP `issue_write`→台账 publications 非空 `succeeded` issueId 777、claim null、kickoff turn 恰好一次；WB 未验证 403 零落账；候选路由真实读取、无企业时如实空）。合并复跑 33/33 pass（`green/ui-rework-r-u1-combined.log`）。
+- 回归：`node --test tests/external-dispatch.test.ts tests/external-grant-snapshot-ui.test.ts tests/external-delivery-ui.test.ts tests/external-publish.test.ts` → 45/45 pass。既有 S6a 路由测试不受 kickoff 影响（无绑定任务不发起 turn 的 gate 同时消除了不可达模型下 archive 竞争）。
+- `npm run check:agent-sessions` → PASS；`npm run build`（tsc --noEmit + frontend + stamp）→ PASS。
+- 范围外/未完成：全量 `npm test` 未在本文档记录时间窗内重跑（作者侧）；冻结 Demo 同视口浏览器对照与 R-U2 布局对齐由主会话按项目规则执行；真实企业目录下的候选非空正例在工程层由同一资格接缝与合成目录核对，实号环境属 E08。真实联合验证通过的 WorkBuddy 选用正例在工程层由注入 seam 合成覆盖（spec §3：真实采用属 E08）。
+
+### 状态
+
+R-U1 四功能项：作者侧测试 PASS／回归无破坏／check+build PASS。UI 一致性验收与最终复核按工程规范由独立复核与用户确认，不在本记录宣称。

@@ -47,10 +47,38 @@ export function ExternalGrantSnapshotDrawer({ open, projectId, taskId, taskName,
   }, [open, workId, projectId, taskId]);
   useEffect(() => {
     if (!open || typeof document === 'undefined') return;
-    const onKey = (event: unknown) => { if ((event as { key?: string }).key === 'Escape' && !working) onClose(); };
+    const onKey = (event: unknown) => {
+      const keyEvent = event as { key?: string; shiftKey?: boolean; preventDefault?(): void };
+      if (keyEvent.key === 'Escape') { if (!working) onClose(); return; }
+      if (keyEvent.key !== 'Tab' || typeof document.querySelector !== 'function') return;
+      const dialog = document.querySelector<HTMLElement>('[data-ed-dialog="snapshot"]');
+      if (!dialog) return;
+      const items = Array.from(dialog.querySelectorAll<HTMLElement>('button, input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])')).filter(element => !(element as HTMLButtonElement).disabled && (!element.getClientRects || element.getClientRects().length > 0));
+      const first = items[0], last = items[items.length - 1];
+      if (!first || !last) { keyEvent.preventDefault?.(); dialog.focus?.(); return; }
+      const focused = document.activeElement as HTMLElement | null;
+      if (!focused || !items.includes(focused)) { keyEvent.preventDefault?.(); (keyEvent.shiftKey ? last : first).focus?.(); return; }
+      if (keyEvent.shiftKey && focused === first) { keyEvent.preventDefault?.(); last.focus?.(); }
+      else if (!keyEvent.shiftKey && focused === last) { keyEvent.preventDefault?.(); first.focus?.(); }
+    };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open, working, onClose]);
+  // R-U1: modal focus takeover — initial focus into the dialog, background inert, focus back to the trigger.
+  useEffect(() => {
+    if (!open || typeof document === 'undefined' || typeof document.querySelector !== 'function') return;
+    const previous = document.activeElement as HTMLElement | null;
+    const dialog = document.querySelector<HTMLElement>('[data-ed-dialog="snapshot"]');
+    if (!dialog) return;
+    const marked: HTMLElement[] = [];
+    for (let node: HTMLElement | null = dialog; node && node !== document.body && node.parentElement; node = node.parentElement) {
+      for (const sibling of Array.from(node.parentElement.children) as HTMLElement[]) {
+        if (sibling !== node && !sibling.inert) { sibling.inert = true; marked.push(sibling); }
+      }
+    }
+    (dialog.querySelector<HTMLElement>('[data-ed-autofocus]') ?? dialog).focus?.();
+    return () => { for (const element of marked) element.inert = false; previous?.focus?.(); };
+  }, [open]);
   if (!open) return null;
   const grant = entry?.grant ?? null;
   const revoked = entry?.status === 'cancelled';
@@ -68,7 +96,7 @@ export function ExternalGrantSnapshotDrawer({ open, projectId, taskId, taskName,
     finally { setWorking(false); }
   };
   return <div className="ed-drawer-backdrop" role="presentation">
-    <section className="ed-drawer ed-snapshot-drawer" role="dialog" aria-modal="true" aria-label="本次必要授权">
+    <section className="ed-drawer ed-snapshot-drawer" role="dialog" aria-modal="true" aria-label="本次必要授权" data-ed-dialog="snapshot" tabIndex={-1}>
       <header className="ed-drawer-head">
         <div><h2>本次必要授权</h2><p>授权快照保留，可回看；不会因浏览而扩大</p></div>
         <button type="button" className="icon-button" aria-label="关闭授权快照" disabled={working} onClick={onClose}>×</button>
@@ -84,13 +112,13 @@ export function ExternalGrantSnapshotDrawer({ open, projectId, taskId, taskName,
             <div><dt>原任务</dt><dd>{taskName} · {entry.summary}</dd></div>
             <div><dt>目标</dt><dd>{grant.goal}</dd></div>
             <div><dt>渠道</dt><dd>GitHub Issue{issueId ? ` · Issue #${issueId}` : ''}</dd></div>
-            <div><dt>接单方式</dt><dd>通用 Agent 自主领取；不依赖 WorkBuddy</dd></div>
+            <div><dt>接单方式</dt><dd>{entry.targetExecutor === 'workbuddy' ? 'WorkBuddy 已验证触发（真实联合测试通过后选用）· GitHub Issue 仍为通信与证据' : '通用 Agent 自主领取；不依赖 WorkBuddy'}</dd></div>
             <div><dt>执行者</dt><dd>{grant.allowedExecutors.join(' · ') || '已批准通用 Agent 集合'}</dd></div>
             <div><dt>仓库</dt><dd>{grant.repository.stableId} · {grant.repository.visibility}</dd></div>
             <div><dt>只读资产</dt><dd>{grant.assetRefs.length ? grant.assetRefs.map(assetText).join('；') : '不开放资产读取'}</dd></div>
             <div><dt>企业范围</dt><dd>{grant.enterprise}</dd></div>
             <div><dt>期限</dt><dd>{deadline}</dd></div>
-            <div><dt>资源与费用</dt><dd data-testid="resource-policy-summary">1 个工作片段；上限 24h；不触发 WorkBuddy、不申请也不消耗其额度；费用未知，不等于免费。较低已批准策略优先。</dd></div>
+            <div><dt>资源与费用</dt><dd data-testid="resource-policy-summary">{entry.targetExecutor === 'workbuddy' ? '1 个工作片段；上限 24h；另含最多 3 次 WorkBuddy API 触发额度（含修订，不跨 turn/修订重置）；费用未知，不等于免费。' : '1 个工作片段；上限 24h；不触发 WorkBuddy、不申请也不消耗其额度；费用未知，不等于免费。较低已批准策略优先。'}</dd></div>
             <div><dt>动作</dt><dd>{entry.deliveryCriteria}；不改生产、不扩大范围、不发布正式资产。</dd></div>
           </dl>
         </section>}

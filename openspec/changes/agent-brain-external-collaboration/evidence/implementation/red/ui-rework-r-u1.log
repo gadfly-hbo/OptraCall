@@ -1,0 +1,251 @@
+✖ R-U1 facade: a workbuddy mode is refused unless the joint verification says ready, and zero records persist (3.909167ms)
+✖ R-U1 facade: a joint-verified workbuddy mode persists on the work and names the optional executor (1.662792ms)
+✖ R-U1 facade: qualifiedRefs exposes the real qualification seam for candidate reads (0.899417ms)
+✖ R-U1 host: authorize kicks the original Task Agent turn and its real publish advances the ledger past 准备发布 (282.214667ms)
+✖ R-U1 host: workbuddy mode is refused until the real joint verification marks ready; github mode persists (141.191125ms)
+✖ R-U1 host: asset candidates come from the real qualification seam and are honestly empty without a qualified directory (136.359417ms)
+✔ S6a routes: task external-dispatch summary is read-only GET with zero records and pause state (1111.093ms)
+✔ S6a routes: authorize validates grant input, explicit enterprise and original asset qualification (925.347125ms)
+✔ S6a routes: authorize persists grant+work, summary reflects it and choose-internal stays blocked until cancel (969.768042ms)
+✔ S6a routes: cancel keeps every ledger fact, records the stop request as unsupported without an external seam and is idempotent (939.945417ms)
+✔ S6a routes: pause-resume / resume-resume persist the auto-resume pause for this task only (935.929625ms)
+✔ S6a routes: publish requires the task GitHub binding and records nothing without it (949.620625ms)
+✔ S6a routes: external settings view reports real core connection state and the optional workbuddy gate (889.518583ms)
+✔ S6a client: summary/pause reads are GET, actions keep exact owner paths and bodies (2.895041ms)
+✔ S6a client: another owner summary is refused and backend codes map to typed errors (0.445292ms)
+✔ S6a card: no external work renders the agent suggestion with internal primary and dispatch secondary and zero external note (12.101459ms)
+✔ S6a card: an authorized external work switches the card to the status snapshot with the work shortcut (4.763292ms)
+✔ S6a card: backend refusal on choose-internal is shown, never silently retried (4.327708ms)
+✔ S6a drawer: frozen fields render with workbuddy disabled and the exact-content snapshot, and confirm posts the grant (7.244959ms)
+✔ S6a drawer: escape closes and focus restore hooks register (3.946208ms)
+✔ S6a drawer: confirm composes the real grant input (goal/scope/enterprise/repo/assets/expiry) and reports the result (5.844625ms)
+✔ S6a drawer: missing enterprise or repository blocks confirm with visible reasons (4.629709ms)
+✔ S6a panel: dispatched work renders the work card, dual status grid, ledger timeline, three boundaries and receipt (14.303875ms)
+✔ S6a panel: no work yet renders the hand-off CTA into the authorization drawer (3.222334ms)
+✔ S6a panel: cancel flows through the amber confirmation and shows the honest stop-request state (15.002083ms)
+✔ S6a panel: paused auto-resume offers resume and the pause reason stays visible (3.148125ms)
+✔ S6a status view: ledger facts map to the frozen tone system without inventing success (3.591625ms)
+✖ R-U1 drawer: loads real asset candidates from the qualified-directory route and posts the shrunk selection (3.127166ms)
+✔ R-U1 drawer: honest empty candidates never fabricate assets (4.130458ms)
+✖ R-U1 drawer: verified WorkBuddy becomes selectable and the chosen mode is persisted in the grant (3.516375ms)
+✖ R-U1 drawer: unverified WorkBuddy stays disabled and a forced change never leaves github mode (4.960833ms)
+✖ R-U1 drawer modal focus: initial focus enters the dialog, background siblings become inert, Tab stays contained, close restores the trigger (5.088125ms)
+✖ R-U1 snapshot drawer modal focus: read-only snapshot also contains keyboard focus and restores the trigger (3.674125ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 22
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6951.723834
+
+✖ failing tests:
+
+test at tests/external-authorize-progression.test.ts:53:1
+✖ R-U1 facade: a workbuddy mode is refused unless the joint verification says ready, and zero records persist (3.909167ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  ExternalWorkError: 外派业务记录操作未能完成。
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-authorize-progression.test.ts:56:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ExternalWorkError: 外派业务记录操作未能完成。
+        at #assertReady (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-work-store.ts:526:50)
+        at ExternalWorkStore.listWorks (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-work-store.ts:614:22)
+        at ExternalDispatch.authorize (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-dispatch.ts:203:41)
+        at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-authorize-progression.test.ts:56:37)
+        at Test.runInAsyncScope (node:async_hooks:226:14)
+        at Test.run (node:internal/test_runner/test:1201:25)
+        at Test.start (node:internal/test_runner/test:1096:17)
+        at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/external-authorize-progression.test.ts:63:1
+✖ R-U1 facade: a joint-verified workbuddy mode persists on the work and names the optional executor (1.662792ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at #assertReady (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-work-store.ts:526:50)
+      at ExternalWorkStore.listWorks (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-work-store.ts:614:22)
+      at ExternalDispatch.authorize (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-dispatch.ts:203:41)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-authorize-progression.test.ts:66:46)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    code: 'external_store_not_initialized',
+    status: 503
+  }
+
+test at tests/external-authorize-progression.test.ts:75:1
+✖ R-U1 facade: qualifiedRefs exposes the real qualification seam for candidate reads (0.899417ms)
+  TypeError: f.dispatch.qualifiedRefs is not a function
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-authorize-progression.test.ts:82:40)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-authorize-progression.test.ts:172:1
+✖ R-U1 host: authorize kicks the original Task Agent turn and its real publish advances the ledger past 准备发布 (282.214667ms)
+  AssertionError [ERR_ASSERTION]: POST /api/service-connections/github/verify: {"code":"service_read_tools_unavailable","message":"服务连接未完成，请核对当前账号、权限和原操作记录。"}
+  
+  502 !== 200
+  
+      at request (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-authorize-progression.test.ts:146:48)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async hostFixture (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-authorize-progression.test.ts:150:20)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-authorize-progression.test.ts:173:13)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 502,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-authorize-progression.test.ts:206:1
+✖ R-U1 host: workbuddy mode is refused until the real joint verification marks ready; github mode persists (141.191125ms)
+  AssertionError [ERR_ASSERTION]: POST /api/service-connections/github/verify: {"code":"service_read_tools_unavailable","message":"服务连接未完成，请核对当前账号、权限和原操作记录。"}
+  
+  502 !== 200
+  
+      at request (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-authorize-progression.test.ts:146:48)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async hostFixture (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-authorize-progression.test.ts:150:20)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-authorize-progression.test.ts:207:13)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 502,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-authorize-progression.test.ts:218:1
+✖ R-U1 host: asset candidates come from the real qualification seam and are honestly empty without a qualified directory (136.359417ms)
+  AssertionError [ERR_ASSERTION]: POST /api/service-connections/github/verify: {"code":"service_read_tools_unavailable","message":"服务连接未完成，请核对当前账号、权限和原操作记录。"}
+  
+  502 !== 200
+  
+      at request (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-authorize-progression.test.ts:146:48)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async hostFixture (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-authorize-progression.test.ts:150:20)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-authorize-progression.test.ts:219:13)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 502,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-ui.test.ts:616:1
+✖ R-U1 drawer: loads real asset candidates from the qualified-directory route and posts the shrunk selection (3.127166ms)
+  AssertionError [ERR_ASSERTION]: real candidate titles come from the qualified-directory route, not the fixed empty prop
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-dispatch-ui.test.ts:636:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '确认 GitHub 外派范围默认通用接单；不自动触发 WorkBuddy。×发布后由获准的通用 Agent 认证领取，回交原任务核验。你仍可取消；取消是零外部动作。业务目标工作片段核查四店会员字段映射与重复记录只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。接单方式GitHub Issue 通用接单（默认）可选：远程触发已在线的 WorkBuddy（联合验证未通过，不可启用）WorkBuddy 是可选适配；API 在线或单项授权不能代替真实联合测试。此处仅展示真实台账中的验证状态。允许的执行者已批准通用 Agent 集合 · 首个认证有效领取；GitHub 留言不授予身份或资产权限。GitHub 私有业务仓库example-org/private-work企业范围获准资产 · 可缩小本轮未提供可授资产；外部执行者不读取任何资产正文，仅按工单与交付标准执行。期限24 小时或工作结束，以先到为准8 小时或工作结束，以先到为准2 小时或工作结束，以先到为准确切内容快照业务目标（尚未填写）工作片段核查四店会员字段映射与重复记录接单方式GitHub Issue 通用接单执行者已批准通用 Agent 集合（首个认证有效领取）仓库example-org/private-work · private资产无 · 不读取资产期限24 小时或工作结束，以先到为准在 OptraCall 内完成取消确认外派，范围内自主推进',
+    expected: /会员主数据定义/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-ui.test.ts:670:1
+✖ R-U1 drawer: verified WorkBuddy becomes selectable and the chosen mode is persisted in the grant (3.516375ms)
+  AssertionError [ERR_ASSERTION]: joint-verified workbuddy is selectable
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-dispatch-ui.test.ts:687:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-ui.test.ts:706:1
+✖ R-U1 drawer: unverified WorkBuddy stays disabled and a forced change never leaves github mode (4.960833ms)
+  AssertionError [ERR_ASSERTION]: a disabled option can never be posted
+  + actual - expected
+  
+  + undefined
+  - 'github'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-dispatch-ui.test.ts:733:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'github',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-ui.test.ts:737:1
+✖ R-U1 drawer modal focus: initial focus enters the dialog, background siblings become inert, Tab stays contained, close restores the trigger (5.088125ms)
+  AssertionError [ERR_ASSERTION]: opening moves the initial focus into the dialog
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      children: [],
+      contains: [Function: contains],
+      disabled: false,
+      focus: [Function: focus],
+  ...
+      matches: [Function: matches],
+  +   name: 'trigger',
+  -   name: 'autofocus-goal',
+      parentElement: null,
+      querySelector: [Function: querySelector],
+      querySelectorAll: [Function: querySelectorAll]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-dispatch-ui.test.ts:750:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-ui.test.ts:772:1
+✖ R-U1 snapshot drawer modal focus: read-only snapshot also contains keyboard focus and restores the trigger (3.674125ms)
+  AssertionError [ERR_ASSERTION]: the persisted workbuddy mode shows its extra trigger quota in the read-only snapshot
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-dispatch-ui.test.ts:790:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '本次必要授权授权快照保留，可回看；不会因浏览而扩大×已确认的确切授权原任务任务 · 片段目标目标渠道GitHub Issue接单方式通用 Agent 自主领取；不依赖 WorkBuddy执行者generic-agent仓库example-org/private-work · private只读资产不开放资产读取企业范围ent-1期限2 小时或工作结束，以先到为准资源与费用1 个工作片段；上限 24h；不触发 WorkBuddy、不申请也不消耗其额度；费用未知，不等于免费。较低已批准策略优先。动作标准；不改生产、不扩大范围、不发布正式资产。资产留在实际 OptraCall 运行实例，执行者必须通过受保护入口、在本任务与有效期限内读取所选准确版本。增权或扩额须另行确认，本快照只回看不变更。取消外派并撤回访问返回',
+    expected: /WorkBuddy.*3 次|3 次.*触发/,
+    operator: 'match',
+    diff: 'simple'
+  }

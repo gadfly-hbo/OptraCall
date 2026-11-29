@@ -18,6 +18,8 @@ export type ExternalDispatchGrantInput = {
   inputs?: ExternalAssetRef[];
   autoResumeAllowed?: boolean;
   sourceCaseRef?: { caseId: string; issueId: string };
+  /** R-U1: intake mode persisted on the grant; 'workbuddy' only for a joint-verified configuration. */
+  mode?: 'github' | 'workbuddy';
 };
 export type ExternalDispatchView = { summary: ExternalTaskSummary; pause: ResumePauseRecord | null };
 export type ExternalAuthorizeResult = { grant: WorkGrant; work: ExternalWork };
@@ -116,6 +118,13 @@ export async function publishExternalWork(projectId: string, taskId: string, wor
 export async function readExternalDispatchSettings(signal?: AbortSignal): Promise<ExternalDispatchSettings> {
   return request('/api/external-dispatch/settings', 'GET', undefined, signal);
 }
+/** R-U1: the real qualified-asset authorization candidates (exact name/version/authority/scope). */
+export type ExternalAssetCandidate = ExternalAssetRef & { title: string; scope: string };
+export async function readExternalAssetCandidates(projectId: string, taskId: string, signal?: AbortSignal): Promise<{ projectId: string; taskId: string; candidates: ExternalAssetCandidate[] }> {
+  const value = await request<{ projectId: string; taskId: string; candidates: ExternalAssetCandidate[] }>(`${owner(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`)}/asset-candidates`, 'GET', undefined, signal);
+  if (!value || value.projectId !== projectId || value.taskId !== taskId || !Array.isArray(value.candidates)) throw new ExternalDispatchRequestError('external_dispatch_owner_mismatch', 409);
+  return value;
+}
 
 /** S6b read-only delivery view: per-work ledger facts (publications/claim/grant/deliveries/reviews), never a merged success flag. */
 export type ExternalDeliveryGrantView = {
@@ -137,6 +146,8 @@ export type ExternalDeliveryWorkEntry = {
   summary: string;
   deliveryCriteria: string;
   createdAt: string;
+  /** R-U1: the persisted intake mode; 'workbuddy' when the optional verified adapter was chosen. */
+  targetExecutor?: string | null;
   publications: Array<{ operationId: string; action: ExternalPublicationAction; status: ExternalPublicationStatus; issueId?: string }>;
   claim: { claimId: string; principal: string; epoch: number; leaseDeadline: string; status: ClaimStatus } | null;
   grant: ExternalDeliveryGrantView | null;

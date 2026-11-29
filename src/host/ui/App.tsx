@@ -1325,7 +1325,6 @@ export function App() {
         taskName={activeTask.name}
         piece={activeTask.name}
         repositories={[...(activeTask.serviceConnections?.github?.repositories ?? [])]}
-        assets={[]}
         sourceCaseRef={activeTask.assignment?.issue ? { caseId: activeTask.assignment.issue.caseId, issueId: activeTask.assignment.issue.issueId } : undefined}
         busy={capabilityUpdating || contextLocked}
         onClose={() => setDispatchDrawerTask(undefined)}
@@ -1335,7 +1334,7 @@ export function App() {
           setDispatchNonce(value => value + 1);
           setDispatchDrawerTask(undefined);
           setTaskPanelByTask(previous => ({ ...previous, [key]: 'external' }));
-          changeUI(key, old => ({ ...old, notice: `外派授权已确认（工作 ${result.work.workId.slice(0, 8)}…）；台账与取消入口见「外部协作」页。` }));
+          changeUI(key, old => ({ ...old, notice: `外派授权已确认（工作 ${result.work.workId.slice(0, 8)}…）；已请原任务 Agent 在授权范围内自主推进发布，真实进度见「外部协作」页。` }));
         }}
       />}
       {grantSnapshotWork && active && activeTask && grantSnapshotWork.projectId === active.id && grantSnapshotWork.taskId === activeTask.id && <ExternalGrantSnapshotDrawer

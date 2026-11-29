@@ -184,3 +184,5 @@
 @media (max-width: 760px) {
   .analysis-chat-page .task-workspace-layout { padding: 0; }
 }
+/* R-U1: modal focus takeover — the dialog container itself takes programmatic focus without an outline ring. */
+.ed-drawer[tabindex="-1"]:focus, .ed-drawer[tabindex="-1"]:focus-visible { outline: none; }
