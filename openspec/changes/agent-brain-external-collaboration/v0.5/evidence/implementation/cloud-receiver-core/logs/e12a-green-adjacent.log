@@ -1,0 +1,48 @@
+
+> optracall@0.1.0-mvp.4 check:agent-sessions
+> node scripts/check-agent-session-boundary.mjs
+
+Agent session integration boundary and pinned SDK materials: PASS (official archive check is separate)
+✔ E04: a v2 publish accepts only the byte-identical frozen template and dispatches exactly once (127.861083ms)
+✔ E04: a smuggled v2 body (extra source / localhost MCP / internal path) is a disclosure conflict with zero transport and zero reservation (64.363958ms)
+✔ E04: an oversized v2 template is refused before publication, and a v2 issue-comment without a supplement review has no template (133.019916ms)
+✔ E04: a needs-supplement promotion publishes the revision template along the same Issue and keeps old facts (224.105541ms)
+✔ E04: a lost v2 response stays UNKNOWN, is never blindly re-sent and only a read-only probe settles it (108.102833ms)
+✔ E04: legacy works without a protocol keep the original free-form body contract (108.983583ms)
+✔ AB04: the same work revision across turns and restarts publishes exactly once and returns the original attempt (114.284167ms)
+✔ AB04/AB05: a different body under the same publication identity is a conflict, never a second dispatch (94.7435ms)
+✔ AB04: a lost response stays UNKNOWN, is never blindly re-sent, and a unique exact read-only match reconciles it (79.883125ms)
+✔ AB04: multiple exact matches are a conflict and no match stays UNKNOWN; both keep the durable attempt (80.6905ms)
+✔ AB04: reconciliation never touches terminal or unsubmitted attempts and never writes (91.758209ms)
+✔ spec §5: revision 2 appends a versioned comment to the same issue and preserves the original issue and old comments (151.419291ms)
+✔ spec §5: a comment cannot be published without a succeeded issue anchor, and creation is refused once the issue exists (151.62175ms)
+✔ AB05: the outbound body hash is fixed at reservation time and shipped verbatim to the transport (57.521ms)
+✔ AB02: publishing a cancelled work is refused with zero outbound calls (42.587709ms)
+✔ the publish facade stays owner-bound, requires an injected publisher and honors the profile gate (51.63775ms)
+✔ E04: the rendered issue body is deterministic and carries the readable authorization, exact disclosures and the claim rules (21.542791ms)
+✔ E04: the body embeds exactly one register machine block with the full publisher registration and it round-trips (0.855459ms)
+✔ E04: the rendered body never carries localhost MCP entries, internal library addresses, full directories or unconfirmed content (0.1845ms)
+✔ E04: several confirmed disclosures each appear verbatim with their own source and hash (0.1575ms)
+✔ E04: a disclosure containing markdown fences renders safely and stays a single parseable register block (0.349958ms)
+✔ E04: an oversized rendered body is refused before any authorization snapshot can be published (0.807833ms)
+✔ E04: only v2 grants render; a legacy grant or mismatched work/grant pairing is refused (0.107084ms)
+✔ E04: the revision body follows the same work/Issue, quotes the old delivery and never widens the authorization (2.39ms)
+✔ E04: register is publisher-only — the comment parser still rejects it and keeps every executor rule unchanged (1.236292ms)
+✔ E04: the register parser is strict — one block, exact action, bounded fields and recomputed disclosure hashes (0.364ms)
+✔ schema 1 stays legacy until the first v2 grant, then schema 2 preserves every old fact (89.285125ms)
+✔ schema 2 reader accepts v2 grants and rejects disclosure or principal inconsistencies (82.352ms)
+✔ unversioned grant extensions are rejected instead of silently changing legacy meaning (29.452666ms)
+✔ v2 claim trusts the GitHub envelope id and treats instance/principal text as audit only (2.647917ms)
+✔ v2 only accepts a new comment with exactly one strict machine block (0.835167ms)
+✔ v2 deliver preserves comment text, facts, fixed files and their hashes (2.705958ms)
+✔ v2 file manifest rejects mutable sources, traversal, bad hashes and every byte/count overflow (1.287125ms)
+✔ v2 request hash covers principal and every material field, not only the request id (0.878834ms)
+✔ v2 comment limit is measured in UTF-8 bytes (0.21675ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1073.159292

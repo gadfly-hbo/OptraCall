@@ -1,0 +1,80 @@
+✔ 提交成功但 ACK 丢失：恢复只核原提交与回执并补同一通知，不重新分配资格 (11.640917ms)
+✔ 评论已创建但响应不明：重读核定既有 ACK，不双发通知、不双发状态 (1.405333ms)
+✔ 补扫按稳定评论 ID 处理全部未处理合法评论并去重；不 dispatch、不产生新资格 (2.430333ms)
+✔ 按时接受以云端 acceptedAt 为准：Actions 排队后处理仍按时，晚拉取不改判；迟到交付隔离 (2.173834ms)
+✔ verifyProof：完整证明链通过；错误 workflow/写者/代码版本/合并历史/自报 commit 均不通过 (1.058792ms)
+✔ verifyProof：保护撤销/状态缺失保持待核；合并提交与 seq 断链是无效证明 (0.38375ms)
+✔ run 身份不可读（Actions 元数据缺失）时拒绝处理，零写入 (0.13975ms)
+✔ 状态 ref 404 时以 0 parent 初始化；其后每次提交都是单父快进 (6.715125ms)
+✔ 提交消息含 workId/seq/requestId；状态含 runId/eventId/workflowPath/reviewedCodeSha/writerId/parentCommit/acceptedAt (2.247792ms)
+✔ 422 冲突触发重读重算：后到请求在新 tip 上落账，绝不覆盖先到结果 (0.83475ms)
+✔ 两个并发 run 竞争同一 claim：CAS 只放行一个胜者，败者重算为拒绝 (0.972666ms)
+✔ seq 沿单父历史严格递增且与提交一一对应；findCommitBySeq 可定位历史提交 (0.675417ms)
+✔ 状态文件按 Issue 分路径共存：其他工单的 tree 条目在提交中保留 (0.408709ms)
+✔ 先持久后 ACK：确认评论只在其状态提交成功后出现，且引用准确 stateCommit/seq/requestId/outcome (0.301042ms)
+✔ 同 requestId 同完整内容重放返回原回执，不产生第二次资格或新提交 (14.825875ms)
+✔ 同 requestId 任一实质差异（facts/文件/正文/claim/epoch/revision/主体）都是冲突，不泄漏原收据 (4.365583ms)
+✔ 幂等键覆盖可信账户与 work/revision/claim：同 requestId 异 work 是冲突，不泄漏收据 (0.650667ms)
+✔ requestHash 与 externalWorkV2RequestHash 一致：覆盖账户/claim/epoch/facts/文件/正文 (1.464166ms)
+✖ 同账户另一实例不能用同内容 claim 接管，也不能用新 requestId 抢占 (1.310083ms)
+✔ 编辑旧评论改成新 requestId/action 不授权；确认后事实不被追溯替换 (0.4285ms)
+✔ publisher 控制请求同样幂等：重放 cancel 返回原回执，不重复入历史 (0.363458ms)
+✔ register 只在 Issue 作者是已登记发布者时建立云端权威状态 (5.951541ms)
+✔ assignee、关单、机器人显示名、正文自报 principal 都不授予登记或领取资格 (1.431333ms)
+✔ 跨账户与同账户并发下 claim 唯一；已领取待开工与执行中分开 (2.534708ms)
+✖ renew 不超过 grant；release 保留事实并结束占用；到期不复活 (1.823292ms)
+✔ release 后占用结束可再领取；question 只收件不改阶段 (0.893667ms)
+✔ deliver 结束占用进入已交付待核验；已交付不能因 claim 结束而重领 (0.984458ms)
+✔ supplement 是同 Issue 新 revision；旧失败/claim/交付保留；cancel/review 终止后续资格 (1.571708ms)
+✔ cancel 由 publisher 终止；执行者请求与迟到评论只入历史 (0.498625ms)
+✔ edited/deleted 评论只留痕：不授新 requestId/action、不撤销已确认事实 (0.602583ms)
+✔ 非法协议评论留痕且无回执；PR 事件与非工单 Issue 被排除 (0.320042ms)
+✔ 错误 workflow/受审代码版本/写者身份的运行被整体拒绝，零写入 (0.124458ms)
+✔ 离线零本地通信：仅内存适配器即可完成领取/开工/交付全链，模块不引入本地 service (1.499875ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 31
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.925834
+
+✖ failing tests:
+
+test at tests/cloud-work-receiver-idempotency.test.ts:131:1
+✖ 同账户另一实例不能用同内容 claim 接管，也不能用新 requestId 抢占 (1.310083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:147:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/cloud-work-receiver-protocol.test.ts:97:1
+✖ renew 不超过 grant；release 保留事实并结束占用；到期不复活 (1.823292ms)
+  AssertionError [ERR_ASSERTION]: lease 不能超过 grant validUntil
+  + actual - expected
+  
+  + '2026-11-30T10:30:00.000Z'
+  - '2026-11-30T10:45:00.000Z'
+                   ^
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:103:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '2026-11-30T10:30:00.000Z',
+    expected: '2026-11-30T10:45:00.000Z',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
