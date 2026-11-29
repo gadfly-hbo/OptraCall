@@ -1,0 +1,85 @@
+✔ candidates carry the exact store text with recomputed sha256, real source and limitations (2.263ms)
+✔ candidate qualification uses the same seam as authorize: unqualified/withdrawn refs become locatable faults, never silent entries (0.153125ms)
+✔ read failures are reported per candidate with a locatable code; the rest still returns (0.230708ms)
+✔ non-available semantic states (missing/hash-conflict/disabled) map to distinct fault codes (0.383333ms)
+✔ an honest empty catalog is distinguishable from failures and from a missing enterprise scope (0.115417ms)
+✔ candidate text is capped at 64KiB and truncation is disclosed instead of pretending completeness (115.814083ms)
+✔ studio-source reads page through the original port and assemble the full body with its real sha256 (0.206542ms)
+✔ a studio read failure is a locatable fault and never an empty candidate (0.621708ms)
+✔ candidate text is trimmed before hashing so it stays acceptable to the v2 grant/store contract (0.235792ms)
+✔ S6a routes: task external-dispatch summary is read-only GET with zero records and pause state (1052.248708ms)
+✔ S6a routes: authorize validates grant input, explicit enterprise and original asset qualification (965.280375ms)
+✔ S6a routes: authorize persists grant+work, summary reflects it and choose-internal stays blocked until cancel (1047.515ms)
+✔ S6a routes: cancel keeps every ledger fact, records the stop request as unsupported without an external seam and is idempotent (908.5235ms)
+✔ S6a routes: pause-resume / resume-resume persist the auto-resume pause for this task only (908.891875ms)
+✔ S6a routes: publish requires the task GitHub binding and records nothing without it (916.208125ms)
+✔ S6a routes: external settings view reports real core connection state and the optional workbuddy gate (885.799917ms)
+✔ S6a client: summary/pause reads are GET, actions keep exact owner paths and bodies (4.060208ms)
+✔ S6a client: another owner summary is refused and backend codes map to typed errors (0.511792ms)
+✔ S6a card: no external work renders the agent suggestion with internal primary and dispatch secondary and zero external note (13.030916ms)
+✔ S6a card: an authorized external work switches the card to the status snapshot with the work shortcut (5.166166ms)
+✔ S6a card: backend refusal on choose-internal is shown, never silently retried (4.266459ms)
+✔ E03 drawer: frozen fields render four editable sections without the WB entry, and confirm posts the v2 grant (10.619666ms)
+✔ S6a drawer: escape closes and focus restore hooks register (4.517ms)
+✔ E03 drawer: confirm composes the real v2 grant input (four sections/enterprise name/trusted repo+account/exact disclosures/expiry/autoResume) (9.190166ms)
+✔ S6a drawer: missing enterprise or repository blocks confirm with visible reasons (4.511708ms)
+✔ S6a panel: dispatched work renders the work card, dual status grid, ledger timeline, three boundaries and receipt (15.02625ms)
+✔ S6a panel: no work yet renders the hand-off CTA into the authorization drawer (3.690125ms)
+✔ S6a panel: cancel flows through the amber confirmation and shows the honest stop-request state (13.426083ms)
+✔ S6a panel: paused auto-resume offers resume and the pause reason stays visible (4.212666ms)
+✔ S6a status view: ledger facts map to the frozen tone system without inventing success (2.76125ms)
+✔ E03 drawer: loads the exact disclosure candidates from the disclosure-candidates route and posts the shrunk selection (7.209459ms)
+✔ E03 drawer: honest empty candidates never fabricate disclosures (6.401709ms)
+✔ E03 drawer: the WB selection entry is gone even when the legacy settings ledger says verified (6.963ms)
+✔ R-U1 drawer modal focus: initial focus enters the dialog, background siblings become inert, Tab stays contained, close restores the trigger (5.112958ms)
+✔ R-U1 snapshot drawer modal focus: read-only snapshot also contains keyboard focus and restores the trigger (3.492958ms)
+✔ E03 drawer: no WorkBuddy entry, no enterprise UUID text box; four sections editable; enterprise name select defaults to the original association (53.108375ms)
+✔ E03 drawer: confirm posts exactly one optracall-work/v2 grant with trusted identity, disclosures and zero assetRefs (15.365958ms)
+✔ E03 drawer: shrinking the disclosure selection updates the live preview and the posted grant; zero excerpts is valid (26.071583ms)
+✔ E03 drawer: autoResumeAllowed defaults to true with an explicit label and can be turned off (12.722333ms)
+✔ E03 drawer: candidate read failure shows a locatable error with retry, never a silent empty list (7.568458ms)
+✔ E03 drawer: an honest empty candidate catalog is distinguished from a failure and zero-excerpt confirm stays enabled (9.582333ms)
+✔ E03 drawer: cloud receiver not ready blocks new dispatch honestly while internal completion and cancel stay zero-outbound (8.928458ms)
+✔ E03 drawer: without a trusted GitHub binding confirm is blocked with a visible reason and nothing is posted (6.942292ms)
+✔ E03 drawer: missing goal/scope/forbidden/criteria blocks confirm with visible reasons (7.743875ms)
+✔ E03 snapshot: the read-only drawer shows the complete v2 authorization with exact disclosures and zero form controls (6.336875ms)
+✔ E03 snapshot: a zero-disclosure v2 grant shows the honest empty state and autoResumeAllowed=false (5.168958ms)
+✔ E03 routes: dispatch-options reports the real binding, enterprise directory and the honest default cloud receiver state (988.756334ms)
+✔ E03 routes: v2 authorize is refused while the cloud receiver is not configured, and the internal path stays open (974.443833ms)
+✔ E03 routes: disclosure-candidates returns the honest catalog state for a project without enterprise scope (977.289041ms)
+✔ v2 authorize persists the full protocol grant with zero assetRefs/inputs and zero outbound records (47.288417ms)
+✔ v2 enterprise binding: unassociated projects go through the original associateProject entry; a different association is refused (49.173125ms)
+✔ v2 enterprise: an unknown enterpriseId is refused and the client never submits a display name as identity (13.5855ms)
+✔ v2 authorize is gated by the injectable cloudReceiverReady seam; the default and ready:false both block new dispatch while internal stays open (57.003834ms)
+✔ v2 identity: connection/account/repository must match the trusted task binding; generic-agent and self-declared names are refused (19.3225ms)
+✔ v2 disclosures: the Host recomputes UTF-8 hashes, qualifies sources with the original seam, and accepts zero excerpts (27.159792ms)
+✔ v2 forbids smuggling legacy remote-asset qualification: non-empty assetRefs/inputs or empty forbidden are refused (10.01975ms)
+✔ v2 autoResumeAllowed defaults to true and persists an explicit false without touching quota policy (46.231875ms)
+✔ v2 cancel keeps zero outbound and preserves the ledger facts; confirmation and cancel never publish (41.050875ms)
+✔ B2 panel: 查看本次授权 opens the read-only grant snapshot drawer, never the editable dispatch drawer (55.802875ms)
+✔ B2 snapshot: the read-only drawer re-renders the persisted grant exactly like the frozen Demo viewAuth (11.934166ms)
+✔ B2 snapshot: a cancelled work shows the revoked snapshot without a second revoke action (8.266ms)
+✔ B2 snapshot: revoke from the snapshot posts exactly one cancel and reports back (9.229875ms)
+✔ B2 panel: the no-work suggestion CTA still opens the editable dispatch drawer (6.909375ms)
+✔ B3 layout: external-dispatch.css carries the frozen 310px right-rail grid with a stacking breakpoint (1.1885ms)
+✔ B3 layout: App wires the work-mode card into the right rail above the retention card, out of the centered tools column (0.726458ms)
+✔ B3 retention card: real task facts render the three retained rows with working return paths (6.551584ms)
+✔ B3 retention card: without a source Case the row stays honest and offers no fake link (7.612542ms)
+ℹ tests 67
+ℹ suites 0
+ℹ pass 67
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6974.236375
+
+> optracall@0.1.0-mvp.4 check:agent-sessions
+> node scripts/check-agent-session-boundary.mjs
+
+Agent session integration boundary and pinned SDK materials: PASS (official archive check is separate)
+
+> optracall@0.1.0-mvp.4 build
+> tsc --noEmit && node scripts/frontend.mjs build && node scripts/stamp-build.mjs
+
+Trial build: 0.1.0-mvp.4 2d76259

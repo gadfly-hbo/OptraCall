@@ -1,0 +1,521 @@
+✖ candidates carry the exact store text with recomputed sha256, real source and limitations (1.731958ms)
+✖ candidate qualification uses the same seam as authorize: unqualified/withdrawn refs become locatable faults, never silent entries (0.154458ms)
+✖ read failures are reported per candidate with a locatable code; the rest still returns (0.106625ms)
+✖ non-available semantic states (missing/hash-conflict/disabled) map to distinct fault codes (0.184667ms)
+✖ an honest empty catalog is distinguishable from failures and from a missing enterprise scope (0.114334ms)
+✖ candidate text is capped at 64KiB and truncation is disclosed instead of pretending completeness (0.102166ms)
+✖ studio-source reads page through the original port and assemble the full body with its real sha256 (0.103167ms)
+✖ a studio read failure is a locatable fault and never an empty candidate (0.102ms)
+✖ E03 drawer: no WorkBuddy entry, no enterprise UUID text box; four sections editable; enterprise name select defaults to the original association (32.990292ms)
+✖ E03 drawer: confirm posts exactly one optracall-work/v2 grant with trusted identity, disclosures and zero assetRefs (3.83975ms)
+✖ E03 drawer: shrinking the disclosure selection updates the live preview and the posted grant; zero excerpts is valid (3.789583ms)
+✖ E03 drawer: autoResumeAllowed defaults to true with an explicit label and can be turned off (3.288041ms)
+✖ E03 drawer: candidate read failure shows a locatable error with retry, never a silent empty list (3.149125ms)
+✖ E03 drawer: an honest empty candidate catalog is distinguished from a failure and zero-excerpt confirm stays enabled (3.099666ms)
+✖ E03 drawer: cloud receiver not ready blocks new dispatch honestly while internal completion and cancel stay zero-outbound (2.5065ms)
+✖ E03 drawer: without a trusted GitHub binding confirm is blocked with a visible reason and nothing is posted (3.338458ms)
+✖ E03 drawer: missing goal/scope/forbidden/criteria blocks confirm with visible reasons (3.844667ms)
+✖ E03 snapshot: the read-only drawer shows the complete v2 authorization with exact disclosures and zero form controls (5.935458ms)
+✖ E03 snapshot: a zero-disclosure v2 grant shows the honest empty state and autoResumeAllowed=false (3.316583ms)
+✖ E03 routes: dispatch-options reports the real binding, enterprise directory and the honest default cloud receiver state (915.485208ms)
+✖ E03 routes: v2 authorize is refused while the cloud receiver is not configured, and the internal path stays open (867.345667ms)
+✖ E03 routes: disclosure-candidates returns the honest catalog state for a project without enterprise scope (866.011833ms)
+✖ v2 authorize persists the full protocol grant with zero assetRefs/inputs and zero outbound records (21.129875ms)
+✖ v2 enterprise binding: unassociated projects go through the original associateProject entry; a different association is refused (9.3485ms)
+✖ v2 enterprise: an unknown enterpriseId is refused and the client never submits a display name as identity (11.349416ms)
+✖ v2 authorize is gated by the injectable cloudReceiverReady seam; the default and ready:false both block new dispatch while internal stays open (8.637833ms)
+✖ v2 identity: connection/account/repository must match the trusted task binding; generic-agent and self-declared names are refused (8.802792ms)
+✖ v2 disclosures: the Host recomputes UTF-8 hashes, qualifies sources with the original seam, and accepts zero excerpts (8.98075ms)
+✖ v2 forbids smuggling legacy remote-asset qualification: non-empty assetRefs/inputs or empty forbidden are refused (8.117708ms)
+✖ v2 autoResumeAllowed defaults to true and persists an explicit false without touching quota policy (8.676417ms)
+✖ v2 cancel keeps zero outbound and preserves the ledger facts; confirmation and cancel never publish (8.96325ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 0
+ℹ fail 31
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2838.035
+
+✖ failing tests:
+
+test at tests/external-disclosures.test.ts:74:1
+✖ candidates carry the exact store text with recomputed sha256, real source and limitations (1.731958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-disclosures.test.ts:78:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-disclosures.test.ts:93:1
+✖ candidate qualification uses the same seam as authorize: unqualified/withdrawn refs become locatable faults, never silent entries (0.154458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-disclosures.test.ts:96:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-disclosures.test.ts:103:1
+✖ read failures are reported per candidate with a locatable code; the rest still returns (0.106625ms)
+  AssertionError [ERR_ASSERTION]: the studio-source candidate is unaffected by the semantic failure
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-disclosures.test.ts:107:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-disclosures.test.ts:114:1
+✖ non-available semantic states (missing/hash-conflict/disabled) map to distinct fault codes (0.184667ms)
+  AssertionError [ERR_ASSERTION]: state missing maps to source_missing
+  + actual - expected
+  
+  + undefined
+  - 'source_missing'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-disclosures.test.ts:119:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'source_missing',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-disclosures.test.ts:123:1
+✖ an honest empty catalog is distinguishable from failures and from a missing enterprise scope (0.114334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'ok' !== 'empty'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-disclosures.test.ts:126:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ok',
+    expected: 'empty',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-disclosures.test.ts:140:1
+✖ candidate text is capped at 64KiB and truncation is disclosed instead of pretending completeness (0.102166ms)
+  TypeError: Cannot read properties of undefined (reading 'text')
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-disclosures.test.ts:145:41)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-disclosures.test.ts:151:1
+✖ studio-source reads page through the original port and assemble the full body with its real sha256 (0.103167ms)
+  TypeError: Cannot read properties of undefined (reading 'text')
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-disclosures.test.ts:156:23)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-disclosures.test.ts:162:1
+✖ a studio read failure is a locatable fault and never an empty candidate (0.102ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'read_failed'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-disclosures.test.ts:167:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'read_failed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-v2-ui.test.ts:127:1
+✖ E03 drawer: no WorkBuddy entry, no enterprise UUID text box; four sections editable; enterprise name select defaults to the original association (32.990292ms)
+  TypeError: Cannot read properties of undefined (reading '0')
+      at ExternalDispatchDrawer (evalmachine.<anonymous>:163:62)
+      at render (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:83:80)
+      at Object.mount (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:85:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:130:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests/external-dispatch-v2-ui.test.ts:160:1
+✖ E03 drawer: confirm posts exactly one optracall-work/v2 grant with trusted identity, disclosures and zero assetRefs (3.83975ms)
+  TypeError: Cannot read properties of undefined (reading '0')
+      at ExternalDispatchDrawer (evalmachine.<anonymous>:163:62)
+      at render (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:83:80)
+      at Object.mount (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:85:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:164:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-dispatch-v2-ui.test.ts:192:1
+✖ E03 drawer: shrinking the disclosure selection updates the live preview and the posted grant; zero excerpts is valid (3.789583ms)
+  TypeError: Cannot read properties of undefined (reading '0')
+      at ExternalDispatchDrawer (evalmachine.<anonymous>:163:62)
+      at render (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:83:80)
+      at Object.mount (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:85:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:195:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-dispatch-v2-ui.test.ts:227:1
+✖ E03 drawer: autoResumeAllowed defaults to true with an explicit label and can be turned off (3.288041ms)
+  TypeError: Cannot read properties of undefined (reading '0')
+      at ExternalDispatchDrawer (evalmachine.<anonymous>:163:62)
+      at render (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:83:80)
+      at Object.mount (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:85:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:230:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-dispatch-v2-ui.test.ts:246:1
+✖ E03 drawer: candidate read failure shows a locatable error with retry, never a silent empty list (3.149125ms)
+  TypeError: Cannot read properties of undefined (reading '0')
+      at ExternalDispatchDrawer (evalmachine.<anonymous>:163:62)
+      at render (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:83:80)
+      at Object.mount (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:85:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:249:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-dispatch-v2-ui.test.ts:261:1
+✖ E03 drawer: an honest empty candidate catalog is distinguished from a failure and zero-excerpt confirm stays enabled (3.099666ms)
+  TypeError: Cannot read properties of undefined (reading '0')
+      at ExternalDispatchDrawer (evalmachine.<anonymous>:163:62)
+      at render (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:83:80)
+      at Object.mount (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:85:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:271:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-dispatch-v2-ui.test.ts:284:1
+✖ E03 drawer: cloud receiver not ready blocks new dispatch honestly while internal completion and cancel stay zero-outbound (2.5065ms)
+  TypeError: Cannot read properties of undefined (reading '0')
+      at ExternalDispatchDrawer (evalmachine.<anonymous>:163:62)
+      at render (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:83:80)
+      at Object.mount (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:85:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:295:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-dispatch-v2-ui.test.ts:311:1
+✖ E03 drawer: without a trusted GitHub binding confirm is blocked with a visible reason and nothing is posted (3.338458ms)
+  TypeError: Cannot read properties of undefined (reading '0')
+      at ExternalDispatchDrawer (evalmachine.<anonymous>:163:62)
+      at render (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:83:80)
+      at Object.mount (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:85:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:321:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-dispatch-v2-ui.test.ts:332:1
+✖ E03 drawer: missing goal/scope/forbidden/criteria blocks confirm with visible reasons (3.844667ms)
+  TypeError: Cannot read properties of undefined (reading '0')
+      at ExternalDispatchDrawer (evalmachine.<anonymous>:163:62)
+      at render (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:83:80)
+      at Object.mount (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:85:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:335:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-dispatch-v2-ui.test.ts:384:1
+✖ E03 snapshot: the read-only drawer shows the complete v2 authorization with exact disclosures and zero form controls (5.935458ms)
+  AssertionError [ERR_ASSERTION]: the protocol version is part of the complete v2 snapshot
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:392:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '本次必要授权授权快照保留，可回看；不会因浏览而扩大×已确认的确切授权原任务四店会员资料一致性核查 · 核查四店会员字段映射与重复记录目标核对四店会员资料的一致性渠道GitHub Issue接单方式通用 Agent 自主领取；不依赖 WorkBuddy执行者90210仓库example-org/private-work · private只读资产不开放资产读取企业范围合成企业甲期限24 小时或工作结束，以先到为准资源与费用1 个工作片段；上限 24h；不触发 WorkBuddy、不申请也不消耗其额度；费用未知，不等于免费。较低已批准策略优先。动作覆盖字段映射并列出未核事项；不代外部宣称完成；不改生产、不扩大范围、不发布正式资产。资产留在实际 OptraCall 运行实例，执行者必须通过受保护入口、在本任务与有效期限内读取所选准确版本。增权或扩额须另行确认，本快照只回看不变更。取消外派并撤回访问返回',
+    expected: /optracall-work\/v2/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-v2-ui.test.ts:411:1
+✖ E03 snapshot: a zero-disclosure v2 grant shows the honest empty state and autoResumeAllowed=false (3.316583ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /零摘录|不含任何外发正文|无外发正文/. Input:
+  
+  '本次必要授权授权快照保留，可回看；不会因浏览而扩大×已确认的确切授权原任务任务 · 核查四店会员字段映射与重复记录目标核对四店会员资料的一致性渠道GitHub Issue接单方式通用 Agent 自主领取；不依赖 WorkBuddy执行者90210仓库example-org/private-work · private只读资产不开放资产读取企业范围合成企业甲期限24 小时或工作结束，以先到为准资源与费用1 个工作片段；上限 24h；不触发 WorkBuddy、不申请也不消耗其额度；费用未知，不等于免费。较低已批准策略优先。动作覆盖字段映射并列出未核事项；不代外部宣称完成；不改生产、不扩大范围、不发布正式资产。资产留在实际 OptraCall 运行实例，执行者必须通过受保护入口、在本任务与有效期限内读取所选准确版本。增权或扩额须另行确认，本快照只回看不变更。取消外派并撤回访问返回'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:418:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '本次必要授权授权快照保留，可回看；不会因浏览而扩大×已确认的确切授权原任务任务 · 核查四店会员字段映射与重复记录目标核对四店会员资料的一致性渠道GitHub Issue接单方式通用 Agent 自主领取；不依赖 WorkBuddy执行者90210仓库example-org/private-work · private只读资产不开放资产读取企业范围合成企业甲期限24 小时或工作结束，以先到为准资源与费用1 个工作片段；上限 24h；不触发 WorkBuddy、不申请也不消耗其额度；费用未知，不等于免费。较低已批准策略优先。动作覆盖字段映射并列出未核事项；不代外部宣称完成；不改生产、不扩大范围、不发布正式资产。资产留在实际 OptraCall 运行实例，执行者必须通过受保护入口、在本任务与有效期限内读取所选准确版本。增权或扩额须另行确认，本快照只回看不变更。取消外派并撤回访问返回',
+    expected: /零摘录|不含任何外发正文|无外发正文/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-v2-ui.test.ts:437:1
+✖ E03 routes: dispatch-options reports the real binding, enterprise directory and the honest default cloud receiver state (915.485208ms)
+  AssertionError [ERR_ASSERTION]: {"code":"not_found","message":"请求未完成，请检查输入或本地服务后重试。"}
+  
+  404 !== 200
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:444:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-v2-ui.test.ts:454:1
+✖ E03 routes: v2 authorize is refused while the cloud receiver is not configured, and the internal path stays open (867.345667ms)
+  AssertionError [ERR_ASSERTION]: {"code":"external_enterprise_required","message":"外派授权需要明确的企业范围；不回退默认。"}
+  
+  400 !== 409
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:472:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-v2-ui.test.ts:480:1
+✖ E03 routes: disclosure-candidates returns the honest catalog state for a project without enterprise scope (866.011833ms)
+  AssertionError [ERR_ASSERTION]: {"code":"not_found","message":"请求未完成，请检查输入或本地服务后重试。"}
+  
+  404 !== 200
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2-ui.test.ts:487:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-v2.test.ts:105:1
+✖ v2 authorize persists the full protocol grant with zero assetRefs/inputs and zero outbound records (21.129875ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at fail (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-dispatch.ts:104:65)
+      at text (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-dispatch.ts:106:150)
+      at #normalizeGrantInput (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-dispatch.ts:118:24)
+      at ExternalDispatch.authorize (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-dispatch.ts:218:49)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2.test.ts:107:42)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    code: 'external_enterprise_required',
+    status: 400
+  }
+
+test at tests/external-dispatch-v2.test.ts:129:1
+✖ v2 enterprise binding: unassociated projects go through the original associateProject entry; a different association is refused (9.3485ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at fail (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-dispatch.ts:104:65)
+      at text (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-dispatch.ts:106:150)
+      at #normalizeGrantInput (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-dispatch.ts:118:24)
+      at ExternalDispatch.authorize (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-dispatch.ts:218:49)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2.test.ts:131:18)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_enterprise_required',
+    status: 400
+  }
+
+test at tests/external-dispatch-v2.test.ts:144:1
+✖ v2 enterprise: an unknown enterpriseId is refused and the client never submits a display name as identity (11.349416ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'external_enterprise_required'
+  - 'external_enterprise_not_found'
+                         ^
+  
+      at Object.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2.test.ts:34:10)
+      at expectedException (node:assert:553:17)
+      at expectsError (node:assert:678:21)
+      at strict.rejects (node:assert:744:3)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2.test.ts:146:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'external_enterprise_required',
+    expected: 'external_enterprise_not_found',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-v2.test.ts:153:1
+✖ v2 authorize is gated by the injectable cloudReceiverReady seam; the default and ready:false both block new dispatch while internal stays open (8.637833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'external_enterprise_required'
+  - 'external_cloud_receiver_not_ready'
+              ^
+  
+      at Object.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2.test.ts:34:10)
+      at expectedException (node:assert:553:17)
+      at expectsError (node:assert:678:21)
+      at strict.rejects (node:assert:744:3)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2.test.ts:156:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'external_enterprise_required',
+    expected: 'external_cloud_receiver_not_ready',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-v2.test.ts:176:1
+✖ v2 identity: connection/account/repository must match the trusted task binding; generic-agent and self-declared names are refused (8.802792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'external_enterprise_required'
+  - 'external_connection_mismatch'
+              ^
+  
+      at Object.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2.test.ts:34:10)
+      at expectedException (node:assert:553:17)
+      at expectsError (node:assert:678:21)
+      at strict.rejects (node:assert:744:3)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2.test.ts:178:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'external_enterprise_required',
+    expected: 'external_connection_mismatch',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-v2.test.ts:196:1
+✖ v2 disclosures: the Host recomputes UTF-8 hashes, qualifies sources with the original seam, and accepts zero excerpts (8.98075ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'external_enterprise_required'
+  - 'external_disclosure_hash_mismatch'
+              ^
+  
+      at Object.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2.test.ts:34:10)
+      at expectedException (node:assert:553:17)
+      at expectsError (node:assert:678:21)
+      at strict.rejects (node:assert:744:3)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2.test.ts:198:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'external_enterprise_required',
+    expected: 'external_disclosure_hash_mismatch',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-v2.test.ts:222:1
+✖ v2 forbids smuggling legacy remote-asset qualification: non-empty assetRefs/inputs or empty forbidden are refused (8.117708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'external_enterprise_required'
+  - 'external_grant_invalid'
+              ^
+  
+      at Object.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2.test.ts:34:10)
+      at expectedException (node:assert:553:17)
+      at expectsError (node:assert:678:21)
+      at strict.rejects (node:assert:744:3)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2.test.ts:224:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'external_enterprise_required',
+    expected: 'external_grant_invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-v2.test.ts:231:1
+✖ v2 autoResumeAllowed defaults to true and persists an explicit false without touching quota policy (8.676417ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at fail (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-dispatch.ts:104:65)
+      at text (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-dispatch.ts:106:150)
+      at #normalizeGrantInput (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-dispatch.ts:118:24)
+      at ExternalDispatch.authorize (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-dispatch.ts:218:49)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2.test.ts:233:29)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_enterprise_required',
+    status: 400
+  }
+
+test at tests/external-dispatch-v2.test.ts:241:1
+✖ v2 cancel keeps zero outbound and preserves the ledger facts; confirmation and cancel never publish (8.96325ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at fail (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-dispatch.ts:104:65)
+      at text (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-dispatch.ts:106:150)
+      at #normalizeGrantInput (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-dispatch.ts:118:24)
+      at ExternalDispatch.authorize (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-dispatch.ts:218:49)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2.test.ts:243:35)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_enterprise_required',
+    status: 400
+  }

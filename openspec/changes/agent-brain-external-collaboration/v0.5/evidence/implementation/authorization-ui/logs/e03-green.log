@@ -1,0 +1,20 @@
+== E03 GREEN (final) 2026-11-29T19:44:00Z ==
+-- targeted node --test (33 files) --
+ℹ tests 310
+ℹ suites 0
+ℹ pass 310
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+-- npm run check:agent-sessions --
+
+Agent session integration boundary and pinned SDK materials: PASS (official archive check is separate)
+-- npm run build --
+
+Trial build: 0.1.0-mvp.4 050995c+local-changes
+
+== post-fix re-run (commit 2d76259) 2026-11-29T19:47:58Z ==
+ℹ tests 58
+ℹ pass 58
+ℹ fail 0
+tsc --noEmit: PASS
