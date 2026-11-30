@@ -1,0 +1,121 @@
+{
+  "custodian": "PM /root",
+  "scope": "safe synthetic UI verification and fixture failures, not a full npm check or CI claim",
+  "files": [
+    {
+      "path": "baseline-facts.json",
+      "bytes": 16570,
+      "sha256": "2e5922e8a00642d1ebb743514cc7945e15bc2ee2209e5747cb100ecf315cd13e"
+    },
+    {
+      "path": "browser-before-2.log",
+      "bytes": 348,
+      "sha256": "354d8be636f3d3bd6924785fedfe968b295b1c4c5b3e5ab885ab34f783cc786b"
+    },
+    {
+      "path": "browser-before-3.log",
+      "bytes": 492,
+      "sha256": "fc4222eb507e12c196f00bac406cf4cd58e73fe34566f649408a3c375c4aa6e1"
+    },
+    {
+      "path": "browser-before.log",
+      "bytes": 342,
+      "sha256": "57c6082fe849892f4020b22fbd5848e1f6821ad45e73dfd269476f5709eefb9a"
+    },
+    {
+      "path": "browser-fixed.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "browser.mjs",
+      "bytes": 3069,
+      "sha256": "2ecd639b2be94d0d9af8014f0a5fdede7b04d76a49a6e47ac45f6d9c268ecae2"
+    },
+    {
+      "path": "build-before.log",
+      "bytes": 161,
+      "sha256": "df1f7412b13faae0b0b8f1475f95dd204b4efd469b3050e0c5b83f40e86717a2"
+    },
+    {
+      "path": "build-fixed.log",
+      "bytes": 147,
+      "sha256": "b1628ee0f1a5618ceede0e2b9116cd622f854bc495c441d7e6c8b051e80f743c"
+    },
+    {
+      "path": "build-identity.json",
+      "bytes": 859,
+      "sha256": "be5a8c94a299ef71ea494da5225fa717ec0eea61bb35f6bae27cc6bc5edf8f53"
+    },
+    {
+      "path": "comparison-final.json",
+      "bytes": 1220,
+      "sha256": "f07a8d5e804a4d5ff1c3f3e760df2819fda8609560ff599707368d898fc3b521"
+    },
+    {
+      "path": "final-facts.json",
+      "bytes": 16846,
+      "sha256": "6fd2dab5817b63a3e020d99971e96c4d05df400ab907ab38515f613cd25d9785"
+    },
+    {
+      "path": "final-home-1024-light.png",
+      "bytes": 129155,
+      "sha256": "7790c216c55139121925db3de17565954cf089e95dd61e39e5ae846fb00fe724"
+    },
+    {
+      "path": "final-home-1440-dark.png",
+      "bytes": 151593,
+      "sha256": "73e0e095b25953ec372c6f742896bdcf028fda97d2336c5e3a9a8bb1332b6cb5"
+    },
+    {
+      "path": "final-home-1440-light.png",
+      "bytes": 150372,
+      "sha256": "7d5f8901f6395afedddceb3c1bd0f625837c532d4041967a1eabdf5f1301ce95"
+    },
+    {
+      "path": "final-home-390-dark.png",
+      "bytes": 63907,
+      "sha256": "f109ee04d9335aba2b8f554f29a97161f4027a0792b58c4d721b01d705b14726"
+    },
+    {
+      "path": "final-home-390-light.png",
+      "bytes": 62958,
+      "sha256": "3c6b6a304753b7f3be3de01ca68bd59ad35b2fdca01b4abef358fa147cefa9e9"
+    },
+    {
+      "path": "final-strategy-1440-light.png",
+      "bytes": 94599,
+      "sha256": "27e199a543d613c060ba1b0458a3d9fd8bb3466f79c0dd3e3d8930bc56ac627a"
+    },
+    {
+      "path": "host-before.log",
+      "bytes": 465,
+      "sha256": "0765edb72ba4250f02f6832deabd10baf75dd3f09f025f90013c261da225128d"
+    },
+    {
+      "path": "targeted.log",
+      "bytes": 3154,
+      "sha256": "d7fbaa5f46d6b771583cbfc276ceafd93d0ca452f6e8d710ddf0596c83c78743"
+    },
+    {
+      "path": "theme-facts.json",
+      "bytes": 279,
+      "sha256": "79ceab76ff2494f914475ff4175ee915844bc35c40968220be9cda9df018625e"
+    },
+    {
+      "path": "theme.mjs",
+      "bytes": 1319,
+      "sha256": "8dc1e5b706ff29053695efd57e7e69a9d5a71e53bbbae6df507bdd08a07e9608"
+    },
+    {
+      "path": "viewing.json",
+      "bytes": 673,
+      "sha256": "d5d9995601ee52c834eecffcadcfaf6e96929aa6903b1d71bb4c62511415e104"
+    },
+    {
+      "path": "static-final-facts.json",
+      "bytes": 540,
+      "sha256": "c7bd2a8bc97eeda0ab16816f9c13743cc87fb9c767bd6455f1ca7e41b82bd7e9"
+    }
+  ]
+}

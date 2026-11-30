@@ -1,0 +1,35 @@
+{
+  "productCandidate": "fabf342955e1b1e259a56677224259e848ad88a6",
+  "baseline": "bf070f0820f5cbac7b264ba3d46695b148fdc5f6",
+  "productFiles": [
+    {
+      "path": "src/host/ui/App.tsx",
+      "sha256": "a7b9c66019d8c8cd3f2537b7ad1c6c682ca92c090120ebeaaad278ba971f0ad3"
+    },
+    {
+      "path": "src/host/ui/WorkspaceHome.tsx",
+      "sha256": "ed96b87418638bed54f955513b10ffc9b86edc2041dc457da2a39685382893ee"
+    },
+    {
+      "path": "src/host/ui/case-daily-home.css",
+      "sha256": "5815180610306feda9282b056824868f32f0342604120f82408cebc6156148ab"
+    }
+  ],
+  "reviewedMetadata": [
+    {
+      "path": "openspec/changes/workspace-visual-alignment/spec.md",
+      "sha256": "4e71fc23b9c3b0e89bed788fd5017bbbfdc712d4bd717f505f04353107bbb0f9"
+    },
+    {
+      "path": "openspec/changes/workspace-visual-alignment/result.md",
+      "sha256": "d3a8598fdc0c1993e1ca416167028571cbb643e117e724b7263d9d50151d8110"
+    },
+    {
+      "path": "openspec/changes/workspace-visual-alignment/evidence/author/manifest.json",
+      "sha256": "02208c13c8a2a664ff5f116534711635467244fee5416eb924b3fdf4dcd4fad3"
+    }
+  ],
+  "gitStatusAtReview": " M openspec/changes/workspace-visual-alignment/spec.md\n?? openspec/changes/workspace-visual-alignment/evidence/\n?? openspec/changes/workspace-visual-alignment/result.md\n",
+  "productSourceWorktreeDiff": "",
+  "candidateSpecSha256": "f5c752dcee95acd760da26785f975bf96b24b42dcbc0d591d11aeacfe43bb0bb"
+}

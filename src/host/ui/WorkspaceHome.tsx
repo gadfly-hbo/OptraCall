@@ -82,7 +82,7 @@ export function WorkspaceHome({
 
   if (desk.caseAccessState === 'loading') {
     return (
-      <div className="workspace-home-scroll">
+      <div className="workspace-home-scroll workspace-home-page">
         <section className="desk-home" aria-busy="true">
           <p role="status">正在读取工作区记录…</p>
           <button type="button" className="text-button" onClick={onOpenProjectMap}>打开项目地图</button>
@@ -120,7 +120,7 @@ export function WorkspaceHome({
   };
 
   return (
-    <div className="workspace-home-scroll">
+    <div className="workspace-home-scroll workspace-home-page">
       <section className="desk-home" role="region" aria-label="工作台首页">
         <header className="dh-head">
           <div>

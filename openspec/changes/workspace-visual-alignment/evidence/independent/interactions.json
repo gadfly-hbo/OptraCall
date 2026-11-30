@@ -1,0 +1,627 @@
+{
+  "time": "2026-11-30T16:06:01.007Z",
+  "facts": [
+    {
+      "id": "V01-shared-shell",
+      "homeShell": {
+        ".sidebar": {
+          "width": 252,
+          "padding": "18px 12px 12px",
+          "gap": "normal",
+          "color": "rgb(251, 248, 255)",
+          "background": "rgb(25, 22, 33)",
+          "border": "rgb(251, 248, 255) rgb(46, 41, 58) rgb(251, 248, 255) rgb(251, 248, 255)",
+          "height": 1000,
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        ".brand strong": {
+          "width": 99,
+          "padding": "0px",
+          "gap": "normal",
+          "color": "rgb(251, 248, 255)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(251, 248, 255)",
+          "height": 26.34375,
+          "fontSize": "17px",
+          "fontWeight": "650"
+        },
+        ".brand div > span": {
+          "width": 99,
+          "padding": "0px",
+          "gap": "normal",
+          "color": "rgb(193, 186, 207)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(193, 186, 207)",
+          "height": 17.046875,
+          "fontSize": "11px",
+          "fontWeight": "400"
+        },
+        ".sidebar-workspace": {
+          "width": 219,
+          "padding": "8px 10px",
+          "gap": "9px",
+          "color": "rgb(251, 248, 255)",
+          "background": "rgb(35, 30, 46)",
+          "border": "rgb(48, 41, 62)",
+          "height": 53.640625,
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        ".sidebar-workspace strong": {
+          "width": 103.921875,
+          "padding": "0px",
+          "gap": "normal",
+          "color": "rgb(251, 248, 255)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(251, 248, 255)",
+          "height": 18.59375,
+          "fontSize": "12px",
+          "fontWeight": "650"
+        },
+        ".sidebar-workspace small": {
+          "width": 103.921875,
+          "padding": "0px",
+          "gap": "normal",
+          "color": "rgb(183, 175, 199)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(183, 175, 199)",
+          "height": 17.046875,
+          "fontSize": "11px",
+          "fontWeight": "400"
+        },
+        ".nav-item.selected": {
+          "width": 227,
+          "padding": "0px 12px",
+          "gap": "10px",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(56, 48, 68)",
+          "border": "rgb(255, 255, 255)",
+          "height": 35,
+          "fontSize": "13px",
+          "fontWeight": "600"
+        },
+        ".topbar": {
+          "width": 1188,
+          "padding": "8px 20px",
+          "gap": "12px",
+          "color": "rgb(31, 30, 40)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(31, 30, 40) rgb(31, 30, 40) rgb(226, 224, 236)",
+          "height": 55.140625,
+          "fontSize": "14px",
+          "fontWeight": "400"
+        }
+      },
+      "strategyShell": {
+        ".sidebar": {
+          "width": 252,
+          "padding": "18px 12px 12px",
+          "gap": "normal",
+          "color": "rgb(251, 248, 255)",
+          "background": "rgb(25, 22, 33)",
+          "border": "rgb(251, 248, 255) rgb(46, 41, 58) rgb(251, 248, 255) rgb(251, 248, 255)",
+          "height": 1000,
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        ".brand strong": {
+          "width": 99,
+          "padding": "0px",
+          "gap": "normal",
+          "color": "rgb(251, 248, 255)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(251, 248, 255)",
+          "height": 26.34375,
+          "fontSize": "17px",
+          "fontWeight": "650"
+        },
+        ".brand div > span": {
+          "width": 99,
+          "padding": "0px",
+          "gap": "normal",
+          "color": "rgb(193, 186, 207)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(193, 186, 207)",
+          "height": 17.046875,
+          "fontSize": "11px",
+          "fontWeight": "400"
+        },
+        ".sidebar-workspace": {
+          "width": 219,
+          "padding": "8px 10px",
+          "gap": "9px",
+          "color": "rgb(251, 248, 255)",
+          "background": "rgb(35, 30, 46)",
+          "border": "rgb(48, 41, 62)",
+          "height": 53.640625,
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        ".sidebar-workspace strong": {
+          "width": 103.921875,
+          "padding": "0px",
+          "gap": "normal",
+          "color": "rgb(251, 248, 255)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(251, 248, 255)",
+          "height": 18.59375,
+          "fontSize": "12px",
+          "fontWeight": "650"
+        },
+        ".sidebar-workspace small": {
+          "width": 103.921875,
+          "padding": "0px",
+          "gap": "normal",
+          "color": "rgb(183, 175, 199)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "rgb(183, 175, 199)",
+          "height": 17.046875,
+          "fontSize": "11px",
+          "fontWeight": "400"
+        },
+        ".nav-item.selected": {
+          "width": 227,
+          "padding": "0px 12px",
+          "gap": "10px",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(56, 48, 68)",
+          "border": "rgb(255, 255, 255)",
+          "height": 35,
+          "fontSize": "13px",
+          "fontWeight": "600"
+        },
+        ".topbar": {
+          "width": 1188,
+          "padding": "8px 20px",
+          "gap": "12px",
+          "color": "rgb(31, 30, 40)",
+          "background": "rgb(255, 255, 255)",
+          "border": "rgb(31, 30, 40) rgb(31, 30, 40) rgb(226, 224, 236)",
+          "height": 55.140625,
+          "fontSize": "14px",
+          "fontWeight": "400"
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "V01-hover",
+      "hoverHome": {
+        "background": "rgb(41, 35, 52)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "hoverStrategy": {
+        "background": "rgb(41, 35, 52)",
+        "color": "rgb(255, 255, 255)"
+      },
+      "pass": true
+    },
+    {
+      "id": "V05-draft",
+      "value": "独立复核合成草稿：切页和重载保留",
+      "afterNavigation": true,
+      "afterReload": true
+    },
+    {
+      "id": "V05-direct-case",
+      "body": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (0)\n⌄\n\n还没有项目\n\n已归档项目 (0)\n›\n设置\n中／EN\n工作台首页\n分析\n决策\n搜索工作区\n/\n帮助\n← 返回工作台 · 保留草稿\nCase 准备草稿 · 关闭与返回都会保留\n先把这件事说清楚\n\n从一句话出发，先准备可编辑的 G/S。明确采纳并创建后，才会成为新的 Case。\n\n保留的输入\n这段输入尚未发送到任何已有对话；新建后将作为待带入片段保留。\n人工填写 · 无模型依赖\n请 Agent 协助整理\n或使用已有 G/S\n选择已采纳目标版本，或在下方手填\n这件事的名字\n补充问题背景\n准备目标与策略\nG · 目标名称\n想看到什么结果\nS · 这次先怎么推进\n可核成果\n责任角色／承担人\n明确目标归属\n已有企业或个人\n请选择已有企业或个人\n个人目标\n保存候选、明确采纳 G/S 并创建 Case\n\n创建会建立 Case 与第一件事项，完整名称、背景和原输入保留为待带入片段，仍需明确追加与发送；不创建项目任务、不授权行动或宣布目标达成。\n\n查找已有 Case\n明确放弃这份准备草稿\n查看全部项目"
+    },
+    {
+      "id": "V05-project-entry",
+      "title": "Decision Case · 全部项目"
+    },
+    {
+      "id": "V05-case-entry",
+      "title": "Decision Case · Case 总览"
+    },
+    {
+      "id": "V05-error",
+      "alert": "Case 记录暂不可读取：Case 存储暂时不可用，现有项目仍保留。\n\n重试读取\n打开项目地图",
+      "projectLinkUsable": true
+    },
+    {
+      "id": "V05-recovery",
+      "alertRemoved": true
+    }
+  ],
+  "external": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "path": "/api/configurations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/systems"
+    },
+    {
+      "method": "GET",
+      "path": "/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/home-pending"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/workspace/drafts/prepare/prepare-588a4822-9817-4acf-bd8d-4c793f828f49"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/cases"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/sources"
+    },
+    {
+      "method": "GET",
+      "path": "/api/metric-factory/library"
+    },
+    {
+      "method": "GET",
+      "path": "/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals/strategy-returns"
+    },
+    {
+      "method": "GET",
+      "path": "/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/systems"
+    },
+    {
+      "method": "GET",
+      "path": "/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/home-pending"
+    },
+    {
+      "method": "GET",
+      "path": "/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "path": "/api/configurations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/systems"
+    },
+    {
+      "method": "GET",
+      "path": "/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/home-pending"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/workspace/drafts/prepare/prepare-588a4822-9817-4acf-bd8d-4c793f828f49"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/systems"
+    },
+    {
+      "method": "GET",
+      "path": "/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/home-pending"
+    },
+    {
+      "method": "GET",
+      "path": "/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "path": "/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/systems"
+    },
+    {
+      "method": "GET",
+      "path": "/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/home-pending"
+    },
+    {
+      "method": "GET",
+      "path": "/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "path": "/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/systems"
+    },
+    {
+      "method": "GET",
+      "path": "/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/home-pending"
+    },
+    {
+      "method": "GET",
+      "path": "/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/systems"
+    },
+    {
+      "method": "GET",
+      "path": "/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/home-pending"
+    },
+    {
+      "method": "GET",
+      "path": "/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/systems"
+    },
+    {
+      "method": "GET",
+      "path": "/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "path": "/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace/home-pending"
+    }
+  ]
+}

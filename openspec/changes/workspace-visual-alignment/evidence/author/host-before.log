@@ -1,0 +1,5 @@
+{"kind":"host-startup-failed","at":"2026-11-30T15:50:23.568Z","pid":300023,"errorName":"Error","errorCode":"project_store_locked"}
+OptraCall Host could not start. Check runtime and port availability.
+Startup code: project_store_locked
+{"kind":"host-process-exit","at":"2026-11-30T15:50:23.569Z","pid":300023,"exitCode":1,"reason":"normal"}
+{"kind":"host-wrapper-exit","at":"2026-11-30T15:50:23.595Z","wrapperPid":300016,"hostPid":300023,"exitCode":1,"signal":null}

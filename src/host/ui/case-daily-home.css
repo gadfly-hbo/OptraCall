@@ -162,3 +162,53 @@
 .home-daily-prepare-box .case-prepare-goal-fields { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .home-daily-prepare-box > .case-prepare-existing { flex-direction: row; align-items: center; flex-wrap: wrap; font-size: 12px; }
 .case-prepare-existing select { width: auto; max-width: 100%; min-width: min(240px, 100%); padding: 6px 10px; font-size: 12px; background: var(--daily-panel-background, #fcf9ff); }
+
+/* Home follows the Strategy workspace palette. Keep its existing information layout;
+ * the explicit home class keeps these aliases out of Foundation and Case pages. */
+.workspace-home-page {
+  --daily-foreground: var(--muted);
+  --daily-panel-background: var(--surface);
+  --daily-border-color: var(--line);
+  background: var(--canvas);
+}
+.workspace-home-page .desk-home {
+  --desk-paper: var(--canvas);
+  --desk-type: var(--ink);
+  --desk-secondary: var(--muted);
+  --desk-rule: var(--line);
+  --desk-purple: var(--accent);
+  --desk-panel: var(--surface);
+  --desk-quiet: var(--subtle);
+  color: var(--ink);
+}
+.workspace-home-page .desk-home :is(.dh-head h1, .home-daily-section-head h2, .dh-section-head h2,
+  .case-intake-heading label, .home-progress-follow h3, .home-daily-match-row strong) {
+  color: var(--ink);
+}
+.workspace-home-page .desk-home .text-button,
+.workspace-home-page :is(.home-request-title, .home-request-source, .home-continue-row button,
+  .dh-foundation-label strong, .case-intake-icon) {
+  color: var(--accent);
+}
+.workspace-home-page :is(.home-daily-count, .case-intake-icon, .case-match-badge) {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.workspace-home-page .case-intake-editor textarea { color: var(--ink); }
+.workspace-home-page .case-intake-editor textarea::placeholder { color: var(--faint); }
+.workspace-home-page .case-intake-editor:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.workspace-home-page .home-daily-quick-input .primary-button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--canvas);
+}
+.workspace-home-page .home-daily-quick-input .secondary-button {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.workspace-home-page .dh-intro > span { color: var(--muted); }

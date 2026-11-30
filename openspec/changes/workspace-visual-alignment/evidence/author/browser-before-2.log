@@ -1,0 +1,13 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:52602/
+Call log:
+[2m  - navigating to "http://127.0.0.1:52602/", waiting until "load"[22m
+
+    at /workspace/OptraCall-visual-alignment/.local/visual-alignment/browser.mjs:10:12 {
+  name: 'Error'
+}
+
+Node.js v25.9.0

@@ -1,0 +1,2166 @@
+{
+  "time": "2026-11-30T16:04:38.362Z",
+  "findings": [
+    {
+      "id": "V04-system-dark-default",
+      "actual": "light",
+      "pass": true
+    },
+    {
+      "id": "visual",
+      "view": "home",
+      "width": 1440,
+      "theme": "light",
+      "daily": null,
+      "sidebar": {
+        "x": 0,
+        "y": 0,
+        "width": 252,
+        "height": 1000,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255) rgb(46, 41, 58) rgb(251, 248, 255) rgb(251, 248, 255)",
+        "padding": "18px 12px 12px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brand": {
+        "x": 12,
+        "y": 18,
+        "width": 227,
+        "height": 63.390625,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px 9px 18px",
+        "gap": "10px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brandTitle": {
+        "x": 60,
+        "y": 18,
+        "width": 99,
+        "height": 26.34375,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "650"
+      },
+      "workspaceCard": {
+        "x": 16,
+        "y": 81.390625,
+        "width": 219,
+        "height": 53.640625,
+        "background": "rgb(35, 30, 46)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(48, 41, 62)",
+        "padding": "8px 10px",
+        "gap": "9px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "topbar": {
+        "x": 252,
+        "y": 0,
+        "width": 1188,
+        "height": 55.140625,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "border": "rgb(31, 30, 40) rgb(31, 30, 40) rgb(226, 224, 236)",
+        "padding": "8px 20px",
+        "gap": "12px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "nav": {
+        "x": 12,
+        "y": 253.078125,
+        "width": 227,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "navActive": {
+        "x": 12,
+        "y": 253.078125,
+        "width": 227,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "intro": {
+        "x": 290,
+        "y": 154.78125,
+        "width": 63,
+        "height": 16,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(88, 86, 104)",
+        "border": "rgb(88, 86, 104)",
+        "padding": "0px 4px",
+        "gap": "normal",
+        "fontSize": "11px",
+        "fontWeight": "400"
+      },
+      "homeTitle": {
+        "x": 290,
+        "y": 107.640625,
+        "width": 315.90625,
+        "height": 39.140625,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "border": "rgb(31, 30, 40)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "27px",
+        "fontWeight": "650"
+      },
+      "homeSection": {
+        "x": 290,
+        "y": 474.609375,
+        "width": 112.359375,
+        "height": 25.5,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "border": "rgb(31, 30, 40)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "600"
+      },
+      "overflow": false
+    },
+    {
+      "id": "visual",
+      "view": "strategy",
+      "width": 1440,
+      "theme": "light",
+      "daily": null,
+      "sidebar": {
+        "x": 0,
+        "y": 0,
+        "width": 252,
+        "height": 1000,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255) rgb(46, 41, 58) rgb(251, 248, 255) rgb(251, 248, 255)",
+        "padding": "18px 12px 12px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brand": {
+        "x": 12,
+        "y": 18,
+        "width": 227,
+        "height": 63.390625,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px 9px 18px",
+        "gap": "10px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brandTitle": {
+        "x": 60,
+        "y": 18,
+        "width": 99,
+        "height": 26.34375,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "650"
+      },
+      "workspaceCard": {
+        "x": 16,
+        "y": 81.390625,
+        "width": 219,
+        "height": 53.640625,
+        "background": "rgb(35, 30, 46)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(48, 41, 62)",
+        "padding": "8px 10px",
+        "gap": "9px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "topbar": {
+        "x": 252,
+        "y": 0,
+        "width": 1188,
+        "height": 55.140625,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "border": "rgb(31, 30, 40) rgb(31, 30, 40) rgb(226, 224, 236)",
+        "padding": "8px 20px",
+        "gap": "12px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "nav": {
+        "x": 12,
+        "y": 253.078125,
+        "width": 227,
+        "height": 35,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(193, 186, 207)",
+        "border": "rgb(193, 186, 207)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "400"
+      },
+      "navActive": {
+        "x": 12,
+        "y": 372.125,
+        "width": 227,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "intro": null,
+      "homeTitle": null,
+      "homeSection": null,
+      "overflow": false
+    },
+    {
+      "id": "visual",
+      "view": "home",
+      "width": 1440,
+      "theme": "dark",
+      "daily": null,
+      "sidebar": {
+        "x": 0,
+        "y": 0,
+        "width": 252,
+        "height": 1000,
+        "background": "rgb(16, 15, 21)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255) rgb(40, 35, 52) rgb(251, 248, 255) rgb(251, 248, 255)",
+        "padding": "18px 12px 12px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brand": {
+        "x": 12,
+        "y": 18,
+        "width": 227,
+        "height": 63.390625,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px 9px 18px",
+        "gap": "10px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brandTitle": {
+        "x": 60,
+        "y": 18,
+        "width": 99,
+        "height": 26.34375,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "650"
+      },
+      "workspaceCard": {
+        "x": 16,
+        "y": 81.390625,
+        "width": 219,
+        "height": 53.640625,
+        "background": "rgb(24, 21, 34)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(39, 34, 53)",
+        "padding": "8px 10px",
+        "gap": "9px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "topbar": {
+        "x": 252,
+        "y": 0,
+        "width": 1188,
+        "height": 55.140625,
+        "background": "rgb(32, 31, 42)",
+        "color": "rgb(239, 239, 245)",
+        "border": "rgb(239, 239, 245) rgb(239, 239, 245) rgb(51, 49, 67)",
+        "padding": "8px 20px",
+        "gap": "12px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "nav": {
+        "x": 12,
+        "y": 253.078125,
+        "width": 227,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "navActive": {
+        "x": 12,
+        "y": 253.078125,
+        "width": 227,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "intro": {
+        "x": 290,
+        "y": 154.78125,
+        "width": 63,
+        "height": 16,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(183, 181, 198)",
+        "border": "rgb(183, 181, 198)",
+        "padding": "0px 4px",
+        "gap": "normal",
+        "fontSize": "11px",
+        "fontWeight": "400"
+      },
+      "homeTitle": {
+        "x": 290,
+        "y": 107.640625,
+        "width": 315.90625,
+        "height": 39.140625,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(239, 239, 245)",
+        "border": "rgb(239, 239, 245)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "27px",
+        "fontWeight": "650"
+      },
+      "homeSection": {
+        "x": 290,
+        "y": 474.609375,
+        "width": 112.359375,
+        "height": 25.5,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(239, 239, 245)",
+        "border": "rgb(239, 239, 245)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "600"
+      },
+      "overflow": false
+    },
+    {
+      "id": "visual",
+      "view": "strategy",
+      "width": 1440,
+      "theme": "dark",
+      "daily": null,
+      "sidebar": {
+        "x": 0,
+        "y": 0,
+        "width": 252,
+        "height": 1000,
+        "background": "rgb(16, 15, 21)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255) rgb(40, 35, 52) rgb(251, 248, 255) rgb(251, 248, 255)",
+        "padding": "18px 12px 12px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brand": {
+        "x": 12,
+        "y": 18,
+        "width": 227,
+        "height": 63.390625,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px 9px 18px",
+        "gap": "10px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brandTitle": {
+        "x": 60,
+        "y": 18,
+        "width": 99,
+        "height": 26.34375,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "650"
+      },
+      "workspaceCard": {
+        "x": 16,
+        "y": 81.390625,
+        "width": 219,
+        "height": 53.640625,
+        "background": "rgb(24, 21, 34)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(39, 34, 53)",
+        "padding": "8px 10px",
+        "gap": "9px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "topbar": {
+        "x": 252,
+        "y": 0,
+        "width": 1188,
+        "height": 55.140625,
+        "background": "rgb(32, 31, 42)",
+        "color": "rgb(239, 239, 245)",
+        "border": "rgb(239, 239, 245) rgb(239, 239, 245) rgb(51, 49, 67)",
+        "padding": "8px 20px",
+        "gap": "12px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "nav": {
+        "x": 12,
+        "y": 253.078125,
+        "width": 227,
+        "height": 35,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(193, 186, 207)",
+        "border": "rgb(193, 186, 207)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "400"
+      },
+      "navActive": {
+        "x": 12,
+        "y": 372.125,
+        "width": 227,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "intro": null,
+      "homeTitle": null,
+      "homeSection": null,
+      "overflow": false
+    },
+    {
+      "id": "visual",
+      "view": "home",
+      "width": 1024,
+      "theme": "light",
+      "daily": null,
+      "sidebar": {
+        "x": 0,
+        "y": 0,
+        "width": 252,
+        "height": 1000,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255) rgb(46, 41, 58) rgb(251, 248, 255) rgb(251, 248, 255)",
+        "padding": "18px 12px 12px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brand": {
+        "x": 12,
+        "y": 18,
+        "width": 227,
+        "height": 63.390625,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px 9px 18px",
+        "gap": "10px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brandTitle": {
+        "x": 60,
+        "y": 18,
+        "width": 99,
+        "height": 26.34375,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "650"
+      },
+      "workspaceCard": {
+        "x": 16,
+        "y": 81.390625,
+        "width": 219,
+        "height": 53.640625,
+        "background": "rgb(35, 30, 46)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(48, 41, 62)",
+        "padding": "8px 10px",
+        "gap": "9px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "topbar": {
+        "x": 252,
+        "y": 0,
+        "width": 772,
+        "height": 55.140625,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "border": "rgb(31, 30, 40) rgb(31, 30, 40) rgb(226, 224, 236)",
+        "padding": "8px 20px",
+        "gap": "12px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "nav": {
+        "x": 12,
+        "y": 253.078125,
+        "width": 227,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "navActive": {
+        "x": 12,
+        "y": 253.078125,
+        "width": 227,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "intro": {
+        "x": 280,
+        "y": 149.890625,
+        "width": 63,
+        "height": 16,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(88, 86, 104)",
+        "border": "rgb(88, 86, 104)",
+        "padding": "0px 4px",
+        "gap": "normal",
+        "fontSize": "11px",
+        "fontWeight": "400"
+      },
+      "homeTitle": {
+        "x": 280,
+        "y": 105.640625,
+        "width": 292.515625,
+        "height": 36.25,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "border": "rgb(31, 30, 40)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "25px",
+        "fontWeight": "650"
+      },
+      "homeSection": {
+        "x": 280,
+        "y": 469.71875,
+        "width": 112.359375,
+        "height": 25.5,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "border": "rgb(31, 30, 40)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "600"
+      },
+      "overflow": false
+    },
+    {
+      "id": "visual",
+      "view": "strategy",
+      "width": 1024,
+      "theme": "light",
+      "daily": null,
+      "sidebar": {
+        "x": 0,
+        "y": 0,
+        "width": 252,
+        "height": 1000,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255) rgb(46, 41, 58) rgb(251, 248, 255) rgb(251, 248, 255)",
+        "padding": "18px 12px 12px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brand": {
+        "x": 12,
+        "y": 18,
+        "width": 227,
+        "height": 63.390625,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px 9px 18px",
+        "gap": "10px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brandTitle": {
+        "x": 60,
+        "y": 18,
+        "width": 99,
+        "height": 26.34375,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "650"
+      },
+      "workspaceCard": {
+        "x": 16,
+        "y": 81.390625,
+        "width": 219,
+        "height": 53.640625,
+        "background": "rgb(35, 30, 46)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(48, 41, 62)",
+        "padding": "8px 10px",
+        "gap": "9px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "topbar": {
+        "x": 252,
+        "y": 0,
+        "width": 772,
+        "height": 55.140625,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "border": "rgb(31, 30, 40) rgb(31, 30, 40) rgb(226, 224, 236)",
+        "padding": "8px 20px",
+        "gap": "12px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "nav": {
+        "x": 12,
+        "y": 253.078125,
+        "width": 227,
+        "height": 35,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(193, 186, 207)",
+        "border": "rgb(193, 186, 207)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "400"
+      },
+      "navActive": {
+        "x": 12,
+        "y": 372.125,
+        "width": 227,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "intro": null,
+      "homeTitle": null,
+      "homeSection": null,
+      "overflow": false
+    },
+    {
+      "id": "visual",
+      "view": "home",
+      "width": 1024,
+      "theme": "dark",
+      "daily": null,
+      "sidebar": {
+        "x": 0,
+        "y": 0,
+        "width": 252,
+        "height": 1000,
+        "background": "rgb(16, 15, 21)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255) rgb(40, 35, 52) rgb(251, 248, 255) rgb(251, 248, 255)",
+        "padding": "18px 12px 12px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brand": {
+        "x": 12,
+        "y": 18,
+        "width": 227,
+        "height": 63.390625,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px 9px 18px",
+        "gap": "10px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brandTitle": {
+        "x": 60,
+        "y": 18,
+        "width": 99,
+        "height": 26.34375,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "650"
+      },
+      "workspaceCard": {
+        "x": 16,
+        "y": 81.390625,
+        "width": 219,
+        "height": 53.640625,
+        "background": "rgb(24, 21, 34)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(39, 34, 53)",
+        "padding": "8px 10px",
+        "gap": "9px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "topbar": {
+        "x": 252,
+        "y": 0,
+        "width": 772,
+        "height": 55.140625,
+        "background": "rgb(32, 31, 42)",
+        "color": "rgb(239, 239, 245)",
+        "border": "rgb(239, 239, 245) rgb(239, 239, 245) rgb(51, 49, 67)",
+        "padding": "8px 20px",
+        "gap": "12px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "nav": {
+        "x": 12,
+        "y": 253.078125,
+        "width": 227,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "navActive": {
+        "x": 12,
+        "y": 253.078125,
+        "width": 227,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "intro": {
+        "x": 280,
+        "y": 149.890625,
+        "width": 63,
+        "height": 16,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(183, 181, 198)",
+        "border": "rgb(183, 181, 198)",
+        "padding": "0px 4px",
+        "gap": "normal",
+        "fontSize": "11px",
+        "fontWeight": "400"
+      },
+      "homeTitle": {
+        "x": 280,
+        "y": 105.640625,
+        "width": 292.515625,
+        "height": 36.25,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(239, 239, 245)",
+        "border": "rgb(239, 239, 245)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "25px",
+        "fontWeight": "650"
+      },
+      "homeSection": {
+        "x": 280,
+        "y": 469.71875,
+        "width": 112.359375,
+        "height": 25.5,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(239, 239, 245)",
+        "border": "rgb(239, 239, 245)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "600"
+      },
+      "overflow": false
+    },
+    {
+      "id": "visual",
+      "view": "strategy",
+      "width": 1024,
+      "theme": "dark",
+      "daily": null,
+      "sidebar": {
+        "x": 0,
+        "y": 0,
+        "width": 252,
+        "height": 1000,
+        "background": "rgb(16, 15, 21)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255) rgb(40, 35, 52) rgb(251, 248, 255) rgb(251, 248, 255)",
+        "padding": "18px 12px 12px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brand": {
+        "x": 12,
+        "y": 18,
+        "width": 227,
+        "height": 63.390625,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px 9px 18px",
+        "gap": "10px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brandTitle": {
+        "x": 60,
+        "y": 18,
+        "width": 99,
+        "height": 26.34375,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "650"
+      },
+      "workspaceCard": {
+        "x": 16,
+        "y": 81.390625,
+        "width": 219,
+        "height": 53.640625,
+        "background": "rgb(24, 21, 34)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(39, 34, 53)",
+        "padding": "8px 10px",
+        "gap": "9px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "topbar": {
+        "x": 252,
+        "y": 0,
+        "width": 772,
+        "height": 55.140625,
+        "background": "rgb(32, 31, 42)",
+        "color": "rgb(239, 239, 245)",
+        "border": "rgb(239, 239, 245) rgb(239, 239, 245) rgb(51, 49, 67)",
+        "padding": "8px 20px",
+        "gap": "12px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "nav": {
+        "x": 12,
+        "y": 253.078125,
+        "width": 227,
+        "height": 35,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(193, 186, 207)",
+        "border": "rgb(193, 186, 207)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "400"
+      },
+      "navActive": {
+        "x": 12,
+        "y": 372.125,
+        "width": 227,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "intro": null,
+      "homeTitle": null,
+      "homeSection": null,
+      "overflow": false
+    },
+    {
+      "id": "visual",
+      "view": "home",
+      "width": 390,
+      "theme": "light",
+      "daily": null,
+      "sidebar": null,
+      "brand": null,
+      "brandTitle": null,
+      "workspaceCard": null,
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 54,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "border": "rgb(31, 30, 40) rgb(31, 30, 40) rgb(226, 224, 236)",
+        "padding": "6px 10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "nav": null,
+      "navActive": null,
+      "intro": {
+        "x": 18,
+        "y": 142.84375,
+        "width": 58,
+        "height": 15,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(88, 86, 104)",
+        "border": "rgb(88, 86, 104)",
+        "padding": "0px 4px",
+        "gap": "normal",
+        "fontSize": "10px",
+        "fontWeight": "400"
+      },
+      "homeTitle": {
+        "x": 18,
+        "y": 101.5,
+        "width": 269.109375,
+        "height": 33.34375,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "border": "rgb(31, 30, 40)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "23px",
+        "fontWeight": "650"
+      },
+      "homeSection": {
+        "x": 18,
+        "y": 537.84375,
+        "width": 112.359375,
+        "height": 25.5,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "border": "rgb(31, 30, 40)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "600"
+      },
+      "overflow": false
+    },
+    {
+      "id": "mobile-drawer",
+      "view": "home",
+      "theme": "light",
+      "daily": null,
+      "sidebar": {
+        "x": 0,
+        "y": 0,
+        "width": 286,
+        "height": 844,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "16px 12px 12px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brand": {
+        "x": 12,
+        "y": 16,
+        "width": 262,
+        "height": 57.390625,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px 9px 12px",
+        "gap": "10px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brandTitle": {
+        "x": 60,
+        "y": 16,
+        "width": 99,
+        "height": 26.34375,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "650"
+      },
+      "workspaceCard": {
+        "x": 16,
+        "y": 73.390625,
+        "width": 254,
+        "height": 53.640625,
+        "background": "rgb(35, 30, 46)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(48, 41, 62)",
+        "padding": "8px 10px",
+        "gap": "9px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 54,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "border": "rgb(31, 30, 40) rgb(31, 30, 40) rgb(226, 224, 236)",
+        "padding": "6px 10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "nav": {
+        "x": 12,
+        "y": 239.078125,
+        "width": 262,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "navActive": {
+        "x": 12,
+        "y": 239.078125,
+        "width": 262,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "intro": {
+        "x": 18,
+        "y": 142.84375,
+        "width": 58,
+        "height": 15,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(88, 86, 104)",
+        "border": "rgb(88, 86, 104)",
+        "padding": "0px 4px",
+        "gap": "normal",
+        "fontSize": "10px",
+        "fontWeight": "400"
+      },
+      "homeTitle": {
+        "x": 18,
+        "y": 101.5,
+        "width": 269.109375,
+        "height": 33.34375,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "border": "rgb(31, 30, 40)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "23px",
+        "fontWeight": "650"
+      },
+      "homeSection": {
+        "x": 18,
+        "y": 537.84375,
+        "width": 112.359375,
+        "height": 25.5,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "border": "rgb(31, 30, 40)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "600"
+      },
+      "overflow": false
+    },
+    {
+      "id": "visual",
+      "view": "strategy",
+      "width": 390,
+      "theme": "light",
+      "daily": null,
+      "sidebar": null,
+      "brand": null,
+      "brandTitle": null,
+      "workspaceCard": null,
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 54,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "border": "rgb(31, 30, 40) rgb(31, 30, 40) rgb(226, 224, 236)",
+        "padding": "6px 10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "nav": null,
+      "navActive": null,
+      "intro": null,
+      "homeTitle": null,
+      "homeSection": null,
+      "overflow": false
+    },
+    {
+      "id": "mobile-drawer",
+      "view": "strategy",
+      "theme": "light",
+      "daily": null,
+      "sidebar": {
+        "x": 0,
+        "y": 0,
+        "width": 286,
+        "height": 844,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "16px 12px 12px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brand": {
+        "x": 12,
+        "y": 16,
+        "width": 262,
+        "height": 57.390625,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px 9px 12px",
+        "gap": "10px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brandTitle": {
+        "x": 60,
+        "y": 16,
+        "width": 99,
+        "height": 26.34375,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "650"
+      },
+      "workspaceCard": {
+        "x": 16,
+        "y": 73.390625,
+        "width": 254,
+        "height": 53.640625,
+        "background": "rgb(35, 30, 46)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(48, 41, 62)",
+        "padding": "8px 10px",
+        "gap": "9px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 54,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "border": "rgb(31, 30, 40) rgb(31, 30, 40) rgb(226, 224, 236)",
+        "padding": "6px 10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "nav": {
+        "x": 12,
+        "y": 239.078125,
+        "width": 262,
+        "height": 35,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(193, 186, 207)",
+        "border": "rgb(193, 186, 207)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "400"
+      },
+      "navActive": {
+        "x": 12,
+        "y": 358.125,
+        "width": 262,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "intro": null,
+      "homeTitle": null,
+      "homeSection": null,
+      "overflow": false
+    },
+    {
+      "id": "visual",
+      "view": "home",
+      "width": 390,
+      "theme": "dark",
+      "daily": null,
+      "sidebar": null,
+      "brand": null,
+      "brandTitle": null,
+      "workspaceCard": null,
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 54,
+        "background": "rgb(32, 31, 42)",
+        "color": "rgb(239, 239, 245)",
+        "border": "rgb(239, 239, 245) rgb(239, 239, 245) rgb(51, 49, 67)",
+        "padding": "6px 10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "nav": null,
+      "navActive": null,
+      "intro": {
+        "x": 18,
+        "y": 142.84375,
+        "width": 58,
+        "height": 15,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(183, 181, 198)",
+        "border": "rgb(183, 181, 198)",
+        "padding": "0px 4px",
+        "gap": "normal",
+        "fontSize": "10px",
+        "fontWeight": "400"
+      },
+      "homeTitle": {
+        "x": 18,
+        "y": 101.5,
+        "width": 269.109375,
+        "height": 33.34375,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(239, 239, 245)",
+        "border": "rgb(239, 239, 245)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "23px",
+        "fontWeight": "650"
+      },
+      "homeSection": {
+        "x": 18,
+        "y": 537.84375,
+        "width": 112.359375,
+        "height": 25.5,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(239, 239, 245)",
+        "border": "rgb(239, 239, 245)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "600"
+      },
+      "overflow": false
+    },
+    {
+      "id": "mobile-drawer",
+      "view": "home",
+      "theme": "dark",
+      "daily": null,
+      "sidebar": {
+        "x": 0,
+        "y": 0,
+        "width": 286,
+        "height": 844,
+        "background": "rgb(16, 15, 21)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "16px 12px 12px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brand": {
+        "x": 12,
+        "y": 16,
+        "width": 262,
+        "height": 57.390625,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px 9px 12px",
+        "gap": "10px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brandTitle": {
+        "x": 60,
+        "y": 16,
+        "width": 99,
+        "height": 26.34375,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "650"
+      },
+      "workspaceCard": {
+        "x": 16,
+        "y": 73.390625,
+        "width": 254,
+        "height": 53.640625,
+        "background": "rgb(24, 21, 34)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(39, 34, 53)",
+        "padding": "8px 10px",
+        "gap": "9px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 54,
+        "background": "rgb(32, 31, 42)",
+        "color": "rgb(239, 239, 245)",
+        "border": "rgb(239, 239, 245) rgb(239, 239, 245) rgb(51, 49, 67)",
+        "padding": "6px 10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "nav": {
+        "x": 12,
+        "y": 239.078125,
+        "width": 262,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "navActive": {
+        "x": 12,
+        "y": 239.078125,
+        "width": 262,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "intro": {
+        "x": 18,
+        "y": 142.84375,
+        "width": 58,
+        "height": 15,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(183, 181, 198)",
+        "border": "rgb(183, 181, 198)",
+        "padding": "0px 4px",
+        "gap": "normal",
+        "fontSize": "10px",
+        "fontWeight": "400"
+      },
+      "homeTitle": {
+        "x": 18,
+        "y": 101.5,
+        "width": 269.109375,
+        "height": 33.34375,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(239, 239, 245)",
+        "border": "rgb(239, 239, 245)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "23px",
+        "fontWeight": "650"
+      },
+      "homeSection": {
+        "x": 18,
+        "y": 537.84375,
+        "width": 112.359375,
+        "height": 25.5,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(239, 239, 245)",
+        "border": "rgb(239, 239, 245)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "600"
+      },
+      "overflow": false
+    },
+    {
+      "id": "visual",
+      "view": "strategy",
+      "width": 390,
+      "theme": "dark",
+      "daily": null,
+      "sidebar": null,
+      "brand": null,
+      "brandTitle": null,
+      "workspaceCard": null,
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 54,
+        "background": "rgb(32, 31, 42)",
+        "color": "rgb(239, 239, 245)",
+        "border": "rgb(239, 239, 245) rgb(239, 239, 245) rgb(51, 49, 67)",
+        "padding": "6px 10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "nav": null,
+      "navActive": null,
+      "intro": null,
+      "homeTitle": null,
+      "homeSection": null,
+      "overflow": false
+    },
+    {
+      "id": "mobile-drawer",
+      "view": "strategy",
+      "theme": "dark",
+      "daily": null,
+      "sidebar": {
+        "x": 0,
+        "y": 0,
+        "width": 286,
+        "height": 844,
+        "background": "rgb(16, 15, 21)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "16px 12px 12px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brand": {
+        "x": 12,
+        "y": 16,
+        "width": 262,
+        "height": 57.390625,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px 9px 12px",
+        "gap": "10px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "brandTitle": {
+        "x": 60,
+        "y": 16,
+        "width": 99,
+        "height": 26.34375,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(251, 248, 255)",
+        "padding": "0px",
+        "gap": "normal",
+        "fontSize": "17px",
+        "fontWeight": "650"
+      },
+      "workspaceCard": {
+        "x": 16,
+        "y": 73.390625,
+        "width": 254,
+        "height": 53.640625,
+        "background": "rgb(24, 21, 34)",
+        "color": "rgb(251, 248, 255)",
+        "border": "rgb(39, 34, 53)",
+        "padding": "8px 10px",
+        "gap": "9px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 54,
+        "background": "rgb(32, 31, 42)",
+        "color": "rgb(239, 239, 245)",
+        "border": "rgb(239, 239, 245) rgb(239, 239, 245) rgb(51, 49, 67)",
+        "padding": "6px 10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "400"
+      },
+      "nav": {
+        "x": 12,
+        "y": 239.078125,
+        "width": 262,
+        "height": 35,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(193, 186, 207)",
+        "border": "rgb(193, 186, 207)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "400"
+      },
+      "navActive": {
+        "x": 12,
+        "y": 358.125,
+        "width": 262,
+        "height": 35,
+        "background": "rgb(56, 48, 68)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "padding": "0px 12px",
+        "gap": "10px",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      },
+      "intro": null,
+      "homeTitle": null,
+      "homeSection": null,
+      "overflow": false
+    },
+    {
+      "id": "V04-reload",
+      "actual": "light",
+      "pass": true
+    }
+  ],
+  "consoleErrors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/configurations"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/projects"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/systems"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/workspace/home-pending"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/systems"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/workspace/home-pending"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/cases"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/sources"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/metric-factory/library"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals/strategy-returns"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/systems"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/workspace/home-pending"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/cases"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/sources"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/metric-factory/library"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals/strategy-returns"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/systems"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/workspace/home-pending"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/cases"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/sources"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/metric-factory/library"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals/strategy-returns"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/systems"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/workspace/home-pending"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/cases"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/sources"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/metric-factory/library"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals/strategy-returns"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/systems"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/workspace/home-pending"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/cases"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/sources"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/metric-factory/library"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals/strategy-returns"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/systems"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/workspace/home-pending"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/cases"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/sources"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/metric-factory/library"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals/strategy-returns"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/cases"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/sources"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/metric-factory/library"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/strategy/goals/strategy-returns"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/configurations"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52604/api/projects"
+    }
+  ]
+}

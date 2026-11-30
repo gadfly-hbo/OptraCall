@@ -1,0 +1,17 @@
+{
+  "candidate": "fabf342955e1b1e259a56677224259e848ad88a6",
+  "actualHost": "http://127.0.0.1:52605",
+  "uiRoot": "immutable dist-fixed-fabf342",
+  "syntheticData": true,
+  "noRealModelOrAccounts": true,
+  "rawUserBusinessScreenshotsNotExported": true,
+  "imagesActuallyViewedAndEmittedByRoot": [
+    "final-home-1440-light.png",
+    "final-home-1440-dark.png",
+    "final-home-1024-light.png",
+    "final-home-390-light.png",
+    "final-home-390-dark.png",
+    "final-strategy-1440-light.png"
+  ],
+  "scope": "Six selected actual product PNGs personally viewed via view_image and emitted; no user confirmation inferred. Other captures are private, not claimed viewed."
+}

@@ -1,0 +1,3 @@
+# Preserve original verification bytes, including assertion indentation in stdout.
+* -text
+*.log -whitespace
