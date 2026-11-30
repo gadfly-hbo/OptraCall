@@ -308,7 +308,7 @@ export function App() {
   const [carryingTasks, setCarryingTasks] = useState<Record<string, boolean>>({});
   const visibleTask = useRef<string | undefined>(undefined);
   const inspectorTrigger = useRef<HTMLButtonElement | null>(null), filesToggle = useRef<HTMLButtonElement>(null);
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [configurations, setConfigurations] = useState<PublicModelConfiguration[]>([]), [selectedId, setSelectedId] = useState<string | null>(null);
   const [hostStatus, setHostStatus] = useState<'loading' | 'ready' | 'unavailable'>('loading'), [globalError, setGlobalError] = useState(''), [globalNotice, setGlobalNotice] = useState(''), [filesRevision, setFilesRevision] = useState(0);
   const setView = (requested: AppView | LegacyAssetView, onEnter?: () => void) => {
@@ -1327,7 +1327,7 @@ export function App() {
         </div><footer className="workspace-footer">本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据</footer>
       </div>) : null;
   const sidebarWorkspaceLabel = sidebarEnterpriseName || '当前工作区';
-  return <div className="app" data-daily-workspace={!inSettings && !helpOpen && (view === 'home' || view === 'cases' || view === 'projects' || Boolean(casePreparation)) ? 'true' : undefined} data-task-workspace={!inSettings && view === 'chat' && active && activeTask ? 'true' : undefined} data-preparing-case={Boolean(casePreparation) || undefined} data-theme={theme} data-build="decision-case-daily-workspace">
+  return <div className="app" data-daily-workspace={!inSettings && !helpOpen && view !== 'home' && (view === 'cases' || view === 'projects' || Boolean(casePreparation)) ? 'true' : undefined} data-task-workspace={!inSettings && view === 'chat' && active && activeTask ? 'true' : undefined} data-preparing-case={Boolean(casePreparation) || undefined} data-theme={theme} data-build="decision-case-daily-workspace">
     {personalChoice && <PersonalContextTargetPicker projects={projects} lockedTaskKeys={Object.keys(ui).filter(key => Boolean(ui[key]?.uncertainPersonalSend))} title={personalChoice.title} onClose={() => setPersonalChoice(undefined)} onSelect={(project, task) => {
       if (project.archivedAt || task.archivedAt) return;
       const key = taskKey(project.id, task.id), choice = personalChoice;
