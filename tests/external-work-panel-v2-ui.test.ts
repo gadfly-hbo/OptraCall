@@ -435,6 +435,28 @@ test('E09 work-mode card: unauthorized keeps the internal primary and GitHub sec
   } finally { ui.close(); }
 });
 
+test('preparing an Agent suggestion waits for the original connection without blocking local work choices', async () => {
+  const state = { posts: [] as string[], view: viewPayload([]) };
+  const h = await harness(panelFetcher(state));
+  let prepared = 0;
+  const props = { ...cardProps(), prepareReady: false, onPrepare: () => { prepared++; } };
+  const ui = h.mount(h.TaskWorkModeCard, props);
+  const prepareButton = () => findAll(ui.tree(), node => node.type === 'button' && text(node).includes('请原 Agent 准备建议')).at(-1)!;
+  try {
+    await ui.settle();
+    assert.equal(prepareButton().props.disabled, true, 'a disconnected send must not look actionable and silently discard a click');
+    assert.match(ui.text(), /原任务连接就绪后可准备建议/);
+    for (const label of ['在 OptraCall 内完成', '通过 GitHub 外派']) {
+      assert.equal(findAll(ui.tree(), node => node.type === 'button' && text(node) === label).at(-1)!.props.disabled, false, 'only the model-dependent preparation is waiting');
+    }
+    assert.equal(prepared, 0); assert.deepEqual(state.posts, []);
+    props.prepareReady = true; ui.render(); await ui.settle();
+    assert.equal(prepareButton().props.disabled, false);
+    assert.doesNotMatch(ui.text(), /原任务连接就绪后可准备建议/);
+    prepareButton().props.onClick(); assert.equal(prepared, 1, 'one explicit click, never a queued or automatic model call');
+  } finally { ui.close(); }
+});
+
 test('E09 work-mode card: authorized v2 work shows the real cloud state and the last pull time / 尚未拉取', async t => {
   const state = { posts: [] as string[], view: viewPayload([v2Work({ cloudPull: { lastSuccess: lastSuccessOf({ phase: 'running' }), lastAttempt: attemptOf({ status: 'succeeded', reason: undefined }), preserve: null } })]) };
   const h = await harness(panelFetcher(state));

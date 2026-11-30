@@ -1305,6 +1305,7 @@ export function App() {
             projectId={active.id}
             taskId={activeTask.id}
             proposal={activeProposal}
+            prepareReady={Boolean(current?.connected)}
             onPrepare={() => { void send('请根据本任务目标和已有材料，判断哪些片段适合外派。需要外派时用 external_work_propose 准备准确目标、工作片段、禁做事项和验收要求供我确认；不要创建工单或发布，保留现有任务草稿。也请说明可以在 OptraCall 内完成的方式。'); }}
             busy={contextLocked || capabilityUpdating}
             archived={archived}

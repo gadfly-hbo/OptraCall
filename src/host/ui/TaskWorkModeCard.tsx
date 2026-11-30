@@ -19,6 +19,7 @@ export type TaskWorkModeCardProps = {
   taskId: string;
   proposal?: ExternalWorkProposal;
   onPrepare?(): void;
+  prepareReady?: boolean;
   busy?: boolean;
   archived?: boolean;
   refreshToken?: number;
@@ -54,7 +55,7 @@ export function TaskRetentionCard({ taskName, hasDraft, sourceCase, onOpenReport
   </section>;
 }
 
-export function TaskWorkModeCard({ projectId, taskId, proposal, onPrepare, busy, archived, refreshToken, onSummary, onAuthorize, onOpenWork }: TaskWorkModeCardProps) {
+export function TaskWorkModeCard({ projectId, taskId, proposal, onPrepare, prepareReady = true, busy, archived, refreshToken, onSummary, onAuthorize, onOpenWork }: TaskWorkModeCardProps) {
   const [view, setView] = useState<{ internalChoice: string | null; works: ExternalWorkSummaryV2Entry[] }>();
   const [error, setError] = useState('');
   const [actionError, setActionError] = useState('');
@@ -104,7 +105,8 @@ export function TaskWorkModeCard({ projectId, taskId, proposal, onPrepare, busy,
         <div className="eyebrow">{proposal ? '原任务 Agent 的建议' : '工作安排'}</div>
         <h3>{proposal?.summary ?? '按当前目标选择完成方式'}</h3>
         {!proposal && <p className="ed-muted">尚无已保存的外派建议，可请原任务 Agent 先准备。</p>}
-        {onPrepare && <button type="button" className="text-button" disabled={Boolean(busy) || Boolean(archived) || working} onClick={onPrepare}>{proposal ? '请原 Agent 更新建议' : '请原 Agent 准备建议'}</button>}
+        {onPrepare && <button type="button" className="text-button" disabled={!prepareReady || Boolean(busy) || Boolean(archived) || working} onClick={onPrepare}>{proposal ? '请原 Agent 更新建议' : '请原 Agent 准备建议'}</button>}
+        {onPrepare && !prepareReady && <p className="ed-muted" role="status">原任务连接就绪后可准备建议。</p>}
         <p>这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。</p>
         <div className="ed-actions section-space">
           <button type="button" className="primary-button" disabled={Boolean(busy) || Boolean(archived) || working} onClick={() => void chooseInternal()}>在 OptraCall 内完成</button>

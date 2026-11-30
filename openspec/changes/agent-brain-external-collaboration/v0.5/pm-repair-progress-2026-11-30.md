@@ -125,3 +125,9 @@ UI 非作者在 81a478 以真实云端交付和错误文件摘要复现：云端
 PM 本人看 ef8b3fa 的实际发布原图发现：尚无 cloudPull，却沿 legacy 分支显示“待领取”；冻结 Demo 的 published 标签原本为“已发布，尚未拉取”。该原图与差异记录保留。现只在 v2 发布 succeeded、无快照时采用冻结标签，旧版工作原标签不变；有可信快照仍用实际 phase，UNKNOWN/未确认控制不被覆盖。既有 never-pulled 用例补两项断言后先 RED，修后工作/交付/共享 legacy 三文件 66 PASS；构建通过。本行显示改动与后端、依赖、冻结输入、其余 UI 状态无差异，新的实际发布图待独立重验。
 
 独立 ef8b3fa 小 delta/归档公开包已按原 manifest 复制至 [runtime-ef8b3fa](evidence/pm-review/runtime-ef8b3fa/README.md)（11 件及 manifest），38 项通过、原报告范围限制未改。81 完整检查 FAIL 的四项原断言同源串行均通过；受验 ef8b3fa 的完整检查继续执行，已观察另两个时限窗口失败，具体负载原因未证实，原 FAIL 保留。后来仅状态标签的 UI 差异由相关回归/构建与独立浏览器另核，不冒充完整检查正在执行新的 SHA。最终 PR head 全量 Check 与 main push Check 仍未执行。
+
+### 准备建议按钮的原连接就绪窗口
+
+非作者延迟原 Task events HTTP 2200 毫秒，真实复现：composer 明确连接待恢复，但“请原 Agent 准备建议”仍 enabled；一次点击在连接恢复前后 POST/native 均零，恢复后需再点击才真正请求原 Pi。ef 原图/脚本/实际计数已冻结为 FAIL。现 TaskWorkModeCard 仅此按钮接原 current.connected 就绪事实，未就绪时禁用并给出简短说明；本地内部继续和外派授权查看不因此禁用，没有新增排队、轮询、自动模型或 send 绕过。纯组件缺省兼容，产品 App 显式绑定原连接。永久回归先 RED，修后相关 67 项通过、构建通过；真实延迟连接独立复验待完成。
+
+受验 ef8b3fa 全量在独立工作树继续，源不受上述 UI 修正影响；现已有三项失败，具体诊断须等原输出结束，不写作总体通过。分支最终实际 head 全量 GitHub Check 必须另核，原完整检查及后续 UI 增量的有效范围分别记录。
