@@ -1,0 +1,20 @@
+✔ E04: issue_read get/get_comments reach the connector with the official arguments and never journal a foreground call (41.923291ms)
+✔ E04: page/perPage hard bounds are enforced before any call (27.419ms)
+✔ E04: get_file_contents only accepts a full 40-hex commit ref and a safe bounded path (28.3175ms)
+✔ E04: repository scope, service, tool kind and read permission are checked against the binding (54.364292ms)
+✔ E04: cancellation fails closed before and during the call (27.557708ms)
+✔ E04: a disconnected or mid-call changed account refuses the read and discards the late value (40.445792ms)
+✔ E04: read results are scrubbed of credential material (31.597292ms)
+✔ E05: list_branches reaches the connector with official bounded pagination arguments (42.937417ms)
+✔ E05: get_commit only accepts a full 40-hex sha and normalizes it to lowercase (35.938792ms)
+✔ E05: get_workflow_run only accepts a positive integer run id (34.445458ms)
+✔ E05: the new read tools keep the original permission, cancellation and epoch gates (64.560292ms)
+✔ E05: a mid-call account change on a new tool refuses the read and discards the late value (46.291125ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1093.076833

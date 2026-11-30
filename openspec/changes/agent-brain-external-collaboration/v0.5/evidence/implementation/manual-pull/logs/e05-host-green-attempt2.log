@@ -1,0 +1,22 @@
+✔ E05 host (a): zero connector reads after ready/page-open/timer — the old default polling is gone (3903.865167ms)
+✔ E05 host (b): a successful POST pull persists the cloud snapshot projection (349.628209ms)
+✔ E05 host (c): a second pull while one is in flight is refused 409 sync_in_progress (371.989958ms)
+✔ E05 host (d): an account change (grant account ≠ binding account) is refused with zero connector reads (386.56875ms)
+✔ E05 host (e): cancelling an in-flight pull keeps the previous lastSuccess and records lastAttempt=cancelled (910.732791ms)
+✖ E05 host (f): a superseded (late) round never overwrites the newer round snapshot (356.16675ms)
+(node:94323) PromiseRejectionHandledWarning: Promise rejection was handled asynchronously (rejection id: 738)
+(Use `node --trace-warnings ...` to show where the warning was created)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7764.932916
+
+✖ failing tests:
+
+test at tests/external-cloud-pull-host.test.ts:276:1
+✖ E05 host (f): a superseded (late) round never overwrites the newer round snapshot (356.16675ms)
+  [AbortError: This operation was aborted]

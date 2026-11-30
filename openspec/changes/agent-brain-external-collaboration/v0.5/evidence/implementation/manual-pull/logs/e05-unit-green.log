@@ -1,0 +1,30 @@
+✔ E05 item5: preflight refusals reject with zero connector reads (131.704458ms)
+✔ E05 item5: cancelled work and expired grant refuse with zero reads (82.351834ms)
+✔ E05 item5: edited issue body (hash mismatch) fails closed as issue_body_changed (47.281292ms)
+✔ E05 item5: pull request is refused as work-not-pullable (47.308709ms)
+✔ E05 item5: issue author not the registered publisher fails closed as account_changed (51.375583ms)
+✔ E05 item4: default null receiver config yields an unproven snapshot (receiver-config-missing) (47.354459ms)
+✔ E05 item4: a fully proven state verifies with a matching config and run relationship (50.739667ms)
+✔ E05 item4: untrusted writer keeps the snapshot unproven (never verified) (48.171542ms)
+✔ E05 item4: missing cloud state fails as cloud_state_missing without a snapshot (50.176ms)
+✔ E05 item4: an invalid cloud read shape fails closed (no guessing) (52.796791ms)
+✔ E05 item6: repeated pull dedupes cloud events and never re-registers inbox facts (77.938791ms)
+✔ E05 item7: a later failure keeps the old lastSuccess and only updates lastAttempt (56.176542ms)
+✔ E05 item8: concurrent pull of the same work is refused sync_in_progress (409) (56.822959ms)
+✔ E05 item8: a cancelled round that is superseded never overwrites the new round (late response discarded) (65.747291ms)
+✔ E05 item8: cancelling an in-flight (current) round records lastAttempt=cancelled without a snapshot (48.182792ms)
+✔ E05 item9: a cloud-accepted on-time delivery pulled 5h later stays late=false with a separate pulledAt (53.942708ms)
+✔ E05 item9: a cloud late-delivery stays late=true in the projection (46.885292ms)
+✔ E05 item10: an epoch/binding change mid-read fails as binding_changed with zero partial writes (47.139ms)
+✔ E05 item10: an account change detected before persistence refuses with account_changed (49.801833ms)
+✔ E05 item11: unknown publications are reconciled read-only from this round data with zero writes (74.916542ms)
+✔ E05 item12: onDeliveryPulled is never called in E05 (deliveries stay pending, never preserved) (51.1285ms)
+✔ E05 item2: comment pagination is bounded at 5 pages of 100 (50.727959ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1422.555875
