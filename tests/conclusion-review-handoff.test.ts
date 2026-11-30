@@ -266,7 +266,9 @@ test('CNR-A4: crashed old manual request stays unproved and read-only across def
       if (observed) driverRetirement.set(pid, observed);
       return Boolean(observed?.state === 'Z' && observed.startTicks && observed.startTicks === driverIdentities[index]?.startTicks);
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false;
+      // The driver can exit between kill(0) and reading /proc. Retry so the
+      // next actual probe, rather than a read race, proves retirement.
+      if (['ENOENT', 'ESRCH'].includes((error as NodeJS.ErrnoException).code ?? '')) return false;
       throw error;
     }
   }))).every(Boolean), Boolean, 'owned SDK driver exited after IPC disconnect', 5000);
