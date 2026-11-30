@@ -1,0 +1,35 @@
+✖ E08 host (1): pull with autoResumeAllowed=false records the inbox fact with zero model runs; the manual single-shot verification reads the real body in chunks, reviews accepted through the original tool and never flips the grant (17652.336792ms)
+✔ E08 host (2): a paused task keeps the pulled delivery pending with zero model runs; resume-resume lifts the pause and the verification runs once (3470.385292ms)
+✔ E08 host (3): a busy task keeps the pulled delivery pending; nothing dispatches spontaneously once idle; the manual verification runs once (4591.342958ms)
+✔ E08 host (4): the original Agent supplements and rejects through the original tools; an expired grant never revives publishing; Case/goal/asset authorities stay untouched (2072.279292ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28914.938834
+
+✖ failing tests:
+
+test at tests/external-resume-v2.test.ts:370:1
+✖ E08 host (1): pull with autoResumeAllowed=false records the inbox fact with zero model runs; the manual single-shot verification reads the real body in chunks, reviews accepted through the original tool and never flips the grant (17652.336792ms)
+  AssertionError [ERR_ASSERTION]: the resume run must complete, got: {"id":"a9a55d26-209d-804b-b528-e1688545be2a","status":"failed","startedAt":"2026-11-30T02:59:48.187Z","settledAt":"2026-11-30T03:00:02.867Z","diagnostic":{"code":"request_failed","stage":"native_request","message":"原生模型请求未能完成，具体原因尚未确定。","retryCount":3}}
+  + actual - expected
+  
+  + 'failed'
+  - 'completed'
+  
+      at waitForRun (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume-v2.test.ts:251:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume-v2.test.ts:445:17)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'completed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

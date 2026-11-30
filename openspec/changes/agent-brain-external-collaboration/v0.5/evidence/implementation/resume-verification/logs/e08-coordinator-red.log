@@ -1,0 +1,175 @@
+✔ S4b external resume: busy keeps the delivery pending and dispatches exactly once when idle (92.679208ms)
+✔ S4b external resume: duplicate events and repeated scans never re-run the model (101.050166ms)
+✔ S4b external resume: gate conditions keep unqualified deliveries pending without dispatch (625.874125ms)
+✔ S4b external resume: after restart an accepted-unknown receipt is read back before anything re-runs (295.712125ms)
+✔ S4b external resume: the composed input carries only the saved delivery reference and original work terms (78.307916ms)
+✔ S4b external resume: pause state, receipt transitions and legacy ledgers stay durable and guarded (135.045125ms)
+✔ S4b external resume: listResumeTargets and scanAll only touch tasks with recorded events (157.434583ms)
+✔ S4b cancelWork: claims are revoked and the external stop request is recorded honestly (190.119208ms)
+✔ S4b external resume: a delivery arriving for a cancelled work never revives the authorization (66.432667ms)
+✖ E08 external resume: autoResumeAllowed=false keeps the delivery pending for auto; the manual single-shot verification dispatches exactly once and never flips the grant (66.10225ms)
+✖ E08 external resume: manual verification of an expired grant runs once (window skipped) while auto stays refused (64.1555ms)
+✖ E08 external resume: manual mode never bypasses busy, paused, configuration, reviewed, late or unpreserved gates (66.126459ms)
+✖ E08 external resume: a recorded stop request blocks both auto and manual resume with reason stopped (78.148292ms)
+✖ E08 external resume: a busy delivery schedules no retry timer and waits for the next explicit trigger (65.539042ms)
+✖ E08 external resume: restart over the same ledger — manual mode honors receipts, never re-runs or swaps requestId (153.011167ms)
+✖ E08 external resume: the identity carries the cloud coordinates plus the GitHub anchor; parse stays strict and legacy identities stay valid (72.177292ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 9
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2437.367167
+
+✖ failing tests:
+
+test at tests/external-resume.test.ts:435:1
+✖ E08 external resume: autoResumeAllowed=false keeps the delivery pending for auto; the manual single-shot verification dispatches exactly once and never flips the grant (66.10225ms)
+  AssertionError [ERR_ASSERTION]: the user-triggered single-shot verification must run even with autoResumeAllowed=false
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume.test.ts:449:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-resume.test.ts:467:1
+✖ E08 external resume: manual verification of an expired grant runs once (window skipped) while auto stays refused (64.1555ms)
+  AssertionError [ERR_ASSERTION]: the user-triggered single-shot verification skips only the auto-resume permission and the expired window
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume.test.ts:478:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-resume.test.ts:482:1
+✖ E08 external resume: manual mode never bypasses busy, paused, configuration, reviewed, late or unpreserved gates (66.126459ms)
+  AssertionError [ERR_ASSERTION]: manual mode must keep the busy gate
+  + actual - expected
+  
+    [
+  +   'auto_resume_disabled'
+  -   'busy'
+    ]
+  
+      at observeManual (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume.test.ts:486:12)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume.test.ts:495:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'auto_resume_disabled' ],
+    expected: [ 'busy' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-resume.test.ts:546:1
+✖ E08 external resume: a recorded stop request blocks both auto and manual resume with reason stopped (78.148292ms)
+  AssertionError [ERR_ASSERTION]: a not-withdrawn stop request keeps the delivery out of auto verification
+  + actual - expected
+  
+    [
+  +   'work_cancelled'
+  -   'stopped'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume.test.ts:558:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'work_cancelled' ],
+    expected: [ 'stopped' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-resume.test.ts:573:1
+✖ E08 external resume: a busy delivery schedules no retry timer and waits for the next explicit trigger (65.539042ms)
+  AssertionError [ERR_ASSERTION]: v0.5: a busy/paused delivery stays pending until the next explicit trigger — no idle-waiting timer
+  + actual - expected
+  
+  + [
+  +   {
+  +     delayMs: 30000
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume.test.ts:590:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { delayMs: 30000 } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-resume.test.ts:598:1
+✖ E08 external resume: restart over the same ledger — manual mode honors receipts, never re-runs or swaps requestId (153.011167ms)
+  AssertionError [ERR_ASSERTION]: the native ledger readback settles the reserved receipt without a replay
+  + actual - expected
+  
+  + 'reserved'
+  - 'settled'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume.test.ts:635:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'reserved',
+    expected: 'settled',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-resume.test.ts:638:1
+✖ E08 external resume: the identity carries the cloud coordinates plus the GitHub anchor; parse stays strict and legacy identities stay valid (72.177292ms)
+  AssertionError [ERR_ASSERTION]: the resume identity adds the cloud commit/seq and the GitHub anchor as additive fields
+  + actual - expected
+  
+    {
+  -   cloud: {
+  -     acceptedAt: '2023-11-14T22:13:20.000Z',
+  -     issueNumber: 11,
+  -     repository: 'owner/repo',
+  -     seq: 7,
+  -     stateCommit: 'abababababababababababababababababababab'
+  -   },
+      deliveryHash: '8c97102f8e91cdb3a6babf97eede1347babd69589a744ddc460f647dae8c0b83',
+      deliveryId: 'dl-eabb900c-e2f5-4ed4-961a-945abe21b1b4',
+      grantId: '33d210fb-dcb6-422f-9b00-af30218cf761',
+      grantVersion: 1,
+      revision: 1,
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume.test.ts:647:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { workId: '102e3a7e-c15c-497d-a059-cd6f329bda0b', revision: 1, deliveryId: 'dl-eabb900c-e2f5-4ed4-961a-945abe21b1b4', deliveryHash: '8c97102f8e91cdb3a6babf97eede1347babd69589a744ddc460f647dae8c0b83', grantId: '33d210fb-dcb6-422f-9b00-af30218cf761', grantVersion: 1 },
+    expected: { workId: '102e3a7e-c15c-497d-a059-cd6f329bda0b', revision: 1, deliveryId: 'dl-eabb900c-e2f5-4ed4-961a-945abe21b1b4', deliveryHash: '8c97102f8e91cdb3a6babf97eede1347babd69589a744ddc460f647dae8c0b83', grantId: '33d210fb-dcb6-422f-9b00-af30218cf761', grantVersion: 1, cloud: { stateCommit: 'abababababababababababababababababababab', seq: 7, acceptedAt: '2023-11-14T22:13:20.000Z', repository: 'owner/repo', issueNumber: 11 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

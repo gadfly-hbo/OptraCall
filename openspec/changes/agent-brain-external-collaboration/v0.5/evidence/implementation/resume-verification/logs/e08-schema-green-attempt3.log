@@ -1,0 +1,9 @@
+✔ E08 host (1): pull with autoResumeAllowed=false records the inbox fact with zero model runs; the manual single-shot verification reads the real body through the original tool, reviews accepted and never flips the grant (4821.564208ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5606.427

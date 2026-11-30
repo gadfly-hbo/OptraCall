@@ -1,0 +1,12 @@
+✔ E08 host (1): pull with autoResumeAllowed=false records the inbox fact with zero model runs; the manual single-shot verification reads the real body through the original tool, reviews accepted and never flips the grant (4610.081834ms)
+✔ E08 host (2): a paused task keeps the pulled delivery pending with zero model runs; resume-resume lifts the pause and the verification runs once (3623.210834ms)
+✔ E08 host (3): a busy task keeps the pulled delivery pending; nothing dispatches spontaneously once idle; the manual verification runs once (4598.044791ms)
+✔ E08 host (4): the original Agent supplements and rejects through the original tools; an expired grant never revives publishing; Case/goal/asset authorities stay untouched (2063.342208ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15664.499458

@@ -1,0 +1,83 @@
+✖ E08 host (1): pull with autoResumeAllowed=false records the inbox fact with zero model runs; the manual single-shot verification reads the real body in chunks, reviews accepted through the original tool and never flips the grant (312.17975ms)
+✖ E08 host (2): a paused task keeps the pulled delivery pending with zero model runs; resume-resume lifts the pause and the verification runs once (278.01ms)
+✖ E08 host (3): a busy task keeps the pulled delivery pending; nothing dispatches spontaneously once idle; the manual verification runs once (849.042334ms)
+✖ E08 host (4): the original Agent supplements and rejects through the original tools; an expired grant never revives publishing; Case/goal/asset authorities stay untouched (243.978083ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2809.045417
+
+✖ failing tests:
+
+test at tests/external-resume-v2.test.ts:370:1
+✖ E08 host (1): pull with autoResumeAllowed=false records the inbox fact with zero model runs; the manual single-shot verification reads the real body in chunks, reviews accepted through the original tool and never flips the grant (312.17975ms)
+  AssertionError [ERR_ASSERTION]: the pull records exactly one delivery-bound inbox event
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume-v2.test.ts:385:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-resume-v2.test.ts:491:1
+✖ E08 host (2): a paused task keeps the pulled delivery pending with zero model runs; resume-resume lifts the pause and the verification runs once (278.01ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume-v2.test.ts:503:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-resume-v2.test.ts:526:1
+✖ E08 host (3): a busy task keeps the pulled delivery pending; nothing dispatches spontaneously once idle; the manual verification runs once (849.042334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume-v2.test.ts:548:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-resume-v2.test.ts:575:1
+✖ E08 host (4): the original Agent supplements and rejects through the original tools; an expired grant never revives publishing; Case/goal/asset authorities stay untouched (243.978083ms)
+  AssertionError [ERR_ASSERTION]: manual verification dispatches the first pending delivery, got: {"pause":null,"resume":{"dispatched":0,"skipped":0,"pending":[{"deliveryId":"dl-550e8983","reason":"auto_resume_disabled"},{"deliveryId":"dl-57879fd9","reason":"auto_resume_disabled"}]}}
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume-v2.test.ts:594:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
