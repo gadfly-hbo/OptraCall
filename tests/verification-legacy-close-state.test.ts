@@ -37,10 +37,14 @@ function fixture(t: TestContext, records: VerificationRecord[]) {
 }
 const record = (projectId: string, taskId: string, verificationId: string, extra: Partial<VerificationRecord> = {}) => ({ projectId, taskId, verificationId, configuration: model, state: 'completed', ...extra }) as VerificationRecord;
 
-test('legacy transition waits for the original public close promise after its idle record is no longer busy', async t => {
+test('legacy transition waits for live idle resources and their original public close promise', async t => {
   const old = record('project-a', 'task-a', 'old');
   const f = fixture(t, [old]), ref = f.domain.ref(old);
   await f.domain.open(ref);
+  await f.domain.withSession(ref, async () => {});
+  assert.equal(f.domain.live(ref), true);
+  assert.equal(f.domain.busy(ref), false);
+  assert.equal((await f.state(old.projectId, old.taskId)).busy, true, 'the pre-close idle live resource is still legacy ownership');
   const closing = f.domain.close(ref); await f.runtimes[0].entered.promise;
   assert.equal(f.domain.busy(ref), false, 'idle close deliberately does not block this ref as an operation');
   assert.equal(f.domain.busyInScope({ projectId: old.projectId }, value => value.taskId === old.taskId), true, 'the public domain still owns the closing resource');

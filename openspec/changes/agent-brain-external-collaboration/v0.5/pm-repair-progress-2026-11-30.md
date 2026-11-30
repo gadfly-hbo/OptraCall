@@ -163,3 +163,9 @@ UI 非作者进一步核对原 DOM 后补充：桌面/1024 的原共同 chrome �
 修正仅将原 legacyState 的读取抽为同源小函数，并额外读取原公共 domain.busyInScope 的同 project/task、非 conclusion-review 的实际资源占用；原记录 preparing/running/authorRevision/unknown 和 startReview 准入 guard 保留。无新队列、重试POST、Runtime、SDK修改或业务判断。另任务/项目与新合同审查不被重分类为旧工作。
 
 永久回归使用原公共域及 synthetic close barrier，先以原算法重现两个准确RED，再确认关闭真正完成才 ready，并验证 owner/mode 过滤和零模型/命令。初版测试 callback 签名及 synthetic adapter 类型不完整是夹具错误，原 RED/green/typecheck 输出与修正说明保留，不当产品反例。修正后的 red-2 才是完整因果反例；最终五文件 69 项、65 PASS/4 既有平台 SKIP/0 FAIL，类型检查通过，原真实 CNR 首次 POST202、UNKNOWN/stop/new-mode 保全等回归均未改断言。新完整候选仍须独立复核及全量 Check，不能凭本组代替。
+
+### CNR 关闭开始前的存活资源窗口
+
+非作者在 1544fb1 使用实际新 helper 再测出一个残余阶段：旧 lease 已结束、record completed、runtime 仍 live 但 close 尚未开始时，busy(ref)/scoped busy 均 false，状态会先 ready，close 开始后又 waiting。该旧阶段 FAIL 保留，不能用69项绿色替代。补充读取原公共 domain.live(ref)，与同 owner 的 scoped closing 共同覆盖从存活、关闭中到真正关闭的全过程；其它任务/项目及新合同 mode 不被并入旧工作，原 unknown 和准入 guard 保留。
+
+永久回归扩充同一公开域测试，在 withSession 结束后、close 调用前先验证 live idle 仍占旧资格；1544 算法准确 RED，修后五文件仍69项、65 PASS/4原平台SKIP/0FAIL、类型检查通过。未增加公共 Interface、Runtime/队列、POST重放或官方SDK修改。独立复核和最后完整候选 Check 仍待完成。

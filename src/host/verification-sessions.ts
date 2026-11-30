@@ -29,7 +29,7 @@ export type VerificationReviewParent = {
 /** Technical legacy occupancy, read through the original Store and public domain. */
 export async function readVerificationLegacyState(
   store: Pick<VerificationStore, 'listForManagement'>,
-  domain: Pick<ReturnType<typeof createAgentSessionDomain<VerificationRecord>>, 'ref' | 'busy' | 'busyInScope'>,
+  domain: Pick<ReturnType<typeof createAgentSessionDomain<VerificationRecord>>, 'ref' | 'live' | 'busy' | 'busyInScope'>,
   projectId: string, taskId: string,
 ) {
   const records = (await store.listForManagement(projectId, taskId)).filter(record => record.mode !== 'conclusion-review');
@@ -38,7 +38,10 @@ export async function readVerificationLegacyState(
     // Use the public domain's complete occupancy for this legacy owner only;
     // current-contract reviews and unrelated Tasks must not become old work.
     busy: domain.busyInScope({ projectId }, owner => owner.taskId === taskId && owner.mode !== 'conclusion-review')
-      || records.some(record => domain.busy(domain.ref(record)) || ['preparing','ready','running'].includes(record.state) || record.authorRevision?.status === 'running'),
+      || records.some(record => {
+        const ref = domain.ref(record);
+        return domain.live(ref) || domain.busy(ref) || ['preparing','ready','running'].includes(record.state) || record.authorRevision?.status === 'running';
+      }),
     unknown: records.some(record => ['unknown','interrupted'].includes(record.state) || record.authorRevision?.status === 'unknown'),
   };
 }
