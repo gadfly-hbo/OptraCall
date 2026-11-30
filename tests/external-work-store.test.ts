@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm, stat, writeFile, link, unlink, rename, symlink } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -30,6 +30,46 @@ async function fixture(t: { after(fn: () => Promise<void>): void }) {
   await store.init();
   return { root, store };
 }
+
+test('normal ledger readers tolerate the original atomic rename while retaining complete snapshots', async t => {
+  const { store } = await fixture(t);
+  const failures: string[] = [];
+  let successfulReads = 0;
+  await Promise.all([
+    (async () => { for (let index = 0; index < 200; index++) await store.recordInternalChoice({ projectId: 'project-1', taskId: 'task-1' }); })(),
+    ...Array.from({ length: 12 }, () => (async () => {
+      for (let index = 0; index < 120; index++) {
+        try {
+          const choice = await store.getInternalChoice('project-1', 'task-1');
+          assert.ok(choice === null || choice === undefined || choice.projectId === 'project-1' && choice.taskId === 'task-1');
+          successfulReads++;
+        } catch (error) { failures.push(error instanceof ExternalWorkError ? error.code : String(error)); }
+      }
+    })()),
+  ]);
+  assert.deepEqual(failures, [], 'an unlinked old inode from the original atomic writer is not ledger corruption');
+  assert.equal(successfulReads, 1440);
+  assert.equal(await store.version(), 200);
+  assert.equal((await store.getInternalChoice('project-1', 'task-1'))!.projectId, 'project-1');
+});
+
+test('atomic-save read recovery still refuses hard links, symlinks and malformed ledger bytes', async t => {
+  const { root, store } = await fixture(t);
+  const original = await readFile(store.file), alias = path.join(root, 'hardlink-ledger');
+  await link(store.file, alias);
+  await assert.rejects(store.listWorks(), expectCode('external_store_corrupt'));
+  assert.deepEqual(await readFile(alias), original);
+  await unlink(alias);
+  assert.deepEqual(await store.listWorks(), []);
+  const saved = path.join(root, 'original-ledger');
+  await rename(store.file, saved); await symlink(saved, store.file);
+  await assert.rejects(store.listWorks(), expectCode('external_store_corrupt'));
+  await unlink(store.file); await rename(saved, store.file);
+  await writeFile(store.file, '{not-json');
+  await assert.rejects(store.listWorks(), expectCode('external_store_corrupt'));
+  await writeFile(store.file, original);
+  assert.deepEqual(await store.listWorks(), []);
+});
 
 function grantFixture(overrides: Partial<WorkGrant> = {}): WorkGrant {
   return {

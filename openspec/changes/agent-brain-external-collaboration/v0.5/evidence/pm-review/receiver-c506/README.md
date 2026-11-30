@@ -1,0 +1,1 @@
+c506只读专项：NR23修复正常原生链通过；新增RW01正常原子写期间公开读取误报损坏，当前范围FAIL。所有GitHub平台事实/账号及Provider为合成，真实安装NOT_RUN。完整工具/native/Provider messages不入包。原始FAIL及首次503保留私有原始根。复现：对应候选置于worktree并只读使用其标准依赖（Node25.9.0），node normal-host-chain.ts；node store-read-race.ts。后者不调用模型或真实网络，只用原Store写入与normalrunHost公共GET。

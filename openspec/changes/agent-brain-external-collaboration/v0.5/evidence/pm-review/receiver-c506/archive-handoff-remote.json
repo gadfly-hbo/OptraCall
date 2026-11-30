@@ -1,0 +1,42 @@
+{
+  "remoteEvidenceCommit": "9e094909c6eb52a86c98f735ed7eb8554b3601f4",
+  "branch": "codex/issue-155-v05-pm-fix",
+  "method": "public GitHub connector GET of exact fixed blob URLs; no account/config/Issue writes",
+  "necessaryRemoteFiles": [
+    {
+      "file": "manifest.json",
+      "remoteSha256": "c14c6d7c532d707779679a74fa712000eca7cfe349bd11f61048f708e9568fb7",
+      "localSha256": "c14c6d7c532d707779679a74fa712000eca7cfe349bd11f61048f708e9568fb7",
+      "sameBytes": true,
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/9e094909c6eb52a86c98f735ed7eb8554b3601f4/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver/manifest.json",
+      "bytes": 18831
+    },
+    {
+      "file": "checkpoint-1098159/report.json",
+      "remoteSha256": "21e3a19dcaba2e95e69203a5aba5b4cae3f39bc5b21681f1ca9c57db23ebb2fa",
+      "localSha256": "21e3a19dcaba2e95e69203a5aba5b4cae3f39bc5b21681f1ca9c57db23ebb2fa",
+      "sameBytes": true,
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/9e094909c6eb52a86c98f735ed7eb8554b3601f4/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver/checkpoint-1098159/report.json",
+      "bytes": 7434
+    },
+    {
+      "file": "followup-32aefd/typedfacts.json",
+      "remoteSha256": "289b417915d9280606bd76787932e70df5b46f9af12a286483170606c1391ebb",
+      "localSha256": "289b417915d9280606bd76787932e70df5b46f9af12a286483170606c1391ebb",
+      "sameBytes": true,
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/9e094909c6eb52a86c98f735ed7eb8554b3601f4/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver/followup-32aefd/typedfacts.json",
+      "bytes": 10122
+    },
+    {
+      "file": "platform-signature/public-examples.json",
+      "remoteSha256": "bd6720289f6ccf3fc0ac6d6cda3a6b3ab89c0ac08bbedc06004500b11c79ec73",
+      "localSha256": "bd6720289f6ccf3fc0ac6d6cda3a6b3ab89c0ac08bbedc06004500b11c79ec73",
+      "sameBytes": true,
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/9e094909c6eb52a86c98f735ed7eb8554b3601f4/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver/platform-signature/public-examples.json",
+      "bytes": 3919
+    }
+  ],
+  "localGitObjectWholeArchive": "identity-and-archive-local.json verifies all116 files under product checkpoint c506",
+  "accessConclusion": "manifest/109report/32typedfacts/publicApp signature facts actually accessible remotely and byte-identical; originalFAIL preserved",
+  "checkedAt": "2026-11-30T09:19:08.947865+00:00"
+}

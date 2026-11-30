@@ -1,0 +1,70 @@
+{
+  "reviewer": "/root/v05_3459_runtime_review",
+  "productCandidate": "c506f9fe1dab3b521c86e78ebd2e5fb181dc8d0c",
+  "archiveCandidate": "9e094909c6eb52a86c98f735ed7eb8554b3601f4",
+  "previousRuntimeCandidate": "9404b2ecf96c1941f0ba3c019ce0765881911701",
+  "result": "PASS_IN_INCREMENTAL_REVIEW_SCOPE",
+  "originalFailuresPreserved": true,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2482,
+      "sha256": "e1b44f42727c59efb06540757a50f4bcc6d3e850df9297abc0a582c3fe516b6f"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 5907,
+      "sha256": "344903b29a85f67067630a3e40b46347228c9043fff9a33a2e7bbf7c6996c468"
+    },
+    {
+      "path": "boundary-ast-facts.json",
+      "bytes": 118,
+      "sha256": "b5b6c92d73761563f81c071b75452ac38deb87f7ff8fd11b77c90ea7d25ca131"
+    },
+    {
+      "path": "delta-tests.stdout.txt",
+      "bytes": 3406,
+      "sha256": "8768ddeb78194c982c5fcc972a33726b4be998c4203af3bbe7cc6f03b7f33d9c"
+    },
+    {
+      "path": "gate-facts.json",
+      "bytes": 1753,
+      "sha256": "ae4046e2647c4cd62d351d623a9bd1e1667ac74b9664745d3cdb64debfe17d04"
+    },
+    {
+      "path": "gate-probe.ts",
+      "bytes": 5888,
+      "sha256": "72cec1fb35b2a0509266cbb8db3f062d1ef8650dd173e5943bfc67e5f3dc0502"
+    },
+    {
+      "path": "matrix.json",
+      "bytes": 5727,
+      "sha256": "03a26fd40927fcbb9cf0b9510f4e7ff718ef72465d17d755f33916c2ea6b6eec"
+    },
+    {
+      "path": "original-3459-readback.json",
+      "bytes": 7298,
+      "sha256": "a3dcab205eeafede4e6a26222367d088d97f34e40537ac4bf73d59a93052d8eb"
+    },
+    {
+      "path": "readback-9e0949.json",
+      "bytes": 24160,
+      "sha256": "49e310bae20ac5f10de1b1e655e834be38d580d6b31b87c7e739d0aa49f4f49e"
+    },
+    {
+      "path": "readback.json",
+      "bytes": 24423,
+      "sha256": "7e8f6f9cea5e8c1787cf447d59238473bc9c3772a3a6b711fbfa21a67249db57"
+    },
+    {
+      "path": "source-equivalence.json",
+      "bytes": 1793,
+      "sha256": "ea17601664413197ae31ee09b222e1ae3ae41bd3dc3014340b63e2ab3703fe36"
+    },
+    {
+      "path": "verify-archive.py",
+      "bytes": 1465,
+      "sha256": "06ce71b3954cdc3511b89787cdcbdea4794cad608cbdff15961bd72ab0243e33"
+    }
+  ]
+}

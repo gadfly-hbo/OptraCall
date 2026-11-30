@@ -1,0 +1,27 @@
+{
+  "candidate": "c506f9fe1dab3b521c86e78ebd2e5fb181dc8d0c",
+  "previousGuardCheckpoint": "5ec41a1094b93426a1116891b9299d42737703e1",
+  "archivedEvidence": {
+    "gitObjectRead": true,
+    "manifestSameOriginal": true,
+    "files": 116,
+    "bytes": 1569650,
+    "mismatches": [],
+    "manifestSha256": "c14c6d7c532d707779679a74fa712000eca7cfe349bd11f61048f708e9568fb7"
+  },
+  "frozen": {
+    "spec.md": {
+      "sameBytes": true,
+      "sha256": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c"
+    },
+    "tasks.md": {
+      "sameBytes": true,
+      "sha256": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703"
+    },
+    "ui-demo.html": {
+      "sameBytes": true,
+      "sha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    }
+  },
+  "cloudChangesAfter5ec": []
+}

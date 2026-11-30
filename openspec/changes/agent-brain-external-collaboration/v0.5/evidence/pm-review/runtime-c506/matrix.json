@@ -1,0 +1,170 @@
+[
+  {
+    "item": "prior-runtime-chain",
+    "expected": "unchanged normal runHost/original Store+Skill/standard MCP/Pi/original report",
+    "evidence": "source-equivalence.json + prior REPORT-9404.md/matrix-9404",
+    "result": "APPLIES_IN_PRIOR_LIMITS",
+    "limits": "Not rerun entire long chain at c506"
+  },
+  {
+    "item": "R1-R3/N1-N2",
+    "expected": "original disclosure/hash/metadata/Skill fixes stay intact",
+    "evidence": "source-equivalence.json + prior 9404 actual probes",
+    "result": "APPLIES_IN_PRIOR_LIMITS",
+    "limits": "Original 3459 and1098159 FAIL kept"
+  },
+  {
+    "item": "verified terminal",
+    "expected": "4 same-revision verified phases permit internal intent/new separately authorized grant after quota",
+    "evidence": "gate-facts.json",
+    "result": "PASS",
+    "limits": "Isolated dispatch/store, no actual cloud"
+  },
+  {
+    "item": "proof/version",
+    "expected": "unproven/wrong revision/nonterminal do not free work",
+    "evidence": "gate-facts.json",
+    "result": "PASS",
+    "limits": ""
+  },
+  {
+    "item": "UNKNOWN/quota",
+    "expected": "unknown remains occupied after25h and real history remains",
+    "evidence": "gate-facts.json",
+    "result": "PASS",
+    "limits": ""
+  },
+  {
+    "item": "business/local-vs-cloud",
+    "expected": "local accepted review does not manufacture cloud settlement",
+    "evidence": "gate-facts.json",
+    "result": "PASS",
+    "limits": "Normal original chat/native flow unchanged"
+  },
+  {
+    "item": "connector typed404/403",
+    "expected": "actual Host connector 404 checks rulesets;403 cannot bypass",
+    "evidence": "delta-tests.stdout.txt",
+    "result": "PASS",
+    "limits": "Loopback synthetic provider, no real GitHub"
+  },
+  {
+    "item": "27 affected regressions",
+    "expected": "2files27PASS0skip exit0",
+    "evidence": "delta-tests.stdout.txt",
+    "result": "PASS",
+    "limits": "Not author-summary inherited"
+  },
+  {
+    "item": "AST/no SDK override",
+    "expected": "zero AST violations, package+SDK adaptation paths unchanged",
+    "evidence": "boundary-ast-facts.json + source-equivalence.json",
+    "result": "PASS_IN_SCOPE",
+    "limits": "Full pinned physical checker remains prior symlink limitation, PM owns actual install"
+  },
+  {
+    "item": "4 principles",
+    "expected": "environment boundary;Agent judgment;original Pi;ordinary reads no added confirmation",
+    "evidence": "REPORT.md + actual source delta/gate",
+    "result": "PASS_IN_DELTA_SCOPE",
+    "limits": "UI visual/actions separately verified"
+  },
+  {
+    "item": "IN01",
+    "expected": "inputs/rules/owner+profile contract read and unchanged",
+    "evidence": "source-equivalence.json",
+    "result": "PASS_IN_DELTA_SCOPE",
+    "limits": ""
+  },
+  {
+    "item": "IN02",
+    "expected": "original Host injection and owner-bound Ref unchanged",
+    "evidence": "source-equivalence.json",
+    "result": "PASS_IN_DELTA_SCOPE",
+    "limits": ""
+  },
+  {
+    "item": "IN03",
+    "expected": "same public lifecycle,no second Runtime",
+    "evidence": "source-equivalence.json + AST",
+    "result": "PASS_IN_DELTA_SCOPE",
+    "limits": ""
+  },
+  {
+    "item": "IN04",
+    "expected": "business judgment remains Agent/original adapter",
+    "evidence": "gate-facts.json + source delta",
+    "result": "PASS_IN_DELTA_SCOPE",
+    "limits": ""
+  },
+  {
+    "item": "IN05",
+    "expected": "typed404 retains evidence truth;403 no authority bypass",
+    "evidence": "delta-tests.stdout.txt",
+    "result": "PASS_IN_DELTA_SCOPE",
+    "limits": ""
+  },
+  {
+    "item": "IN06",
+    "expected": "no new interface/import exception/consumer contract",
+    "evidence": "source-equivalence.json",
+    "result": "PASS_IN_DELTA_SCOPE",
+    "limits": ""
+  },
+  {
+    "item": "IN07",
+    "expected": "affected gate+connector positive/negative tested;unchanged prior consumers retain earlier scope",
+    "evidence": "gate-facts.json + delta-tests.stdout.txt + prior9404matrix",
+    "result": "PASS_IN_DELTA_SCOPE",
+    "limits": "All consumers not rerun this increment"
+  },
+  {
+    "item": "catalog filter",
+    "expected": "same kinds supplied before pagination first/next;no auth/MCP change",
+    "evidence": "source-equivalence.json + source delta",
+    "result": "STATIC_PASS",
+    "limits": "Browser UI NOT_RUN by this reviewer"
+  },
+  {
+    "item": "archive c506",
+    "expected": "actual Git objects incomplete35/37",
+    "evidence": "readback.json",
+    "result": "FAIL_PRESERVED",
+    "limits": "2 ignored AST logs missing;subsequently fixed"
+  },
+  {
+    "item": "archive9e0949",
+    "expected": "37/37 Git blobs bytes/hash exactly match manifest and original public export",
+    "evidence": "readback-9e0949.json",
+    "result": "PASS",
+    "limits": "Manifest d349b3..."
+  },
+  {
+    "item": "original3459 archive",
+    "expected": "13 necessary synthetic blobs/index/original exact;originalFAIL read",
+    "evidence": "original-3459-readback.json",
+    "result": "PASS_PRESERVATION",
+    "limits": "Not all original private manifest paths exported"
+  },
+  {
+    "item": "cross-platform/real graph",
+    "expected": "macOS sandbox/2 graphHost fixtures/device",
+    "evidence": "prior9404REPORT.md",
+    "result": "NOT_RUN",
+    "limits": "No authorized fixture/device"
+  },
+  {
+    "item": "real cloud/model/business",
+    "expected": "true accounts,model,business,outbound cloud",
+    "evidence": "REPORT.md",
+    "result": "NOT_RUN",
+    "limits": "Synthetic only"
+  },
+  {
+    "item": "UI/CI/wholecheck/deployment/user",
+    "expected": "browser visual/actions,CI/fullcheck,deployment,userproductacceptance",
+    "evidence": "REPORT.md",
+    "result": "OUT_OF_THIS_REVIEW_SCOPE",
+    "limits": "Separate actual executor owns evidence"
+  }
+]

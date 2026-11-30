@@ -781,18 +781,26 @@ export class ExternalWorkStore {
   }
   async #load(allowMissing = false): Promise<StoredExternalState> {
     for (const directory of [this.dataRoot, this.root]) { const entry = await lstat(directory); if (!entry.isDirectory() || entry.isSymbolicLink()) throw new ExternalWorkError('external_store_unsafe', 503); }
-    let handle;
-    try {
-      handle = await open(this.file, constants.O_RDONLY | constants.O_NOFOLLOW);
-      const entry = await handle.stat();
-      if (!entry.isFile() || entry.nlink !== 1 || entry.size > MAX_FILE_BYTES) throw new Error();
-      const bytes = await handle.readFile();
-      if (bytes.byteLength > MAX_FILE_BYTES) throw new Error();
-      return parseState(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)));
-    } catch (error) {
-      if (allowMissing && (error as NodeJS.ErrnoException).code === 'ENOENT') return emptyState();
-      throw error instanceof ExternalWorkError ? error : new ExternalWorkError('external_store_corrupt', 503);
-    } finally { await handle?.close(); }
+    for (let attempt = 0; attempt < 8; attempt++) {
+      let handle;
+      try {
+        handle = await open(this.file, constants.O_RDONLY | constants.O_NOFOLLOW);
+        const entry = await handle.stat();
+        // The original writer atomically renames a complete replacement. If
+        // that happens after open, the old handle has no links. Reopen the
+        // current file within this one read; never accept a hard link, relax
+        // path checks, or reinterpret malformed bytes as a retryable race.
+        if (entry.isFile() && entry.nlink === 0) continue;
+        if (!entry.isFile() || entry.nlink !== 1 || entry.size > MAX_FILE_BYTES) throw new Error();
+        const bytes = await handle.readFile();
+        if (bytes.byteLength > MAX_FILE_BYTES) throw new Error();
+        return parseState(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)));
+      } catch (error) {
+        if (allowMissing && (error as NodeJS.ErrnoException).code === 'ENOENT') return emptyState();
+        throw error instanceof ExternalWorkError ? error : new ExternalWorkError('external_store_corrupt', 503);
+      } finally { await handle?.close(); }
+    }
+    throw new ExternalWorkError('external_store_busy', 409);
   }
   async #save(state: StoredExternalState): Promise<void> {
     const bytes = Buffer.from(JSON.stringify(state) + '\n');

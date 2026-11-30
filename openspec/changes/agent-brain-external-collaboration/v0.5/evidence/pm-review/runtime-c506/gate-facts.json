@@ -1,0 +1,67 @@
+{
+  "candidate": "c506f9fe1dab3b521c86e78ebd2e5fb181dc8d0c",
+  "providerNetworkCalls": 0,
+  "realMaterials": false,
+  "allAssertionsPassed": true,
+  "facts": [
+    {
+      "phase": "accepted",
+      "internal": "ok",
+      "sameWindow": "external_policy_rate_limited",
+      "afterWindow": "new distinct grant",
+      "historyRetained": true
+    },
+    {
+      "phase": "rejected",
+      "internal": "ok",
+      "sameWindow": "external_policy_rate_limited",
+      "afterWindow": "new distinct grant",
+      "historyRetained": true
+    },
+    {
+      "phase": "expired",
+      "internal": "ok",
+      "sameWindow": "external_policy_rate_limited",
+      "afterWindow": "new distinct grant",
+      "historyRetained": true
+    },
+    {
+      "phase": "cancelled",
+      "internal": "ok",
+      "sameWindow": "external_policy_rate_limited",
+      "afterWindow": "new distinct grant",
+      "historyRetained": true
+    },
+    {
+      "phase": "rejected",
+      "proof": "unproven",
+      "revision": 1,
+      "internal": "external_work_active",
+      "next": "external_work_active"
+    },
+    {
+      "phase": "rejected",
+      "proof": "verified",
+      "revision": 2,
+      "internal": "external_work_active",
+      "next": "external_work_active"
+    },
+    {
+      "phase": "delivered",
+      "proof": "verified",
+      "revision": 1,
+      "internal": "external_work_active",
+      "next": "external_work_active"
+    },
+    {
+      "probe": "verified terminal retains UNKNOWN after window",
+      "next": "external_work_pending_verification",
+      "historyRetained": true
+    },
+    {
+      "probe": "local business acceptance has no cloud settlement authority",
+      "internal": "external_work_active",
+      "next": "external_work_active"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "candidate": "c506f9fe1dab3b521c86e78ebd2e5fb181dc8d0c",
+  "artifacts": {
+    "README.md": {
+      "bytes": 527,
+      "sha256": "709d84af5dfe1bb8453746e0ffd56b2d0fa19e67d735369a748186f7cb62edb7"
+    },
+    "archive-handoff-remote.json": {
+      "bytes": 2572,
+      "sha256": "89d026184be44c442f6a6476287fd57c935ddfbff59ed78077f535a520db2570"
+    },
+    "fixture.ts": {
+      "bytes": 18350,
+      "sha256": "42a625b592db55cc55a5fd0e67fae1cb99625d623f157750fccb75346478b572"
+    },
+    "identity-and-archive-local.json": {
+      "bytes": 826,
+      "sha256": "e36d60d2081b241a7a440e1f4b6600f94a75c69f9984dfa9dc68902be4de7465"
+    },
+    "matrix.csv": {
+      "bytes": 5727,
+      "sha256": "562b48c35aab1f15507418b6a808cfbff34aa76effcc5b4d103a9b2f31022843"
+    },
+    "matrix.json": {
+      "bytes": 7410,
+      "sha256": "63efd01b0d7e560e18aabd7fb967774579e8c2f8bc4cb5e1cf2bc7979ba6818e"
+    },
+    "normal-host-chain.ts": {
+      "bytes": 19827,
+      "sha256": "46bae602bf74b828708de953105551959ad11905b86b2fcef530b63473b320d4"
+    },
+    "raw/normal-host-personal.jsonl": {
+      "bytes": 65080,
+      "sha256": "0e75d1550d2f5c2001c01b27d35969a1c7b4289100a056a501a3074f8c6fd7b8"
+    },
+    "raw/store-read-race.jsonl": {
+      "bytes": 38225,
+      "sha256": "251fd9003c678e444351aaa97b2484fa2da093e2b31fe52bfc243ae20f8a6789"
+    },
+    "raw/store-read-race.stderr": {
+      "bytes": 319,
+      "sha256": "e23abd9f9e04386ade69886ed733f49a624c71c3498cd468aeee09fe2aba2b61"
+    },
+    "raw/targeted.tap": {
+      "bytes": 9159,
+      "sha256": "9ee7e043002674474910017eade65eadc9153f56de247d0747362c0ad2844dc2"
+    },
+    "report.json": {
+      "bytes": 4049,
+      "sha256": "f52c2e121a0a691215466c1a5d25f08e7d233078e7042e95d6dc30817d6572ac"
+    },
+    "runhost-entry.ts": {
+      "bytes": 816,
+      "sha256": "52ef60771a1ac98b43af62781278a786cee9b0452baa975d7f2b6227d23e97ff"
+    },
+    "store-read-race-observations.json": {
+      "bytes": 57767,
+      "sha256": "b6639c27932eb057028939b2ae47dd7004dfd420ded4b211b6ed3c38ec4f8623"
+    },
+    "store-read-race.ts": {
+      "bytes": 3901,
+      "sha256": "6e4e7cfe3da1f08534437997dbb33c54e67bed197a023686871f1dcc859b4c3c"
+    },
+    "typedfacts.json": {
+      "bytes": 14003,
+      "sha256": "aa143a9a571023caba592f654a735bd8a3330a54c001a833ac5d83a879585d54"
+    }
+  }
+}

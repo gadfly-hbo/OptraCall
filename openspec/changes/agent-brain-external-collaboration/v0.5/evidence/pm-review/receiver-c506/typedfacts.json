@@ -1,0 +1,388 @@
+{
+  "candidate": "c506f9fe1dab3b521c86e78ebd2e5fb181dc8d0c",
+  "facts": [
+    {
+      "name": "normal-main-autodiscovery-publish",
+      "ready": {
+        "ready": true,
+        "checks": {
+          "config": "pass",
+          "workflowFile": "pass",
+          "stateRef": "pass",
+          "protection": "pass",
+          "runRelationship": "pass"
+        },
+        "configured": true,
+        "repositoryId": "synthetic/receiver-review",
+        "checkedAt": "2026-11-30T09:19:52.280Z"
+      },
+      "workId": "fb1cd3bc-672a-45ab-882c-9de8f141a19e",
+      "issueNumber": 101,
+      "defaultPrivateConfiguration": true,
+      "noReadyConfigInjection": true,
+      "createMethod": "create",
+      "realPlatformInstallation": "NOT_RUN"
+    },
+    {
+      "name": "delivery-preserved-and-native-supplement",
+      "snapshot": {
+        "workId": "fb1cd3bc-672a-45ab-882c-9de8f141a19e",
+        "roundId": "eb90536e-337f-41cc-8f8e-3b2c9a8d3698",
+        "startedAt": "2026-11-30T09:20:05.744Z",
+        "finishedAt": "2026-11-30T09:20:06.651Z",
+        "pulledAt": "2026-11-30T09:20:06.651Z",
+        "cloudStateCommit": "05d629dff5e7356af3a35021a0ba7fb056fcdd99",
+        "cloudTipCommit": "05d629dff5e7356af3a35021a0ba7fb056fcdd99",
+        "trustDomain": "9b2c3dce82c9dfee1b09965bca1f0f6b3d7353dff8a16d539b095ffadd92ca7a",
+        "cloudSeq": 4,
+        "cloudAcceptedAt": "2026-11-30T09:20:03.739Z",
+        "phase": "delivered",
+        "revision": 1,
+        "claim": null,
+        "proofStatus": "verified",
+        "deliveries": [
+          {
+            "deliveryId": "delivery-round1",
+            "stateCommit": "05d629dff5e7356af3a35021a0ba7fb056fcdd99",
+            "seq": 4,
+            "acceptedAt": "2026-11-30T09:20:03.739Z",
+            "commentCreatedAt": "2026-11-30T09:20:00.962Z",
+            "late": false,
+            "files": [
+              {
+                "logicalPath": "result.txt",
+                "commit": "33d030bdd56aa81d588f0032d1cdf910a309fe6c",
+                "sha256": "14cad5cb41a90de207a51850838d1d60709db346c08fcfa30f78b8949bea225b",
+                "bytes": 33
+              }
+            ]
+          }
+        ],
+        "controlReceipts": [],
+        "counts": {
+          "requests": 34,
+          "comments": 8,
+          "events": 4,
+          "saved": 4,
+          "duplicates": 0
+        }
+      },
+      "preserve": {
+        "processed": [
+          {
+            "deliveryId": "delivery-round1",
+            "preservation": "preserved",
+            "files": 1,
+            "bytes": 33
+          }
+        ]
+      },
+      "nativeContentRead": {
+        "bodyChunks": [
+          {
+            "offset": 0,
+            "next": 8000,
+            "chars": 8000
+          },
+          {
+            "offset": 8000,
+            "next": 16000,
+            "chars": 8000
+          },
+          {
+            "offset": 16000,
+            "next": null,
+            "chars": 6045
+          }
+        ],
+        "reassembledBodyHash": "54a7fabacf80caa3231dab3ac56230df41af6025e80effddfe6e842cbc420bf1",
+        "bodyHashMatches": true,
+        "fileText": "SYNTHETIC_FIXED_FILE_UNIQUE_7c45\n",
+        "fileSha256": "14cad5cb41a90de207a51850838d1d60709db346c08fcfa30f78b8949bea225b",
+        "reviewReceipt": {
+          "reviewId": "8d83925a-8727-49a0-bc72-a28d65daff5e",
+          "decision": "needs-supplement",
+          "workId": "fb1cd3bc-672a-45ab-882c-9de8f141a19e",
+          "deliveryId": "delivery-round1",
+          "publication": {
+            "status": "succeeded",
+            "operationId": "745ae630-8823-4660-b8db-98ba268dc7bc"
+          },
+          "cloudConfirmation": "pending-manual-pull",
+          "promotion": {
+            "promoted": false,
+            "revision": 1,
+            "append": "published:succeeded"
+          }
+        }
+      },
+      "modelRequestsDuringPull": 0,
+      "pendingRevision": 1,
+      "promotedRevision": 2
+    },
+    {
+      "name": "native-rejected-cloud-confirmed",
+      "cloudPhase": "rejected",
+      "cloudClaim": null,
+      "localStatus": "authorized",
+      "verifiedSnapshot": {
+        "workId": "fb1cd3bc-672a-45ab-882c-9de8f141a19e",
+        "roundId": "77641242-e747-446d-9ecf-3e7f9e284522",
+        "startedAt": "2026-11-30T09:20:41.527Z",
+        "finishedAt": "2026-11-30T09:20:42.768Z",
+        "pulledAt": "2026-11-30T09:20:42.768Z",
+        "cloudStateCommit": "4b1320acaa604733ce5dbbfe1e50b5334a0d56b9",
+        "cloudSeq": 8,
+        "cloudAcceptedAt": "2026-11-30T09:20:33.541Z",
+        "phase": "rejected",
+        "revision": 2,
+        "claim": null,
+        "proofStatus": "verified",
+        "deliveries": [
+          {
+            "deliveryId": "delivery-round1",
+            "stateCommit": "05d629dff5e7356af3a35021a0ba7fb056fcdd99",
+            "seq": 4,
+            "acceptedAt": "2026-11-30T09:20:03.739Z",
+            "commentCreatedAt": "2026-11-30T09:20:00.962Z",
+            "late": false,
+            "files": [
+              {
+                "logicalPath": "result.txt",
+                "commit": "33d030bdd56aa81d588f0032d1cdf910a309fe6c",
+                "sha256": "14cad5cb41a90de207a51850838d1d60709db346c08fcfa30f78b8949bea225b",
+                "bytes": 33
+              }
+            ]
+          },
+          {
+            "deliveryId": "delivery-round2",
+            "stateCommit": "e7d8de033f1da24019b6f27f40e1be9d335783ce",
+            "seq": 7,
+            "acceptedAt": "2026-11-30T09:20:20.223Z",
+            "commentCreatedAt": "2026-11-30T09:20:15.751Z",
+            "late": false,
+            "files": [
+              {
+                "logicalPath": "result.txt",
+                "commit": "33d030bdd56aa81d588f0032d1cdf910a309fe6c",
+                "sha256": "14cad5cb41a90de207a51850838d1d60709db346c08fcfa30f78b8949bea225b",
+                "bytes": 33
+              }
+            ]
+          }
+        ],
+        "counts": {
+          "requests": 79,
+          "comments": 16,
+          "events": 8,
+          "saved": 1,
+          "duplicates": 7
+        },
+        "cloudTipCommit": "4b1320acaa604733ce5dbbfe1e50b5334a0d56b9",
+        "trustDomain": "9b2c3dce82c9dfee1b09965bca1f0f6b3d7353dff8a16d539b095ffadd92ca7a",
+        "controlReceipts": [
+          {
+            "requestId": "pm-fc7628831aeadefdcf8044bd0811d27639bf91775a0e8675b04dbf1f146d0742",
+            "requestHash": "baadafacd28a78928ee561f0bafb32bd5b91d971af5ea935cbeb0f99a9f794e5",
+            "principal": "100",
+            "outcome": "accepted",
+            "revision": 2
+          },
+          {
+            "requestId": "pm-1db7381baeb5bc2f1af89277bb1f271490fad459bddbb01cf966b9749f196724",
+            "requestHash": "c77eaa947acd76a1ba22aa648cde5f7cec8e32952f443f217fe03d4f155ee82f",
+            "principal": "100",
+            "outcome": "accepted",
+            "revision": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "confirmed-rejected-choose-internal-and-quota",
+      "actual": {
+        "choice": {
+          "projectId": "09b77a55-3280-4459-bcd6-3d6b39f8887e",
+          "taskId": "3263c5e7-871a-4510-a37c-208e20c272f9",
+          "mode": "internal",
+          "decidedAt": "2026-11-30T09:20:43.303Z"
+        }
+      },
+      "historyPreserved": true,
+      "noExternalWritesByChoice": true,
+      "withinWindow": {
+        "code": "external_policy_rate_limited",
+        "message": "当前窗口内外派次数已达上限；请先核对原工作。"
+      },
+      "cloud": "rejected"
+    },
+    {
+      "name": "normal-cancel-pending-then-confirmed",
+      "before": {
+        "workId": "8e5a0a8b-fe3e-438e-90dd-b82f289d6fb1",
+        "roundId": "a4107f81-e45e-4e93-affd-13cecd2f5505",
+        "startedAt": "2026-11-30T09:20:57.507Z",
+        "finishedAt": "2026-11-30T09:20:58.603Z",
+        "pulledAt": "2026-11-30T09:20:58.603Z",
+        "cloudStateCommit": "4bfbf77bf209bb7d8ef83d5d648e9530cfb432ba",
+        "cloudSeq": 1,
+        "cloudAcceptedAt": "2026-11-30T09:20:53.566Z",
+        "phase": "claimed",
+        "revision": 1,
+        "claim": {
+          "claimId": "claim-8e5a0a8b-fe3e-438e-90dd-b82f289d6fb1-r1-e1",
+          "principal": "100",
+          "epoch": 1,
+          "leaseDeadline": "2026-11-30T09:50:53.566Z",
+          "status": "active"
+        },
+        "proofStatus": "verified",
+        "deliveries": [],
+        "counts": {
+          "requests": 23,
+          "comments": 2,
+          "events": 1,
+          "saved": 1,
+          "duplicates": 0
+        },
+        "cloudTipCommit": "4bfbf77bf209bb7d8ef83d5d648e9530cfb432ba",
+        "trustDomain": "9b2c3dce82c9dfee1b09965bca1f0f6b3d7353dff8a16d539b095ffadd92ca7a",
+        "controlReceipts": []
+      },
+      "after": {
+        "workId": "8e5a0a8b-fe3e-438e-90dd-b82f289d6fb1",
+        "roundId": "b9544a51-2726-48b1-89ea-553a40fb3f39",
+        "startedAt": "2026-11-30T09:21:04.627Z",
+        "finishedAt": "2026-11-30T09:21:05.808Z",
+        "pulledAt": "2026-11-30T09:21:05.808Z",
+        "cloudStateCommit": "0f61f5226b8bec8848cd3743a05e6ea155ef2be1",
+        "cloudSeq": 2,
+        "cloudAcceptedAt": "2026-11-30T09:21:00.022Z",
+        "phase": "cancelled",
+        "revision": 1,
+        "claim": null,
+        "proofStatus": "verified",
+        "deliveries": [],
+        "counts": {
+          "requests": 24,
+          "comments": 4,
+          "events": 2,
+          "saved": 1,
+          "duplicates": 1
+        },
+        "cloudTipCommit": "0f61f5226b8bec8848cd3743a05e6ea155ef2be1",
+        "trustDomain": "9b2c3dce82c9dfee1b09965bca1f0f6b3d7353dff8a16d539b095ffadd92ca7a",
+        "controlReceipts": [
+          {
+            "requestId": "pm-f0cb48fa87409eadea8f7cddaf808ea0efa38cae6806a9fec7745fd258cd99df",
+            "requestHash": "265c67c033fc60cab45cfdb3ac705ad87b416c8cf490ad4d769cc1a8148de83a",
+            "principal": "100",
+            "outcome": "accepted",
+            "revision": 1
+          }
+        ]
+      },
+      "localStatusAfter": "cancelled"
+    },
+    {
+      "name": "actual-ledger-window-and-negative-guards",
+      "cases": [
+        {
+          "variant": "window-expired",
+          "outcome": {
+            "created": true,
+            "newWorkId": "e7a6bf19-6e44-4bc0-83c8-5abdc4bd7215",
+            "previousWorkRetained": true,
+            "newGrantId": "98b3c80a-431b-436f-82e3-e5a489041ab6",
+            "previousGrantRetained": true
+          },
+          "expected": "created",
+          "priorCreated": "2026-11-30T09:19:55.187Z",
+          "future": "2026-12-01T10:19:55.187Z",
+          "source": "actual Host verified rejected ledger plus stated isolated negative mutation"
+        },
+        {
+          "variant": "unproven",
+          "outcome": {
+            "created": false,
+            "code": "external_work_active",
+            "status": 409
+          },
+          "expected": "external_work_active",
+          "priorCreated": "2026-11-30T09:19:55.187Z",
+          "future": "2026-12-01T10:19:55.187Z",
+          "source": "actual Host verified rejected ledger plus stated isolated negative mutation"
+        },
+        {
+          "variant": "wrong-revision",
+          "outcome": {
+            "created": false,
+            "code": "external_work_active",
+            "status": 409
+          },
+          "expected": "external_work_active",
+          "priorCreated": "2026-11-30T09:19:55.187Z",
+          "future": "2026-12-01T10:19:55.187Z",
+          "source": "actual Host verified rejected ledger plus stated isolated negative mutation"
+        },
+        {
+          "variant": "local-accepted-unsettled",
+          "outcome": {
+            "created": false,
+            "code": "external_work_active",
+            "status": 409
+          },
+          "expected": "external_work_active",
+          "priorCreated": "2026-11-30T09:19:55.187Z",
+          "future": "2026-12-01T10:19:55.187Z",
+          "source": "exact actual Host delivered-r2 snapshot plus synthetic local review"
+        },
+        {
+          "variant": "unknown-outbound",
+          "outcome": {
+            "created": false,
+            "code": "external_work_pending_verification",
+            "status": 409
+          },
+          "expected": "external_work_pending_verification",
+          "priorCreated": "2026-11-30T09:19:55.187Z",
+          "future": "2026-12-01T10:19:55.187Z",
+          "source": "actual Host verified rejected ledger plus stated isolated negative mutation"
+        },
+        {
+          "variant": "submitted-outbound",
+          "outcome": {
+            "created": false,
+            "code": "external_work_pending_verification",
+            "status": 409
+          },
+          "expected": "external_work_pending_verification",
+          "priorCreated": "2026-11-30T09:19:55.187Z",
+          "future": "2026-12-01T10:19:55.187Z",
+          "source": "actual Host verified rejected ledger plus stated isolated negative mutation"
+        },
+        {
+          "variant": "stop-unknown",
+          "outcome": {
+            "created": false,
+            "code": "external_work_pending_verification",
+            "status": 409
+          },
+          "expected": "external_work_pending_verification",
+          "priorCreated": "2026-11-30T09:19:55.187Z",
+          "future": "2026-12-01T10:19:55.187Z",
+          "source": "actual Host verified rejected ledger plus stated isolated negative mutation"
+        }
+      ],
+      "scope": "Same original production ExternalDispatch/Store and real verified Host ledger copies. Clock advanced by constructor seam only; no main readiness/config injection or real platform facts manufactured. Synthetic unproved/wrongrevision/UNKNOWN/stop records are explicit negative inputs."
+    },
+    {
+      "name": "view-zero-implicit-network",
+      "additionalPlatformCalls": 0,
+      "providerErrors": []
+    }
+  ],
+  "rawSourceSha256": "437efee21f40525d5a1c02a4695e9d9836b39a9618927e4f63091fa4f6aeecc0",
+  "scope": "actual normalHost/SDK/MCP/receiver/real localGit under explicitly synthetic platform facts; local provider only; no real installation"
+}
