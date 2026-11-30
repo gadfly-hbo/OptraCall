@@ -131,6 +131,7 @@ body:has(.ed-drawer-backdrop) { overflow: hidden; }
 .ed-disclosure-pre { margin: 4px 0 0; padding: 8px 10px; max-height: 180px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 @media (max-width: 1023px) {
+  .task-external-shell { --task-gutter: 25px; }
   .external-work-grid { grid-template-columns: minmax(0, 1fr); }
   .external-work-scroll { padding: 24px 25px 36px; }
 }
@@ -251,7 +252,7 @@ body:has(.ed-drawer-backdrop) { overflow: hidden; }
 .analysis-chat-page > .task-view-tabs,
 .task-external-shell > .task-view-head,
 .task-external-shell > .task-entry-context,
-.task-external-shell > .task-view-tabs { width: calc(100% - 2 * var(--task-gutter, 30px)); max-width: 1400px; }
+.task-external-shell > .task-view-tabs { width: calc(100% - 2 * var(--task-gutter, 33px)); max-width: 1400px; }
 .task-external-shell { display: flex; flex-direction: column; min-height: 0; flex: 1; background: var(--canvas); }
 .task-external-shell > .task-view-head { margin-top: 26px; margin-bottom: 18px; }
 .task-external-shell .external-work-scroll { padding-top: 12px; }
