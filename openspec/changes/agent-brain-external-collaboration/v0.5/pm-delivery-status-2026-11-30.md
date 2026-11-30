@@ -42,7 +42,7 @@
 | 17 | E02/E07/E08 | 旧格式／native／UNKNOWN 不迁移重派；旧 main 隔离副本只读兼容已验。无 SQLite 夹具，数据库回退未证明 | runtime-graph-rollback-81a478/REPORT-81a478.md |
 | 18 | E09 | 旧 UI 171 条及所有 FAIL 保留；最终弹窗、310px 栏／17px gap、三宽亮暗、焦点／取消等正由新候选实际浏览器复核 | ui-history；UI 待回 |
 | 19 | E01/E02/E09/E10 | 四原则与 IN01–07 有限定独立结论；官方 Pi1.4.0／MCP1.32.2 原安装1279／701文件精确匹配，Semantica0.7.0官方491文件匹配，无版本升级或 SDK 方法覆写 | runtime；runtime-graph-rollback-81a478；PM checks；最终 delta 待回 |
-| 20 | E01/E04/E06/E12 | 本地资产链与云端 receiver→手动 pull→原 Pi 真读交付→原报告两条完整隔离工程链已验；不等于真实平台、真实模型或设备采用 | runtime-graph-rollback-81a478；receiver-81a478 |
+| 20 | E01/E04/E06/E12 | 本地资产完整链已验；云端 receiver→手动 pull→原 Pi 真读／核验交付已验，另有保全交付→同 native 原报告切片。这是相邻组合证据，尚未证明同次 receiver 交付贯通最终报告，正在补验；不等于真实平台、真实模型或设备采用 | runtime-graph-rollback-81a478；receiver-81a478 |
 | 21 | E10/E11 | 最终独立矩阵、完整检查、截图展示及用户确认、PR head／main push Check 与合并尚待完成；不能创建 PR 或结案 | 本页及各后续回执 |
 
 表中路径均位于 [evidence/pm-review](evidence/pm-review/README.md)。最终 UI 原件收到后另记录固定身份和有效范围；不得用新表覆盖旧原报告或修改冻结勾选状态。
@@ -69,3 +69,7 @@
 - 依赖未改；已执行审计 high0／critical0／moderate2。真实账号／业务／macOS／设备、真实云安装与 SQLite 回退分别保留 NOT_RUN／NOT_PROVED，不用局部 PASS 代替。
 
 实际产品截图须覆盖受影响页及关键失败／恢复状态，连同逐项矩阵实际展示，取得针对受验候选的明确确认后才开 PR。当前测试、独立复核及用户设计确认均不替代该门禁。已授权的分支提交／推送继续，合并授权不再重复征询。
+
+### AB20 证据范围更正
+
+receiver 非作者在最终文档核对指出：81完整原链到原 Pi 读取／补充／拒绝，未调用 write_report；9404 的同 native 读取／接受／write_report 切片此前直接用 Store seed 合法保全交付。两份不能无说明合称同次 receiver→最终报告贯通。已收窄上表 AB20，原6856272文档结论保留在 Git 历史，不将组合当单链。现独立补验同 deliveryId／hash／native 的真实 receiver→pull→读取→原报告；结果未到不判该组合要求通过。
