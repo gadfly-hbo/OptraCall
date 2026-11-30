@@ -116,6 +116,8 @@ export type ExternalDeliveryRef = {
   facts: ExternalDeliveryFacts;
   late: boolean;
   createdAt: string;
+  /** v0.5 E05（schema 2 加法）：云端投影交付的本地实际拉取时刻；createdAt 保持云端可信 acceptedAt。 */
+  pulledAt?: string;
 };
 
 export type ExternalReviewDecisionKind = 'accepted' | 'needs-supplement' | 'rejected';
@@ -137,6 +139,79 @@ export type InboxEvent = {
   workId?: string;
   deliveryId?: string;
   receivedAt: string;
+};
+
+// —— v0.5 E05：一键有界手动拉取的云端投影台账（schema 2 加法；缺键的旧台账照常读为 schema 1） ——
+// 云端是 work/claim/epoch/lease/按时性的唯一权威；本地只保存"该次读取"的有来源投影，
+// 绝不把 lastSuccess 与 lastAttempt 合并成一个 status，也绝不用当前时刻改判云端已接受的按时提交。
+
+/** 固定失败/取消原因枚举：报告里只放这些与数字，不放正文/令牌/自由文本。 */
+export type CloudPullFailureReason =
+  | 'account_changed' | 'binding_changed' | 'connector_failed' | 'rate_limited'
+  | 'cloud_state_missing' | 'cloud_read_shape_invalid' | 'issue_body_changed'
+  | 'not-published' | 'work-not-pullable' | 'sync_in_progress' | 'cancelled'
+  | 'host_closing' | 'grant_expired' | 'work_cancelled' | 'budget_exceeded';
+export type CloudPullAttemptStatus = 'succeeded' | 'failed' | 'cancelled';
+/** 单次拉取尝试的可回看事实；失败/取消只更新它，绝不覆盖 lastSuccess。 */
+export type CloudPullAttempt = {
+  roundId: string;
+  status: CloudPullAttemptStatus;
+  reason?: CloudPullFailureReason;
+  startedAt: string;
+  finishedAt: string;
+  /** 本轮实际发起的连接器读取次数（有界；报告只放数字）。 */
+  requests?: number;
+};
+export type CloudPullDeliveryFile = { logicalPath: string; commit: string; sha256: string; bytes: number };
+export type CloudPullSnapshotDelivery = {
+  deliveryId: string;
+  stateCommit: string;
+  seq: number;
+  acceptedAt: string;
+  commentCreatedAt: string;
+  /** 直接复制云端 state 里的 late；晚拉取绝不改判已按时接受的提交。 */
+  late: boolean;
+  files: CloudPullDeliveryFile[];
+};
+export type CloudPullSnapshotClaim = { claimId: string; principal: string; epoch: number; leaseDeadline: string; status: string } | null;
+export type CloudPullCounts = { requests: number; comments: number; events: number; saved: number; duplicates: number };
+/** 一次成功拉取固定下来的不可变云端状态投影；仅代表该次记录，不声称实时或覆盖未来变化。 */
+export type CloudPullSnapshot = {
+  workId: string;
+  roundId: string;
+  startedAt: string;
+  finishedAt: string;
+  pulledAt: string;
+  cloudStateCommit: string;
+  cloudSeq: number;
+  /** state.lastWriter.acceptedAt；缺失时为 null（不猜测、不冒名）。 */
+  cloudAcceptedAt: string | null;
+  phase: string;
+  revision: number;
+  claim: CloudPullSnapshotClaim;
+  proofStatus: 'verified' | 'unproven' | 'invalid';
+  proofReason?: string;
+  deliveries: CloudPullSnapshotDelivery[];
+  counts: CloudPullCounts;
+};
+/** 每 workId 一条：上次成功投影与上次尝试分开保存。 */
+export type CloudPullRecord = {
+  workId: string;
+  lastSuccess?: CloudPullSnapshot;
+  lastAttempt: CloudPullAttempt;
+};
+/** 去重保存的云端状态事件投影；键为 (workId, commentId, requestHash)。 */
+export type CloudPullEvent = {
+  workId: string;
+  commentId: number;
+  seq: number;
+  requestHash?: string;
+  action?: string;
+  outcome?: string;
+  reason?: string;
+  acceptedAt: string;
+  pulledAt: string;
+  roundId: string;
 };
 
 export type ResumeStatus = 'reserved' | 'accepted' | 'settled' | 'unknown';

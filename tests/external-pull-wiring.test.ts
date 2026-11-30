@@ -15,12 +15,14 @@ import { ExternalWorkStore } from '../src/host/external-work-store.ts';
 import { resumeRequestId } from '../src/host/external-resume.ts';
 import { startToolProvider, providerMessageText } from './fixtures/tool-provider.ts';
 import type { ExternalMcpClientRegistration } from '../src/host/external-mcp/types.ts';
-import type { InboxReadTransport } from '../src/host/external-inbox.ts';
 
-// R-W3（Issue #155 返工）：收件器、交付事件、实时续接与生命周期装配进产品。
-// 真实产品入口：createHost（与 scripts/host-entry 同一装配函数）＋真实 Pi＋合成
-// Provider＋真实受保护 MCP 客户端（R-W2 bootstrap）。合成账号/仓库/交付内容，
-// 不访问真实公网或 GitHub。覆盖 spec §5 收件、§9 自动续接/停止/恢复与 AB12/AB13/AB14。
+// v0.5 E05（Issue #155）：本地默认零轮询 + 一键有界拉取的产品接线。原受限收件轮询器（ExternalInbox）
+// 已删除；这里保留仍然适用的 R-W3 交付续接/暂停恢复/分片清理/只读核定接线（都经 MCP delivery.commit
+// 路径，不依赖任何轮询），并新增拉取接线断言：GET 摘要报告 manual/polling:false 且无 inbox 诊断、
+// createHost 选项里不再有 externalInbox。真实 connector 读取的零默认轮询因果反例见
+// external-cloud-pull-host.test.ts（配置真实 GitHub 连接后计数读取）。
+// 真实产品入口：createHost（与 scripts/host-entry 同一装配函数）＋真实 Pi＋合成 Provider＋真实受保护
+// MCP 客户端。合成账号/仓库/交付内容，不访问真实公网或 GitHub。
 
 const execFileAsync = promisify(execFile);
 const sha = (value: string | Buffer) => createHash('sha256').update(value).digest('hex');
@@ -83,7 +85,7 @@ type HostFixture = {
   mcpOrigin: string | undefined; ledger: ExternalWorkStore;
   close: () => Promise<void>;
 };
-type FixtureOptions = { mcp?: boolean; inboxTransport?: InboxReadTransport; inboxPollMs?: number; probe?: { search(request: { repositoryId: string; bodyHash: string }): Promise<unknown[]> }; stagingCleanupIntervalMs?: number; providerBaseUrl: string };
+type FixtureOptions = { mcp?: boolean; probe?: { search(request: { repositoryId: string; bodyHash: string }): Promise<unknown[]> }; stagingCleanupIntervalMs?: number; providerBaseUrl: string };
 
 async function startRw3Host(t: TestContext, options: FixtureOptions, label: string): Promise<HostFixture> {
   const root = await mkdtemp(path.join(os.tmpdir(), `optracall-rw3-${label}-`));
@@ -93,7 +95,6 @@ async function startRw3Host(t: TestContext, options: FixtureOptions, label: stri
   const host = createHost({
     cwd: process.cwd(), uiPorts: [UI_PORT], transportVersion: 'synthetic-rw3-wiring', dataRoot, projectsRoot,
     ...(options.mcp === false ? {} : { externalMcp: { tls: tlsMaterial, signingKey: SIGNING_KEY, managementApprovalToken: MANAGEMENT_TOKEN, clients, port: 0 } }),
-    ...(options.inboxTransport ? { externalInbox: { transport: options.inboxTransport, pollIntervalMs: options.inboxPollMs ?? 1_000 } } : {}),
     ...(options.probe ? { externalPublicationProbe: options.probe as never } : {}),
     ...(options.stagingCleanupIntervalMs !== undefined ? { externalMaintenance: { stagingCleanupIntervalMs: options.stagingCleanupIntervalMs } } : {}),
   });
@@ -294,66 +295,54 @@ test('R-W3 AB14: a preserved delivery stays pending while paused; the resume-res
   }, 40_000, 'after the resumed run settles, the receipt is settled (markSettled wiring)');
 });
 
-test('R-W3 AB12/spec §5: the ExternalInbox is assembled, polls authorized works, binds deliveries through the ledger cross-check, dedupes, stops pulling on cancel and never reads after host.close', { timeout: 90_000 }, async t => {
+test('E05 spec §6.3/AB10: the dispatch summary reports manual pull with zero polling and no inbox diagnostics; the pull routes are wired', { timeout: 90_000 }, async t => {
   const provider = await startToolProvider();
   t.after(async () => { await provider.close(); });
-  provider.setResponder(() => ({ text: '已核对收件续接的交付引用。' }));
-  let reads = 0;
-  const transport: InboxReadTransport = {
-    async read() { reads += 1; return { events: [{ eventKey: 'rw3-inbox-evt-1', issueNumber: 55 }] }; },
-  };
-  const f = await startRw3Host(t, { providerBaseUrl: provider.baseUrl, inboxTransport: transport, inboxPollMs: 1_000 }, 'inbox-poll');
-  await createTask(f, provider.baseUrl, 'R-W3 收件轮询宿主');
-  // 获准仓库/Issue 经产品入口 authorize 落入收件集合（授权后即时订阅）。
+  provider.setResponder(() => ({ text: '已核对外派台账。' }));
+  const f = await startRw3Host(t, { providerBaseUrl: provider.baseUrl, mcp: false }, 'pull-wiring');
+  await createTask(f, provider.baseUrl, 'E05 拉取接线宿主');
   const authorize = await (await f.request(`/api/projects/${f.projectId}/tasks/${f.taskId}/external-dispatch/authorize`, 'POST', {
     goal: '核对四店会员口径并交回差异表', scope: '按原验收条件核验交付', forbidden: '不改生产',
     summary: '核查四店会员字段映射与重复记录', deliveryCriteria: '差异表＋检查说明＋准确资产引用＋未完成项',
-    allowedExecutors: [EXECUTOR], repository: { stableId: 'synthetic-repo/rw3-inbox', visibility: 'private' },
+    allowedExecutors: [EXECUTOR], repository: { stableId: 'synthetic-repo/rw3-pull', visibility: 'private' },
     assetRefs: [], enterprise: 'ent-rw3', validFrom: iso(Date.now() - HOUR), validUntil: iso(Date.now() + 24 * HOUR),
     autoResumeAllowed: true,
   }, 201)).json();
   const workId = authorize.work.workId as string;
-  // 获准 Issue 事实：发布锚点落在 issue 55（轮询绑定的关联核对依据）。领取须先有 succeeded 发布。
-  const publication = await f.ledger.recordPublication({ workId, revision: 1, action: 'issue-create', bodyHash: sha('issue-body-rw3-inbox') });
-  await f.ledger.transitionPublication(publication.operationId, 'submitted');
-  await f.ledger.transitionPublication(publication.operationId, 'succeeded', { resultRef: { repositoryId: 'synthetic-repo/rw3-inbox', issueId: '55' } });
-  // 已保全交付经原链路落入台账（无 commit 事件）：受限轮询必须经工作/交付关联核对补上准确绑定。
-  const { claim } = await f.ledger.recordClaim({ workId, revision: 1, principal: EXECUTOR, leaseDeadline: iso(Date.now() + HOUR) });
-  const { delivery } = await f.ledger.recordPreservedDelivery({ workId, revision: 1, claimId: claim.claimId, epoch: claim.epoch, idempotencyKey: `rw3-${randomUUID()}`, manifestHash: sha('rw3-manifest'), preservation: 'preserved', storage: [{ logicalPath: 'r.md', relativePath: 'd/r.md', sha256: sha('rw3-bytes'), bytes: 9 }], facts: { done: ['完成'], notDone: [], failed: [], unknown: [] } });
 
-  // 产品装配证明：轮询确有发生，收件事件带准确 deliveryId（非仅 issueNumber）。
-  await waitFor(async () => (await f.ledger.listInboxEvents(f.projectId, f.taskId)).some(event => event.deliveryId === delivery.deliveryId), 15_000,
-    'the assembled inbox must poll, cross-check the work/delivery association and record the bound event');
-  assert.ok(reads >= 1, 'the production host really starts the bounded polling loop');
-  // 去重：后续轮次同一 eventKey 不再新增事实。
-  const eventsAfterFirst = (await f.ledger.listInboxEvents(f.projectId, f.taskId)).filter(event => event.deliveryId === delivery.deliveryId).length;
-  await delay(2_500);
-  const eventsLater = (await f.ledger.listInboxEvents(f.projectId, f.taskId)).filter(event => event.deliveryId === delivery.deliveryId).length;
-  assert.equal(eventsLater, eventsAfterFirst, 'a repeated transport event is deduped and never duplicated');
-  // 收件驱动的自动续接（notifyEvent 生产调用者之一）。
-  await waitFor(async () => (await f.ledger.listResumeReceipts(f.projectId, f.taskId)).some(receipt => receipt.deliveryId === delivery.deliveryId), 30_000,
-    'the recorded bound inbox event must notify the resume coordinator');
+  // 摘要报告"手动、零轮询"，且不再有 inbox 诊断（旧轮询器已删除）。
+  const summary = await (await f.request(`/api/projects/${f.projectId}/tasks/${f.taskId}/external-dispatch`)).json();
+  assert.deepEqual(summary.pull, { mode: 'manual', polling: false }, 'the dispatch summary must report manual pull with zero polling');
+  assert.equal(summary.inbox, undefined, 'the inbox polling diagnostics are gone');
+  const workRow = summary.summary.works.find((entry: { workId: string }) => entry.workId === workId);
+  assert.ok(workRow, 'the authorized work appears in the summary');
+  assert.equal(workRow.cloudPull, null, 'a never-pulled work reports cloudPull=null (尚未拉取)');
 
-  // 失权停拉：取消该 work 后订阅撤销，不再读取。
-  const summaryBefore = await (await f.request(`/api/projects/${f.projectId}/tasks/${f.taskId}/external-dispatch`)).json();
-  assert.ok(summaryBefore.inbox, 'the dispatch summary must report the assembled inbox diagnostics');
-  assert.ok(summaryBefore.inbox.active >= 1);
-  const readsBeforeCancel = reads;
-  await f.request(`/api/projects/${f.projectId}/tasks/${f.taskId}/external-dispatch/works/${workId}/cancel`, 'POST', { reason: 'owner cancelled' });
-  await waitFor(async () => {
-    const summary = await (await f.request(`/api/projects/${f.projectId}/tasks/${f.taskId}/external-dispatch`)).json();
-    return summary.inbox.revoked >= 1;
-  }, 10_000, 'cancelling the work revokes its inbox subscription');
-  const readsAtRevoke = reads;
+  // 零默认轮询：ready + 打开页面 + 计时到期都不发起连接器读取；这里没有 GitHub 连接，
+  // 摘要始终报告 polling:false，且等待一个原轮询间隔后台账无任何云端拉取记录。
   await delay(2_500);
-  assert.equal(reads, readsAtRevoke, 'a revoked (lost-authorization) subscription is never polled again');
-  void readsBeforeCancel;
+  assert.equal(await f.ledger.getCloudPull(workId), null, 'no background poll ever creates a cloud-pull record');
+  const summaryLater = await (await f.request(`/api/projects/${f.projectId}/tasks/${f.taskId}/external-dispatch`)).json();
+  assert.deepEqual(summaryLater.pull, { mode: 'manual', polling: false });
 
-  // 关闭生命周期：host.close 后不再有读取。
-  await f.close();
-  const readsAfterClose = reads;
-  await delay(2_500);
-  assert.equal(reads, readsAfterClose, 'host.close must stop the inbox polling loop');
+  // GET 只读拉取视图：从未拉取 → { lastSuccess:null, lastAttempt:null }。
+  const view = await (await f.request(`/api/projects/${f.projectId}/tasks/${f.taskId}/external-dispatch/works/${workId}/pull`)).json();
+  assert.deepEqual(view.pull, { lastSuccess: null, lastAttempt: null });
+
+  // POST 拉取路由已接线：legacy 工作（authorize 默认非 v2）在前置核对被判 work-not-pullable，
+  // 返回 200 的失败结论（不是 404），证明路由确实进入 ExternalCloudPull。零连接器读取（前置即拒）。
+  const posted = await (await f.request(`/api/projects/${f.projectId}/tasks/${f.taskId}/external-dispatch/works/${workId}/pull`, 'POST', {})).json();
+  assert.equal(posted.pull.status, 'failed');
+  assert.equal(posted.pull.reason, 'work-not-pullable', 'a legacy (non-v2) work is refused before any read');
+
+  // 未知 work 的拉取视图是 404，绝不越权。
+  await f.request(`/api/projects/${f.projectId}/tasks/${f.taskId}/external-dispatch/works/${randomUUID()}/pull`, 'GET', undefined, 404);
+});
+
+test('E05: createHost no longer exposes an externalInbox polling option (compile-time guard)', () => {
+  // @ts-expect-error externalInbox was removed in v0.5 E05 — zero default polling, no InboxReadTransport injection point.
+  const options: Parameters<typeof createHost>[0] = { cwd: process.cwd(), uiPorts: [UI_PORT], transportVersion: 'synthetic-e05-guard', externalInbox: {} };
+  assert.equal('externalInbox' in options, true, 'the object literal still carries the removed key at runtime; tsc rejects it at build');
 });
 
 test('R-W3: the 24h staging cleanup runs from the product lifecycle and only removes expired incomplete sessions', { timeout: 90_000 }, async t => {

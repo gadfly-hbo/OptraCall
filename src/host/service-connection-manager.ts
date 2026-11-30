@@ -150,10 +150,10 @@ export type HostDispatchResult = {
   code?: string;
 };
 
-/** Host-only bounded read (E04). No foreground session identity is fabricated. */
+/** Host-only bounded read (E04, extended by v0.5 E05 manual pull). No foreground session identity is fabricated. */
 export type HostReadRequest = {
   repositoryId: string;
-  tool: 'issue_read' | 'get_file_contents';
+  tool: 'issue_read' | 'get_file_contents' | 'list_branches' | 'get_commit' | 'get_workflow_run';
   issueNumber?: number;
   /** Validated at runtime against the exact allowed read methods; typed loosely so a bad caller value is refused, not a compile-time fiction. */
   method?: string;
@@ -161,6 +161,10 @@ export type HostReadRequest = {
   perPage?: number;
   path?: string;
   ref?: string;
+  /** get_commit: a pinned full 40-hex commit sha only. */
+  sha?: string;
+  /** get_workflow_run: a positive safe-integer run id only. */
+  runId?: number;
   hostContext?: { signal?: AbortSignal; assertCurrent?(): void; registerCleanup?(cleanup: (options: { retryFailed?: boolean }) => Promise<void>): void };
 };
 export type HostReadResult = { outcome: 'succeeded'; repositoryId: string; value: unknown; code?: undefined } | { outcome: 'rejected'; code: string; repositoryId?: string };
@@ -574,7 +578,8 @@ export class ServiceConnectionManager {
     if (!/^[a-z0-9][a-z0-9_.-]*\/[a-z0-9_.-]+$/.test(repositoryId) || !allowed.size || !allowed.has(repositoryId)) return refused('service_repository_outside_scope', { repositoryId });
     const owner = repositoryId.split('/')[0]!, repo = repositoryId.split('/')[1] ?? '';
     const toolName = request.tool;
-    if (toolName !== 'issue_read' && toolName !== 'get_file_contents') return refused('invalid_service_operation', { repositoryId });
+    const READ_TOOLS = ['issue_read', 'get_file_contents', 'list_branches', 'get_commit', 'get_workflow_run'] as const;
+    if (!READ_TOOLS.includes(toolName as (typeof READ_TOOLS)[number])) return refused('invalid_service_operation', { repositoryId });
     const tool = binding.tools.find(item => item.name === toolName);
     if (!tool || tool.write || tool.scope !== 'read' || !binding.scopes.includes(tool.scope)) return refused('service_permission_missing', { repositoryId });
 
@@ -586,13 +591,27 @@ export class ServiceConnectionManager {
       if (!Number.isSafeInteger(request.issueNumber) || Number(request.issueNumber) < 1) return refused('invalid_service_operation', { repositoryId });
       if (!boundedPage(request.page) || !boundedPage(request.perPage)) return refused('invalid_service_operation', { repositoryId });
       args = { owner, repo, issue_number: Number(request.issueNumber), method, ...(request.page === undefined ? {} : { page: Number(request.page) }), ...(request.perPage === undefined ? {} : { perPage: Number(request.perPage) }) };
-    } else {
+    } else if (toolName === 'get_file_contents') {
       const path = request.path, ref = request.ref;
       if (typeof path !== 'string' || !path.length || path.length > 300) return refused('invalid_service_operation', { repositoryId });
       if (path.startsWith('/') || path.includes('\\') || path.includes(':') || path.split('/').some(part => !part.length || part === '.' || part === '..')) return refused('invalid_service_operation', { repositoryId });
       // A pinned full commit only: a branch, tag, shortened sha or URL is refused (mutable/unverifiable).
       if (typeof ref !== 'string' || !/^[a-f0-9]{40}$/i.test(ref)) return refused('service_ref_not_pinned_commit', { repositoryId });
       args = { owner, repo, path, ref: ref.toLowerCase() };
+    } else if (toolName === 'list_branches') {
+      // v0.5 E05: bounded branch listing (the state-ref discovery read). Caller-driven pagination only.
+      if (!boundedPage(request.page) || !boundedPage(request.perPage)) return refused('invalid_service_operation', { repositoryId });
+      args = { owner, repo, ...(request.page === undefined ? {} : { page: Number(request.page) }), ...(request.perPage === undefined ? {} : { perPage: Number(request.perPage) }) };
+    } else if (toolName === 'get_commit') {
+      // v0.5 E05: a pinned full 40-hex commit sha only (the state-commit proof read).
+      const sha = request.sha;
+      if (typeof sha !== 'string' || !/^[a-f0-9]{40}$/i.test(sha)) return refused('invalid_service_operation', { repositoryId });
+      args = { owner, repo, sha: sha.toLowerCase() };
+    } else {
+      // v0.5 E05: get_workflow_run — a positive safe-integer run id only (the run-relationship proof read).
+      const runId = request.runId;
+      if (!Number.isSafeInteger(runId) || Number(runId) < 1) return refused('invalid_service_operation', { repositoryId });
+      args = { owner, repo, run_id: Number(runId) };
     }
     try { validateServiceConnectionToolArguments(tool, args); } catch { return refused('service_connection_invalid_arguments', { repositoryId }); }
 

@@ -92,7 +92,8 @@ import { createDisclosureCandidateReader } from './external-disclosures.ts';
 import { ExternalPublisher, type PublicationProbe } from './external-publish.ts';
 import { createExternalAgentPort } from './external-agent-port.ts';
 import { createExternalMcpBootstrap, createResumeTimerRegistry, type ExternalMcpHostConfig } from './external-mcp/bootstrap.ts';
-import { ExternalInbox, type InboxReadTransport } from './external-inbox.ts';
+import { ExternalCloudPull, type CloudPullBinding } from './external-cloud-pull.ts';
+import type { CloudWorkReceiverConfig } from './cloud-work-receiver/types.ts';
 import { ExternalDeliveryPreservation } from './external-delivery.ts';
 import { WorkBuddyAdapter } from './workbuddy-adapter.ts';
 import { ExternalWorkError, externalAssetRefText } from './external-work-types.ts';
@@ -224,7 +225,7 @@ function heartbeat(response: ServerResponse, intervalMs: number) {
   response.once('close', clear); response.once('finish', clear);
 }
 
-export function createHost(options: { cwd: string; uiPorts: number[]; transportVersion: string; connectionTimeoutMs?: number; dataRoot?: string; projectsRoot?: string; staticUiRoot?: string; webSearchFetch?: typeof fetch; instanceId?: string; heartbeatIntervalMs?: number; caseDecisionsEnabled?: boolean; caseRelationsEnabled?: boolean; experienceLearningEnabled?: boolean; sapMethodsEnabled?: boolean; memberPackEnabled?: boolean; goalDecompositionEnabled?: boolean; goalDecompositionPreCommitFault?: (goalId: string, operationId: string) => void; memberPackPublishHook?: import('./member-pack-host.ts').MemberPackHostOptions['publishAuthorityDependency']; resolveOperator?: (request: IncomingMessage) => import('./member-pack-host.ts').TrustedHostOperator; studioPython?: string; reviewAdmission?: ReviewAdmissionContract; externalMcp?: ExternalMcpHostConfig; externalInbox?: { transport?: InboxReadTransport; pollIntervalMs?: number }; externalPublicationProbe?: PublicationProbe; externalMaintenance?: { stagingCleanupIntervalMs?: number }; externalCloudReceiverReady?: () => Promise<{ ready: boolean; reason?: string }> | { ready: boolean; reason?: string }; semanticGraph?: { bindingFor: (projectId: string, taskId: string) => SemanticGraphBinding | undefined; configuration?: { enabled: boolean; configurationSha256: string; assets: readonly { projectId: string; snapshotId: string }[] } } }) {
+export function createHost(options: { cwd: string; uiPorts: number[]; transportVersion: string; connectionTimeoutMs?: number; dataRoot?: string; projectsRoot?: string; staticUiRoot?: string; webSearchFetch?: typeof fetch; instanceId?: string; heartbeatIntervalMs?: number; caseDecisionsEnabled?: boolean; caseRelationsEnabled?: boolean; experienceLearningEnabled?: boolean; sapMethodsEnabled?: boolean; memberPackEnabled?: boolean; goalDecompositionEnabled?: boolean; goalDecompositionPreCommitFault?: (goalId: string, operationId: string) => void; memberPackPublishHook?: import('./member-pack-host.ts').MemberPackHostOptions['publishAuthorityDependency']; resolveOperator?: (request: IncomingMessage) => import('./member-pack-host.ts').TrustedHostOperator; studioPython?: string; reviewAdmission?: ReviewAdmissionContract; externalMcp?: ExternalMcpHostConfig; externalCloudReceiverConfig?: () => Promise<CloudWorkReceiverConfig | null>; externalPublicationProbe?: PublicationProbe; externalMaintenance?: { stagingCleanupIntervalMs?: number }; externalCloudReceiverReady?: () => Promise<{ ready: boolean; reason?: string }> | { ready: boolean; reason?: string }; semanticGraph?: { bindingFor: (projectId: string, taskId: string) => SemanticGraphBinding | undefined; configuration?: { enabled: boolean; configurationSha256: string; assets: readonly { projectId: string; snapshotId: string }[] } } }) {
   const dataRoot = options.dataRoot ?? path.join(os.homedir(), '.optracall'), projectsRoot = options.projectsRoot ?? path.join(os.homedir(), 'OptraCallProjects');
   const configuration = new ConfigurationStore({ dataRoot }), projects = new ProjectStore({ dataRoot, projectsRoot }), cases = new CaseStore({ dataRoot, decisionsEnabled: options.caseDecisionsEnabled !== false, relationsEnabled: options.caseRelationsEnabled !== false });
   const serviceConnections = new ServiceConnectionManager({
@@ -2201,68 +2202,16 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     },
     schedule: externalResumeTimers.schedule,
   });
-  // R-W3 (Issue #155): the restricted inbox poller is a product service. It is
-  // assembled here from ledger grants only (authorized account/repositories),
-  // polls bounded windows, records each real event only after the store-level
-  // cross-check binds the exact work/delivery, dedupes, and never pulls again
-  // once a work is cancelled or the host closes. Without an injected read
-  // transport the assembly stays honestly unconfigured (spec §5: no fabricated
-  // foreground context, no replay of external writes).
-  const bindExternalInboxEvent = async (context: { event: { eventKey: string; issueNumber?: number }; projectId: string; taskId: string; workId?: string; repositoryId: string }) => {
-    const bound = new Set((await externalWorkStore.listInboxEvents(context.projectId, context.taskId)).map(event => event.deliveryId).filter((id): id is string => id !== undefined));
-    const moment = Date.now();
-    const candidates: import('./external-work-types.ts').ExternalWork[] = [];
-    if (context.workId !== undefined) { const work = await externalWorkStore.getWork(context.workId); if (work) candidates.push(work); }
-    else candidates.push(...await externalWorkStore.listWorks({ projectId: context.projectId, taskId: context.taskId }));
-    for (const work of candidates.sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt))) {
-      if (work.status !== 'authorized' || work.projectId !== context.projectId || work.taskId !== context.taskId) continue;
-      const grant = await externalWorkStore.getGrant(work.grantId);
-      if (!grant || grant.grantVersion !== work.grantVersion || grant.repository.stableId !== context.repositoryId) continue;
-      if (!(Date.parse(grant.validFrom) <= moment && moment < Date.parse(grant.validUntil))) continue;
-      if (context.event.issueNumber !== undefined) {
-        const publications = await externalWorkStore.listPublications(work.workId);
-        if (!publications.some(publication => publication.status === 'succeeded' && publication.issueId === String(context.event.issueNumber))) continue;
-      }
-      const unbound = (await externalWorkStore.listDeliveries(work.workId))
-        .filter(delivery => delivery.preservation === 'preserved' && delivery.late !== true && !bound.has(delivery.deliveryId))
-        .sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
-      if (unbound.length) return { workId: work.workId, deliveryId: unbound[0]!.deliveryId };
-    }
-    return undefined;
-  };
-  const externalInbox = options.externalInbox ? new ExternalInbox({
-    store: externalWorkStore,
-    transport: options.externalInbox.transport ?? { read: () => Promise.reject(new ExternalWorkError('external_inbox_transport_unconfigured', 503)) },
-    subscriptions: [],
-    ...(options.externalInbox.pollIntervalMs !== undefined ? { pollIntervalMs: options.externalInbox.pollIntervalMs } : {}),
-    schedule: externalResumeTimers.schedule,
-    deliveryBinding: bindExternalInboxEvent,
-    onEventsSaved: async saved => {
-      for (const target of new Set(saved.filter(event => event.deliveryId !== undefined).map(event => `${event.projectId}/${event.taskId}`))) {
-        const [projectId, taskId] = target.split('/') as [string, string];
-        await externalResume.notifyEvent(projectId, taskId).catch(() => { /* the ledger fact stays pending for the next trigger */ });
-      }
-    },
-  }) : undefined;
-  async function syncExternalInboxSubscriptions(): Promise<void> {
-    if (!externalInbox) return;
-    const moment = Date.now();
-    for (const work of await externalWorkStore.listWorks()) {
-      if (work.status !== 'authorized') continue;
-      const grant = await externalWorkStore.getGrant(work.grantId);
-      if (!grant || grant.grantVersion !== work.grantVersion) continue;
-      if (!(Date.parse(grant.validFrom) <= moment && moment < Date.parse(grant.validUntil))) continue;
-      const anchor = (await externalWorkStore.listPublications(work.workId)).find(publication => publication.status === 'succeeded' && publication.action === 'issue-create' && /^\d+$/.test(publication.issueId ?? ''));
-      externalInbox.addSubscription({ projectId: work.projectId, taskId: work.taskId, workId: work.workId, repositoryId: grant.repository.stableId, ...(anchor ? { issueNumber: Number(anchor.issueId) } : {}) });
-    }
-  }
-  // R-W3: the 24h staging sweep gets its production caller: one pass after the
+  // v0.5 E05 (spec §6.3/§6.4, AB10)：本地默认零状态轮询。原受限收件轮询器（ExternalInbox）已移除；
+  // 启动、打开页面、恢复网络、窗口聚焦、计时到期都不再发起任何连接器读取。云端进展只经"一键有界拉取"
+  // （ExternalCloudPull，见下方装配与 external-dispatch/works/:workId/pull 路由）由用户显式触发。
+  // R-W3: the 24h staging sweep keeps its production caller: one pass after the
   // ledger is ready plus a periodic pass on the product-owned timer registry
   // (cancelled by host.close). Only expired incomplete sessions are removed.
   const externalDeliveryMaintenance = new ExternalDeliveryPreservation({ store: externalWorkStore, dataRoot });
   const stagingCleanupIntervalMs = Math.max(1_000, options.externalMaintenance?.stagingCleanupIntervalMs ?? 3_600_000);
   const scheduleStagingCleanup = () => { externalResumeTimers.schedule(stagingCleanupIntervalMs, () => { void externalDeliveryMaintenance.cleanupExpiredStaging().catch(() => { /* the next pass retries; the ledger never changes here */ }); scheduleStagingCleanup(); }); };
-  void ready.then(async () => { await syncExternalInboxSubscriptions(); externalInbox?.start(); await externalDeliveryMaintenance.cleanupExpiredStaging().catch(() => {}); scheduleStagingCleanup(); }).catch(() => { });
+  void ready.then(async () => { await externalDeliveryMaintenance.cleanupExpiredStaging().catch(() => {}); scheduleStagingCleanup(); }).catch(() => { });
   const savedHistory = (project: ProjectRecord, task: TaskRecord, capabilities: Record<string, unknown> = {}) => savedTaskHistory(project, task, SDK_VERSION, capabilities);
   async function taskServiceEligibility(projectId: string, taskId: string): Promise<{ supported: boolean; reason?: string }> {
     if (studio.memberPack.getProjectToolScope(projectId)) return { supported: false, reason: '当前任务使用企业会员包的受限资源，个人账号连接不可用。' };
@@ -2353,6 +2302,38 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       get: id => { try { const record = studio.enterpriseScopes.get(id); return { id: record.id, name: record.name }; } catch { return undefined; } },
       enterpriseIdForProject: projectId => studio.enterpriseScopes.enterpriseIdForProject(projectId),
       associateProject: (projectId, enterpriseId) => studio.enterpriseScopes.associateProject(projectId, enterpriseId),
+    },
+  });
+  // v0.5 E05 (spec §6.3/§6.4, AB08/AB10/AB15/AB16)：一键有界手动拉取。零默认轮询；只经原
+  // connector 的 Host-only 有界读（dispatchHostRead），绑定来源与发布路径相同（pair → task.serviceConnections.github）。
+  // 可信 receiver 配置由维护者一次性接入（产品默认 null → 快照 proofStatus='unproven'）。UNKNOWN 发布只读核定
+  // 复用 externalPublisher.reconcile，probe 由本轮读到的 Issue/评论数据构造。拉取不调模型、不触发续接通知
+  // （onDeliveryPulled 故意不接线；E06 保全成功且 E08 接线后才通知）。
+  const externalCloudReceiverConfig = options.externalCloudReceiverConfig ?? (async () => null);
+  const externalCloudPull = new ExternalCloudPull({
+    store: externalWorkStore,
+    read: async (owner, request) => {
+      const { task } = await pair(owner.projectId, owner.taskId);
+      const binding = task.serviceConnections?.github;
+      if (!binding) return { outcome: 'rejected', code: 'service_binding_changed', repositoryId: request.repositoryId };
+      return serviceConnections.dispatchHostRead(binding, request);
+    },
+    resolveBinding: async (projectId, taskId): Promise<CloudPullBinding | undefined> => {
+      const { task } = await pair(projectId, taskId);
+      const binding = task.serviceConnections?.github;
+      if (!binding) return undefined;
+      return { connectionId: binding.connectionId, accountId: binding.accountId, repositories: [...(binding.repositories ?? [])] };
+    },
+    receiverConfig: externalCloudReceiverConfig,
+    reconcilePublication: async ({ operationId, author, probe }) => {
+      // 只读核定：临时 publisher 只携带本轮 probe，transport 永不 dispatch（reconcile 从不写出）。
+      const publisher = new ExternalPublisher({
+        store: externalWorkStore,
+        probe,
+        transport: { dispatch: async () => { throw new ExternalWorkError('external_cloud_pull_write_forbidden', 403); } },
+        hostContext: () => ({ assertCurrent: () => { if (closing) throw new RequestFault(409, 'host_closing'); } }),
+      });
+      return publisher.reconcile({ operationId, author });
     },
   });
   // v0.5 E03 (authorization-publish-design §2): Host-only disclosure candidate reader — the exact
@@ -4128,14 +4109,50 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
             }
             throw new RequestFault(404, 'not_found');
           }
-          const externalDispatchRoute = /^external-dispatch(?:\/(authorize|choose-internal|pause-resume|resume-resume|deliveries|assets|asset-candidates|dispatch-options|disclosure-candidates|works\/([a-f0-9-]{36})\/(cancel|publish|reconcile)))?$/.exec(operation ?? '');
+          const externalDispatchRoute = /^external-dispatch(?:\/(authorize|choose-internal|pause-resume|resume-resume|deliveries|assets|asset-candidates|dispatch-options|disclosure-candidates|works\/([a-f0-9-]{36})\/(cancel|publish|reconcile|pull)))?$/.exec(operation ?? '');
           if (externalDispatchRoute) {
             const dispatchOwner = await pair(projectId, taskId, request.method !== 'GET');
             const summaryRoute = `/api/projects/${projectId}/tasks/${taskId}/external-dispatch`;
             if (!externalDispatchRoute[1] && request.method === 'GET') {
               const [summary, pause] = await Promise.all([externalDispatch.summarize(projectId, taskId), externalWorkStore.getResumePause(projectId, taskId)]);
-              json(response, 200, { summary, pause, ...(externalInbox ? { inbox: externalInbox.diagnostics() } : {}) });
+              // v0.5 E05：零默认轮询；摘要携带每个 work 的云端拉取投影（供 E09 UI 显示"尚未拉取/上次成功时间/仅代表该次记录"）。
+              const pulls = await externalWorkStore.listCloudPulls({ projectId, taskId });
+              const pullByWork = new Map(pulls.map(pull => [pull.workId, pull]));
+              const works = summary.works.map(work => {
+                const pull = pullByWork.get(work.workId);
+                return { ...work, cloudPull: pull ? { lastSuccess: pull.lastSuccess ?? null, lastAttempt: pull.lastAttempt } : null };
+              });
+              json(response, 200, { summary: { ...summary, works }, pause, pull: { mode: 'manual', polling: false } });
               return;
+            }
+            // v0.5 E05：一键有界拉取（POST 触发一轮；GET 返回只读视图 { lastSuccess, lastAttempt }）。
+            if (externalDispatchRoute[3] === 'pull' && externalDispatchRoute[2]) {
+              const pullWorkId = externalDispatchRoute[2];
+              if (request.method === 'GET') {
+                const work = await externalWorkStore.getWork(pullWorkId);
+                if (!work || work.projectId !== projectId || work.taskId !== taskId) throw new RequestFault(404, 'external_work_not_found');
+                json(response, 200, { pull: await externalCloudPull.view(pullWorkId) });
+                return;
+              }
+              if (request.method === 'POST') {
+                await body(request);
+                const work = await externalWorkStore.getWork(pullWorkId);
+                if (!work || work.projectId !== projectId || work.taskId !== taskId) throw new RequestFault(404, 'external_work_not_found');
+                // 客户端断开即取消（透传给拉取轮次）；hostContext.assertCurrent 在 Host closing 时抛错。
+                const ac = new AbortController();
+                const abortOnDisconnect = () => { if (!response.writableEnded) ac.abort(); };
+                response.once('close', abortOnDisconnect);
+                try {
+                  const result = await externalCloudPull.pull(projectId, taskId, pullWorkId, {
+                    signal: ac.signal,
+                    hostContext: { assertCurrent: () => { if (closing) throw new RequestFault(409, 'host_closing'); } },
+                  });
+                  json(response, 200, { pull: result });
+                } finally {
+                  response.removeListener('close', abortOnDisconnect);
+                }
+                return;
+              }
             }
             // R-U1 (spec §10, AB02/AB16): authorization candidates are read from the REAL
             // qualified directory — the current enterprise Studio/semantic catalog intersected
@@ -4230,8 +4247,6 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                 const profile = await externalDispatchProfile(projectId, taskId);
                 if (!profile.externalDispatchAllowed) throw new RequestFault(403, 'external_profile_forbidden');
                 const authorized = await externalDispatch.authorize(projectId, taskId, input as unknown as ExternalGrantInput);
-                // R-W3: a fresh grant enters the restricted polling set at once.
-                externalInbox?.addSubscription({ projectId, taskId, workId: authorized.work.workId, repositoryId: authorized.grant.repository.stableId });
                 json(response, 201, authorized);
                 // R-U1 (spec §3): the original Task Agent is asked to advance the dispatch itself;
                 // the response never waits on the model turn, and a failed turn keeps the ledger honest.
@@ -4258,8 +4273,6 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
               // Rework R03: the URL owner is passed to the facade, which cross-checks the exact
               // work projectId/taskId ownership; a foreign work id is 404, never a 200 mutation.
               const cancelled = await externalDispatch.cancelWork(workId, reason, { projectId, taskId });
-              // R-W3 (spec §5): losing the grant revokes the inbox pull for this work.
-              externalInbox?.revoke({ projectId, taskId, workId });
               json(response, 200, cancelled);
               return;
             }
@@ -4571,9 +4584,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     // lifecycle: shutdown stops serving /mcp, OAuth and discovery, releases every
     // MCP session and cancels queued external-resume retries.
     await release(async () => { if (externalMcpStart) await externalMcpStart.catch(() => {}); await protectedMcp?.close(); });
-    // R-W3: the inbox polling loop and the staging sweep ride the product-owned
-    // timer registry; close stops the adapter first so no read is issued afterwards.
-    await release(() => externalInbox?.stop('host-close'));
+    // v0.5 E05：无本地轮询循环需要停止（零默认轮询）；进行中的一键拉取经 assertCurrent/service 关闭失败关闭。
+    // R-W3: the staging sweep rides the product-owned timer registry; cancelAll stops it.
     await release(() => externalResumeTimers.cancelAll());
     await release(() => closeAgents());
     await release(() => serviceConnections.close());

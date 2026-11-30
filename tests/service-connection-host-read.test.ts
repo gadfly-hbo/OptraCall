@@ -28,7 +28,15 @@ const issueWrite: ServiceTool = { name: 'issue_write', semanticName: 'issue_writ
 const addIssueComment: ServiceTool = { ...issueWrite, name: 'add_issue_comment', inputSchema: commentSchema };
 const issueRead: ServiceTool = { name: 'issue_read', semanticName: 'issue_read', scope: 'read', action: 'read', write: false, requiresConfirmation: false, inputSchema: issueReadSchema };
 const getFileContents: ServiceTool = { name: 'get_file_contents', semanticName: 'get_file_contents', scope: 'read', action: 'read', write: false, requiresConfirmation: false, inputSchema: fileReadSchema };
-const ALL_TOOLS = [issueWrite, addIssueComment, issueRead, getFileContents];
+// v0.5 E05 manual-pull additions: official GitHub MCP read tools list_branches(owner/repo/page/perPage),
+// get_commit(owner/repo/sha) and get_workflow_run(owner/repo/run_id).
+const listBranchesSchema = { type: 'object', properties: { owner: { type: 'string' }, repo: { type: 'string' }, page: { type: 'integer' }, perPage: { type: 'integer' } }, required: ['owner', 'repo'], additionalProperties: false };
+const getCommitSchema = { type: 'object', properties: { owner: { type: 'string' }, repo: { type: 'string' }, sha: { type: 'string' } }, required: ['owner', 'repo', 'sha'], additionalProperties: false };
+const getWorkflowRunSchema = { type: 'object', properties: { owner: { type: 'string' }, repo: { type: 'string' }, run_id: { type: 'integer' } }, required: ['owner', 'repo', 'run_id'], additionalProperties: false };
+const listBranches: ServiceTool = { name: 'list_branches', semanticName: 'list_branches', scope: 'read', action: 'read', write: false, requiresConfirmation: false, inputSchema: listBranchesSchema };
+const getCommit: ServiceTool = { name: 'get_commit', semanticName: 'get_commit', scope: 'read', action: 'read', write: false, requiresConfirmation: false, inputSchema: getCommitSchema };
+const getWorkflowRun: ServiceTool = { name: 'get_workflow_run', semanticName: 'get_workflow_run', scope: 'read', action: 'read', write: false, requiresConfirmation: false, inputSchema: getWorkflowRunSchema };
+const ALL_TOOLS = [issueWrite, addIssueComment, issueRead, getFileContents, listBranches, getCommit, getWorkflowRun];
 
 async function fixture(t: { after(fn: () => Promise<void>): void }, options: { scopes?: string[] } = {}) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'optracall-host-read-'));
@@ -172,3 +180,97 @@ test('E04: read results are scrubbed of credential material', async t => {
   assert.ok(!serialized.includes('synthetic-secret-123'), 'credentials never ride back through the read result');
   assert.ok(serialized.includes('leaked'), 'ordinary content is preserved');
 });
+
+// —— v0.5 E05：一键有界拉取新增的三个只读工具（list_branches / get_commit / get_workflow_run）——
+// 正例走官方参数形状到达连接器；反例在任何连接器调用之前失败关闭（invalid_service_operation）。
+
+test('E05: list_branches reaches the connector with official bounded pagination arguments', async t => {
+  const { manager, binding, calls } = await fixture(t);
+  const ok = await manager.dispatchHostRead(binding, { repositoryId: 'owner/one', tool: 'list_branches', page: 2, perPage: 100, hostContext: {} });
+  assert.equal(ok.outcome, 'succeeded');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0]!.toolName, 'list_branches');
+  assert.deepEqual(calls[0]!.arguments, { owner: 'owner', repo: 'one', page: 2, perPage: 100 });
+  const bare = await manager.dispatchHostRead(binding, { repositoryId: 'owner/one', tool: 'list_branches', hostContext: {} });
+  assert.equal(bare.outcome, 'succeeded');
+  assert.deepEqual(calls[1]!.arguments, { owner: 'owner', repo: 'one' }, 'omitted page/perPage stay omitted — one request is one call');
+  for (const bad of [
+    { repositoryId: 'owner/one', tool: 'list_branches' as const, page: 0 },
+    { repositoryId: 'owner/one', tool: 'list_branches' as const, page: 101 },
+    { repositoryId: 'owner/one', tool: 'list_branches' as const, perPage: 101 },
+    { repositoryId: 'owner/one', tool: 'list_branches' as const, perPage: 0 },
+    { repositoryId: 'owner/two', tool: 'list_branches' as const },
+  ]) {
+    const refused = await manager.dispatchHostRead(binding, { ...bad, hostContext: {} });
+    assert.equal(refused.outcome, 'rejected');
+    assert.ok(['invalid_service_operation', 'service_repository_outside_scope'].includes(refused.code), `unexpected code ${refused.code}`);
+  }
+  assert.equal(calls.length, 2, 'every refusal happens before the connector');
+});
+
+test('E05: get_commit only accepts a full 40-hex sha and normalizes it to lowercase', async t => {
+  const { manager, binding, calls } = await fixture(t);
+  const ok = await manager.dispatchHostRead(binding, { repositoryId: 'owner/one', tool: 'get_commit', sha: 'B'.repeat(40), hostContext: {} });
+  assert.equal(ok.outcome, 'succeeded');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0]!.toolName, 'get_commit');
+  assert.deepEqual(calls[0]!.arguments, { owner: 'owner', repo: 'one', sha: 'b'.repeat(40) });
+  for (const sha of [undefined, '', 'main', 'b'.repeat(39), 'g'.repeat(40), 'b'.repeat(41), 'heads/optracall-work-state']) {
+    const refused = await manager.dispatchHostRead(binding, { repositoryId: 'owner/one', tool: 'get_commit', sha, hostContext: {} });
+    assert.equal(refused.outcome, 'rejected');
+    assert.equal(refused.code, 'invalid_service_operation', `sha ${String(sha)} must be refused`);
+  }
+  assert.equal(calls.length, 1);
+});
+
+test('E05: get_workflow_run only accepts a positive integer run id', async t => {
+  const { manager, binding, calls } = await fixture(t);
+  const ok = await manager.dispatchHostRead(binding, { repositoryId: 'owner/one', tool: 'get_workflow_run', runId: 42, hostContext: {} });
+  assert.equal(ok.outcome, 'succeeded');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0]!.toolName, 'get_workflow_run');
+  assert.deepEqual(calls[0]!.arguments, { owner: 'owner', repo: 'one', run_id: 42 });
+  for (const runId of [undefined, 0, -3, 1.5, Number.MAX_SAFE_INTEGER + 10, '7' as unknown as number]) {
+    const refused = await manager.dispatchHostRead(binding, { repositoryId: 'owner/one', tool: 'get_workflow_run', runId, hostContext: {} });
+    assert.equal(refused.outcome, 'rejected');
+    assert.equal(refused.code, 'invalid_service_operation', `runId ${String(runId)} must be refused`);
+  }
+  assert.equal(calls.length, 1);
+});
+
+test('E05: the new read tools keep the original permission, cancellation and epoch gates', async t => {
+  const { manager, binding, calls } = await fixture(t);
+  // a read-scope-less binding exposes none of the new tools → permission missing, zero calls
+  const writeOnly = await fixture(t, { scopes: ['collaborate'] });
+  for (const request of [
+    { repositoryId: 'owner/one', tool: 'list_branches' as const },
+    { repositoryId: 'owner/one', tool: 'get_commit' as const, sha: COMMIT },
+    { repositoryId: 'owner/one', tool: 'get_workflow_run' as const, runId: 7 },
+  ]) {
+    const refused = await writeOnly.manager.dispatchHostRead(writeOnly.binding, { ...request, hostContext: {} });
+    assert.equal(refused.outcome, 'rejected');
+    assert.equal(refused.code, 'service_permission_missing');
+  }
+  assert.equal(writeOnly.calls.length, 0);
+  // pre-aborted signal fails closed before the connector for the new tools too
+  const aborted = await manager.dispatchHostRead(binding, { repositoryId: 'owner/one', tool: 'list_branches', hostContext: { signal: AbortSignal.abort() } });
+  assert.equal(aborted.outcome, 'rejected');
+  assert.equal(aborted.code, 'service_dispatch_context_invalid');
+  const stale = await manager.dispatchHostRead(binding, { repositoryId: 'owner/one', tool: 'get_commit', sha: COMMIT, hostContext: { assertCurrent() { throw new Error('stale'); } } });
+  assert.equal(stale.outcome, 'rejected');
+  assert.equal(stale.code, 'service_dispatch_context_invalid');
+  assert.equal(calls.length, 0);
+});
+
+test('E05: a mid-call account change on a new tool refuses the read and discards the late value', async t => {
+  const { manager, binding, calls, setReply } = await fixture(t);
+  setReply(async () => {
+    await manager.disconnect('github', binding.revision);
+    return { structuredContent: { branches: [{ name: 'optracall-work-state' }] } };
+  });
+  const late = await manager.dispatchHostRead(binding, { repositoryId: 'owner/one', tool: 'list_branches', hostContext: {} });
+  assert.equal(late.outcome, 'rejected');
+  assert.ok(!JSON.stringify(late).includes('optracall-work-state'), 'the stale-account value never crosses the boundary');
+  assert.equal(calls.length, 1);
+});
+
