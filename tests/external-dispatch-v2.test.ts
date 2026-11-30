@@ -429,4 +429,3 @@ test('E07 §8: recordDelivery full-content idempotency reuses the original; a co
   assert.ok(!leaked.includes(first.delivery.deliveryId), 'the conflict error leaks no original deliveryId');
   assert.ok(!leaked.includes('f'.repeat(64)), 'the conflict error leaks no original manifestHash');
 });
-

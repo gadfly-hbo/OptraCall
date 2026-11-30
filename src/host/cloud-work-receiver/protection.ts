@@ -19,4 +19,3 @@ export function githubProtectionEvidence(payload: unknown, trustedWriterIds: rea
     restrictsPushToTrustedWriters: exactUsers && exactApps && !!((users?.length ?? 0) + (apps?.length ?? 0)) && empty(restrictions?.teams),
   };
 }
-

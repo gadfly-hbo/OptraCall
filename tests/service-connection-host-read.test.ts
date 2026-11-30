@@ -300,4 +300,3 @@ test('E05: a mid-call account change on a new tool refuses the read and discards
   assert.ok(!JSON.stringify(late).includes('optracall-work-state'), 'the stale-account value never crosses the boundary');
   assert.equal(calls.length, 1);
 });
-

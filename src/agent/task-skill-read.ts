@@ -26,4 +26,3 @@ export async function readTaskSkillPackageFile(input: { baseDir: string; file: u
   });
   return { rel, content: read.content, details: read.details as Record<string, unknown> };
 }
-
