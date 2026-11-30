@@ -50,10 +50,10 @@ const toolDefs = [
 
 type CloudState = {
   issueBody: string; stateJson: string; comments: unknown[]; deliveryFiles: Record<string, Buffer>;
-  tip: string; tree: string; blob: string; runSha: string; reads: number;
+  tip: string; tree: string; blob: string; runSha: string; reads: number; evidencePaths: string[];
 };
 
-async function startCloudHost(t: TestContext, label: string, opts: { receiverConfig?: boolean } = {}) {
+async function startCloudHost(t: TestContext, label: string, opts: { receiverConfig?: boolean; personalProtection?: 403 | 404 } = {}) {
   const root = await mkdtemp(path.join(os.tmpdir(), `optracall-e06-host-${label}-`));
   const dataRoot = path.join(root, 'host'), projectsRoot = path.join(root, 'projects');
   const pat = `synthetic-e06-${randomUUID()}`;
@@ -65,8 +65,9 @@ async function startCloudHost(t: TestContext, label: string, opts: { receiverCon
   const state: CloudState = {
     issueBody: serializeExternalWorkV2Register(register0),
     stateJson: JSON.stringify(initialCloudWorkState(register0, ISSUE, REPO, sha('reg'))),
-    comments: [], deliveryFiles: {}, tip: TIP, tree: TREE, blob: BLOB, runSha: RUN_SHA, reads: 0,
+    comments: [], deliveryFiles: {}, tip: TIP, tree: TREE, blob: BLOB, runSha: RUN_SHA, reads: 0, evidencePaths: [],
   };
+  const receiverConfig = { ...platformConfig(REPO), ...(opts.personalProtection ? { trustedAppIds: ['77'] } : {}) };
   const statePath = cloudStatePath(ISSUE);
 
   type Rpc = { id?: string | number; method?: string; params?: Record<string, any> };
@@ -79,7 +80,15 @@ async function startCloudHost(t: TestContext, label: string, opts: { receiverCon
       const result = (value: unknown) => response.writeHead(200, { 'content-type': 'application/json', 'mcp-session-id': 'synthetic-e06-session' }).end(JSON.stringify({ jsonrpc: '2.0', id: rpc.id, result: value }));
       if (endpoint.startsWith(`https://api.github.com/repos/${REPO}/`)) {
         state.reads++;
-        const platform = platformFromState({ stateJson: state.stateJson, tip: state.tip, files: 'deliveryFiles' in state ? state.deliveryFiles : {} });
+        state.evidencePaths.push(new URL(endpoint).pathname);
+        const route = new URL(endpoint).pathname;
+        if (opts.personalProtection && route.endsWith('/protection')) { response.writeHead(opts.personalProtection).end('{}'); return; }
+        if (opts.personalProtection && route.includes('/rules/branches/')) { json(['update', 'deletion', 'non_fast_forward'].map((type, index) => ({ type, ruleset_id: index ? 2 : 1, ruleset_source_type: 'Repository', ruleset_source: REPO }))); return; }
+        if (opts.personalProtection && /\/rulesets\/[12]$/.test(route)) {
+          const id = Number(route.split('/').at(-1));
+          json({ id, target: 'branch', source_type: 'Repository', source: REPO, enforcement: 'active', rules: id === 1 ? [{ type: 'update' }] : [{ type: 'deletion' }, { type: 'non_fast_forward' }], bypass_actors: id === 1 ? [{ actor_id: 77, actor_type: 'Integration', bypass_mode: 'always' }] : [] }); return;
+        }
+        const platform = platformFromState({ stateJson: state.stateJson, tip: state.tip, config: receiverConfig, files: 'deliveryFiles' in state ? state.deliveryFiles : {} });
         const fact = platform.response(endpoint);
         if (fact) { if (fact.format === 'json') json(fact.value); else response.writeHead(200, { 'content-type': 'text/plain' }).end(fact.value); return; }
         response.writeHead(404).end('synthetic evidence missing'); return;
@@ -133,7 +142,7 @@ async function startCloudHost(t: TestContext, label: string, opts: { receiverCon
 
   const host = createHost({
     cwd: process.cwd(), uiPorts: [UI_PORT], transportVersion: 'synthetic-e06', dataRoot, projectsRoot,
-    externalCloudReceiverConfig: opts.receiverConfig === false ? undefined : async () => platformConfig(REPO),
+    externalCloudReceiverConfig: opts.receiverConfig === false ? undefined : async () => receiverConfig,
   });
   t.after(async () => {
     try { await host.close(); } finally {
@@ -316,4 +325,18 @@ test('E06 host (c): product-default missing receiver config keeps the snapshot u
   assert.equal(out.pull.report.preserve.skipped, 'unproven', 'an unproven snapshot performs zero preservation');
   assert.equal((await f.ledger.listDeliveries(workId)).length, 0);
   assert.equal(await dirExists(path.join(f.dataRoot, 'external-delivery', workId)), false);
+});
+
+for (const status of [404, 403] as const) test(`normal Host receiver check preserves classic protection ${status} through the original connector`, async t => {
+  const f = await startCloudHost(t, `personal-${status}`, { personalProtection: status });
+  const workId = randomUUID();
+  await seedDeliveredWork(f, { workId, fileContent: Buffer.from('synthetic fixed report'), commentText: '合成交付正文' });
+  const check = await (await f.request('/api/external-dispatch/receiver-check', 'POST', { repositoryId: REPO })).json();
+  assert.equal(check.cloudReceiver.ready, status === 404, JSON.stringify(check));
+  assert.equal(f.state.evidencePaths.some(route => route.includes('/rules/branches/')), status === 404, 'missing classic policy permits ruleset inspection; unreadable policy cannot be bypassed');
+  if (status === 404) {
+    const pull = await (await f.request(`${f.route}/external-dispatch/works/${workId}/pull`, 'POST', {})).json();
+    assert.equal(pull.pull.snapshot.proofStatus, 'verified');
+    assert.equal(pull.pull.report.preserve.processed[0].preservation, 'preserved');
+  }
 });

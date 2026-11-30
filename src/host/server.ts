@@ -2332,7 +2332,10 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       const adapter = createGithubCloudReadAdapter(repositoryId, async request => {
         if (closing || ++requests > 4000) throw new Error('check-interrupted');
         const result = await serviceConnections.dispatchHostRead(binding, { ...request, hostContext: { assertCurrent: () => { if (closing) throw new Error('host-closing'); } } });
-        if (result.outcome !== 'succeeded') throw new Error('check-unavailable');
+        // Preserve typed absence: a real classic-policy 404 permits checking
+        // effective personal-repository rulesets. Permission failures remain
+        // distinct and must never be treated as an absent policy.
+        if (result.outcome !== 'succeeded') throw Object.assign(new Error('check-unavailable'), { code: result.code });
         return unwrapToolResult(result.value);
       });
       const result = await assessCloudReceiverReadiness(config, adapter);
