@@ -88,7 +88,7 @@ type Owner = { projectId: string; taskId: string };
 function fakeRead(options: {
   body: string; stateJson: string; comments?: unknown[]; issueOverride?: Record<string, unknown>;
   rejectWith?: { tool?: string; code: string }; branches?: unknown; failCommit?: boolean; missingState?: boolean;
-  log?: ReadLog[]; onRead?: (request: HostReadRequest) => void; run?: Record<string, unknown>; omitSeal?: boolean;
+  log?: ReadLog[]; onRead?: (request: HostReadRequest) => void; run?: Record<string, unknown>; omitSeal?: boolean; tip?: string;
 }): (owner: Owner, request: HostReadRequest) => Promise<HostReadResult> {
   const comments = options.comments ?? [];
   return async (_owner: Owner, request: HostReadRequest): Promise<HostReadResult> => {
@@ -101,7 +101,7 @@ function fakeRead(options: {
     if (request.tool === 'github_evidence') {
       if (options.failCommit && request.method === 'commit') return { outcome: 'rejected', code: 'service_request_failed', repositoryId: request.repositoryId };
       if (options.branches && request.method === 'state-ref' || options.missingState && request.method === 'blob') return { outcome: 'rejected', code: 'service_evidence_missing', repositoryId: request.repositoryId };
-      return ok(platformFromState({ stateJson: options.stateJson, omitSeal: options.omitSeal, runOverride: options.run }).read(request));
+      return ok(platformFromState({ stateJson: options.stateJson, tip: options.tip, omitSeal: options.omitSeal, runOverride: options.run }).read(request));
     }
     if (request.tool === 'issue_read' && request.method === 'get') {
       const issue = { number: ISSUE_NUMBER, body: options.body, user: { id: Number(PUBLISHER_ID), login: PUBLISHER_LOGIN }, state: 'open', ...(options.issueOverride ?? {}) };
@@ -783,4 +783,25 @@ test('E05 item2: comment pagination is bounded at 5 pages of 100', async t => {
   const snap = (out as { snapshot: import('../src/host/external-work-types.ts').CloudPullSnapshot }).snapshot;
   assert.equal(snap.counts.comments, 500);
   assert.ok(snap.counts.requests > 0);
+});
+
+
+test('PM: a first pull of another work cannot bypass this instance’s already observed repository history', async t => {
+  const { store } = await fixture(t);
+  const a = stateFor(makeRegister('history-work-A'));
+  const b = stateFor(makeRegister('history-work-B'), state => {
+    state.seq = 1;
+    state.events.push({ seq: 1, commentId: 100, commentStatus: 'created', requestId: 'r1', requestHash: 'e'.repeat(64), action: 'claim', principal: PUBLISHER_ID, kind: 'request', outcome: 'accepted', acceptedAt: iso(T0), runId: '55', eventId: 'issue_comment:1' });
+  });
+  await seed(store, 'history-work-A', a.body);
+  await seed(store, 'history-work-B', b.body);
+  const first = await makePull(store, fakeRead({ body: a.body, stateJson: a.stateJson, tip: 'a'.repeat(40) })).pull('project-1', 'task-1', 'history-work-A');
+  assert.equal(first.status, 'succeeded');
+  assert.equal(first.snapshot.proofStatus, 'verified');
+  const other = await makePull(store, fakeRead({ body: b.body, stateJson: b.stateJson, tip: 'b'.repeat(40) })).pull('project-1', 'task-1', 'history-work-B');
+  assert.equal(other.status, 'failed');
+  assert.equal(other.reason, 'cloud_history_changed');
+  assert.equal((await store.getCloudPull('history-work-B'))!.lastSuccess, undefined);
+  assert.equal((await store.getCloudPull('history-work-A'))!.lastSuccess!.cloudTipCommit, 'a'.repeat(40));
+  assert.deepEqual(await store.listInboxEvents('project-1', 'task-1'), [], 'the rejected fork imports no partial inbox fact');
 });

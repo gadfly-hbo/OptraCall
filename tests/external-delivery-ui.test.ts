@@ -415,50 +415,48 @@ test('S6b delivery panel: late delivery shows the quarantine callout and no-work
   } finally { empty.close(); }
 });
 
-test('S6b assets panel: exact allowlist, version detail with hash, references and entry availability render honestly', async t => {
-  const work = {
-    workId: 'work-1', revision: 1, status: 'authorized' as const, summary: '核查四店会员字段映射与重复记录',
-    grant: { ...grantView, assetRefs: [memberRef, metricRef] },
-    references: [{ deliveryId: 'delivery-new', revision: 1, createdAt: iso(-HOUR), preservation: 'preserved', assetsUsed: [memberRef] }],
-  };
-  const h = await harness(async (url: string) => String(url).endsWith('/assets')
-    ? Response.json({ projectId: 'project-a', taskId: 'task-a', works: [work] })
-    : String(url).endsWith('/settings') ? Response.json(unverifiedSettings) : Response.json({}));
+test('v0.5 assets: original local sources and pinned Skill are readable without any external grant or claim', async t => {
+  const source = { target: { kind: 'sap-method', methodId: 'method-1', version: 3, publishedHash: metricRef.hash }, title: '四店一致性方法', state: 'available', sha256: metricRef.hash, body: 'ORIGINAL_METHOD_BODY', range: { start: 0, end: 20, total: 20 }, recordedAt: null, businessTime: [], governance: null, declaration: null, relations: [], gaps: [] };
+  const result = (action: string, items: unknown[]) => ({ schemaVersion: 1, type: 'optracall.semantic-context-result', action, state: 'available', items, unknownTime: [], indexRevision: null, coverage: { complete: true, continuation: null, gaps: [] } });
+  const calls: string[] = [];
+  const h = await harness(async (url: string, init: any) => {
+    calls.push(String(url));
+    if (String(url).endsWith('/semantic-context')) { const input = JSON.parse(init.body); return Response.json(result(input.action, [source])); }
+    if (String(url).includes('/local-assets/skill')) return Response.json({ available: true, skill: { id: 'data-analysis', version: 'fixed-v1', sha256: memberRef.hash }, file: 'SKILL.md', content: [{ type: 'text', text: 'PINNED_SKILL [method](references/method.md)' }] });
+    return Response.json(unverifiedSettings);
+  });
   const counts: Record<string, number> = {};
-  const ui = h.mount(h.ExternalAssetAccessPanel, { projectId: 'project-a', taskId: 'task-a', taskName: '四店会员资料一致性核查', onSwitchPanel: panelSwitch(counts), onOpenSettings: () => { counts.settings = (counts.settings ?? 0) + 1; } });
+  const ui = h.mount(h.ExternalAssetAccessPanel, { projectId: 'project-a', taskId: 'task-a', taskName: '原任务', onSwitchPanel: panelSwitch(counts) });
   try {
     await ui.settle();
-    assert.match(ui.text(), /外部读取的是获准依据/);
-    assert.match(ui.text(), /获准资产/);
-    assert.match(ui.text(), /member-definition/);
-    assert.match(ui.text(), /v2\.1/);
-    assert.match(ui.text(), /studio-source/, 'the authority source is shown');
-    assert.match(ui.text(), /repeat-rate/, 'both allowlisted assets are offered');
-    // version detail locked to the exact hash
-    assert.match(ui.text(), /v3\.0|repeat-rate/);
-    assert.match(ui.text(), new RegExp(memberRef.hash.slice(0, 12)));
-    assert.match(ui.text(), /不静默|latest/, 'the no-latest-fallback statement is present');
-    // references
-    assert.match(ui.text(), /交付声明引用|实际引用/);
-    assert.match(ui.text(), /不证专业正确|不证采用|只证交付内容与范围/, 'the receipt scope disclaimer is present');
-    // entry availability card with real settings facts
-    assert.match(ui.text(), /入口与可用性/);
-    assert.match(ui.text(), /protected_mcp_endpoint_not_mounted|未挂载/, 'the unmounted protected entry is honest');
-    assert.match(ui.text(), /失败|保留/, 'failure-retention note present');
-    click(ui.tree(), node => node.type === 'button' && text(node).includes('查看交付与验收'));
-    assert.deepEqual(counts, { delivery: 1 });
+    assert.match(ui.text(), /语义与分析依据/);
+    assert.match(ui.text(), /不依赖 GitHub 或外派领取/);
+    assert.match(ui.text(), /四店一致性方法/);
+    const reads = findAll(ui.tree(), node => node.type === 'button' && text(node) === '读取准确版本');
+    click([reads[0]], () => true); await ui.settle();
+    assert.match(ui.text(), /ORIGINAL_METHOD_BODY/);
+    assert.match(ui.text(), new RegExp(metricRef.hash));
+    const skillButton = findAll(ui.tree(), node => node.type === 'button' && text(node) === '读取准确版本').at(-1)!;
+    click([skillButton], () => true); await ui.settle();
+    assert.match(ui.text(), /PINNED_SKILL/);
+    assert.match(ui.text(), /读取参考 · references\/method.md/);
+    assert.ok(calls.every(url => !url.endsWith('/external-dispatch/assets')), 'local reading never depends on work/grant/claim snapshots');
+    click(ui.tree(), node => node.type === 'button' && text(node) === '← 原任务');
+    assert.deepEqual(counts, { chat: 1 });
   } finally { ui.close(); }
 });
 
-test('S6b assets panel: without reads or grants the panel stays honest and never invents usage', async t => {
-  const h = await harness(async (url: string) => String(url).endsWith('/assets')
-    ? Response.json({ projectId: 'project-a', taskId: 'task-a', works: [] })
-    : String(url).endsWith('/settings') ? Response.json(unverifiedSettings) : Response.json({}));
+test('v0.5 assets: no work and no saved graph never invent asset usage or a remote MCP entrance', async t => {
+  const result = { schemaVersion: 1, type: 'optracall.semantic-context-result', action: 'find', state: 'available', items: [], unknownTime: [], indexRevision: null, coverage: { complete: true, continuation: null, gaps: [] } };
+  const h = await harness(async (url: string) => String(url).endsWith('/semantic-context') ? Response.json(result) : String(url).includes('/local-assets/skill') ? Response.json({ available: false, reason: 'task_skill_not_enabled' }) : Response.json(unverifiedSettings));
   const ui = h.mount(h.ExternalAssetAccessPanel, { projectId: 'project-a', taskId: 'task-a', taskName: '任务', onSwitchPanel: () => {} });
   try {
     await ui.settle();
-    assert.match(ui.text(), /尚无外部读取回执|资产被列出不等于已经读取或采用/, 'the empty receipt note is exact');
-    assert.match(ui.text(), /本次未授权外部读取任何资产|尚未授权/, 'no allowlist is invented');
+    assert.match(ui.text(), /当前范围尚无匹配来源/);
+    assert.match(ui.text(), /本任务未启用固定 Skill/);
+    click(ui.tree(), node => node.type === 'button' && text(node) === '查看已有语义图及来源'); ui.render();
+    assert.match(ui.text(), /尚无已保存的语义图读取记录/);
+    assert.ok(!ui.text().includes('受保护入口已挂载'));
   } finally { ui.close(); }
 });
 

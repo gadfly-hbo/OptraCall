@@ -431,3 +431,20 @@ test('asset references and summaries round-trip without losing identity separati
   const choice = await store.getInternalChoice('project-1', 'task-2');
   assert.equal(choice?.mode, 'internal');
 });
+
+test('PM: a trust-domain head is shared by all works and atomically rejects competing history advances', async t => {
+  const { root, store } = await fixture(t);
+  const domain = sha256('same-repository/ref/genesis/config'), a = 'a'.repeat(40), b = 'b'.repeat(40), c = 'c'.repeat(40);
+  assert.equal(await store.getCloudHead(domain), null);
+  await store.advanceCloudHead(domain, a, null);
+  const restarted = new ExternalWorkStore({ dataRoot: root, now }); await restarted.init();
+  assert.equal(await restarted.getCloudHead(domain), a, 'the repository head survives restart without a task/work identity');
+  const competing = await Promise.allSettled([store.advanceCloudHead(domain, b, a), restarted.advanceCloudHead(domain, c, a)]);
+  assert.equal(competing.filter(result => result.status === 'fulfilled').length, 1);
+  assert.equal(competing.filter(result => result.status === 'rejected' && result.reason.code === 'external_cloud_history_changed').length, 1);
+  const tip = await store.getCloudHead(domain);
+  assert.ok(tip === b || tip === c);
+  assert.deepEqual(await store.listWorks(), [], 'only proof history changed: zero work/grant/claim/publication');
+  const other = sha256('different-repository/ref/genesis/config');
+  assert.equal(await store.getCloudHead(other), null, 'independent trust domains stay separate');
+});

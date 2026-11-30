@@ -22,7 +22,7 @@ import type { ExternalWork, WorkGrant } from '../src/host/external-work-types.ts
 
 const sha = (value: string) => createHash('sha256').update(value).digest('hex');
 const HOUR = 3_600_000;
-const EXTERNAL_TOOLS = ['external_work_read', 'external_work_publish', 'external_delivery_read', 'external_delivery_review'];
+const EXTERNAL_TOOLS = ['external_work_propose', 'external_work_read', 'external_work_publish', 'external_delivery_read', 'external_delivery_review'];
 
 function portFor(dataRoot: string, owner: { projectId: string; taskId: string }) {
   const store = new ExternalWorkStore({ dataRoot });
@@ -78,7 +78,7 @@ test('R-W1: a real Pi task registers the four external tools and their calls pub
   const { delivery } = await f.store.recordPreservedDelivery({ workId, revision: 1, claimId: claim.claimId, epoch: claim.epoch, idempotencyKey: `k-${randomUUID()}`, manifestHash, preservation: 'preserved', storage: [{ logicalPath: 'r.md', relativePath: 'd/r.md', sha256: sha('x'), bytes: 1 }], facts: { done: ['完成'], notDone: [], failed: [], unknown: [] } });
 
   let observedContext: { requestId?: string; sessionId?: string; toolCallId?: string; hasAssert?: boolean } = {};
-  const recordingPort = async (action: 'work-read' | 'publish' | 'delivery-read' | 'review', input: Record<string, unknown>, context: { requestId: string; sessionId: string; toolCallId: string; assertCurrent: () => void; signal: AbortSignal }) => {
+  const recordingPort = async (action: 'propose' | 'work-read' | 'publish' | 'delivery-read' | 'review', input: Record<string, unknown>, context: { requestId: string; sessionId: string; toolCallId: string; assertCurrent: () => void; signal: AbortSignal }) => {
     observedContext = { requestId: context.requestId, sessionId: context.sessionId, toolCallId: context.toolCallId, hasAssert: typeof context.assertCurrent === 'function' };
     return f.port(action, input, context);
   };
@@ -230,8 +230,7 @@ const E2E_DISCLOSURE = '会员定义：连续 90 天内有购买行为的会员�
 const E2E_NOW = Date.now();
 const E2E_VALID_FROM = e2eIso(E2E_NOW - HOUR);
 const E2E_VALID_UNTIL = e2eIso(E2E_NOW + 48 * HOUR);
-const e2eIssueWriteSchema = { type: 'object', properties: { owner: { type: 'string' }, repo: { type: 'string' }, title: { type: 'string' }, body: { type: 'string' } }, required: ['owner', 'repo', 'title', 'body'], additionalProperties: false };
-const e2eCommentSchema = { type: 'object', properties: { owner: { type: 'string' }, repo: { type: 'string' }, issueNumber: { type: 'number' }, body: { type: 'string' } }, required: ['owner', 'repo', 'issueNumber', 'body'], additionalProperties: false };
+import { issueWriteSchema as e2eIssueWriteSchema, commentSchema as e2eCommentSchema } from './fixtures/github-issue-tools.ts';
 const e2eIssueWrite: ServiceTool = { name: 'issue_write', semanticName: 'issue_write', scope: 'collaborate', action: 'collaborate', write: true, requiresConfirmation: false, inputSchema: e2eIssueWriteSchema };
 const e2eAddComment: ServiceTool = { ...e2eIssueWrite, name: 'add_issue_comment', inputSchema: e2eCommentSchema };
 type E2EConnectorCall = { toolName: string; arguments: Record<string, unknown> };
@@ -250,13 +249,13 @@ async function e2eConnectorFixture(t: TestContext) {
       if (input.toolName === 'issue_write') {
         const number = nextIssue++;
         issues.set(number, { title: String(args.title ?? ''), body: String(args.body ?? ''), comments: [] });
-        return { structuredContent: { number, html_url: `https://github.invalid/${E2E_REPO}/issues/${number}` }, content: [{ type: 'text', text: `created issue ${number}` }] };
+        return { structuredContent: { number, html_url: `https://github.com/${E2E_REPO}/issues/${number}` }, content: [{ type: 'text', text: `created issue ${number}` }] };
       }
-      const number = Number(args.issueNumber);
+      const number = Number(args.issue_number);
       const issue = issues.get(number);
       if (!issue) return { content: [{ type: 'text', text: 'no such issue' }], isError: true };
       issue.comments.push(String(args.body ?? ''));
-      return { structuredContent: { id: 5000 + issue.comments.length }, content: [{ type: 'text', text: 'commented' }] };
+      return { structuredContent: { id: String(5000 + issue.comments.length), html_url: `https://github.com/${E2E_REPO}/issues/${number}#issuecomment-${5000 + issue.comments.length}` } };
     },
     close: async () => {},
   };
@@ -403,10 +402,36 @@ test('E04 e2e: a needs-supplement review sends a safe consumable control through
   assert.equal(control.deliveryId, deliveryId);
   assert.ok(!actualBody.includes('华南区口径未核，需要补充。'), 'a local reason is not disclosure consent');
   assert.ok(actualBody.includes(work.deliveryCriteria));
-  assert.equal((comments[0]!.arguments as { issueNumber: number }).issueNumber, 101, 'the revision follows the same Issue');
+  assert.equal((comments[0]!.arguments as { issue_number: number }).issue_number, 101, 'the revision follows the same Issue');
   assert.equal(f.issues.get(101)!.body, template, 'the original Issue body is untouched');
   assert.deepEqual(f.issues.get(101)!.comments, [actualBody]);
   // old facts stay readable
   assert.equal((await f.store.listDeliveries(work.workId)).length, 1);
   assert.equal((await f.store.listReviews(work.workId)).length, 1);
+});
+
+test('PM: original Pi native persists a local proposal without authorization, publication or quota records', { timeout: 60000 }, async t => {
+  const f = await runtimeFixture(t);
+  const proposal = { goal: '核对当前资料', scope: '只核对字段映射', forbidden: '不修改生产', summary: '字段映射核查', deliveryCriteria: '交回准确差异和未知' };
+  f.provider.setResponder(({ recentToolResults }) => recentToolResults.length ? { text: '已准备建议供用户确认，可以内部完成。' } : { calls: [{ name: 'external_work_propose', arguments: proposal }] });
+  const agent = f.create({ externalWork: f.port });
+  const opened = await agent.open();
+  assert.ok(opened.tools.includes('external_work_propose'));
+  assert.equal((await agent.start('准备外派建议，尚不授权。', 'proposal-original-turn').completion).outcome, 'completed');
+  const snapshot = await agent.snapshot();
+  const result = snapshot.messages.find((message: any) => message.role === 'toolResult' && message.toolName === 'external_work_propose');
+  assert.ok(result);
+  assert.notEqual((result as any).isError, true, JSON.stringify(result));
+  const text = providerMessageText(result.content);
+  const value = JSON.parse(text);
+  assert.deepEqual(value.proposal, proposal);
+  assert.equal(value.projectId, f.owner.projectId);
+  assert.equal(value.taskId, f.owner.taskId);
+  assert.equal(value.sessionId, opened.sessionId);
+  assert.equal(value.requestId, 'proposal-original-turn');
+  assert.deepEqual(await f.store.listWorks(), []);
+  assert.deepEqual(await f.store.listGrants({ projectId: f.owner.projectId }), []);
+  await agent.close();
+  const native = await readFile(snapshot.sessionFile!, 'utf8');
+  assert.ok(native.includes('optracall.external-work-proposal') && native.includes('proposal-original-turn'));
 });

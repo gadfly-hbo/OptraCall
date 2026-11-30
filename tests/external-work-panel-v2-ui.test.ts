@@ -473,7 +473,7 @@ test('E09 host routes: summary exposes the additive per-work fields and settings
   assert.equal(view.pull.mode, 'manual');
   assert.equal(view.pull.polling, false);
   const settings = await (await host.request('/api/external-dispatch/settings', 'GET')).json();
-  assert.deepEqual(settings.cloudReceiver, { ready: false, reason: 'cloud_receiver_not_configured' }, 'the honest receiver state is additive on settings');
+  assert.deepEqual(settings.cloudReceiver, { ready: false, configured: false, reason: 'cloud_receiver_not_configured' }, 'the honest receiver state is additive on settings');
   assert.equal(settings.localMcp, null, 'no task session ran yet — honest 尚无会话记录');
   assert.equal(settings.core.github.status, 'disconnected', 'the existing core rows keep their semantics');
 });

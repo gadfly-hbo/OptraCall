@@ -134,7 +134,7 @@ test('RU2-04 TaskEntryBanner mirrors the frozen task-entry-context with the real
     assert.ok(banner, 'frozen data-testid task-entry-context');
     assert.match(text(banner), /原归属：分析 Task/);
     assert.match(text(banner), /项目 · 四店会员资料核查/);
-    assert.match(text(banner), /原关联事项 · 会员资料治理/);
+    assert.match(text(banner), /来源 Case · 会员资料治理/);
     const back = byTestId(withCase.tree(), 'return-source-case');
     assert.ok(back, 'frozen data-testid return-source-case');
     assert.match(text(back), /返回来源 Case/);
@@ -201,13 +201,13 @@ test('RU2-06 TaskDraftDesk shows the retained draft in its own tab without losin
 // 外部协作面板的页签条同为四入口（含 draft 接线）
 // ---------------------------------------------------------------------------
 
-test('RU2-07 ExternalWorkPanel tab strip offers the four frozen entries and switches to draft', async () => {
+test('RU2-07 shared TaskViewTabs used by collaboration subpages offers the four frozen entries and switches to draft', async () => {
   const h = await harness(emptyDispatchFetcher);
   const counts: Record<string, number> = {};
-  const ui = h.mount(h.ExternalWorkPanel, {
+  const ui = h.mount(h.TaskViewTabs, {
     projectId: 'project-a', taskId: 'task-a', taskName: '四店会员资料一致性核查', archived: false,
-    panel: 'external', externalCount: 1, refreshToken: 0,
-    onSwitchPanel: (panel: string) => { counts[panel] = (counts[panel] ?? 0) + 1; },
+    current: 'external', externalCount: 1, refreshToken: 0,
+    onSwitch: (panel: string) => { counts[panel] = (counts[panel] ?? 0) + 1; },
     onOpenDrawer: () => {}, onOpenGrantSnapshot: () => {},
   });
   try {

@@ -14,7 +14,7 @@ function fixture() {
   state.lastWriter = { ...run, parentCommit: commit.parents[0]!, acceptedAt: candidateAt };
   const stateBytes = JSON.stringify(state), marker = makeFinalization({ stateCommit: commit.sha, stateBytes, state, run, finalizedAt, config });
   const facts = {
-    commit: { sha: commit.sha, parents: [{ sha: commit.parents[0] }], commit: { message: commit.message, tree: { sha: commit.treeSha }, verification: { verified: true, reason: 'valid' } }, committer: { id: Number(run.writerId) } },
+    commit: { sha: commit.sha, parents: [{ sha: commit.parents[0] }], commit: { message: commit.message, tree: { sha: commit.treeSha }, verification: { verified: true, reason: 'valid' } }, author: { id: Number(run.writerId) }, committer: { id: Number(run.writerId), login: 'synthetic-bot' } },
     protection: { enforce_admins: { enabled: true }, allow_deletions: { enabled: false }, allow_force_pushes: { enabled: false }, restrictions: { users: [{ id: Number(run.writerId) }], apps: [], teams: [] } },
     run: { id: 71, run_attempt: 2, event: 'issue_comment', path: config.workflowPath, head_sha: 'd'.repeat(40), repository: { full_name: config.repository, id: 123 } },
     jobs: { total_count: 1, jobs: [{ id: 72, run_id: 71, run_attempt: 2, name: 'Receive work protocol comments', head_sha: 'd'.repeat(40), status: 'completed', conclusion: 'failure', started_at: candidateAt, completed_at: '2026-11-30T10:00:01.000Z' }] },
@@ -26,6 +26,7 @@ function fixture() {
     switch (request.method) {
       case 'commit': return facts.commit;
       case 'protection': return facts.protection;
+      case 'branch-rules': return [];
       case 'run': return facts.run;
       case 'jobs': return facts.jobs;
       case 'job-logs': return facts.logs;
@@ -79,4 +80,13 @@ test('marker parser rejects embedded, truncated, extra-field and noncanonical ti
   const f = fixture(), line = `${FINALIZATION_PREFIX}${JSON.stringify(f.marker)}`;
   assert.deepEqual(finalizationsFromLog(line), [f.marker]);
   for (const invalid of [`quote ${line}`, `> ${line}`, line.slice(0, -1), `${FINALIZATION_PREFIX}${JSON.stringify({ ...f.marker, extra: true })}`, `${FINALIZATION_PREFIX}${JSON.stringify({ ...f.marker, finalizedAt: '2026-11-30' })}`]) assert.deepEqual(finalizationsFromLog(invalid), []);
+});
+
+
+test('verified App author and GitHub web-flow signing committer are separate identities, never inferred from actor or ACK', async () => {
+  const f = fixture();
+  f.facts.commit.committer = { id: 19864447, login: 'web-flow' };
+  assert.deepEqual(await f.verify(), f.marker);
+  f.facts.commit.author.id = 9999;
+  assert.equal(await f.verify(), null, 'a verified GitHub signature cannot substitute a human author for the registered writer');
 });

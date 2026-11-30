@@ -58,6 +58,7 @@ export type ExternalDeliveryPreservationEntry = {
 };
 /** v0.5 E09：summary 加法字段后的每 work 视图（旧 Host 响应缺字段时全部按缺省处理）。 */
 export type ExternalWorkSummaryV2Entry = ExternalWorkSummaryEntry & {
+  stopRequests?: ExternalStopRequestRecord[];
   protocol?: 'optracall-work/v2';
   cloudPull?: { lastSuccess: CloudPullSnapshot | null; lastAttempt: CloudPullAttempt; preserve: CloudPreserveReport | null } | null;
   deliveryPreservation?: ExternalDeliveryPreservationEntry[];
@@ -87,6 +88,9 @@ export const cloudPullFailureText: Record<string, string> = {
   rate_limited: 'GitHub 读取被限流，请稍后重试。',
   cloud_state_missing: '云端可信状态记录缺失；接单器可能尚未登记本工作。',
   cloud_read_shape_invalid: '云端状态读取结果不合法，本次未导入。',
+  cloud_proof_unproven: '本次云端状态尚无完整证明，已保留旧快照。',
+  cloud_history_changed: '云端历史与本机已保存的记录不连续，请维护者核对；旧快照保留。',
+  cloud_trust_changed: '接单器可信配置已变化，请核对原授权；旧快照保留。',
   issue_body_changed: '工单登记正文已变化，只读核定前不导入新状态。',
   'not-published': '工单尚未确认发布，没有可拉取的云端状态。',
   'work-not-pullable': '当前工作不处于可拉取状态。',
@@ -161,7 +165,7 @@ export type ExternalDispatchSettings = {
   };
   optional: { optional: true; defaultState: 'integration_unverified'; connection: string; ready: boolean; verification: { apiOnline: string; connector: string; joint: string }; quota: { limit: number } };
   /** v0.5 E09 加法：云端接单器的真实就绪状态；workflow 细节只在 ready 且 Host 提供时出现。 */
-  cloudReceiver?: { ready: boolean; reason?: string; workflow?: { path: string; stateRef?: string; reviewedCodeSha?: string } };
+  cloudReceiver?: { ready: boolean; configured?: boolean; checkedAt?: string; reason?: string; workflow?: { path: string; stateRef?: string; reviewedCodeSha?: string } };
   /** v0.5 E09 加法：最近一次任务会话观察到的本地资产 MCP 能力；null＝尚无会话记录。 */
   localMcp?: { observedAt: string; projectId: string; taskId: string; tools?: string[]; clientCalls?: number; serverHandlerCalls?: number; failure?: string } | null;
 };
@@ -263,6 +267,9 @@ export async function publishExternalWork(projectId: string, taskId: string, wor
 export async function readExternalDispatchSettings(signal?: AbortSignal): Promise<ExternalDispatchSettings> {
   return request('/api/external-dispatch/settings', 'GET', undefined, signal);
 }
+export async function checkExternalCloudReceiver(repositoryId: string): Promise<{ cloudReceiver: NonNullable<ExternalDispatchSettings['cloudReceiver']> }> {
+  return request('/api/external-dispatch/receiver-check', 'POST', { repositoryId });
+}
 /** R-U1: the real qualified-asset authorization candidates (exact name/version/authority/scope). */
 export type ExternalAssetCandidate = ExternalAssetRef & { title: string; scope: string };
 export async function readExternalAssetCandidates(projectId: string, taskId: string, signal?: AbortSignal): Promise<{ projectId: string; taskId: string; candidates: ExternalAssetCandidate[] }> {
@@ -278,7 +285,7 @@ export type ExternalDispatchOptions = {
   github: { connectionId: string; accountId: string; accountLabel?: string; repositories: string[] } | null;
   enterprises: { id: string; name: string }[];
   associatedEnterpriseId: string | null;
-  cloudReceiver: { ready: boolean; reason?: string };
+  cloudReceiver: { ready: boolean; configured?: boolean; checkedAt?: string; reason?: string };
 };
 export async function readExternalDispatchOptions(projectId: string, taskId: string, signal?: AbortSignal): Promise<ExternalDispatchOptions> {
   const value = await request<ExternalDispatchOptions>(`${owner(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`)}/dispatch-options`, 'GET', undefined, signal);

@@ -12,8 +12,7 @@ import type { HostDispatchRequest } from '../src/host/service-connection-manager
 
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');
 
-const issueWriteSchema = { type: 'object', properties: { owner: { type: 'string' }, repo: { type: 'string' }, title: { type: 'string' }, body: { type: 'string' } }, required: ['owner', 'repo', 'title', 'body'], additionalProperties: false };
-const commentSchema = { type: 'object', properties: { owner: { type: 'string' }, repo: { type: 'string' }, issueNumber: { type: 'number' }, body: { type: 'string' } }, required: ['owner', 'repo', 'issueNumber', 'body'], additionalProperties: false };
+import { issueWriteSchema, commentSchema } from './fixtures/github-issue-tools.ts';
 const readSchema = { type: 'object', properties: { owner: { type: 'string' }, repo: { type: 'string' } }, required: ['owner', 'repo'], additionalProperties: false };
 const issueWrite: ServiceTool = { name: 'issue_write', semanticName: 'issue_write', scope: 'collaborate', action: 'collaborate', write: true, requiresConfirmation: false, inputSchema: issueWriteSchema };
 const addIssueComment: ServiceTool = { ...issueWrite, name: 'add_issue_comment', inputSchema: commentSchema };
@@ -22,7 +21,7 @@ const issueRead: ServiceTool = { ...issueWrite, name: 'issue_read', scope: 'read
 async function fixture(t: { after(fn: () => Promise<void>): void }, options: Partial<ConstructorParameters<typeof ServiceConnectionManager>[0]> = {}) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'optracall-host-dispatch-'));
   const calls: Array<Record<string, unknown>> = [];
-  let reply: (input: Record<string, unknown>) => Promise<unknown> = async () => ({ structuredContent: { number: 101, html_url: 'https://github.com/owner/one/issues/101' }, content: [{ type: 'text', text: 'created issue #101' }] });
+  let reply: (input: Record<string, unknown>) => Promise<unknown> = async input => input.toolName === 'add_issue_comment' ? { structuredContent: { id: '888', html_url: `https://github.com/owner/one/issues/${(input.arguments as Record<string, unknown>).issue_number}#issuecomment-888` } } : { structuredContent: { method: 'create', issue: { id: '900001', url: 'https://github.com/owner/one/issues/101' } }, content: [{ type: 'text', text: JSON.stringify({ id: '900001', url: 'https://github.com/owner/one/issues/101' }) }] };
   const backend = {
     verify: async (connection: import('../src/host/service-connection-types.ts').ServiceConnection) => ({ accountId: '42', accountLabel: 'fixture-account', scopes: connection.scopes, tools: [issueWrite, addIssueComment, issueRead].filter(tool => connection.scopes.includes(tool.scope)), repositories: connection.repositories }),
     invoke: async (input: import('../src/host/service-connection-mcp.ts').RemoteServiceInvoke) => { calls.push(input as unknown as Record<string, unknown>); return reply(input as unknown as Record<string, unknown>); },
@@ -72,7 +71,7 @@ test('host-only dispatch journals a stable work-derived operation without any fo
   assert.equal(attempt.requestId, `host:work-1:1:issue-create`);
   assert.notEqual(attempt.requestId, 'request');
   assert.notEqual(attempt.toolCallId, 'call');
-  assert.deepEqual(calls[0]!.arguments, { owner: 'owner', repo: 'one', title: '外派：合成工作', body: 'exact outbound body' });
+  assert.deepEqual(calls[0]!.arguments, { method: 'create', owner: 'owner', repo: 'one', title: '外派：合成工作', body: 'exact outbound body' });
   assert.equal(calls[0]!.toolName, 'issue_write');
   assert.deepEqual((calls[0]!.connection as { repositories: string[] }).repositories, ['owner/one']);
 });
@@ -83,8 +82,32 @@ test('a repeated host dispatch for the same work revision returns the original o
   const second = await manager.dispatchHostOperation(binding, hostRequest({ hostContext: { assertCurrent() {} } }));
   assert.equal(second.outcome, 'succeeded');
   assert.equal(second.operationId, first.operationId);
+  assert.equal(second.issueNumber, first.issueNumber);
+  assert.equal(second.resultId, first.resultId);
   assert.equal(calls.length, 1);
   assert.equal((await manager.store.listOperations({ projectId: 'project-1', taskId: 'task-1' })).total, 1);
+});
+
+test('distinct approved comments in the same work revision each invoke once and retain their own exact ACK', async t => {
+  const { manager, binding, calls, setReply } = await fixture(t);
+  let id = 1000;
+  setReply(async () => ({ structuredContent: { id: String(++id), html_url: `https://github.com/owner/one/issues/101#issuecomment-${id}` } }));
+  const comment = (body: string) => hostRequest({ action: 'issue-comment', issueNumber: 101, body, bodyHash: sha256(body) });
+  const first = await manager.dispatchHostOperation(binding, comment('approved review'));
+  const second = await manager.dispatchHostOperation(binding, comment('approved cancellation'));
+  assert.equal(first.outcome, 'succeeded'); assert.equal(second.outcome, 'succeeded');
+  assert.notEqual(first.operationId, second.operationId);
+  assert.notEqual(first.resultId, second.resultId);
+  assert.equal(calls.length, 2);
+  for (const [body, result] of [['approved review', first], ['approved cancellation', second]] as const) {
+    assert.deepEqual(await manager.dispatchHostOperation(binding, comment(body)), result);
+  }
+  assert.equal(calls.length, 2, 'neither known result is posted twice');
+  setReply(async () => { throw new Error('response lost'); });
+  const lost = await manager.dispatchHostOperation(binding, comment('approved supplement'));
+  assert.equal(lost.outcome, 'unknown');
+  assert.equal((await manager.dispatchHostOperation(binding, comment('approved supplement'))).outcome, 'unknown');
+  assert.equal(calls.length, 3, 'unknown comment is not posted twice either');
 });
 
 test('host dispatch refuses other services, unsupported actions, outside repositories and forged hashes before journaling', async t => {
@@ -186,7 +209,7 @@ test('foreground port behavior is unchanged: reads work and the write operation 
   const { manager, port } = await fixture(t);
   const read = await port.call({ service: 'github', toolName: 'issue_read', args: { owner: 'owner', repo: 'one' } }, foregroundContext());
   assert.equal(read.details.serviceConnection, true);
-  const write = await port.call({ service: 'github', toolName: 'issue_write', args: { owner: 'owner', repo: 'one', title: '前台标题', body: '前台正文' } }, foregroundContext({ confirm: async () => true }));
+  const write = await port.call({ service: 'github', toolName: 'issue_write', args: { method: 'create', owner: 'owner', repo: 'one', title: '前台标题', body: '前台正文' } }, foregroundContext({ confirm: async () => true }));
   const foregroundOperation = write.details.operation as { operationId: string; status: string };
   assert.equal(foregroundOperation.status, 'succeeded');
   assert.equal(foregroundOperation.operationId, sha256(JSON.stringify(['project', 'task', 'request', 'call'])));

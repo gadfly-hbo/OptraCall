@@ -34,6 +34,7 @@ export type StoredExternalState = {
   /** v0.5 E05（schema 2 加法）：一键手动拉取的云端投影；旧 schema 1 文件缺键照常读为空。 */
   cloudPulls: CloudPullRecord[];
   cloudEvents: CloudPullEvent[];
+  cloudHeads: { trustDomain: string; commit: string; updatedAt: string }[];
 };
 
 // —— S5 WorkBuddy 可选适配记录（schema:1 可选键；桩阶段仅类型与哨兵） ——
@@ -95,7 +96,7 @@ const EXECUTOR_ATTEMPT_STATUSES: readonly ExecutorAttemptStatus[] = ['prepared',
 const CLOUD_PULL_ATTEMPT_STATUSES: readonly CloudPullAttemptStatus[] = ['succeeded', 'failed', 'cancelled'];
 const CLOUD_PULL_FAILURE_REASONS: readonly CloudPullFailureReason[] = ['account_changed', 'binding_changed', 'connector_failed', 'rate_limited', 'cloud_state_missing', 'cloud_read_shape_invalid', 'issue_body_changed', 'not-published', 'work-not-pullable', 'sync_in_progress', 'cancelled', 'host_closing', 'grant_expired', 'work_cancelled', 'budget_exceeded', 'cloud_proof_unproven', 'cloud_history_changed', 'cloud_trust_changed'];
 const CLOUD_PULL_PROOF_STATUSES: readonly CloudPullSnapshot['proofStatus'][] = ['verified', 'unproven', 'invalid'];
-const emptyState = (): StoredExternalState => ({ schema: 1, version: 0, grants: [], works: [], claims: [], publications: [], deliveries: [], reviews: [], inboxEvents: [], resumeReceipts: [], internalChoices: [], resumePauses: [], stopRequests: [], workbuddyConfigs: [], executorAttempts: [], cloudPulls: [], cloudEvents: [] });
+const emptyState = (): StoredExternalState => ({ schema: 1, version: 0, grants: [], works: [], claims: [], publications: [], deliveries: [], reviews: [], inboxEvents: [], resumeReceipts: [], internalChoices: [], resumePauses: [], stopRequests: [], workbuddyConfigs: [], executorAttempts: [], cloudPulls: [], cloudEvents: [], cloudHeads: [] });
 
 /** Drop explicit `undefined` optional fields so strict key checks stay exact. */
 function clean(value: Record<string, unknown>): Record<string, unknown> {
@@ -594,13 +595,13 @@ function parseCloudPullEvent(input: unknown, corrupt = 'external_record_invalid'
 function parseState(input: unknown): StoredExternalState {  const corrupt = (message = 'external_store_corrupt'): ExternalWorkError => new ExternalWorkError(message, 503);
   try {
     if (!externalRecord(input) || (input.schema !== 1 && input.schema !== 2) || !Number.isSafeInteger(input.version) || Number(input.version) < 0) throw corrupt();
-    externalKeys(input, ['schema', 'version', 'grants', 'works', 'claims', 'publications', 'deliveries', 'reviews', 'inboxEvents', 'resumeReceipts', 'internalChoices', 'resumePauses', 'stopRequests', 'workbuddyConfigs', 'executorAttempts', 'cloudPulls', 'cloudEvents']);
+    externalKeys(input, ['schema', 'version', 'grants', 'works', 'claims', 'publications', 'deliveries', 'reviews', 'inboxEvents', 'resumeReceipts', 'internalChoices', 'resumePauses', 'stopRequests', 'workbuddyConfigs', 'executorAttempts', 'cloudPulls', 'cloudEvents', 'cloudHeads']);
     // S4b/S5/E05 optional keys: ledgers written before them stay readable (missing → empty).
-    const lists = ['grants', 'works', 'claims', 'publications', 'deliveries', 'reviews', 'inboxEvents', 'resumeReceipts', 'internalChoices', 'resumePauses', 'stopRequests', 'workbuddyConfigs', 'executorAttempts', 'cloudPulls', 'cloudEvents'] as const;
+    const lists = ['grants', 'works', 'claims', 'publications', 'deliveries', 'reviews', 'inboxEvents', 'resumeReceipts', 'internalChoices', 'resumePauses', 'stopRequests', 'workbuddyConfigs', 'executorAttempts', 'cloudPulls', 'cloudEvents', 'cloudHeads'] as const;
     for (const key of lists) { const raw = input[key] ?? []; if (!Array.isArray(raw) || (raw as unknown[]).length > MAX_RECORDS) throw corrupt(); }
     const total = lists.reduce((sum, key) => sum + ((input[key] ?? []) as unknown[]).length, 0);
     if (total > MAX_RECORDS) throw corrupt('external_store_full');
-    const state: StoredExternalState = { schema: input.schema, version: Number(input.version), grants: [], works: [], claims: [], publications: [], deliveries: [], reviews: [], inboxEvents: [], resumeReceipts: [], internalChoices: [], resumePauses: [], stopRequests: [], workbuddyConfigs: [], executorAttempts: [], cloudPulls: [], cloudEvents: [] };
+    const state: StoredExternalState = { schema: input.schema, version: Number(input.version), grants: [], works: [], claims: [], publications: [], deliveries: [], reviews: [], inboxEvents: [], resumeReceipts: [], internalChoices: [], resumePauses: [], stopRequests: [], workbuddyConfigs: [], executorAttempts: [], cloudPulls: [], cloudEvents: [], cloudHeads: [] };
     state.workbuddyConfigs = ((input.workbuddyConfigs ?? []) as unknown[]).map(item => parseWorkBuddyConfig(item, 'external_store_corrupt'));
     state.executorAttempts = ((input.executorAttempts ?? []) as unknown[]).map(item => parseExecutorAttempt(item, 'external_store_corrupt'));
     state.grants = (input.grants as unknown[]).map(item => parseGrant(item, 'external_store_corrupt'));
@@ -616,6 +617,13 @@ function parseState(input: unknown): StoredExternalState {  const corrupt = (mes
     state.stopRequests = ((input.stopRequests ?? []) as unknown[]).map(item => parseStopRequest(item, 'external_store_corrupt'));
     state.cloudPulls = ((input.cloudPulls ?? []) as unknown[]).map(item => parseCloudPullRecord(item, 'external_store_corrupt'));
     state.cloudEvents = ((input.cloudEvents ?? []) as unknown[]).map(item => parseCloudPullEvent(item, 'external_store_corrupt'));
+    state.cloudHeads = ((input.cloudHeads ?? []) as unknown[]).map(value => {
+      if (!externalRecord(value)) throw new ExternalWorkError('external_store_corrupt', 503);
+      externalKeys(value, ['trustDomain', 'commit', 'updatedAt']);
+      if (typeof value.commit !== 'string' || !/^[a-f0-9]{40}$/.test(value.commit)) throw new ExternalWorkError('external_store_corrupt', 503);
+      return { trustDomain: externalHash(value.trustDomain), commit: value.commit, updatedAt: externalDate(value.updatedAt) };
+    });
+
     const unique = <T, K>(items: T[], key: (item: T) => K, message = 'external_store_corrupt') => {
       const seen = new Set<K>();
       for (const item of items) { const identity = key(item); if (seen.has(identity)) throw corrupt(message); seen.add(identity); }
@@ -631,6 +639,7 @@ function parseState(input: unknown): StoredExternalState {  const corrupt = (mes
     unique(state.resumeReceipts, item => item.requestId);
     unique(state.internalChoices, item => `${item.projectId}\u0000${item.taskId}`);
     unique(state.resumePauses, item => `${item.projectId}\u0000${item.taskId}`);
+    unique(state.cloudHeads, item => item.trustDomain);
     unique(state.stopRequests, item => item.stopRequestId);
     const grants = new Map(state.grants.map(item => [item.grantId, item]));
     const works = new Map(state.works.map(item => [item.workId, item]));
@@ -839,7 +848,7 @@ export class ExternalWorkStore {
     return this.mutate(operation);
   }
   #capacity(state: StoredExternalState, add = 1): void {
-    const total = state.grants.length + state.works.length + state.claims.length + state.publications.length + state.deliveries.length + state.reviews.length + state.inboxEvents.length + state.resumeReceipts.length + state.internalChoices.length + state.resumePauses.length + state.stopRequests.length + state.workbuddyConfigs.length + state.executorAttempts.length + state.cloudPulls.length + state.cloudEvents.length;
+    const total = state.grants.length + state.works.length + state.claims.length + state.publications.length + state.deliveries.length + state.reviews.length + state.inboxEvents.length + state.resumeReceipts.length + state.internalChoices.length + state.resumePauses.length + state.stopRequests.length + state.workbuddyConfigs.length + state.executorAttempts.length + state.cloudPulls.length + state.cloudEvents.length + state.cloudHeads.length;
     if (total + add > MAX_RECORDS) throw new ExternalWorkError('external_store_full', 413);
   }
   async version(): Promise<number> { this.#assertReady(); return (await this.#load()).version; }
@@ -1236,6 +1245,25 @@ export class ExternalWorkStore {
    * 保存一次拉取尝试的事实。成功（带 snapshot）才替换 lastSuccess；失败/取消只更新 lastAttempt，
    * 绝不覆盖旧成功投影与旧时间（spec §6.3：失败/取消/限额保留旧事实和更新时间，不清空成无人领取/无交付）。
    */
+  async getCloudHead(trustDomain: string): Promise<string | null> {
+    this.#assertReady();
+    const domain = externalHash(trustDomain);
+    return (await this.#load()).cloudHeads.find(item => item.trustDomain === domain)?.commit ?? null;
+  }
+  /** Reserve the proven repository/ref history before importing any work facts.
+   * The caller proved ancestry under its exact expected head. A competing
+   * history advance requires a fresh read, never partial business import. */
+  async advanceCloudHead(trustDomain: string, commit: string, expected: string | null): Promise<void> {
+    const domain = externalHash(trustDomain);
+    if (!/^[a-f0-9]{40}$/.test(commit) || expected !== null && !/^[a-f0-9]{40}$/.test(expected)) throw new ExternalWorkError('external_record_invalid', 400);
+    await this.#change(state => {
+      const known = state.cloudHeads.find(item => item.trustDomain === domain);
+      if (known?.commit === commit) return;
+      if ((known?.commit ?? null) !== expected) throw new ExternalWorkError('external_cloud_history_changed', 409);
+      if (known) { known.commit = commit; known.updatedAt = this.#stamp(); }
+      else { this.#capacity(state); state.cloudHeads.push({ trustDomain: domain, commit, updatedAt: this.#stamp() }); }
+    });
+  }
   async recordCloudPull(input: { workId: string; attempt: CloudPullAttempt; snapshot?: CloudPullSnapshot }): Promise<CloudPullRecord> {
     const workId = externalId(input.workId);
     const attempt = parseCloudPullAttempt(input.attempt, 'external_record_invalid');

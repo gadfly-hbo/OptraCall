@@ -1,136 +1,95 @@
 import { useEffect, useState } from 'react';
-import type { ExternalAssetRef } from '../external-work-types.ts';
-import { externalDispatchErrorText, readExternalDispatchSettings, readTaskExternalAssets, type ExternalAssetWorkEntry, type ExternalDispatchSettings } from './external-dispatch-client.ts';
+import { readSemanticContext, SemanticContextRequestError, type SemanticItem, type SemanticQueryResult, type SemanticGraphResult } from './semantic-context-client.ts';
+import { SemanticGraphEvidence } from './SemanticContextPanel.tsx';
+import { externalDispatchErrorText, readExternalDispatchSettings, type ExternalDispatchSettings } from './external-dispatch-client.ts';
 import './external-dispatch.css';
 
-/**
- * 资产依据页（冻结 Demo #assets 的生产实现）：外部读取的是获准依据。
- * 获准资产表来自真实 grant 的精确 allowlist（authority/id/准确版本/hash，绝不回退 latest）；
- * 引用记录来自交付声明的实际使用，读取回执只证交付内容与范围、不证专业正确；
- * 入口与可用性卡读取真实设置事实（受保护入口未挂载时如实显示），失败保留说明按 spec §7 固定陈述。
- */
-
 export type ExternalAssetAccessPanelProps = {
-  projectId: string;
-  taskId: string;
-  taskName: string;
+  projectId: string; taskId: string; taskName: string;
+  graphs?: SemanticGraphResult[];
   onSwitchPanel(panel: 'chat' | 'report' | 'external' | 'delivery' | 'assets'): void;
   onOpenSettings?(): void;
 };
+type SkillView = { available: boolean; reason?: string; skill?: { id: string; version: string; sha256: string }; file?: string; content?: { type: string; text?: string }[]; details?: Record<string, unknown> };
+async function readSkill(projectId: string, taskId: string, file = 'SKILL.md', signal?: AbortSignal): Promise<SkillView> {
+  const response = await fetch(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}/local-assets/skill?file=${encodeURIComponent(file)}`, { signal, credentials: 'same-origin', mode: 'same-origin', cache: 'no-store', headers: { 'x-optracall-client': '1' } });
+  const value = await response.json();
+  if (!response.ok) throw new Error(value.message ?? value.code ?? '固定 Skill 暂不可读取');
+  return value;
+}
+const title = (item: SemanticItem) => item.title ?? `${item.target.kind} · 准确来源`;
+const version = (item: SemanticItem) => 'version' in item.target ? String(item.target.version) : 'revisionId' in item.target ? item.target.revisionId : '原准确引用';
+const assetError = (fault: unknown) => fault instanceof SemanticContextRequestError ? fault.message : '本次资产读取未完成，原依据和输入保留。';
 
-const scopeOf = (authority: string): string => authority === 'sap-metric' ? '已发布指标 · 只读'
-  : authority === 'sap-method' ? '已发布方法 · 只读'
-  : authority === 'studio-source' ? 'Studio 语义资产 · 只读'
-  : authority === 'enterprise' ? '企业目录条目 · 只读'
-  : '授权范围内 · 只读';
-
-function refKey(ref: ExternalAssetRef) { return `${ref.authority}/${ref.id}@${ref.version}#${ref.hash}`; }
-
-export function ExternalAssetAccessPanel({ projectId, taskId, taskName, onSwitchPanel, onOpenSettings }: ExternalAssetAccessPanelProps) {
-  const [view, setView] = useState<{ works: ExternalAssetWorkEntry[] }>();
+/** Human preview reuses original qualified Stores and the pinned Skill reader.
+ * The Agent's real MCP calls remain in its original runtime, not this view. */
+export function ExternalAssetAccessPanel({ projectId, taskId, taskName, graphs = [], onSwitchPanel, onOpenSettings }: ExternalAssetAccessPanelProps) {
+  const [catalog, setCatalog] = useState<SemanticQueryResult>();
+  const [selection, setSelection] = useState<SemanticQueryResult>();
+  const [skill, setSkill] = useState<SkillView>();
+  const [skillRead, setSkillRead] = useState<SkillView>();
   const [settings, setSettings] = useState<ExternalDispatchSettings>();
-  const [error, setError] = useState('');
-  const [selected, setSelected] = useState(0);
-  const [nonce, setNonce] = useState(0);
+  const [error, setError] = useState(''), [query, setQuery] = useState(''), [catalogQuery, setCatalogQuery] = useState(''), [filter, setFilter] = useState('all');
+  const [nonce, setNonce] = useState(0), [busy, setBusy] = useState(false), [showGraph, setShowGraph] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
-    setView(undefined); setError('');
-    Promise.all([
-      readTaskExternalAssets(projectId, taskId, controller.signal),
-      readExternalDispatchSettings(controller.signal).catch(() => undefined),
-    ])
-      .then(([assets, settingsView]) => { if (!controller.signal.aborted) { setView(assets); setSettings(settingsView); setError(''); } })
-      .catch(fault => { if (!controller.signal.aborted && (fault as Error).name !== 'AbortError') setError(externalDispatchErrorText(fault)); });
+    setError(''); setBusy(true);
+    Promise.allSettled([
+      readSemanticContext(projectId, taskId, { action: 'find', query: catalogQuery, pageSize: 10 }, controller.signal),
+      readSkill(projectId, taskId, 'SKILL.md', controller.signal),
+      readExternalDispatchSettings(controller.signal),
+    ]).then(([assets, skillResult, status]) => {
+      if (controller.signal.aborted) return;
+      if (assets.status === 'fulfilled') setCatalog(assets.value);
+      else setError(assetError(assets.reason));
+      if (skillResult.status === 'fulfilled') setSkill(skillResult.value.available ? skillResult.value : { ...skillResult.value, reason: skillResult.value.reason === 'task_skill_not_enabled' ? '本任务未启用固定 Skill' : skillResult.value.reason });
+      else setSkill({ available: false, reason: '固定 Skill 读取失败，原版本保持；可重试。' });
+      if (status.status === 'fulfilled') setSettings(status.value);
+      setBusy(false);
+    });
     return () => controller.abort();
-  }, [projectId, taskId, nonce]);
-  const works = view?.works ?? [];
-  const allowlist: ExternalAssetRef[] = [];
-  for (const work of works) for (const ref of work.grant?.assetRefs ?? []) {
-    if (!allowlist.some(item => refKey(item) === refKey(ref))) allowlist.push(ref);
-  }
-  const references = works.flatMap(work => work.references);
-  const current = allowlist[Math.min(selected, Math.max(allowlist.length - 1, 0))];
-  return <div className="external-work-page">
-    <div className="external-work-scroll">
-      <header className="page-heading external-work-heading">
-        <div><p className="eyebrow">ASSET ACCESS</p><h1>外部读取的是获准依据</h1><p>语义、指标、方法与数据映射留在实际 OptraCall 运行端；经受保护入口只读提供。原任务：{taskName}</p></div>
-        <button type="button" className="text-button" onClick={() => onSwitchPanel('external')}>← 协作进展</button>
-      </header>
-      {error && <div className="ed-notice" data-tone="error" role="alert">{error}<button type="button" className="text-button" onClick={() => setNonce(value => value + 1)}>重读资产依据</button></div>}
-      {!view && !error && <p className="ed-notice" role="status">正在读取资产依据…</p>}
-      {view && <div className="external-work-grid">
-        <div className="ed-stack">
-          <section className="ed-card" aria-label="获准资产">
-            <div className="ed-card-head"><h2>本次获准资产</h2><span className="ed-pill" data-tone="gray">准确版本 · 只读</span></div>
-            <div className="ed-card-body">
-              <div className="ed-callout">外部执行者在本任务范围内按需读取，无需你逐条批准。这里只读提供获准依据，不分发凭据、Skill 包或执行工具。</div>
-              {allowlist.length ? <>
-                <div className="ed-asset-tabs section-space" role="group" aria-label="选择资产">
-                  {allowlist.map((ref, index) => <button key={refKey(ref)} type="button" className={`ed-asset-choice${index === Math.min(selected, allowlist.length - 1) ? ' active' : ''}`} aria-pressed={index === Math.min(selected, allowlist.length - 1)} onClick={() => setSelected(index)}>{ref.id.split('-').pop()} · {ref.version}</button>)}
-                </div>
-                <div className="ed-table-wrap section-space" tabIndex={0} role="region" aria-label="获准资产表">
-                  <table>
-                    <thead><tr><th scope="col">资产 / 准确版本</th><th scope="col">出处</th><th scope="col">范围</th></tr></thead>
-                    <tbody>{allowlist.map(ref => <tr key={refKey(ref)}>
-                      <td><strong>{ref.authority}/{ref.id}</strong><br /><span className="ed-muted">{ref.version}</span></td>
-                      <td>{ref.authority}</td>
-                      <td>{scopeOf(ref.authority)}</td>
-                    </tr>)}</tbody>
-                  </table>
-                </div>
-                {current && <div className="section-space ed-asset-detail">
-                  <h3>{current.authority}/{current.id} · {current.version}</h3>
-                  <dl className="ed-meta">
-                    <div><dt>准确版本</dt><dd>{current.version}（固定；错误读取不会覆盖这份内容或原报告）</dd></div>
-                    <div><dt>出处</dt><dd>{current.authority}</dd></div>
-                    <div><dt>引用</dt><dd className="ed-mono">{current.authority}/{current.id}@{current.version}</dd></div>
-                    <div><dt>摘要</dt><dd className="ed-mono">{current.hash}</dd></div>
-                    <div><dt>范围</dt><dd>{scopeOf(current.authority)}；语义、指标、方法与数据映射留在实际运行端</dd></div>
-                  </dl>
-                  <p className="ed-muted">原文内容留在实际 OptraCall 运行端，经保护入口按精确版本只读提供；绝不静默回退 latest。</p>
-                </div>}
-              </> : <p className="ed-muted section-space">本次未授权外部读取任何资产。</p>}
-            </div>
-          </section>
-          <section className="ed-card" aria-label="实际引用记录">
-            <div className="ed-card-head"><h2>实际引用记录</h2><span className="ed-pill" data-tone="gray">{references.length} 条</span></div>
-            <div className="ed-card-body">
-              {references.length ? <>
-                {references.map(entry => <div className="ed-list-row" key={entry.deliveryId}>
-                  <div><strong>交付 {entry.deliveryId.slice(0, 12)}… · revision {entry.revision}</strong><small>{entry.assetsUsed.map(ref => `${ref.authority}/${ref.id}@${ref.version}`).join('、') || '未声明资产引用'} · 保全 {entry.preservation}</small></div>
-                  <span className="ed-pill" data-tone="gray">交付声明引用</span>
-                </div>)}
-                <p className="ed-muted">引用来自交付声明；读取回执只证交付内容与范围，不证专业正确或实际采用。</p>
-              </> : <p className="ed-muted">尚无外部读取回执；资产被列出不等于已经读取或采用。</p>}
-            </div>
-          </section>
-        </div>
-        <aside className="ed-stack">
-          <section className="ed-card" aria-label="入口与可用性">
-            <div className="ed-card-head"><h2>入口与可用性</h2><span className="ed-pill" data-tone={settings?.core.protectedMcp.available ? 'green' : 'amber'}>{settings?.core.protectedMcp.available ? '受保护入口就绪' : '入口待接入'}</span></div>
-            <div className="ed-card-body">
-              <dl className="ed-meta">
-                <div><dt>资产所在</dt><dd>当前实际运行的 OptraCall 实例</dd></div>
-                <div><dt>对外入口</dt><dd>{settings?.core.protectedMcp.available ? '受保护入口已挂载' : `受保护入口尚未挂载（${settings?.core.protectedMcp.reason ?? '待接入'}）`}</dd></div>
-                <div><dt>运行条件</dt><dd>实例在线，执行者身份与本任务授权均有效</dd></div>
-                <div><dt>开放能力</dt><dd>资产只读；另有工作领取、续租与交付权限，不开放任意文件或执行</dd></div>
-              </dl>
-              {onOpenSettings && <button type="button" className="text-button section-space" onClick={onOpenSettings}>按需查看连接与执行方式设置 →</button>}
-            </div>
-          </section>
-          <section className="ed-card" aria-label="失败时保留已有依据">
-            <div className="ed-card-body"><h3>失败时保留已有依据</h3><p className="ed-muted">错版本、撤回或离线都有明确结果，不会静默取最新版；也不会用另一项目的资产填补。原报告和历史引用继续保留。</p></div>
-          </section>
-          <section className="ed-card" aria-label="返回原任务">
-            <div className="ed-card-body">
-              <div className="ed-actions">
-                <button type="button" className="text-button" onClick={() => onSwitchPanel('delivery')}>查看交付与验收 →</button>
-                <button type="button" className="text-button" onClick={() => onSwitchPanel('chat')}>返回原任务</button>
-              </div>
-            </div>
-          </section>
-        </aside>
-      </div>}
-    </div>
-  </div>;
+    // Query is submitted explicitly; typing never reloads or invokes a model.
+  }, [projectId, taskId, nonce, catalogQuery]);
+  const load = async (item: SemanticItem, continuation?: string | null) => {
+    setBusy(true); setError('');
+    try { setSelection(await readSemanticContext(projectId, taskId, { action: 'read', target: item.target, ...(continuation ? { continuation } : {}) })); }
+    catch (fault) { setError(assetError(fault)); }
+    finally { setBusy(false); }
+  };
+  const loadSkill = async (file = 'SKILL.md') => {
+    setBusy(true); setError('');
+    try { setSkillRead(await readSkill(projectId, taskId, file)); }
+    catch (fault) { setError(fault instanceof Error ? fault.message : '固定包读取失败，未换用最新版。'); }
+    finally { setBusy(false); }
+  };
+  const nextPage = async () => {
+    if (!catalog?.coverage.continuation || busy) return;
+    setBusy(true); setError('');
+    try { setCatalog(await readSemanticContext(projectId, taskId, { action: 'find', query: catalogQuery, pageSize: 10, continuation: catalog.coverage.continuation })); }
+    catch (fault) { setError(assetError(fault)); }
+    finally { setBusy(false); }
+  };
+  const items = catalog ? [...catalog.items, ...catalog.unknownTime].filter(item => filter === 'all' || (filter === 'analysis' ? item.target.kind === 'sap-method' : item.target.kind !== 'sap-method')) : [];
+  const observation = settings?.localMcp?.projectId === projectId && settings.localMcp.taskId === taskId ? settings.localMcp : null;
+  const skillText = skillRead?.content?.filter(part => part.type === 'text').map(part => part.text ?? '').join('\n') ?? '';
+  const references = [...skillText.matchAll(/\]\(([^)]+)\)/g)].map(match => match[1]!).filter(file => /^(references|templates|scripts)\/[a-zA-Z0-9_./-]+$/.test(file) && !file.split('/').includes('..'));
+  return <div className="external-work-page"><div className="external-work-scroll">
+    <header className="page-heading external-work-heading"><div><p className="eyebrow">LOCAL ASSET MCP</p><h2>语义与分析依据</h2><p>当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。</p></div><button type="button" className="text-button" onClick={() => onSwitchPanel('chat')}>← 原任务</button></header>
+    {error && <div className="ed-notice" role="alert">{error}<button type="button" className="text-button" onClick={() => setNonce(value => value + 1)}>重试读取</button></div>}
+    <div className="external-work-grid"><div className="ed-stack"><section className="ed-card" aria-label="当前项目可查用的资产">
+      <div className="ed-card-head"><h2>当前项目可查用的资产</h2><span className="ed-pill" data-tone={observation?.failure ? 'amber' : 'gray'}>{observation ? observation.failure ? '本地 MCP 需重试' : '本地 MCP 已有会话记录' : '本地 MCP 随原任务按需启动'}</span></div>
+      <div className="ed-card-body"><form className="ed-actions" onSubmit={event => { event.preventDefault(); setCatalogQuery(query.trim()); setNonce(value => value + 1); }}><label>类型 <select value={filter} onChange={event => setFilter(event.target.value)}><option value="all">全部</option><option value="semantic">语义</option><option value="analysis">分析</option></select></label><label>查找 <input value={query} onChange={event => setQuery(event.target.value)} placeholder="名称或关键词" /></label><button type="submit" className="secondary-button" disabled={busy}>查找</button></form>
+        {busy && <p role="status">正在读取原依据…</p>}
+        {items.map(item => <div className="ed-list-row" key={JSON.stringify(item.target)}><div><strong>{title(item)}</strong><small>{item.target.kind} · {version(item)} · {item.state}</small></div><button type="button" className="secondary-button" disabled={busy} onClick={() => void load(item)}>读取准确版本</button></div>)}
+        {catalog?.coverage.continuation && <button type="button" className="text-button" disabled={busy} onClick={() => void nextPage()}>下一页原来源</button>}
+        {catalog && !items.length && <p className="ed-muted">当前范围尚无匹配来源；未改用其他项目或未授权资料。</p>}
+        {filter !== 'semantic' && <div className="ed-list-row"><div><strong>{skill?.skill?.id ?? '本任务固定 Skill 与参考'}</strong><small>{skill?.available ? `${skill.skill?.version} · 原启用包` : skill?.reason ?? '状态尚待读取'}</small></div>{skill?.available && <button type="button" className="secondary-button" disabled={busy} onClick={() => void loadSkill()}>读取准确版本</button>}</div>}
+        <button type="button" className="secondary-button section-space" onClick={() => setShowGraph(value => !value)}>查看已有语义图及来源</button>
+        <p className="ed-muted section-space">Agent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。</p>
+      </div></section>
+      {selection && <section className="ed-card" aria-label="准确来源正文"><div className="ed-card-head"><h2>准确来源正文</h2><button type="button" className="text-button" onClick={() => setSelection(undefined)}>收起正文</button></div><div className="ed-card-body">{selection.items.map(item => <article key={JSON.stringify(item.target)}><h3>{title(item)}</h3><p className="ed-muted">{version(item)} · {item.state}</p><pre className="ed-file-body">{item.body ?? item.code ?? '本次未取得正文；原引用与版本保持。'}</pre><details><summary>准确来源、摘要与范围</summary><pre className="ed-file-body">{JSON.stringify({ target: item.target, sha256: item.sha256, range: item.range, gaps: item.gaps }, null, 2)}</pre></details>{selection.coverage.continuation && <button type="button" className="text-button" disabled={busy} onClick={() => void load(item, selection.coverage.continuation)}>继续读取原版本</button>}</article>)}</div></section>}
+      {skillRead && <section className="ed-card" aria-label="固定 Skill 正文与参考"><div className="ed-card-head"><h2>{skillRead.skill?.id} · {skillRead.file}</h2><button type="button" className="text-button" onClick={() => setSkillRead(undefined)}>收起 Skill</button></div><div className="ed-card-body"><p>{skillRead.skill?.version} · 固定原包</p><pre className="ed-file-body">{skillText}</pre><p className="ed-mono">包 sha256：{skillRead.skill?.sha256}</p>{[...new Set(references)].map(file => <button type="button" className="text-button" disabled={busy} key={file} onClick={() => void loadSkill(file)}>读取参考 · {file}</button>)}<p className="ed-muted">脚本仅作为原包文字查看；不在此执行。</p></div></section>}
+      {showGraph && <section className="ed-card" aria-label="已有语义图及准确来源"><div className="ed-card-head"><h2>已有语义图及准确来源</h2></div><div className="ed-card-body">{graphs.length ? graphs.map((result, index) => <SemanticGraphEvidence key={index} result={result} />) : <p className="ed-muted">本任务尚无已保存的语义图读取记录。原 Agent 可按需查询当前合格快照；本页不新建图，也不把普通正文当作图查询成功。</p>}</div></section>}
+    </div><aside className="ed-stack"><section className="ed-card"><div className="ed-card-body"><h3>读取与外发分开</h3><p>这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。</p><p className="ed-muted">同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。</p>{onOpenSettings && <button type="button" className="text-button" onClick={onOpenSettings}>连接状态</button>}</div></section><section className="ed-card"><div className="ed-card-body"><h3>失败时保留依据</h3><p className="ed-muted">缺件、错版本或资格变化有明确结果，不静默改读最新版；{taskName} 的草稿、原报告和历史引用保持。</p></div></section></aside></div>
+  </div></div>;
 }

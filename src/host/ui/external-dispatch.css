@@ -241,3 +241,18 @@ body:has(.ed-drawer-backdrop) { overflow: hidden; }
   .task-view-tabs { gap: 16px; }
   .task-view-tabs button { font-size: 12px; }
 }
+
+/* v0.5 shared Task chrome follows the full main/310px rail width. */
+.analysis-chat-page > .task-view-head,
+.analysis-chat-page > .task-entry-context,
+.analysis-chat-page > .task-view-tabs,
+.task-external-shell > .task-view-head,
+.task-external-shell > .task-entry-context,
+.task-external-shell > .task-view-tabs { width: calc(100% - 2 * var(--task-gutter, 30px)); max-width: 1400px; }
+.task-external-shell { display: flex; flex-direction: column; min-height: 0; flex: 1; background: var(--canvas); }
+.task-external-shell > .task-view-head { margin-top: 26px; margin-bottom: 18px; }
+.task-external-shell .external-work-scroll { padding-top: 12px; }
+.ed-file-body { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 560px; overflow: auto; font: 13px/1.7 var(--font-family, sans-serif); }
+.task-workspace-main > .workspace-conversation-task,
+.task-workspace-main > .task-workflow-disclosure { width: 100%; max-width: none; }
+.task-view-head { align-items: flex-start; }

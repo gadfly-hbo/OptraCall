@@ -12,7 +12,7 @@ import test, { type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
-import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { createHost } from '../src/host/server.ts';
@@ -272,6 +272,20 @@ test('E06 host (a): one verified pull preserves exact bytes to the Host path and
   assert.equal(fileView.file.text, content.toString('utf8'));
   assert.equal(fileView.file.sha256, sha(content));
   assert.ok(!(await port('delivery-read', { deliveryId: delivery.deliveryId }, agentContext())).content[0]!.text.includes('external-delivery/'));
+  // Human preview uses a genuine owner-bound HTTP read, not a fabricated
+  // Agent context, and never serves bytes with only an old stored hash.
+  const previewRoute = `${f.route}/external-dispatch/deliveries/${delivery.deliveryId}/file?logicalPath=report.md`;
+  const preview = await (await f.request(previewRoute)).json();
+  assert.equal(preview.text, content.toString('utf8'));
+  assert.equal(preview.sha256, sha(content));
+  assert.ok(!JSON.stringify(preview).includes('relativePath'));
+  const { task: other } = await (await f.request(`/api/projects/${f.projectId}/tasks`, 'POST', { name: 'other owner' }, 201)).json();
+  await f.request(`/api/projects/${f.projectId}/tasks/${other.id}/external-dispatch/deliveries/${delivery.deliveryId}/file?logicalPath=report.md`, 'GET', undefined, 404);
+  await writeFile(path.join(f.dataRoot, 'external-delivery', delivery.storage![0]!.relativePath), 'changed after preservation');
+  const failed = await (await f.request(previewRoute, 'GET', undefined, 409)).json();
+  assert.equal(failed.code, 'external_delivery_preserved_bytes_mismatch');
+  assert.equal((await f.ledger.getDelivery(delivery.deliveryId))!.storage![0]!.sha256, sha(content));
+
 });
 
 test('E06 host (b): a delivery whose served bytes do not match the manifest hash fails with no directory on disk', { timeout: 120_000 }, async t => {

@@ -3,7 +3,7 @@ import type { GithubHostRead } from '../github-host-read.ts';
 import { ExternalWorkError } from '../external-work-types.ts';
 import type { CloudCommitValue, CloudWorkReceiverAdapter } from './types.ts';
 import { readGithubStateFinalization } from './github-state-proof.ts';
-import { githubProtectionEvidence } from './protection.ts';
+import { readGithubReceiverProtection } from './github-protection-proof.ts';
 const isRecord = (value: unknown): value is Record<string, any> => typeof value === 'object' && value !== null && !Array.isArray(value);
 const asText = (value: unknown): string | null => typeof value === 'string' ? value : null;
 const asCommitSha = (value: unknown): string | null => typeof value === 'string' && /^[a-f0-9]{40}$/i.test(value) ? value.toLowerCase() : null;
@@ -47,10 +47,7 @@ export function createGithubCloudReadAdapter(repositoryId: string, doRead: (requ
       if (!isRecord(payload) || payload.encoding !== 'base64' || typeof payload.content !== 'string') throw new ExternalWorkError('cloud_read_shape_invalid', 502);
       return Buffer.from(payload.content, 'base64').toString('utf8');
     },
-    async checkProtection(config) {
-      const policy = githubProtectionEvidence(await evidence({ method: 'protection', ref: config.stateRef }), config.trustedWriterIds, config.trustedAppIds);
-      return policy.enforced && !policy.allowsForcePushes && policy.restrictsPushToTrustedWriters;
-    },
+    checkProtection: config => readGithubReceiverProtection(config, request => evidence(request)),
     readFinalization: input => readGithubStateFinalization({ ...input, read: request => evidence(request) }),
     // readRun cannot infer an active writer from an actor or ACK. This
     // consumer authenticates complete signed job evidence in readFinalization.

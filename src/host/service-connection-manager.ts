@@ -1,3 +1,4 @@
+import { githubWorkReceipt } from './github-work-receipt.ts';
 import { createHash } from 'node:crypto';
 import type { ServiceConnectionsPort, ServiceConnectionCallContext, ServiceConnectionToolResult } from '../agent/service-connection-tools.ts';
 import { validateServiceConnectionToolArguments } from '../agent/service-connection-tools.ts';
@@ -91,22 +92,12 @@ function operationTarget(binding: TaskServiceBinding, connection: ServiceConnect
  * the work identity only — never from a foreground tool call — so turns,
  * tool-call numbering and restarts converge on the same durable operation.
  */
-export function hostPublicationOperationId(workId: string, revision: number, action: 'issue-create' | 'issue-comment'): string {
+export function hostPublicationOperationId(workId: string, revision: number, action: 'issue-create' | 'issue-comment', bodyHash?: string): string {
+  if (action === 'issue-comment' && bodyHash) return createHash('sha256').update(JSON.stringify(['optracall-host-comment-v2', workId, revision, bodyHash])).digest('hex');
   return createHash('sha256').update(JSON.stringify(['optracall-host-publish-v1', workId, revision, action])).digest('hex');
 }
 /** External issue receipt from a GitHub MCP result; nothing else counts as an issue identity. */
-function githubIssueNumber(value: unknown): number | undefined {
-  const visit = (item: unknown, depth: number): number | undefined => {
-    if (!item || typeof item !== 'object' || Array.isArray(item) || depth > 3) return undefined;
-    const record = item as Record<string, unknown>;
-    if (Number.isSafeInteger(record.number) && Number(record.number) >= 1) return Number(record.number);
-    if (typeof record.html_url === 'string') { const match = /\/issues\/(\d+)$/.exec(record.html_url); if (match) return Number(match[1]); }
-    for (const key of ['structuredContent', 'data', 'result']) { const found = visit(record[key], depth + 1); if (found !== undefined) return found; }
-    if (Array.isArray(record.content)) for (const part of record.content) { const found = visit(part, depth + 1); if (found !== undefined) return found; }
-    return undefined;
-  };
-  return visit(value, 0);
-}
+
 /**
  * Transient store-lock contention (lock released inside the EEXIST check
  * window surfaces as `unsafe_service_storage`, not as a mutation result) is
@@ -171,6 +162,7 @@ export type HostReadRequest = {
   runId?: number;
   attempt?: number;
   jobId?: number;
+  rulesetId?: number;
   hostContext?: { signal?: AbortSignal; assertCurrent?(): void; registerCleanup?(cleanup: (options: { retryFailed?: boolean }) => Promise<void>): void };
 };
 export type HostReadResult = { outcome: 'succeeded'; repositoryId: string; value: unknown; code?: undefined } | { outcome: 'rejected'; code: string; repositoryId?: string };
@@ -481,7 +473,7 @@ export class ServiceConnectionManager {
     const owner = repositoryId.split('/')[0]!, repo = repositoryId.split('/')[1] ?? '';
     const allowed = new Set(binding.repositories?.map(item => item.toLowerCase()) ?? []);
     if (!/^[a-z0-9][a-z0-9_.-]*\/[a-z0-9_.-]+$/.test(repositoryId) || !allowed.size || !allowed.has(repositoryId)) return refused('service_repository_outside_scope');
-    const operationId = hostPublicationOperationId(workId, request.revision, action);
+    const operationId = hostPublicationOperationId(workId, request.revision, action, request.bodyHash);
     const toolName = action === 'issue-create' ? 'issue_write' : 'add_issue_comment';
     const tool = binding.tools.find(item => item.name === toolName);
     if (!tool || !binding.scopes.includes(tool.scope) || !tool.write) return refused('service_permission_missing', { operationId });
@@ -493,8 +485,8 @@ export class ServiceConnectionManager {
       issueNumber = Number(request.issueNumber);
     }
     let args: Record<string, JsonValue>;
-    if (action === 'issue-create') args = { owner, repo, title: title as string, body: request.body };
-    else args = { owner, repo, issueNumber: issueNumber as number, body: request.body };
+    if (action === 'issue-create') args = { method: 'create', owner, repo, title: title as string, body: request.body };
+    else args = { owner, repo, issue_number: issueNumber as number, body: request.body };
     try { validateServiceConnectionToolArguments(tool, args); } catch { return refused('service_connection_invalid_arguments', { operationId }); }
 
     const epoch = this.#epochs.get('github') ?? 0;
@@ -518,7 +510,7 @@ export class ServiceConnectionManager {
       return refused('service_outbound_secret_rejected', { operationId });
     }
 
-    const requestId = `host:${workId}:${request.revision}:${action}`;
+    const requestId = `host:${workId}:${request.revision}:${action}${action === 'issue-comment' ? `:${operationId.slice(0, 16)}` : ''}`;
     const toolCallId = `host:${operationId.slice(0, 32)}`;
     let connection: ServiceConnection, target: Record<string, JsonValue>;
     try {
@@ -529,8 +521,13 @@ export class ServiceConnectionManager {
       const operation = await withStoreRetry(() => this.store.prepareOperation({ operationId, projectId, taskId, requestId, toolCallId, binding, toolName, target, arguments: args, requiresConfirmation: false }));
       // A journal attempt that already left `prepared` was submitted before: never invoke again.
       if (operation.status !== 'prepared') {
-        const outcome: 'succeeded' | 'rejected' | 'unknown' = operation.status === 'succeeded' ? 'succeeded' : operation.status === 'rejected' ? 'rejected' : 'unknown';
-        return { outcome, operationId, operationStatus: operation.status, repositoryId, ...(outcome !== 'succeeded' && outcome !== 'rejected' ? { code: 'service_dispatch_already_recorded' } : {}) };
+        const receipt = operation.status === 'succeeded' && operation.resultId
+          ? githubWorkReceipt({ ...(action === 'issue-comment' ? { id: /#issuecomment-([1-9]\d*)$/.exec(operation.resultId)?.[1] } : {}), html_url: operation.resultId }, repositoryId, action, issueNumber)
+          : null;
+        const outcome: 'succeeded' | 'rejected' | 'unknown' = receipt?.outcome === 'succeeded' ? 'succeeded' : operation.status === 'rejected' ? 'rejected' : 'unknown';
+        return { outcome, operationId, operationStatus: operation.status, repositoryId,
+          ...(receipt?.outcome === 'succeeded' ? { issueNumber: receipt.issueNumber, resultId: receipt.url } : {}),
+          ...(outcome === 'unknown' ? { code: 'service_dispatch_already_recorded' } : {}) };
       }
       await withStoreRetry(() => this.store.transitionOperation(operationId, 'submitted', { expectedStatus: 'prepared' }));
     } catch (error) {
@@ -548,9 +545,11 @@ export class ServiceConnectionManager {
       const value = await this.#backend!.invoke({ connection, credentials, toolName, arguments: args, signal: request.hostContext?.signal, registerCleanup: resources.registerCleanup, isCurrent: () => { try { current(); return true; } catch { return false; } } });
       this.#remember('github', credentials);
       this.#remember('github', await this.store.getCredentials('github'));
-      const status = outcome(value);
-      const resultId = status === 'succeeded' ? this.#externalResultId('github', value) : undefined;
-      const issue = status === 'succeeded' ? githubIssueNumber(value) : undefined;
+      const remoteStatus = outcome(value);
+      const receipt = remoteStatus === 'succeeded' ? githubWorkReceipt(value, repositoryId, action, issueNumber) : null;
+      const status = remoteStatus === 'succeeded' ? receipt?.outcome ?? 'unknown' : remoteStatus;
+      const resultId = receipt?.outcome === 'succeeded' ? receipt.url : undefined;
+      const issue = receipt?.outcome === 'succeeded' ? receipt.issueNumber : undefined;
       const attempt = await withStoreRetry(() => this.store.transitionOperation(operationId, status, { expectedStatus: 'submitted', ...(resultId ? { resultId } : {}) }));
       return { outcome: status, operationId, operationStatus: attempt.status, repositoryId, ...(issue !== undefined ? { issueNumber: issue } : {}), ...(resultId ? { resultId } : {}) };
     } catch (error) {

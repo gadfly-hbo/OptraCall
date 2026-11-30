@@ -29,7 +29,8 @@ import type {
   CloudTreeEntry,
   CloudWorkReceiverAdapter,
 } from './types.ts';
-import { githubProtectionEvidence } from './protection.ts';
+import { githubReceiverCommitIdentity } from './github-commit-identity.ts';
+import { readGithubReceiverProtection } from './github-protection-proof.ts';
 export { githubProtectionEvidence } from './protection.ts';
 import { readGithubHostEvidence, type GithubHostRead } from '../github-host-read.ts';
 import { cloudReceiverTrustDomain, FINALIZATION_PREFIX, type CloudFinalization } from './finalization.ts';
@@ -59,6 +60,9 @@ export class GitHubRestError extends Error {
 export type GitHubRestOptions = {
   /** 只在内存中使用；不得写入日志/评论/错误消息。 */
   token: string;
+  /** Read-only installation credential for protection (Administration:read),
+   * Actions and immutable content evidence. Never used for state/comment writes. */
+  evidenceToken?: string;
   repository: string;
   baseUrl?: string;
   fetchImpl?: typeof globalThis.fetch;
@@ -206,16 +210,11 @@ export function createGitHubRestAdapter(options: GitHubRestOptions): CloudWorkRe
     const immutable = ['commit', 'tree', 'blob', 'file', 'job-logs'].includes(input.method ?? '');
     const key = JSON.stringify(input);
     if (immutable && immutableReads.has(key)) return immutableReads.get(key)!;
-    const value = readGithubHostEvidence({ token: options.token, request: input, signal: options.signal, fetchImpl: options.fetchImpl, maxResponseBytes: options.maxResponseBytes });
+    const value = readGithubHostEvidence({ token: options.evidenceToken ?? options.token, request: input, signal: options.signal, fetchImpl: options.fetchImpl, maxResponseBytes: options.maxResponseBytes });
     if (immutable && immutableReads.size < 1000) immutableReads.set(key, value);
     return value;
   };
-  const checkProtection = async (domain: CloudWorkReceiverConfig): Promise<boolean> => {
-    try {
-      const evidence = githubProtectionEvidence(await readEvidence({ repositoryId: domain.repository, method: 'protection', ref: domain.stateRef }), domain.trustedWriterIds, domain.trustedAppIds);
-      return evidence.enforced && !evidence.allowsForcePushes && evidence.restrictsPushToTrustedWriters;
-    } catch { return false; }
-  };
+  const checkProtection = (domain: CloudWorkReceiverConfig): Promise<boolean> => readGithubReceiverProtection(domain, readEvidence);
 
   let cachedWriterId: string | null = options.writerId ?? null;
   const writerResolved = options.writerId !== undefined;
@@ -320,11 +319,10 @@ export function createGitHubRestAdapter(options: GitHubRestOptions): CloudWorkRe
       if (config) {
         const actual = await readEvidence({ repositoryId: options.repository, method: 'commit', sha: res.payload.sha });
         const expected = options.writerId ?? config.trustedWriterIds[0];
-        if (!isRecord(actual) || actual.sha !== res.payload.sha || !isRecord(actual.commit) || !isRecord(actual.commit.verification) || actual.commit.verification.verified !== true || actual.commit.verification.reason !== 'valid'
-          || !isRecord(actual.committer) || !Number.isSafeInteger(actual.committer.id) || Number(actual.committer.id) < 1 || String(actual.committer.id) !== expected || !config.trustedWriterIds.includes(String(actual.committer.id))
+        if (!isRecord(actual) || actual.sha !== res.payload.sha || !expected || !config.trustedWriterIds.includes(expected) || !githubReceiverCommitIdentity(actual, expected) || !isRecord(actual.commit)
           || !isRecord(actual.commit.tree) || actual.commit.tree.sha !== input.treeSha || actual.commit.message !== input.message || !Array.isArray(actual.parents)
           || actual.parents.length !== input.parents.length || actual.parents.some((parent: unknown, index: number) => !isRecord(parent) || parent.sha !== input.parents[index])) throw new ExternalWorkError('cloud_receiver_created_commit_unproven', 503);
-        createdWriters.set(res.payload.sha, { writerId: String(actual.committer.id), parentCommit: input.parents[0] ?? null });
+        createdWriters.set(res.payload.sha, { writerId: expected, parentCommit: input.parents[0] ?? null });
       }
       return res.payload.sha;
     },

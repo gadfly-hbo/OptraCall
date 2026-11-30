@@ -169,7 +169,7 @@ export function applyCloudWorkRequest(state: CloudWorkState, request: ParsedClou
   if (request.action === 'cancel') {
     if (next.phase === 'cancelled') return reject(m, request, context, 'already-cancelled');
   } else if (request.action === 'supplement') {
-    if (next.phase === 'cancelled') return reject(m, request, context, 'work-cancelled');
+    if (terminal) return reject(m, request, context, next.phase === 'cancelled' ? 'work-cancelled' : 'work-closed');
   } else if (terminal) {
     history(m, context, 'late-request', { requestId: request.requestId, action: request.action, phase: next.phase });
     return reject(m, request, context, 'work-closed');

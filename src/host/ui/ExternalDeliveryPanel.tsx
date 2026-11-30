@@ -48,7 +48,28 @@ function verificationRows(delivery: ExternalDeliveryRef, review: ReviewDecision 
   return rows;
 }
 
-function ManifestSection({ delivery, review }: { delivery: ExternalDeliveryRef; review: ReviewDecision | undefined }) {
+function PreservedFilePreview({ projectId, taskId, deliveryId, logicalPath }: { projectId: string; taskId: string; deliveryId: string; logicalPath: string }) {
+  const [value, setValue] = useState<{ text: string | null; binary: boolean; sha256: string; bytes: number; offset: number; nextOffset: number | null }>();
+  const [error, setError] = useState(''), [busy, setBusy] = useState(false);
+  const read = async (offset = 0) => {
+    setBusy(true); setError('');
+    try {
+      const response = await fetch(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}/external-dispatch/deliveries/${encodeURIComponent(deliveryId)}/file?logicalPath=${encodeURIComponent(logicalPath)}&offset=${offset}`, { cache: 'no-store', credentials: 'same-origin', mode: 'same-origin', headers: { 'x-optracall-client': '1' } });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.code === 'external_delivery_preserved_bytes_mismatch' ? '保全文件字节已变化，未展示新内容；原记录与上次预览保持。' : result.message ?? '保全文件暂不可读取，原记录保持。');
+      if (result.deliveryId !== deliveryId || result.logicalPath !== logicalPath || result.offset !== offset) throw new Error('文件回包归属不匹配，原预览保持。');
+      setValue(result);
+    } catch (fault) { setError(fault instanceof Error ? fault.message : '保全文件读取失败'); }
+    finally { setBusy(false); }
+  };
+  return <div className="section-space">
+    <button type="button" className="secondary-button" disabled={busy} onClick={() => void read()}>查看已保全内容 · {logicalPath}</button>
+    {error && <p role="alert" className="ed-notice">{error}</p>}
+    {value && <div><p className="ed-muted">上次成功读取已复核字节和 sha256；{value.bytes} B · 字符偏移 {value.offset}</p>{value.binary ? <p>二进制附件，当前不提供文本预览；保全字节及摘要已核对。</p> : <pre className="ed-file-body">{value.text}</pre>}{value.nextOffset !== null && <button type="button" className="text-button" disabled={busy} onClick={() => void read(value.nextOffset!)}>继续读取原文件</button>}<button type="button" className="text-button" onClick={() => setValue(undefined)}>收起预览</button></div>}
+  </div>;
+}
+
+function ManifestSection({ projectId, taskId, delivery, review }: { projectId: string; taskId: string; delivery: ExternalDeliveryRef; review: ReviewDecision | undefined }) {
   const preserved = delivery.preservation === 'preserved';
   const overall: { tone: Tone; text: string } = preserved ? { tone: 'green', text: '已保全产物的本机字节保全与摘要核对通过；内容验收另由原任务 Agent 判断。' }
     : delivery.preservation === 'failed' ? { tone: 'red', text: `附件未通过完整性或保全核验${delivery.preservationReason ? `（${delivery.preservationReason}）` : ''}；失败材料保留可查，不接受、不冒充完整。` }
@@ -65,6 +86,7 @@ function ManifestSection({ delivery, review }: { delivery: ExternalDeliveryRef; 
           <p>revision {delivery.revision} · 已保存字节 · {bytesLabel(entry.bytes)}</p>
           <p className="ed-mono">本机保全摘要 sha256：{entry.sha256}</p>
           {review && <p>核验状态：{reviewedState(review).label}</p>}
+          <PreservedFilePreview projectId={projectId} taskId={taskId} deliveryId={delivery.deliveryId} logicalPath={entry.logicalPath} />
         </div>
       </div>)}
       {(delivery.links ?? []).map(entry => <div className="ed-manifest-item" key={entry.logicalPath}>
@@ -82,7 +104,7 @@ function ManifestSection({ delivery, review }: { delivery: ExternalDeliveryRef; 
   </div>;
 }
 
-function DeliveryCard({ work, delivery }: { work: ExternalDeliveryWorkEntry; delivery: ExternalDeliveryRef }) {
+function DeliveryCard({ projectId, taskId, work, delivery }: { projectId: string; taskId: string; work: ExternalDeliveryWorkEntry; delivery: ExternalDeliveryRef }) {
   const review = work.reviews.filter(item => item.deliveryId === delivery.deliveryId).at(-1);
   const rows = verificationRows(delivery, review);
   return <section className="ed-card" aria-label={`外部交付 ${delivery.deliveryId}`}>
@@ -111,7 +133,7 @@ function DeliveryCard({ work, delivery }: { work: ExternalDeliveryWorkEntry; del
           </tr>)}</tbody>
         </table>
       </div>
-      <ManifestSection delivery={delivery} review={review} />
+      <ManifestSection projectId={projectId} taskId={taskId} delivery={delivery} review={review} />
     </div>
   </section>;
 }
@@ -156,7 +178,7 @@ export function ExternalDeliveryPanel({ projectId, taskId, taskName, onSwitchPan
   return <div className="external-work-page">
     <div className="external-work-scroll">
       <header className="page-heading external-work-heading">
-        <div><p className="eyebrow">DELIVERY &amp; ACCEPTANCE</p><h1>外部交付，核验后接回原任务</h1><p>以下附件均为外部来源；原任务 Agent 接受后沿原保存工具形成任务成果。原任务：{taskName}</p></div>
+        <div><p className="eyebrow">DELIVERY &amp; ACCEPTANCE</p><h2>外部交付，核验后接回原任务</h2><p>以下附件均为外部来源；原任务 Agent 接受后沿原保存工具形成任务成果。原任务：{taskName}</p></div>
         <button type="button" className="text-button" onClick={() => onSwitchPanel('external')}>← 协作进展</button>
       </header>
       {error && <div className="ed-notice" data-tone="error" role="alert">{error}<button type="button" className="text-button" onClick={() => setNonce(value => value + 1)}>重读交付台账</button></div>}
@@ -190,7 +212,7 @@ export function ExternalDeliveryPanel({ projectId, taskId, taskName, onSwitchPan
                   <p className="ed-muted">交付标准：{work.deliveryCriteria}</p>
                 </div>
               </section>
-              {primary && <DeliveryCard work={work} delivery={primary} />}
+              {primary && <DeliveryCard projectId={projectId} taskId={taskId} work={work} delivery={primary} />}
               {late.map(delivery => <div className="ed-callout amber" data-tone="red" key={delivery.deliveryId} role="alert">迟到交付已隔离保存，属于待核材料。原授权已撤回，不接受、不复活原工作。交付 {shortId(delivery.deliveryId)} · revision {delivery.revision} · 保全状态 {delivery.preservation}。</div>)}
               {older.length > 0 && <section className="ed-old-delivery" aria-label="旧交付保留">
                 <strong>旧交付保留可查</strong>

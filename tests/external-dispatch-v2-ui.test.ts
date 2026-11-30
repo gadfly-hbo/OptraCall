@@ -164,6 +164,8 @@ test('E03 drawer: confirm posts exactly one optracall-work/v2 grant with trusted
   const ui = h.mount(h.ExternalDispatchDrawer, drawerProps({ sourceCaseRef: { caseId: 'case-1', issueId: 'issue-3' }, onAuthorized: (result: { work: { workId: string } }) => { authorized.push(result.work.workId); } }));
   try {
     await ui.settle();
+    for (const box of [...new Set(findAll(ui.tree(), node => node.type === 'input' && typeof node.props['data-disclosure'] === 'string'))]) box.props.onChange?.({ target: { checked: true } });
+    ui.render();
     await fillFourSections(ui);
     click(ui.tree(), node => node.type === 'button' && text(node).includes('确认外派'));
     await ui.settle();
@@ -179,7 +181,7 @@ test('E03 drawer: confirm posts exactly one optracall-work/v2 grant with trusted
     assert.deepEqual(grant.repository, { stableId: 'example-org/private-work', visibility: 'private' });
     assert.deepEqual(grant.assetRefs, [], 'v2 never reuses remote asset-read refs');
     assert.deepEqual(grant.inputs, []);
-    assert.equal(grant.disclosures.length, 2, 'both candidates are included by default');
+    assert.equal(grant.disclosures.length, 2, 'both explicitly selected candidates are included');
     assert.deepEqual(grant.disclosures[0], { source: CANDIDATES[0]!.ref, text: DISCLOSURE_TEXT, sha256: sha256(DISCLOSURE_TEXT) });
     assert.equal(grant.autoResumeAllowed, true);
     assert.equal(grant.forbidden, '禁止读取真实业务数据');
@@ -195,6 +197,8 @@ test('E03 drawer: shrinking the disclosure selection updates the live preview an
   const ui = h.mount(h.ExternalDispatchDrawer, drawerProps());
   try {
     await ui.settle();
+    for (const box of [...new Set(findAll(ui.tree(), node => node.type === 'input' && typeof node.props['data-disclosure'] === 'string'))]) box.props.onChange?.({ target: { checked: true } });
+    ui.render();
     await fillFourSections(ui);
     const checkboxes = [...new Set(findAll(ui.tree(), node => node.type === 'input' && node.props.type === 'checkbox' && typeof node.props['data-disclosure'] === 'string'))];
     assert.equal(checkboxes.length, 2, 'each candidate is a shrinkable checkbox');
@@ -469,8 +473,11 @@ test('E03 routes: v2 authorize is refused while the cloud receiver is not config
     validUntil: new Date(Date.now() + HOUR).toISOString(),
     summary: '片段', deliveryCriteria: '标准',
   });
-  assert.equal(refused.status, 409, await refused.clone().text());
-  assert.equal((await refused.json()).code, 'external_cloud_receiver_not_ready');
+  assert.equal(refused.status, 400, await refused.clone().text());
+  assert.equal((await refused.json()).code, 'external_enterprise_not_found');
+  const options = await (await host.request(`${route}/dispatch-options`, 'GET')).json();
+  assert.equal(options.cloudReceiver.ready, false);
+  assert.equal(options.cloudReceiver.configured, false);
   const summary = await (await host.request(route, 'GET')).json();
   assert.deepEqual(summary.summary.works, [], 'a blocked authorize persists nothing');
   const internal = await host.request(`${route}/choose-internal`, 'POST', {});

@@ -101,6 +101,8 @@ export class ExternalPublisher {
       if (!review || !delivery || delivery.workId !== work.workId || delivery.revision !== work.revision || delivery.manifestHash !== review.deliveryHash) throw new ExternalWorkError('external_review_hash_conflict', 409);
     }
     const initial = renderExternalWorkControl(grant, work, review);
+    const pulled = (await this.#store.getCloudPull(work.workId))?.lastSuccess;
+    if (pulled?.proofStatus === 'verified' && ['accepted', 'rejected', 'cancelled', 'expired'].includes(pulled.phase) && initial.control.kind !== 'cancel') throw new ExternalWorkError('external_work_terminated', 409);
     const previous = (await this.#store.listPublications(work.workId)).filter(item => item.revision === work.revision && item.control && (item.control.intentId ?? item.control.requestId) === initial.control.intentId).at(-1);
     // Unknown/submitted/succeeded attempts retain their exact identity. Only an
     // explicit new call after a known no-effect rejection may reserve a retry.

@@ -18,9 +18,11 @@ import type { ExternalDispatch } from './external-dispatch.ts';
 import type { ExternalWorkStore } from './external-work-store.ts';
 import { externalWorkPublicationTemplate, renderExternalWorkIssue } from './external-work-issue.ts';
 import type { ExternalWorkPublicationTemplate } from './external-work-issue.ts';
+import { deliveryFileText, readVerifiedDeliveryFile } from './external-delivery-file.ts';
+import { parseExternalWorkProposal } from './external-work-proposal.ts';
 
-export type ExternalAgentAction = 'work-read' | 'publish' | 'delivery-read' | 'review';
-export const EXTERNAL_AGENT_ACTIONS: readonly ExternalAgentAction[] = ['work-read', 'publish', 'delivery-read', 'review'];
+export type ExternalAgentAction = 'propose' | 'work-read' | 'publish' | 'delivery-read' | 'review';
+export const EXTERNAL_AGENT_ACTIONS: readonly ExternalAgentAction[] = ['propose', 'work-read', 'publish', 'delivery-read', 'review'];
 const REVIEW_KINDS: readonly ExternalReviewDecisionKind[] = ['accepted', 'needs-supplement', 'rejected'];
 const PUBLISH_ACTIONS = ['issue-create', 'issue-comment'] as const;
 /** The content envelope stays below the shared 32 768-character SDK text bound. */
@@ -284,20 +286,17 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
       if (!entry) throw inputInvalid();
       const fileOffset = input.fileOffset === undefined ? 0 : Number(input.fileOffset);
       if (!Number.isSafeInteger(fileOffset) || fileOffset < 0) throw inputInvalid();
-      const bytes = options.readPreservedFile ? await options.readPreservedFile({ relativePath: entry.relativePath }) : null;
+      const bytes = await readVerifiedDeliveryFile(entry, options.readPreservedFile);
       if (bytes === null) {
         const payload = { ...responseMeta, file: { logicalPath, sha256: entry.sha256, bytes: entry.bytes, available: false } };
         return { content: [{ type: 'text', text: boundedText(payload, fallback) }], details: { ...details, logicalPath, available: false } };
       }
-      if (bytes.length !== entry.bytes || createHash('sha256').update(bytes).digest('hex') !== entry.sha256) {
-        throw new ExternalWorkError('external_delivery_preserved_bytes_mismatch', 409);
-      }
-      const isText = entry.mediaType === undefined || entry.mediaType.startsWith('text/');
-      if (!isText) {
+
+      const text = deliveryFileText(bytes, entry.mediaType);
+      if (text === null) {
         const payload = { ...responseMeta, file: { logicalPath, sha256: entry.sha256, bytes: entry.bytes, binary: true } };
         return { content: [{ type: 'text', text: boundedText(payload, fallback) }], details: { ...details, logicalPath, binary: true } };
       }
-      const text = bytes.toString('utf8');
       const textChars = text.length;
       const part = contentChunk(text, fileOffset, 16_000);
       const nextFileOffset = part.nextOffset;
@@ -390,6 +389,14 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
     live(context);
     if (!EXTERNAL_AGENT_ACTIONS.includes(action)) throw new ExternalWorkError('external_agent_action_invalid', 400);
     switch (action) {
+      case 'propose': {
+        await options.assertOwner(true);
+        live(context);
+        const proposal = parseExternalWorkProposal(input);
+        const payload = { type: 'optracall.external-work-proposal', projectId, taskId, proposal, requestId: context.requestId, sessionId: context.sessionId, toolCallId: context.toolCallId };
+        if (JSON.stringify(payload).length > MAX_TEXT_CHARS) throw new ExternalWorkError('external_proposal_too_large', 400);
+        return { content: [{ type: 'text', text: JSON.stringify(payload) }], details: payload };
+      }
       case 'work-read': return readWorks(input);
       case 'publish': return publish(input, context);
       case 'delivery-read': return readDelivery(input);

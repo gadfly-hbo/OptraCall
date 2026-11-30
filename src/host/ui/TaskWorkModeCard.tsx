@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { ExternalWorkProposal } from '../external-work-proposal.ts';
 import type { ExternalTaskSummary } from '../external-work-types.ts';
 import { chooseInternalCompletion, cloudPhaseView, externalDispatchErrorText, localTime, readTaskExternalDispatch, type ExternalWorkSummaryV2Entry } from './external-dispatch-client.ts';
 import { externalWorkStatusView } from './ExternalWorkPanel.tsx';
@@ -15,7 +16,8 @@ import './external-dispatch.css';
 export type TaskWorkModeCardProps = {
   projectId: string;
   taskId: string;
-  suggestion: string;
+  proposal?: ExternalWorkProposal;
+  onPrepare?(): void;
   busy?: boolean;
   archived?: boolean;
   refreshToken?: number;
@@ -30,6 +32,7 @@ export type TaskRetentionCardProps = {
   sourceCase?: { caseId: string; caseTitle?: string };
   onOpenReport(): void;
   onOpenDraft(): void;
+  onOpenAssets?(): void;
   onOpenCase?(): void;
 };
 
@@ -38,18 +41,19 @@ export type TaskRetentionCardProps = {
  * 原报告／业务草稿／关联 Case 三行均来自真实任务数据，链接只走原返回路径，
  * 不新建权威、不伪造关联。
  */
-export function TaskRetentionCard({ taskName, hasDraft, sourceCase, onOpenReport, onOpenDraft, onOpenCase }: TaskRetentionCardProps) {
+export function TaskRetentionCard({ taskName, hasDraft, sourceCase, onOpenReport, onOpenDraft, onOpenAssets, onOpenCase }: TaskRetentionCardProps) {
   return <section className="ed-card task-retention-card" aria-label={`本任务保留 · ${taskName}`}>
     <div className="ed-card-head"><h2>本任务保留</h2></div>
     <div className="ed-card-body">
       <div className="ed-list-row"><div><strong>原报告 · 结论与依据</strong><small>沿原任务保存，不被外派覆盖</small></div><button type="button" className="text-button" onClick={onOpenReport}>打开报告 ↗</button></div>
       <div className="ed-list-row"><div><strong>业务草稿</strong><small>{hasDraft ? '草稿已随任务保留；未发送不发布' : '本任务尚无草稿'}</small></div><button type="button" className="text-button" onClick={onOpenDraft}>查看草稿</button></div>
+      {onOpenAssets && <div className="ed-list-row"><div><strong>语义与分析依据</strong><small>本地 MCP · 原任务按需查用</small></div><button type="button" className="text-button" onClick={onOpenAssets}>查看依据</button></div>}
       <div className="ed-list-row"><div><strong>{sourceCase ? sourceCase.caseTitle || '关联 Case' : '关联 Case'}</strong><small>{sourceCase ? '来源 Case · 返回时保留页签与焦点' : '未关联 Case；任务仍属于原项目'}</small></div>{sourceCase && onOpenCase && <button type="button" className="text-button" onClick={onOpenCase}>打开 Case</button>}</div>
     </div>
   </section>;
 }
 
-export function TaskWorkModeCard({ projectId, taskId, suggestion, busy, archived, refreshToken, onSummary, onAuthorize, onOpenWork }: TaskWorkModeCardProps) {
+export function TaskWorkModeCard({ projectId, taskId, proposal, onPrepare, busy, archived, refreshToken, onSummary, onAuthorize, onOpenWork }: TaskWorkModeCardProps) {
   const [view, setView] = useState<{ internalChoice: string | null; works: ExternalWorkSummaryV2Entry[] }>();
   const [error, setError] = useState('');
   const [actionError, setActionError] = useState('');
@@ -67,7 +71,7 @@ export function TaskWorkModeCard({ projectId, taskId, suggestion, busy, archived
   const latest = activeWorks[activeWorks.length - 1];
   // v0.5 E09：v2 工作显示云端可信主状态（仅代表上次拉取）；legacy/未拉取回落到台账状态视图。
   const snapshot = latest?.protocol === 'optracall-work/v2' ? latest.cloudPull?.lastSuccess ?? null : null;
-  const status = latest ? (snapshot ? cloudPhaseView(snapshot.phase) : externalWorkStatusView(latest)) : undefined;
+  const status = latest ? externalWorkStatusView(latest) : undefined;
   const isV2 = latest?.protocol === 'optracall-work/v2';
   const lastPullLine = isV2 ? (snapshot ? `上次拉取：${localTime(snapshot.pulledAt)}；本地记录，非实时。` : '上次拉取：尚未拉取；目前只保存发布回执。') : null;
   const chooseInternal = async () => {
@@ -88,14 +92,16 @@ export function TaskWorkModeCard({ projectId, taskId, suggestion, busy, archived
         {latest.protocol !== 'optracall-work/v2' && <p className="ed-muted">旧版工作，待核对/迁移安排；不提供一键拉取。</p>}
         <dl className="ed-meta section-space">
           <div><dt>外派渠道</dt><dd>GitHub Issue{latest.publications.some(item => item.action === 'issue-create' && item.issueId) ? ` · Issue #${latest.publications.find(item => item.action === 'issue-create')!.issueId!}` : ''}</dd></div>
-          <div><dt>执行方式</dt><dd>{snapshot?.claim ? `已领取 · ${snapshot.claim.principal}` : latest.claim ? `已领取 · ${latest.claim.principal}` : '已批准可信 GitHub 账户 · 首个有效领取'}</dd></div>
+          <div><dt>执行方式</dt><dd>{snapshot?.proofStatus === 'verified' && snapshot.claim ? `上次记录的领取 · ${snapshot.claim.principal}` : !isV2 && latest.claim ? `已领取 · ${latest.claim.principal}` : '已批准可信 GitHub 账户 · 首个有效领取'}</dd></div>
           <div><dt>状态</dt><dd>{status.label} · 交付 {latest.deliveryCount} · 核验 {latest.reviewCount}</dd></div>
         </dl>
         {lastPullLine && <p className="ed-muted section-space">{lastPullLine}</p>}
         <button type="button" className="primary-button section-space" onClick={onOpenWork}>查看协作进展 →</button>
       </> : <>
-        <div className="eyebrow">Agent 的建议</div>
-        <h3>{suggestion}</h3>
+        <div className="eyebrow">{proposal ? '原任务 Agent 的建议' : '工作安排'}</div>
+        <h3>{proposal?.summary ?? '按当前目标选择完成方式'}</h3>
+        {!proposal && <p className="ed-muted">尚无已保存的外派建议，可请原任务 Agent 先准备。</p>}
+        {onPrepare && <button type="button" className="text-button" disabled={Boolean(busy) || Boolean(archived) || working} onClick={onPrepare}>{proposal ? '请原 Agent 更新建议' : '请原 Agent 准备建议'}</button>}
         <p>这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。</p>
         <div className="ed-actions section-space">
           <button type="button" className="primary-button" disabled={Boolean(busy) || Boolean(archived) || working} onClick={() => void chooseInternal()}>在 OptraCall 内完成</button>

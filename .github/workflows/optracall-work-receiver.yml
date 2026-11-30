@@ -46,6 +46,13 @@ jobs:
       - name: Run trusted cloud work receiver
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # GITHUB_TOKEN cannot inspect branch protection. This separate credential
+          # is only used for GETs; effective ruleset bypass actors must be visible.
+          # Do not assume Administration:read alone exposes those actors.
+          OPTRACALL_RECEIVER_READ_TOKEN: ${{ secrets.OPTRACALL_RECEIVER_READ_TOKEN }}
+          OPTRACALL_RECEIVER_APP_ID: ${{ vars.OPTRACALL_RECEIVER_APP_ID }}
+          OPTRACALL_RECEIVER_INSTALLATION_ID: ${{ vars.OPTRACALL_RECEIVER_INSTALLATION_ID }}
+          OPTRACALL_RECEIVER_APP_PRIVATE_KEY: ${{ secrets.OPTRACALL_RECEIVER_APP_PRIVATE_KEY }}
           OPTRACALL_RECEIVER_CODE_SHA: ${{ vars.OPTRACALL_RECEIVER_CODE_SHA }}
           OPTRACALL_RECEIVER_CONFIG_JSON: ${{ vars.OPTRACALL_RECEIVER_CONFIG_JSON }}
         run: node scripts/cloud-work-receiver/main.ts

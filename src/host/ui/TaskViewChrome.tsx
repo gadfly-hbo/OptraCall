@@ -41,7 +41,7 @@ export function TaskEntryBanner({ typeLabel, projectName, sourceTitle, onReturnC
   return <div className="task-entry-context" data-testid="task-entry-context">
     <div>
       <strong>{`原归属：${typeLabel} Task`}</strong>
-      <span>{sourceTitle ? `项目 · ${projectName}　/　原关联事项 · ${sourceTitle}` : `项目 · ${projectName}　/　未关联 Case；任务仍只属于原项目`}</span>
+      <span>{sourceTitle ? `项目 · ${projectName}　/　来源 Case · ${sourceTitle}` : `项目 · ${projectName}　/　原任务归属保持`}</span>
     </div>
     {sourceTitle && onReturnCase
       ? <button type="button" className="text-button" data-testid="return-source-case" onClick={onReturnCase}>{`← 返回来源 Case · ${sourceTitle}`}</button>
@@ -78,6 +78,20 @@ export function TaskViewTabs({ current, externalCount = 0, onSwitch }: TaskViewT
       {entry.key === 'external' && externalCount > 0 && <span className="ed-tab-count">{externalCount}</span>}
     </button>)}
   </nav>;
+}
+
+/** The same Task identity and navigation remain visible on collaboration,
+ * delivery and asset subpages; no separate task workspace is created. */
+export function TaskExternalFrame({ typeLabel, taskName, projectName, sourceTitle, onReturnCase, externalCount, onSwitch, children }: {
+  typeLabel: string; taskName: string; projectName: string; sourceTitle?: string; onReturnCase?(): void;
+  externalCount: number; onSwitch(panel: TaskViewPanel): void; children: ReactNode;
+}) {
+  return <div className="task-external-shell">
+    <TaskViewTitle typeLabel={typeLabel} taskName={taskName} />
+    <TaskEntryBanner typeLabel={typeLabel} projectName={projectName} sourceTitle={sourceTitle} onReturnCase={onReturnCase} />
+    <TaskViewTabs current="external" externalCount={externalCount} onSwitch={onSwitch} />
+    {children}
+  </div>;
 }
 
 /** 四步 TaskWorkflow 让位冻结主列上部：折叠进按需展开的 disclosure，功能原样保留。 */

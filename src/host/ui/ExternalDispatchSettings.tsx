@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { externalDispatchErrorText, localTime, readExternalDispatchSettings, type ExternalDispatchSettings as ExternalDispatchSettingsView } from './external-dispatch-client.ts';
+import { checkExternalCloudReceiver, externalDispatchErrorText, localTime, readExternalDispatchSettings, type ExternalDispatchSettings as ExternalDispatchSettingsView } from './external-dispatch-client.ts';
 import './external-dispatch.css';
 
 /**
@@ -27,6 +27,11 @@ const githubStatusLabel: Record<string, { label: string; tone: 'green' | 'amber'
 /** 云端接单器 reason → 中文；未知 reason 保留原枚举，可定位。 */
 const receiverReasonText: Record<string, string> = {
   cloud_receiver_not_configured: '未配置',
+  cloud_receiver_not_checked: '已配置，尚未核对',
+  'config-invalid': '本地配置需维护者核对',
+  'protection-unverified': '仓库保护或完整写者范围尚未证实',
+  'run-unproven': '尚无已验证的真实评论接单记录',
+  'state-ref-missing': '可信状态存储缺失',
   protection_unverified: '保护或写者证明未核验',
   receiver_not_installed: '接单工作流尚未安装',
   state_ref_missing: '可信状态存储缺失',
@@ -37,6 +42,7 @@ export function ExternalDispatchSettings() {
   const [error, setError] = useState('');
   const [nonce, setNonce] = useState(0);
   const [retryHint, setRetryHint] = useState(false);
+  const [checking, setChecking] = useState(false), [repository, setRepository] = useState('');
   useEffect(() => {
     const controller = new AbortController();
     readExternalDispatchSettings(controller.signal)
@@ -52,6 +58,14 @@ export function ExternalDispatchSettings() {
       ? { label: `未就绪（${receiverReasonText[receiver.reason] ?? receiver.reason}）`, tone: 'amber' as const }
       : { label: receiverReasonText.cloud_receiver_not_configured!, tone: 'gray' as const };
   const localMcp = settings?.localMcp ?? null;
+  const checkReceiver = async () => {
+    const selected = repository || settings?.core.github.repositories?.[0];
+    if (!selected || checking) return;
+    setChecking(true); setError('');
+    try { const result = await checkExternalCloudReceiver(selected); setSettings(previous => previous ? { ...previous, cloudReceiver: result.cloudReceiver } : previous); }
+    catch (fault) { setError(externalDispatchErrorText(fault)); }
+    finally { setChecking(false); }
+  };
   const localMcpState = localMcp
     ? localMcp.failure
       ? { label: '未就绪', tone: 'red' as const }
@@ -84,6 +98,8 @@ export function ExternalDispatchSettings() {
         <div className="ed-card-body">
           <p>仓库维护者一次性安装受审接单工作流与可信状态存储/保护，核对权限和 Actions 额度。启用后本机关闭也可接单。</p>
           <p>本地仅按用户点击拉取；没有状态轮询，也不要求填写证书或端口。</p>
+          {settings.core.github.verified && settings.core.github.repositories?.length ? <div className="ed-actions section-space"><label>核对仓库 <select value={repository || settings.core.github.repositories[0]} onChange={event => setRepository(event.target.value)}>{settings.core.github.repositories.map(repo => <option key={repo} value={repo}>{repo}</option>)}</select></label><button type="button" className="secondary-button" disabled={checking} onClick={() => void checkReceiver()}>{checking ? '正在只读核对…' : '核对云端接单器'}</button></div> : null}
+          {receiver?.checkedAt && <p className="ed-muted">核对时间：{localTime(receiver.checkedAt)}；仅代表该次记录。正常外派确认时会重新核对。</p>}
           {receiver?.ready && receiver.workflow && <dl className="ed-meta section-space">
             <div><dt>工作流</dt><dd className="ed-mono">{receiver.workflow.path}</dd></div>
             {receiver.workflow.stateRef && <div><dt>状态 ref</dt><dd className="ed-mono">{receiver.workflow.stateRef}</dd></div>}

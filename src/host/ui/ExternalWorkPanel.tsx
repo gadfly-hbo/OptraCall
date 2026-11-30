@@ -19,8 +19,16 @@ import './external-dispatch.css';
 
 export type WorkStatusTone = 'green' | 'amber' | 'red' | 'gray';
 /** Composed strictly from ledger facts; never a merged success flag. */
-export function externalWorkStatusView(entry: ExternalWorkSummaryEntry): { label: string; tone: WorkStatusTone } {
-  if (entry.status === 'cancelled') return { label: '取消待核', tone: 'red' };
+export function externalWorkStatusView(entry: ExternalWorkSummaryEntry & Partial<ExternalWorkSummaryV2Entry>): { label: string; tone: WorkStatusTone } {
+  if (entry.status === 'cancelled') {
+    const published = entry.publications.some(item => ['submitted', 'unknown', 'succeeded'].includes(item.status));
+    return { label: !published ? '本地已取消' : entry.cloudPull?.lastSuccess?.proofStatus === 'verified' && entry.cloudPull.lastSuccess.phase === 'cancelled' ? '已取消外派资格' : '取消待核', tone: 'red' };
+  }
+  if (entry.protocol === 'optracall-work/v2' && entry.cloudPull?.lastSuccess) {
+    const snapshot = entry.cloudPull.lastSuccess;
+    return snapshot.proofStatus === 'verified' ? cloudPhaseView(snapshot.phase) : { label: '云端状态待核', tone: 'amber' };
+  }
+  if (entry.stopRequests?.some(item => item.kind === 'cloud-control' && item.status !== 'confirmed')) return { label: '取消请求待核', tone: 'amber' };
   const created = entry.publications.find(item => item.action === 'issue-create');
   if (created && (created.status === 'unknown' || created.status === 'prepared' || created.status === 'submitted')) return { label: '发布待核 · UNKNOWN', tone: 'amber' };
   if (created && created.status === 'rejected') return { label: '发布被拒', tone: 'red' };
@@ -80,16 +88,17 @@ type TimelineItem = { time: string; label: string; body: string };
 const timelineOf = (view: ExternalDispatchView): TimelineItem[] => {
   const items: TimelineItem[] = [];
   for (const work of view.summary.works) {
-    items.push({ time: work.createdAt, label: work.status === 'cancelled' ? '外派已取消' : '外派授权已确认', body: work.status === 'cancelled' ? '授权范围内的领取与资产访问已撤回；等待外部停止核定。' : `授权版本 ${work.grantVersion} · 工作片段：${work.summary}` });
+    items.push({ time: work.createdAt, label: '外派授权已确认', body: `授权版本 ${work.grantVersion} · 工作片段：${work.summary}` });
     for (const publication of work.publications) {
-      items.push({ time: work.createdAt, label: publication.action === 'issue-create' ? 'GitHub 工单发布' : 'GitHub 工单追加', body: `${publication.action} · ${publication.status}${publication.issueId ? ` · Issue #${publication.issueId}` : ''}` });
+      items.push({ time: publication.updatedAt ?? '', label: publication.control ? `GitHub 控制请求 · ${publication.control.kind}` : publication.action === 'issue-create' ? 'GitHub 工单发布' : 'GitHub 工单追加', body: `${publication.action} · ${publication.status}${publication.issueId ? ` · Issue #${publication.issueId}` : ''}` });
     }
     const pull = work.cloudPull;
-    if (pull?.lastSuccess) items.push({ time: pull.lastSuccess.pulledAt, label: '手动拉取成功', body: `云端 commit ${pull.lastSuccess.cloudStateCommit.slice(0, 12)} · seq ${pull.lastSuccess.cloudSeq} · 主状态 ${cloudPhaseView(pull.lastSuccess.phase).label}（仅代表该次记录）` });
+    if (pull?.lastSuccess) items.push({ time: pull.lastSuccess.pulledAt, label: '手动拉取成功', body: `云端 commit ${pull.lastSuccess.cloudStateCommit.slice(0, 12)} · seq ${pull.lastSuccess.cloudSeq} · 状态 ${pull.lastSuccess.proofStatus === 'verified' ? cloudPhaseView(pull.lastSuccess.phase).label : '待核声明'}（仅代表该次记录）` });
     if (pull && pull.lastAttempt.status !== 'succeeded') items.push({ time: pull.lastAttempt.finishedAt, label: pull.lastAttempt.status === 'cancelled' ? '拉取已取消' : '拉取失败', body: `${cloudPullFailureLabel(pull.lastAttempt.reason)}旧快照和时间保留。` });
-    if (work.claim) items.push({ time: work.claim.leaseDeadline, label: '有效领取', body: `principal ${work.claim.principal} · epoch ${work.claim.epoch} · 租约至 ${work.claim.leaseDeadline}` });
+    if (work.claim && (work.protocol !== 'optracall-work/v2' || pull?.lastSuccess?.proofStatus === 'verified')) items.push({ time: work.claim.createdAt ?? '', label: '领取记录', body: `principal ${work.claim.principal} · epoch ${work.claim.epoch} · 租约至 ${work.claim.leaseDeadline}` });
     for (const entry of work.deliveryPreservation ?? []) items.push({ time: entry.pulledAt ?? work.createdAt, label: `本地保全 · ${preservationLabel(entry.preservation, entry.preservationReason)}`, body: `交付 ${shortId(entry.deliveryId)} · 文件 ${entry.files.length} 件${entry.late ? ' · 云端已判迟到' : ''}` });
-    if (work.latestReview) items.push({ time: work.createdAt, label: work.latestReview.decision === 'accepted' ? '核验：已接受' : work.latestReview.decision === 'needs-supplement' ? '核验：需补充' : '核验：已拒绝', body: work.latestReview.reason });
+    for (const stop of work.stopRequests ?? []) items.push({ time: stop.updatedAt, label: stop.kind === 'cloud-control' ? '云端取消请求' : stop.kind === 'local-only' ? '本地未发布授权取消' : '外部进程停止请求', body: stop.status + (stop.kind === 'cloud-control' ? '；云端资格确认与外部进程是否停止分别核对。' : '') });
+    if (work.latestReview) items.push({ time: work.latestReview.createdAt ?? '', label: work.latestReview.decision === 'accepted' ? '核验：已接受' : work.latestReview.decision === 'needs-supplement' ? '核验：需补充' : '核验：已拒绝', body: work.latestReview.reason });
   }
   return items.sort((a, b) => Date.parse(a.time) - Date.parse(b.time));
 };
@@ -171,20 +180,9 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
     { key: 'draft' as const, label: '保留的草稿', icon: undefined },
   ];
   return <div className="external-work-page">
-    <div className="task-mode-strip" role="region" aria-label="任务视图与来源">
-      <div className="task-mode-strip-inner">
-        <nav className="task-mode-tabs" aria-label="任务内容">
-          {tabs.map(tab => <button key={tab.key} type="button" aria-pressed={false} onClick={() => onSwitchPanel(tab.key)}>{tab.icon && <span className={tab.icon} aria-hidden="true" />}{tab.label}</button>)}
-          <button type="button" aria-pressed={panel === 'external'} onClick={() => onSwitchPanel('external')}>
-            外部协作{externalCount ? <span className="ed-tab-count">{externalCount}</span> : null}
-          </button>
-        </nav>
-        <div className="task-mode-source-case"><span>原任务 · <strong>{taskName}</strong></span></div>
-      </div>
-    </div>
     <div className="external-work-scroll">
       <header className="page-heading external-work-heading">
-        <div><p className="eyebrow">EXTERNAL COLLABORATION</p><h1>一段工作，始终回到原任务</h1><p>Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。</p></div>
+        <div><p className="eyebrow">EXTERNAL COLLABORATION</p><h2>一段工作，始终回到原任务</h2><p>Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。</p></div>
         <button type="button" className="text-button" onClick={() => onSwitchPanel('chat')}>← 继续查看原任务</button>
       </header>
       {(error || actionError) && <div className="ed-notice" data-tone="error" role="alert">{actionError || error}<button type="button" className="text-button" onClick={refresh}>刷新台账状态</button></div>}
@@ -206,8 +204,8 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
             const snapshot = pull?.lastSuccess ?? null;
             const attempt = pull?.lastAttempt ?? null;
             const syncing = syncingWork === work.workId;
-            const phase = snapshot ? cloudPhaseView(snapshot.phase) : { label: '已发布，尚未拉取', tone: 'gray' as WorkStatusTone };
-            const executor = snapshot?.claim?.principal ?? work.claim?.principal ?? null;
+            const phase = status;
+            const executor = snapshot?.proofStatus === 'verified' ? snapshot.claim?.principal ?? null : v2 ? null : work.claim?.principal ?? null;
             const template = work.publicationTemplate ?? work.issuePreview ?? null;
             const deliveries = work.deliveryPreservation ?? [];
             return <div className="ed-stack" key={work.workId}>
@@ -215,7 +213,7 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
                 <div className="ed-card-body">
                   <div className="ed-row-wrap">
                     <h2 className="ed-sync-heading">GitHub 进展快照</h2>
-                    <button type="button" className="primary-button" disabled={syncing || Boolean(syncingWork) || !activeWorks.some(item => item.workId === work.workId)} onClick={() => void doPull(work.workId)}>
+                    <button type="button" className="primary-button" disabled={syncing || Boolean(syncingWork) || !work.publications.some(item => item.action === 'issue-create' && ['succeeded', 'submitted', 'unknown'].includes(item.status))} onClick={() => void doPull(work.workId)}>
                       {syncing ? '正在拉取…' : '拉取 GitHub 最新进展'}
                     </button>
                     {syncing && <button type="button" className="secondary-button" onClick={() => pullAbort.current?.abort()}>取消本次拉取</button>}
@@ -233,7 +231,7 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
                     <span className="ed-pill" data-tone={phase.tone}>{phase.label}</span>
                     <span className="ed-muted">执行者：{executor ?? '尚无已拉取的有效领取'}</span>
                   </div>
-                  <p className="ed-status-text">{phaseDescription(snapshot?.phase, Boolean(snapshot))}</p>
+                  <p className="ed-status-text">{snapshot && snapshot.proofStatus !== 'verified' ? '云端状态尚未取得完整证明；领取、开工或交付声明待核，不能据此确认资格或自动续接。' : phaseDescription(snapshot?.phase, Boolean(snapshot))}</p>
                   {view.pause && <p className="ed-muted">本地处理：原任务核验已暂停（{view.pause.reason}）。</p>}
                 </div>
               </section>}
@@ -268,7 +266,7 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
                           <button type="button" className="secondary-button ed-danger" disabled={busy} onClick={() => void run(() => cancelExternalWork(projectId, taskId, work.workId, '从原任务取消外派'))}>确认取消外派</button>
                         </span>
                       : <button type="button" className="text-button ed-danger-text" disabled={busy} onClick={() => setConfirmCancel(work.workId)}>取消外派并撤回访问</button>)}
-                    {work.status === 'cancelled' && <span className="ed-muted">外部停止请求已记录；迟到或未核事实保留在台账。</span>}
+                    {work.stopRequests?.some(item => item.kind === 'cloud-control') && <span className="ed-muted">已请求云端结束外派资格；需拉取匹配回执确认。对方进程是否已停另待核，原事实与额度保留。</span>}
                   </div>
                 </div>
               </section>

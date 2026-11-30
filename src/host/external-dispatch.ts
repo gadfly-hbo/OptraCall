@@ -262,11 +262,11 @@ export class ExternalDispatch {
         grantId: work.grantId,
         grantVersion: work.grantVersion,
         createdAt: work.createdAt,
-        publications: publications.map(publication => ({ operationId: publication.operationId, action: publication.action, status: publication.status, ...(publication.issueId === undefined ? {} : { issueId: publication.issueId }) })),
-        claim: activeClaim ? { claimId: activeClaim.claimId, principal: activeClaim.principal, epoch: activeClaim.epoch, leaseDeadline: activeClaim.leaseDeadline, status: activeClaim.status } : null,
+        publications: publications.map(publication => ({ operationId: publication.operationId, action: publication.action, status: publication.status, createdAt: publication.createdAt, updatedAt: publication.updatedAt, ...(publication.control ? { control: publication.control } : {}), ...(publication.issueId === undefined ? {} : { issueId: publication.issueId }) })),
+        claim: activeClaim ? { claimId: activeClaim.claimId, principal: activeClaim.principal, epoch: activeClaim.epoch, leaseDeadline: activeClaim.leaseDeadline, status: activeClaim.status, createdAt: activeClaim.createdAt } : null,
         deliveryCount: deliveries.length,
         reviewCount: reviews.length,
-        latestReview: reviews.length ? { decision: reviews[reviews.length - 1]!.decision, reason: reviews[reviews.length - 1]!.reason } : null,
+        latestReview: reviews.length ? { decision: reviews[reviews.length - 1]!.decision, reason: reviews[reviews.length - 1]!.reason, createdAt: reviews[reviews.length - 1]!.createdAt } : null,
       });
     }
     return { projectId: owner.projectId, taskId: owner.taskId, internalChoice: choice?.decidedAt ?? null, works: entries };

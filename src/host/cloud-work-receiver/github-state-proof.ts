@@ -1,6 +1,7 @@
 import type { GithubHostRead } from '../github-host-read.ts';
 import { cloudReceiverTrustDomain, finalizationMatches, finalizationsFromLog, type CloudFinalization } from './finalization.ts';
-import { githubProtectionEvidence } from './protection.ts';
+import { githubReceiverCommitIdentity } from './github-commit-identity.ts';
+import { readGithubReceiverProtection } from './github-protection-proof.ts';
 import type { CloudCommitValue, CloudWorkReceiverConfig, CloudWorkState } from './types.ts';
 
 export type GithubEvidenceRead = (request: GithubHostRead) => Promise<unknown>;
@@ -27,15 +28,13 @@ export async function readGithubStateFinalization(input: {
   const request = (value: Omit<GithubHostRead, 'repositoryId'>) => read({ repositoryId: config.repository, ...value });
   try {
     const actual = await request({ method: 'commit', sha: commit.sha });
-    if (!record(actual) || actual.sha !== commit.sha || !record(actual.commit) || !record(actual.commit.verification) || actual.commit.verification.verified !== true
-      || actual.commit.verification.reason !== 'valid' || !record(actual.committer) || !numeric(actual.committer.id) || String(actual.committer.id) !== writer.writerId
+    if (!record(actual) || actual.sha !== commit.sha || !githubReceiverCommitIdentity(actual, writer.writerId) || !record(actual.commit)
       || !record(actual.commit.tree) || actual.commit.tree.sha !== commit.treeSha || actual.commit.message !== commit.message
       || !Array.isArray(actual.parents) || actual.parents.length !== commit.parents.length || actual.parents.length !== (writer.parentCommit ? 1 : 0)
       || actual.parents.some((parent: unknown, index: number) => !record(parent) || parent.sha !== commit.parents[index])
       || (commit.parents[0] ?? null) !== writer.parentCommit) return null;
 
-    const protection = githubProtectionEvidence(await request({ method: 'protection', ref: config.stateRef }), config.trustedWriterIds, config.trustedAppIds);
-    if (!protection.enforced || protection.allowsForcePushes || !protection.restrictsPushToTrustedWriters) return null;
+    if (!await readGithubReceiverProtection(config, read)) return null;
     const run = await request({ method: 'run', runId, attempt });
     if (!record(run) || run.id !== runId || run.run_attempt !== attempt || run.event !== event![1] || run.path !== config.workflowPath
       || !record(run.repository) || typeof run.repository.full_name !== 'string' || run.repository.full_name.toLowerCase() !== config.repository.toLowerCase() || !numeric(run.repository.id) || String(run.repository.id) !== config.repositoryId || !sha(run.head_sha)) return null;

@@ -12,6 +12,7 @@ export type GithubHostRead = {
   runId?: number;
   attempt?: number;
   jobId?: number;
+  rulesetId?: number;
   page?: number;
 };
 export function githubHostReadRoute(request: GithubHostRead): { path: string; format: 'json' | 'text' | 'file' } {
@@ -31,6 +32,8 @@ export function githubHostReadRoute(request: GithubHostRead): { path: string; fo
     case 'blob': return { path: `${repo}/git/blobs/${sha()}`, format: 'json' };
     case 'state-ref': return { path: `${repo}/git/ref/heads/${stateBranch}`, format: 'json' };
     case 'protection': return { path: `${repo}/branches/${encodeURIComponent(ref.slice('refs/heads/'.length))}/protection`, format: 'json' };
+    case 'branch-rules': return { path: `${repo}/rules/branches/${encodeURIComponent(ref.slice('refs/heads/'.length))}`, format: 'json' };
+    case 'ruleset': return { path: `${repo}/rulesets/${positive(request.rulesetId)}`, format: 'json' };
     case 'run': return { path: `${repo}/actions/runs/${positive(request.runId)}${request.attempt === undefined ? '' : `/attempts/${positive(request.attempt)}`}`, format: 'json' };
     case 'jobs': return { path: `${repo}/actions/runs/${positive(request.runId)}/attempts/${positive(request.attempt)}/jobs?per_page=100&page=${page}`, format: 'json' };
     case 'job-logs': return { path: `${repo}/actions/jobs/${positive(request.jobId)}/logs`, format: 'text' };

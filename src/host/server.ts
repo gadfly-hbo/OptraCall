@@ -27,6 +27,8 @@ import {createUsageContextStore} from './usage-context-store.ts';
 import {createUsageContextRoutes} from './usage-context-routes.ts';
 import {resolveNewUsageContext,UsageContextFault} from './usage-context-types.ts';
 import { createMethodIssueAdapter } from './method-issue-adapter.ts';
+import { deliveryFileText, readVerifiedDeliveryFile } from './external-delivery-file.ts';
+import { readTaskSkillPackageFile } from '../agent/task-skill-read.ts';
 import { projectSkillCatalog, loadFixedBuiltInSkill } from '../agent/skill-catalog.ts';
 import { createQuotedDecisionAdapter } from './quoted-decision-adapter.ts';
 import { readTaskAnalysisDelivery, qualifyAnalysisDeliverySource } from './task-analysis-delivery.ts';
@@ -3691,6 +3693,25 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
           ...(['POST','PUT','PATCH'].includes(request.method ?? '') ? {input:await body(request,1024*1024)} : {})});
         if (feedback) { json(response,feedback.status,feedback.body);return; }
       }
+      const localSkill = /^\/api\/projects\/([a-f0-9-]+)\/tasks\/([a-f0-9-]+)\/local-assets\/skill$/.exec(url.pathname);
+      if (localSkill && request.method === 'GET') {
+        const projectId = localSkill[1]!, taskId = localSkill[2]!;
+        assertCurrentProjectBorrower(request, projectId);
+        const owner = await pair(projectId, taskId);
+        const eligibility = await taskServiceEligibility(projectId, taskId);
+        if (!eligibility.supported) throw new RequestFault(403, 'task_skill_read_not_authorized');
+        const skill = owner.task.assignment?.skill;
+        if (!skill) { json(response, 200, { available: false, reason: 'task_skill_not_enabled' }); return; }
+        checkAssignmentSkill(owner.project, owner.task.assignment!);
+        const fixed = loadFixedBuiltInSkill(options.cwd, skill.id, path.join(owner.project.rootPath, '020_clean'), path.join(dataRoot, 'pi'))!;
+        const controller = new AbortController();
+        response.once('close', () => controller.abort());
+        const read = await readTaskSkillPackageFile({ baseDir: path.dirname(fixed.filePath), file: url.searchParams.get('file') ?? 'SKILL.md', ...(url.searchParams.has('offset') ? { offset: Number(url.searchParams.get('offset')) } : {}), signal: controller.signal, toolCallId: 'human-fixed-skill-read' });
+        const current = await pair(projectId, taskId);
+        if (JSON.stringify(current.task.assignment?.skill) !== JSON.stringify(skill) || !(await taskServiceEligibility(projectId, taskId)).supported) throw new RequestFault(409, 'task_skill_version_changed');
+        checkAssignmentSkill(current.project, current.task.assignment!);
+        json(response, 200, { available: true, skill, file: read.rel, content: read.content, details: read.details }); return;
+      }
       const semanticQuery = /^\/api\/projects\/([a-f0-9-]+)\/tasks\/([a-f0-9-]+)\/semantic-context$/.exec(url.pathname);
       if (semanticQuery && request.method === 'POST') {
         const projectId = semanticQuery[1]!, taskId = semanticQuery[2]!;
@@ -4247,6 +4268,23 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
             }
             throw new RequestFault(404, 'not_found');
           }
+          const preservedFileRoute = /^external-dispatch\/deliveries\/([^/]+)\/file$/.exec(operation ?? '');
+          if (preservedFileRoute && request.method === 'GET') {
+            await pair(projectId, taskId);
+            const delivery = await externalWorkStore.getDelivery(decodeURIComponent(preservedFileRoute[1]!));
+            const work = delivery ? await externalWorkStore.getWork(delivery.workId) : null;
+            if (!work || work.projectId !== projectId || work.taskId !== taskId || !delivery) throw new RequestFault(404, 'external_delivery_not_found');
+            const entry = delivery.storage?.find(item => item.logicalPath === url.searchParams.get('logicalPath'));
+            if (!entry) throw new RequestFault(404, 'external_delivery_file_not_found');
+            const bytes = await readVerifiedDeliveryFile(entry, readPreservedFile);
+            if (!bytes) throw new RequestFault(404, 'external_delivery_file_unavailable');
+            await pair(projectId, taskId);
+            const offset = Number(url.searchParams.get('offset') ?? 0);
+            if (!Number.isSafeInteger(offset) || offset < 0) throw new RequestFault(400, 'external_delivery_read_invalid');
+            const text = deliveryFileText(bytes, entry.mediaType);
+            if (text !== null && offset > text.length) throw new RequestFault(400, 'external_delivery_read_invalid');
+            json(response, 200, { deliveryId: delivery.deliveryId, logicalPath: entry.logicalPath, sha256: entry.sha256, bytes: entry.bytes, binary: text === null, text: text === null ? null : text.slice(offset, offset + 16000), offset, nextOffset: text !== null && offset + 16000 < text.length ? offset + 16000 : null }); return;
+          }
           const externalDispatchRoute = /^external-dispatch(?:\/(authorize|choose-internal|pause-resume|resume-resume|deliveries|assets|asset-candidates|dispatch-options|disclosure-candidates|works\/([a-f0-9-]{36})\/(cancel|publish|reconcile|pull)))?$/.exec(operation ?? '');
           if (externalDispatchRoute) {
             const dispatchOwner = await pair(projectId, taskId, request.method !== 'GET');
@@ -4305,6 +4343,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                   ...(protocol === undefined ? {} : { protocol }),
                   cloudPull: pull ? { lastSuccess: pull.lastSuccess ?? null, lastAttempt: pull.lastAttempt, preserve: pull.preserve ?? null } : null,
                   deliveryPreservation,
+                  stopRequests: await externalWorkStore.listStopRequests(work.workId),
                   publicationTemplate: publicationTemplate ?? null,
                   ...(issuePreview ? { issuePreview } : {}),
                 });

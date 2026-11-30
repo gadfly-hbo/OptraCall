@@ -14,7 +14,7 @@ export function githubProtectionEvidence(payload: unknown, trustedWriterIds: rea
   const exactUsers = !!users && users.every(user => isRecord(user) && Number.isSafeInteger(user.id) && trustedWriterIds.includes(String(user.id)));
   const exactApps = !!apps && apps.every(app => isRecord(app) && Number.isSafeInteger(app.id) && trustedAppIds.includes(String(app.id)));
   return {
-    enforced: enabled(payload.enforce_admins) === true && enabled(payload.allow_deletions) === false,
+    enforced: enabled(payload.enforce_admins) === true && enabled(payload.allow_deletions) === false && enabled(payload.lock_branch) !== true,
     allowsForcePushes: enabled(payload.allow_force_pushes) !== false,
     restrictsPushToTrustedWriters: exactUsers && exactApps && !!((users?.length ?? 0) + (apps?.length ?? 0)) && empty(restrictions?.teams),
   };

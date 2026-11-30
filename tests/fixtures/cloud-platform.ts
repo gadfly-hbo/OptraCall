@@ -38,13 +38,14 @@ export function platformFromState(input: { stateJson: string; tip?: string; conf
     const commitSha = seq === current.seq ? tip : hash(`commit:${seq}:${bytes}`);
     const message = `optracall-work ${state.work.workId} seq=${seq} request=${receipt?.requestId ?? 'register'}`;
     const commit = { sha: commitSha, treeSha: tree, parents: [parent], message };
-    put({ method: 'commit', sha: commitSha }, { sha: commitSha, commit: { message, tree: { sha: tree }, verification: { verified: true, reason: 'valid' } }, parents: [{ sha: parent }], committer: { id: Number(PLATFORM_WRITER) } });
+    put({ method: 'commit', sha: commitSha }, { sha: commitSha, commit: { message, tree: { sha: tree }, verification: { verified: true, reason: 'valid' } }, parents: [{ sha: parent }], author: { id: Number(PLATFORM_WRITER) }, committer: { id: Number(PLATFORM_WRITER) } });
     put({ method: 'tree', sha: tree }, { tree: [{ path: cloudStatePath(state.issue), type: 'blob', mode: '100644', sha: blob }], truncated: false });
     put({ method: 'blob', sha: blob }, raw(Buffer.from(bytes)));
     markers.push(`${FINALIZATION_PREFIX}${JSON.stringify(makeFinalization({ state, stateBytes: bytes, stateCommit: commit.sha, config, run, finalizedAt: acceptedAt }))}`);
     parent = commitSha;
   }
   put({ method: 'state-ref' }, { ref: 'refs/heads/optracall-work-state', object: { type: 'commit', sha: tip } });
+  put({ method: 'branch-rules' }, []);
   put({ method: 'protection' }, { enforce_admins: { enabled: true }, allow_deletions: { enabled: false }, allow_force_pushes: { enabled: false }, restrictions: { users: [{ id: Number(PLATFORM_WRITER) }], apps: [], teams: [] } });
   put({ method: 'run', runId: 55, attempt: 1 }, { id: 55, run_attempt: 1, event: 'issue_comment', path: config.workflowPath, head_sha: 'e'.repeat(40), repository: { id: 123, full_name: config.repository }, actor: { id: 4242 }, ...input.runOverride });
   put({ method: 'jobs', runId: 55, attempt: 1 }, { total_count: 1, jobs: [{ id: 56, run_id: 55, run_attempt: 1, name: 'Receive work protocol comments', head_sha: 'e'.repeat(40), status: 'completed', conclusion: 'failure', started_at: '2020-01-01T00:00:00.000Z', completed_at: '2030-01-01T00:00:00.000Z' }] });

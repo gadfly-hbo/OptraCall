@@ -251,6 +251,14 @@ test('review rejected ends the work and claim without creating a new revision or
   const lateReport = await fire(late.id);
   assert.equal(lateReport.processed[0]!.outcome, 'rejected');
   assert.equal(lateReport.processed[0]!.reason, 'work-closed');
+  const supplement = cloud.addComment({ body: v2CommentBody('supplement', { requestId: 'rj-no-revival', deliveryId: 'rj-delivery-1' }), userId: PUBLISHER_ID });
+  const supplementReport = await fire(supplement.id);
+  assert.equal(supplementReport.processed[0]!.outcome, 'rejected');
+  assert.equal(supplementReport.processed[0]!.reason, 'work-closed');
+  const after = cloud.stateAt(null, cloud.issue.number)!;
+  assert.equal(after.revision, 1);
+  assert.equal(after.phase, 'rejected');
+  assert.equal(after.claim, null);
 });
 
 test('cloud state capacity fails closed instead of growing without a bound', async () => {

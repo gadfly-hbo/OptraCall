@@ -301,7 +301,7 @@ test('S6a card: no external work renders the agent suggestion with internal prim
   const h = await harness(async () => Response.json({ summary: emptySummary, pause: null }));
   const actions = { authorize: 0, internal: 0, open: 0 };
   const ui = h.mount(h.TaskWorkModeCard, {
-    projectId: 'project-a', taskId: 'task-a', suggestion: '核查四店会员字段映射与重复记录',
+    projectId: 'project-a', taskId: 'task-a', proposal: { goal: '原任务目标', scope: '字段核对', forbidden: '不修改生产', summary: '核查四店会员字段映射与重复记录', deliveryCriteria: '交回差异' },
     onAuthorize: () => { actions.authorize += 1; }, onOpenWork: () => { actions.open += 1; },
     onSummary: () => {},
   });
@@ -447,6 +447,8 @@ test('E03 drawer: confirm composes the real v2 grant input (four sections/enterp
   });
   try {
     await ui.settle();
+    for (const box of [...new Set(findAll(ui.tree(), node => node.type === 'input' && typeof node.props['data-disclosure'] === 'string'))]) box.props.onChange?.({ target: { checked: true } });
+    ui.render();
     const checkbox = [...new Set(findAll(ui.tree(), node => node.type === 'input' && typeof node.props['data-disclosure'] === 'string'))].at(-1)!;
     checkbox.props.onChange?.({ target: { checked: false } });
     ui.render();
@@ -653,6 +655,8 @@ test('E03 drawer: loads the exact disclosure candidates from the disclosure-cand
   });
   try {
     await ui.settle();
+    for (const box of [...new Set(findAll(ui.tree(), node => node.type === 'input' && typeof node.props['data-disclosure'] === 'string'))]) box.props.onChange?.({ target: { checked: true } });
+    ui.render();
     assert.match(ui.text(), /会员主数据定义/, 'real candidate titles come from the disclosure-candidates route');
     assert.match(ui.text(), /复购率口径/);
     assert.match(ui.text(), /会员定义：连续 90 天内有购买行为的会员。/, 'the exact outward text is rendered for inspection');

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { ExternalWorkProposal } from '../external-work-proposal.ts';
 import type { ExternalDisclosure } from '../external-work-types.ts';
 import {
   authorizeExternalWork, externalDispatchErrorText, readExternalDisclosureCandidates, readExternalDispatchOptions,
@@ -21,6 +22,7 @@ export type ExternalDispatchDrawerProps = {
   taskId: string;
   taskName: string;
   piece: string;
+  proposal?: ExternalWorkProposal;
   /** 仅作 dispatch-options 不可得时的仓库展示回退；可信身份始终来自 Host binding。 */
   repositories?: string[];
   sourceCaseRef?: { caseId: string; issueId: string };
@@ -55,11 +57,11 @@ function containTab(dialog: HTMLElement, event: KeyboardEvent) {
   else if (!event.shiftKey && focused === last) { event.preventDefault?.(); first.focus?.(); }
 }
 
-export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piece, repositories, sourceCaseRef, busy, onClose, onChooseInternal, onAuthorized }: ExternalDispatchDrawerProps) {
-  const [goal, setGoal] = useState('');
-  const [scope, setScope] = useState(piece);
-  const [forbidden, setForbidden] = useState('');
-  const [criteria, setCriteria] = useState(DEFAULT_CRITERIA);
+export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piece, proposal, repositories, sourceCaseRef, busy, onClose, onChooseInternal, onAuthorized }: ExternalDispatchDrawerProps) {
+  const [goal, setGoal] = useState(proposal?.goal ?? '');
+  const [scope, setScope] = useState(proposal?.scope ?? piece);
+  const [forbidden, setForbidden] = useState(proposal?.forbidden ?? '');
+  const [criteria, setCriteria] = useState(proposal?.deliveryCriteria ?? DEFAULT_CRITERIA);
   const [expiry, setExpiry] = useState('24');
   const [autoResume, setAutoResume] = useState(true);
   const [options, setOptions] = useState<ExternalDispatchOptions | null>(null);
@@ -70,6 +72,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
   const [candidateFaults, setCandidateFaults] = useState<{ ref: unknown; code: string; detail: string }[]>([]);
   const [catalogState, setCatalogState] = useState<'loading' | 'ok' | 'empty' | 'unavailable' | 'no-enterprise' | 'failed'>('loading');
   const [selected, setSelected] = useState<string[]>([]);
+  const selectionInitialized = useRef(false);
   const [retryNonce, setRetryNonce] = useState(0);
   const [working, setWorking] = useState(false);
   const [error, setError] = useState('');
@@ -77,7 +80,8 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
   workingRef.current = working;
   useEffect(() => {
     if (!open) return;
-    setGoal(''); setScope(piece); setForbidden(''); setCriteria(DEFAULT_CRITERIA); setExpiry('24'); setAutoResume(true); setError('');
+    selectionInitialized.current = false;
+    setGoal(proposal?.goal ?? ''); setScope(proposal?.scope ?? piece); setForbidden(proposal?.forbidden ?? ''); setCriteria(proposal?.deliveryCriteria ?? DEFAULT_CRITERIA); setExpiry('24'); setAutoResume(true); setError('');
   }, [open]);
   // v0.5 E03: trusted drawer inputs — binding/enterprise directory/cloud receiver come from the Host, never typed by hand.
   useEffect(() => {
@@ -106,7 +110,12 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
         setCandidates(value.candidates);
         setCandidateFaults(value.faults);
         setCatalogState(value.candidates.length ? 'ok' : value.catalog === 'ok' ? 'empty' : value.catalog);
-        setSelected(value.candidates.map(candidate => refKey(candidate.ref)));
+        // Only exact sources suggested by the original Agent start selected;
+        // a readable catalogue is not disclosure consent. Retry keeps edits.
+        const eligible = new Set(value.candidates.map(candidate => refKey(candidate.ref)));
+        if (selectionInitialized.current) setSelected(previous => previous.filter(key => eligible.has(key)));
+        else setSelected((proposal?.disclosureRefs ?? []).map(refKey).filter(key => eligible.has(key)));
+        selectionInitialized.current = true;
       })
       .catch(fault => { if (!controller.signal.aborted && (fault as Error).name !== 'AbortError') { setCandidates([]); setCandidateFaults([]); setCatalogState('failed'); } });
     return () => controller.abort();
@@ -136,16 +145,17 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
   if (!open) return null;
   const github = options?.github ?? null;
   const cloudReady = options?.cloudReceiver.ready === true;
+  const cloudConfigured = cloudReady || options?.cloudReceiver.configured === true;
   const selectedCandidates = candidates.filter(candidate => selected.includes(refKey(candidate.ref)));
   const sectionsFilled = goal.trim().length > 0 && scope.trim().length > 0 && forbidden.trim().length > 0 && criteria.trim().length > 0;
-  const ready = sectionsFilled && Boolean(enterpriseId) && Boolean(repository) && Boolean(github) && cloudReady;
+  const ready = sectionsFilled && Boolean(enterpriseId) && Boolean(repository) && Boolean(github) && cloudConfigured;
   const confirm = async () => {
     if (working) return;
     if (!goal.trim() || !scope.trim() || !forbidden.trim() || !criteria.trim()) { setError('请先填写完整的业务目标、工作片段、禁做事项与验收标准；四段都不能为空。'); return; }
     if (!github) { setError('本任务还没有已核验的 GitHub 协作绑定；请先在右栏任务账号连接开启，再确认外派。'); return; }
     if (!enterpriseId) { setError('外派授权需要明确的企业范围；请选择已有企业（不手填 UUID），未关联时确认后将经原企业入口关联。'); return; }
     if (!repository) { setError('还没有可选的可信仓库；请先在任务账号连接核对 GitHub 仓库授权范围。'); return; }
-    if (!cloudReady) { setError('云端接单器未就绪，新外派暂被阻断；内部完成与本地资产读取不受影响。'); return; }
+    if (!cloudConfigured) { setError('云端接单器未配置，新外派暂被阻断；内部完成与本地资产读取不受影响。'); return; }
     setWorking(true); setError('');
     const disclosures: ExternalDisclosure[] = selectedCandidates.map(candidate => ({
       source: { authority: candidate.ref.authority, id: candidate.ref.id, version: candidate.ref.version, hash: candidate.ref.hash },
@@ -184,7 +194,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
       </header>
       <div className="ed-drawer-body">
         <div className="ed-callout">确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。</div>
-        {options && !cloudReady && <p className="ed-callout amber" data-tone="amber">云端接单器未就绪（{options.cloudReceiver.reason === 'cloud_receiver_not_configured' ? '尚未完成一次性接入' : options.cloudReceiver.reason ?? '原因未知'}）：新外派暂被阻断；在 OptraCall 内完成与本地资产读取不受影响。</p>}
+        {options && !cloudConfigured && <p className="ed-callout amber" data-tone="amber">云端接单器未就绪（{options.cloudReceiver.reason === 'cloud_receiver_not_configured' ? '尚未完成一次性接入' : options.cloudReceiver.reason ?? '原因未知'}）：新外派暂被阻断；在 OptraCall 内完成与本地资产读取不受影响。</p>}
         {optionsError && <p className="ed-notice" data-tone="error" role="alert">授权选项读取失败：{optionsError}<button type="button" className="text-button" onClick={() => setRetryNonce(value => value + 1)}>重试</button></p>}
         <div className="ed-form-field">
           <label htmlFor="ed-goal">业务目标</label>

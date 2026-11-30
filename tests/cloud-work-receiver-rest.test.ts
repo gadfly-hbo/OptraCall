@@ -31,6 +31,7 @@ test('PM: real protection shapes prove exact users/apps and enabled flags; team 
   assert.deepEqual(githubProtectionEvidence(protectedBranch, ['77']), { enforced: true, allowsForcePushes: false, restrictsPushToTrustedWriters: true });
   assert.equal(githubProtectionEvidence({ ...protectedBranch, allow_force_pushes: { enabled: true } }, ['77']).allowsForcePushes, true);
   assert.equal(githubProtectionEvidence({ ...protectedBranch, enforce_admins: { enabled: false } }, ['77']).enforced, false);
+  assert.equal(githubProtectionEvidence({ ...protectedBranch, lock_branch: { enabled: true } }, ['77']).enforced, false, 'a read-only ref cannot be reported ready for CAS writes');
   assert.equal(githubProtectionEvidence({ ...protectedBranch, restrictions: { users: [{ id: 999 }], teams: [], apps: [] } }, ['77']).restrictsPushToTrustedWriters, false);
   assert.equal(githubProtectionEvidence({ ...protectedBranch, restrictions: { users: [], teams: [], apps: [{ id: 123 }] } }, ['77']).restrictsPushToTrustedWriters, false);
   assert.equal(githubProtectionEvidence({ ...protectedBranch, restrictions: { users: [], teams: [], apps: [{ id: 123 }] } }, ['77'], ['123']).restrictsPushToTrustedWriters, true);
@@ -376,6 +377,7 @@ function makeFakeGitHubRest(cloud: MemoryCloud) {
     const repoPrefix = `/repos/${REPOSITORY}`;
 
     if (p === '/user') return json(403, { message: 'Resource not accessible by installation' });
+    if (p === `${repoPrefix}/rules/branches/optracall-work-state`) return json(200, []);
     if (p === `${repoPrefix}/branches/optracall-work-state/protection`) return json(200, {
       enforce_admins: { enabled: true }, allow_deletions: { enabled: false }, allow_force_pushes: { enabled: false }, restrictions: { users: [{ id: Number(WRITER_ID) }], teams: [], apps: [] },
     });
@@ -383,7 +385,7 @@ function makeFakeGitHubRest(cloud: MemoryCloud) {
     const fullCommit = p.match(new RegExp(`^${repoPrefix}/commits/([a-f0-9]{40})$`));
     if (fullCommit && method === 'GET') {
       const commit = cloud.commits.get(fullCommit[1]!);
-      return commit ? json(200, { sha: commit.sha, commit: { message: commit.message, tree: { sha: commit.treeSha }, verification: { verified: true, reason: 'valid' } }, committer: { id: Number(WRITER_ID) }, parents: commit.parents.map(sha => ({ sha })) }) : json(404, {});
+      return commit ? json(200, { sha: commit.sha, commit: { message: commit.message, tree: { sha: commit.treeSha }, verification: { verified: true, reason: 'valid' } }, author: { id: Number(WRITER_ID) }, committer: { id: Number(WRITER_ID) }, parents: commit.parents.map(sha => ({ sha })) }) : json(404, {});
     }
     const jobs = p.match(new RegExp(`^${repoPrefix}/actions/runs/(\\d+)/attempts/(\\d+)/jobs$`));
     if (jobs && method === 'GET') {

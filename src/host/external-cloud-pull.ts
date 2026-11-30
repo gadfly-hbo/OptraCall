@@ -289,7 +289,7 @@ export class ExternalCloudPull {
       // —— Issue 读取（1 次）+ 正文/身份核对（item 5）——
       const issuePayload = await doRead({ repositoryId, tool: 'issue_read', issueNumber, method: 'get' });
       const issue = mapIssue(issuePayload);
-      if (issue.isPullRequest) return await fail('work-not-pullable'); // PR 一律拒绝
+      if (issue.isPullRequest || issue.number !== issueNumber) return await fail('work-not-pullable'); // PR 一律拒绝
       if (sha256(issue.body) !== anchor.bodyHash) return await fail('issue_body_changed'); // Issue 被编辑即失败关闭
       let register;
       try { register = parseOptraCallWorkV2Register(issue.body); } catch { return await fail('work-not-pullable'); }
@@ -342,6 +342,15 @@ export class ExternalCloudPull {
         if (!old.trustDomain || old.trustDomain !== trustDomain) return await fail('cloud_trust_changed');
         if (!await cloudAncestorOrSelf(adapter, cloudTipCommit, old.cloudTipCommit ?? old.cloudStateCommit)) return await fail('cloud_history_changed');
       }
+      let sharedHead: string | null = null;
+      if (proofStatus === 'verified' && trustDomain) {
+        sharedHead = await store.getCloudHead(trustDomain);
+        const historicalHeads = new Set<string>(sharedHead ? [sharedHead] : []);
+        // Compatibility with already saved v2 snapshots before the shared head
+        // existed. These remain private Host facts, not other projects' content.
+        for (const pull of await store.listCloudPulls()) if (pull.lastSuccess?.proofStatus === 'verified' && pull.lastSuccess.trustDomain === trustDomain) historicalHeads.add(pull.lastSuccess.cloudTipCommit ?? pull.lastSuccess.cloudStateCommit);
+        for (const head of historicalHeads) if (!await cloudAncestorOrSelf(adapter, cloudTipCommit, head)) return await fail('cloud_history_changed');
+      }
       const deliveries = projectDeliveries(cloudState, cloudStateCommit);
       if (proofStatus === 'verified' && receiver) for (const delivery of deliveries) {
         const receipt = cloudState.receipts.find(item => item.action === 'deliver' && item.deliveryId === delivery.deliveryId && item.seq === delivery.seq);
@@ -360,6 +369,12 @@ export class ExternalCloudPull {
       const freshBinding = await this.#resolveBinding(owner.projectId, owner.taskId);
       if (!freshBinding || freshBinding.accountId !== binding.accountId || freshBinding.connectionId !== binding.connectionId) return await fail('account_changed');
       { const cp = await checkpoint(); if (cp) return cp; }
+
+      if (proofStatus === 'verified' && trustDomain) {
+        try { await store.advanceCloudHead(trustDomain, cloudTipCommit, sharedHead); }
+        catch (error) { if (error instanceof ExternalWorkError && error.code === 'external_cloud_history_changed') return await fail('cloud_history_changed'); throw error; }
+        { const cp = await checkpoint(); if (cp) return cp; }
+      }
 
       // —— 去重保存云端事件（item 6）+ UNKNOWN 只读核定（item 11）——
       const eventsSaved = proofStatus === 'verified' ? await this.#saveCloudEvents(owner, workId, roundId, cloudState) : { saved: 0, duplicates: 0 };
@@ -522,6 +537,8 @@ function mapIssue(payload: unknown): CloudIssueView {
 }
 function mapIssueOrNull(payload: unknown): CloudIssueView | null {
   if (!isRecord(payload)) return null;
+  if (payload.method === 'get' && isRecord(payload.issue)) payload = payload.issue;
+  if (!isRecord(payload)) return null;
   const number = asNumber(payload.number);
   const user = isRecord(payload.user) ? payload.user : null;
   const userId = user ? asNumber(user.id) : null;
@@ -531,7 +548,7 @@ function mapIssueOrNull(payload: unknown): CloudIssueView | null {
     number, body,
     user: { id: userId, login: asText(user.login) ?? '' },
     state: payload.state === 'closed' ? 'closed' : 'open',
-    isPullRequest: payload.pull_request !== undefined && payload.pull_request !== null,
+    isPullRequest: payload.pull_request !== undefined && payload.pull_request !== null || typeof payload.html_url === 'string' && /\/pull\/[1-9]\d*(?:$|[#?])/.test(payload.html_url),
     assigneeIds: Array.isArray(payload.assignees) ? payload.assignees.map(item => isRecord(item) ? asNumber(item.id) : null).filter((id): id is number => id !== null) : [],
   };
 }

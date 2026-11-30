@@ -277,11 +277,11 @@ export type ExternalWorkSummaryEntry = {
   grantId: string;
   grantVersion: number;
   createdAt: string;
-  publications: Array<{ operationId: string; action: ExternalPublicationAction; status: ExternalPublicationStatus; issueId?: string }>;
-  claim: { claimId: string; principal: string; epoch: number; leaseDeadline: string; status: ClaimStatus } | null;
+  publications: Array<{ operationId: string; action: ExternalPublicationAction; status: ExternalPublicationStatus; issueId?: string; createdAt?: string; updatedAt?: string; control?: ExternalControl }>;
+  claim: { claimId: string; principal: string; epoch: number; leaseDeadline: string; status: ClaimStatus; createdAt?: string } | null;
   deliveryCount: number;
   reviewCount: number;
-  latestReview: { decision: ExternalReviewDecisionKind; reason: string } | null;
+  latestReview: { decision: ExternalReviewDecisionKind; reason: string; createdAt?: string } | null;
 };
 export type ExternalTaskSummary = {
   projectId: string;

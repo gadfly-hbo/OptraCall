@@ -16,7 +16,7 @@ import type { ExternalGrantInput } from '../src/host/external-dispatch.ts';
 const HOUR = 3_600_000;
 const repository = { owner: 'synthetic-team', repo: 'dispatch-progress' };
 type Rpc = { id?: string | number; method?: string; params?: Record<string, any> };
-const issueWriteTool = { name: 'issue_write', description: 'Create or update a synthetic issue.', inputSchema: { type: 'object', additionalProperties: false, properties: { owner: { type: 'string' }, repo: { type: 'string' }, title: { type: 'string' }, body: { type: 'string' } }, required: ['owner', 'repo', 'title', 'body'] } };
+import { officialIssueWrite as issueWriteTool } from './fixtures/github-issue-tools.ts';
 const readTool = { name: 'get_file_contents', description: 'Read a synthetic repository file.', inputSchema: { type: 'object', additionalProperties: false, properties: { owner: { type: 'string' }, repo: { type: 'string' }, path: { type: 'string' } }, required: ['owner', 'repo', 'path'] } };
 
 async function until<T>(read: () => Promise<T | undefined> | T | undefined, message: string): Promise<T> {
@@ -116,7 +116,7 @@ async function hostFixture(t: TestContext) {
       if (rpc.method === 'tools/call' && rpc.params?.name === 'issue_write') {
         const args = rpc.params.arguments as Record<string, unknown>;
         if (args.owner !== repository.owner || args.repo !== repository.repo) return json({ isError: true });
-        return result({ content: [{ type: 'text', text: 'Created synthetic issue 777.' }], structuredContent: { number: 777, html_url: `https://github.invalid/${repository.owner}/${repository.repo}/issues/777` } });
+        return result({ content: [{ type: 'text', text: 'Created synthetic issue 777.' }], structuredContent: { number: 777, html_url: `https://github.com/${repository.owner}/${repository.repo}/issues/777` } });
       }
       return response.writeHead(400).end('Unexpected synthetic protocol request.');
     } catch { if (!response.headersSent) response.writeHead(500); response.end('synthetic failure'); }

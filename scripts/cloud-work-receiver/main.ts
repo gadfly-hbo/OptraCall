@@ -20,6 +20,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { CloudWorkReceiver } from '../../src/host/cloud-work-receiver/receiver.ts';
 import { createGitHubRestAdapter } from '../../src/host/cloud-work-receiver/github-rest.ts';
+import { createReceiverAppToken } from '../../src/host/cloud-work-receiver/github-app-token.ts';
 import { parseCloudReceiverConfigurationJson } from '../../src/host/cloud-work-receiver/config.ts';
 import type {
   CloudProcessReport,
@@ -39,6 +40,7 @@ export type ReceiverEntryReason =
   | 'config-missing'
   | 'config-invalid'
   | 'token-missing'
+  | 'app-auth-invalid'
   | 'repository-mismatch'
   | 'workflow-ref-mismatch'
   | 'code-version-mismatch'
@@ -197,7 +199,8 @@ export async function runCloudWorkReceiverEntry(options: {
     let checkoutSha: string;
     try { checkoutSha = options.checkoutSha ? options.checkoutSha() : execFileSync('git', ['rev-parse', '--verify', 'HEAD'], { cwd: env.GITHUB_WORKSPACE || process.cwd(), encoding: 'utf8', maxBuffer: 256 }).trim(); }
     catch { throw new ReceiverEntryError('code-version-mismatch'); }
-    const token = assertReceiverRunEnvironment(env, config, checkoutSha);
+    let token = assertReceiverRunEnvironment(env, config, checkoutSha);
+    let writerId = config.trustedWriterIds[0];
     const runId = env.GITHUB_RUN_ID;
     if (!runId) throw new ReceiverEntryError('event-invalid');
 
@@ -217,9 +220,13 @@ export async function runCloudWorkReceiverEntry(options: {
       throw new ReceiverEntryError('unexpected-event');
     }
 
+    if ([env.OPTRACALL_RECEIVER_APP_ID, env.OPTRACALL_RECEIVER_INSTALLATION_ID, env.OPTRACALL_RECEIVER_APP_PRIVATE_KEY].some(value => value !== undefined && value !== '')) {
+      try { const app = await createReceiverAppToken({ appId: env.OPTRACALL_RECEIVER_APP_ID ?? '', installationId: env.OPTRACALL_RECEIVER_INSTALLATION_ID ?? '', privateKey: env.OPTRACALL_RECEIVER_APP_PRIVATE_KEY ?? '', config, ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}) }); token = app.token; writerId = app.writerId; }
+      catch { throw new ReceiverEntryError('app-auth-invalid'); }
+    }
     const adapter = options.createAdapter
       ? options.createAdapter({ config, token })
-      : createGitHubRestAdapter({ token, repository: config.repository, receiverConfig: config, writerId: config.trustedWriterIds[0], emitFinalization: emit, ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}) });
+      : createGitHubRestAdapter({ token, evidenceToken: env.OPTRACALL_RECEIVER_READ_TOKEN || undefined, repository: config.repository, receiverConfig: config, writerId, emitFinalization: emit, ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}) });
     const receiver = new CloudWorkReceiver(options.now ? { ...config, now: options.now } : config, adapter);
     const report = task.kind === 'comment'
       ? await receiver.handleIssueCommentEvent({ issueNumber: task.issueNumber, commentId: task.commentId, envelope: task.envelope, runId })
