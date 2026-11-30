@@ -1,0 +1,254 @@
+[
+  {
+    "id": "NR01",
+    "basis": "§5/6.1;AB09/20;E12",
+    "expected": "normal main defaults discover private config; startup/page zero GitHub",
+    "entry": "main.runHost→loadCloudReceiverConfigurations→server settings",
+    "evidence": "normal-host-classic-observations.json;followup-32aefd/normal-host-personal-observations.json",
+    "actual": "0600 dataRoot/cloud-work-receivers.json auto-discovered; settings configured/notchecked; no constructor config/ready injection; page reads0",
+    "result": "PASS_ENGINEERING_SYNTHETIC_PLATFORM"
+  },
+  {
+    "id": "NR02",
+    "basis": "§5/6.1;AB09/19/20;E12",
+    "expected": "classic404 means absent; inspect personal rulesets;403 remains unproven",
+    "entry": "server.ts2335 read adapter→readGithubReceiverProtection",
+    "evidence": "normal-host-chain-observations.json;raw/normal-host-chain.jsonl",
+    "actual": "109 actual normalHost check protection-unproven after correct404; no branch-rules call. Original receiver direct REST ready on same personal shape. Fixed by one typed-code line in32aefd",
+    "result": "FAIL_109_FIXED_IN_FOLLOWUP"
+  },
+  {
+    "id": "NR03",
+    "basis": "§5/6.1;AB09/19;E12;CF01",
+    "expected": "proof token GET independent of App writer and real bot relation",
+    "entry": "createReceiverAppToken→entry→GitHubRestAdapter",
+    "evidence": "receiver-observations.json;raw/receiver-cases.jsonl;raw/targeted.tap",
+    "actual": "RS256 App JWT validated by local fixture; exact repo/contents+issues write/actions read request; installation resolves bot900; writer git POST/PATCH separate proof-read GET; official permissions/App/bot facts synthetic",
+    "result": "PASS_ENGINEERING_CONDITIONAL_PLATFORM"
+  },
+  {
+    "id": "NR04",
+    "basis": "§6.1;AB09/13;E12",
+    "expected": "only exact signed App author; web-flow signing committer never business writer",
+    "entry": "githubReceiverCommitIdentity producer+consumer",
+    "evidence": "receiver-observations.json:signed-identity-*",
+    "actual": "App author900 + committer900 or19864447/web-flow verified; human author/wrong signer fail before ref; no web-flow permission/claim added",
+    "result": "PASS_ENGINEERING_SYNTHETIC_PLATFORM"
+  },
+  {
+    "id": "NR05",
+    "basis": "§6.1;AB09;E12",
+    "expected": "personal exclusive App update plus independent no bypass force/deletion; complete actors",
+    "entry": "readGithubReceiverProtection→original credential REST",
+    "evidence": "receiver-observations.json:protection-*;raw/targeted.tap",
+    "actual": "complete personal and classic positive; missing actors/extra human/force-delete bypass failclosed; actual installation/fullactor entitlement NOT_RUN",
+    "result": "PASS_CONDITIONAL_PLATFORM_NOT_INSTALLED"
+  },
+  {
+    "id": "NR06",
+    "basis": "§5/6.1;AB09/20;E12;CF03",
+    "expected": "locked branch cannot be ready",
+    "entry": "githubProtectionEvidence/readGithubReceiverProtection",
+    "evidence": "receiver-observations.json:locked-ref-ready",
+    "actual": "locked→notready, entry fails, ref unchanged",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "NR07",
+    "basis": "§3/5/6.2;AB08/20;E04",
+    "expected": "original Agent connector unique publish latest official schema and real ACK shape",
+    "entry": "runHost→Pi external_work_read/publish→manager→RemoteServiceBackend→MCP",
+    "evidence": "normal-host-classic-observations.json;followup-32aefd/normal-host-personal-observations.json",
+    "actual": "actual SDK executes tools, issue_write method=create with unmodified official input schema; minimal {method,issue:{id,url}}/{id,url} accepted; exactly1 create perTask; no live GitHub",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "NR08",
+    "basis": "§6.1/6.2;AB09/13;E04/E12",
+    "expected": "claim/start/renew/deliver actual persistence, ack afterseal",
+    "entry": "runCloudWorkReceiverEntry→GitHubRestAdapter→localHTTP→realGit",
+    "evidence": "receiver-observations.json:normal-rest-real-git",
+    "actual": "seq0 register→claim/start/renew/deliver;4ACK;delivered claimnull; proofverified; actualcheckout git HEAD checked; no adapter injection",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "NR09",
+    "basis": "§6.1/6.2;AB09;E12",
+    "expected": "crossIssue CAS singleparent/forcefalse; sameIssue single claim; retry canrecover",
+    "entry": "two concurrent original entry invocations and REST adapters",
+    "evidence": "receiver-concurrent-observations.json",
+    "actual": "real Git CAS concurrent runs, explicit rescan recovers parent job visibility; sameIssue exactly1 acceptedclaim; retained singleparent chain. Invocations same review process; not separate Actions jobs",
+    "result": "PASS_ENGINEERING_WITH_BOUNDED_RECOVERY"
+  },
+  {
+    "id": "NR10",
+    "basis": "§6.1;AB09/13;E12",
+    "expected": "lost ACK no reallocation; oldreceipt exact ownorigin after otherIssue writes",
+    "entry": "receiver rescan→findCommitBySeq→verifyStateProof",
+    "evidence": "receiver-observations.json:shared-ref-and-historical-ack",
+    "actual": "A receipt stays ownAcommit despite Bsame seq/globaltip; create-then-lost response leaves1ACK on rescan; bothproofverified",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "NR11",
+    "basis": "§6.3/8;AB13;E07/E12",
+    "expected": "postCAS time beyondlease not markedaccepted; no derivedstate laundering",
+    "entry": "persistCloudState postCAS gate→exactjob marker",
+    "evidence": "receiver-observations.json:post-cas-expiry-freeze",
+    "actual": "CAS creates rawdelivered candidate, final clock crosseslease→NOmarker/ACK; proofpending; rescanfails refstable; sharedref intentionally freezes",
+    "result": "PASS_SAFETY_WITH_DOCUMENTED_SHARED_REF_STALL"
+  },
+  {
+    "id": "NR12",
+    "basis": "§6.1;AB09;E12",
+    "expected": "missing/external modified parent or borrowedrun no proof; no runtime refrecreation",
+    "entry": "readVerifiedCloudCommit→readGithubStateFinalization→createCommit/updateRef",
+    "evidence": "raw/targeted.tap;raw/targeted-extra.tap",
+    "actual": "exact signature/C/W/job/attempt/tree/parent/digest required; absent marker/changedfields rejected; runtime missingref no autoPOST; sourcebound receipts inductive",
+    "result": "PASS_TARGETED_TESTS_AND_SOURCE"
+  },
+  {
+    "id": "NR13",
+    "basis": "§6.2/8;AB13;E07",
+    "expected": "full-content+revision+principal idempotency; edits cannotnewqualification",
+    "entry": "receiver parser/state/apply and conflictACK",
+    "evidence": "raw/targeted-extra.tap",
+    "actual": "87 extra source tests include protocol/idempotency/ACK proofs; changedcontent conflicts with no borrowed receipt; editing/deleting only audit; original unit scope explicit",
+    "result": "PASS_TARGETED_TESTS"
+  },
+  {
+    "id": "NR14",
+    "basis": "§6.3;AB08/10;E05",
+    "expected": "unknown initialcreate read-only reconcile original connector; no blind resend",
+    "entry": "ExternalCloudPull→original manager/MCPsearch→Publisher.reconcile",
+    "evidence": "pull-observations.json:unknown-create-original-connector",
+    "actual": "unknown→succeeded matching exact bodyhash/envelope author, no issue create write",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "NR15",
+    "basis": "§6.3;AB10/13;E05/E07",
+    "expected": "on-time cloud acceptance can be pulled after grant expiry",
+    "entry": "originalmanager/PiMCP issue/comments + Host-only originalcredential evidence",
+    "evidence": "pull-observations.json:late-pull-original-connector",
+    "actual": "T+2days succeeds verified/preserved; body realcontent includes ordinary URL, duplicatepull no newdelivery; cloudacceptedAt unchanged",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "NR16",
+    "basis": "§6.3;AB10/16;E05",
+    "expected": "failed/unsealed proof preserves oldsnapshot/watermark",
+    "entry": "ExternalCloudPull + originalStore",
+    "evidence": "pull-observations.json:unsealed-pull-keeps-watermark",
+    "actual": "second pull cloud_proof_unproven, old lastSuccess byte-equal",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "NR17",
+    "basis": "§6.3/8;AB10/13/16;E05/E07;CF04",
+    "expected": "sharedD head protects anotherwork firstpull; no partialfacts onfork",
+    "entry": "ExternalCloudPull historicalHeads→store.advanceCloudHead expectedCAS",
+    "evidence": "pull-shared-head-observations.json;raw/targeted.tap",
+    "actual": "A saw W; simulated admin rollbackfork; Bfirstpull failscloud_history_changed; sharedhead W retained; B cloudEvents0→0; B lastSuccess null",
+    "result": "PASS_ENGINEERING_EXPLICIT_ADMIN_ROLLBACK_SIMULATION"
+  },
+  {
+    "id": "NR18",
+    "basis": "§6.3;AB10;E05",
+    "expected": "bounded read/pagination/rate/cancel/accountchange discard stale output",
+    "entry": "ServiceConnectionManager dispatchHostRead + ExternalCloudPull",
+    "evidence": "raw/targeted-extra.tap;raw/targeted.tap",
+    "actual": "original read and epoch/cancellation tests pass; not new live GitHub pagination/rate execution",
+    "result": "PASS_TARGETED_TESTS_NOT_LIVE_PLATFORM"
+  },
+  {
+    "id": "NR19",
+    "basis": "§6.3/7;AB11/12/20;E06/E08",
+    "expected": "fixedSHA bytes/hash plus body actually preserved, streamed originalnative",
+    "entry": "normalrunHost→manualpull/preserve→external_delivery_read SDK",
+    "evidence": "normal-host-classic-observations.json;followup-32aefd/normal-host-personal-observations.json",
+    "actual": "fixed Git file33bytes SHA256 verified; body3chunks 0/8000/16000 reassembled hash exact; file uniquecontent in actual originalAgent tool result; no privatepath guessing",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "NR20",
+    "basis": "§5/6.4/7;AB10/14/15;E05/E08",
+    "expected": "pull no model, autoResume false; review separateobservable native",
+    "entry": "normalrunHost routes→common session→actual SDKlocalProvider",
+    "evidence": "normal-host-classic-observations.json;followup-32aefd/normal-host-personal-observations.json",
+    "actual": "manualpull modelcalls0; originalsameTask nativeexplicit review readsbody/file then emits needs-supplement/rejected; model professionalquality NOT_RUN",
+    "result": "PASS_ENGINEERING_SYNTHETIC_PROVIDER"
+  },
+  {
+    "id": "NR21",
+    "basis": "§5/6.4/7;AB07/08/14;E04/E08",
+    "expected": "safe supplement via official comment schema; localintent distinct cloudconfirm",
+    "entry": "actualPi review→Publisher.control→MCP add_issue_comment→receiver→pull",
+    "evidence": "normal-host-classic-observations.json;followup-32aefd/normal-host-personal-observations.json",
+    "actual": "issue_number correct; fixedapproved criteria only; local private reason absent outbound; publication succeeded whilecloudr1; afterreceiver/pullr2. No hiddenpoll",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "NR22",
+    "basis": "§7/8;AB13/16;E07;CF02",
+    "expected": "rejected cannot supplement/reclaim oldgrant",
+    "entry": "productionreceiver + renderExternalWorkControl",
+    "evidence": "receiver-observations.json:rejected-supplement-stays-terminal",
+    "actual": "revisionremains1, phaserejected, claimnull; supplement/newclaim reject",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "NR23",
+    "basis": "§7/8;AB14/16;E07/E08",
+    "expected": "verified rejected endswork; sameTask internalcontinue; newgrant rechecks quota/UNKNOWN",
+    "entry": "ExternalDispatch.chooseInternal/authorize activeguard",
+    "evidence": "normal-host-classic-observations.json;followup-32aefd/normal-host-personal-observations.json;rejected-new-grant-observations.json",
+    "actual": "actualnative rejected→receiver accepted→manualpull verified phase rejected claimnull, localstatusauthorized; choose-internal409. Two-day guardcounterexample plus acceptedcontrast isolates oldreview branch. followup32 same offending sourcebytes",
+    "result": "FAIL_109_AND_32AEFD"
+  },
+  {
+    "id": "NR24",
+    "basis": "§6.4/8;AB16;E07",
+    "expected": "cancelintent pending until exact cloudreceipt; endsclaim; processstop unknown",
+    "entry": "normalrunHost cancel→officialcomment→entry→manualpull",
+    "evidence": "normal-host-classic-observations.json;followup-32aefd/normal-host-personal-observations.json",
+    "actual": "active claimed work cancel locally pending; cloud remainsclaimed until receiver; afterpull cancelled andlocalcancelled; no proof externalprocessactuallystopped",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "NR25",
+    "basis": "§6.3/9;AB10;E05",
+    "expected": "opening/settings no implicit GitHub reads",
+    "entry": "normalmain/server summaries/settings",
+    "evidence": "normal-host-classic-observations.json;followup-32aefd/normal-host-personal-observations.json",
+    "actual": "afterentirechain summary/settings additionalplatformcalls0",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "NR26",
+    "basis": "§5/6.1;AB09/19/20;E12",
+    "expected": "coldG notready; explicitmaintainer synthetic issue_comment required",
+    "entry": "readiness.readVerifiedCloudCommit + installationguide",
+    "evidence": "raw/targeted-extra.tap;receiver-installation.md in fixedcandidate",
+    "actual": "emptyG notready; currentmarker+C/W+protectedsource required; realActionsinstall/entitlement/signing NOT_RUN",
+    "result": "PASS_DESIGN_CONDITIONAL_NOT_INSTALLED"
+  },
+  {
+    "id": "NR27",
+    "basis": "§2;AB19;E11",
+    "expected": "fourprinciples: Host governance/Agent autonomy/Pi reuse/minimalhumanwork",
+    "entry": "all normalchain components + engineeringv1.18IN01–07",
+    "evidence": "report.json:fourPrinciples",
+    "actual": "no secondRuntime or officialmethodoverride; sourcefixedPi1.4.0 originalMCP; terminalguard adds needless cancellationworkaround and blocks internalchoice",
+    "result": "SCOPED_FAIL_WITH_NR02_NR23"
+  },
+  {
+    "id": "NR28",
+    "basis": "§9/11;AB18/21;E09/E11",
+    "expected": "Demo fullUI andfinal CI/repo acceptance separate",
+    "entry": "otherindependentUI/root CI workflows",
+    "evidence": "outside this reviewer scope",
+    "actual": "no screenshots/UIadoption/PR/headCI/mainCI performed; parent UIreviewer owns; must not calloverallPASS",
+    "result": "NOT_RUN_BY_THIS_REVIEWER"
+  }
+]

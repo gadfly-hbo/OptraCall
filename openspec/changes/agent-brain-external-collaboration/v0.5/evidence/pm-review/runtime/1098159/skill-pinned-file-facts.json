@@ -1,0 +1,44 @@
+{
+  "before": "05402899ac630de257799686828ae4b8a5f2ec1056427f711cc79a9eaf6ce0f6",
+  "after": "05402899ac630de257799686828ae4b8a5f2ec1056427f711cc79a9eaf6ce0f6",
+  "unchangedPackageHash": true,
+  "unhashedFilesReadable": [
+    {
+      "file": "__pycache__/not-in-package-hash.txt",
+      "readable": true
+    },
+    {
+      "file": "outside-cache.pyc",
+      "readable": true
+    }
+  ],
+  "reads": [
+    {
+      "file": "__pycache__/not-in-package-hash.txt",
+      "result": {
+        "rel": "__pycache__/not-in-package-hash.txt",
+        "content": [
+          {
+            "type": "text",
+            "text": "UNPINNED_CACHE_TEXT_A83D"
+          }
+        ],
+        "details": {}
+      }
+    },
+    {
+      "file": "outside-cache.pyc",
+      "result": {
+        "rel": "outside-cache.pyc",
+        "content": [
+          {
+            "type": "text",
+            "text": "UNPINNED_CACHE_TEXT_A83D"
+          }
+        ],
+        "details": {}
+      }
+    }
+  ],
+  "scope": "Real helper+packageIdentity, fixture copy only; no candidate source/package edit, no HTTP claim."
+}

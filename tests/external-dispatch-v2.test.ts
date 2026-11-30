@@ -290,6 +290,54 @@ function pullSnapshot(workId: string, phase: string): CloudPullSnapshot {
   };
 }
 
+for (const phase of ['accepted', 'rejected', 'expired', 'cancelled']) test(`a verified ${phase} work permits internal continuation and a fresh authorized work after its real quota window`, async t => {
+  const { store, dispatch } = await fixture(t, { cloudReceiverReady: READY });
+  const { work } = await dispatch.authorize('project-1', 'task-1', v2Input());
+  const pub = await store.recordPublication({ workId: work.workId, revision: 1, action: 'issue-create', bodyHash: sha256('original exact approved work') });
+  await store.transitionPublication(pub.operationId, 'submitted');
+  await store.transitionPublication(pub.operationId, 'succeeded', { resultRef: { repositoryId: REPOSITORY, issueId: '500' } });
+  await store.recordCloudPull({ workId: work.workId, attempt: pullAttempt(), snapshot: pullSnapshot(work.workId, phase) });
+  assert.ok(await dispatch.chooseInternal('project-1', 'task-1'));
+  await assert.rejects(dispatch.authorize('project-1', 'task-1', v2Input()), expectCode('external_policy_rate_limited'));
+  clock += 25 * HOUR;
+  const next = await dispatch.authorize('project-1', 'task-1', v2Input({ summary: 'Separately confirmed new fragment' }));
+  assert.notEqual(next.work.workId, work.workId);
+  assert.notEqual(next.grant.grantId, work.grantId);
+  assert.equal((await store.listWorks()).length, 2);
+  assert.equal((await store.listPublications(work.workId))[0]!.operationId, pub.operationId);
+});
+
+test('unproven or unresolved ended work cannot silently free a new external slot', async t => {
+  const { store, dispatch } = await fixture(t, { cloudReceiverReady: READY });
+  const { work } = await dispatch.authorize('project-1', 'task-1', v2Input());
+  const pending = await store.recordPublication({ workId: work.workId, revision: 1, action: 'issue-create', bodyHash: sha256('lost exact submission') });
+  await store.transitionPublication(pending.operationId, 'submitted');
+  await store.transitionPublication(pending.operationId, 'unknown');
+  clock += 25 * HOUR;
+  for (const snapshot of [{ ...pullSnapshot(work.workId, 'rejected'), proofStatus: 'unproven' as const }, { ...pullSnapshot(work.workId, 'rejected'), revision: 2 }]) {
+    await store.recordCloudPull({ workId: work.workId, attempt: pullAttempt(), snapshot });
+    await assert.rejects(dispatch.authorize('project-1', 'task-1', v2Input()), expectCode('external_work_active'));
+  }
+  await store.recordCloudPull({ workId: work.workId, attempt: pullAttempt(), snapshot: pullSnapshot(work.workId, 'rejected') });
+  await assert.rejects(dispatch.authorize('project-1', 'task-1', v2Input()), expectCode('external_work_pending_verification'));
+  assert.equal((await store.listWorks()).length, 1);
+});
+
+test('a local accepted business review still waits for verified cloud settlement before another external work', async t => {
+  const { store, dispatch } = await fixture(t, { cloudReceiverReady: READY });
+  const { work } = await dispatch.authorize('project-1', 'task-1', v2Input());
+  const pub = await store.recordPublication({ workId: work.workId, revision: 1, action: 'issue-create', bodyHash: sha256('approved original') });
+  await store.transitionPublication(pub.operationId, 'submitted');
+  await store.transitionPublication(pub.operationId, 'succeeded', { resultRef: { repositoryId: REPOSITORY, issueId: '500' } });
+  const { claim } = await store.recordClaim({ workId: work.workId, revision: 1, principal: ACCOUNT_ID, leaseDeadline: iso(clock + HOUR) });
+  const { delivery } = await store.recordPreservedDelivery({ workId: work.workId, revision: 1, claimId: claim.claimId, epoch: claim.epoch, idempotencyKey: 'accepted-local-only', manifestHash: sha256('exact manifest'), preservation: 'preserved', storage: [{ logicalPath: 'r.md', relativePath: 'synthetic/r.md', sha256: sha256('x'), bytes: 1 }] });
+  await store.recordReview({ workId: work.workId, deliveryId: delivery.deliveryId, decision: 'accepted', reason: 'Business review complete, cloud feedback still pending', deliveryHash: delivery.manifestHash });
+  clock += 25 * HOUR;
+  await assert.rejects(dispatch.authorize('project-1', 'task-1', v2Input()), expectCode('external_work_active'));
+  await assert.rejects(dispatch.chooseInternal('project-1', 'task-1'), expectCode('external_work_active'));
+  assert.equal((await store.listWorks()).length, 1);
+});
+
 test('E07 §11: dispatch.publish refuses a cloud-terminated work with external_work_terminated', async t => {
   const { store, dispatch } = await fixture(t, { cloudReceiverReady: READY });
   const { work } = await dispatch.authorize('project-1', 'task-1', v2Input());

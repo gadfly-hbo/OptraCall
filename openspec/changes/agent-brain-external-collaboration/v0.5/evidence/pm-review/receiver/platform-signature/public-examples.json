@@ -1,0 +1,82 @@
+[
+  {
+    "publisher": "Dependabot",
+    "repository": "actions/checkout",
+    "commit": "384ec1874287eccce8e9af4362bf8096f614c5f8",
+    "url": "https://github.com/actions/checkout/commit/384ec1874287eccce8e9af4362bf8096f614c5f8",
+    "apiUrl": "https://api.github.com/repos/actions/checkout/commits/384ec1874287eccce8e9af4362bf8096f614c5f8",
+    "linkedAuthor": {
+      "id": 49699333,
+      "login": "dependabot[bot]",
+      "type": "Bot"
+    },
+    "linkedCommitter": {
+      "id": 19864447,
+      "login": "web-flow",
+      "type": "User"
+    },
+    "rawAuthor": {
+      "name": "dependabot[bot]",
+      "email": "49699333+dependabot[bot]@users.noreply.github.com",
+      "date": "2026-09-29T02:52:25Z"
+    },
+    "rawCommitter": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-09-29T02:52:25Z"
+    },
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signaturePresent": true,
+      "payloadPresent": true,
+      "verified_at": "2026-09-29T02:52:27Z"
+    },
+    "signedPayload": "tree d1158982e4e3144428338da436c251a1ade506e7\nparent f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a\nauthor dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> 1790650345 +0000\ncommitter GitHub <noreply@github.com> 1790650345 +0000\n\nBump undici from 6.27.0 to 6.29.0\n\nBumps [undici](https://github.com/nodejs/undici) from 6.27.0 to 6.29.0.\n- [Release notes](https://github.com/nodejs/undici/releases)\n- [Commits](https://github.com/nodejs/undici/compare/v6.27.0...v6.29.0)\n\n---\nupdated-dependencies:\n- dependency-name: undici\n  dependency-version: 6.29.0\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+    "parents": [
+      "f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a"
+    ],
+    "relatedPublisherSource": "https://github.com/dependabot/dependabot-core/blob/198c21e0dba3c3e4961167abd15d240b2dc4cf68/common/lib/dependabot/pull_request_creator/github.rb",
+    "scope": "真实公开已验证App提交；来源库对应publisher，但未证明公开服务具体部署版本/输入参数等于OptraCall当前POST。"
+  },
+  {
+    "publisher": "Release Please App",
+    "repository": "googleapis/release-please",
+    "commit": "76efdbc630b84bfb50b45b50b90347d1e1632d5d",
+    "url": "https://github.com/googleapis/release-please/commit/76efdbc630b84bfb50b45b50b90347d1e1632d5d",
+    "apiUrl": "https://api.github.com/repos/googleapis/release-please/commits/76efdbc630b84bfb50b45b50b90347d1e1632d5d",
+    "linkedAuthor": {
+      "id": 55107282,
+      "login": "release-please[bot]",
+      "type": "Bot"
+    },
+    "linkedCommitter": {
+      "id": 19864447,
+      "login": "web-flow",
+      "type": "User"
+    },
+    "rawAuthor": {
+      "name": "release-please[bot]",
+      "email": "55107282+release-please[bot]@users.noreply.github.com",
+      "date": "2026-11-23T18:36:30Z"
+    },
+    "rawCommitter": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-11-23T18:36:30Z"
+    },
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signaturePresent": true,
+      "payloadPresent": true,
+      "verified_at": "2026-11-23T18:36:31Z"
+    },
+    "signedPayload": "tree dd2fa677e335e8cb5a80f05fe34401658f7ff7cd\nparent 6118ca3dab83e5b27643da3fbe7bc9ad6fadf7dd\nauthor release-please[bot] <55107282+release-please[bot]@users.noreply.github.com> 1795458990 +0000\ncommitter GitHub <noreply@github.com> 1795458990 +0000\n\nchore(main): release 17.11.3",
+    "parents": [
+      "6118ca3dab83e5b27643da3fbe7bc9ad6fadf7dd"
+    ],
+    "relatedPublisherSource": "https://github.com/googleapis/release-please/blob/6118ca3dab83e5b27643da3fbe7bc9ad6fadf7dd/src/util/code-suggester/github/create-commit.ts",
+    "scope": "真实公开已验证App提交；来源库对应publisher，但未证明公开服务具体部署版本/输入参数等于OptraCall当前POST。"
+  }
+]

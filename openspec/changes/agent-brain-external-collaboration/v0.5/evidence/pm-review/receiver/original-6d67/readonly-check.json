@@ -1,0 +1,11 @@
+{
+  "checkpointHead": "6d67a7b7f430df291035c332ba260f3430853369",
+  "checkpointGitStatus": "",
+  "original3459GitStatus": "",
+  "changedInitialArtifacts": [],
+  "changedPlatformArtifacts": [],
+  "initialManifestUnchanged": true,
+  "sourceProductTestSpecPatches": false,
+  "gitWrites": "Only explicitly authorized detached worktree registration and synthetic Git repositories under evidence root; no repo branch/Issue/PR/CI/ref/permission actions.",
+  "realPlatformWrites": false
+}

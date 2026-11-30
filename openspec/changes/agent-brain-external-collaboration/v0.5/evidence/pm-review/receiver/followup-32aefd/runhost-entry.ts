@@ -1,0 +1,4 @@
+import { runHost } from './worktree/src/host/main.ts';
+const originalFetch=globalThis.fetch;
+globalThis.fetch=async(input,init)=>{const u=new URL(typeof input==='string'?input:input instanceof URL?input.href:input.url);if(u.hostname==='api.github.com'||u.hostname==='api.githubcopilot.com'){process.stderr.write(JSON.stringify({kind:'synthetic-github-read',method:init?.method??'GET',path:u.pathname})+'\n');return originalFetch(`${process.env.REVIEW_UPSTREAM_URL}${u.pathname}${u.search}`,init);}if(['localhost','127.0.0.1'].includes(u.hostname))return originalFetch(input,init);process.stderr.write(JSON.stringify({kind:'blocked-external-read',host:u.hostname})+'\n');throw Error('External network is outside this synthetic review');};
+await runHost({version:'independent-synthetic-transport',close:async()=>{}});

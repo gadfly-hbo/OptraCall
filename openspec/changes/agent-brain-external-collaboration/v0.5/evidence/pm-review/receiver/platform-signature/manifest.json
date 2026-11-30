@@ -1,0 +1,69 @@
+{
+  "parentCheckpoint": "6d67a7b7f430df291035c332ba260f3430853369",
+  "parentVerdict": "FAIL_UNCHANGED",
+  "parentManifestSha256": "02b816e5e7c4f824d41cac3251cc6f4bd3b18328a0f3949fd0a515425fb998bc",
+  "changedPriorArtifacts": [],
+  "originalReadonlyWorktreeClean": true,
+  "artifacts": {
+    "public-examples.json": {
+      "bytes": 3919,
+      "sha256": "bd6720289f6ccf3fc0ac6d6cda3a6b3ab89c0ac08bbedc06004500b11c79ec73"
+    },
+    "raw/actions-checkout-pr2590-commits-api.json": {
+      "bytes": 9199,
+      "sha256": "333a8d1d64d7008c422431f438b4dbba065c506f5eaf80512d48b6cfdf655276"
+    },
+    "raw/dependabot-384ec187-commit-api.json": {
+      "bytes": 6474,
+      "sha256": "c02cf44a4febf11975e6fb7c334a448e4f4b8a1895b41238eaa3f84ce0eed8f4"
+    },
+    "raw/official-documents.json": {
+      "bytes": 28117,
+      "sha256": "55a15c4c26abcc582848b8b0496a0d85db83e12b089fa43cac52d48432571e12"
+    },
+    "raw/public-workflow-fetch-tool-limit.json": {
+      "bytes": 400,
+      "sha256": "b1ca1b5cff42e30afd4af5110eeb01548ac25687a3ed1f233dd012ad5b7de4c5"
+    },
+    "raw/release-please-76efdbc6-commit-api.json": {
+      "bytes": 9590,
+      "sha256": "c228cb3ed699dc854c2d57563f97c9df5b0d5434776037658993d1981013427b"
+    },
+    "raw/release-please-pr2917-commits-api.json": {
+      "bytes": 4617,
+      "sha256": "174085a96f0004a9e233e6dec9cce594bdff05a37b0062931cb9c744c5097507"
+    },
+    "raw/verified-bot-fixed-tree.json": {
+      "bytes": 8507,
+      "sha256": "478f01bec98edac5380334eb27ac1c7e836451d912d309846c9ba203a4480a21"
+    },
+    "report.json": {
+      "bytes": 15010,
+      "sha256": "70ddae23678b8aa4d3b8ff5bcd29ac9ee4614527ff8656c1e3ae9670b3f9d050"
+    },
+    "sources/dependabot-publisher-github.rb": {
+      "bytes": 20849,
+      "sha256": "8651876efcb4fdbe638e622c41c7298770d9fbd3fd28c1f18b0fd6cd524def5c"
+    },
+    "sources/release-please-create-commit.ts": {
+      "bytes": 2461,
+      "sha256": "b634afc1fbb418609ff7efac28c73bc93c77d427b5ad67cb33f8a5535e4ee7f4"
+    },
+    "sources/verified-bot-README.md": {
+      "bytes": 14979,
+      "sha256": "49bb1348ae408f9fb79b4996bc32b90908cb64f7a885215da915e9328ceed4f2"
+    },
+    "sources/verified-bot-git.ts": {
+      "bytes": 4597,
+      "sha256": "9e92fe048acc4c0d640ce43132710372481dba97d791a0a1d6768a9945beb8f9"
+    },
+    "sources/verified-bot-main.ts": {
+      "bytes": 6931,
+      "sha256": "39f1c8b74ca3b1901216dbfaa8476c8fa11e51446f4623cc34b5482b43a07e98"
+    },
+    "sources/verified-bot-test.yml": {
+      "bytes": 16132,
+      "sha256": "21258e133d23b7c22b145e36f99708a09d1e61477079a38e477a4b88cda7b436"
+    }
+  }
+}

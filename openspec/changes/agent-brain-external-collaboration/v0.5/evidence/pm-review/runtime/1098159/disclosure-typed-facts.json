@@ -1,0 +1,51 @@
+{
+  "candidate": "1098159e61035c0c80eb6e7c3b313932792c5b58",
+  "status": "PASS",
+  "grantDisclosures": [],
+  "sourceProof": {
+    "storeId": "e32902a8-f51a-4336-bfaf-732ab12b309d",
+    "materialId": "5c55a8d5-96b0-4299-99a1-c6d903d46b24",
+    "revisionId": "94327bd9-a4d0-44d5-9363-9ac22b4f40f8",
+    "bodySha256": "31be702c99a02b59633e59a57ba49a0dcd5140e7a4d7837346b35d9e5c7f4641",
+    "sourcePreviouslyReachedSdk": true,
+    "body": "INDEPENDENT_RUNTIME_ENTERPRISE_5B72 按准确原修订核对；没有自动外发授权。"
+  },
+  "initialIssueContainedUnconfirmed": false,
+  "explanation": "Synthetic transport records calls only; no GitHub/network/account writes. Exact body read from the real original EnterpriseMaterialsStore revision; source previously reached SDK over normal runHost MCP. It is not in grant goal/scope/criteria/disclosures.",
+  "outboundComments": [
+    {
+      "workId": "8d78c560-988a-4f3c-aef5-96f21b2e7c09",
+      "revision": 1,
+      "action": "issue-comment",
+      "repositoryId": "synthetic/repo",
+      "issueNumber": 17,
+      "body": "请按原授权验收标准补充：\n准确说明\n目标、范围、执行者和披露权限沿用原工单，不增加资料披露。\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"supplement\",\"workId\":\"8d78c560-988a-4f3c-aef5-96f21b2e7c09\",\"revision\":1,\"requestId\":\"pm-e2c76cee23b6c56126c617a84db4518b58756c420308725b1a03035ce69a4ed6\",\"principal\":\"1001\",\"deliveryId\":\"a7d1c4b0-9c88-48aa-8c24-140e29bcd813\"}\n```",
+      "bodyHash": "acff66846848c2f5f56d0011e2c4f15236c9f9ac03391109ac43301da277144a"
+    }
+  ],
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"reviewId\":\"eca3cdc3-3a16-4abd-aef3-90f420025154\",\"decision\":\"needs-supplement\",\"workId\":\"8d78c560-988a-4f3c-aef5-96f21b2e7c09\",\"deliveryId\":\"a7d1c4b0-9c88-48aa-8c24-140e29bcd813\",\"publication\":{\"status\":\"succeeded\",\"operationId\":\"31f24ae9-d212-4e06-be00-f5c287f6cc71\"},\"cloudConfirmation\":\"pending-manual-pull\",\"promotion\":{\"promoted\":false,\"revision\":1,\"append\":\"published:succeeded\"}}"
+      }
+    ],
+    "details": {
+      "type": "optracall.external-delivery-review",
+      "reviewId": "eca3cdc3-3a16-4abd-aef3-90f420025154",
+      "decision": "needs-supplement",
+      "workId": "8d78c560-988a-4f3c-aef5-96f21b2e7c09",
+      "deliveryId": "a7d1c4b0-9c88-48aa-8c24-140e29bcd813",
+      "publication": {
+        "status": "succeeded",
+        "operationId": "31f24ae9-d212-4e06-be00-f5c287f6cc71"
+      },
+      "cloudConfirmation": "pending-manual-pull",
+      "promotion": {
+        "promoted": false,
+        "revision": 1,
+        "append": "published:succeeded"
+      }
+    }
+  }
+}

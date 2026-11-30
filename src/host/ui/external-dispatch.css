@@ -256,3 +256,19 @@ body:has(.ed-drawer-backdrop) { overflow: hidden; }
 .task-workspace-main > .workspace-conversation-task,
 .task-workspace-main > .task-workflow-disclosure { width: 100%; max-width: none; }
 .task-view-head { align-items: flex-start; }
+.pv-task-view.has-task-chrome { max-width: none; gap: 18px; padding-top: 24px; overflow-y: auto; }
+.pv-task-view.has-task-chrome .pv-analysis-desk { flex: 0 0 auto; overflow: visible; background: transparent; border: 0; }
+.pv-task-view.has-task-chrome .pv-work-tabs { padding: 0 0 12px; border: 0; }
+.pv-task-view.has-task-chrome .pv-workspace { grid-template-columns: minmax(0, 1fr) 310px; gap: 18px; overflow: visible; }
+.pv-task-view.has-task-chrome .pv-reading-pane { min-height: 250px; align-self: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.pv-task-view.has-task-chrome .pv-reader-desktop { display: block; background: transparent; border: 0; padding: 0; overflow: visible; }
+.pv-task-view.has-task-chrome .pv-existing-evidence { margin-top: 18px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.pv-task-view.has-task-chrome .pv-existing-evidence > summary { cursor: pointer; color: var(--muted); }
+.pv-task-view.has-task-chrome .pv-existing-evidence[open] > summary { margin-bottom: 14px; }
+.pv-task-view.has-task-chrome .pv-open-evidence { display: none; }
+@media (max-width: 760px) {
+  .pv-task-view.has-task-chrome .pv-workspace { grid-template-columns: minmax(0, 1fr); }
+  .pv-task-view.has-task-chrome .pv-open-evidence { display: inline-flex; }
+  .pv-task-view.has-task-chrome .pv-version-picker { max-width: 100%; }
+  .pv-task-view.has-task-chrome .pv-version-picker select { max-width: 100%; min-width: 0; }
+}

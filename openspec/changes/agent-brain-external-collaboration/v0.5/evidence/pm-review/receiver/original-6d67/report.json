@@ -1,0 +1,156 @@
+{
+  "title": "Issue155 v0.5 修复检查点6d67：云端接单/原连接手动拉取只读专项复核",
+  "checkpoint": "6d67a7b7f430df291035c332ba260f3430853369",
+  "originalCandidate": "3459f7650e98cc1336132b857416e6746d050055",
+  "frozen": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+  "latestMain": "7f87aa8c1454a36e811c3a62929ac14050507ee6",
+  "result": "FAIL_SCOPED_CHECKPOINT_NOT_FINAL",
+  "reviewer": "/root/v05_3459_receiver_review，非作者；无产品/测试/spec修复，仅指定隔离目录产物；未委派他人",
+  "identity": "identity.json；独立detached worktree固定HEAD，未读后续PM WIP作为候选；3459和7f87均为祖先。",
+  "readBasis": "根AGENTS/工程规范v1.18四原则/独立复核/IN规范按同源合同复核；冻结spec/tasks重读，Demo与先前全文阅读三件逐字摘要一致并重核云状态/控制脚本；原FAIL报告及全部RC条目重读，不以作者修复摘要为预期。代码图工具不可用，沿先前授权rg回退。",
+  "summary": "正常main配置、显式只读核对、真实本地Git多Issue与历史ACK、postCAS缺seal冻结、过期历史纯正文拉取、UNKNOWN核定都有独立正控。仍有生产凭据权限阻断、rejected补充复活、锁分支ready误报、跨work共享水位缺口。个人仓库ruleset/App方案仅官方条件研究，未实施或实装。",
+  "findings": [
+    {
+      "id": "CF01",
+      "priority": "P1",
+      "classification": "PRODUCT_PLATFORM_CONTRACT_FAIL",
+      "title": "生产GITHUB_TOKEN不能读取强制依赖的Administration保护端点",
+      "basis": [
+        "spec §5/6.1",
+        "AB09/19/20",
+        "E12"
+      ],
+      "source": [
+        ".github/workflows/optracall-work-receiver.yml:24–27,48–52",
+        "scripts/cloud-work-receiver/main.ts:218–222",
+        "src/host/cloud-work-receiver/github-rest.ts:213–218",
+        "src/host/cloud-work-receiver/verified-state.ts:40"
+      ],
+      "actual": "当前唯一生产令牌为secrets.GITHUB_TOKEN，仅contents:write/issues:write/actions:read；所有已证状态读取（含genesis）先GET branch protection。官方要求Administration(read)，该权限不在GITHUB_TOKEN可声明集合。独立原入口/REST适配器按这个官方权限返回403时，首次register失败、0写入、0marker、ref仍为G。",
+      "evidence": [
+        "raw/receiver-probe-checkout-fact.jsonl:production-token-administration",
+        "observations.json",
+        "raw/official-protection-and-token.json"
+      ],
+      "limit": "没有使用真实GITHUB_TOKEN或操作仓库。403响应为本地按官方权限构造的因果夹具；产品缺陷依据是生产权限与官方必需权限不相容，而非把夹具403宣称真实平台现场回执。",
+      "impact": "现有交付无法完成首次合成安装接单，Host随后也不能据此就绪。作者后续WIP修复不改变此固定检查点结论。"
+    },
+    {
+      "id": "CF02",
+      "priority": "P1",
+      "classification": "PRODUCT_FAIL_REAL_GIT_PATH",
+      "title": "rejected work可沿旧grant supplement重新领取",
+      "basis": [
+        "spec §7/8",
+        "AB13/16",
+        "E07/E12"
+      ],
+      "source": [
+        "src/host/cloud-work-receiver/state.ts:168–173,293–307",
+        "src/host/external-agent-port.ts:323–349",
+        "src/host/external-publish.ts:91–111",
+        "src/host/external-dispatch.ts:512–519"
+      ],
+      "actual": "真实原生产receiver入口和REST适配器在本地真实Git中走r1 claim→deliver→publisher review rejected，再消费生产renderExternalWorkControl(needs-supplement)输出：supplement accepted、revision2，账户201下一claim accepted，epoch2/phase claimed，grant未变。",
+      "evidence": [
+        "raw/receiver-probe-checkout-fact.jsonl:rejected-supplement-reopens",
+        "receiver-probe.ts",
+        "observations.json"
+      ],
+      "impact": "冻结§7明确rejected结束本work，需新外派应重核必要授权及历史额度/UNKNOWN；当前supplement终局例外只排除cancelled，使拒绝结案后的旧授权被复活。该例不同于release后已允许账户主动领取的原合同解释待核项。"
+    },
+    {
+      "id": "CF03",
+      "priority": "P1",
+      "classification": "PRODUCT_PLATFORM_SHAPE_FAIL",
+      "title": "当前锁只读runtime ref仍被标ready",
+      "basis": [
+        "spec §5/6.1",
+        "AB09/20",
+        "E12"
+      ],
+      "source": [
+        "src/host/cloud-work-receiver/protection.ts:16–20",
+        "src/host/cloud-work-receiver/readiness.ts:55–68"
+      ],
+      "actual": "已有合法当前marker后，本地平台按真实保护形状加lock_branch.enabled=true；assess返回ready=true且五项pass。随即start在PATCH被只读规则拒绝，原entry失败且ref不变。映射完全忽略lock_branch。",
+      "evidence": [
+        "raw/receiver-probe-checkout-fact.jsonl:locked-ref-ready",
+        "raw/official-lock-branch.json",
+        "receiver-probe.ts"
+      ],
+      "impact": "已发生一次合法写入不能证明当前配置下仍能正常写入；环境门禁误报可用，会开放新业务外派后永久等不到接单。签名/保护正向事实均为合成，无实际修改GitHub分支。"
+    },
+    {
+      "id": "CF04",
+      "priority": "P1",
+      "classification": "PRODUCT_HISTORY_GUARD_GAP",
+      "title": "同ref已证水位只按work隔离，另一work首次pull可绕过已见分叉",
+      "basis": [
+        "spec §6.3/8",
+        "AB10/13/16",
+        "E05/E07",
+        "已明确的D/ref共享历史与本地已见水位合同"
+      ],
+      "source": [
+        "src/host/external-cloud-pull.ts:339–344",
+        "src/host/external-work-store.ts:1249–1255"
+      ],
+      "actual": "同一store先经A拉取见到全局W（含B旧提交）。在隔离Git模拟管理员回退到W前祖先并由真实C入口重建B分支。B首次pull仍succeeded/verified；只有再次pull A才报cloud_history_changed。当前比较对象仅getCloudPull(workId).lastSuccess。",
+      "evidence": [
+        "raw/pull-probe.jsonl:global-watermark-cross-work",
+        "pull-observations.json",
+        "pull-probe.ts"
+      ],
+      "limit": "这不是无权限攻击；反例明确模拟管理员/保护信任前提被破坏。规则本身不能证明从未回退，但本实例已通过A看到该ref的W，按已承诺本地防回退应保护所有共享work。新读者没有历史时仍只能依赖管理员/保护不回退前提。",
+      "impact": "在共享ref上把水位缩成每work，会把‘这个work尚无记录’误作‘本机从未见过这个ref’，削弱已见终局历史防回退。"
+    }
+  ],
+  "verification": {
+    "independentUniqueScenarios": 11,
+    "independentPositiveScenarios": 7,
+    "independentCounterexamples": 4,
+    "candidateTestsRerun": {
+      "checkpointCore": {
+        "pass": 76,
+        "fail": 0,
+        "file": "raw/checkpoint-targeted.tap"
+      },
+      "controls": {
+        "pass": 33,
+        "fail": 0,
+        "file": "raw/control-targeted.tap"
+      },
+      "totalIndependentRerunPass": 109,
+      "parentReported150": "不重复累计或冒称独立全量；109与父任务150有重叠"
+    },
+    "realReceiverPath": "真实runCloudWorkReceiverEntry + GitHubRestAdapter + 本地HTTP官方形状 + 真Git objects/tree/commit/ref。首轮/拉取例checkoutSha注入等于已固定真实HEAD；末轮六receiver例移除注入，GITHUB_WORKSPACE指独立worktree，入口实际git rev-parse取得C，结果一致。",
+    "originalConnectorPath": "实际ServiceConnectionManager→RemoteServiceBackend→固定Pi MCP客户端读取Issue/comments/search；原连接凭据REST扩展读取完整Git/签名/run/job/log事实；纯正文保全落原Store。Task/账号/平台事实合成，未声称真实安装。",
+    "normalHostPath": "实际runHost CLI/本地0600配置，SDK回报1.4.0；无createHost ready/config注入。仅网络边界映射合成平台，startup/settings零GitHub读取，显式check15读后返回合成条件ready。",
+    "positivePlatformFacts": "所有verified signature、保护、run/job与日志服务可用性为显式合成平台事实；真实Git对象及CAS是真实本地Git，二者分别标明。未使用tests/fixtures/cloud-platform.ts制造receiver实跑证据。",
+    "fixtureErrors": "本轮收集到的11项无probeError。保留首轮含checkout事实注入的输出及其runner，末轮真实checkout读取输出另存，未抹旧证据。",
+    "installation": "真实App/GITHUB_TOKEN/Actions触发/权限/保护/状态ref/签名创建/配额/个人repo rulesets全部NOT_RUN。"
+  },
+  "fourPrinciples": {
+    "hostEnvironment": "receiver只判协议/身份/资格/存储、显式检查不代业务判断；但CF01/CF03未形成正常可用环境。",
+    "agentAutonomy": "本范围未发现新的专业流程/模型业务判断强制；review控制只发已确认标准，原reason不自动复制正文；完整runtime由另路复核。",
+    "reusePi": "实际原manager/RemoteServiceBackend/Pi MCP读取，未修改官方包；Host-only REST是补官方MCP投影缺失，不是新Agent Runtime。",
+    "reduceManualWork": "正常main装配与显式检查较原候选改善；真实个人仓库一次性安装条件仍未完成，不能承诺普通用户仅切换开关即ready。"
+  },
+  "notRun": [
+    "真实GitHub安装/账号或App凭据/实际平台写入、签名和保护、网络触发/排队/额度；只有公开官方资料读取",
+    "真实模型/专业结果/业务数据/设备服务采用",
+    "两个独立HTTP进程的跨Issue并发CAS及真实平台运行中job seal暂不可读的恢复（当前unit仅内存并发）",
+    "本轮独立完整native review/原connector出站cancel/supplement/云确认回拉；只跑产品33控制测试并独立验证生产supplement renderer被receiver消费",
+    "全部文件大小/二进制/分页/限流/身份变更受影响消费者矩阵；只核本专项路径与109适用源测试",
+    "UI三宽亮暗/导航/真实截图用户确认；父任务明确该检查点UI未改",
+    "全量Check、PR/headCI/mainCI/合并/Issue写入；本子任务未执行"
+  ],
+  "followupDesign": "platform-ruleset-conditions.json 是后续App/ruleset路径的官方可行条件及UNKNOWN，不更改6d67 verdict，也不代真实安装。",
+  "matrix": {
+    "csv": "matrix.csv",
+    "json": "matrix.json",
+    "rows": 20
+  },
+  "generatedAt": "2026-11-30T08:01:16.829991+00:00"
+}

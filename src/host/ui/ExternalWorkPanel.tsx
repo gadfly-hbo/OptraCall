@@ -7,6 +7,7 @@ import {
   type ExternalWorkSummaryV2Entry,
 } from './external-dispatch-client.ts';
 import './external-dispatch.css';
+import { TERMINAL_CLOUD_WORK_PHASES } from '../cloud-work-receiver/types.ts';
 
 /**
  * 外部协作页（冻结 Demo v0.5 `workPage` 的生产实现）：一段工作，始终回到原任务。
@@ -174,6 +175,7 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
   };
   const works = view?.summary.works ?? [];
   const activeWorks = works.filter(work => work.status !== 'cancelled');
+  const automaticWorks = activeWorks.filter(work => work.autoResumeAllowed === true && !(work.cloudPull?.lastSuccess?.proofStatus === 'verified' && work.cloudPull.lastSuccess.revision === work.revision && (TERMINAL_CLOUD_WORK_PHASES as readonly string[]).includes(work.cloudPull.lastSuccess.phase)));
   const tabs = [
     { key: 'chat' as const, label: '任务对话', icon: 'pv-chat-icon' },
     { key: 'report' as const, label: '报告与成果', icon: 'pv-paper-icon' },
@@ -357,10 +359,10 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
           <section className="ed-card" aria-label="本 Task 自动续接">
             <div className="ed-card-head"><h2>本 Task 自动续接</h2></div>
             <div className="ed-card-body">
-              {view.pause
+              {!automaticWorks.length ? <p className="ed-muted">当前没有仍在授权中的自动核验。关闭自动核验的交付会保留待处理，可按需请原 Agent 核验单次；拉取本身不调用模型。</p> : view.pause
                 ? <p className="ed-callout amber" data-tone="amber">本 Task 自动续接已暂停（{view.pause.reason}）；外部工作及其授权继续有效。这不会停止外部执行者。恢复后仅在授权有效、模型空闲时继续处理。</p>
-                : <p className="ed-muted">外部交付到达后，原任务在空闲且授权有效时自动核验续接。</p>}
-              {!archived && (view.pause
+                : <p className="ed-muted">手动拉取并保全新的交付后，仅对允许自动核验的工作，原任务在空闲且授权有效时另行核验续接。</p>}
+              {!archived && automaticWorks.length > 0 && (view.pause
                 ? <button type="button" className="secondary-button" disabled={busy} onClick={() => void run(() => resumeExternalResume(projectId, taskId))}>恢复原任务核验</button>
                 : <button type="button" className="text-button" disabled={busy || !activeWorks.length} onClick={() => void run(() => pauseExternalResume(projectId, taskId, 'manual'))}>暂停原任务核验</button>)}
             </div>

@@ -4353,6 +4353,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                 works.push({
                   ...work,
                   ...(protocol === undefined ? {} : { protocol }),
+                  ...(matchedGrant ? { autoResumeAllowed: matchedGrant.autoResumeAllowed !== false } : {}),
                   cloudPull: pull ? { lastSuccess: pull.lastSuccess ?? null, lastAttempt: pull.lastAttempt, preserve: pull.preserve ?? null } : null,
                   deliveryPreservation,
                   stopRequests: await externalWorkStore.listStopRequests(work.workId),

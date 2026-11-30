@@ -1,0 +1,110 @@
+[
+  {
+    "file": "actions.go",
+    "blobSha": "dc71ab5261be3864c4a3d4e464ef0448b3466751",
+    "encoding": "utf-8",
+    "url": "https://github.com/github/github-mcp-server/blob/1a3b6a7a9151343200f3566ac24ea5db29f7319e/pkg/github/actions.go",
+    "sha256": "e6c67424d9a4cea4170c49bbcc42923e1a43c05b711ab540d7be01d19013fd3d",
+    "gitBlobShaLocal": "dc71ab5261be3864c4a3d4e464ef0448b3466751",
+    "blobMatches": true
+  },
+  {
+    "file": "tools.go",
+    "blobSha": "32f706b9a98127ef98fe6597182091a45a9733a0",
+    "encoding": "utf-8",
+    "url": "https://github.com/github/github-mcp-server/blob/1a3b6a7a9151343200f3566ac24ea5db29f7319e/pkg/github/tools.go",
+    "sha256": "bc723f9c496bcf4a9908e13253c8351084d0c848a451780c68245bf86bea3766",
+    "gitBlobShaLocal": "32f706b9a98127ef98fe6597182091a45a9733a0",
+    "blobMatches": true
+  },
+  {
+    "file": "README.md",
+    "blobSha": "ab7377f1271c4630868c9b692bb13499d3eae77f",
+    "encoding": "utf-8",
+    "url": "https://github.com/github/github-mcp-server/blob/1a3b6a7a9151343200f3566ac24ea5db29f7319e/README.md",
+    "sha256": "3e7c66e0cb74980608a86b879e031c103722f05ffab530ac8e0b96c1e28361d8",
+    "gitBlobShaLocal": "ab7377f1271c4630868c9b692bb13499d3eae77f",
+    "blobMatches": true
+  },
+  {
+    "file": "actions_types.go",
+    "blobSha": "ffdd689b00abdab3550e939756cff71948081c41",
+    "encoding": "utf-8",
+    "url": "https://github.com/github/github-mcp-server/blob/1a3b6a7a9151343200f3566ac24ea5db29f7319e/pkg/github/actions_types.go",
+    "sha256": "2905f2ce3df4cc5d46353678752f3fbe967c5bd57188df3abb517bcb6600ae61",
+    "gitBlobShaLocal": "ffdd689b00abdab3550e939756cff71948081c41",
+    "blobMatches": true
+  },
+  {
+    "file": "buffer.go",
+    "blobSha": "23cc818e1f1c6650f8ccf43195fce4aa64cd8495",
+    "encoding": "utf-8",
+    "url": "https://github.com/github/github-mcp-server/blob/1a3b6a7a9151343200f3566ac24ea5db29f7319e/pkg/buffer/buffer.go",
+    "sha256": "9bc7d7cd41ce03290bfcfa43719fd95669d3ec1eacc0ac3deeef87dacd10e223",
+    "gitBlobShaLocal": "23cc818e1f1c6650f8ccf43195fce4aa64cd8495",
+    "blobMatches": true
+  },
+  {
+    "file": "tool-renaming.md",
+    "blobSha": "050ac9b77aa68e796454ed62df69cd664377a5b2",
+    "encoding": "utf-8",
+    "url": "https://github.com/github/github-mcp-server/blob/1a3b6a7a9151343200f3566ac24ea5db29f7319e/docs/tool-renaming.md",
+    "sha256": "b943f50da2b9f94f539fd55bf84a5b68c42ee00860f841a75183236d535da255",
+    "gitBlobShaLocal": "050ac9b77aa68e796454ed62df69cd664377a5b2",
+    "blobMatches": true
+  },
+  {
+    "file": "actions_list.snap",
+    "blobSha": "28b7a789fcc71ae29069b62a8ed0bd86940a23e9",
+    "encoding": "utf-8",
+    "url": "https://github.com/github/github-mcp-server/blob/1a3b6a7a9151343200f3566ac24ea5db29f7319e/pkg/github/__toolsnaps__/actions_list.snap",
+    "sha256": "366ac64d75c7235274a3c902705f89718a1b19aa15f32cdcfce13863c64f1501",
+    "gitBlobShaLocal": "28b7a789fcc71ae29069b62a8ed0bd86940a23e9",
+    "blobMatches": true
+  },
+  {
+    "file": "get_job_logs_actions.snap",
+    "blobSha": "b49924f2c041ebb18d33da778b23e8cf882d7125",
+    "encoding": "utf-8",
+    "url": "https://github.com/github/github-mcp-server/blob/1a3b6a7a9151343200f3566ac24ea5db29f7319e/pkg/github/__toolsnaps__/get_job_logs_actions.snap",
+    "sha256": "bf2fc56bc40b66eaf6993a2fd194457e8d3a8b974a2c5106a1e335d7d1eb8978",
+    "gitBlobShaLocal": "b49924f2c041ebb18d33da778b23e8cf882d7125",
+    "blobMatches": true
+  },
+  {
+    "file": "minimal_types.go",
+    "blobSha": "d355eb1a2e93659e3a16135cc47414de265584d9",
+    "encoding": "utf-8",
+    "url": "https://github.com/github/github-mcp-server/blob/1a3b6a7a9151343200f3566ac24ea5db29f7319e/pkg/github/minimal_types.go",
+    "sha256": "18d6a66199013b9e9678be00d5ea06094a917f615e9dfda3e5899d44513c5b6c",
+    "gitBlobShaLocal": "d355eb1a2e93659e3a16135cc47414de265584d9",
+    "blobMatches": true
+  },
+  {
+    "file": "deprecated_tool_aliases.go",
+    "blobSha": "4415731fbe32ae01c3a049546a6109eed98f0333",
+    "encoding": "utf-8",
+    "url": "https://github.com/github/github-mcp-server/blob/1a3b6a7a9151343200f3566ac24ea5db29f7319e/pkg/github/deprecated_tool_aliases.go",
+    "sha256": "146cee07046e44fb292f2590061ad90b3149ed950d91cf7ceec821a21bf26539",
+    "gitBlobShaLocal": "4415731fbe32ae01c3a049546a6109eed98f0333",
+    "blobMatches": true
+  },
+  {
+    "file": "repositories.go",
+    "blobSha": "b884f4888db69c1b2d1faaa77119262c93e262ef",
+    "encoding": "utf-8",
+    "url": "https://github.com/github/github-mcp-server/blob/1a3b6a7a9151343200f3566ac24ea5db29f7319e/pkg/github/repositories.go",
+    "sha256": "55746dd86a7971b0a38358a06df15ff849963f6e8e7c2fb62e68cbe6f4c1f91c",
+    "gitBlobShaLocal": "b884f4888db69c1b2d1faaa77119262c93e262ef",
+    "blobMatches": true
+  },
+  {
+    "file": "get_commit.snap",
+    "blobSha": "8aef83dbc5f6e856f55c0e1065c803912c06824c",
+    "encoding": "utf-8",
+    "url": "https://github.com/github/github-mcp-server/blob/1a3b6a7a9151343200f3566ac24ea5db29f7319e/pkg/github/__toolsnaps__/get_commit.snap",
+    "sha256": "2c6a32da66dc511737e29471a0a8bb277e20af42831aec1371c9c0a28d3c67d3",
+    "gitBlobShaLocal": "8aef83dbc5f6e856f55c0e1065c803912c06824c",
+    "blobMatches": true
+  }
+]

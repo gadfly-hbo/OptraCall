@@ -58,6 +58,7 @@ export type ExternalDeliveryPreservationEntry = {
 };
 /** v0.5 E09：summary 加法字段后的每 work 视图（旧 Host 响应缺字段时全部按缺省处理）。 */
 export type ExternalWorkSummaryV2Entry = ExternalWorkSummaryEntry & {
+  autoResumeAllowed?: boolean;
   stopRequests?: ExternalStopRequestRecord[];
   protocol?: 'optracall-work/v2';
   cloudPull?: { lastSuccess: CloudPullSnapshot | null; lastAttempt: CloudPullAttempt; preserve: CloudPreserveReport | null } | null;

@@ -1,0 +1,182 @@
+[
+  {
+    "name": "production-token-administration",
+    "actual": {
+      "output": {
+        "status": "failed",
+        "exitCode": 1,
+        "reason": "receiver-error"
+      },
+      "tipUnchanged": true,
+      "markers": 0,
+      "writes": 0,
+      "requests": 7,
+      "fixture": "/workspace/OptraCall/.local/issue155-v05-fix/independent-receiver-6d67/tmp/production-token-administration-1796025515082-1"
+    },
+    "expectation": "Production GITHUB_TOKEN lacks Administration(read): official 403 blocks first register; local fixture mirrors documented permission, not live GitHub"
+  },
+  {
+    "name": "normal-rest-real-git",
+    "actual": {
+      "first": {
+        "status": "processed",
+        "exitCode": 0,
+        "summary": {
+          "issueNumber": 7,
+          "registered": true,
+          "processedCount": 1,
+          "seq": 1,
+          "stateCommit": "b158830ee801a47cce50f32a6e8b0287286e7d42"
+        }
+      },
+      "last": {
+        "status": "processed",
+        "exitCode": 0,
+        "summary": {
+          "issueNumber": 7,
+          "registered": true,
+          "processedCount": 1,
+          "seq": 4,
+          "stateCommit": "facfded4631afc9af42b0e534b6de3ae5696c205"
+        }
+      },
+      "phase": "delivered",
+      "claim": null,
+      "proof": {
+        "outcome": "verified",
+        "seq": 4
+      },
+      "acks": 4,
+      "fixture": "/workspace/OptraCall/.local/issue155-v05-fix/independent-receiver-6d67/tmp/normal-rest-real-git-1796025515463-2"
+    },
+    "expectation": "Actual production entry/REST adapter→local HTTP official-shape facts→real Git; signature/protection/run facts synthetic only"
+  },
+  {
+    "name": "shared-ref-and-historical-ack",
+    "actual": {
+      "outputB": {
+        "status": "processed",
+        "exitCode": 0,
+        "summary": {
+          "issueNumber": 8,
+          "registered": true,
+          "processedCount": 1,
+          "seq": 1,
+          "stateCommit": "c1985b38d52bda0a41e7a86c5cf635feda4ac93d"
+        }
+      },
+      "proofA": "verified",
+      "proofB": "verified",
+      "sourceA": "b158830ee801a47cce50f32a6e8b0287286e7d42",
+      "expectedSourceA": "b158830ee801a47cce50f32a6e8b0287286e7d42",
+      "receiptA": {
+        "requestId": "claim-1001",
+        "requestHash": "85fe24c6661f51c963383e6f1d4d35aa5bc9188e0c14715ad8c64145d73bf2be",
+        "action": "claim",
+        "principal": "200",
+        "outcome": "accepted",
+        "seq": 1,
+        "revision": 1,
+        "acceptedAt": "2026-11-30T10:00:00.000Z",
+        "commentCreatedAt": "2026-11-30T10:00:00.000Z",
+        "inputCommentId": 1001,
+        "claimId": "claim-work-7-r1-e1",
+        "epoch": 1,
+        "leaseDeadline": "2026-11-30T10:30:00.000Z"
+      },
+      "acksBefore": 1,
+      "acksAfter": 1,
+      "git": "c1985b38d52bda0a41e7a86c5cf635feda4ac93d optracall-work work-8 seq=1 request=claim-1003\n280cd6ab26478534ea1ee1d54423714333190df8 optracall-work work-8 seq=0 request=register\nb158830ee801a47cce50f32a6e8b0287286e7d42 optracall-work work-7 seq=1 request=claim-1001\n36d77101c977e11c1a5a8ba6a1a0ba27b15ccf73 optracall-work work-7 seq=0 request=register\n9ff9b18e703395175b4c08ed0f83dfb29033d5ea Explicit synthetic empty installation root",
+      "fixture": "/workspace/OptraCall/.local/issue155-v05-fix/independent-receiver-6d67/tmp/shared-ref-and-historical-ack-1796025519025-3"
+    },
+    "expectation": "Two Issues retain proof; A ACK stays original A commit and is not duplicated despite B same seq"
+  },
+  {
+    "name": "post-cas-expiry-freeze",
+    "actual": {
+      "output": {
+        "status": "failed",
+        "exitCode": 1,
+        "reason": "receiver-error"
+      },
+      "advanced": true,
+      "rawPhase": "delivered",
+      "marker": false,
+      "proof": "pending",
+      "proofReason": "global-tip-unproven",
+      "rescan": {
+        "status": "failed",
+        "exitCode": 1,
+        "reason": "receiver-error"
+      },
+      "refStableOnRescan": true,
+      "fixture": "/workspace/OptraCall/.local/issue155-v05-fix/independent-receiver-6d67/tmp/post-cas-expiry-freeze-1796025521142-4"
+    },
+    "expectation": "Late post-CAS candidate has no seal/ACK, proof pending and later rescan must freeze without laundering"
+  },
+  {
+    "name": "rejected-supplement-reopens",
+    "actual": {
+      "prior": "rejected",
+      "supplement": {
+        "status": "processed",
+        "exitCode": 0,
+        "summary": {
+          "issueNumber": 7,
+          "registered": true,
+          "processedCount": 1,
+          "seq": 4,
+          "stateCommit": "61b872b79bad89daac51f87e30ef501e70eaea70"
+        }
+      },
+      "claim": {
+        "status": "processed",
+        "exitCode": 0,
+        "summary": {
+          "issueNumber": 7,
+          "registered": true,
+          "processedCount": 1,
+          "seq": 5,
+          "stateCommit": "e2ddc65289340e77216c5d22ba8bf25005f11a91"
+        }
+      },
+      "revision": 2,
+      "phase": "claimed",
+      "claimRecord": {
+        "claimId": "claim-work-7-r2-e2",
+        "epoch": 2,
+        "revision": 2,
+        "principal": "201",
+        "leaseDeadline": "2026-11-30T10:30:00.000Z",
+        "status": "active",
+        "createdAt": "2026-11-30T10:00:00.000Z"
+      },
+      "grantUnchanged": "2026-12-01T10:00:00.000Z",
+      "fixture": "/workspace/OptraCall/.local/issue155-v05-fix/independent-receiver-6d67/tmp/rejected-supplement-reopens-1796025522340-5"
+    },
+    "expectation": "Rejected ends this work; no new authorization should be created by same-grant supplement and new claim"
+  },
+  {
+    "name": "locked-ref-ready",
+    "actual": {
+      "ready": {
+        "ready": true,
+        "checks": {
+          "config": "pass",
+          "workflowFile": "pass",
+          "stateRef": "pass",
+          "protection": "pass",
+          "runRelationship": "pass"
+        }
+      },
+      "run": {
+        "status": "failed",
+        "exitCode": 1,
+        "reason": "receiver-error"
+      },
+      "tipUnchanged": true,
+      "fixture": "/workspace/OptraCall/.local/issue155-v05-fix/independent-receiver-6d67/tmp/locked-ref-ready-1796025526925-6"
+    },
+    "expectation": "Current lock_branch=true is read-only; readiness must not promise writer usability"
+  }
+]

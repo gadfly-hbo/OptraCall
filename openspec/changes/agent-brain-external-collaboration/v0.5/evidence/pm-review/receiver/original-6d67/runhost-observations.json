@@ -1,0 +1,119 @@
+[
+  {
+    "name": "normal-runHost-config-and-explicit-check",
+    "ready": {
+      "kind": "host-ready",
+      "port": 36161,
+      "sdkVersion": "1.4.0",
+      "transportVersion": "independent-synthetic-transport"
+    },
+    "startupReads": 0,
+    "settings": {
+      "status": 200,
+      "body": {
+        "core": {
+          "github": {
+            "status": "disconnected",
+            "verified": false
+          },
+          "protectedMcp": {
+            "available": false,
+            "reason": "protected_mcp_endpoint_not_mounted"
+          },
+          "executorClosedLoop": {
+            "verified": false,
+            "reason": "executor_closed_loop_not_exercised"
+          }
+        },
+        "optional": {
+          "optional": true,
+          "defaultState": "integration_unverified",
+          "connection": "local-workbuddy",
+          "ready": false,
+          "verification": {
+            "apiOnline": "unverified",
+            "connector": "unverified",
+            "joint": "unverified"
+          },
+          "quota": {
+            "limit": 3
+          }
+        },
+        "cloudReceiver": {
+          "ready": false,
+          "configured": true,
+          "reason": "cloud_receiver_not_checked"
+        },
+        "localMcp": null
+      }
+    },
+    "pageReads": 0,
+    "savedStatus": 200,
+    "verifiedStatus": 200,
+    "check": {
+      "status": 200,
+      "body": {
+        "cloudReceiver": {
+          "ready": true,
+          "checks": {
+            "config": "pass",
+            "workflowFile": "pass",
+            "stateRef": "pass",
+            "protection": "pass",
+            "runRelationship": "pass"
+          },
+          "configured": true,
+          "repositoryId": "synthetic/receiver-review",
+          "checkedAt": "2026-11-30T07:50:37.799Z"
+        }
+      }
+    },
+    "requestsDuringCheck": 15,
+    "settingsAfter": {
+      "status": 200,
+      "body": {
+        "core": {
+          "github": {
+            "status": "verified",
+            "verified": true,
+            "accountLabel": "synthetic-publisher"
+          },
+          "protectedMcp": {
+            "available": false,
+            "reason": "protected_mcp_endpoint_not_mounted"
+          },
+          "executorClosedLoop": {
+            "verified": false,
+            "reason": "executor_closed_loop_not_exercised"
+          }
+        },
+        "optional": {
+          "optional": true,
+          "defaultState": "integration_unverified",
+          "connection": "local-workbuddy",
+          "ready": false,
+          "verification": {
+            "apiOnline": "unverified",
+            "connector": "unverified",
+            "joint": "unverified"
+          },
+          "quota": {
+            "limit": 3
+          }
+        },
+        "cloudReceiver": {
+          "ready": true,
+          "workflow": {
+            "path": ".github/workflows/optracall-work-receiver.yml",
+            "stateRef": "refs/heads/optracall-work-state",
+            "reviewedCodeSha": "6d67a7b7f430df291035c332ba260f3430853369"
+          }
+        },
+        "localMcp": null
+      }
+    },
+    "requestsDuringSettingsAfter": 0,
+    "fixture": "/workspace/OptraCall/.local/issue155-v05-fix/independent-receiver-6d67/tmp/normal-runhost-1796025033807-1",
+    "note": "Normal runHost CLI/local 0600 registry; no createHost ready/config injection. Only public-network boundary mapped to local synthetic platform/MCP. Signature/protection/run facts remain synthetic."
+  }
+]

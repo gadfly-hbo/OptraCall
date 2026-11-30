@@ -273,10 +273,20 @@ export class ExternalDispatch {
   }
 
   /** Record the internal path choice. Zero Issue, zero trigger, zero asset change. */
+  async #workHasEnded(work: ExternalWork): Promise<boolean> {
+    if (work.status === 'cancelled') return true;
+    if ((await this.#store.getGrant(work.grantId))?.protocol === 'optracall-work/v2') {
+      const snapshot = (await this.#store.getCloudPull(work.workId))?.lastSuccess;
+      return snapshot?.proofStatus === 'verified' && snapshot.revision === work.revision
+        && (TERMINAL_CLOUD_WORK_PHASES as readonly string[]).includes(snapshot.phase);
+    }
+    return (await this.#store.listReviews(work.workId)).some(review => review.decision === 'accepted');
+  }
+
   async chooseInternal(projectId: string, taskId: string): Promise<InternalChoice> {
     const owner = this.#owner(projectId, taskId);
     const works = await this.#store.listWorks({ projectId: owner.projectId, taskId: owner.taskId });
-    if (works.some(work => work.status === 'authorized')) throw new ExternalWorkError('external_work_active', 409);
+    for (const work of works) if (work.status === 'authorized' && !(await this.#workHasEnded(work))) throw new ExternalWorkError('external_work_active', 409);
     return this.#store.recordInternalChoice(owner);
   }
 
@@ -333,15 +343,10 @@ export class ExternalDispatch {
       }
     }
     const taskWorks = await this.#store.listWorks({ projectId: owner.projectId, taskId: owner.taskId });
-    const activeWorks = taskWorks.filter(work => work.status !== 'cancelled');
-    // In-flight guard (rework S1): a work that is not cancelled and has no accepted ReviewDecision is
-    // still being dispatched/followed up in the same task. A second authorize must be refused with the
-    // same external_work_active 409 as chooseInternal, before the rate gate could mask it with a 429.
-    // Accepted or cancelled works are no longer in flight, so sequential multi-work stays legal (spec §2).
-    for (const work of activeWorks) {
-      const reviews = await this.#store.listReviews(work.workId);
-      if (!reviews.some(review => review.decision === 'accepted')) throw new ExternalWorkError('external_work_active', 409);
-    }
+    // A local v2 review is an outbound intent, not cloud settlement. Only a
+    // verified terminal state of this revision frees the in-flight guard.
+    // The original history/UNKNOWN and quota checks still apply afterwards.
+    for (const work of taskWorks) if (!(await this.#workHasEnded(work))) throw new ExternalWorkError('external_work_active', 409);
     // Rework S05 (AB04/AB14, spec §3/§9): cancellation never erases an already-occupied or possibly
     // executed external action. A cancelled work with an unverified in-flight external action
     // (publication/trigger submitted or UNKNOWN, or a stop request still requested/unknown/failed)
@@ -351,7 +356,6 @@ export class ExternalDispatch {
     // ever left this Host.
     const cancelledWithHistory = new Set<string>();
     for (const work of taskWorks) {
-      if (work.status !== 'cancelled') continue;
       const publications = await this.#store.listPublications(work.workId);
       const attempts = await this.#store.listExecutorAttempts(work.workId);
       const stopRequests = await this.#store.listStopRequests(work.workId);

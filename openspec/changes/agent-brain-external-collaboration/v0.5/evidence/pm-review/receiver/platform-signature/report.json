@@ -1,0 +1,214 @@
+{
+  "title": "GitHub App签名身份：author、committer与实际状态写者只读核对",
+  "generatedAt": "2026-11-30T08:24:40.639499+00:00",
+  "scope": "公开官方合同＋真实公开App提交＋固定publisher源码；不改产品、不实装、不用真实私钥/installation token、不读真实业务配置。保留原3459 FAIL及6d67专项FAIL。后续WIP未作候选验收。",
+  "answer": {
+    "confirmed": "GitHub自动签名的App提交可以且有真实公开实例呈现App bot为linked author，GitHub web-flow为linked committer，verification=true/valid。committer.id等于App bot不是通用App签名合同，不能将其作为唯一受支持形状。",
+    "notClaimed": "尚未实测OptraCall专用App在本产品无author/committer/signature的POST /git/commits后必然返回哪种committer。REST默认字段文档不是对自动签名特殊路径的完整身份规范；公开实例和源码不能无条件替代这次安装。不能据此断言所有REST App提交一定由web-flow提交，也不能断言所有App REST提交自动签名。",
+    "minimalPolicy": "保持App作为业务writerId/稳定author身份，另行核受支持签名committer身份。应同时匹配author与signer，不能改为‘author或committer任一个看起来可信即可’，不能把web-flow加入trustedWriterIds。签名、准确C/W、job/attempt、exact marker、tree/parent/hash/ref/D及保护门闩全部保留。"
+  },
+  "officialContract": [
+    {
+      "source": "https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification#signature-verification-for-bots",
+      "fact": "官方要求真实以App/bot认证且无自定义author/committer/signature，才适用bot签名验证；该段没有承诺linked committer一定是App bot，也没有给出具体App token请求的成功回执。"
+    },
+    {
+      "source": "https://docs.github.com/en/rest/git/commits#create-a-commit",
+      "fact": "REST默认author是认证主体、默认committer沿author；Create Git commit接受App installation token/Contents(write)，并返回实际verification对象。这个默认说明不能忽略实际自动签名返回的Web-flow形状；要读真实完整响应。"
+    },
+    {
+      "source": "https://docs.github.com/en/rest/commits/commits#get-a-commit",
+      "fact": "GET /commits/{sha}外层author/committer为关联账户对象（可null），里面commit.author/committer是Git原字段，commit.verification报告签名。稳定ID从关联对象读，不从email或显示名称推断。"
+    },
+    {
+      "source": "https://docs.github.com/en/graphql/reference/commits#createcommitonbranch",
+      "fact": "GraphQL官方明确：作者为认证凭据owner，committer同web界面；支持时由GitHub自动签名。它证实作者与平台签名committer分工，但不能直接把GraphQL保证套到本产品REST请求。"
+    }
+  ],
+  "publicExamples": [
+    {
+      "publisher": "Dependabot",
+      "repository": "actions/checkout",
+      "commit": "384ec1874287eccce8e9af4362bf8096f614c5f8",
+      "url": "https://github.com/actions/checkout/commit/384ec1874287eccce8e9af4362bf8096f614c5f8",
+      "apiUrl": "https://api.github.com/repos/actions/checkout/commits/384ec1874287eccce8e9af4362bf8096f614c5f8",
+      "linkedAuthor": {
+        "id": 49699333,
+        "login": "dependabot[bot]",
+        "type": "Bot"
+      },
+      "linkedCommitter": {
+        "id": 19864447,
+        "login": "web-flow",
+        "type": "User"
+      },
+      "rawAuthor": {
+        "name": "dependabot[bot]",
+        "email": "49699333+dependabot[bot]@users.noreply.github.com",
+        "date": "2026-09-29T02:52:25Z"
+      },
+      "rawCommitter": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-09-29T02:52:25Z"
+      },
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signaturePresent": true,
+        "payloadPresent": true,
+        "verified_at": "2026-09-29T02:52:27Z"
+      },
+      "signedPayload": "tree d1158982e4e3144428338da436c251a1ade506e7\nparent f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a\nauthor dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> 1790650345 +0000\ncommitter GitHub <noreply@github.com> 1790650345 +0000\n\nBump undici from 6.27.0 to 6.29.0\n\nBumps [undici](https://github.com/nodejs/undici) from 6.27.0 to 6.29.0.\n- [Release notes](https://github.com/nodejs/undici/releases)\n- [Commits](https://github.com/nodejs/undici/compare/v6.27.0...v6.29.0)\n\n---\nupdated-dependencies:\n- dependency-name: undici\n  dependency-version: 6.29.0\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+      "parents": [
+        "f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a"
+      ],
+      "relatedPublisherSource": "https://github.com/dependabot/dependabot-core/blob/198c21e0dba3c3e4961167abd15d240b2dc4cf68/common/lib/dependabot/pull_request_creator/github.rb",
+      "scope": "真实公开已验证App提交；来源库对应publisher，但未证明公开服务具体部署版本/输入参数等于OptraCall当前POST。"
+    },
+    {
+      "publisher": "Release Please App",
+      "repository": "googleapis/release-please",
+      "commit": "76efdbc630b84bfb50b45b50b90347d1e1632d5d",
+      "url": "https://github.com/googleapis/release-please/commit/76efdbc630b84bfb50b45b50b90347d1e1632d5d",
+      "apiUrl": "https://api.github.com/repos/googleapis/release-please/commits/76efdbc630b84bfb50b45b50b90347d1e1632d5d",
+      "linkedAuthor": {
+        "id": 55107282,
+        "login": "release-please[bot]",
+        "type": "Bot"
+      },
+      "linkedCommitter": {
+        "id": 19864447,
+        "login": "web-flow",
+        "type": "User"
+      },
+      "rawAuthor": {
+        "name": "release-please[bot]",
+        "email": "55107282+release-please[bot]@users.noreply.github.com",
+        "date": "2026-11-23T18:36:30Z"
+      },
+      "rawCommitter": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-11-23T18:36:30Z"
+      },
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signaturePresent": true,
+        "payloadPresent": true,
+        "verified_at": "2026-11-23T18:36:31Z"
+      },
+      "signedPayload": "tree dd2fa677e335e8cb5a80f05fe34401658f7ff7cd\nparent 6118ca3dab83e5b27643da3fbe7bc9ad6fadf7dd\nauthor release-please[bot] <55107282+release-please[bot]@users.noreply.github.com> 1795458990 +0000\ncommitter GitHub <noreply@github.com> 1795458990 +0000\n\nchore(main): release 17.11.3",
+      "parents": [
+        "6118ca3dab83e5b27643da3fbe7bc9ad6fadf7dd"
+      ],
+      "relatedPublisherSource": "https://github.com/googleapis/release-please/blob/6118ca3dab83e5b27643da3fbe7bc9ad6fadf7dd/src/util/code-suggester/github/create-commit.ts",
+      "scope": "真实公开已验证App提交；来源库对应publisher，但未证明公开服务具体部署版本/输入参数等于OptraCall当前POST。"
+    }
+  ],
+  "publisherSources": [
+    {
+      "id": "S1",
+      "path": "sources/dependabot-publisher-github.rb",
+      "commit": "198c21e0dba3c3e4961167abd15d240b2dc4cf68",
+      "url": "https://github.com/dependabot/dependabot-core/blob/198c21e0dba3c3e4961167abd15d240b2dc4cf68/common/lib/dependabot/pull_request_creator/github.rb",
+      "fact": "官方Dependabot GitHub publisher调用github_client_for_source.create_commit(repo,message,tree,base,commit_options)。options仅在author_details非空时添author；signature_key及author满足条件时添signature。无固定committer参数。",
+      "limit": "hosted Dependabot可有部署版本/服务包装/选项差异；不可从此断言该公开提交一定走无override路径。",
+      "sha256": "8651876efcb4fdbe638e622c41c7298770d9fbd3fd28c1f18b0fd6cd524def5c",
+      "gitBlobSha": "3dfa172eb4e19ea9fd1a0aabc5e7807322ab5522"
+    },
+    {
+      "id": "S2",
+      "path": "sources/release-please-create-commit.ts",
+      "commit": "6118ca3dab83e5b27643da3fbe7bc9ad6fadf7dd",
+      "expectedBlob": "38ff1d584640c0afe81d86028c7e79156b414720",
+      "url": "https://github.com/googleapis/release-please/blob/6118ca3dab83e5b27643da3fbe7bc9ad6fadf7dd/src/util/code-suggester/github/create-commit.ts",
+      "fact": "官方Release Please库用octokit.git.createCommit，message/tree/parents必填，signature/author/committer是可选options，默认undefined。公开App release commit的唯一父正是此固定源码commit。",
+      "limit": "父源码相同仍不证明hosted App部署与调用options；不是本接口实装回执。",
+      "sha256": "b634afc1fbb418609ff7efac28c73bc93c77d427b5ad67cb33f8a5535e4ee7f4",
+      "gitBlobSha": "38ff1d584640c0afe81d86028c7e79156b414720"
+    },
+    {
+      "id": "S3",
+      "path": "sources/verified-bot-git.ts",
+      "commit": "3a1e72c2443cce5574f76a9b2bb36e355d667743",
+      "url": "https://github.com/IAreKyleW00t/verified-bot-commit/blob/3a1e72c2443cce5574f76a9b2bb36e355d667743/src/git.ts",
+      "fact": "公开第三方Action源createCommit明确POST /repos/{owner}/{repo}/git/commits，仅parents/message/tree，无author/committer/signature。固定README说明GITHUB_TOKEN或App token产生GitHub签名；test.yml有专用App-token job并用web-flow.gpg验证。",
+      "limit": "这是发布者源/测试定义，不是官方平台保证；本轮未取得对应成功job输出与commit的完整因果绑定。不得将其workflow定义当已运行PASS，也不引入此Action为产品依赖。",
+      "sha256": "9e92fe048acc4c0d640ce43132710372481dba97d791a0a1d6768a9945beb8f9",
+      "gitBlobSha": "f8f367b2a11f81d4d08f6845c63a05d863b2ce57"
+    }
+  ],
+  "whyAuthorAloneIsInsufficient": "Git author/linked author本质是提交归属字段，普通API/合并途径可能保留或指定作者。一个人类合并bot PR也可能得到bot author + web-flow committer的已签提交。该身份形状本身不能证明App实际更新了运行ref，更不能授权工单。必须结合受审C在已认证App请求后核exact结果、独占App更新规则、真实job marker和固定历史关系。run.actor是触发者，PR/ACK作者也不是提交写者证明。",
+  "minimalVerifiableChecks": [
+    {
+      "id": "SIG01",
+      "condition": "验证认证App与仓库",
+      "detail": "受审入口使用已登记App ID/installation/repo的临时token，签发路径核实际身份/权限/仓库；C只发固定API请求且不设置author/committer/signature。不能从state自报或run.actor推App。"
+    },
+    {
+      "id": "SIG02",
+      "condition": "读取exact提交的完整真实响应",
+      "detail": "POST得到SHA后GET /commits/{sha}核sha/tree/唯一parent/message与本次构造一致，verification.verified=true/reason=valid，所需字段缺失失败关闭。状态字节digest仍对原始不可变bytes计算。不能从署名/Signed-off-by/ACK判断签名。"
+    },
+    {
+      "id": "SIG03",
+      "condition": "author必须是已登记App bot",
+      "detail": "linked author.id为登记App bot稳定ID，author不可null/人类/其他App；该ID是marker/state writerId的业务主体。App ID、installation ID与bot用户ID分开，不能按名称猜对应关系。"
+    },
+    {
+      "id": "SIG04",
+      "condition": "committer只匹配受审支持的签名模式",
+      "detail": "可显式支持同一App bot作为committer，或GitHub.com hosted signing的committer.id=19864447且login=web-flow；二者仍必须同时满足SIG03和真实valid签名。其他committer/缺字段拒绝。web-flow仅为签名服务身份，不授Git ref写者/工单publisher/claim资格，不列为trustedWriterIds，也不把此GitHub.com ID泛化到任意GHE。"
+    },
+    {
+      "id": "SIG05",
+      "condition": "生产与消费用同一身份语义",
+      "detail": "写ref之前和读proof的身份核验采用同一规则，marker.writerId仍是App bot的真实业务身份；实际signer可独立记录。保留numeric repository ID、R/G/C及受审workflow W、run/job/attempt、exact commit/parent/state digest、post-CAS finalization与保护约束。不能只放松consumer而让producer仍恒拒。"
+    },
+    {
+      "id": "SIG06",
+      "condition": "历史和角色权限保持",
+      "detail": "ruleset只将专用App的Integration ID赋予update权限；web-flow作为commit签名committer并不需要也不应取得runtime ref写权。无bypass的force/delete独立规则、共享D已证水位、无marker冻结和旧收据独立proof保持。新C不能无条件继承别的代码版本证据。"
+    }
+  ],
+  "mustCoverOnFinalCandidate": [
+    {
+      "case": "author=expected App bot，committer=web-flow/19864447，真实verified/valid，其他exact证据齐全",
+      "expected": "受支持正控；writerId仍App bot，App ref权限不变。"
+    },
+    {
+      "case": "author=expected App bot，committer=同App bot，verified/valid，exact证据齐全",
+      "expected": "如声明支持此模式，正控通过；不把合成正控冒充平台实装。"
+    },
+    {
+      "case": "author=人类/错误App/null，committer=web-flow且valid",
+      "expected": "拒绝，不能因签名服务可信就接受任意作者。"
+    },
+    {
+      "case": "author=expected App bot但committer为任意人类/未知服务，或web-flow名字正确ID错误",
+      "expected": "拒绝；同时校验稳定ID与预期服务身份。"
+    },
+    {
+      "case": "身份字段看似合格，但unsigned/unverified、wrong tree/parent/message/state digest/C/W/run/attempt",
+      "expected": "原门闩逐项拒绝。"
+    },
+    {
+      "case": "公开App已签commit或人类合并bot PR，缺当前exact C job marker/ref历史",
+      "expected": "不能自证为协议状态，不授任何资格。"
+    },
+    {
+      "case": "维护者真实首次安装用专用App创建状态commit",
+      "expected": "另留实际POST/GET字段、签名、规则、C/W/job/marker与ref结果；本次仍NOT_RUN。"
+    }
+  ],
+  "limits": [
+    "仅公开GET；未调用本产品写入API、生成/使用任何真实App token、运行或安装外部Action。",
+    "发布源码是对应开源publisher的固定版本，不等于能确定公开服务的部署版本/原始HTTP参数；第三方Action README/测试定义不等于其某次运行成功。",
+    "试图读取第三方公开workflow运行列表时，GitHub connector的URL白名单拒绝了该工具URL，原始错误另存。它是工具能力限制，不能记成GitHub平台失败或产品缺陷；本轮没有据此绑定该Action成功run与commit。",
+    "actions/checkout PR2590有后续人类签名提交；只看bot PR作者会误判head写者。取确切384ec187原提交及签名payload作为证据。",
+    "未修改旧报告/矩阵/原始输出，不据新研究把6d67或WIP改为PASS。"
+  ],
+  "rawEvidence": "raw/ 保留两份完整commit API响应、对应PR commit集合、官方文档回执、工具限制；sources/保留完整固定publisher源。"
+}

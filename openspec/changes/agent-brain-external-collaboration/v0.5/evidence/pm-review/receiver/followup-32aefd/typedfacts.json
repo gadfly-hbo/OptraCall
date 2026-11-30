@@ -1,0 +1,289 @@
+{
+  "candidate": "32aefd06ad9f898917620fbeb64840ee249a5857",
+  "scope": "engineering syntheticplatform; no realinstallation, account,model,businessdata",
+  "facts": [
+    {
+      "name": "normal-main-autodiscovery-publish",
+      "candidate": "32aefd06ad9f898917620fbeb64840ee249a5857",
+      "ready": {
+        "ready": true,
+        "checks": {
+          "config": "pass",
+          "workflowFile": "pass",
+          "stateRef": "pass",
+          "protection": "pass",
+          "runRelationship": "pass"
+        },
+        "configured": true,
+        "repositoryId": "synthetic/receiver-review",
+        "checkedAt": "2026-11-30T08:58:51.275Z"
+      },
+      "workId": "7b8ece45-88d5-4f97-977d-28feba48ec13",
+      "issueNumber": 101,
+      "defaultConfigDiscovery": true,
+      "model": "local synthetic provider only",
+      "officialCreateMethod": "create"
+    },
+    {
+      "name": "delivery-preserved-and-native-supplement",
+      "proofStatus": "verified",
+      "snapshot": {
+        "workId": "7b8ece45-88d5-4f97-977d-28feba48ec13",
+        "roundId": "48895e65-d4fb-477c-a458-33b033ed5c26",
+        "startedAt": "2026-11-30T08:58:56.502Z",
+        "finishedAt": "2026-11-30T08:58:56.844Z",
+        "pulledAt": "2026-11-30T08:58:56.844Z",
+        "cloudStateCommit": "f975d32c7cc64330e5c8e995a895c0cd0d13ccfd",
+        "cloudTipCommit": "f975d32c7cc64330e5c8e995a895c0cd0d13ccfd",
+        "trustDomain": "f51b1ce20fe419d27717055cc00c4394bdb32432d501f5da4891040895af7e93",
+        "cloudSeq": 4,
+        "cloudAcceptedAt": "2026-11-30T08:58:55.582Z",
+        "phase": "delivered",
+        "revision": 1,
+        "claim": null,
+        "proofStatus": "verified",
+        "deliveries": [
+          {
+            "deliveryId": "delivery-round1",
+            "stateCommit": "f975d32c7cc64330e5c8e995a895c0cd0d13ccfd",
+            "seq": 4,
+            "acceptedAt": "2026-11-30T08:58:55.582Z",
+            "commentCreatedAt": "2026-11-30T08:58:54.763Z",
+            "late": false,
+            "files": [
+              {
+                "logicalPath": "result.txt",
+                "commit": "e48bf2e8db1227b2885fce24d900f180abc5151c",
+                "sha256": "14cad5cb41a90de207a51850838d1d60709db346c08fcfa30f78b8949bea225b",
+                "bytes": 33
+              }
+            ]
+          }
+        ],
+        "controlReceipts": [],
+        "counts": {
+          "requests": 34,
+          "comments": 8,
+          "events": 4,
+          "saved": 4,
+          "duplicates": 0
+        }
+      },
+      "preserve": {
+        "processed": [
+          {
+            "deliveryId": "delivery-round1",
+            "preservation": "preserved",
+            "files": 1,
+            "bytes": 33
+          }
+        ]
+      },
+      "nativeContentRead": {
+        "bodyChunks": [
+          {
+            "offset": 0,
+            "next": 8000,
+            "chars": 8000
+          },
+          {
+            "offset": 8000,
+            "next": 16000,
+            "chars": 8000
+          },
+          {
+            "offset": 16000,
+            "next": null,
+            "chars": 6045
+          }
+        ],
+        "reassembledBodyHash": "54a7fabacf80caa3231dab3ac56230df41af6025e80effddfe6e842cbc420bf1",
+        "bodyHashMatches": true,
+        "fileText": "SYNTHETIC_FIXED_FILE_UNIQUE_7c45\n",
+        "fileSha256": "14cad5cb41a90de207a51850838d1d60709db346c08fcfa30f78b8949bea225b",
+        "reviewReceipt": {
+          "reviewId": "08e73a6c-567b-4583-affc-38bef093bf15",
+          "decision": "needs-supplement",
+          "workId": "7b8ece45-88d5-4f97-977d-28feba48ec13",
+          "deliveryId": "delivery-round1",
+          "publication": {
+            "status": "succeeded",
+            "operationId": "cb7d0acb-1a1b-43e4-b8b3-84adc6ee809f"
+          },
+          "cloudConfirmation": "pending-manual-pull",
+          "promotion": {
+            "promoted": false,
+            "revision": 1,
+            "append": "published:succeeded"
+          }
+        }
+      },
+      "modelRequestsDuringPull": 0,
+      "pendingRevision": 1,
+      "promotedRevision": 2
+    },
+    {
+      "name": "native-rejected-cloud-confirmed",
+      "cloudPhase": "rejected",
+      "cloudClaim": null,
+      "localStatus": "authorized",
+      "verifiedSnapshot": {
+        "workId": "7b8ece45-88d5-4f97-977d-28feba48ec13",
+        "roundId": "e30b5737-9ee0-495f-b6ca-91f7dc58ee9a",
+        "startedAt": "2026-11-30T08:59:06.073Z",
+        "finishedAt": "2026-11-30T08:59:06.567Z",
+        "pulledAt": "2026-11-30T08:59:06.567Z",
+        "cloudStateCommit": "814a2aa3a3ba8cf1cb3f72ad2342f48c4337fcd6",
+        "cloudSeq": 8,
+        "cloudAcceptedAt": "2026-11-30T08:59:04.395Z",
+        "phase": "rejected",
+        "revision": 2,
+        "claim": null,
+        "proofStatus": "verified",
+        "deliveries": [
+          {
+            "deliveryId": "delivery-round1",
+            "stateCommit": "f975d32c7cc64330e5c8e995a895c0cd0d13ccfd",
+            "seq": 4,
+            "acceptedAt": "2026-11-30T08:58:55.582Z",
+            "commentCreatedAt": "2026-11-30T08:58:54.763Z",
+            "late": false,
+            "files": [
+              {
+                "logicalPath": "result.txt",
+                "commit": "e48bf2e8db1227b2885fce24d900f180abc5151c",
+                "sha256": "14cad5cb41a90de207a51850838d1d60709db346c08fcfa30f78b8949bea225b",
+                "bytes": 33
+              }
+            ]
+          },
+          {
+            "deliveryId": "delivery-round2",
+            "stateCommit": "9c9624440edfc7a15dff695c81f35cc6d1719974",
+            "seq": 7,
+            "acceptedAt": "2026-11-30T08:59:01.282Z",
+            "commentCreatedAt": "2026-11-30T08:58:59.843Z",
+            "late": false,
+            "files": [
+              {
+                "logicalPath": "result.txt",
+                "commit": "e48bf2e8db1227b2885fce24d900f180abc5151c",
+                "sha256": "14cad5cb41a90de207a51850838d1d60709db346c08fcfa30f78b8949bea225b",
+                "bytes": 33
+              }
+            ]
+          }
+        ],
+        "counts": {
+          "requests": 79,
+          "comments": 16,
+          "events": 8,
+          "saved": 1,
+          "duplicates": 7
+        },
+        "cloudTipCommit": "814a2aa3a3ba8cf1cb3f72ad2342f48c4337fcd6",
+        "trustDomain": "f51b1ce20fe419d27717055cc00c4394bdb32432d501f5da4891040895af7e93",
+        "controlReceipts": [
+          {
+            "requestId": "pm-c55458e18da62bed0dbc1b7533633f1a406feab2f09c24bdabdbf14f62c7bf96",
+            "requestHash": "0ee30618b2d8e7f8e8cba2ffe55be889747a55aeba93e9d423d12e4ae2225243",
+            "principal": "100",
+            "outcome": "accepted",
+            "revision": 2
+          },
+          {
+            "requestId": "pm-f591711b91e35e0ff23213f28f087fe3ade3c636517c2bb7253f29a87fc68d8b",
+            "requestHash": "9d2d0fb317f2b648662bf536fa8d1f397b1353f0af452c739b3e33ee6d77ee34",
+            "principal": "100",
+            "outcome": "accepted",
+            "revision": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "confirmed-rejected-choose-internal",
+      "actual": {
+        "code": "external_work_active",
+        "message": "已有进行中的外派工作；请先在原工作内取消或核对，再切换完成方式。"
+      },
+      "expected": "HTTP 200 internal choice should be possible after verified rejected terminal",
+      "cloud": "rejected"
+    },
+    {
+      "name": "normal-cancel-pending-then-confirmed",
+      "beforeCloud": {
+        "workId": "2807ea6f-b134-4e86-aa88-61fb0d1b5bf2",
+        "roundId": "c9e7bc2e-d952-418d-8ff3-22d13bf115c7",
+        "startedAt": "2026-11-30T08:59:09.949Z",
+        "finishedAt": "2026-11-30T08:59:10.160Z",
+        "pulledAt": "2026-11-30T08:59:10.160Z",
+        "cloudStateCommit": "f32969bcffa5c887ece117bb02cca631700e320b",
+        "cloudSeq": 1,
+        "cloudAcceptedAt": "2026-11-30T08:59:09.331Z",
+        "phase": "claimed",
+        "revision": 1,
+        "claim": {
+          "claimId": "claim-2807ea6f-b134-4e86-aa88-61fb0d1b5bf2-r1-e1",
+          "principal": "100",
+          "epoch": 1,
+          "leaseDeadline": "2026-11-30T09:29:09.331Z",
+          "status": "active"
+        },
+        "proofStatus": "verified",
+        "deliveries": [],
+        "counts": {
+          "requests": 23,
+          "comments": 2,
+          "events": 1,
+          "saved": 1,
+          "duplicates": 0
+        },
+        "cloudTipCommit": "f32969bcffa5c887ece117bb02cca631700e320b",
+        "trustDomain": "f51b1ce20fe419d27717055cc00c4394bdb32432d501f5da4891040895af7e93",
+        "controlReceipts": []
+      },
+      "afterCloud": {
+        "workId": "2807ea6f-b134-4e86-aa88-61fb0d1b5bf2",
+        "roundId": "df75a785-cdff-4e55-946c-9e79ca80685b",
+        "startedAt": "2026-11-30T08:59:10.977Z",
+        "finishedAt": "2026-11-30T08:59:11.195Z",
+        "pulledAt": "2026-11-30T08:59:11.195Z",
+        "cloudStateCommit": "e8d061eb29aa0b9cddbd14b0043a418789bf8a79",
+        "cloudSeq": 2,
+        "cloudAcceptedAt": "2026-11-30T08:59:10.370Z",
+        "phase": "cancelled",
+        "revision": 1,
+        "claim": null,
+        "proofStatus": "verified",
+        "deliveries": [],
+        "counts": {
+          "requests": 24,
+          "comments": 4,
+          "events": 2,
+          "saved": 1,
+          "duplicates": 1
+        },
+        "cloudTipCommit": "e8d061eb29aa0b9cddbd14b0043a418789bf8a79",
+        "trustDomain": "f51b1ce20fe419d27717055cc00c4394bdb32432d501f5da4891040895af7e93",
+        "controlReceipts": [
+          {
+            "requestId": "pm-c5b9c0ef2d7a0d12db8ac0a4a0b4acf7347dc03227a737e624bf842b33454be6",
+            "requestHash": "6b193d86f496d289fc9ab01ec51cbc76319cfd78641e178bfb25b3c3663a8e62",
+            "principal": "100",
+            "outcome": "accepted",
+            "revision": 1
+          }
+        ]
+      },
+      "localStatusAfter": "cancelled",
+      "cloudPhase": "cancelled"
+    },
+    {
+      "name": "view-zero-implicit-network",
+      "additionalPlatformCalls": 0,
+      "providerErrors": []
+    }
+  ],
+  "sourceRawSha256": "425883909edc16141d11d0a7f76d58dc1d8608f9b5d237893ab0f5ce0332cf54"
+}

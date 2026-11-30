@@ -1,0 +1,74 @@
+[
+  {
+    "http": {
+      "route": "/api/external-dispatch/settings",
+      "method": "GET",
+      "status": 200,
+      "body": {
+        "core": {
+          "github": {
+            "status": "disconnected",
+            "verified": false
+          },
+          "protectedMcp": {
+            "available": false,
+            "reason": "protected_mcp_endpoint_not_mounted"
+          },
+          "executorClosedLoop": {
+            "verified": false,
+            "reason": "executor_closed_loop_not_exercised"
+          }
+        },
+        "optional": {
+          "optional": true,
+          "defaultState": "integration_unverified",
+          "connection": "local-workbuddy",
+          "ready": false,
+          "verification": {
+            "apiOnline": "unverified",
+            "connector": "unverified",
+            "joint": "unverified"
+          },
+          "quota": {
+            "limit": 3
+          }
+        },
+        "cloudReceiver": {
+          "ready": false,
+          "configured": true,
+          "reason": "cloud_receiver_not_checked"
+        },
+        "localMcp": null
+      }
+    }
+  },
+  {
+    "http": {
+      "route": "/api/external-dispatch/receiver-check",
+      "method": "POST",
+      "status": 200,
+      "body": {
+        "cloudReceiver": {
+          "ready": false,
+          "reason": "protection-unproven",
+          "checks": {
+            "config": "pass",
+            "workflowFile": "unproven",
+            "stateRef": "pass",
+            "protection": "unproven",
+            "runRelationship": "unproven"
+          },
+          "configured": true,
+          "repositoryId": "synthetic/receiver-review",
+          "checkedAt": "2026-11-30T08:50:35.730Z"
+        }
+      }
+    }
+  },
+  {
+    "name": "chain-error",
+    "error": "Expected values to be strictly equal:\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///workspace/OptraCall/.local/issue155-v05-fix/independent-receiver-1098159/normal-host-chain.ts:41:126\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+    "fixture": "/workspace/OptraCall/.local/issue155-v05-fix/independent-receiver-1098159/tmp/normal-host-entire-chain-1796028629993-1"
+  }
+]

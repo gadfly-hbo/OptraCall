@@ -1,0 +1,118 @@
+{
+  "candidate": "3459f7650e98cc1336132b857416e6746d050055",
+  "upstream": "1a3b6a7a9151343200f3566ac24ea5db29f7319e",
+  "freezeCheck": {
+    "originalArtifactCount": 25,
+    "changedOriginalArtifacts": [],
+    "originalManifestUnchanged": true,
+    "candidateHead": "3459f7650e98cc1336132b857416e6746d050055",
+    "candidateGitStatus": "",
+    "publicOnly": true
+  },
+  "artifacts": {
+    "official-limits-search.json": {
+      "bytes": 28083,
+      "sha256": "76a5b159a785afdf01f3db8d8e659ea4b3fce0d158ce0902d0e6d5b5363d903a"
+    },
+    "official-lifecycle-excerpts.json": {
+      "bytes": 27984,
+      "sha256": "c33337ad62efe546ff9a34229573a999033922c040479f4b049c39377ee2bd4f"
+    },
+    "official-provenance-excerpts.json": {
+      "bytes": 28648,
+      "sha256": "8d39552ffdc9846f92164a4edf209229898a7cba8e8958e69c635bf91f922db2"
+    },
+    "official-docs-excerpts.json": {
+      "bytes": 28075,
+      "sha256": "57d3c1166a21a296cc70ded0c33d962898b2be870edbaa66ee2e863ab586272e"
+    },
+    "get_job_logs_actions.snap": {
+      "bytes": 6368,
+      "sha256": "bf2fc56bc40b66eaf6993a2fd194457e8d3a8b974a2c5106a1e335d7d1eb8978"
+    },
+    "appendix.json": {
+      "bytes": 20594,
+      "sha256": "fd3804c83c3e5e42a800378bb4becffd45d892cc008bee73a3a86924eda88511"
+    },
+    "sources.json": {
+      "bytes": 5167,
+      "sha256": "5d58d7ec612f11d9b34ca64be789a68ddb1c1c2d9acfe9720724524da4c7960a"
+    },
+    "freeze-check.json": {
+      "bytes": 217,
+      "sha256": "6a0b6bdeafabd79f3009885c5c27cfce84b3860d1a0812dfed066ec57ecb3152"
+    },
+    "contract-shapes.json": {
+      "bytes": 3057,
+      "sha256": "ed4e68cfa1f71620435902e86e6cbe2e3df7c19636e48d15aaeb46cc2e01806b"
+    },
+    "tools.go": {
+      "bytes": 18232,
+      "sha256": "bc723f9c496bcf4a9908e13253c8351084d0c848a451780c68245bf86bea3766"
+    },
+    "actions_types.go": {
+      "bytes": 22929,
+      "sha256": "2905f2ce3df4cc5d46353678752f3fbe967c5bd57188df3abb517bcb6600ae61"
+    },
+    "actions_list.snap": {
+      "bytes": 29262,
+      "sha256": "366ac64d75c7235274a3c902705f89718a1b19aa15f32cdcfce13863c64f1501"
+    },
+    "source-seams.txt": {
+      "bytes": 22537,
+      "sha256": "46841ae6db0c0f4f3581447c9922fd981db531174599217a4f60afa0cdad0607"
+    },
+    "build-appendix.py": {
+      "bytes": 19558,
+      "sha256": "4fd3f54fbefb5c336877632f67fa5484b91456d3512c7dd60f4b42811c64d236"
+    },
+    "official-tree-refs-excerpts.json": {
+      "bytes": 26584,
+      "sha256": "2c2cb13c65adde70463e6cfb538afdbafef8ccddbe0cc2e1e04d4e3c3dc202b6"
+    },
+    "deprecated_tool_aliases.go": {
+      "bytes": 1740,
+      "sha256": "146cee07046e44fb292f2590061ad90b3149ed950d91cf7ceec821a21bf26539"
+    },
+    "minimal_types.go": {
+      "bytes": 79390,
+      "sha256": "18d6a66199013b9e9678be00d5ea06094a917f615e9dfda3e5899d44513c5b6c"
+    },
+    "get_commit.snap": {
+      "bytes": 10051,
+      "sha256": "2c6a32da66dc511737e29471a0a8bb277e20af42831aec1371c9c0a28d3c67d3"
+    },
+    "tool-renaming.md": {
+      "bytes": 2783,
+      "sha256": "b943f50da2b9f94f539fd55bf84a5b68c42ee00860f841a75183236d535da255"
+    },
+    "README.md": {
+      "bytes": 131076,
+      "sha256": "3e7c66e0cb74980608a86b879e031c103722f05ffab530ac8e0b96c1e28361d8"
+    },
+    "actions.go": {
+      "bytes": 41232,
+      "sha256": "e6c67424d9a4cea4170c49bbcc42923e1a43c05b711ab540d7be01d19013fd3d"
+    },
+    "original-freeze-sha256.json": {
+      "bytes": 3734,
+      "sha256": "4de02f0fda7c19a4de7a4a3c8eeaf9db28fe2469bc462a5c9e71007a65a4ee21"
+    },
+    "buffer.go": {
+      "bytes": 3539,
+      "sha256": "9bc7d7cd41ce03290bfcfa43719fd95669d3ec1eacc0ac3deeef87dacd10e223"
+    },
+    "mcp-server-head.json": {
+      "bytes": 8683,
+      "sha256": "e1da7002e0a359557e3fca54705cf0a119d381f5a7016a394df158b75c14a67a"
+    },
+    "platform-matrix.csv": {
+      "bytes": 12252,
+      "sha256": "1976a6b102a429648feaf6527f9780d645eabbe666d4e18484f570328a6532cd"
+    },
+    "repositories.go": {
+      "bytes": 111464,
+      "sha256": "55746dd86a7971b0a38358a06df15ff849963f6e8e7c2fb62e68cbe6f4c1f91c"
+    }
+  }
+}

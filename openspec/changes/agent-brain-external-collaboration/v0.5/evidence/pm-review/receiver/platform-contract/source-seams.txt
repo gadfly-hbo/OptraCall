@@ -1,0 +1,249 @@
+
+src/host/service-connection-mcp.ts
+25: const read = { scope: 'read' } as const, collaborate = { scope: 'collaborate' } as const, manage = { scope: 'manage' } as const;
+26: /** Exact catalog names. New server tools never acquire permission by matching a verb or description. */
+27: export const REMOTE_SERVICE_TOOL_POLICY: Readonly<Record<RemoteService, Readonly<Record<string, ToolPolicy>>>> = Object.freeze({
+28:   github: Object.freeze({
+29:     get_file_contents: read, get_repository_tree: read, list_branches: read, list_tags: read, get_tag: read,
+30:     get_commit: read, list_commits: read, list_issues: read, issue_read: read, search_issues: read,
+31:     list_pull_requests: read, pull_request_read: read, search_pull_requests: read, search_code: read,
+32:     get_workflow: read, list_workflows: read, list_workflow_runs: read, list_workflow_jobs: read,
+33:     get_workflow_run: read, get_workflow_run_logs: read, get_job_logs: read, get_workflow_run_usage: read,
+34:     issue_write: collaborate, add_issue_comment: collaborate, create_pull_request: collaborate,
+35:     update_pull_request: collaborate, pull_request_review_write: collaborate, add_comment_to_pending_review: collaborate,
+36:     create_pending_pull_request_review: collaborate, submit_pending_pull_request_review: collaborate,
+37:     delete_pending_pull_request_review: collaborate, add_reply_to_pull_request_comment: collaborate,
+38:     merge_pull_request: { scope: 'merge' as const, confirm: true },
+39:   }),
+40:   gmail: Object.freeze({
+41:     get_message: read, get_thread: read, get_draft: read, list_drafts: read, list_labels: read, search_threads: read,
+42:     create_draft: manage, update_draft: manage, create_label: manage, update_label: manage,
+43:     label_message: manage, label_thread: manage, update_message_labels: manage,
+44:     unlabel_message: manage, unlabel_thread: manage,
+45:     send_message: { scope: 'send' as const, confirm: true }, reply: { scope: 'send' as const, confirm: true },
+46:     forward: { scope: 'send' as const, confirm: true },
+47:   }),
+48:   feishu: Object.freeze({
+49:     search: read, fetch: read, search_documents: read, fetch_document: read, get_document: read,
+50:     search_messages: read, get_message: read, list_messages: read, search_users: read, search_chats: read,
+51:     'search-doc': read, 'fetch-doc': read, 'search-user': read, 'search-chat': read, 'get-message': read,
+52:     'list-message': read, docx_v1_document_get: read, docx_v1_document_rawContent: read,
+53:     drive_v1_file_search: read, im_v1_message_get: read, im_v1_message_list: read,
+54:     create_document: { scope: 'write' as const }, create_doc: { scope: 'write' as const }, 'create-doc': { scope: 'write' as const },
+55:     docx_v1_document_create: { scope: 'write' as const }, update_document: { scope: 'write' as const, confirm: true },
+56:     update_doc: { scope: 'write' as const, confirm: true }, 'update-doc': { scope: 'write' as const, confirm: true },
+57:     docx_v1_document_block_batchUpdate: { scope: 'write' as const, confirm: true },
+58:     send_message: { scope: 'message' as const, confirm: true }, 'send-message': { scope: 'message' as const, confirm: true },
+59:     im_v1_message_create: { scope: 'message' as const, confirm: true },
+60:   }),
+61: });
+62: function remoteService(service: ServiceConnection['service']): RemoteService {
+63:   if (service !== 'github' && service !== 'gmail' && service !== 'feishu') throw new ServiceConnectionError('unsupported_service');
+64:   return service;
+65: }
+66: function current(context: RemoteServiceContext): void { context.signal?.throwIfAborted(); if (context.isCurrent && !context.isCurrent()) throw new ServiceConnectionError('service_binding_changed', 409); }
+67: function secretValues(credentials: ServiceConnectionCredentials, token?: string): string[] {
+68:   const values = [token, credentials.accessToken, credentials.refreshToken, credentials.clientSecret, credentials.authorizationCode, credentials.oauthState];
+69:   const visit = (value: unknown, depth: number) => { if (depth > 12 || !serviceRecord(value)) return; for (const [key, item] of Object.entries(value)) { if (/^(?:access|refresh|key|access_token|refresh_token|client_secret|id_token)$/.test(key) && typeof item === 'string') values.push(item); else visit(item, depth + 1); } };
+70:   if (credentials.oauthState) { try { visit(JSON.parse(credentials.oauthState), 0); } catch { /* Never display malformed private credential data. */ } }
+71:   return values.filter((value): value is string => typeof value === 'string' && value.length > 0).sort((a, b) => b.length - a.length);
+72: }
+73: function scrub<T>(value: T, secrets: readonly string[]): T {
+74:   const visit = (input: unknown, depth = 0): unknown => {
+75:     if (depth > 50) throw new ServiceRemoteError('service_response_invalid');
+76:     if (typeof input === 'string') { let output = input; for (const secret of secrets) output = output.replaceAll(secret, '[redacted]'); return output; }
+77:     if (Array.isArray(input)) return input.map(item => visit(item, depth + 1));
+78:     if (serviceRecord(input)) return Object.fromEntries(Object.entries(input).filter(([key]) => !/(?:access.?token|refresh.?token|client.?secret|authorization.?code|password)/i.test(key)).map(([key, item]) => [key, visit(item, depth + 1)]));
+79:     return input;
+80:   };
+81:   return visit(value) as T;
+82: }
+83: function canonical(value: unknown): string { const sort = (item: unknown): unknown => Array.isArray(item) ? item.map(sort) : serviceRecord(item) ? Object.fromEntries(Object.keys(item).sort().map(key => [key, sort(item[key])])) : item; return JSON.stringify(sort(value)); }
+84: export function catalogServiceTools(connection: Pick<ServiceConnection, 'service' | 'scopes'>, catalog: readonly PiMcpTool[]): ServiceTool[] {
+85:   const service = remoteService(connection.service), policy = REMOTE_SERVICE_TOOL_POLICY[service];
+86:   if (catalog.length > 1000) throw new ServiceRemoteError('service_catalog_too_large');
+87:   const names = new Set<string>(), selected: ServiceTool[] = [];
+88:   for (const tool of catalog) {
+89:     if (typeof tool.name !== 'string' || names.has(tool.name)) throw new ServiceRemoteError('service_catalog_invalid');
+90:     names.add(tool.name);
+91:     const allowed = Object.hasOwn(policy, tool.name) ? policy[tool.name] : undefined;
+92:     if (!allowed || !connection.scopes.includes(allowed.scope)) continue;
+93:     // Existing-document edits require a provider-enforced expected-version input.
+94:     if (service === 'feishu' && feishuEdits.has(tool.name) && !documentVersionFields(tool.inputSchema).length) continue;
+95:     const inputSchema = parseServiceJson(tool.inputSchema, 64 * 1024);
+96:     if (service === 'github' && tool.name === 'merge_pull_request') {
+97:       if (!serviceRecord(inputSchema.properties) || !serviceRecord(inputSchema.properties.sha) || inputSchema.properties.sha.type !== 'string' || !serviceRecord(inputSchema.properties.merge_method) || inputSchema.properties.merge_method.type !== 'string') continue;
+98:       inputSchema.properties.sha = { ...inputSchema.properties.sha, pattern: '^[0-9a-fA-F]{40}$', minLength: 40, maxLength: 40 };
+99:       inputSchema.properties.merge_method = { ...inputSchema.properties.merge_method, enum: ['merge', 'squash', 'rebase'] };
+100:       inputSchema.required = [...new Set([...(Array.isArray(inputSchema.required) ? inputSchema.required.filter((field): field is string => typeof field === 'string') : []), 'sha', 'merge_method'])];
+101:     }
+102:     selected.push({ name: tool.name, semanticName: tool.name, inputSchema, metadataFingerprint: createHash('sha256').update(canonical(tool)).digest('hex'), scope: allowed.scope, action: allowed.scope, write: allowed.scope !== 'read', requiresConfirmation: allowed.confirm === true });
+103:   }
+104:   if (selected.length > 250) throw new ServiceRemoteError('service_catalog_too_large');
+105:   return selected.sort((a, b) => a.name.localeCompare(b.name));
+
+src/host/service-connection-mcp.ts
+170:         cleanupFailed = false; return response;
+171:       } catch { cleanupFailed = true; throw new ServiceRemoteError('service_close_failed'); }
+172:     };
+173:     const nativeFetch = async (input: string | URL, init?: RequestInit): Promise<Response> => {
+174:       const url = new URL(input);
+175:       if (url.href !== endpoint || url.username || url.password) throw new ServiceConnectionError('untrusted_service_endpoint', 403);
+176:       // Retiring a real session remains allowed after dispatch was revoked; it uses the last token.
+177:       if (init?.method === 'DELETE') return cleanupDelete(init);
+178:       current(bound);
+179:       const response = await (this.options.fetch ?? fetch)(url, { ...init, redirect: 'error', signal: AbortSignal.any([signal, ...(init?.signal ? [init.signal] : [])]) });
+180:       sessionId = response.headers.get('mcp-session-id') ?? sessionId;
+181:       if (!response.body) return response;
+182:       let bytes = 0; const limit = this.options.maxResponseBytes ?? 8 * 1024 * 1024;
+183:       const body = response.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({ transform(chunk, controller) { bytes += chunk.byteLength; if (bytes > limit) { controller.error(new ServiceRemoteError('service_response_too_large')); return; } controller.enqueue(chunk); } }));
+184:       return new Response(body, { status: response.status, statusText: response.statusText, headers: response.headers });
+185:     };
+186:     const transport: McpTransport = service === 'gmail' ? createGoogleMcpTransport({ authProvider, fetch: nativeFetch, elicit, isCurrent: context.isCurrent, timeoutMs: this.options.timeoutMs, maxResponseBytes: this.options.maxResponseBytes }) : new StreamableHttpTransport({ url: endpoint, authProvider, fetch: nativeFetch, maxMessageBytes: this.options.maxResponseBytes ?? 8 * 1024 * 1024, openGetStream: false, reconnect: { maxRetries: 0 } });
+187:     const client = new McpClient({ name: 'OptraCall', version: '0.1.0', requestTimeoutMs: this.options.timeoutMs ?? 5 * 60 * 1000, capabilities: { elicitation: { form: {} } } });
+188:     const instances = this.active.get(connection.connectionId) ?? new Set<(options?: { retryFailed?: boolean }) => Promise<void>>();
+189:     const retire = async (options: { retryFailed?: boolean } = {}): Promise<void> => {
+190:       if (options.retryFailed && cleanupFailed && sessionId) {
+191:         cleanupFailed = false;
+192:         startedClose = (async () => { const response = await cleanupDelete({ method: 'DELETE', headers: { Authorization: `Bearer ${latestToken}`, 'Mcp-Session-Id': sessionId!, 'MCP-Protocol-Version': client.protocolVersion ?? '2025-11-25' } }); await response.body?.cancel(); })();
+193:       }
+194:       startedClose ??= (async () => { await client.close(); if (cleanupFailed) throw new ServiceRemoteError('service_close_failed'); })();
+195:       await startedClose;
+196:       local.abort(); instances.delete(retire); if (!instances.size) this.active.delete(connection.connectionId);
+197:     };
+198:     instances.add(retire); this.active.set(connection.connectionId, instances); context.registerCleanup?.(retire);
+199:     const abort = () => { void retire().catch(() => {}); };
+
+src/host/service-connection-mcp.ts
+282:     try {
+283:       return await this.withClient(connection, credentials, input, async (client, _token, beginCall, redaction) => {
+284:         const catalog = catalogServiceTools(connection, scrub(await client.listTools({ signal: input.signal }), redaction()));
+285:         const actual = catalog.find(tool => tool.name === frozen.name);
+286:         if (!actual || canonical(actual) !== canonical(frozen)) throw new ServiceConnectionError('service_tool_schema_changed', 409);
+287:         if (connection.service === 'github' && input.toolName === 'merge_pull_request') await this.verifyGithubMergeHead(connection, credentials, args, input);
+288:         current(input); beginCall(); submitted = true;
+289:         const result = await client.callTool(input.toolName, args, { signal: input.signal, timeoutMs: this.options.timeoutMs ?? 5 * 60 * 1000 });
+290:         current(input); return scrub(result, redaction());
+291:       }, input.elicit);
+292:     } catch (error) { if (error instanceof ServiceRemoteError && error.code === 'service_close_failed' && submitted && frozen.write) throw new ServiceRemoteError(error.code, true, error.status); throw safeRemoteError(error, input, submitted && frozen.write); }
+293:   }
+294:   async close(connectionId: string): Promise<void> { const instances = this.active.get(connectionId); if (!instances) return; const results = await Promise.allSettled([...instances].map(retire => retire({ retryFailed: true }))); if (results.some(result => result.status === 'rejected')) throw new ServiceRemoteError('service_close_failed'); }
+295: }
+
+src/host/service-connection-manager.ts
+154: export type HostReadRequest = {
+155:   repositoryId: string;
+156:   tool: 'issue_read' | 'get_file_contents' | 'list_branches' | 'get_commit' | 'get_workflow_run';
+157:   issueNumber?: number;
+158:   /** Validated at runtime against the exact allowed read methods; typed loosely so a bad caller value is refused, not a compile-time fiction. */
+159:   method?: string;
+160:   page?: number;
+161:   perPage?: number;
+162:   path?: string;
+163:   ref?: string;
+164:   /** get_commit: a pinned full 40-hex commit sha only. */
+165:   sha?: string;
+166:   /** get_workflow_run: a positive safe-integer run id only. */
+167:   runId?: number;
+168:   hostContext?: { signal?: AbortSignal; assertCurrent?(): void; registerCleanup?(cleanup: (options: { retryFailed?: boolean }) => Promise<void>): void };
+169: };
+170: export type HostReadResult = { outcome: 'succeeded'; repositoryId: string; value: unknown; code?: undefined } | { outcome: 'rejected'; code: string; repositoryId?: string };
+171: /** Hard bounds for a Host-only read: caller-driven pagination and a bounded result, never a default loop. */
+
+src/host/service-connection-manager.ts
+572:   async dispatchHostRead(binding: TaskServiceBinding, request: HostReadRequest): Promise<HostReadResult> {
+573:     const refused = (code: string, extra: { repositoryId?: string } = {}): HostReadResult => ({ outcome: 'rejected', code, ...extra });
+574:     if (!binding || binding.service !== 'github') return refused('invalid_service');
+575:     let repositoryId: string;
+576:     try { repositoryId = serviceText(request.repositoryId, 300).toLowerCase(); } catch { return refused('invalid_service_operation'); }
+577:     const allowed = new Set(binding.repositories?.map(item => item.toLowerCase()) ?? []);
+578:     if (!/^[a-z0-9][a-z0-9_.-]*\/[a-z0-9_.-]+$/.test(repositoryId) || !allowed.size || !allowed.has(repositoryId)) return refused('service_repository_outside_scope', { repositoryId });
+579:     const owner = repositoryId.split('/')[0]!, repo = repositoryId.split('/')[1] ?? '';
+580:     const toolName = request.tool;
+581:     const READ_TOOLS = ['issue_read', 'get_file_contents', 'list_branches', 'get_commit', 'get_workflow_run'] as const;
+582:     if (!READ_TOOLS.includes(toolName as (typeof READ_TOOLS)[number])) return refused('invalid_service_operation', { repositoryId });
+583:     const tool = binding.tools.find(item => item.name === toolName);
+584:     if (!tool || tool.write || tool.scope !== 'read' || !binding.scopes.includes(tool.scope)) return refused('service_permission_missing', { repositoryId });
+585: 
+586:     const boundedPage = (value: number | undefined): value is number => value === undefined || (Number.isSafeInteger(value) && Number(value) >= 1 && Number(value) <= HOST_READ_MAX_PAGE);
+587:     let args: Record<string, JsonValue>;
+588:     if (toolName === 'issue_read') {
+589:       const method = request.method;
+590:       if (method !== 'get' && method !== 'get_comments') return refused('invalid_service_operation', { repositoryId });
+591:       if (!Number.isSafeInteger(request.issueNumber) || Number(request.issueNumber) < 1) return refused('invalid_service_operation', { repositoryId });
+592:       if (!boundedPage(request.page) || !boundedPage(request.perPage)) return refused('invalid_service_operation', { repositoryId });
+593:       args = { owner, repo, issue_number: Number(request.issueNumber), method, ...(request.page === undefined ? {} : { page: Number(request.page) }), ...(request.perPage === undefined ? {} : { perPage: Number(request.perPage) }) };
+594:     } else if (toolName === 'get_file_contents') {
+595:       const path = request.path, ref = request.ref;
+596:       if (typeof path !== 'string' || !path.length || path.length > 300) return refused('invalid_service_operation', { repositoryId });
+597:       if (path.startsWith('/') || path.includes('\\') || path.includes(':') || path.split('/').some(part => !part.length || part === '.' || part === '..')) return refused('invalid_service_operation', { repositoryId });
+598:       // A pinned full commit only: a branch, tag, shortened sha or URL is refused (mutable/unverifiable).
+599:       if (typeof ref !== 'string' || !/^[a-f0-9]{40}$/i.test(ref)) return refused('service_ref_not_pinned_commit', { repositoryId });
+600:       args = { owner, repo, path, ref: ref.toLowerCase() };
+601:     } else if (toolName === 'list_branches') {
+602:       // v0.5 E05: bounded branch listing (the state-ref discovery read). Caller-driven pagination only.
+603:       if (!boundedPage(request.page) || !boundedPage(request.perPage)) return refused('invalid_service_operation', { repositoryId });
+604:       args = { owner, repo, ...(request.page === undefined ? {} : { page: Number(request.page) }), ...(request.perPage === undefined ? {} : { perPage: Number(request.perPage) }) };
+605:     } else if (toolName === 'get_commit') {
+606:       // v0.5 E05: a pinned full 40-hex commit sha only (the state-commit proof read).
+607:       const sha = request.sha;
+608:       if (typeof sha !== 'string' || !/^[a-f0-9]{40}$/i.test(sha)) return refused('invalid_service_operation', { repositoryId });
+609:       args = { owner, repo, sha: sha.toLowerCase() };
+610:     } else {
+611:       // v0.5 E05: get_workflow_run — a positive safe-integer run id only (the run-relationship proof read).
+612:       const runId = request.runId;
+613:       if (!Number.isSafeInteger(runId) || Number(runId) < 1) return refused('invalid_service_operation', { repositoryId });
+614:       args = { owner, repo, run_id: Number(runId) };
+615:     }
+616:     try { validateServiceConnectionToolArguments(tool, args); } catch { return refused('service_connection_invalid_arguments', { repositoryId }); }
+617: 
+618:     const epoch = this.#epochs.get('github') ?? 0;
+619:     const current = () => {
+620:       request.hostContext?.signal?.throwIfAborted();
+621:       request.hostContext?.assertCurrent?.();
+622:       this.#eligible('github');
+623:       if (epoch !== (this.#epochs.get('github') ?? 0)) throw new ServiceConnectionError('service_binding_changed', 409);
+624:     };
+625:     try { current(); } catch { return refused('service_dispatch_context_invalid', { repositoryId }); }
+626: 
+627:     let credentials: ServiceConnectionCredentials;
+628:     try { credentials = this.#remember('github', (await this.store.privateConnectionSnapshot('github')).credentials); }
+629:     catch (error) { if (error instanceof ServiceConnectionError) return refused(error.code, { repositoryId }); throw error; }
+630: 
+631:     const resources = verificationResource();
+632:     request.hostContext?.registerCleanup?.(resources.cleanup);
+633:     try {
+634:       const check = await this.store.validateBinding(binding);
+635:       if (!check.available) return refused('service_binding_changed', { repositoryId });
+636:       const connection: ServiceConnection = { ...check.connection, scopes: [...binding.scopes], tools: structuredClone([...binding.tools]), ...(binding.repositories ? { repositories: [...binding.repositories] } : {}) };
+637:       const value = await this.#backend!.invoke({ connection, credentials, toolName, arguments: args, signal: request.hostContext?.signal, registerCleanup: resources.registerCleanup, isCurrent: () => { try { current(); return true; } catch { return false; } } });
+638:       this.#remember('github', credentials);
+639:       // Re-check currentness before returning: a late response after an account/epoch change is discarded.
+640:       try { current(); } catch { return refused('service_binding_changed', { repositoryId }); }
+641:       const scrubbed = this.#scrub('github', value);
+642:       if (Buffer.byteLength(JSON.stringify(scrubbed), 'utf8') > HOST_READ_MAX_RESULT_BYTES) return refused('service_response_too_large', { repositoryId });
+643:       return { outcome: 'succeeded', repositoryId, value: scrubbed };
+644:     } catch (error) {
+645:       if (request.hostContext?.signal?.aborted) return refused('service_dispatch_context_invalid', { repositoryId });
+646:       try { current(); } catch { return refused('service_binding_changed', { repositoryId }); }
+
+src/host/cloud-work-receiver/github-rest.ts
+282:       return res.payload.sha;
+283:     },
+284: 
+285:     async updateRef(ref: string, commitSha: string, force: boolean): Promise<void> {
+286:       // 绝不 force：条件更新是本适配器的硬合同（cloud-receiver-research「Git references」）。
+287:       if (force !== false) throw new ExternalWorkError('cloud_receiver_force_forbidden', 400);
+288:       const short = ref.startsWith('refs/') ? ref.slice('refs/'.length) : ref;
+289:       const res = await request('git.ref.update', 'PATCH', `${repo}/git/refs/${encodeRefPath(short)}`, { sha: commitSha, force: false });
+290:       if (res.status === 404) {
+291:         // 404 → 初始化创建（0-parent 提交由 CAS 核心构造）；创建竞争（422/409）同样是 CAS 冲突。
+292:         const created = await request('git.ref.create', 'POST', `${repo}/git/refs`, { ref, sha: commitSha });
+293:         if (created.status === 422 || created.status === 409) throw new CloudRefConflictError(`ref create rejected (${created.status})`);
+294:         if (created.status !== 201) throw new GitHubRestError('git.ref.create', created.status);
+295:         return;
+296:       }
+297:       if (res.status === 422 || res.status === 409) throw new CloudRefConflictError(`ref update rejected (${res.status})`);
+298:       if (res.status !== 200) throw new GitHubRestError('git.ref.update', res.status);
+299:     },
+300: 

@@ -290,7 +290,8 @@ async function harness(fetcher: (url: string, init?: RequestInit) => Promise<Res
 }
 
 const emptySummary: ExternalTaskSummary = { projectId: 'project-a', taskId: 'task-a', internalChoice: null, works: [] };
-const authorizedEntry: ExternalTaskSummary['works'][number] = {
+const authorizedEntry: ExternalTaskSummary['works'][number] & { autoResumeAllowed: boolean } = {
+  autoResumeAllowed: true,
   workId: 'work-1', revision: 1, status: 'authorized', summary: '核查四店会员字段映射与重复记录', grantId: 'grant-1', grantVersion: 1, createdAt: '2026-11-28T10:00:00.000Z',
   publications: [{ operationId: 'op-1', action: 'issue-create', status: 'succeeded', issueId: '42' }],
   claim: { claimId: 'claim-1', principal: 'executor-a', epoch: 1, leaseDeadline: '2026-11-28T10:15:00.000Z', status: 'active' },
@@ -349,6 +350,37 @@ test('S6a card: backend refusal on choose-internal is shown, never silently retr
     await ui.settle();
     assert.match(ui.text(), /已有进行中的外派工作|外派/, 'the refusal text mentions the active external work');
   } finally { ui.close(); }
+});
+
+test('a work whose authorization disables automatic review offers no misleading pause or resume action', async () => {
+  for (const pause of [null, { projectId: 'project-a', taskId: 'task-a', reason: 'manual', pausedAt: '2026-11-30T08:00:00.000Z' }]) {
+    const h = await harness(async () => Response.json({ summary: { ...emptySummary, works: [{ ...authorizedEntry, autoResumeAllowed: false }] }, pause }));
+    const ui = h.mount(h.ExternalWorkPanel, { projectId: 'project-a', taskId: 'task-a', taskName: '当前任务', onSwitchPanel: () => {} });
+    try {
+      await ui.settle(); assert.match(ui.text(), /当前没有仍在授权中的自动核验/);
+      assert.match(ui.text(), /按需请原 Agent 核验单次/);
+      assert.ok(!findAll(ui.tree(), node => node.type === 'button' && /暂停原任务核验|恢复原任务核验/.test(text(node))).length);
+      assert.ok(!ui.text().includes('外部交付到达后，原任务在空闲'));
+    } finally { ui.close(); }
+  }
+});
+
+test('a settled cloud work retains its history and offers a separately confirmed next fragment; unproven or old revisions do not', async () => {
+  for (const candidate of [{ proofStatus: 'verified', revision: 1, expected: true }, { proofStatus: 'unproven', revision: 1, expected: false }, { proofStatus: 'verified', revision: 2, expected: false }]) {
+    const stamp = '2026-11-30T08:00:00.000Z';
+    const summary = { ...emptySummary, works: [{ ...authorizedEntry, revision: 1, protocol: 'optracall-work/v2', cloudPull: { workId: authorizedEntry.workId, lastAttempt: { roundId: 'r', status: 'succeeded', startedAt: stamp, finishedAt: stamp, requests: 1 }, lastSuccess: { workId: authorizedEntry.workId, roundId: 'r', startedAt: stamp, finishedAt: stamp, pulledAt: stamp, cloudStateCommit: 'a'.repeat(40), cloudSeq: 3, phase: 'rejected', claim: null, deliveries: [], counts: { requests: 1, comments: 0, events: 0, saved: 0, duplicates: 0 }, proofStatus: candidate.proofStatus, revision: candidate.revision } } }] };
+    let authorized = 0;
+    const h = await harness(async () => Response.json({ summary, pause: null }));
+    const ui = h.mount(h.TaskWorkModeCard, { projectId: 'project-a', taskId: 'task-a', onAuthorize: () => { authorized++; }, onOpenWork: () => {}, onSummary: () => {} });
+    try {
+      await ui.settle();
+      assert.match(ui.text(), /查看协作进展/);
+      const next = [...new Set(findAll(ui.tree(), node => node.type === 'button' && text(node).includes('确认新的外派片段')))];
+      assert.equal(next.length, Number(candidate.expected));
+      assert.equal(authorized, 0, 'viewing an ended work never creates a new authorization');
+      if (candidate.expected) { next[0]!.props.onClick(); assert.equal(authorized, 1); assert.match(ui.text(), /原记录保留/); }
+    } finally { ui.close(); }
+  }
 });
 
 test('E03 drawer: frozen fields render four editable sections without the WB entry, and confirm posts the v2 grant', async t => {

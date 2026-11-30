@@ -1,0 +1,204 @@
+[
+  {
+    "mode": "two-issues",
+    "initial": [
+      {
+        "status": "failed",
+        "exitCode": 1,
+        "reason": "receiver-error"
+      },
+      {
+        "status": "processed",
+        "exitCode": 0,
+        "summary": {
+          "issueNumber": 8,
+          "registered": true,
+          "processedCount": 1,
+          "seq": 1,
+          "stateCommit": "64451730ad9293039d637b1b521ff5eb85932b8b"
+        }
+      }
+    ],
+    "initialTip": "64451730ad9293039d637b1b521ff5eb85932b8b",
+    "recovery": [
+      {
+        "status": "processed",
+        "exitCode": 0,
+        "summary": {
+          "issueNumber": 7,
+          "registered": true,
+          "processedCount": 1,
+          "seq": 1,
+          "stateCommit": "c05e139673230170094632c199cad60f0af0edbe"
+        }
+      },
+      {
+        "status": "processed",
+        "exitCode": 0,
+        "summary": {
+          "issueNumber": 8,
+          "registered": true,
+          "processedCount": 0,
+          "seq": 1,
+          "stateCommit": "c05e139673230170094632c199cad60f0af0edbe"
+        }
+      },
+      {
+        "status": "processed",
+        "exitCode": 0,
+        "summary": {
+          "issueNumber": 7,
+          "registered": true,
+          "processedCount": 0,
+          "seq": 1,
+          "stateCommit": "c05e139673230170094632c199cad60f0af0edbe"
+        }
+      },
+      {
+        "status": "processed",
+        "exitCode": 0,
+        "summary": {
+          "issueNumber": 8,
+          "registered": true,
+          "processedCount": 0,
+          "seq": 1,
+          "stateCommit": "c05e139673230170094632c199cad60f0af0edbe"
+        }
+      }
+    ],
+    "proofs": [
+      {
+        "outcome": "verified"
+      },
+      {
+        "outcome": "verified"
+      }
+    ],
+    "states": [
+      {
+        "issue": 7,
+        "phase": "claimed",
+        "claim": {
+          "claimId": "claim-work-7-r1-e1",
+          "epoch": 1,
+          "revision": 1,
+          "principal": "200",
+          "leaseDeadline": "2026-11-30T09:30:19.990Z",
+          "status": "active",
+          "createdAt": "2026-11-30T09:00:19.990Z"
+        },
+        "receipts": [
+          {
+            "principal": "200",
+            "outcome": "accepted"
+          }
+        ]
+      },
+      {
+        "issue": 8,
+        "phase": "claimed",
+        "claim": {
+          "claimId": "claim-work-8-r1-e1",
+          "epoch": 1,
+          "revision": 1,
+          "principal": "201",
+          "leaseDeadline": "2026-11-30T09:30:19.990Z",
+          "status": "active",
+          "createdAt": "2026-11-30T09:00:19.990Z"
+        },
+        "receipts": [
+          {
+            "principal": "201",
+            "outcome": "accepted"
+          }
+        ]
+      }
+    ],
+    "git": "c05e139673230170094632c199cad60f0af0edbe f5e12ee19ae7b82ef605446477398f79fe2adce3 optracall-work work-7 seq=1 request=claim-1001\nf5e12ee19ae7b82ef605446477398f79fe2adce3 64451730ad9293039d637b1b521ff5eb85932b8b optracall-work work-7 seq=0 request=register\n64451730ad9293039d637b1b521ff5eb85932b8b 46c17c7816cf0c2dc8013d3bae6bb2f30a4c7f37 optracall-work work-8 seq=1 request=claim-1002\n46c17c7816cf0c2dc8013d3bae6bb2f30a4c7f37 92a0e6e790f33e9df0f8f94d597192e734deef33 optracall-work work-8 seq=0 request=register\n92a0e6e790f33e9df0f8f94d597192e734deef33  Explicit synthetic empty installation root",
+    "fixture": "/workspace/OptraCall/.local/issue155-v05-fix/independent-receiver-1098159/tmp/concurrent-two-issues-1796029219991-1",
+    "limit": "Two concurrent production entry invocations/REST adapters in same review process; local HTTP+real Git CAS. Platform auth/protection/run logs synthetic, not actual Actions jobs."
+  },
+  {
+    "mode": "same-issue",
+    "initial": [
+      {
+        "status": "failed",
+        "exitCode": 1,
+        "reason": "receiver-error"
+      },
+      {
+        "status": "processed",
+        "exitCode": 0,
+        "summary": {
+          "issueNumber": 7,
+          "registered": true,
+          "processedCount": 2,
+          "seq": 2,
+          "stateCommit": "122b6bf69f6dd9c6a78eb83dcb0e02dfb09e52e1"
+        }
+      }
+    ],
+    "initialTip": "122b6bf69f6dd9c6a78eb83dcb0e02dfb09e52e1",
+    "recovery": [
+      {
+        "status": "processed",
+        "exitCode": 0,
+        "summary": {
+          "issueNumber": 7,
+          "registered": true,
+          "processedCount": 0,
+          "seq": 2,
+          "stateCommit": "122b6bf69f6dd9c6a78eb83dcb0e02dfb09e52e1"
+        }
+      },
+      {
+        "status": "processed",
+        "exitCode": 0,
+        "summary": {
+          "issueNumber": 7,
+          "registered": true,
+          "processedCount": 0,
+          "seq": 2,
+          "stateCommit": "122b6bf69f6dd9c6a78eb83dcb0e02dfb09e52e1"
+        }
+      }
+    ],
+    "proofs": [
+      {
+        "outcome": "verified"
+      },
+      {
+        "outcome": "verified"
+      }
+    ],
+    "states": [
+      {
+        "issue": 7,
+        "phase": "claimed",
+        "claim": {
+          "claimId": "claim-work-7-r1-e1",
+          "epoch": 1,
+          "revision": 1,
+          "principal": "200",
+          "leaseDeadline": "2026-11-30T09:30:19.990Z",
+          "status": "active",
+          "createdAt": "2026-11-30T09:00:19.990Z"
+        },
+        "receipts": [
+          {
+            "principal": "200",
+            "outcome": "accepted"
+          },
+          {
+            "principal": "201",
+            "outcome": "rejected",
+            "reason": "already-claimed"
+          }
+        ]
+      }
+    ],
+    "git": "122b6bf69f6dd9c6a78eb83dcb0e02dfb09e52e1 31adeb42b1d016373ba312d294dfa341bf0242ea optracall-work work-7 seq=2 request=claim-1002\n31adeb42b1d016373ba312d294dfa341bf0242ea c426ccb616aeea3881c3613ebf9b2c7dedd828aa optracall-work work-7 seq=1 request=claim-1001\nc426ccb616aeea3881c3613ebf9b2c7dedd828aa 92a0e6e790f33e9df0f8f94d597192e734deef33 optracall-work work-7 seq=0 request=register\n92a0e6e790f33e9df0f8f94d597192e734deef33  Explicit synthetic empty installation root",
+    "fixture": "/workspace/OptraCall/.local/issue155-v05-fix/independent-receiver-1098159/tmp/concurrent-same-issue-1796029224094-2",
+    "limit": "Two concurrent production entry invocations/REST adapters in same review process; local HTTP+real Git CAS. Platform auth/protection/run logs synthetic, not actual Actions jobs."
+  }
+]

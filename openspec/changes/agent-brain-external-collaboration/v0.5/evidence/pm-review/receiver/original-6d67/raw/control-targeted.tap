@@ -1,0 +1,41 @@
+✔ PM: accepted sends a real publisher control, not merely a local review (204.559684ms)
+✔ PM: rejected sends a real publisher control, not merely a local review (59.230621ms)
+✔ PM: supplement cannot export undisclosed original material or advance revision before cloud confirmation (63.703072ms)
+✔ PM: cancel publishes a v2 control and remains pullable pending cloud confirmation (81.195239ms)
+✔ E04: work-read exposes the frozen publicationTemplate for v2 works and nothing for legacy works (26.220625ms)
+✔ E04: an oversized template is readable in exact chunks through workId + templateOffset (173.973884ms)
+✔ E04: port publish only accepts the byte-identical template; smuggled bodies stay zero-transport (34.19345ms)
+✔ E04: a v2 needs-supplement review appends a consumable control to the same Issue and waits for cloud confirmation (68.746858ms)
+✔ PM: only an exact verified cloud receipt advances a supplement, retaining the original Issue and delivery (82.739499ms)
+✔ E04: legacy needs-supplement keeps the original append text and legacy publish stays free-form (40.366996ms)
+✔ v2 authorize persists the full protocol grant with zero assetRefs/inputs and zero outbound records (57.10024ms)
+✔ v2 enterprise binding: unassociated projects go through the original associateProject entry; a different association is refused (41.5375ms)
+✔ v2 enterprise: an unknown enterpriseId is refused and the client never submits a display name as identity (12.466859ms)
+✔ v2 authorize is gated by the injectable cloudReceiverReady seam; the default and ready:false both block new dispatch while internal stays open (55.556095ms)
+✔ v2 identity: connection/account/repository must match the trusted task binding; generic-agent and self-declared names are refused (18.382932ms)
+✔ v2 disclosures: the Host recomputes UTF-8 hashes, qualifies sources with the original seam, and accepts zero excerpts (26.638358ms)
+✔ v2 forbids smuggling legacy remote-asset qualification: non-empty assetRefs/inputs or empty forbidden are refused (11.394765ms)
+✔ v2 autoResumeAllowed defaults to true and persists an explicit false without touching quota policy (38.850917ms)
+✔ v2 cancel keeps zero outbound and preserves the ledger facts; confirmation and cancel never publish (32.568563ms)
+✔ local cancellation atomically rejects a prepared publication before submission (39.262565ms)
+✔ E07 §11: dispatch.publish refuses a cloud-terminated work with external_work_terminated (42.870234ms)
+✔ E07 §11: a non-terminal cloud phase (delivered) never trips the termination gate (33.481982ms)
+✔ E07 §11: no cloud snapshot yet never fabricates a termination (14.981554ms)
+✔ E07 §11: a cancelled work with an UNKNOWN publication is never deleted and keeps occupying the quota window (65.913243ms)
+✔ E07 §11: a cancelled work with executed history still counts toward resourcePolicy.maxWorks (58.683436ms)
+✔ E07 §8: recordDelivery full-content idempotency reuses the original; a content change conflicts with no leak (28.72465ms)
+✔ E04: a v2 publish accepts only the byte-identical frozen template and dispatches exactly once (78.938201ms)
+✔ E04: a smuggled v2 body (extra source / localhost MCP / internal path) is a disclosure conflict with zero transport and zero reservation (35.2622ms)
+✔ E04: an oversized v2 template is refused before publication, and a v2 issue-comment without a supplement review has no template (124.953353ms)
+✔ PM: publisher controls reuse the same Issue; a local revision template cannot export a private review reason (103.635258ms)
+✔ PM: a known rejected control can retry once per explicit request; UNKNOWN and successful controls never resend (87.778289ms)
+✔ E04: a lost v2 response stays UNKNOWN, is never blindly re-sent and only a read-only probe settles it (49.087673ms)
+✔ E04: legacy works without a protocol keep the original free-form body contract (41.713988ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1074.814496

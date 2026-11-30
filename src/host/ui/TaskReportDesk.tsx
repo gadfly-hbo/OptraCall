@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { CaseRecord } from '../case-types.ts';
 import type { DataContextSummary } from '../project-data-context-types.ts';
 import { caseStatusLabel } from './CaseDialogs.tsx';
@@ -42,6 +42,9 @@ export interface TaskReportDeskProps {
   taskTypeLabel?: string;
   initialReport?: DeskReportCandidate;
   sourceCase?: { caseId: string; caseTitle?: string };
+  taskChrome?: ReactNode;
+  retention?: ReactNode;
+  onReturnSourceCase?(): void;
   persistedState?: TaskReportDeskPersistedState;
   onPersistedStateChange?: (next: TaskReportDeskPersistedState) => void;
   onReportChange?: (report?: DeskReportCandidate) => void;
@@ -251,6 +254,7 @@ export function TaskReportDesk({
   taskTypeLabel,
   initialReport,
   sourceCase,
+  taskChrome, retention, onReturnSourceCase,
   persistedState,
   onPersistedStateChange,
   onReportChange,
@@ -263,7 +267,8 @@ export function TaskReportDesk({
   onOpenConclusionReview,
 }: TaskReportDeskProps) {
   const selectId = useId();
-  const isNarrow = useViewport('(max-width: 1050px)');
+  const isNarrow = useViewport(taskChrome ? '(max-width: 760px)' : '(max-width: 1050px)');
+  const desktopEvidenceDetailsRef = useRef<HTMLDetailsElement>(null);
   const [candidates, setCandidates] = useState<ConclusionCandidates>();
   const [selected, setSelected] = useState<DeskReportCandidate | undefined>(initialReport);
   const [loadingCandidates, setLoadingCandidates] = useState(true);
@@ -492,6 +497,7 @@ export function TaskReportDesk({
       syncPersisted({ selectedSourceId: item.id, mobileDrawerOpen: true });
     } else {
       syncPersisted({ selectedSourceId: item.id });
+      if (desktopEvidenceDetailsRef.current) desktopEvidenceDetailsRef.current.open = true;
       requestAnimationFrame(() => desktopDetailHeadingRef.current?.focus({ preventScroll: true }));
     }
   };
@@ -696,33 +702,7 @@ export function TaskReportDesk({
     ? current.relativePath.split('/').at(-1)?.replace(/\.md$/i, '') || current.relativePath
     : '结论报告';
 
-  return (
-    <div className="pv-desk-scroll">
-      <section className="pv-view pv-task-view" aria-label="任务结论报告与依据工作台">
-        <div className="pv-task-returns">
-          <button type="button" className="text-button" onClick={onOpenProject}>
-            ← 返回原项目
-          </button>
-          {sourceCase && (
-            <button
-              type="button"
-              className="text-button pv-return-source-case"
-              onClick={() => onOpenCase(sourceCase.caseId)}
-            >
-              ← 返回来源 Case · {sourceCase.caseTitle || sourceCase.caseId}
-            </button>
-          )}
-        </div>
-
-        <header className="pv-header">
-          <div>
-            <p className="eyebrow">
-              {projectName}
-              <span aria-hidden="true"> / </span>
-              {taskTypeLabel || '任务报告'}
-            </p>
-            <h1>{taskName}</h1>
-          </div>
+  const reportControls = (
           <div className="pv-header-controls">
             {candidates && candidates.reports.length > 0 && (
               <div className="pv-version-picker">
@@ -765,11 +745,44 @@ export function TaskReportDesk({
               </span>
             )}
           </div>
+  );
+
+  return (
+    <div className="pv-desk-scroll">
+      <section className={`pv-view pv-task-view${taskChrome ? ' has-task-chrome' : ''}`} aria-label="任务结论报告与依据工作台">
+        {taskChrome ?? <>
+        <div className="pv-task-returns">
+          <button type="button" className="text-button" onClick={onOpenProject}>
+            ← 返回原项目
+          </button>
+          {sourceCase && (
+            <button
+              type="button"
+              className="text-button pv-return-source-case"
+              onClick={() => onReturnSourceCase ? onReturnSourceCase() : onOpenCase(sourceCase.caseId)}
+            >
+              ← 返回来源 Case · {sourceCase.caseTitle || sourceCase.caseId}
+            </button>
+          )}
+        </div>
+
+        <header className="pv-header">
+          <div>
+            <p className="eyebrow">
+              {projectName}
+              <span aria-hidden="true"> / </span>
+              {taskTypeLabel || '任务报告'}
+            </p>
+            <h1>{taskName}</h1>
+          </div>
+          {reportControls}
+
         </header>
+        </>}
 
         <div className="pv-analysis-desk">
-          <nav className="pv-work-tabs" aria-label="任务工作区">
-            <div>
+          <nav className="pv-work-tabs" aria-label={taskChrome ? "报告阅读操作" : "任务工作区"}>
+            <div>{taskChrome ? reportControls : <>
               <button type="button" aria-pressed={false} onClick={onSwitchToChat}>
                 <span className="pv-chat-icon" aria-hidden="true" />
                 任务对话
@@ -780,6 +793,7 @@ export function TaskReportDesk({
               </button>
               {onSwitchTaskPanel && <button type="button" aria-pressed={false} onClick={() => onSwitchTaskPanel('draft')}>保留的草稿</button>}
               {onSwitchTaskPanel && <button type="button" aria-pressed={false} onClick={() => onSwitchTaskPanel('external')}>外部协作{externalCount ? <span className="ed-tab-count">{externalCount}</span> : null}</button>}
+              </>}
             </div>
             <button
               ref={defaultOpenTriggerRef}
@@ -886,7 +900,7 @@ export function TaskReportDesk({
                     {sourceCase && (
                       <>
                         <span aria-hidden="true">·</span>
-                        <button type="button" className="pv-text-action" onClick={() => onOpenCase(sourceCase.caseId)}>
+                        <button type="button" className="pv-text-action" onClick={() => onReturnSourceCase ? onReturnSourceCase() : onOpenCase(sourceCase.caseId)}>
                           返回来源 Case →
                         </button>
                       </>
@@ -909,12 +923,14 @@ export function TaskReportDesk({
                   }
                 }}
               >
-                {renderReaderBody(false)}
+                {retention}
+                {taskChrome ? <details ref={desktopEvidenceDetailsRef} open={Boolean(selectedSourceId) || undefined} className="pv-existing-evidence"><summary>报告与依据 · 详细核对</summary>{renderReaderBody(false)}</details> : renderReaderBody(false)}
               </aside>
             )}
           </div>
         </div>
 
+        {isNarrow && retention && <aside aria-label="本任务保留">{retention}</aside>}
         <dialog
           ref={mobileDialogRef}
           className="pv-reader-mobile"

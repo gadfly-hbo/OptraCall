@@ -1,0 +1,28 @@
+{
+  "checkpoint": "6d67a7b7f430df291035c332ba260f3430853369",
+  "detached": true,
+  "frozen": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+  "threePieces": [
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/spec.md",
+      "sha256": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c",
+      "equalsFrozen": true,
+      "bytes": 31571
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/tasks.md",
+      "sha256": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703",
+      "equalsFrozen": true,
+      "bytes": 6482
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html",
+      "sha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+      "equalsFrozen": true,
+      "bytes": 108566
+    }
+  ],
+  "initialStatus": "",
+  "latestMainIsAncestor": true,
+  "originalCandidateIsAncestor": true
+}

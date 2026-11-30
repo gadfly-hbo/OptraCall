@@ -1,0 +1,86 @@
+{
+  "title": "Issue155 v0.5 independent cloud receiver/original connector checkpoint review",
+  "candidate": "1098159e61035c0c80eb6e7c3b313932792c5b58",
+  "followup": "32aefd06ad9f898917620fbeb64840ee249a5857",
+  "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+  "result": "FAIL_SCOPED_CHECKPOINT_NOT_FINAL",
+  "reviewer": "/root/v05_3459_receiver_review non-author; source/tests/spec read-only; no delegation",
+  "basis": "AGENTS/engineering-workflow v1.18 four principles, independentreview, IN01–07; frozen spec/tasks full, Demo same immutable bytes as prior full reading and current cloud/control script; initial3459 and6d67FAIL retained",
+  "findings": [
+    {
+      "id": "NR02",
+      "priority": "P1",
+      "title": "Normal Host loses classic 404 typed absence and never checks personal rulesets",
+      "candidate": "1098159e61035c0c80eb6e7c3b313932792c5b58",
+      "classification": "PRODUCT_FAIL_ORIGINAL_CONNECTOR_ENTRY",
+      "actual": "HTTP protection404 becomes generic Error in readiness callback; readGithubReceiverProtection failsclosed before rulesets",
+      "source": "src/host/server.ts:2335;src/host/cloud-work-receiver/github-protection-proof.ts:18",
+      "evidence": "normal-host-chain-observations.json;raw/normal-host-chain.jsonl",
+      "followup": "32aefd one typed-code line fixes; independent normalpersonal wholechain succeeds"
+    },
+    {
+      "id": "NR23",
+      "priority": "P1",
+      "title": "Verified rejected terminal cannot return to internal work; old active guard blocks new explicit grant",
+      "candidate": "1098159e61035c0c80eb6e7c3b313932792c5b58",
+      "classification": "PRODUCT_FAIL_NORMAL_HOST_AND_NATIVE",
+      "actual": "Actual originalAgent rejected→receiver→manualpull verified rejected claimnull, choose-internal409 external_work_active; local work remainsauthorized. Guard considers only cancelled status or accepted localreview.",
+      "source": "src/host/external-dispatch.ts:338–343 and chooseInternal;unchanged at32aefd",
+      "evidence": "normal-host-classic-observations.json:confirmed-rejected-choose-internal;followup-32aefd/normal-host-personal-observations.json samecase;rejected-new-grant-observations.json supplemental unit timing",
+      "fixStatus": "Parent implementing a later candidate; does not change fixed verdict"
+    }
+  ],
+  "verification": {
+    "checkpointTargetedTests": {
+      "first": 186,
+      "additionalDisjoint": 87,
+      "total": 273,
+      "raw": [
+        "raw/targeted.tap",
+        "raw/targeted-extra.tap"
+      ]
+    },
+    "followupTests": {
+      "pass": 27,
+      "raw": "followup-32aefd/raw/targeted-followup.tap",
+      "notAddedTo273": "overlapping source scope"
+    },
+    "originalSixD67Findings": "CF01 separateevidencecredential+App writer path,CF02 rejectedsupplement,CF03 lockreadiness,CF04 sharedDhead have new independent positive/negative evidence; no retroactive oldPASS",
+    "normalHost": "Default dataRoot/cloud-work-receivers.json 0600 auto-discovery, actual runHost source entry and originalSDKruntime, no ready/config injection. Network boundary only maps GitHub/MCP to isolated HTTP, rejects other externalhosts. Original MCP official schemas from fixed github-mcp-server snapshot; actualreceiver entry does real git HEAD and REST/localGit objects/CAS. AppJWT ephemeral synthetic RSA, token/protection/signature/run/job/log facts synthetic. Full classic chain109 and personal chain32 separate.",
+    "singleChain": "publishIssue→claim/start/renew/deliver→manualpull→fixedfile+bodypreserve→actualoriginalAgent threebodychunks+file→needs-supplement→cloudr2confirm→secondclaim/deliver→originalAgentrejected→cloudconfirm→internalchoiceFAIL; otherTaskcancel→cloudconfirm; page0implicitreads",
+    "notARealInstallation": "No real account/token/model/GitHub writes/Actions install/settings/ref permissions, no private/businessdata, no realprofessionalresult. Real Git objects/CAS and actual SDK tools do not prove actual platform signing/entitlement."
+  },
+  "fixtureFailures": {
+    "classification": "NOT_PRODUCT_FAILURE",
+    "records": [
+      "raw/native-diagnose.json:SDK internal relative loader unavailable before isolated node_modules symlink",
+      "normal-host-chain-before-envelope-fix.ts and followup raw first: probe expected direct pull.status, actualHTTP wraps {pull:...}",
+      "normal-host-chain-before-dto-fix.ts: probe incorrectly asserted absent cloudControlPending DTO; true publication and cloud snapshot independently verified",
+      "pull-shared-head-before-fixture-correction.ts: probe called nonexistent listCloudEvents; corrected by reading its own synthetic ledger, original failure kept"
+    ],
+    "setup": "Temporary untracked node_modules symlinks in isolated worktrees pointed to PM existing standard npm installation for the official relative MCP loader; removed after verification. No install/build/package/source edit."
+  },
+  "fourPrinciples": {
+    "HostEnvironment": "Original host controls identity, permissions, boundedcommunication,persistence,exactbytes; receiver only structure/qualification. NR02 fails personalnormalreadiness109; NR23 falsely keeps terminalworkactive.",
+    "AgentAutonomy": "ActualoriginalAgent chose publish/read/review through tools; Host does not judge syntheticbusinesscorrectness or executeexternalfile. No forced professionalanalysis workflow identified withinscope.",
+    "ReusePi": "ActualPi1.4.0 SDK/publicMCP toolpipeline and common Tasknative; originalConnectionmanager and originalcredentialnarrowREST proof bridge. No packagepatch/parallelAgentRuntime. Existinginternalreadonlyloaderexception observed, not changed.",
+    "ReduceHumanWork": "Defaultprivateconfig+explicitreadiness+onegrantconfirm; zeroimplicitpoll and no copyreceipts; NR23 forces unnecessarycancellationworkaround afterverifiedrejection so scopedprinciple FAIL."
+  },
+  "platformLimits": [
+    "Personal ruleset bypass_actors entitlement conditional official read/write-to-ruleset contract; missing field meansUNKNOWN notempty; no synthetic200 claim real support installed.",
+    "App signing rolepolicy supported by publicverified App commits+officialcondition; our exact product App POST firstinstall stillNOT_RUN.",
+    "GITHUB_TOKEN contents/issues/actions lacks classicAdministration read; separate explicit GET credential required and cannot silentlyexpand Host originalconnection.",
+    "Protectedref admins can editpolicy; nofirsttimeobserverproof noeverrollback. LocalsharedD detects alreadyseenfork; logs retention/delete producesunproven andpreserveslocaloldproof.",
+    "PostCASunsealed candidate intentionally freezesglobalsharedref; no recovery backfill/laundering; maintainermanualinvestigation documented.",
+    "Concurrent test uses two actual entries/REST adapters in same reviewprocess against realGit HTTPserver, not live queuedActions or separateOSreceiverprocesses."
+  ],
+  "notRun": [
+    "ActualGitHub installation/credentials/entitlements/signing/Actionsdispatch/queue/quotas/retention behavior",
+    "Realmodel/professionalbusinessacceptance/realbusinessdata/deviceadoption",
+    "UIthreewidthsthemes/screenshots/userconfirmation/fullCheck/PRCI/mainCI/merge/Issuewrites, handled by parent or separateUI reviewer",
+    "Final laterterminalguard candidate independent review pending"
+  ],
+  "matrixRows": 28,
+  "priorReportsUnchanged": true,
+  "generatedAt": "2026-11-30T09:03:50.859123+00:00"
+}

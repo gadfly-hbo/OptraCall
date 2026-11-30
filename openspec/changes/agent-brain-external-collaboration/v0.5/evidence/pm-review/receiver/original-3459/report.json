@@ -1,0 +1,553 @@
+{
+  "title": "Issue155 v0.5 固定候选云端接单/手动拉取非作者独立复核",
+  "candidate": "3459f7650e98cc1336132b857416e6746d050055",
+  "frozen": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+  "latestMain": "7f87aa8c1454a36e811c3a62929ac14050507ee6",
+  "mainIntegration": "候选未含main两笔ignore/docs非运行变更；按PM要求未merge",
+  "scope": "AB08/09/10/13/16；E04/E05/E07/E12，交付字节接缝AB11/12及正常工程链AB20",
+  "result": "FAIL",
+  "reviewer": "非候选作者，独立上下文；未委派其他Agent",
+  "readOrder": [
+    "candidate root AGENTS.md",
+    "engineering-workflow v1.18四原则/独立复核/GitHub/IN01-IN07",
+    "agent-session-integration.md",
+    "冻结spec/tasks/ui-demo全文、demo-guide/cloud-receiver-research",
+    "authority issue正文及全部38条评论",
+    "实现源码、候选定向测试、独立合成反例"
+  ],
+  "graph": "当前无可用代码图工具，按授权以rg回退",
+  "runtime": {
+    "node": "25.9.0",
+    "Pi": "1.4.0",
+    "nodeBinary": "/home/agent/.npm/_npx/8f41b8c1dcbbced9/node_modules/node/bin/node",
+    "installationBuild": "PM已npm ci/build，本子任务未安装或构建",
+    "isolationRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/receiver"
+  },
+  "tests": {
+    "candidateTargeted": "137/137 PASS；raw/candidate-targeted.tap",
+    "reviewerCases": "见raw/review-final-17.tap及独立exit JSON；3核心正控通过，其余逐条分类，不能总失败数直接当产品缺陷数",
+    "normalRunHost": "真实runHost + 原API GET200；ready=false/not_configured",
+    "standardConnector": "真实RemoteServiceBackend/Pi MCP客户端→仅本地HTTP fixture，标准embedded-resource保留但新decoder失败",
+    "realGit": "隔离真实裸Gitobjects/ref，单父/非force CAS/并发/丢ACK；不操作任何真实GitHubref"
+  },
+  "findings": [
+    {
+      "id": "RC01",
+      "title": "正常 runHost 无云端接单配置装配",
+      "priority": "P1",
+      "basis": [
+        "spec §5/6.1",
+        "AB08/09/20",
+        "E04/E12"
+      ],
+      "source": [
+        "src/host/main.ts:20-48",
+        "src/host/server.ts:2282,2325,2342"
+      ],
+      "evidence": [
+        "raw/runhost-probe.json",
+        "raw/runhost.stdout",
+        "raw/runhost.stderr"
+      ],
+      "actual": "正常 runHost SDK1.4.0 实际启动后 GET settings=200，cloudReceiver={ready:false,reason:cloud_receiver_not_configured}。main CLI 白名单及 createHost 调用均未传 receiver config/readiness；仅构造器支持注入。receiver入口支持的 OPTRACALL_CONFIG_PATH 在runHost不生效。",
+      "impact": "维护者即使完成仓库一次性接入，现有产品入口仍不能装配可信接单事实或启用 v2 外派；注入 createHost 的测试通过不能证明正常可用。",
+      "classification": "PRODUCT_FAIL"
+    },
+    {
+      "id": "RC02",
+      "title": "共享状态 ref 的第二个 Issue 使证明断链",
+      "priority": "P1",
+      "basis": [
+        "spec §6.1",
+        "AB09/10/13",
+        "E04/E05/E12"
+      ],
+      "source": [
+        "src/host/cloud-work-receiver/receiver.ts:385-403",
+        "src/host/cloud-work-receiver/cas.ts:103-113"
+      ],
+      "evidence": [
+        "review-tests.ts:57",
+        "raw/review-final-17.tap",
+        "observations.json:multi-issue-proof"
+      ],
+      "actual": "在本地真实裸Git同一 ref 依次处理Issue7、Issue8；提交序列为work7 seq0/1、work8 seq0/1，第二个Issue proof=invalid/seq-chain-broken。每Issue seq与全ref连续seq校验冲突；findCommitBySeq也不含Issue/work身份。",
+      "impact": "正常同仓库多个工作无法通过可信证明，ACK历史定位还可能命中另一个Issue相同seq。",
+      "classification": "PRODUCT_FAIL"
+    },
+    {
+      "id": "RC03",
+      "title": "最终 CAS 跨租约到期仍倒填按时接受",
+      "priority": "P1",
+      "basis": [
+        "spec §6.2/6.3/8",
+        "AB13",
+        "E07/E12"
+      ],
+      "source": [
+        "src/host/cloud-work-receiver/receiver.ts:218-227",
+        "src/host/cloud-work-receiver/cas.ts:67-96"
+      ],
+      "evidence": [
+        "review-tests.ts:59",
+        "observations.json:cross-expiry"
+      ],
+      "actual": "在leaseDeadline前1ms开始处理deliver，在最终updateRef前把可信时钟推进到deadline后1000ms；实际单父ref提交成功且deliveries包含有效交付，acceptedAt仍为到期前1ms。创建blob/tree/commit的await后无最终时间重核。",
+      "impact": "违反云端最终接受时点核验；排队或存储迟延可把真正逾期交付记为按时。",
+      "classification": "PRODUCT_FAIL"
+    },
+    {
+      "id": "RC04",
+      "title": "云端 r2 可接受 r1 交付并结束 r2 领取",
+      "priority": "P1",
+      "basis": [
+        "spec §6.2/7/8",
+        "AB13/16",
+        "E07"
+      ],
+      "source": [
+        "src/host/cloud-work-receiver/state.ts:304-317"
+      ],
+      "evidence": [
+        "review-tests.ts:63",
+        "observations.json:old-revision-review"
+      ],
+      "actual": "r1交付→合法supplement→r2领取后，发布者发revision=2而deliveryId=旧r1的review accepted，云端phase=accepted且r2claim被清空。仅检查deliveryId存在，未核delivery.revision。",
+      "impact": "旧内容可错误结算新修订并终止另一有效领取。",
+      "classification": "PRODUCT_FAIL"
+    },
+    {
+      "id": "RC05",
+      "title": "grant到期阻止按时交付的晚拉取",
+      "priority": "P1",
+      "basis": [
+        "spec §6.3/7/8",
+        "AB10/13/16",
+        "E05/E07"
+      ],
+      "source": [
+        "src/host/external-cloud-pull.ts:235-236"
+      ],
+      "evidence": [
+        "review-tests.ts:65",
+        "observations.json:late-pull"
+      ],
+      "actual": "合法Task/work/成功Issue锚点在外派grant到期后调用pull，返回grant_expired且requests=0；即使原提交已云端按时接受也无法读取其证明和字节。",
+      "impact": "把新外部动作窗口误用为本地历史读取资格，阻断冻结的几小时后拉取与当前Task手动核验路径。此反例证明前置门阻断；不是伪造云端接受时间。",
+      "classification": "PRODUCT_FAIL"
+    },
+    {
+      "id": "RC06",
+      "title": "UNKNOWN create 无成功锚点因而永远不能用拉取核定",
+      "priority": "P1",
+      "basis": [
+        "spec §6.3",
+        "AB08/10",
+        "E04/E05"
+      ],
+      "source": [
+        "src/host/external-cloud-pull.ts:238-242,305-310"
+      ],
+      "evidence": [
+        "review-tests.ts:67",
+        "observations.json:unknown-create-pull"
+      ],
+      "actual": "台账issue-create=unknown但尚无succeeded anchor，pull先返回not-published，requests=0且reconcile调用0。后面的只读UNKNOWN核定不可达。",
+      "impact": "丢失Issue发布ACK后的正常恢复入口失效；保留不盲重发是正向，但无法核定既有Issue。",
+      "classification": "PRODUCT_FAIL"
+    },
+    {
+      "id": "RC07",
+      "title": "合法纯评论正文无法成为可核验交付",
+      "priority": "P1",
+      "basis": [
+        "spec §6.3/7",
+        "AB11/12/20",
+        "E06/E07"
+      ],
+      "source": [
+        "src/host/external-cloud-preserve.ts:179-190"
+      ],
+      "evidence": [
+        "review-tests.ts:69",
+        "observations.json:comment-only-preserve"
+      ],
+      "actual": "真实receiver接受含唯一正文、无文件清单的deliver；preserver对已验证快照返回failed/missing_pieces且未保存Delivery。任何URL出现则全部判link-only。",
+      "impact": "冻结允许评论正文或固定SHA文件；当前产品强制至少一个文件，正文路线不可正常闭环。",
+      "classification": "PRODUCT_FAIL"
+    },
+    {
+      "id": "RC08",
+      "title": "真实 REST 保护形状被误判就绪",
+      "priority": "P1",
+      "basis": [
+        "spec §5/6.1",
+        "AB09/16",
+        "E12"
+      ],
+      "source": [
+        "src/host/cloud-work-receiver/github-rest.ts:423-437",
+        "src/host/cloud-work-receiver/readiness.ts:124-157"
+      ],
+      "evidence": [
+        "review-tests.ts:73",
+        "observations.json:readiness-real-protection-shape"
+      ],
+      "actual": "本地HTTP返回GitHub REST结构allow_force_pushes={enabled:true}、enforce_admins={enabled:false}、restrictions仅含未登记user666；适配器映射allowsForcePushes=false/restrictsPushToTrustedWriters=true，完整assess结果ready=true。",
+      "impact": "允许force及不可信写者仍被标可信，保护事实与登记写者没有交集证明。不是实际改仓库保护。",
+      "classification": "PRODUCT_FAIL"
+    },
+    {
+      "id": "RC09",
+      "title": "状态证明可借用既有受审run自证伪造状态",
+      "priority": "P1",
+      "basis": [
+        "spec §6.1",
+        "AB09/13/16",
+        "E12"
+      ],
+      "source": [
+        "src/host/cloud-work-receiver/receiver.ts:349-417",
+        "src/host/external-cloud-pull.ts:287-295"
+      ],
+      "evidence": [
+        "review-tests.ts:84",
+        "observations.json:forged-state-borrowed-run"
+      ],
+      "actual": "在真实本地Git状态历史上追加正常单父commit，将phase伪改accepted并seq+1，沿用真实可读的同workflow/code/run/writer字段；verifyStateProof返回verified/ready=true。既未证明该commit确由该run写入，也无保护事实探针。",
+      "impact": "保护被撤或具有内容写权的非受审路径可伪造工作结论；现有校验只能验证字段与某次公开run一致。夹具仅写隔离状态ref，不代表真实仓库已被攻击。",
+      "classification": "PRODUCT_FAIL"
+    },
+    {
+      "id": "RC10",
+      "title": "生产补充模板不是云端可消费的 supplement 请求",
+      "priority": "P1",
+      "basis": [
+        "spec §6.2/7",
+        "AB08/13/14/16",
+        "E04/E07"
+      ],
+      "source": [
+        "src/host/external-work-issue.ts:176-194",
+        "src/host/cloud-work-receiver/receiver.ts:198-210",
+        "src/host/external-work-v2.ts:24,90-99"
+      ],
+      "evidence": [
+        "review-tests.ts:86",
+        "observations.json:published-supplement-cloud"
+      ],
+      "actual": "把生产renderExternalWorkIssue生成的r2 issue-comment交给真实receiver，处理为protocol-invalid，cloud revision仍1/phase delivered。模板仅含action=register，而新建评论动作解析器不接受register。",
+      "impact": "本地晋升/发布成功不能使云端进入新修订，后续r2 claim全部revision-mismatch。",
+      "classification": "PRODUCT_FAIL"
+    },
+    {
+      "id": "RC11",
+      "title": "取消本地立即终局而云端控制未发出且无法再拉取确认",
+      "priority": "P1",
+      "basis": [
+        "spec §6.4/8",
+        "AB10/16",
+        "E04/E05/E07"
+      ],
+      "source": [
+        "src/host/external-dispatch.ts:429-465",
+        "src/host/server.ts:2283-2318",
+        "src/host/external-cloud-pull.ts:230"
+      ],
+      "evidence": [
+        "review-tests.ts:88",
+        "observations.json:cancel-control"
+      ],
+      "actual": "按实际server同样未注入requestExternalStop构造ExternalDispatch，cancelWork立即work.status=cancelled并stopRequest=unsupported；无GitHub v2 cancel控制；随后pull返回work_cancelled/requests=0。",
+      "impact": "用户控制意图被当云端确认，云端原claim仍可能有效；本地无法通过后续拉取核定。原Agent accepted/rejected也缺云端review出站，由runtime复核另有实际工具证据。",
+      "classification": "PRODUCT_FAIL"
+    },
+    {
+      "id": "RC12",
+      "title": "云端交付清空claim后遗留本地active资格未撤",
+      "priority": "P1",
+      "basis": [
+        "spec §6.2/8",
+        "AB16",
+        "E07"
+      ],
+      "source": [
+        "src/host/external-cloud-preserve.ts:111-138",
+        "src/host/cloud-work-receiver/state.ts:239-241"
+      ],
+      "evidence": [
+        "review-tests.ts:90",
+        "raw/claim-end-focused.tap",
+        "observations.json:delivered-null-legacy-claim"
+      ],
+      "actual": "实际receiver deliver输出phase=delivered且claim=null；对verified状态运行preserver后，合成历史中原本地active claim仍active。撤权谓词只认终局phase或非null且非active claim，遗漏实际null状态。",
+      "impact": "结束云端执行占用后遗留可重新启用的本地外部资格；内部Task自身权限不应误撤。",
+      "classification": "PRODUCT_FAIL"
+    },
+    {
+      "id": "RC13",
+      "title": "正常维护安装配置/代码版本固定缺接缝",
+      "priority": "P1",
+      "basis": [
+        "spec §5/6.1",
+        "AB09/20",
+        "E12"
+      ],
+      "source": [
+        ".github/workflows/optracall-work-receiver.yml:39-48",
+        "scripts/cloud-work-receiver/main.ts:84-118,121-131,210-234"
+      ],
+      "evidence": [
+        "install-config-probe.ts",
+        "raw/install-config-probe.json"
+      ],
+      "actual": "交付workflow默认checkout当前main、仅注入GH_TOKEN；默认配置位于同一仓库提交，代码要求GITHUB_SHA逐字等于配置reviewedCodeSha。本地Git把配置固定到前一受审commit再提交，新checkout SHA已变，实测code-version-mismatch。脚本OPTRACALL_CONFIG_PATH可外置，但workflow/安装说明未提供受信配置外置及固定受审代码接线。",
+      "impact": "现有默认交付无法完成所述一次性安装；需要冻结可执行的受审代码与独立可信配置方案。实际Actions安装NOT_RUN；不声称所有潜在外置方案不可能。",
+      "classification": "INSTALLATION_PATH_NOT_PROVED"
+    },
+    {
+      "id": "RC14",
+      "title": "原 connector 标准 embedded resource 输出不被字节解码器接受",
+      "priority": "P1",
+      "basis": [
+        "spec §6.3",
+        "AB11/20",
+        "E04/E05/E06"
+      ],
+      "source": [
+        "src/host/external-cloud-pull.ts:82-96,570-583",
+        "src/host/external-cloud-preserve.ts:258-276"
+      ],
+      "evidence": [
+        "review-tests.ts:78",
+        "observations.json:standard-mcp-resource-shape"
+      ],
+      "actual": "本地标准HTTP MCP经真实RemoteServiceBackend+Pi客户端返回text说明+embedded text resource；原connector完整保留输出，但unwrapToolResult只解析JSON text/structuredContent等并报cloud_read_shape_invalid。",
+      "impact": "已证明标准MCP形状兼容缺口；没有调用真实GitHub或证明当前真实GitHub部署恰用此形状。现有作者JSON-shaped fixture不能充当实际GitHub输出验证。",
+      "classification": "STANDARD_MCP_SHAPE_COMPATIBILITY_GAP"
+    },
+    {
+      "id": "RC15",
+      "title": "GITHUB_TOKEN 生产身份路径依赖不适用于安装令牌的 /user",
+      "priority": "P1",
+      "basis": [
+        "spec §6.1",
+        "AB09/20",
+        "E12"
+      ],
+      "source": [
+        "src/host/cloud-work-receiver/github-rest.ts:195-204,360-368",
+        "scripts/cloud-work-receiver/main.ts:232-235"
+      ],
+      "evidence": [
+        "review-tests.ts:75",
+        "observations.json:installation-token-run"
+      ],
+      "actual": "本地HTTP按安装令牌/user=403时，readRun=null；production entry未传writerId，虽config已登记trustedWriterIds仍调用/user。",
+      "impact": "失败关闭正确；但Actions所用GITHUB_TOKEN是安装令牌，正常生产写者身份解析未证明可用。真实token权限未运行，不把403夹具算真实GitHub权限实证。",
+      "classification": "PLATFORM_CONTRACT_NOT_PROVED"
+    },
+    {
+      "id": "RC16",
+      "title": "release 后另一允许账户主动 claim 的合同解释",
+      "priority": "review",
+      "basis": [
+        "spec §6.2 claim/renew-release",
+        "AB09/16"
+      ],
+      "source": [
+        "src/host/cloud-work-receiver/state.ts:282-285"
+      ],
+      "evidence": [
+        "review-tests.ts:61",
+        "observations.json:release-reclaim"
+      ],
+      "actual": "release结束旧claim并phase=awaiting-claim；另一已获准账户主动claim得到epoch2。",
+      "impact": "spec写不自动重派，且claim允许待领取；该场景是外部主动请求而非Host自动触发，不能仅凭此认定确定产品FAIL。是否必须发布者明确批准重新进入待领取由PM核对；保留反例，不计确定FAIL。",
+      "classification": "CONTRACT_INTERPRETATION_PENDING"
+    }
+  ],
+  "matrix": [
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB08 / E04",
+      "expected": "原connector唯一发布与修订，UNKNOWN只读核定",
+      "entry": "ExternalPublisher/ExternalCloudPull/renderExternalWorkIssue",
+      "evidence": "137项候选定向PASS；RC01/06/10",
+      "difference": "正常配置未装配，UNKNOWN创建及r2模板不可消费",
+      "conclusion": "FAIL"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB09 / E12",
+      "expected": "离线本地仍可云端claim/start/renew/deliver；稳定主体/单领取",
+      "entry": "CloudWorkReceiver+本地真实裸GitAdapter；entry候选定向",
+      "evidence": "observations:normal-cloud/concurrent-claim/lost-ack；candidate-targeted.tap",
+      "difference": "核心隔离正控成立；真实Actions安装及触发权限未跑；RC01/02/08/09/13/15阻正常部署/可信性",
+      "conclusion": "PARTIAL_PASS / OVERALL_FAIL"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB09 / AB13 / E12",
+      "expected": "旧tip单父force=false；并发重读重算；先持久后ACK；丢ACK不双发",
+      "entry": "persistCloudState/CloudWorkReceiver.rescanIssue",
+      "evidence": "独立3项正控PASS，真实Git对象/ref CAS；候选CAS/ACK定向PASS",
+      "difference": "本地标准Git语义成立，不冒充GitHub实装CAS；最终时间重核失败RC03",
+      "conclusion": "PASS_WITH_LIMITS / RC03_FAIL"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB09 / E12",
+      "expected": "受审workflow/source/writer/状态保护与snapshot完整证明",
+      "entry": "readiness/verifyStateProof",
+      "evidence": "RC02/08/09/13/15",
+      "difference": "保护真实形状误判；借run证明伪状态；多Issue断链；正常安装路径缺证明",
+      "conclusion": "FAIL"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB09 / E12",
+      "expected": "issue_comment排除PR；补扫恢复漏事件；编辑删除不追溯授权",
+      "entry": "runCloudWorkReceiverEntry/CloudWorkReceiver.#processIssue",
+      "evidence": "candidate-targeted.tap=137PASS；独立rescan及丢ACK正控",
+      "difference": "仅隔离入口、源码与本地fixture；实际GITHUB_TOKEN触发/队列上限/Actions停用NOT_RUN",
+      "conclusion": "PASS_ISOLATED / NOT_RUN_REAL"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB10 / E05",
+      "expected": "启动/页面/恢复零默认状态读取，拉取不暗中dispatch或模型",
+      "entry": "server+ExternalCloudPull+ServiceConnectionManager",
+      "evidence": "external-cloud-pull-host.test.ts定向实跑PASS；runHost实启",
+      "difference": "已移除原ExternalInbox默认轮询；只读白名单成立",
+      "conclusion": "PASS_SCOPED"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB10 / E05",
+      "expected": "有界分页、限流失败、取消保旧快照、同轮不重叠/迟到不覆盖",
+      "entry": "ExternalCloudPull.pull/dispatchHostRead",
+      "evidence": "候选手动pull/host/manager用例定向PASS；原connector标准形状反例RC14",
+      "difference": "请求有界与旧快照正控成立；真实GitHub响应NOT_RUN，>分页硬上限继续进度未独立覆盖",
+      "conclusion": "PARTIAL_PASS / REAL_SHAPE_NOT_PROVED"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB10 / E05",
+      "expected": "账户/仓库/授权变化前后复核，不切换身份或写旧响应",
+      "entry": "ServiceConnectionManager.dispatchHostRead / pull binding recheck",
+      "evidence": "candidate-targeted.tap权限/epoch用例PASS",
+      "difference": "覆盖候选确定性合成用例；保全磁盘最终写入窗口未另独立压力覆盖",
+      "conclusion": "PASS_SCOPED"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB10 / AB13 / E05/E07",
+      "expected": "云端按时接受，本地过grant/lease仍按当前Task资格读",
+      "entry": "ExternalCloudPull preflight / preserve",
+      "evidence": "RC05独立实跑；candidate preserve late=true/false正控PASS",
+      "difference": "preserve构造器可晚存，但整个pull在expired grant前置拒绝",
+      "conclusion": "FAIL"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB11 / AB12 / E06/E07",
+      "expected": "真实评论正文或固定SHA文件保存，hash/bytes与云端事实分离",
+      "entry": "ExternalCloudPreserve + original read seam",
+      "evidence": "RC07/14；候选文件hash/缺件/固定SHA定向PASS",
+      "difference": "纯正文路线不保全；标准resource shape不可消费；文件JSON fixture可用",
+      "conclusion": "FAIL_NORMAL_TEXT / PARTIAL_FILE_PASS"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB13 / E07",
+      "expected": "同键同完整内容复用，facts/files/source/revision/claim/epoch变更冲突；跨主体隔离",
+      "entry": "parse/hash/applyCloudWorkRequest/ExternalWorkStore",
+      "evidence": "候选idempotency/protocol/preserve定向PASS；RC04/10",
+      "difference": "核心hash主体字段覆盖；控制对象revision绑定失败、修订模板不贯通",
+      "conclusion": "PARTIAL_PASS / FAIL"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB13 / E07/E12",
+      "expected": "最终接受时核grant/lease，以最终落账时刻为准",
+      "entry": "receiver build / persist CAS",
+      "evidence": "RC03真实Git时钟推进反例",
+      "difference": "一次build时间提前固定，多次await后未最终重核",
+      "conclusion": "FAIL"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB16 / E07",
+      "expected": "终局结束旧claim、新交付与遗留资格，历史UNKNOWN/额度保留",
+      "entry": "state.apply / preserve.#revokeTerminatedClaims / dispatch",
+      "evidence": "RC04/11/12；候选终局/旧epoch正控PASS",
+      "difference": "真正云端终局一般拒新动作；实际delivered-null漏遗留claim，取消未入云端",
+      "conclusion": "FAIL"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB16 / E04/E05/E07",
+      "expected": "本地取消/接受/不接受是控制意图，云端确认后再显示云状态",
+      "entry": "dispatch.cancelWork/agentPort.reviewDelivery / pull",
+      "evidence": "RC11；runtime复核另持accepted/rejected实际工具证据",
+      "difference": "cancel无出站且本地立即终局、后续pull禁用；r2模板不可消费RC10",
+      "conclusion": "FAIL"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB17 / E07",
+      "expected": "旧资料/旧模式/UNKNOWN只读，历史不重派、不抹额度",
+      "entry": "ExternalWorkStore/ExternalDispatch",
+      "evidence": "候选相关137用例内局部兼容PASS；source review",
+      "difference": "未独立重跑全部历史迁移/回退；不能外推全量兼容",
+      "conclusion": "PARTIAL_PASS / REMAINDER_NOT_RUN"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB19 / 四原则 / E04/E05/E07/E12",
+      "expected": "Host管治理、原Agent判断；不另Runtime或隐式轮询，不增加技术人工操作",
+      "entry": "cloud handler=纯协议；原connector读；runHost配置",
+      "evidence": "源码调用链+RC01/07/13",
+      "difference": "无模型云端/并行Agent运行循环；正常配置与正文路线缺口增加人工旁路负担，不能判专项全过",
+      "conclusion": "PARTIAL_PASS / OVERALL_FAIL"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB20 / D02",
+      "expected": "正常Host/原connector/云端接单/手动拉取完整工程链",
+      "entry": "runHost→createHost；实际RemoteServiceBackend→本地HTTP；本地Git receiver",
+      "evidence": "raw/runhost-probe.json；RC01/02/06/07/10/11/14",
+      "difference": "模块/注入fixture局部成立，正常入口端到端未贯通",
+      "conclusion": "FAIL"
+    },
+    {
+      "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+      "ids": "AB21 / E10/E11/D04",
+      "expected": "独立矩阵/真实UI门禁/完整Check/PR CI独立登记",
+      "entry": "本报告为只读聚焦复核",
+      "evidence": "candidate-targeted.tap137PASS；PM另跑fullCheck；UI由独立UI复核者负责",
+      "difference": "本报告不替代三宽视觉、用户截图确认、PR/head/mainCI；本子任务均不执行外部写入",
+      "conclusion": "SCOPED_REVIEW_FAIL / OTHER_GATES_NOT_RUN"
+    }
+  ],
+  "notRun": [
+    "真实GitHub账号/当前GitHub MCP部署输出",
+    "实际Actions安装、GITHUB_TOKEN授权、状态ref及保护/规则、网络触发、排队限额/额度",
+    "真实Provider/模型/业务或经营数据/设备服务采用",
+    "本范围UI浏览器同视口视觉核定、用户截图确认、PR创建/CI/合并/Issue写入",
+    "完整公共消费者/全量Check由PM另做，不用137项定向替代"
+  ],
+  "fixtureHistory": [
+    "raw/fixture-first-run-invalid.tap中gitCloud局部变量process遮蔽导致ReferenceError、grant allowedExecutors与allowedGitHubAccounts不一致为复核夹具失败，已修正，绝不算产品RED。",
+    "raw/review-tests-expanded.tap复用了旧隔离git目录导致正控读到旧delivered；已改为每次独立run suffix后重跑，保留原日志。",
+    "runHost首次探针漏x-optracall-client而403为探针错误；补标准请求头后GET200，最终raw/runhost-probe.json为有效证据。",
+    "release主动再claim、安装令牌403与实际GitHub输出分别按解释待核/平台契约/实际服务NOT_RUN分类，不混为确定缺陷。"
+  ],
+  "readonly": {
+    "sourceStatusAfter": "",
+    "headAfter": "3459f7650e98cc1336132b857416e6746d050055",
+    "writes": "仅指定receiver隔离根；无源码/tests/spec修复；无GitHub/Issue/PR/真实Actions/权限/保护/ref/真实账号/模型/业务数据写入"
+  },
+  "timestamp": "2026-11-30T05:22:50.403400+00:00"
+}

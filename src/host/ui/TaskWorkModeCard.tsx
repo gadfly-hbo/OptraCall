@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ExternalWorkProposal } from '../external-work-proposal.ts';
 import type { ExternalTaskSummary } from '../external-work-types.ts';
+import { TERMINAL_CLOUD_WORK_PHASES } from '../cloud-work-receiver/types.ts';
 import { chooseInternalCompletion, cloudPhaseView, externalDispatchErrorText, localTime, readTaskExternalDispatch, type ExternalWorkSummaryV2Entry } from './external-dispatch-client.ts';
 import { externalWorkStatusView } from './ExternalWorkPanel.tsx';
 import './external-dispatch.css';
@@ -72,6 +73,7 @@ export function TaskWorkModeCard({ projectId, taskId, proposal, onPrepare, busy,
   // v0.5 E09：v2 工作显示云端可信主状态（仅代表上次拉取）；legacy/未拉取回落到台账状态视图。
   const snapshot = latest?.protocol === 'optracall-work/v2' ? latest.cloudPull?.lastSuccess ?? null : null;
   const status = latest ? externalWorkStatusView(latest) : undefined;
+  const settled = snapshot?.proofStatus === 'verified' && snapshot.revision === latest?.revision && (TERMINAL_CLOUD_WORK_PHASES as readonly string[]).includes(snapshot.phase);
   const isV2 = latest?.protocol === 'optracall-work/v2';
   const lastPullLine = isV2 ? (snapshot ? `上次拉取：${localTime(snapshot.pulledAt)}；本地记录，非实时。` : '上次拉取：尚未拉取；目前只保存发布回执。') : null;
   const chooseInternal = async () => {
@@ -97,6 +99,7 @@ export function TaskWorkModeCard({ projectId, taskId, proposal, onPrepare, busy,
         </dl>
         {lastPullLine && <p className="ed-muted section-space">{lastPullLine}</p>}
         <button type="button" className="primary-button section-space" onClick={onOpenWork}>查看协作进展 →</button>
+        {settled && <div className="section-space"><p className="ed-muted">这段外派工作已结束，原记录保留。后续工作可继续在本任务内完成；新的外派仍须重新确认范围并核对额度。</p><div className="ed-actions"><button type="button" className="secondary-button" disabled={Boolean(busy) || Boolean(archived) || working} onClick={() => void chooseInternal()}>在 OptraCall 内继续</button><button type="button" className="secondary-button" disabled={Boolean(busy) || Boolean(archived) || working} onClick={onAuthorize}>确认新的外派片段</button></div>{actionError && <p className="ed-notice" data-tone="error" role="alert">{actionError}</p>}</div>}
       </> : <>
         <div className="eyebrow">{proposal ? '原任务 Agent 的建议' : '工作安排'}</div>
         <h3>{proposal?.summary ?? '按当前目标选择完成方式'}</h3>

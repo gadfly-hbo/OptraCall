@@ -1,0 +1,7 @@
+import {cp,mkdir,writeFile} from 'node:fs/promises';
+import {packageIdentity} from './source/src/agent/skill-catalog.ts';
+import {readTaskSkillPackageFile} from './source/src/agent/task-skill-read.ts';
+const root='/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159';const fixture=root+'/skill-copy';await cp(root+'/source/extensions/analysis-assets/data-analysis',fixture,{recursive:true});const before=packageIdentity(fixture+'/SKILL.md');
+await mkdir(fixture+'/__pycache__',{recursive:true});const text='UNPINNED_CACHE_TEXT_A83D';await writeFile(fixture+'/__pycache__/not-in-package-hash.txt',text);await writeFile(fixture+'/outside-cache.pyc',text);const after=packageIdentity(fixture+'/SKILL.md');const reads=[];
+for(const file of ['__pycache__/not-in-package-hash.txt','outside-cache.pyc']) {try{reads.push({file,result:await readTaskSkillPackageFile({baseDir:fixture,file,signal:new AbortController().signal,toolCallId:'synthetic-pinned-read'})});}catch(e){reads.push({file,error:String(e)});}}
+const result={before,after,unchangedPackageHash:before===after,unhashedFilesReadable:reads.map(x=>({file:x.file,readable:JSON.stringify(x.result).includes(text)})),reads,scope:'Real helper+packageIdentity, fixture copy only; no candidate source/package edit, no HTTP claim.'};await writeFile(root+'/skill-pinned-file-facts.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
