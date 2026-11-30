@@ -327,7 +327,7 @@ test('E05 spec §6.3/AB10: the dispatch summary reports manual pull with zero po
 
   // GET 只读拉取视图：从未拉取 → { lastSuccess:null, lastAttempt:null }。
   const view = await (await f.request(`/api/projects/${f.projectId}/tasks/${f.taskId}/external-dispatch/works/${workId}/pull`)).json();
-  assert.deepEqual(view.pull, { lastSuccess: null, lastAttempt: null });
+  assert.deepEqual(view.pull, { lastSuccess: null, lastAttempt: null, preserve: null });
 
   // POST 拉取路由已接线：legacy 工作（authorize 默认非 v2）在前置核对被判 work-not-pullable，
   // 返回 200 的失败结论（不是 404），证明路由确实进入 ExternalCloudPull。零连接器读取（前置即拒）。

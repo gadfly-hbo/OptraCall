@@ -67,8 +67,8 @@ import { createStudioSessions } from './studio-sessions.ts';
 import { runStudioRuleInference } from './studio-semantic.ts';
 import { createStudioOriginalSources } from './studio-original-sources.ts';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { mkdir, realpath } from 'node:fs/promises';
+import { constants, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { mkdir, open, realpath } from 'node:fs/promises';
 import { createHash, createHmac, randomBytes, randomUUID, scryptSync, timingSafeEqual } from 'node:crypto';
 import path from 'node:path';
 import os from 'node:os';
@@ -93,6 +93,7 @@ import { ExternalPublisher, type PublicationProbe } from './external-publish.ts'
 import { createExternalAgentPort } from './external-agent-port.ts';
 import { createExternalMcpBootstrap, createResumeTimerRegistry, type ExternalMcpHostConfig } from './external-mcp/bootstrap.ts';
 import { ExternalCloudPull, type CloudPullBinding } from './external-cloud-pull.ts';
+import { ExternalCloudPreserve } from './external-cloud-preserve.ts';
 import type { CloudWorkReceiverConfig } from './cloud-work-receiver/types.ts';
 import { ExternalDeliveryPreservation } from './external-delivery.ts';
 import { WorkBuddyAdapter } from './workbuddy-adapter.ts';
@@ -227,6 +228,17 @@ function heartbeat(response: ServerResponse, intervalMs: number) {
 
 export function createHost(options: { cwd: string; uiPorts: number[]; transportVersion: string; connectionTimeoutMs?: number; dataRoot?: string; projectsRoot?: string; staticUiRoot?: string; webSearchFetch?: typeof fetch; instanceId?: string; heartbeatIntervalMs?: number; caseDecisionsEnabled?: boolean; caseRelationsEnabled?: boolean; experienceLearningEnabled?: boolean; sapMethodsEnabled?: boolean; memberPackEnabled?: boolean; goalDecompositionEnabled?: boolean; goalDecompositionPreCommitFault?: (goalId: string, operationId: string) => void; memberPackPublishHook?: import('./member-pack-host.ts').MemberPackHostOptions['publishAuthorityDependency']; resolveOperator?: (request: IncomingMessage) => import('./member-pack-host.ts').TrustedHostOperator; studioPython?: string; reviewAdmission?: ReviewAdmissionContract; externalMcp?: ExternalMcpHostConfig; externalCloudReceiverConfig?: () => Promise<CloudWorkReceiverConfig | null>; externalPublicationProbe?: PublicationProbe; externalMaintenance?: { stagingCleanupIntervalMs?: number }; externalCloudReceiverReady?: () => Promise<{ ready: boolean; reason?: string }> | { ready: boolean; reason?: string }; semanticGraph?: { bindingFor: (projectId: string, taskId: string) => SemanticGraphBinding | undefined; configuration?: { enabled: boolean; configurationSha256: string; assets: readonly { projectId: string; snapshotId: string }[] } } }) {
   const dataRoot = options.dataRoot ?? path.join(os.homedir(), '.optracall'), projectsRoot = options.projectsRoot ?? path.join(os.homedir(), 'OptraCallProjects');
+  // v0.5 E06（spec §7、AB12、R2-02）：Host-only 保全文件读取接缝。只在 dataRoot/external-delivery 之下按
+  // 台账内部 relativePath 读取精确字节（O_NOFOLLOW、路径穿越防护）；relativePath/dataRoot 绝不跨越 agent port。
+  const externalDeliveryRoot = path.resolve(dataRoot, 'external-delivery');
+  const readPreservedFile = async (input: { relativePath: string }): Promise<Buffer | null> => {
+    const target = path.resolve(externalDeliveryRoot, input.relativePath);
+    if (target !== externalDeliveryRoot && !target.startsWith(externalDeliveryRoot + path.sep)) return null;
+    try {
+      const handle = await open(target, constants.O_RDONLY | constants.O_NOFOLLOW);
+      try { return await handle.readFile(); } finally { await handle.close(); }
+    } catch { return null; }
+  };
   const configuration = new ConfigurationStore({ dataRoot }), projects = new ProjectStore({ dataRoot, projectsRoot }), cases = new CaseStore({ dataRoot, decisionsEnabled: options.caseDecisionsEnabled !== false, relationsEnabled: options.caseRelationsEnabled !== false });
   const serviceConnections = new ServiceConnectionManager({
     dataRoot,
@@ -838,7 +850,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
           await pair(project.id, task.id, true);
           context.signal.throwIfAborted();
           return { content: [{ type: 'text', text: result.text }], details: result.details };
-        }, semanticContext: semanticPort, externalWork: isRestrictedMemberPack ? undefined : createExternalAgentPort({ projectId: project.id, taskId: task.id, store: externalWorkStore, dispatch: externalDispatch, publicationBindingAvailable: async () => Boolean((await pair(project.id, task.id)).task.serviceConnections?.github), assertOwner: async (writable) => { if (closing) throw new RequestFault(409, 'host_closing'); await pair(project.id, task.id, writable); } }), caseSources: options.experienceLearningEnabled === false ? undefined : async (action, input, context) => {
+        }, semanticContext: semanticPort, externalWork: isRestrictedMemberPack ? undefined : createExternalAgentPort({ projectId: project.id, taskId: task.id, store: externalWorkStore, dispatch: externalDispatch, readPreservedFile, publicationBindingAvailable: async () => Boolean((await pair(project.id, task.id)).task.serviceConnections?.github), assertOwner: async (writable) => { if (closing) throw new RequestFault(409, 'host_closing'); await pair(project.id, task.id, writable); } }), caseSources: options.experienceLearningEnabled === false ? undefined : async (action, input, context) => {
           context.assertCurrent();
           const assertCurrent = () => { context.assertCurrent(); if (closing) throw new RequestFault(409, 'case_sources_run_unavailable'); };
           const authority = { projectId: project.id, taskId: task.id, signal: context.signal, assertCurrent };
@@ -2310,6 +2322,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
   // 复用 externalPublisher.reconcile，probe 由本轮读到的 Issue/评论数据构造。拉取不调模型、不触发续接通知
   // （onDeliveryPulled 故意不接线；E06 保全成功且 E08 接线后才通知）。
   const externalCloudReceiverConfig = options.externalCloudReceiverConfig ?? (async () => null);
+  // v0.5 E06/E07：云端可信交付的本地字节保全器（写入 dataRoot/external-delivery 之下，台账记 relativePath）。
+  const externalCloudPreserve = new ExternalCloudPreserve({ store: externalWorkStore, dataRoot });
   const externalCloudPull = new ExternalCloudPull({
     store: externalWorkStore,
     read: async (owner, request) => {
@@ -2325,6 +2339,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       return { connectionId: binding.connectionId, accountId: binding.accountId, repositories: [...(binding.repositories ?? [])] };
     },
     receiverConfig: externalCloudReceiverConfig,
+    // 快照 finish 成功后、同一次点击内做本地保全（状态分离）；onDeliveryPulled 仍故意不接线（E08 才通知）。
+    preserve: input => externalCloudPreserve.preserve(input),
     reconcilePublication: async ({ operationId, author, probe }) => {
       // 只读核定：临时 publisher 只携带本轮 probe，transport 永不 dispatch（reconcile 从不写出）。
       const publisher = new ExternalPublisher({
@@ -4118,10 +4134,20 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
               // v0.5 E05：零默认轮询；摘要携带每个 work 的云端拉取投影（供 E09 UI 显示"尚未拉取/上次成功时间/仅代表该次记录"）。
               const pulls = await externalWorkStore.listCloudPulls({ projectId, taskId });
               const pullByWork = new Map(pulls.map(pull => [pull.workId, pull]));
-              const works = summary.works.map(work => {
+              // v0.5 E06：摘要携带每个 work 的本地保全状态（preservation/late/文件数），与云端拉取投影分开显示；
+              // 只出保全状态与逻辑计数，绝不出 Host 私有 relativePath/dataRoot。
+              const works = [];
+              for (const work of summary.works) {
                 const pull = pullByWork.get(work.workId);
-                return { ...work, cloudPull: pull ? { lastSuccess: pull.lastSuccess ?? null, lastAttempt: pull.lastAttempt } : null };
-              });
+                const deliveries = await externalWorkStore.listDeliveries(work.workId);
+                const deliveryPreservation = deliveries.map(delivery => ({
+                  deliveryId: delivery.deliveryId, revision: delivery.revision, preservation: delivery.preservation, late: delivery.late,
+                  ...(delivery.preservationReason === undefined ? {} : { preservationReason: delivery.preservationReason }),
+                  files: (delivery.storage ?? []).map(entry => ({ logicalPath: entry.logicalPath, sha256: entry.sha256, bytes: entry.bytes })),
+                  links: delivery.links ?? [],
+                }));
+                works.push({ ...work, cloudPull: pull ? { lastSuccess: pull.lastSuccess ?? null, lastAttempt: pull.lastAttempt, preserve: pull.preserve ?? null } : null, deliveryPreservation });
+              }
               json(response, 200, { summary: { ...summary, works }, pause, pull: { mode: 'manual', polling: false } });
               return;
             }

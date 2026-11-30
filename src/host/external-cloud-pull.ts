@@ -19,7 +19,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { ExternalWorkError, externalId } from './external-work-types.ts';
 import type {
-  CloudPullAttempt, CloudPullFailureReason, CloudPullRecord, CloudPullSnapshot,
+  CloudPreserveReport, CloudPullAttempt, CloudPullFailureReason, CloudPullRecord, CloudPullSnapshot,
   CloudPullSnapshotDelivery, PublicationAttempt,
 } from './external-work-types.ts';
 import type { ExternalWorkStore } from './external-work-store.ts';
@@ -33,6 +33,7 @@ import type {
 import { CLOUD_WORK_STATE_REF } from './cloud-work-receiver/types.ts';
 import { parseOptraCallWorkV2Register } from './external-work-v2.ts';
 import type { PublicationProbe } from './external-publish.ts';
+import type { CloudPreserveFn, PreserveReport } from './external-cloud-preserve.ts';
 
 /** 每类读取的硬上限（spec §6.3：请求有界、可分页；不是持续循环）。 */
 export const MAX_COMMENT_PAGES = 5;
@@ -51,7 +52,7 @@ export type CloudPullResolveBinding = (projectId: string, taskId: string) => Pro
 
 export type CloudPullContext = { signal?: AbortSignal; hostContext?: { assertCurrent?(): void } };
 export type CloudPullOutcome =
-  | { status: 'succeeded'; snapshot: CloudPullSnapshot; record: CloudPullRecord }
+  | { status: 'succeeded'; snapshot: CloudPullSnapshot; record: CloudPullRecord; report?: { preserve?: PreserveReport } }
   | { status: 'failed'; reason: CloudPullFailureReason; record?: CloudPullRecord; requests: number }
   | { status: 'cancelled'; record?: CloudPullRecord; requests: number };
 
@@ -68,6 +69,11 @@ type Deps = {
   reconcilePublication?: (input: { operationId: string; author: string; probe: PublicationProbe }) => Promise<unknown>;
   /** 仅当交付 preservation==='preserved' && late!==true 时才可能被调用；E05 交付都是 pending，故从不触发。 */
   onDeliveryPulled?: (input: { workId: string; deliveryId: string }) => Promise<void>;
+  /**
+   * v0.5 E06：快照 finish 成功之后、同一次点击内（但状态分离）执行的本地字节保全。保全失败绝不影响
+   * 已保存的快照；仅对 proofStatus==='verified' 的快照保全。报告随 pull 响应一起返回（report.preserve）。
+   */
+  preserve?: CloudPreserveFn;
   now?: () => number;
   roundId?: () => string;
 };
@@ -113,6 +119,7 @@ export class ExternalCloudPull {
   readonly #receiverConfig: () => Promise<CloudWorkReceiverConfig | null>;
   readonly #reconcilePublication?: Deps['reconcilePublication'];
   readonly #onDeliveryPulled?: Deps['onDeliveryPulled'];
+  readonly #preserve?: Deps['preserve'];
   readonly #now: () => number;
   readonly #roundId: () => string;
   readonly #inflight = new Map<string, InflightEntry>();
@@ -127,14 +134,15 @@ export class ExternalCloudPull {
     this.#receiverConfig = deps.receiverConfig;
     this.#reconcilePublication = deps.reconcilePublication;
     this.#onDeliveryPulled = deps.onDeliveryPulled;
+    this.#preserve = deps.preserve;
     this.#now = deps.now ?? (() => Date.now());
     this.#roundId = deps.roundId ?? (() => randomUUID());
   }
 
   /** 只读视图：某 work 的上次成功投影与上次尝试（供 GET 路由）。 */
-  async view(workId: string): Promise<{ lastSuccess: CloudPullSnapshot | null; lastAttempt: CloudPullAttempt | null }> {
+  async view(workId: string): Promise<{ lastSuccess: CloudPullSnapshot | null; lastAttempt: CloudPullAttempt | null; preserve: CloudPreserveReport | null }> {
     const record = await this.#store.getCloudPull(externalId(workId));
-    return { lastSuccess: record?.lastSuccess ?? null, lastAttempt: record?.lastAttempt ?? null };
+    return { lastSuccess: record?.lastSuccess ?? null, lastAttempt: record?.lastAttempt ?? null, preserve: record?.preserve ?? null };
   }
 
   /** 是否存在进行中的（未取消的）拉取轮次；供路由在不启动新轮次时探测重叠。 */
@@ -320,6 +328,21 @@ export class ExternalCloudPull {
 
       const attempt: CloudPullAttempt = { roundId, status: 'succeeded', startedAt, finishedAt, requests: state.requests };
       const outcome = await finish(attempt, snapshot);
+
+      // v0.5 E06（spec §6.3/§7、AB11/AB12）：仅在快照 finish 成功之后、同一次点击内做本地字节保全，
+      // 但状态分离——保全失败绝不影响已保存的快照，快照成功也不代表保全成功。把本轮已读到的可信
+      // cloudState 一并交给保全（快照投影不含 CloudDeliveryRecord 的 claimId/requestHash/inputCommentId 等）。
+      if (outcome.status === 'succeeded' && this.#preserve) {
+        let preserveReport: PreserveReport;
+        try {
+          preserveReport = await this.#preserve({ workId, snapshot, comments, cloudState, read: this.#read, context, isCurrentRound });
+        } catch { preserveReport = { processed: [] }; }
+        outcome.report = { preserve: preserveReport };
+        // 保全报告是该快照的持久本地事实（"未保全/失败"在页面刷新后仍可见）；被接管/取消的轮次不写。
+        if (isCurrentRound() && !signal?.aborted) {
+          try { await this.#store.recordCloudPullPreserve({ workId, report: preserveReport }); } catch { /* 报告仍随响应返回；下一轮拉取会重算 */ }
+        }
+      }
 
       // 拉取本身不通知续接（item 12）：onDeliveryPulled 依赖保留，但仅当本地存在
       // preservation==='preserved' 且非 late 的交付时才触发。E05 只把云端交付投影进快照

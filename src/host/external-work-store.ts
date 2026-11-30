@@ -8,7 +8,7 @@ import {
   externalRevision, externalText, parseExternalAssetRef, parseExternalAssetRefs,
 } from './external-work-types.ts';
 import type {
-  Claim, ClaimStatus, CloudPullAttempt, CloudPullAttemptStatus, CloudPullEvent, CloudPullFailureReason,
+  Claim, ClaimStatus, CloudPreserveReport, CloudPreserveReportEntry, CloudPullAttempt, CloudPullAttemptStatus, CloudPullEvent, CloudPullFailureReason,
   CloudPullRecord, CloudPullSnapshot, ExternalDeliveryFacts, ExternalDeliveryRef, ExternalPublicationAction,
   ExternalPublicationStatus, ExternalRepositoryRef, ExternalResourcePolicy, ExternalReviewDecisionKind,
   ExternalWork, ExternalWorkStatus, InboxEvent, InternalChoice, PublicationAttempt,
@@ -247,9 +247,9 @@ function parseStorageEntries(value: unknown): ExternalDeliveryRef['storage'] {
   if (!Array.isArray(value) || value.length > 20) throw new Error();
   return value.map(item => {
     if (!externalRecord(item)) throw new Error();
-    externalKeys(item, ['logicalPath', 'relativePath', 'sha256', 'bytes']);
+    externalKeys(item, ['logicalPath', 'relativePath', 'sha256', 'bytes', 'mediaType']);
     if (!Number.isSafeInteger(item.bytes) || Number(item.bytes) < 0) throw new Error();
-    return { logicalPath: externalText(item.logicalPath, 300), relativePath: externalText(item.relativePath, 400), sha256: externalHash(item.sha256), bytes: Number(item.bytes) };
+    return { logicalPath: externalText(item.logicalPath, 300), relativePath: externalText(item.relativePath, 400), sha256: externalHash(item.sha256), bytes: Number(item.bytes), ...(item.mediaType === undefined ? {} : { mediaType: externalText(item.mediaType, 100) }) };
   });
 }
 function parseLinkEntries(value: unknown): ExternalDeliveryRef['links'] {
@@ -260,10 +260,30 @@ function parseLinkEntries(value: unknown): ExternalDeliveryRef['links'] {
     return { logicalPath: externalText(item.logicalPath, 300), url: externalText(item.url, 2000) };
   });
 }
+function parseDeliveryBody(value: unknown): ExternalDeliveryRef['body'] {
+  if (!externalRecord(value)) throw new Error();
+  externalKeys(value, ['commentId', 'text', 'sha256']);
+  // 正文可多行（含换行），但有界（≤64KiB UTF-8）且绝不含 NUL；hash 必须与正文重算一致。
+  const text = value.text;
+  if (typeof text !== 'string' || !text.length || text !== text.trim() || text.includes('\u0000') || Buffer.byteLength(text, 'utf8') > 64 * 1024) throw new Error();
+  const sha256 = externalHash(value.sha256);
+  if (!Number.isSafeInteger(value.commentId) || Number(value.commentId) < 1) throw new Error();
+  if (createHash('sha256').update(text, 'utf8').digest('hex') !== sha256) throw new Error();
+  return { commentId: Number(value.commentId), text, sha256 };
+}
+function parseDeliveryCloud(value: unknown): ExternalDeliveryRef['cloud'] {
+  if (!externalRecord(value)) throw new Error();
+  externalKeys(value, ['stateCommit', 'seq', 'acceptedAt', 'commentCreatedAt', 'inputCommentId']);
+  const stateCommit = externalText(value.stateCommit, 40);
+  if (!/^[a-f0-9]{40}$/i.test(stateCommit)) throw new Error();
+  if (!Number.isSafeInteger(value.seq) || Number(value.seq) < 0) throw new Error();
+  if (!Number.isSafeInteger(value.inputCommentId) || Number(value.inputCommentId) < 1) throw new Error();
+  return { stateCommit: stateCommit.toLowerCase(), seq: Number(value.seq), acceptedAt: externalDate(value.acceptedAt), commentCreatedAt: externalDate(value.commentCreatedAt), inputCommentId: Number(value.inputCommentId) };
+}
 function parseDelivery(input: unknown, corrupt = 'external_record_invalid'): ExternalDeliveryRef {
   try {
     if (!externalRecord(input)) throw new Error();
-    externalKeys(clean(input), ['deliveryId', 'workId', 'revision', 'claimId', 'idempotencyKey', 'manifestHash', 'preservation', 'storage', 'links', 'preservationReason', 'assetsUsed', 'facts', 'late', 'createdAt', 'pulledAt']);
+    externalKeys(clean(input), ['deliveryId', 'workId', 'revision', 'claimId', 'idempotencyKey', 'manifestHash', 'preservation', 'storage', 'links', 'preservationReason', 'assetsUsed', 'facts', 'late', 'createdAt', 'pulledAt', 'body', 'cloud']);
     const delivery: ExternalDeliveryRef = {
       deliveryId: externalId(input.deliveryId), workId: externalId(input.workId), revision: externalRevision(input.revision),
       claimId: externalId(input.claimId), idempotencyKey: externalText(input.idempotencyKey, 200),
@@ -279,6 +299,8 @@ function parseDelivery(input: unknown, corrupt = 'external_record_invalid'): Ext
     if (input.links !== undefined) delivery.links = parseLinkEntries(input.links);
     if (input.preservationReason !== undefined) delivery.preservationReason = externalText(input.preservationReason, 500);
     if (input.pulledAt !== undefined) delivery.pulledAt = externalDate(input.pulledAt);
+    if (input.body !== undefined) delivery.body = parseDeliveryBody(input.body);
+    if (input.cloud !== undefined) delivery.cloud = parseDeliveryCloud(input.cloud);
     // preserved 意味着本机已验字节；没有 storage 条目的 preserved 记录视为损坏。
     if (delivery.preservation === 'preserved' && !(delivery.storage?.length)) throw new Error();
     return delivery;
@@ -490,11 +512,32 @@ function parseCloudPullCounts(input: unknown): CloudPullSnapshot['counts'] {
 function parseCloudPullRecord(input: unknown, corrupt = 'external_record_invalid'): CloudPullRecord {
   try {
     if (!externalRecord(input)) throw new Error();
-    externalKeys(clean(input), ['workId', 'lastSuccess', 'lastAttempt']);
+    externalKeys(clean(input), ['workId', 'lastSuccess', 'lastAttempt', 'preserve']);
     const record: CloudPullRecord = { workId: externalId(input.workId), lastAttempt: parseCloudPullAttempt(input.lastAttempt, corrupt) };
     if (input.lastSuccess !== undefined) record.lastSuccess = parseCloudPullSnapshot(input.lastSuccess, corrupt);
+    if (input.preserve !== undefined) record.preserve = parseCloudPreserveReport(input.preserve, corrupt);
     return record;
   } catch (error) { if (error instanceof ExternalWorkError && error.code !== 'external_record_invalid') throw error; throw new ExternalWorkError(corrupt, corrupt === 'external_store_corrupt' ? 503 : 400); }
+}
+function parseCloudPreserveReport(input: unknown, corrupt = 'external_record_invalid'): CloudPreserveReport {
+  try {
+    if (!externalRecord(input) || !Array.isArray(input.processed) || input.processed.length > 1000) throw new Error();
+    externalKeys(input, ['processed', 'skipped']);
+    if (input.skipped !== undefined && input.skipped !== 'unproven' && input.skipped !== 'no-deliveries') throw new Error();
+    return {
+      processed: input.processed.map(item => {
+        if (!externalRecord(item)) throw new Error();
+        externalKeys(item, ['deliveryId', 'preservation', 'reason', 'files', 'bytes']);
+        if (!['preserved', 'failed', 'unknown', 'link-only'].includes(String(item.preservation))) throw new Error();
+        if (!Number.isSafeInteger(item.files) || Number(item.files) < 0 || !Number.isSafeInteger(item.bytes) || Number(item.bytes) < 0) throw new Error();
+        return {
+          deliveryId: externalText(item.deliveryId, 200), preservation: item.preservation as CloudPreserveReportEntry['preservation'],
+          ...(item.reason === undefined ? {} : { reason: externalText(item.reason, 200) }), files: Number(item.files), bytes: Number(item.bytes),
+        };
+      }),
+      ...(input.skipped === undefined ? {} : { skipped: input.skipped }),
+    };
+  } catch { throw new ExternalWorkError(corrupt, corrupt === 'external_store_corrupt' ? 503 : 400); }
 }
 function parseCloudPullEvent(input: unknown, corrupt = 'external_record_invalid'): CloudPullEvent {
   try {
@@ -574,8 +617,14 @@ function parseState(input: unknown): StoredExternalState {  const corrupt = (mes
       if (!work || publication.revision > work.revision) throw corrupt();
     }
     for (const delivery of state.deliveries) {
-      const work = works.get(delivery.workId), claim = claims.get(delivery.claimId);
-      if (!work || !claim || claim.workId !== delivery.workId || claim.revision !== delivery.revision) throw corrupt();
+      const work = works.get(delivery.workId);
+      if (!work) throw corrupt();
+      // v0.5 E06/E07（schema 2 加法）：云端保全交付（携带 cloud 坐标）引用的是云端可信 claimId，
+      // 云端是 claim 的唯一权威、本地绝不伪造 claim 记录，故豁免本地 claim 存在性核对；仍要求 work 存在
+      // 且 revision 不超前。旧交付（无 cloud）保持原有本地 claim 绑定不变式。
+      if (delivery.cloud !== undefined) { if (delivery.revision > work.revision) throw corrupt(); continue; }
+      const claim = claims.get(delivery.claimId);
+      if (!claim || claim.workId !== delivery.workId || claim.revision !== delivery.revision) throw corrupt();
     }
     for (const review of state.reviews) {
       const delivery = deliveries.get(review.deliveryId);
@@ -619,6 +668,17 @@ function parseState(input: unknown): StoredExternalState {  const corrupt = (mes
     return state;
   } catch (error) { if (error instanceof ExternalWorkError && error.code !== 'external_record_invalid') throw error; throw new ExternalWorkError('external_store_corrupt', 503); }
 }
+
+/** v0.5 E06/E07：云端可信交付的本地保全落账输入（recordDelivery 携带 cloud 时走此分支）。 */
+export type RecordCloudDeliveryInput = {
+  /** 云端 deliveryId：v2 的交付身份锚（执行者/ACK/delivery-read/续接共用），不是本地二次生成的 UUID。 */
+  deliveryId?: string;
+  workId: string; revision: number; claimId: string; idempotencyKey: string; manifestHash: string;
+  preservation: 'preserved' | 'failed' | 'unknown' | 'link-only';
+  storage?: ExternalDeliveryRef['storage']; links?: ExternalDeliveryRef['links']; preservationReason?: string;
+  assetsUsed?: ExternalDeliveryRef['assetsUsed']; facts?: ExternalDeliveryFacts; late?: boolean;
+  createdAt?: string; pulledAt?: string; body?: ExternalDeliveryRef['body']; cloud: ExternalDeliveryRef['cloud'];
+};
 
 /**
  * One private atomic ledger keeps external-work business records apart from
@@ -961,6 +1021,23 @@ export class ExternalWorkStore {
     });
   }
   /**
+   * v0.5 E07（spec §8/AB16）：云端已终止本 work 的后续资格（accepted/rejected/cancelled/expired，
+   * 或 delivered 后 claim 已结束，或云端 claim 非 active）时，把本地仍 active 的领取一律失效为 revoked
+   * （reason cloud_claim_ended）。只把 active→revoked，保留原 epoch/lease/主体事实，绝不删除历史领取，
+   * 也绝不触碰内部 Task 自身的本地资产权限（那只与外派 claim 独立）。返回被失效的领取数。
+   */
+  async revokeActiveClaimsForCloudEnd(workId: string, reason: string): Promise<number> {
+    const target = externalId(workId);
+    const why = externalText(reason, 500);
+    return this.#change(state => {
+      let revoked = 0;
+      for (const claim of state.claims) {
+        if (claim.workId === target && claim.status === 'active') { claim.status = 'revoked'; claim.reason = why; claim.updatedAt = this.#stamp(); revoked += 1; }
+      }
+      return revoked;
+    });
+  }
+  /**
    * 幂等键身份域（返工 S03）：键属于授权主体＋工作身份（work/claim principal）。跨 work 或
    * 跨主体的同键命中是明确冲突，绝不返回他人/他任务的收据、facts、storage 或 links；
    * 同主体同 work 的同内容重放回原收据、异文冲突。调用方须在原子变体内使用。
@@ -974,8 +1051,12 @@ export class ExternalWorkStore {
     if (hit.manifestHash !== request.manifestHash) throw new ExternalWorkError('external_delivery_conflict', 409);
     return { delivery: structuredClone(hit), idempotent: true };
   }
-  /** Deliveries bind to the current active claim; the idempotency key admits exactly one content. */
-  async recordDelivery(input: { workId: string; revision: number; claimId: string; idempotencyKey: string; manifestHash: string; assetsUsed?: ExternalDeliveryRef['assetsUsed']; facts?: ExternalDeliveryFacts; late?: boolean }): Promise<{ delivery: ExternalDeliveryRef; idempotent: boolean }> {    const request = { workId: externalId(input.workId), revision: externalRevision(input.revision), claimId: externalId(input.claimId), idempotencyKey: externalText(input.idempotencyKey, 200), manifestHash: externalHash(input.manifestHash) };
+  /** Deliveries bind to the current active claim; the idempotency key admits exactly one content.
+   * v0.5 E06/E07：当携带 `cloud`（云端可信来源坐标）时走云端保全落账分支——云端是 claim/lease/按时性的
+   * 唯一权威，本地按可信原提交事实保存固定字节，不要求本地 active claim、不以当前时刻改判，完整内容幂等。 */
+  async recordDelivery(input: { deliveryId?: string; workId: string; revision: number; claimId: string; idempotencyKey: string; manifestHash: string; assetsUsed?: ExternalDeliveryRef['assetsUsed']; facts?: ExternalDeliveryFacts; late?: boolean; preservation?: 'preserved' | 'failed' | 'unknown' | 'link-only'; storage?: ExternalDeliveryRef['storage']; links?: ExternalDeliveryRef['links']; preservationReason?: string; createdAt?: string; pulledAt?: string; body?: ExternalDeliveryRef['body']; cloud?: ExternalDeliveryRef['cloud'] }): Promise<{ delivery: ExternalDeliveryRef; idempotent: boolean }> {
+    if (input.cloud !== undefined) return this.#recordCloudDelivery(input as RecordCloudDeliveryInput);
+    const request = { workId: externalId(input.workId), revision: externalRevision(input.revision), claimId: externalId(input.claimId), idempotencyKey: externalText(input.idempotencyKey, 200), manifestHash: externalHash(input.manifestHash) };
     const assetsUsed = input.assetsUsed === undefined ? [] : parseExternalAssetRefs(input.assetsUsed);
     const facts: ExternalDeliveryFacts = input.facts === undefined ? { done: [], notDone: [], failed: [], unknown: [] } : parseFacts(input.facts);
     const late = input.late === true;
@@ -993,6 +1074,62 @@ export class ExternalWorkStore {
       if (Date.parse(claim.leaseDeadline) <= now) throw new ExternalWorkError('external_claim_expired', 409);
       this.#capacity(state);
       const delivery: ExternalDeliveryRef = { deliveryId: randomUUID(), ...request, preservation: 'pending', assetsUsed, facts, late, createdAt: this.#stamp() };
+      state.deliveries.push(delivery);
+      return { delivery: structuredClone(delivery), idempotent: false };
+    });
+  }
+
+  /**
+   * v0.5 E06/E07（spec §6.3/§8、AB11/AB13/AB16）：云端可信交付的本地保全落账。与 recordDelivery 的
+   * 当前领取路径严格分开——云端是 work/claim/epoch/lease/按时性的唯一权威，本地保存是"按可信原提交事实
+   * 取得固定字节"，绝不重新构造一个"现在提交"的 claim 调用，也绝不用当前时刻改判已按时接受的提交。
+   * 因此本路径不要求本地存在 active claim、不复核 grant 窗口/租约为"当前有效"（晚拉取只核当前读权与字节，
+   * 读权由拉取/读取层保证）；late 直接复制云端。完整内容幂等：同一 idempotencyKey（=云端 requestId）下
+   * workId/manifestHash/revision/claimId/late/facts/body.sha256 全同 → 返回原记录、不重写；任一不同 →
+   * external_delivery_conflict（409），错误对象绝不携带原记录任何字段（不泄漏别的工作收据）。
+   */
+  async #recordCloudDelivery(input: RecordCloudDeliveryInput): Promise<{ delivery: ExternalDeliveryRef; idempotent: boolean }> {
+    const request = { workId: externalId(input.workId), revision: externalRevision(input.revision), claimId: externalId(input.claimId), idempotencyKey: externalText(input.idempotencyKey, 200), manifestHash: externalHash(input.manifestHash) };
+    const preservation = input.preservation;
+    if (!['preserved', 'failed', 'unknown', 'link-only'].includes(preservation)) throw new ExternalWorkError('external_delivery_invalid', 400);
+    const storage = input.storage === undefined ? undefined : parseStorageEntries(input.storage);
+    const links = input.links === undefined ? undefined : parseLinkEntries(input.links);
+    const reason = input.preservationReason === undefined ? undefined : externalText(input.preservationReason, 500);
+    const assetsUsed = input.assetsUsed === undefined ? [] : parseExternalAssetRefs(input.assetsUsed);
+    const facts: ExternalDeliveryFacts = input.facts === undefined ? { done: [], notDone: [], failed: [], unknown: [] } : parseFacts(input.facts);
+    const late = input.late === true;
+    const body = input.body === undefined ? undefined : parseDeliveryBody(input.body);
+    const cloud = parseDeliveryCloud(input.cloud);
+    if (preservation === 'preserved' && !storage?.length) throw new ExternalWorkError('external_delivery_invalid', 400);
+    const createdAt = input.createdAt === undefined ? this.#stamp() : externalDate(input.createdAt);
+    const pulledAt = input.pulledAt === undefined ? this.#stamp() : externalDate(input.pulledAt);
+    const factsKey = JSON.stringify(facts);
+    return this.#change(state => {
+      const work = state.works.find(item => item.workId === request.workId);
+      if (!work || request.revision > work.revision) throw new ExternalWorkError('external_delivery_invalid', 400);
+      const hit = state.deliveries.find(item => item.idempotencyKey === request.idempotencyKey);
+      if (hit) {
+        // 完整内容幂等：全部实质字段一致才复用原记录；任一不同即冲突，且冲突错误不回带任何原字段。
+        const same = hit.workId === request.workId && hit.manifestHash === request.manifestHash
+          && hit.revision === request.revision && hit.claimId === request.claimId && hit.late === late
+          && JSON.stringify(hit.facts) === factsKey && (hit.body?.sha256 ?? null) === (body?.sha256 ?? null);
+        if (!same) throw new ExternalWorkError('external_delivery_conflict', 409);
+        return { delivery: structuredClone(hit), idempotent: true };
+      }
+      this.#capacity(state);
+      if (state.schema === 1) state.schema = 2;
+      // 云端 deliveryId 是身份锚：同一交付不能在另一 idempotencyKey 下再落一行（冲突，不泄漏原行）。
+      const deliveryId = input.deliveryId === undefined ? randomUUID() : externalId(input.deliveryId, 200);
+      if (input.deliveryId !== undefined && state.deliveries.some(item => item.deliveryId === deliveryId)) throw new ExternalWorkError('external_delivery_conflict', 409);
+      const delivery: ExternalDeliveryRef = {
+        deliveryId, workId: request.workId, revision: request.revision, claimId: request.claimId,
+        idempotencyKey: request.idempotencyKey, manifestHash: request.manifestHash,
+        preservation, assetsUsed, facts, late, createdAt, pulledAt, cloud,
+      };
+      if (storage !== undefined) delivery.storage = storage;
+      if (links !== undefined) delivery.links = links;
+      if (reason !== undefined) delivery.preservationReason = reason;
+      if (body !== undefined) delivery.body = body;
       state.deliveries.push(delivery);
       return { delivery: structuredClone(delivery), idempotent: false };
     });
@@ -1062,8 +1199,22 @@ export class ExternalWorkStore {
         return structuredClone(record);
       }
       record.lastAttempt = attempt;
-      if (snapshot) record.lastSuccess = snapshot; // 只有成功才替换旧成功投影
+      if (snapshot) { record.lastSuccess = snapshot; delete record.preserve; } // 只有成功才替换旧成功投影；新快照的保全报告随后单独落账
       if (state.schema === 1) state.schema = 2;
+      return structuredClone(record);
+    });
+  }
+  /**
+   * 落账最近一次成功快照之后的本地保全报告（preserved/failed/unknown/link-only 逐交付）。只在仍是活动轮次时写；
+   * 失败/取消的拉取不会走到这里（它们没有新快照）。页面刷新后仍能看到"未保全/失败"及原因（spec §6.4）。
+   */
+  async recordCloudPullPreserve(input: { workId: string; report: CloudPreserveReport }): Promise<CloudPullRecord> {
+    const workId = externalId(input.workId);
+    const report = parseCloudPreserveReport(input.report, 'external_record_invalid');
+    return this.#change(state => {
+      const record = state.cloudPulls.find(item => item.workId === workId);
+      if (!record || !record.lastSuccess) throw new ExternalWorkError('external_record_invalid', 409);
+      record.preserve = report;
       return structuredClone(record);
     });
   }

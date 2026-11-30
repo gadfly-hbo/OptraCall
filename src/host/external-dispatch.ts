@@ -9,6 +9,7 @@ import type {
 } from './external-work-types.ts';
 import type { ExternalStopRequestRecord, ExternalStopRequestStatus, ExecutorAttempt, ExternalWorkStore } from './external-work-store.ts';
 import type { ExternalPublisher, PublishAction, PublishResult } from './external-publish.ts';
+import { TERMINAL_CLOUD_WORK_PHASES } from './cloud-work-receiver/types.ts';
 
 /** Optional WorkBuddy trigger port (S5); the Host injects the ready adapter, dispatch adds the mode gate. */
 export type WorkBuddyTriggerPort = { trigger(input: { workId: string; revision: number }): Promise<{ attempt: ExecutorAttempt; dispatched: boolean }> };
@@ -468,6 +469,12 @@ export class ExternalDispatch {
     const workId = externalText(input.workId, 100);
     const work = await this.#store.getWork(workId);
     if (!work || work.projectId !== owner.projectId || work.taskId !== owner.taskId) throw new ExternalWorkError('external_work_not_found', 404);
+    // v0.5 E07（spec §8/AB16、R2-04/05）：云端已终止本 work 的后续资格（accepted/rejected/cancelled/expired）
+    // 时，拒绝任何新的出站发布——终止旧 claim/遗留资格，不因本期远端入口停用而留下可重新启用的授权漏洞。
+    // 判定只依据本地已拉取保存的可信云端快照 phase；尚未拉取（无快照）不臆断终止。
+    const cloudPull = await this.#store.getCloudPull(workId);
+    const cloudPhase = cloudPull?.lastSuccess?.phase;
+    if (cloudPhase !== undefined && (TERMINAL_CLOUD_WORK_PHASES as readonly string[]).includes(cloudPhase)) throw new ExternalWorkError('external_work_terminated', 409);
     return this.#publisher.publish({ workId: work.workId, revision: input.revision, action: input.action, body: input.body });
   }
 

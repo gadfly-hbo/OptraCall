@@ -154,6 +154,7 @@ function makePull(store: ExternalWorkStore, read: (owner: Owner, r: HostReadRequ
   receiverConfig?: () => Promise<CloudWorkReceiverConfig | null>;
   reconcilePublication?: (input: { operationId: string; author: string; probe: import('../src/host/external-publish.ts').PublicationProbe }) => Promise<unknown>;
   onDeliveryPulled?: (input: { workId: string; deliveryId: string }) => Promise<void>;
+  preserve?: import('../src/host/external-cloud-preserve.ts').CloudPreserveFn;
   now?: () => number; roundId?: () => string;
 } = {}): ExternalCloudPull {
   let calls = 0;
@@ -169,10 +170,32 @@ function makePull(store: ExternalWorkStore, read: (owner: Owner, r: HostReadRequ
     receiverConfig: options.receiverConfig ?? nullConfig,
     ...(options.reconcilePublication ? { reconcilePublication: options.reconcilePublication } : {}),
     ...(options.onDeliveryPulled ? { onDeliveryPulled: options.onDeliveryPulled } : {}),
+    ...(options.preserve ? { preserve: options.preserve } : {}),
     now: options.now ?? (() => T0),
     ...(options.roundId ? { roundId: options.roundId } : {}),
   });
 }
+
+test('E06: the preservation report is persisted on the cloud pull record so a later GET still shows failed/unpreserved deliveries', async t => {
+  const { store } = await fixture(t);
+  const workId = 'w-preserve-report';
+  const reg = makeRegister(workId);
+  const s = stateFor(reg, state => {
+    state.seq = 1; state.phase = 'delivered';
+    state.deliveries.push({ deliveryId: 'dl-x', revision: 1, claimId: 'cl-x', epoch: 1, principal: PUBLISHER_ID, requestId: 'rq-x', requestHash: '9'.repeat(64), commentTextSha256: '1'.repeat(64), acceptedAt: iso(T0), commentCreatedAt: iso(T0), inputCommentId: 300, files: [] });
+  });
+  await seed(store, workId, s.body);
+  const pull = makePull(store, fakeRead({ body: s.body, stateJson: s.stateJson }), {
+    preserve: async () => ({ processed: [{ deliveryId: 'dl-x', preservation: 'failed', reason: 'missing_pieces', files: 0, bytes: 0 }] }),
+  });
+  const out = await pull.pull('project-1', 'task-1', workId);
+  assert.equal(out.status, 'succeeded');
+  assert.equal(out.report?.preserve?.processed[0]?.preservation, 'failed');
+  const persisted = await store.getCloudPull(workId);
+  assert.equal(persisted?.preserve?.processed[0]?.deliveryId, 'dl-x', 'the failed preservation is a durable local fact, not only an HTTP response');
+  assert.equal(persisted?.preserve?.processed[0]?.reason, 'missing_pieces');
+  assert.equal((await store.listDeliveries(workId)).length, 0, 'a failed preservation still never fakes a ledger delivery');
+});
 
 // —— item 5：前置核对，任一不符即拒绝且零读取 ——
 

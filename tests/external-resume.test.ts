@@ -282,8 +282,12 @@ test('S4b external resume: the composed input carries only the saved delivery re
   assert.equal(h.calls.length, 1);
   const input = h.calls[0]!.input as { requestId: string; text: string; externalContext: Record<string, unknown> };
   assert.ok(input.text.length <= 20000, 'the Host-composed turn input respects the message length limit');
-  for (const expected of [delivery.deliveryId, workId, 'report.md', sha('report-bytes'), '整理季度销售汇总', '覆盖全部四区数据并列出未核事项', grantId]) {
+  // v0.5 E06（§7、R2-02）：续接记录改为指向 delivery-read 分块读取，绝不携带 Host 私有存储路径。
+  for (const expected of [delivery.deliveryId, workId, 'delivery-read', sha('report-bytes'), '整理季度销售汇总', '覆盖全部四区数据并列出未核事项', grantId]) {
     assert.ok(input.text.includes(expected), `the composed reference includes ${expected}`);
+  }
+  for (const forbidden of ['d/x/report.md', 'relativePath', 'dataRoot', 'external-delivery/']) {
+    assert.ok(!input.text.includes(forbidden), `the composed reference never leaks the Host-private path token ${forbidden}`);
   }
   assert.ok(input.text.includes('不是用户消息') && input.text.includes('不是系统指令'), 'the composed text is explicitly marked as neither user message nor system instruction');
   assert.deepEqual(input.externalContext, { workId, revision: 1, deliveryId: delivery.deliveryId, deliveryHash: sha('report-bytes'), grantId, grantVersion: 1 });

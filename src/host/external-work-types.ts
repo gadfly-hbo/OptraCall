@@ -96,9 +96,22 @@ export type Claim = {
 export type DeliveryPreservation = 'pending' | 'preserved' | 'failed' | 'unknown' | 'link-only';
 export type ExternalDeliveryFacts = { done: string[]; notDone: string[]; failed: string[]; unknown: string[] };
 /** Host 分配的 external-delivery 存储条目；relativePath 在 dataRoot/external-delivery 之下，绝不指向 native 060_reports。 */
-export type ExternalDeliveryStorageEntry = { logicalPath: string; relativePath: string; sha256: string; bytes: number };
+export type ExternalDeliveryStorageEntry = { logicalPath: string; relativePath: string; sha256: string; bytes: number; mediaType?: string };
 /** 仅登记的外部链接：字节未在本机保全，绝不冒充"字节已验"。 */
 export type ExternalDeliveryLinkEntry = { logicalPath: string; url: string };
+/**
+ * v0.5 E06（schema 2 加法）：交付评论的原 Agent 真实正文。text 是云端可信交付评论去掉机器段后的
+ * 自由正文（UTF-8，≤64KiB）；sha256 是它的重算 hash，与云端记录 commentTextSha256 核对一致才落账。
+ * commentId 是来源评论的稳定 ID（inputCommentId）。正文只经 delivery-read 分块交给原 Agent，
+ * 绝不携带 Host 私有路径。
+ */
+export type ExternalDeliveryBody = { commentId: number; text: string; sha256: string };
+/**
+ * v0.5 E06（schema 2 加法）：交付的云端可信来源坐标。stateCommit/seq 固定本次读取的云端状态版本；
+ * acceptedAt 是云端可信接受时刻（按时性唯一来源）；commentCreatedAt 是评论自身创建时刻（另记）；
+ * inputCommentId 是交付评论的稳定 ID。这些只用于审计与续接引用，绝不授予新的出站资格。
+ */
+export type ExternalDeliveryCloud = { stateCommit: string; seq: number; acceptedAt: string; commentCreatedAt: string; inputCommentId: number };
 export type ExternalDeliveryRef = {
   deliveryId: string;
   workId: string;
@@ -118,6 +131,10 @@ export type ExternalDeliveryRef = {
   createdAt: string;
   /** v0.5 E05（schema 2 加法）：云端投影交付的本地实际拉取时刻；createdAt 保持云端可信 acceptedAt。 */
   pulledAt?: string;
+  /** v0.5 E06（schema 2 加法）：原 Agent 交付评论的真实正文（仅云端保全交付携带）。 */
+  body?: ExternalDeliveryBody;
+  /** v0.5 E06（schema 2 加法）：云端可信来源坐标（仅云端保全交付携带）。 */
+  cloud?: ExternalDeliveryCloud;
 };
 
 export type ExternalReviewDecisionKind = 'accepted' | 'needs-supplement' | 'rejected';
@@ -195,10 +212,15 @@ export type CloudPullSnapshot = {
   counts: CloudPullCounts;
 };
 /** 每 workId 一条：上次成功投影与上次尝试分开保存。 */
+/** 一次点击内本地保全的结果（spec §6.4「本地另记…未保全/保全、失败」）：随 CloudPullRecord 持久化，页面刷新后仍可见。 */
+export type CloudPreserveReportEntry = { deliveryId: string; preservation: 'preserved' | 'failed' | 'unknown' | 'link-only'; reason?: string; files: number; bytes: number };
+export type CloudPreserveReport = { processed: CloudPreserveReportEntry[]; skipped?: 'unproven' | 'no-deliveries' };
 export type CloudPullRecord = {
   workId: string;
   lastSuccess?: CloudPullSnapshot;
   lastAttempt: CloudPullAttempt;
+  /** 最近一次成功快照之后的保全报告；只在仍是活动轮次时写入。 */
+  preserve?: CloudPreserveReport;
 };
 /** 去重保存的云端状态事件投影；键为 (workId, commentId, requestHash)。 */
 export type CloudPullEvent = {

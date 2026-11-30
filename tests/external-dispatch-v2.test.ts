@@ -15,12 +15,14 @@ import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { ExternalDispatch } from '../src/host/external-dispatch.ts';
+import { ExternalPublisher } from '../src/host/external-publish.ts';
+import type { GithubDispatchRequest, GithubDispatchResult } from '../src/host/external-publish.ts';
 import { ExternalWorkStore } from '../src/host/external-work-store.ts';
 import { ExternalWorkError, externalAssetRefText } from '../src/host/external-work-types.ts';
 import type { ExternalGrantInput } from '../src/host/external-dispatch.ts';
-import type { ExternalAssetRef, ExternalDisclosure } from '../src/host/external-work-types.ts';
+import type { CloudPullAttempt, CloudPullSnapshot, ExternalAssetRef, ExternalDisclosure } from '../src/host/external-work-types.ts';
 
 const sha256 = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
 const T0 = Date.parse('2026-12-01T08:00:00.000Z');
@@ -249,3 +251,111 @@ test('v2 cancel keeps zero outbound and preserves the ledger facts; confirmation
   assert.deepEqual(await store.listClaims(work.workId), []);
   assert.deepEqual(await store.listDeliveries(work.workId), []);
 });
+
+// —— v0.5 E07（spec §8/AB13/AB16、R2-04/05）：终止旧资格、完整内容幂等、额度不被抹除 ——
+
+/** A dispatch backed by a synthetic succeeded publisher (the shared fixture dispatch has no publisher). */
+function makePublisherDispatch(store: ExternalWorkStore): ExternalDispatch {
+  const transport = {
+    dispatch: async (request: GithubDispatchRequest): Promise<GithubDispatchResult> =>
+      ({ outcome: 'succeeded', repositoryId: request.repositoryId, ...(request.action === 'issue-create' ? { issueNumber: 500 } : {}) }),
+  };
+  return new ExternalDispatch({
+    store, publisher: new ExternalPublisher({ store, transport, now }),
+    profiles: () => ({ externalDispatchAllowed: true }), qualifyAssets: () => new Set<string>(), now,
+  });
+}
+function pullAttempt(): CloudPullAttempt {
+  return { roundId: 'round-1', status: 'succeeded', startedAt: iso(clock), finishedAt: iso(clock), requests: 1 };
+}
+function pullSnapshot(workId: string, phase: string): CloudPullSnapshot {
+  return {
+    workId, roundId: 'round-1', startedAt: iso(clock), finishedAt: iso(clock), pulledAt: iso(clock),
+    cloudStateCommit: 'a'.repeat(40), cloudSeq: 1, cloudAcceptedAt: iso(clock),
+    phase, revision: 1, claim: null, proofStatus: 'verified', deliveries: [],
+    counts: { requests: 1, comments: 0, events: 0, saved: 0, duplicates: 0 },
+  };
+}
+
+test('E07 §11: dispatch.publish refuses a cloud-terminated work with external_work_terminated', async t => {
+  const { store, dispatch } = await fixture(t, { cloudReceiverReady: READY });
+  const { work } = await dispatch.authorize('project-1', 'task-1', v2Input());
+  const pubDispatch = makePublisherDispatch(store);
+  for (const phase of ['accepted', 'rejected', 'cancelled', 'expired']) {
+    await store.recordCloudPull({ workId: work.workId, attempt: pullAttempt(), snapshot: pullSnapshot(work.workId, phase) });
+    await assert.rejects(
+      pubDispatch.publish('project-1', 'task-1', { workId: work.workId, revision: 1, action: 'issue-create', body: '终止后的新出站' }),
+      expectCode('external_work_terminated'),
+      `a cloud ${phase} phase terminates further outbound`,
+    );
+  }
+});
+
+test('E07 §11: a non-terminal cloud phase (delivered) never trips the termination gate', async t => {
+  const { store, dispatch } = await fixture(t, { cloudReceiverReady: READY });
+  const { work } = await dispatch.authorize('project-1', 'task-1', v2Input());
+  const pubDispatch = makePublisherDispatch(store);
+  await store.recordCloudPull({ workId: work.workId, attempt: pullAttempt(), snapshot: pullSnapshot(work.workId, 'delivered') });
+  let code: string | undefined;
+  try { await pubDispatch.publish('project-1', 'task-1', { workId: work.workId, revision: 1, action: 'issue-create', body: '补充/核验出站' }); }
+  catch (error) { code = error instanceof ExternalWorkError ? error.code : 'unexpected'; }
+  assert.notEqual(code, 'external_work_terminated', 'delivered is not terminal: the termination gate must not fire');
+});
+
+test('E07 §11: no cloud snapshot yet never fabricates a termination', async t => {
+  const { store, dispatch } = await fixture(t, { cloudReceiverReady: READY });
+  const { work } = await dispatch.authorize('project-1', 'task-1', v2Input());
+  const pubDispatch = makePublisherDispatch(store);
+  let code: string | undefined;
+  try { await pubDispatch.publish('project-1', 'task-1', { workId: work.workId, revision: 1, action: 'issue-create', body: '首次出站' }); }
+  catch (error) { code = error instanceof ExternalWorkError ? error.code : 'unexpected'; }
+  assert.notEqual(code, 'external_work_terminated', 'without a pulled snapshot the work is not assumed terminated');
+});
+
+test('E07 §11: a cancelled work with an UNKNOWN publication is never deleted and keeps occupying the quota window', async t => {
+  const { store, dispatch } = await fixture(t, { cloudReceiverReady: READY });
+  const { work } = await dispatch.authorize('project-1', 'task-1', v2Input());
+  const attempt = await store.recordPublication({ workId: work.workId, revision: 1, action: 'issue-create', bodyHash: sha256('outbound') });
+  await store.transitionPublication(attempt.operationId, 'submitted');
+  await store.transitionPublication(attempt.operationId, 'unknown', { expectedStatus: 'submitted' });
+  await dispatch.cancelWork(work.workId, '用户取消', { projectId: 'project-1', taskId: 'task-1' });
+  const pubs = await store.listPublications(work.workId);
+  assert.equal(pubs.some(p => p.status === 'unknown'), true, 'the UNKNOWN outbound fact survives cancellation — never deleted');
+  // the unverified outbound keeps blocking re-dispatch (it still occupies the slot; quota is not silently freed)
+  await assert.rejects(dispatch.authorize('project-1', 'task-1', v2Input()), expectCode('external_work_pending_verification'));
+});
+
+test('E07 §11: a cancelled work with executed history still counts toward resourcePolicy.maxWorks', async t => {
+  const { store, dispatch } = await fixture(t, { cloudReceiverReady: READY });
+  const { work } = await dispatch.authorize('project-1', 'task-1', v2Input()); // default maxWorks = 1
+  const attempt = await store.recordPublication({ workId: work.workId, revision: 1, action: 'issue-create', bodyHash: sha256('outbound') });
+  await store.transitionPublication(attempt.operationId, 'submitted');
+  await store.transitionPublication(attempt.operationId, 'succeeded', { resultRef: { repositoryId: REPOSITORY, issueId: '500' } });
+  await dispatch.cancelWork(work.workId, '用户取消', { projectId: 'project-1', taskId: 'task-1' });
+  // the executed (succeeded) outbound is retained and occupies the window → a second authorize is rate-limited
+  await assert.rejects(dispatch.authorize('project-1', 'task-1', v2Input()), expectCode('external_policy_rate_limited'));
+});
+
+test('E07 §8: recordDelivery full-content idempotency reuses the original; a content change conflicts with no leak', async t => {
+  const { store, dispatch } = await fixture(t, { cloudReceiverReady: READY });
+  const { work } = await dispatch.authorize('project-1', 'task-1', v2Input());
+  const cloud = { stateCommit: 'a'.repeat(40), seq: 1, acceptedAt: iso(clock), commentCreatedAt: iso(clock), inputCommentId: 200 };
+  const body = { commentId: 200, text: '原 Agent 正文', sha256: sha256('原 Agent 正文') };
+  const base = { workId: work.workId, revision: 1, claimId: 'cloud-claim', idempotencyKey: 'rq-1', manifestHash: 'f'.repeat(64), preservation: 'link-only' as const, links: [{ logicalPath: 'l', url: 'https://example.invalid/x' }], body, cloud, createdAt: iso(clock) };
+  const first = await store.recordDelivery(base);
+  assert.equal(first.idempotent, false);
+  const again = await store.recordDelivery(base);
+  assert.equal(again.idempotent, true, 'identical full content reuses the original receipt');
+  assert.equal(again.delivery.deliveryId, first.delivery.deliveryId);
+  assert.equal((await store.listDeliveries(work.workId)).length, 1, 'a repeat never writes a second row');
+  const changedBody = { commentId: 200, text: '被替换正文', sha256: sha256('被替换正文') };
+  let caught: unknown;
+  try { await store.recordDelivery({ ...base, body: changedBody }); } catch (error) { caught = error; }
+  assert.ok(caught instanceof ExternalWorkError, 'a same-key different-content replay is refused');
+  assert.equal((caught as ExternalWorkError).code, 'external_delivery_conflict');
+  assert.equal((caught as ExternalWorkError).status, 409);
+  const leaked = JSON.stringify({ ...(caught as Error), message: (caught as Error).message });
+  assert.ok(!leaked.includes(first.delivery.deliveryId), 'the conflict error leaks no original deliveryId');
+  assert.ok(!leaked.includes('f'.repeat(64)), 'the conflict error leaks no original manifestHash');
+});
+

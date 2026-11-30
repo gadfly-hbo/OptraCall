@@ -41,6 +41,12 @@ export type ExternalAgentPortOptions = {
   publicationBindingAvailable: () => Promise<boolean>;
   /** Fresh owner re-admission: writable=true for ledger writes, false for reads. */
   assertOwner: (writable: boolean) => Promise<void>;
+  /**
+   * v0.5 E06（spec §7、AB12、R2-02）：Host-only 保全文件读取接缝。入参是台账内部的 relativePath
+   * （dataRoot/external-delivery 之下），返回精确字节；由 Host 闭合 dataRoot 并做路径穿越防护。
+   * port 只把 logicalPath 与内容块交给 Agent，relativePath/dataRoot 绝不跨越 port。缺省时文件块不可读。
+   */
+  readPreservedFile?: (input: { relativePath: string }) => Promise<Buffer | null>;
   isClosing?: () => boolean;
   now?: () => number;
 };
@@ -211,22 +217,64 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
     if (!delivery || !work || work.projectId !== projectId || work.taskId !== taskId) throw new ExternalWorkError('external_delivery_not_found', 404);
     const claim = await store.getClaim(delivery.claimId);
     const reviews = (await store.listReviews(delivery.workId)).filter(item => item.deliveryId === delivery.deliveryId);
-    const payload = {
+    // 元数据：本机保全条目只出逻辑路径与 hash/字节数/mediaType；Host 内部存储路径（relativePath/dataRoot）
+    // 绝不跨越 port（spec §7/§8、AB12、R2-02）。云端来源坐标 cloud 只含 GitHub 事实，不含本机路径。
+    const meta = {
       deliveryId: delivery.deliveryId, workId: delivery.workId, revision: delivery.revision,
       claimId: delivery.claimId, claimStatus: claim?.status ?? null,
       manifestHash: delivery.manifestHash, preservation: delivery.preservation,
       ...(delivery.preservationReason === undefined ? {} : { preservationReason: delivery.preservationReason }),
-      // 本机保全条目只出逻辑路径与 hash/字节数；Host 内部存储路径不跨越 port（spec §8）。
-      storage: (delivery.storage ?? []).map(({ logicalPath, sha256, bytes }) => ({ logicalPath, sha256, bytes })),
+      storage: (delivery.storage ?? []).map(({ logicalPath, sha256, bytes, mediaType }) => ({ logicalPath, sha256, bytes, ...(mediaType === undefined ? {} : { mediaType }) })),
       links: delivery.links ?? [],
       assetsUsed: delivery.assetsUsed,
       facts: delivery.facts,
       late: delivery.late,
       createdAt: delivery.createdAt,
+      ...(delivery.cloud === undefined ? {} : { cloud: { stateCommit: delivery.cloud.stateCommit, seq: delivery.cloud.seq, acceptedAt: delivery.cloud.acceptedAt, commentCreatedAt: delivery.cloud.commentCreatedAt, inputCommentId: delivery.cloud.inputCommentId } }),
       reviews: reviews.map(item => ({ reviewId: item.reviewId, decision: item.decision, reason: item.reason, createdAt: item.createdAt })),
     };
     const fallback = { deliveryId: delivery.deliveryId, workId: delivery.workId, revision: delivery.revision, manifestHash: delivery.manifestHash, preservation: delivery.preservation, truncated: true };
-    return { content: [{ type: 'text', text: boundedText(payload, fallback) }], details: { type: 'optracall.external-delivery-read', deliveryId: delivery.deliveryId, preservation: delivery.preservation } };
+    const details = { type: 'optracall.external-delivery-read', deliveryId: delivery.deliveryId, preservation: delivery.preservation };
+
+    // v0.5 E06：保全文件字节分块读取（传 logicalPath [+fileOffset]）。text/* 或无 mediaType 按 utf-8 文本块；
+    // 二进制只回 { binary:true, bytes, sha256 }，绝不把内容当文本交给 Agent。块大小沿用 TEMPLATE_CHUNK_CHARS。
+    if (input.logicalPath !== undefined) {
+      const logicalPath = requiredText(input.logicalPath, 300);
+      const entry = (delivery.storage ?? []).find(item => item.logicalPath === logicalPath);
+      if (!entry) throw inputInvalid();
+      const fileOffset = input.fileOffset === undefined ? 0 : Number(input.fileOffset);
+      if (!Number.isSafeInteger(fileOffset) || fileOffset < 0) throw inputInvalid();
+      const bytes = options.readPreservedFile ? await options.readPreservedFile({ relativePath: entry.relativePath }) : null;
+      if (bytes === null) {
+        const payload = { ...meta, file: { logicalPath, sha256: entry.sha256, bytes: entry.bytes, available: false } };
+        return { content: [{ type: 'text', text: boundedText(payload, fallback) }], details: { ...details, logicalPath, available: false } };
+      }
+      const isText = entry.mediaType === undefined || entry.mediaType.startsWith('text/');
+      if (!isText) {
+        const payload = { ...meta, file: { logicalPath, sha256: entry.sha256, bytes: entry.bytes, binary: true } };
+        return { content: [{ type: 'text', text: boundedText(payload, fallback) }], details: { ...details, logicalPath, binary: true } };
+      }
+      const text = bytes.toString('utf8');
+      const textChars = text.length;
+      const chunk = text.slice(fileOffset, fileOffset + TEMPLATE_CHUNK_CHARS);
+      const nextFileOffset = fileOffset + chunk.length < textChars ? fileOffset + chunk.length : null;
+      const payload = { ...meta, file: { logicalPath, sha256: entry.sha256, bytes: entry.bytes, textChars, text: chunk, fileOffset, nextFileOffset } };
+      return { content: [{ type: 'text', text: boundedText(payload, fallback) }], details: { ...details, logicalPath, offset: fileOffset, ...(nextFileOffset === null ? {} : { nextFileOffset }) } };
+    }
+
+    // v0.5 E06：原 Agent 真实正文分块读取（不传 logicalPath）。bodyOffset 指定起点，块大小沿用
+    // TEMPLATE_CHUNK_CHARS；body.sha256 供 Agent 重组后核对精确字节。无 body 的旧交付返回 body:null。
+    const bodyOffset = input.bodyOffset === undefined ? 0 : Number(input.bodyOffset);
+    if (!Number.isSafeInteger(bodyOffset) || bodyOffset < 0) throw inputInvalid();
+    let body: Record<string, unknown> | null = null;
+    if (delivery.body) {
+      const textChars = delivery.body.text.length;
+      const chunk = delivery.body.text.slice(bodyOffset, bodyOffset + TEMPLATE_CHUNK_CHARS);
+      const nextBodyOffset = bodyOffset + chunk.length < textChars ? bodyOffset + chunk.length : null;
+      body = { commentId: delivery.body.commentId, sha256: delivery.body.sha256, textChars, text: chunk, bodyOffset, nextBodyOffset };
+    }
+    const payload = { ...meta, body };
+    return { content: [{ type: 'text', text: boundedText(payload, fallback) }], details: { ...details, ...(body === null ? {} : { bodyOffset, ...(body.nextBodyOffset === null ? {} : { nextBodyOffset: body.nextBodyOffset }) }) } };
   }
 
   async function reviewDelivery(input: Record<string, unknown>, context: ExternalAgentToolContext): Promise<ExternalAgentToolResult> {
