@@ -185,3 +185,7 @@ UI 非作者进一步核对原 DOM 后补充：桌面/1024 的原共同 chrome �
 固定 d53f71b 的 npm run check 在原 check:agent-sessions 门禁退出1，尚未进入 tests/build：新回归文件不在已有公共 domain 注册属主中。未放宽 checker／CI 或增加白名单；将 e53 关闭生命周期回归的完整 fixture 与两个 test 块原样迁入既有 tests/agent-sessions.test.ts（独立 lexical scope），只合并 import，原断言和屏障原字节保持。边界门禁通过；原四文件共69项仍65 PASS／4原平台SKIP／0FAIL，类型检查通过。原 d53 失败输出另存，不冒称该完整检查通过。
 
 UI 复读冻结 CSS 进一步指出协作／交付／资产 aside 原320px，而确认版统一310px；同一 grid gap 原17px，生产三个 Task 工作区为20／18px。已将本功能共同三页栏宽统一310px，并将相同聊天／报告／外协工作区 gap统一17px，保留原宽度断点和其它页面布局。新固定构建必须重新核全部受影响页真实截图与 DOM，不能引用旧 c419 的栏宽为通过。
+
+### 310px 冻结栏宽的旧断言同步
+
+bde 全量及非作者相同四文件87项各自报告 E09 CSS 失败：原 tests/external-work-panel-v2-ui.test.ts:529 仍断言320px，与已按冻结Demo修正的310px矛盾。该FAIL保留。只将这一原断言及其说明更新为确认版310px，双栏／折叠断点等原断言不改，不放宽为任意宽度或删除检查；三文件67项全部通过、无跳过。产品源码、配置、依赖和UI构建输入未因这项测试修正变化。bde原整轮继续收集其余结果，不称其已通过，最终实际PR head仍跑完整Check。

@@ -1,6 +1,6 @@
 {
   "custodian": "PM Agent /root",
-  "scope": "Explicit synthetic check stdout/status, causal probes and official package integrity only; no native/Provider capture, credentials or runtime roots. Historical failures and fixture mistakes retained. Current d53 full check RUNNING and not part of this copy.",
+  "scope": "Explicit synthetic stdout/status, causal probes and official package integrity only; no native/Provider capture, credentials or runtime roots. Historical failures and fixture mistakes retained. d53 full check first-boundary FAIL and original outputs ARE copied; current bde full check RUNNING and not included yet.",
   "files": [
     {
       "path": "original-3459/full-check.log",

@@ -526,7 +526,7 @@ test('E09 host routes: summary exposes the additive per-work fields and settings
 
 test('E09 css: external-work-grid stays two-column at 1024 and only collapses below 1024', async () => {
   const css = await readFile(path.join(process.cwd(), 'src/host/ui/external-dispatch.css'), 'utf8');
-  assert.match(css, /\.external-work-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s+320px/, 'desktop keeps the main column + 320px rail');
+  assert.match(css, /\.external-work-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s+310px/, 'desktop keeps the frozen main column + 310px rail');
   const mediaBlocks = [...css.matchAll(/@media\s*\(max-width:\s*(\d+)px\)\s*\{([\s\S]*?)\n\}/g)];
   for (const [, width, block] of mediaBlocks) {
     if (block.includes('.external-work-grid')) {
