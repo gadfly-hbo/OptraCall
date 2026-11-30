@@ -1,0 +1,326 @@
+✖ E09 work top: published receipt + manual pull entry + 尚未拉取 + zero auto-pull on mount (78.958083ms)
+✖ E09 work top: last success shows the local time and 仅代表该次记录，非实时; no bare 实时 claim (14.615375ms)
+✖ E09 work top: syncing disables the pull button, offers cancel, and the POST goes to the exact pull route once (8.87225ms)
+✖ E09 work top: a failed attempt maps the reason enum to Chinese, keeps the old snapshot and time, and 重试 pulls once (3.8645ms)
+✖ E09 work top: a cancelled attempt is honest and distinct from failure (4.516625ms)
+✖ E09 work top: a legacy work is labeled 旧版工作，待核对/迁移安排 and offers no pull button (3.792583ms)
+✖ E09 cloud snapshot: claimed reads 已领取，待开工 — never 执行中 — with principal, revision, lease and commit/seq/acceptedAt (3.522959ms)
+✖ E09 cloud snapshot: running phase flips the main state to 执行中 (2.730708ms)
+✖ E09 cloud snapshot: unproven proof is displayed as 证明不可得，待核 and never as ready (3.999083ms)
+✖ E09 cloud snapshot: invalid proof keeps its reason (3.87175ms)
+✖ E09 local partition: preservation wording, pulledAt vs cloud acceptedAt, late mark and review conclusion (2.884416ms)
+✖ E09 local partition: the body preview is bounded to the first 200 chars and rendered as plain text (3.050333ms)
+✖ E09 local partition: 用原 Agent 核验此交付 posts resume-resume once and shows pending reasons without auto-retry (9.701208ms)
+✖ E09 issue preview: the frozen publicationTemplate renders read-only with the v2 register fields and no HTML injection (3.566334ms)
+✖ E09 issue preview: without a pending template the panel stays honest instead of fabricating a body (4.352333ms)
+✔ E09 work-mode card: unauthorized keeps the internal primary and GitHub secondary buttons (2.88175ms)
+✖ E09 work-mode card: authorized v2 work shows the real cloud state and the last pull time / 尚未拉取 (2.816875ms)
+✖ E09 work-mode card: authorized but never pulled says 尚未拉取 (3.753ms)
+✖ E09 host routes: summary exposes the additive per-work fields and settings exposes cloudReceiver/localMcp (984.490875ms)
+✖ E09 css: external-work-grid stays two-column at 1024 and only collapses below 1024 (0.719334ms)
+✔ E09 css: 390 safety (container scrolling, min-width 0) and visible focus for the new controls (1.035083ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 2
+ℹ fail 19
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1267.20175
+
+✖ failing tests:
+
+test at tests/external-work-panel-v2-ui.test.ts:139:1
+✖ E09 work top: published receipt + manual pull entry + 尚未拉取 + zero auto-pull on mount (78.958083ms)
+  AssertionError [ERR_ASSERTION]: the frozen published receipt line
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:147:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录待领取GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单已确认发布。等待指定执行者按可信身份领取；GitHub 留言不授予身份或资产权限。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接',
+    expected: /已发布回执：Issue #42 · 修订 r1/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:156:1
+✖ E09 work top: last success shows the local time and 仅代表该次记录，非实时; no bare 实时 claim (14.615375ms)
+  AssertionError [ERR_ASSERTION]: exact frozen last-success line
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:162:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:170:1
+✖ E09 work top: syncing disables the pull button, offers cancel, and the POST goes to the exact pull route once (8.87225ms)
+  AssertionError [ERR_ASSERTION]: expected a clickable node
+      at click (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:42:10)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:178:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:191:1
+✖ E09 work top: a failed attempt maps the reason enum to Chinese, keeps the old snapshot and time, and 重试 pulls once (3.8645ms)
+  AssertionError [ERR_ASSERTION]: the fixed reason enum is rendered in Chinese
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:203:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录执行中GitHub Issue 渠道 · 授权版本 1 · 修订 r1指定执行者已取得 Host 台账中的唯一有效领取。我会在授权内跟进并核对交付。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #422026-11-29T09:00:00.000Z · OptraCall Host 台账有效领取principal github-90210 · epoch 2 · 租约至 2026-11-29T09:00:00.000Z三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接',
+    expected: /账号资格已变化/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:214:1
+✖ E09 work top: a cancelled attempt is honest and distinct from failure (4.516625ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /本次拉取已取消/. Input:
+  
+  '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录待领取GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单已确认发布。等待指定执行者按可信身份领取；GitHub 留言不授予身份或资产权限。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:220:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录待领取GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单已确认发布。等待指定执行者按可信身份领取；GitHub 留言不授予身份或资产权限。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接',
+    expected: /本次拉取已取消/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:225:1
+✖ E09 work top: a legacy work is labeled 旧版工作，待核对/迁移安排 and offers no pull button (3.792583ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /旧版工作，待核对\/迁移安排/. Input:
+  
+  '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录待领取GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单已确认发布。等待指定执行者按可信身份领取；GitHub 留言不授予身份或资产权限。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:231:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录待领取GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单已确认发布。等待指定执行者按可信身份领取；GitHub 留言不授予身份或资产权限。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接',
+    expected: /旧版工作，待核对\/迁移安排/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:241:1
+✖ E09 cloud snapshot: claimed reads 已领取，待开工 — never 执行中 — with principal, revision, lease and commit/seq/acceptedAt (3.522959ms)
+  AssertionError [ERR_ASSERTION]: the cloud snapshot partition exists
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:247:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录待领取GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单已确认发布。等待指定执行者按可信身份领取；GitHub 留言不授予身份或资产权限。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接',
+    expected: /云端快照/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:259:1
+✖ E09 cloud snapshot: running phase flips the main state to 执行中 (2.730708ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /执行中/. Input:
+  
+  '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录待领取GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单已确认发布。等待指定执行者按可信身份领取；GitHub 留言不授予身份或资产权限。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:265:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录待领取GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单已确认发布。等待指定执行者按可信身份领取；GitHub 留言不授予身份或资产权限。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接',
+    expected: /执行中/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:270:1
+✖ E09 cloud snapshot: unproven proof is displayed as 证明不可得，待核 and never as ready (3.999083ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /证明不可得，待核/. Input:
+  
+  '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录待领取GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单已确认发布。等待指定执行者按可信身份领取；GitHub 留言不授予身份或资产权限。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:276:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录待领取GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单已确认发布。等待指定执行者按可信身份领取；GitHub 留言不授予身份或资产权限。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接',
+    expected: /证明不可得，待核/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:282:1
+✖ E09 cloud snapshot: invalid proof keeps its reason (3.87175ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /证明无效/. Input:
+  
+  '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录待领取GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单已确认发布。等待指定执行者按可信身份领取；GitHub 留言不授予身份或资产权限。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:288:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录待领取GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单已确认发布。等待指定执行者按可信身份领取；GitHub 留言不授予身份或资产权限。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接',
+    expected: /证明无效/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:305:1
+✖ E09 local partition: preservation wording, pulledAt vs cloud acceptedAt, late mark and review conclusion (2.884416ms)
+  AssertionError [ERR_ASSERTION]: the local partition heading exists
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:318:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录待验收GitHub Issue 渠道 · 授权版本 1 · 修订 r1交付已按原领取回交并保全。我正核验引用与交付内容；接受与验收只由原任务作出。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收Agent 正在核验查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #422026-11-28T10:00:00.000Z · OptraCall Host 台账外部交付已保全1 份交付进入原任务核验三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接',
+    expected: /本地保全与原任务核验/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:330:1
+✖ E09 local partition: the body preview is bounded to the first 200 chars and rendered as plain text (3.050333ms)
+  AssertionError [ERR_ASSERTION]: the preview text is rendered
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:337:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:343:1
+✖ E09 local partition: 用原 Agent 核验此交付 posts resume-resume once and shows pending reasons without auto-retry (9.701208ms)
+  AssertionError [ERR_ASSERTION]: expected a clickable node
+      at click (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:42:10)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:353:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:368:1
+✖ E09 issue preview: the frozen publicationTemplate renders read-only with the v2 register fields and no HTML injection (3.566334ms)
+  AssertionError [ERR_ASSERTION]: the preview partition exists
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:375:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录待领取GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单已确认发布。等待指定执行者按可信身份领取；GitHub 留言不授予身份或资产权限。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接',
+    expected: /GitHub Issue 预览/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:386:1
+✖ E09 issue preview: without a pending template the panel stays honest instead of fabricating a body (4.352333ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /当前修订没有待发布模板|已发布正文以发布回执与授权快照为准/. Input:
+  
+  '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录待领取GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单已确认发布。等待指定执行者按可信身份领取；GitHub 留言不授予身份或资产权限。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:392:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '任务对话报告与成果保留的草稿外部协作1原任务 · 四店会员资料一致性核查EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。← 继续查看原任务⇄核查四店会员字段映射与重复记录待领取GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单已确认发布。等待指定执行者按可信身份领取；GitHub 留言不授予身份或资产权限。通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。GitHub 通信 / 证据Open · 已关联Host 台账 / 原任务验收尚未接受查看交付与验收查看资产取用查看本次授权取消外派并撤回访问工作交接与回执GitHub 工单 · Issue #42succeeded · issueId 42预览工单记录操作身份op-1状态succeeded动作issue-create工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。Host 工作台账 · 自主推进2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录2026-11-28T10:00:00.000Z · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42三个边界工单 / GitHub传递要求、领取、评论与回传远端 MCP / 两组权限资产只读；工作领取、续租与交付验收 / 原任务 Agent空闲且授权有效时核验并沿原工具保存本 Task 自动续接外部交付到达后，原任务在空闲且授权有效时自动核验续接。暂停本 Task 续接',
+    expected: /当前修订没有待发布模板|已发布正文以发布回执与授权快照为准/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:418:1
+✖ E09 work-mode card: authorized v2 work shows the real cloud state and the last pull time / 尚未拉取 (2.816875ms)
+  AssertionError [ERR_ASSERTION]: the card carries the real v2 main state
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:424:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '工作方式待领取核查四店会员字段映射与重复记录外派渠道GitHub Issue · Issue #42执行方式已批准通用 Agent 集合 · 首个认证有效领取状态待领取 · 交付 0 · 核验 0查看协作进展 →',
+    expected: /执行中/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:431:1
+✖ E09 work-mode card: authorized but never pulled says 尚未拉取 (3.753ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /上次拉取：尚未拉取/. Input:
+  
+  '工作方式待领取核查四店会员字段映射与重复记录外派渠道GitHub Issue · Issue #42执行方式已批准通用 Agent 集合 · 首个认证有效领取状态待领取 · 交付 0 · 核验 0查看协作进展 →'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:437:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '工作方式待领取核查四店会员字段映射与重复记录外派渠道GitHub Issue · Issue #42执行方式已批准通用 Agent 集合 · 首个认证有效领取状态待领取 · 交付 0 · 核验 0查看协作进展 →',
+    expected: /上次拉取：尚未拉取/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:455:1
+✖ E09 host routes: summary exposes the additive per-work fields and settings exposes cloudReceiver/localMcp (984.490875ms)
+  AssertionError [ERR_ASSERTION]: a legacy (non-v2) work has no v2 template
+  + actual - expected
+  
+  + undefined
+  - null
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:472:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:485:1
+✖ E09 css: external-work-grid stays two-column at 1024 and only collapses below 1024 (0.719334ms)
+  AssertionError [ERR_ASSERTION]: the work grid may only collapse below 1024 (found a 1130px breakpoint)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-panel-v2-ui.test.ts:491:14)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

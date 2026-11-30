@@ -1,0 +1,13 @@
+✔ E09 delivery: cloud acceptance (acceptedAt/commit/seq) and local save (pulledAt) are separate lines (42.1175ms)
+✔ E09 delivery: the real comment body renders as plain text and the file list never leaks relativePath (6.752667ms)
+✔ E09 delivery: the review decision drives 接受/需补充/不接受 and the page offers no substitute-verification control (zero POST) (38.480708ms)
+✔ E09 delivery: previous deliveries stay readable with their failure reasons; late deliveries keep the quarantine callout (7.35275ms)
+✔ E09 delivery: a link-only delivery without body is honest — no fabricated text, no local timestamp (4.675583ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 216.3655

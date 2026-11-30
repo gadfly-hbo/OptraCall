@@ -1,0 +1,57 @@
+✖ E09 delivery: cloud acceptance (acceptedAt/commit/seq) and local save (pulledAt) are separate lines (71.637917ms)
+✖ E09 delivery: the real comment body renders as plain text and the file list never leaks relativePath (7.339917ms)
+✔ E09 delivery: the review decision drives 接受/需补充/不接受 and the page offers no substitute-verification control (zero POST) (38.499792ms)
+✔ E09 delivery: previous deliveries stay readable with their failure reasons; late deliveries keep the quarantine callout (5.20275ms)
+✖ E09 delivery: a link-only delivery without body is honest — no fabricated text, no local timestamp (4.827375ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 234.832958
+
+✖ failing tests:
+
+test at tests/external-delivery-panel-v2-ui.test.ts:92:1
+✖ E09 delivery: cloud acceptance (acceptedAt/commit/seq) and local save (pulledAt) are separate lines (71.637917ms)
+  AssertionError [ERR_ASSERTION]: the frozen cloud acceptance line
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-delivery-panel-v2-ui.test.ts:98:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/external-delivery-panel-v2-ui.test.ts:104:1
+✖ E09 delivery: the real comment body renders as plain text and the file list never leaks relativePath (7.339917ms)
+  AssertionError [ERR_ASSERTION]: the preserved comment body is readable
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-delivery-panel-v2-ui.test.ts:110:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'DELIVERY & ACCEPTANCE外部交付，核验后接回原任务以下附件均为外部来源；原任务 Agent 接受后沿原保存工具形成任务成果。原任务：四店会员资料一致性核查← 协作进展核查四店会员字段映射与重复记录已接受交付标准：覆盖字段映射并列出未核事项外部来源 · 工作片段交付 · revision 2已验证GitHub Closed ≠ 验收完成Agent 已接受这一片段检查项外部交付声明原任务核验状态4 店映射差异已列出外部声明已完成已验证附件 manifest · 外部来源 / revision 2已保全产物的本机字节保全与摘要核对通过；内容验收另由原任务 Agent 判断。CSV差异明细.csvrevision 2 · 已保存字节 · 2048 B本机保全摘要 sha256：bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb核验状态：已验证清单承诺 sha256：eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee · 与本机保全字节核对一致旧交付保留可查同 work 的历史交付与核验记录原样保留；revision 更新使用新的有效领取，在原工单追加回传，原授权未增权。查看旧交付 · revision 1 · delivery-old交付身份delivery-old保全状态failed · missing_pieces清单承诺eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee核验结论尚未核验回传时间2026-11-29T08:00:00.000ZAgent 的验收结论原任务判断已接受：差异位置与映射出处已补齐，接受这一片段接收成果只把这一片段接回原任务。若要沉淀为语义或分析资产，请沿既有候选、核定与发布流程处理；本页不产生正式资产，也不替换当前版本。提交资产候选继续原任务 →提交资产候选沿原任务由原 Agent 经既有候选流程提出。交付声明的实际引用尚无获准资产的实际引用记录，交付不作资产采用声明。查看资产取用 → 核对来源、版本与读取记录验收范围Host 校验身份、权限、清单与保存回执。原任务 Agent 判断专业内容与适用性；重要业务取舍回到用户及原 Case。',
+    expected: /四店会员字段映射差异已逐行列出/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-delivery-panel-v2-ui.test.ts:150:1
+✖ E09 delivery: a link-only delivery without body is honest — no fabricated text, no local timestamp (4.827375ms)
+  AssertionError [ERR_ASSERTION]: no body is invented
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-delivery-panel-v2-ui.test.ts:158:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'DELIVERY & ACCEPTANCE外部交付，核验后接回原任务以下附件均为外部来源；原任务 Agent 接受后沿原保存工具形成任务成果。原任务：四店会员资料一致性核查← 协作进展核查四店会员字段映射与重复记录待验收交付标准：覆盖字段映射并列出未核事项外部来源 · 工作片段交付待验收GitHub Closed ≠ 验收完成Agent 尚未接受仅链接 · 待保全检查项外部交付声明原任务核验状态4 店映射差异已列出外部声明已完成待核验附件 manifest · 外部来源 / revision 2本交付仅有外部链接，字节未在本机保全；链接失效或后来变更不等于原材料已保存。LINK外部清单.pdf仅链接 · 未保全（不冒充字节已验；仅登记，未下载）https://example.invalid/list摘要核对：未核对（尚无本机字节）清单承诺 sha256：eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee · 待与本机保全字节核对Agent 的验收结论原任务判断收到附件不表示专业质量通过。原任务 Agent 会在获准范围内核查内容、准确引用与未知事项；GitHub 的关闭状态不能替代验收。交付声明的实际引用尚无获准资产的实际引用记录，交付不作资产采用声明。查看资产取用 → 核对来源、版本与读取记录验收范围Host 校验身份、权限、清单与保存回执。原任务 Agent 判断专业内容与适用性；重要业务取舍回到用户及原 Case。',
+    expected: /本交付没有已保全的评论正文|尚无已保全正文/,
+    operator: 'match',
+    diff: 'simple'
+  }
