@@ -1,0 +1,20 @@
+{
+  "candidate": "5ea3c76e2a0f90df22e99fcd5111f27fd99aff95",
+  "argv": [
+    "node",
+    "--test",
+    "tests/agent-sessions.test.ts",
+    "tests/external-delivery-ui.test.ts",
+    "tests/external-dispatch-v2-ui.test.ts",
+    "tests/external-work-panel-v2-ui.test.ts"
+  ],
+  "seconds": 37.78186368942261,
+  "exit": 1,
+  "counts": {
+    "tests": 87,
+    "pass": 86,
+    "fail": 1,
+    "skipped": 0
+  },
+  "stdoutSHA256": "b07d131599f9e9851cfd581d91e77bfe2a524e561d17e7083b31f4dc20b90e6e"
+}

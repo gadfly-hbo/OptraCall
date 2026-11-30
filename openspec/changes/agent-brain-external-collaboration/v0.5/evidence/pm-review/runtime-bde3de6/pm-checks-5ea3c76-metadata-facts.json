@@ -1,0 +1,6 @@
+{
+  "ref": "5ea3c76e2a0f90df22e99fcd5111f27fd99aff95",
+  "sha256": "f7d11349ef4c32a1040b5c6470474dc3bda4c1ff5c23a6cfe3de27337f6da34e",
+  "all77CopyRecordsExact": true,
+  "scope": "Explicit synthetic stdout/status, causal probes and official package integrity only; no native/Provider capture, credentials or runtime roots. Historical failures and fixture mistakes retained. d53 full check first-boundary FAIL and original outputs ARE copied; current bde full check RUNNING and not included yet."
+}

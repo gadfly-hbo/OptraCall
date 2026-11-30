@@ -1,0 +1,112 @@
+✔ read and subscribe do not construct resources; refs are restricted to their domain (7.663245ms)
+✔ Host scope busy reads the existing operation through preparation and finalization without opening or blocking other scopes (5.752754ms)
+✔ Host scope busy includes matching resource retirement until actual close completion (21.246565ms)
+✔ accepted preserves busy until completion; newer operation invalidates captured callbacks (1.126953ms)
+✔ three profiles use one implementation with separate owners, events and cancellation (5.446619ms)
+✔ a domain waiting for startup UI does not block unrelated domains (1.126837ms)
+✔ concurrent explicit opens share transport and startup cancellation prevents a prompt (1.012161ms)
+✔ provider close can cancel ownership waiting behind the Host mutation gate (1.499869ms)
+✔ lease fixes configuration across turns, owns the gap and cannot escape its callback (1.17347ms)
+✔ one lease rejects concurrent turns and preserves its first run identity (0.666513ms)
+✔ gap cancellation prevents a second turn without releasing somebody else’s operation (1.89864ms)
+✔ abandoned in-flight lease drains before becoming idle and preserves callback failure (1.915723ms)
+✔ return during native opening closes the opening and never dispatches the abandoned run (0.577811ms)
+✔ closing old provider A keeps replacement B opening and late A callbacks isolated (1.155383ms)
+✔ explicit close permits replacement while its old generation is still draining (0.620909ms)
+✔ closing an accepted run retains busy until its resource has safely closed (0.798636ms)
+✔ failed resource close remains busy and is available to a later explicit close (0.919524ms)
+✔ R2: an MCP loader opening failure releases its owner only after actual cleanup succeeds (24.884114ms)
+▶ R2: failed or unknown cleanup after an MCP loader opening failure quarantines only the original owner
+  ✔ synthetic_cleanup_failed (0.976721ms)
+  ✔ protected_cleanup_unknown (0.319633ms)
+✔ R2: failed or unknown cleanup after an MCP loader opening failure quarantines only the original owner (2.558977ms)
+✔ failed close of idle A preserves an already admitted replacement B and retries only A (0.569416ms)
+✔ UI works during opening, expired answers reject, and commands need declared capabilities (7.121352ms)
+✔ configuration identity includes model and thinking settings even with unchanged credentials (1.119428ms)
+✔ business-only lease preflight can return without creating a worker (0.149751ms)
+✔ explicit open rechecks business admission even when reusing an idle transport (0.314102ms)
+✔ one close failure does not skip other resources and is not reported as success (0.86129ms)
+✔ ER01: owner cancellation overrides stale failure diagnostics while preserving native retry count (0.641417ms)
+✔ V020 exact stop observes the original request atomically; a stale preparation id cannot cancel a newer owned run (1.250744ms)
+✔ V020 automatic receipt uses the original idle lease and cannot append after cancellation (0.695807ms)
+✔ memberPackExecutionScope drains and retires Turn 1 resource so Turn 2 spawns a fresh executor without protected_executor_draining (1.290432ms)
+✔ policyFingerprint change retires cached idle session and spawns a fresh session with updated permissions (R2 Round-6) (1.411083ms)
+✔ legacy transition waits for live idle resources and their original public close promise (1.408255ms)
+✔ closing resources in another owner or the new review contract do not become legacy occupancy (0.925254ms)
+✔ S6b routes: deliveries view is a read-only GET composed from real ledger facts (8891.04656ms)
+✔ S6b routes: assets view returns the exact allowlist and delivery-declared references (5601.33169ms)
+✔ S6b routes: project summaries expose per-task works for Case rows without mutating records (6546.550604ms)
+✔ S6b routes: settings view keeps real core facts and the unverified optional gate (4786.363743ms)
+✔ S6b client: delivery/asset/summary reads are GET with exact owner paths and owner checks (19.067446ms)
+✔ delivery page separates trusted cloud phase from failed local preservation with zero local deliveries (415.292421ms)
+✔ a native review receipt refreshes the mounted delivery page using only its local read view (162.867701ms)
+✔ S6b delivery panel: verification table, manifest preservation facts, references and the agent conclusion render from ledger facts (161.161399ms)
+✔ S6b delivery panel: late delivery shows the quarantine callout and no-work task shows the honest empty state (105.685953ms)
+✔ v0.5 assets: original local sources and pinned Skill are readable without any external grant or claim (150.472993ms)
+✔ v0.5 assets: no work and no saved graph never invent asset usage or a remote MCP entrance (96.068446ms)
+✔ asset type filtering queries the original full scope from its first page rather than filtering an unrelated current page (85.561832ms)
+✔ S6b settings partition: E09 four frozen sections (GitHub / cloud receiver / local MCP / postponed scope), no simulation buttons (178.367237ms)
+✔ S6b settings partition: a verified GitHub connection surfaces green while the receiver stays honest (108.87818ms)
+✔ S6b case rows: the dispatch summary inset appears only on the truly bound task row (206.643706ms)
+✔ S6b case rows: without external works no inset renders and reads never break the table (137.471287ms)
+✔ E03 drawer: no WorkBuddy entry, no enterprise UUID text box; four sections editable; enterprise name select defaults to the original association (346.221102ms)
+✔ E03 drawer: confirm posts exactly one optracall-work/v2 grant with trusted identity, disclosures and zero assetRefs (103.086825ms)
+✔ E03 drawer: shrinking the disclosure selection updates the live preview and the posted grant; zero excerpts is valid (219.744614ms)
+✔ E03 drawer: autoResumeAllowed defaults to true with an explicit label and can be turned off (57.772553ms)
+✔ E03 drawer: candidate read failure shows a locatable error with retry, never a silent empty list (54.254747ms)
+✔ E03 drawer: an honest empty candidate catalog is distinguished from a failure and zero-excerpt confirm stays enabled (45.855876ms)
+✔ E03 drawer: cloud receiver not ready blocks new dispatch honestly while internal completion and cancel stay zero-outbound (86.845181ms)
+✔ E03 drawer: without a trusted GitHub binding confirm is blocked with a visible reason and nothing is posted (53.783437ms)
+✔ E03 drawer: missing goal/scope/forbidden/criteria blocks confirm with visible reasons (47.179816ms)
+✔ E03 snapshot: the read-only drawer shows the complete v2 authorization with exact disclosures and zero form controls (64.645511ms)
+✔ E03 snapshot: a zero-disclosure v2 grant shows the honest empty state and autoResumeAllowed=false (24.925438ms)
+✔ E03 routes: dispatch-options reports the real binding, enterprise directory and the honest default cloud receiver state (6251.412972ms)
+✔ E03 routes: v2 authorize is refused while the cloud receiver is not configured, and the internal path stays open (7703.445072ms)
+✔ E03 routes: disclosure-candidates returns the honest catalog state for a project without enterprise scope (5953.165617ms)
+✔ E09 work top: published receipt + manual pull entry + 尚未拉取 + zero auto-pull on mount (265.791672ms)
+✔ E09 work top: last success shows the local time and 仅代表该次记录，非实时; no bare 实时 claim (82.471232ms)
+✔ E09 work top: syncing disables the pull button, offers cancel, and the POST goes to the exact pull route once (120.372934ms)
+✔ E09 work top: a failed attempt maps the reason enum to Chinese, keeps the old snapshot and time, and 重试 pulls once (106.755412ms)
+✔ E09 work top: a cancelled attempt is honest and distinct from failure (25.898588ms)
+✔ E09 work top: a legacy work is labeled 旧版工作，待核对/迁移安排 and offers no pull button (70.914404ms)
+✔ E09 cloud snapshot: claimed reads 已领取，待开工 — never 执行中 — with principal, revision, lease and commit/seq/acceptedAt (44.078776ms)
+✔ E09 cloud snapshot: running phase flips the main state to 执行中 (44.755986ms)
+✔ E09 cloud snapshot: unproven proof is displayed as 证明不可得，待核 and never as ready (53.450726ms)
+✔ E09 cloud snapshot: invalid proof keeps its reason (41.83251ms)
+✔ a failed pull preservation remains visible without a local DeliveryRef and never offers business review (112.317208ms)
+✔ E09 local partition: preservation wording, pulledAt vs cloud acceptedAt, late mark and review conclusion (49.686344ms)
+✔ E09 local partition: the body preview is bounded to the first 200 chars and rendered as plain text (102.048946ms)
+✔ E09 local partition: 用原 Agent 核验此交付 posts resume-resume once and shows pending reasons without auto-retry (109.489028ms)
+✔ E09 issue preview: the frozen publicationTemplate renders read-only with the v2 register fields and no HTML injection (80.038477ms)
+✔ E09 issue preview: without a pending template the panel stays honest instead of fabricating a body (18.947407ms)
+✔ E09 work-mode card: unauthorized keeps the internal primary and GitHub secondary buttons (35.787606ms)
+✔ preparing an Agent suggestion waits for the original connection without blocking local work choices (24.455411ms)
+✔ E09 work-mode card: authorized v2 work shows the real cloud state and the last pull time / 尚未拉取 (34.37432ms)
+✔ E09 work-mode card: authorized but never pulled says 尚未拉取 (41.533688ms)
+✔ E09 host routes: summary exposes the additive per-work fields and settings exposes cloudReceiver/localMcp (7724.142171ms)
+✖ E09 css: external-work-grid stays two-column at 1024 and only collapses below 1024 (9.750789ms)
+✔ E09 css: 390 safety (container scrolling, min-width 0) and visible focus for the new controls (7.92382ms)
+ℹ tests 87
+ℹ suites 0
+ℹ pass 86
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27989.630509
+
+✖ failing tests:
+
+test at tests/external-work-panel-v2-ui.test.ts:527:1
+✖ E09 css: external-work-grid stays two-column at 1024 and only collapses below 1024 (9.750789ms)
+  AssertionError [ERR_ASSERTION]: desktop keeps the main column + 320px rail
+      at TestContext.<anonymous> (file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-bde3de6/source/tests/external-work-panel-v2-ui.test.ts:529:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/* 外派协作 UI（Issue #155 S6a）：沿日常 workspace 生产令牌（--canvas/--ink/--muted/--line/--accent 等），\n   状态 pill 色系按冻结 Demo：绿=已接受/就绪，琥珀=待核/待处理，红=失败/取消待核，灰=未验证/未发布。 */\n\n.ed-card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }\n.ed-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--line); }\n.ed-card-head h2 { margin: 0; font-size: 15px; }\n.ed-card-body { padding: 16px 20px 20px; color: var(--ink); }\n.ed-card-body h3 { margin: 8px 0 10px; font-size: 14px; line-height: 1.6; }\n.ed-card-body p { margin: 6px 0; color: var(--ink); font-size: 13px; line-height: 1.7; }\n.ed-lead { color: var(--muted); }\n.ed-muted { color: var(--muted) !important; font-size: 12px; }\n.eyebrow { font-size: 10px; letter-spacing: 1.6px; color: var(--faint); text-transform: uppercase; }\n.section-space { margin-top: 14px; }\n.ed-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }\n\n.ed-pill { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 11px; color: var(--muted); background: var(--subtle); white-space: nowrap; }\n.ed-pill[data-tone="green"] { color: #28704e; background: #e4f3ea; border-color: #bfdcc9; }\n.ed-pill[data-tone="amber"] { color: #98631c; background: #f7ecd9; border-color: #e4cf9f; }\n.ed-pill[data-tone="red"] { color: #a64354; background: #f7e3e7; border-color: #e3bfc7; }\n.ed-pill[data-tone="gray"] { color: var(--muted); background: var(--subtle); border-color: var(--line); }\n.app[data-theme="dark"] .ed-pill[data-tone="green"] { color: #8bd6ac; background: #22382d; border-color: #3b624b; }\n.app[data-theme="dark"] .ed-pill[data-tone="amber"] { color: #e7c381; background: #3b3021; border-color: #6b5631; }\n.app[data-theme="dark"] .ed-pill[data-tone="red"] { color: #f0a2b1; background: #3f2630; border-color: #71434f; }\n.app[data-theme="dark"] .ed-pill[data-tone="gray"] { color: var(--muted); background: var(--subtle); border-color: var(--line); }\n\n.ed-callout { margin: 8px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--accent-wash); color: var(--muted); font-size: 12px; line-height: 1.8; }\n.ed-callout.amber, .ed-callout[data-tone="amber"] { color: #98631c; background: #f7ecd9; border-color: #e4cf9f; }\n.app[data-theme="dark"] .ed-callout.amber, .app[data-theme="dark"] .ed-callout[data-tone="amber"] { color: #e7c381; background: #3b3021; border-color: #6b5631; }\n.ed-callout.red, .ed-callout[data-tone="red"] { color: #a64354; background: #f7e3e7; border-color: #e3bfc7; }\n.app[data-theme="dark"] .ed-callout.red, .app[data-theme="dark"] .ed-callout[data-tone="red"] { color: #f0a2b1; background: #3f2630; border-color: #71434f; }\n.ed-callout[data-tone="green"] { color: #28704e; background: #e4f3ea; border-color: #bfdcc9; }\n.app[data-theme="dark"] .ed-callout[data-tone="green"] { color: #8bd6ac; background: #22382d; border-color: #3b624b; }\n\n.ed-notice { margin: 8px 0; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }\n.ed-notice[data-tone="error"] { border-color: #e3bfc7; background: #f7e3e7; color: #a64354; }\n.app[data-theme="dark"] .ed-notice[data-tone="error"] { border-color: #71434f; background: #3f2630; color: #f0a2b1; }\n\n.ed-tab-count { margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 10px; }\n\n.ed-meta { display: grid; gap: 8px; margin: 12px 0 0; }\n.ed-meta div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; font-size: 12px; }\n.ed-meta dt { color: var(--faint); }\n.ed-meta dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }\n\n.task-work-mode-card { margin: 0 0 14px; }\n.task-work-mode-card .primary-button { width: 100%; justify-content: center; display: inline-flex; }\n\n/* 外部协作页 */\n.external-work-page { display: flex; flex-direction: column; min-height: 0; flex: 1; }\n.external-work-scroll { flex: 1; min-height: 0; overflow: auto; padding: 26px 33px 40px; background: var(--canvas); }\n.external-work-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }\n.external-work-heading > div { min-width: 0; }\n.external-work-heading > .text-button { flex-shrink: 0; white-space: nowrap; }\n.external-work-heading h1 { margin: 4px 0 6px; font-size: 26px; line-height: 1.4; }\n.external-work-heading p { margin: 0; color: var(--muted); font-size: 13px; }\n.external-work-grid { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 17px; align-items: start; }\n.ed-stack { display: grid; gap: 18px; min-width: 0; }\n.ed-status-heading { display: flex; gap: 14px; align-items: flex-start; }\n.ed-status-symbol { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }\n.ed-status-heading h2 { margin: 0; font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }\n.ed-row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }\n.ed-muted-line { color: var(--muted); font-size: 12px; }\n.ed-status-text { color: var(--muted); line-height: 1.9; }\n.ed-resource { margin-top: 12px; }\n.ed-two-stat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }\n.ed-stat-box { padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--accent-wash); display: grid; gap: 4px; }\n.ed-stat-box small { color: var(--faint); font-size: 11px; }\n.ed-stat-box strong { font-size: 13px; color: var(--ink); font-weight: 600; }\n.ed-cancel-confirm { display: grid; gap: 10px; flex: 1; min-width: 240px; }\n.ed-danger { color: #a64354; border-color: #e3bfc7; }\n.app[data-theme="dark"] .ed-danger { color: #f0a2b1; border-color: #71434f; }\n.ed-danger-text { color: #a64354; }\n.app[data-theme="dark"] .ed-danger-text { color: #f0a2b1; }\n\n.ed-receipt { display: grid; gap: 12px; }\n.ed-receipt-row { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--accent-wash); }\n.ed-receipt-row strong { font-size: 13px; }\n/* v0.5 E09：GitHub 进展快照卡（一键拉取＋上次时间/尚未拉取＋非实时声明）与本地保全分区。\n   全部沿现有生产令牌（--surface/--line/--muted/--accent-wash），亮暗主题自动跟随。 */\n.ed-sync-heading { margin: 0; font-size: 16px; }\n.ed-time-split { display: grid; gap: 4px; }\n.ed-delivery-row { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }\n.ed-delivery-row:first-of-type { border-top: 0; padding-top: 0; }\n.ed-delivery-row strong { font-size: 13px; overflow-wrap: anywhere; }\n.ed-body-pre { margin: 6px 0 0; padding: 8px 10px; max-height: 200px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }\n.external-work-page button:focus-visible, .external-work-page summary:focus-visible, .ed-settings button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }\n.ed-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }\n.ed-preview summary { cursor: pointer; color: var(--muted); font-size: 12px; }\n.ed-preview dl { display: grid; gap: 6px; margin: 10px 0 0; }\n.ed-preview dl div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; font-size: 12px; }\n.ed-preview dt { color: var(--faint); }\n.ed-preview dd { margin: 0; overflow-wrap: anywhere; }\n\n.ed-event { padding: 10px 0; border-top: 1px solid var(--line); font-size: 12px; }\n.ed-event:first-of-type { border-top: 0; padding-top: 0; }\n.ed-event .ed-when { color: var(--faint); font-size: 11px; }\n.ed-event .ed-source { color: var(--faint); }\n.ed-event strong { display: block; margin: 2px 0; color: var(--ink); }\n.ed-event p { margin: 0; color: var(--muted); line-height: 1.7; }\n.ed-list-row { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }\n.ed-list-row:first-of-type { border-top: 0; }\n.ed-list-row strong { display: block; font-size: 13px; }\n.ed-list-row small { color: var(--muted); font-size: 11px; }\n\n/* 授权抽屉 */\nbody:has(.ed-drawer-backdrop) { overflow: hidden; }\n.ed-drawer-backdrop { position: fixed; inset: 0; z-index: 60; background: #24182b7d; display: flex; justify-content: flex-end; }\n.ed-drawer { width: 540px; max-width: 100vw; height: 100dvh; background: var(--surface); color: var(--ink); border-radius: 14px 0 0 14px; display: flex; flex-direction: column; box-shadow: 0 25px 100px #1e10284d; }\n.ed-drawer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--line); }\n.ed-drawer-head h2 { margin: 0 0 4px; font-size: 17px; }\n.ed-drawer-head p { margin: 0; color: var(--muted); font-size: 12px; }\n.ed-drawer-body { flex: 1; min-height: 0; overflow: auto; padding: 16px 22px 20px; display: grid; gap: 16px; align-content: start; }\n.ed-drawer-foot { display: flex; gap: 10px; padding: 14px 22px; border-top: 1px solid var(--line); flex-wrap: wrap; }\n.ed-drawer-foot .primary-button { margin-left: auto; }\n.ed-form-field { display: grid; gap: 6px; }\n.ed-form-field > label { font-size: 12px; color: var(--muted); }\n.ed-form-field > strong { font-size: 13px; color: var(--ink); }\n.ed-form-field textarea, .ed-form-field select, .ed-form-field input { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--canvas); color: var(--ink); font-size: 13px; }\n.ed-form-field p { margin: 0; font-size: 12px; color: var(--ink); line-height: 1.7; }\n.ed-check { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius'... 15309 more characters,
+    expected: /\.external-work-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s+320px/,
+    operator: 'match',
+    diff: 'simple'
+  }

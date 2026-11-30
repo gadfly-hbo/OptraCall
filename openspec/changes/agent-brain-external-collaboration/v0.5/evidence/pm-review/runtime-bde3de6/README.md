@@ -1,0 +1,11 @@
+# Independent runtime final small delta evidence
+
+Reviewer /root/v05_3459_runtime_review. Product bde3de6cdcf4da38476a91068ae42921dff7d6b3; later 5ea3c76e2a0f90df22e99fcd5111f27fd99aff95 only synchronizes the frozen310 CSS assertion/description after four exact terminal-LF deletions. Read REPORT, matrix and result together. This is scoped engineering evidence, never overall UI/fullcheck/CI/product acceptance PASS.
+
+The original bde four-file87 run and later5ea four-file87 run both FAIL with86P1F for different recorded reasons. A single same-source delivery UI file serial run passes16 but never replaces either FAIL. Initial independent probe recursion errors are kept separately from valid component assertions.
+
+Safe public copy is only the manifest-listed synthetic scripts, typedfacts, necessary original stdout, exact readback facts and reports. No native JSONL, raw Provider requests, credentials/private configurations, real business, data roots, node_modules, Git or venv. Absolute paths are provenance, not claims those directories are publicly available. UI PNG bytes were verified by Git/hash; actual pixel/privacy/browser work belongs to the original UI reviewer.
+
+To repeat the component probe, use an isolated scratch directory, copy modal-lifecycle-probe.mjs there, and create a detached `source` checkout of bde3de6. Link/provide its approved unchanged dependencies. With the approved Node25.9.0 run `node modal-lifecycle-probe.mjs`; it bundles actual components with its own React hook frames, uses synthetic deferred HTTP that ignores abort, writes facts beside the probe and makes no network/model/SDK modification. DOM refs are null; this cannot prove browser native dialog focus/inert or real backend authorization/hash checks.
+
+Targeted argv and exact versions/exit/counts/stdout hash are in result JSONs. Product/frozen/source comparisons and 5628-byte test relocation are typedfacts. Archives were read from fixed Git objects, plus five actual necessary GitHub fetch_file receipts; no remote write was performed. Historical failures and AB20 composed-vs-continuous scope correction remain explicit. Final UI, complete checks, PR/main CI and user screenshot gate are pending other evidence at this report.

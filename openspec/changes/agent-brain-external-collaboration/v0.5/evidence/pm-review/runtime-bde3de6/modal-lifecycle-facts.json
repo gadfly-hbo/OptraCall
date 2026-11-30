@@ -1,0 +1,212 @@
+{
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "scope": "actual bundled components with independent hook frames and deferred synthetic HTTP that deliberately ignores AbortSignal; DOM refs stay null",
+  "facts": [
+    {
+      "case": "asset close aborts and discards transport that ignores abort",
+      "pass": true
+    },
+    {
+      "case": "asset exact original target/version/hash/body is displayed from its read reply",
+      "pass": true
+    },
+    {
+      "case": "asset owner change aborts and discards old owner response",
+      "pass": true
+    },
+    {
+      "case": "saved graph modal makes zero new requests",
+      "pass": true
+    },
+    {
+      "case": "Skill and same-package reference display original fixed version/hash through the original HTTP reader only",
+      "pass": true
+    },
+    {
+      "case": "Skill unmount aborts original read",
+      "pass": true
+    },
+    {
+      "case": "delivery exact owner/path/hash and explicit offset continuation display the returned preserved chunks",
+      "pass": true
+    },
+    {
+      "case": "delivery file close aborts and discards late bytes",
+      "pass": true
+    },
+    {
+      "case": "keyed delivery owner change unmounts and aborts old file",
+      "pass": true
+    },
+    {
+      "case": "delivery reply deliveryId/path/offset mismatches are rejected",
+      "pass": true
+    },
+    {
+      "case": "all requests remain original read-only HTTP; no command/model/MCP/GitHub action",
+      "pass": true
+    }
+  ],
+  "requests": [
+    {
+      "url": "/api/projects/project-a/tasks/task-a/semantic-context",
+      "method": "POST",
+      "input": {
+        "action": "find",
+        "query": "",
+        "pageSize": 10
+      },
+      "abortedAtEnd": true
+    },
+    {
+      "url": "/api/projects/project-a/tasks/task-a/local-assets/skill?file=SKILL.md",
+      "method": "GET",
+      "input": null,
+      "abortedAtEnd": true
+    },
+    {
+      "url": "/api/external-dispatch/settings",
+      "method": "GET",
+      "input": null,
+      "abortedAtEnd": true
+    },
+    {
+      "url": "/api/projects/project-a/tasks/task-a/semantic-context",
+      "method": "POST",
+      "input": {
+        "action": "read",
+        "target": {
+          "kind": "sap-method",
+          "methodId": "synthetic-method",
+          "version": 3,
+          "publishedHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "abortedAtEnd": true
+    },
+    {
+      "url": "/api/projects/project-a/tasks/task-a/semantic-context",
+      "method": "POST",
+      "input": {
+        "action": "read",
+        "target": {
+          "kind": "sap-method",
+          "methodId": "synthetic-method",
+          "version": 3,
+          "publishedHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "abortedAtEnd": false
+    },
+    {
+      "url": "/api/projects/project-a/tasks/task-a/semantic-context",
+      "method": "POST",
+      "input": {
+        "action": "read",
+        "target": {
+          "kind": "sap-method",
+          "methodId": "synthetic-method",
+          "version": 3,
+          "publishedHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "abortedAtEnd": true
+    },
+    {
+      "url": "/api/projects/project-b/tasks/task-b/semantic-context",
+      "method": "POST",
+      "input": {
+        "action": "find",
+        "query": "",
+        "pageSize": 10
+      },
+      "abortedAtEnd": true
+    },
+    {
+      "url": "/api/projects/project-b/tasks/task-b/local-assets/skill?file=SKILL.md",
+      "method": "GET",
+      "input": null,
+      "abortedAtEnd": true
+    },
+    {
+      "url": "/api/external-dispatch/settings",
+      "method": "GET",
+      "input": null,
+      "abortedAtEnd": true
+    },
+    {
+      "url": "/api/projects/project-b/tasks/task-b/local-assets/skill?file=SKILL.md",
+      "method": "GET",
+      "input": null,
+      "abortedAtEnd": false
+    },
+    {
+      "url": "/api/projects/project-b/tasks/task-b/local-assets/skill?file=references%2Fsynthetic.md",
+      "method": "GET",
+      "input": null,
+      "abortedAtEnd": false
+    },
+    {
+      "url": "/api/projects/project-b/tasks/task-b/local-assets/skill?file=SKILL.md",
+      "method": "GET",
+      "input": null,
+      "abortedAtEnd": true
+    },
+    {
+      "url": "/api/projects/project-a/tasks/task-a/external-dispatch/deliveries",
+      "method": "GET",
+      "input": null,
+      "abortedAtEnd": true
+    },
+    {
+      "url": "/api/projects/project-a/tasks/task-a/external-dispatch/deliveries/delivery-synthetic/file?logicalPath=synthetic.txt&offset=0",
+      "method": "GET",
+      "input": null,
+      "abortedAtEnd": false
+    },
+    {
+      "url": "/api/projects/project-a/tasks/task-a/external-dispatch/deliveries/delivery-synthetic/file?logicalPath=synthetic.txt&offset=8",
+      "method": "GET",
+      "input": null,
+      "abortedAtEnd": false
+    },
+    {
+      "url": "/api/projects/project-a/tasks/task-a/external-dispatch/deliveries/delivery-synthetic/file?logicalPath=synthetic.txt&offset=0",
+      "method": "GET",
+      "input": null,
+      "abortedAtEnd": true
+    },
+    {
+      "url": "/api/projects/project-a/tasks/task-a/external-dispatch/deliveries/delivery-synthetic/file?logicalPath=synthetic.txt&offset=0",
+      "method": "GET",
+      "input": null,
+      "abortedAtEnd": true
+    },
+    {
+      "url": "/api/projects/project-b/tasks/task-b/external-dispatch/deliveries",
+      "method": "GET",
+      "input": null,
+      "abortedAtEnd": true
+    },
+    {
+      "url": "/api/projects/project-b/tasks/task-b/external-dispatch/deliveries/delivery-synthetic/file?logicalPath=synthetic.txt&offset=0",
+      "method": "GET",
+      "input": null,
+      "abortedAtEnd": false
+    },
+    {
+      "url": "/api/projects/project-b/tasks/task-b/external-dispatch/deliveries/delivery-synthetic/file?logicalPath=synthetic.txt&offset=0",
+      "method": "GET",
+      "input": null,
+      "abortedAtEnd": false
+    },
+    {
+      "url": "/api/projects/project-b/tasks/task-b/external-dispatch/deliveries/delivery-synthetic/file?logicalPath=synthetic.txt&offset=0",
+      "method": "GET",
+      "input": null,
+      "abortedAtEnd": false
+    }
+  ],
+  "nativeDialogBrowserFocusInertOrVisualProved": false,
+  "actualBackendPermissionRetestedHere": false
+}

@@ -1,0 +1,16 @@
+{
+  "candidate": "5ea3c76e2a0f90df22e99fcd5111f27fd99aff95",
+  "testDeltaExact320To310": false,
+  "old320Count": 2,
+  "new310Count": 2,
+  "allProductTestConfigDiff": [
+    "src/agent/task-skill-read.ts",
+    "src/host/cloud-work-receiver/protection.ts",
+    "tests/external-dispatch-v2.test.ts",
+    "tests/external-work-panel-v2-ui.test.ts",
+    "tests/service-connection-host-read.test.ts"
+  ],
+  "diff": "diff --git a/tests/external-work-panel-v2-ui.test.ts b/tests/external-work-panel-v2-ui.test.ts\nindex 03e7d7b..b3c9b43 100644\n--- a/tests/external-work-panel-v2-ui.test.ts\n+++ b/tests/external-work-panel-v2-ui.test.ts\n@@ -526,7 +526,7 @@ test('E09 host routes: summary exposes the additive per-work fields and settings\n \n test('E09 css: external-work-grid stays two-column at 1024 and only collapses below 1024', async () => {\n   const css = await readFile(path.join(process.cwd(), 'src/host/ui/external-dispatch.css'), 'utf8');\n-  assert.match(css, /\\.external-work-grid\\s*\\{[^}]*grid-template-columns:\\s*minmax\\(0,\\s*1fr\\)\\s+320px/, 'desktop keeps the main column + 320px rail');\n+  assert.match(css, /\\.external-work-grid\\s*\\{[^}]*grid-template-columns:\\s*minmax\\(0,\\s*1fr\\)\\s+310px/, 'desktop keeps the frozen main column + 310px rail');\n   const mediaBlocks = [...css.matchAll(/@media\\s*\\(max-width:\\s*(\\d+)px\\)\\s*\\{([\\s\\S]*?)\\n\\}/g)];\n   for (const [, width, block] of mediaBlocks) {\n     if (block.includes('.external-work-grid')) {\n",
+  "testDeltaExactWithFrozenDescription": true,
+  "initial320OnlyMechanicalComparisonFalseExplanation": "Assertion description also correctly adds frozen; full exact replacement including that word is verified separately."
+}

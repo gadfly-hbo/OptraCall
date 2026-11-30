@@ -1,0 +1,24 @@
+✔ S6b routes: deliveries view is a read-only GET composed from real ledger facts (4134.36151ms)
+✔ S6b routes: assets view returns the exact allowlist and delivery-declared references (4938.459801ms)
+✔ S6b routes: project summaries expose per-task works for Case rows without mutating records (4610.169324ms)
+✔ S6b routes: settings view keeps real core facts and the unverified optional gate (2857.107459ms)
+✔ S6b client: delivery/asset/summary reads are GET with exact owner paths and owner checks (35.022086ms)
+✔ delivery page separates trusted cloud phase from failed local preservation with zero local deliveries (123.366993ms)
+✔ a native review receipt refreshes the mounted delivery page using only its local read view (64.101628ms)
+✔ S6b delivery panel: verification table, manifest preservation facts, references and the agent conclusion render from ledger facts (85.118567ms)
+✔ S6b delivery panel: late delivery shows the quarantine callout and no-work task shows the honest empty state (73.683921ms)
+✔ v0.5 assets: original local sources and pinned Skill are readable without any external grant or claim (54.988428ms)
+✔ v0.5 assets: no work and no saved graph never invent asset usage or a remote MCP entrance (56.467009ms)
+✔ asset type filtering queries the original full scope from its first page rather than filtering an unrelated current page (65.020054ms)
+✔ S6b settings partition: E09 four frozen sections (GitHub / cloud receiver / local MCP / postponed scope), no simulation buttons (61.324631ms)
+✔ S6b settings partition: a verified GitHub connection surfaces green while the receiver stays honest (121.160263ms)
+✔ S6b case rows: the dispatch summary inset appears only on the truly bound task row (198.28256ms)
+✔ S6b case rows: without external works no inset renders and reads never break the table (127.490947ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17915.577832

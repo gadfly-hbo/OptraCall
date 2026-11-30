@@ -1,0 +1,30 @@
+[
+  {
+    "folder": "ui-history",
+    "entries": 111,
+    "bytes": 9229910,
+    "extensions": {
+      ".json": 53,
+      ".txt": 1,
+      ".md": 10,
+      ".log": 2,
+      ".png": 37,
+      ".mjs": 7,
+      ".csv": 1
+    },
+    "secretOrRawTranscriptPatternFlags": [],
+    "pngPixelsPrivacyOwnedByIndependentUIReviewer": true
+  },
+  {
+    "folder": "pm-checks",
+    "entries": 77,
+    "bytes": 1812970,
+    "extensions": {
+      ".log": 55,
+      ".json": 21,
+      ".mjs": 1
+    },
+    "secretOrRawTranscriptPatternFlags": [],
+    "pngPixelsPrivacyOwnedByIndependentUIReviewer": false
+  }
+]

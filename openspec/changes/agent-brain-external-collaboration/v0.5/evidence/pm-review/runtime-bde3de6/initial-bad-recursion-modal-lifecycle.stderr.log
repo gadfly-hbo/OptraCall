@@ -1,0 +1,17 @@
+file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-bde3de6/modal-lifecycle-probe.mjs:63
+  function nodes(n = tree) { if (Array.isArray(n)) return n.flatMap(v => nodes(v)); if (!n || typeof n !== 'object') return []; return [n, ...nodes(n.props?.children)]; }
+                                                            ^
+
+RangeError: Maximum call stack size exceeded
+    at Array.flatMap (<anonymous>)
+    at nodes (file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-bde3de6/modal-lifecycle-probe.mjs:63:61)
+    at nodes (file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-bde3de6/modal-lifecycle-probe.mjs:63:143)
+    at file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-bde3de6/modal-lifecycle-probe.mjs:63:74
+    at Array.flatMap (<anonymous>)
+    at nodes (file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-bde3de6/modal-lifecycle-probe.mjs:63:61)
+    at nodes (file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-bde3de6/modal-lifecycle-probe.mjs:63:143)
+    at nodes (file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-bde3de6/modal-lifecycle-probe.mjs:63:143)
+    at file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-bde3de6/modal-lifecycle-probe.mjs:63:74
+    at Array.flatMap (<anonymous>)
+
+Node.js v25.9.0

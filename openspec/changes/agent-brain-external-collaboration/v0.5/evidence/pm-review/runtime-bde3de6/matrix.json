@@ -1,0 +1,233 @@
+[
+  {
+    "id": "F01",
+    "requirement": "Frozen spec/tasks/Demo/guide",
+    "result": "PASS_EXACT",
+    "evidence": "source-facts.json",
+    "limit": "All four SHA256 equal fixed7cc59ea; no acceptance edit"
+  },
+  {
+    "id": "D01",
+    "requirement": "Actual asset precise read reply",
+    "result": "PASS_COMPONENT",
+    "evidence": "modal-lifecycle-facts.json",
+    "limit": "Target/version/body/hash displayed; synthetic HTTP, not backend revalidation"
+  },
+  {
+    "id": "D02",
+    "requirement": "Asset close stale response",
+    "result": "PASS_COMPONENT",
+    "evidence": "modal-lifecycle-facts.json",
+    "limit": "Signal aborted; transport deliberately ignores abort; late body discarded"
+  },
+  {
+    "id": "D03",
+    "requirement": "Asset owner switch",
+    "result": "PASS_COMPONENT",
+    "evidence": "modal-lifecycle-facts.json",
+    "limit": "Old project/task read aborted and late body discarded"
+  },
+  {
+    "id": "D04",
+    "requirement": "Fixed Skill and reference",
+    "result": "PASS_COMPONENT",
+    "evidence": "modal-lifecycle-facts.json",
+    "limit": "Same-package original GET/version/hash display; plain text"
+  },
+  {
+    "id": "D05",
+    "requirement": "Skill unmount",
+    "result": "PASS_COMPONENT",
+    "evidence": "modal-lifecycle-facts.json",
+    "limit": "Pending original read aborted"
+  },
+  {
+    "id": "D06",
+    "requirement": "Saved graph modal",
+    "result": "PASS_COMPONENT",
+    "evidence": "modal-lifecycle-facts.json",
+    "limit": "Zero additional requests; historical recorded payload only"
+  },
+  {
+    "id": "D07",
+    "requirement": "Preserved file chunks",
+    "result": "PASS_COMPONENT",
+    "evidence": "modal-lifecycle-facts.json",
+    "limit": "Original owner URL and explicit offset continuation; displayed server hash not recomputed in browser"
+  },
+  {
+    "id": "D08",
+    "requirement": "File close/owner switch",
+    "result": "PASS_COMPONENT",
+    "evidence": "modal-lifecycle-facts.json",
+    "limit": "Late bytes discarded after abort; owner key unmounts original child"
+  },
+  {
+    "id": "D09",
+    "requirement": "File reply ownership",
+    "result": "PASS_COMPONENT",
+    "evidence": "modal-lifecycle-facts.json",
+    "limit": "Mismatched deliveryId/logicalPath/offset bodies not shown"
+  },
+  {
+    "id": "D10",
+    "requirement": "Read-only side effects",
+    "result": "PASS_COMPONENT",
+    "evidence": "modal-lifecycle-facts.json",
+    "limit": "21 original read requests; no model/command/GitHub/newMCP"
+  },
+  {
+    "id": "D11",
+    "requirement": "Native dialog focus/inert/visual",
+    "result": "NOT_RUN_BY_THIS_REVIEWER",
+    "evidence": "REPORT-bde3de6-5ea3c76.md",
+    "limit": "Independent UI reviewer actual browser owns this conclusion; refs null in component probe"
+  },
+  {
+    "id": "P01",
+    "requirement": "Human history vs current Agent permission",
+    "result": "STATIC_REUSE_SCOPED",
+    "evidence": "REPORT-bde3de6-5ea3c76.md",
+    "limit": "Original human/agent audience and fixed Skill gates unchanged; no new privilege claim"
+  },
+  {
+    "id": "P02",
+    "requirement": "Four principles and IN01–07",
+    "result": "PASS_DELTA_SCOPED",
+    "evidence": "source-facts.json",
+    "limit": "Only original read UI/abort/key; no runtime/SDK/Interface/config/loop changes"
+  },
+  {
+    "id": "T01",
+    "requirement": "CNR test owner relocation",
+    "result": "PASS_EXACT",
+    "evidence": "test-move-facts.json",
+    "limit": "5628bytes/16asserts original block and original test body exact; checker unchanged"
+  },
+  {
+    "id": "T02",
+    "requirement": "Original boundary source scan",
+    "result": "PASS_AST_ONLY",
+    "evidence": "boundary-ast.stdout.log",
+    "limit": "Actual original checker across src/extensions/scripts/tests; no pinned archive retest here"
+  },
+  {
+    "id": "T03",
+    "requirement": "bde original four-file run",
+    "result": "FAIL_RETAINED",
+    "evidence": "targeted-result.json",
+    "limit": "87=86P1F; old320 assertion differs from frozen310"
+  },
+  {
+    "id": "T04",
+    "requirement": "5ea legal expected width sync",
+    "result": "PASS_DELTA_SCOPED",
+    "evidence": "5ea3c76-source-facts.json",
+    "limit": "Exact320→310 plus frozen description only; rest breakpoint assertions same"
+  },
+  {
+    "id": "T05",
+    "requirement": "5ea original four-file run",
+    "result": "FAIL_RETAINED",
+    "evidence": "targeted-5ea3c76-result.json",
+    "limit": "87=86P1F; CSS passes; original Host10s startup timeout in delivery route test"
+  },
+  {
+    "id": "T06",
+    "requirement": "5ea same delivery file serial once",
+    "result": "PASS_LIMITED",
+    "evidence": "delivery-ui-5ea3c76-serial-result.json",
+    "limit": "16P original assertions/deadlines; does not erase T05 or prove unique load cause"
+  },
+  {
+    "id": "A01",
+    "requirement": "1544 old partial FAIL archive",
+    "result": "PASS_EXACT",
+    "evidence": "runtime-1544fb1-readback.json",
+    "limit": "11+manifest exact Git object and original public bytes"
+  },
+  {
+    "id": "A02",
+    "requirement": "e53 scoped fix PASS archive",
+    "result": "PASS_EXACT",
+    "evidence": "runtime-e53ddef-readback.json",
+    "limit": "10+manifest exact; no rewrite of1544/331FAIL"
+  },
+  {
+    "id": "A03",
+    "requirement": "UI historical failures archive",
+    "result": "PASS_EXACT",
+    "evidence": "ui-history-readback.json",
+    "limit": "111manifest entries/109original COPYINDEX exact; minimal subset not all private runtime; reference correction exact"
+  },
+  {
+    "id": "A04",
+    "requirement": "PM check archive",
+    "result": "PASS_EXACT",
+    "evidence": "pm-checks-readback.json",
+    "limit": "77 original records and bytes exact; all old failures preserved"
+  },
+  {
+    "id": "A05",
+    "requirement": "Remote archive receipt",
+    "result": "PASS_EXACT",
+    "evidence": "remote-readback-facts.json",
+    "limit": "Actual GitHub fetch_file5necessary manifest/report/correction entries; decoded bytes/blobSHA/Gitobjects match"
+  },
+  {
+    "id": "A06",
+    "requirement": "Public archive content scope",
+    "result": "PASS_SCOPED",
+    "evidence": "archive-privacy-scan.json",
+    "limit": "Explicit synthetic whitelist and no secret/native/Provider shape flags; pixel review owned by original UI reviewer"
+  },
+  {
+    "id": "A07",
+    "requirement": "COPYINDEX status erratum",
+    "result": "PASS_CORRECTED_METADATA",
+    "evidence": "pm-checks-5ea3c76-metadata-facts.json",
+    "limit": "Old81scope stale d53RUNNING;5ea correct d53FAIL copied/bdeRUNNING absent;77records unchanged"
+  },
+  {
+    "id": "A08",
+    "requirement": "Immutable stdout whitespace",
+    "result": "PASS_SCOPE",
+    "evidence": "REPORT-bde3de6-5ea3c76.md",
+    "limit": "Only evidence-folder log whitespace attr; raw bytes/checker/CI/source assertions unchanged"
+  },
+  {
+    "id": "I01",
+    "requirement": "Four terminal LF deletions",
+    "result": "PASS_SEMANTIC_EQUIVALENCE",
+    "evidence": "terminal-lf-only-facts.json",
+    "limit": "Exactly one finalLF removed in4files; no other product/test/dependency/CI change"
+  },
+  {
+    "id": "B01",
+    "requirement": "Prior runtime41/c506/graph/rollback/CNR",
+    "result": "APPLIES_WITH_ORIGINAL_LIMITS",
+    "evidence": "REPORT-bde3de6-5ea3c76.md",
+    "limit": "Unchanged runtime/MCP/Store/SDK; no mechanical long-chain rerun or expanded claim"
+  },
+  {
+    "id": "B02",
+    "requirement": "AB20 same receiver delivery to original final report",
+    "result": "NOT_PROVED_AT_THIS_REVIEW",
+    "evidence": "REPORT-bde3de6-5ea3c76.md",
+    "limit": "8e14aea corrects composed evidence overstatement; new receiver supplement still awaited"
+  },
+  {
+    "id": "G01",
+    "requirement": "Final UI/fullcheck/PR/main/user gates",
+    "result": "PENDING_OTHER_EVIDENCE",
+    "evidence": "REPORT-bde3de6-5ea3c76.md",
+    "limit": "No overallPASS; historical3459/81/ef/d53 and both87FAIL retained"
+  },
+  {
+    "id": "G02",
+    "requirement": "Real platforms/models/business/macOS/devices/SQLite",
+    "result": "NOT_RUN_OR_NOT_PROVED",
+    "evidence": "REPORT-bde3de6-5ea3c76.md",
+    "limit": "Each remains original explicit scope; Linux engineering does not imply real adoption"
+  }
+]
