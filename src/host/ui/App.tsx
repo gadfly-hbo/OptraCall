@@ -427,6 +427,7 @@ export function App() {
         const terminal = value.task.lastRun?.status !== 'running';
         changeUI(key, old => ({ ...old, ...(terminal ? { posting: false, failedPrompt: value.task.lastRun?.status === 'failed' ? old.failedPrompt : undefined } : {}), error: lastRunError(value.task) ?? old.error, notice: value.task.lastRun?.status === 'cancelled' ? '已读回停止状态，已保存的部分输出仍保留。' : old.notice }));
         setFilesRevision(previous => previous + 1);
+        setDispatchNonce(previous => previous + 1);
       },
     }).catch(error => {
       rejectReady(error);
@@ -442,6 +443,7 @@ export function App() {
     const key = taskKey(projectId, taskId);
     if (event.type === 'snapshot') {
       if (!event.statusOnly) applySnapshot(key, event.snapshot);
+      if (!event.statusOnly) setDispatchNonce(previous => previous + 1);
       changeUI(key, old => ({ ...old, connected: true, ...(event.statusOnly ? {
         status: event.snapshot.status, requestId: event.snapshot.status === 'running' ? event.snapshot.lastRun?.requestId : undefined,
       } : {}) }));
@@ -457,11 +459,18 @@ export function App() {
       const native = event.event;
       if (native.type === 'message_start' && native.message?.role === 'assistant') changeUI(key, old => ({ ...old, streaming: '', finalReceived: false }));
       if (native.type === 'tool_execution_start') changeUI(key, old => ({ ...old, toolStatus: `正在执行 ${native.toolName ?? '工具'}`, status: 'running' }));
-      if (native.type === 'tool_execution_end') changeUI(key, old => ({ ...old, toolStatus: undefined }));
+      if (native.type === 'tool_execution_end') {
+        changeUI(key, old => ({ ...old, toolStatus: undefined }));
+        if (native.toolName === 'external_work_publish' || native.toolName === 'external_delivery_review') setDispatchNonce(previous => previous + 1);
+      }
       if (native.type === 'message_end' && native.message) { const message = native.message; if (message.role === 'assistant' && !message.nativeEntryId) unconfirmedReplies.current.add(message); changeUI(key, old => { const snapshot = old.snapshot ?? { sessionId: key, messages: [], tools: [], status: 'running' as const, sdkVersion: '' }, previous = snapshot.messages.at(-1), duplicate = previous && JSON.stringify(previous) === JSON.stringify(message); return { ...old, snapshot: { ...snapshot, messages: duplicate ? snapshot.messages : [...snapshot.messages, message] }, ...(message.role === 'assistant' ? { streaming: '', finalReceived: true } : {}), ...(message.role === 'user' ? { optimistic: undefined } : {}) }; }); }
       return;
     }
     if (event.type === 'run.settled') {
+      // Refresh only the already-persisted local ledger. Nested native tools,
+      // failed/UNKNOWN writes and recovery must not require page navigation;
+      // this never invokes a GitHub pull or starts another Agent turn.
+      setDispatchNonce(previous => previous + 1);
       changeUI(key, old => old.requestId && event.requestId !== old.requestId ? old : ({ ...old, status: 'idle', posting: false, toolStatus: undefined, streaming: '', optimistic: undefined, requestId: undefined, uiRequests: [], deferredRequestId: undefined, error: event.outcome === 'failed' ? [diagnosticText(event.diagnostic), event.error].filter(Boolean).join(' ') || '本次回复未完成，请检查配置后显式重试。' : undefined, failedPrompt: event.outcome === 'failed' ? old.failedPrompt : undefined, notice: event.outcome === 'cancelled' ? '已停止，已保存的部分输出仍保留。' : diagnosticText(event.diagnostic) ?? old.notice }));
       if (event.statusOnly) updateTask(projectId, taskId, task => task.lastRun?.id === event.requestId ? { ...task, lastRun: { ...task.lastRun, status: event.outcome } } : task);
       else void refreshTask(projectId, taskId).catch(error => changeUI(key, old => ({ ...old, error: safeError(error) })));

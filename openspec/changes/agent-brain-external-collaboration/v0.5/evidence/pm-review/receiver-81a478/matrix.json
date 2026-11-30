@@ -1,0 +1,146 @@
+[
+  {
+    "id": "G01",
+    "basis": "spec §5/6.1/6.3/7/8; AB08–16/19/20; E04–08/E12",
+    "expected": "fixed source and baseline; post5ec delta no cloudchange",
+    "entry": "normal runHost→original Pi/MCP→original receiver/Git CAS→manualpull/Store; source funcs in report",
+    "actual": "81a478 exactcheckout; frozen3byteSHA identical; only ExternalWorkStore runtime changed vs c506; c506 archive16 manifest hashes preserved",
+    "evidence": "identity.json",
+    "result": "PASS"
+  },
+  {
+    "id": "G02",
+    "basis": "spec §5/6.1/6.3/7/8; AB08–16/19/20; E04–08/E12",
+    "expected": "normal private config; personal404→rulesets correctly checked",
+    "entry": "normal runHost→original Pi/MCP→original receiver/Git CAS→manualpull/Store; source funcs in report",
+    "actual": "default0600 file; explicitcheckready; no constructorready/configinjection; exactApp+web-flow signedshape simulated",
+    "evidence": "typedfacts.json:normal-main-autodiscovery-publish",
+    "result": "PASS_ENGINEERING_SYNTHETIC_PLATFORM"
+  },
+  {
+    "id": "G03",
+    "basis": "spec §5/6.1/6.3/7/8; AB08–16/19/20; E04–08/E12",
+    "expected": "original connector publish/control official schemas and normalreceiver",
+    "entry": "normal runHost→original Pi/MCP→original receiver/Git CAS→manualpull/Store; source funcs in report",
+    "actual": "realSDK tools publish1Issue, claim/start/renew/deliver; actualApp-token minting HTTPpath/localRSA+realGit; allplatformidentity/permissionssynthetic",
+    "evidence": "typedfacts.json;normal-host-chain.ts;fixture.ts",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "G04",
+    "basis": "spec §5/6.1/6.3/7/8; AB08–16/19/20; E04–08/E12",
+    "expected": "manualpull preserves exactbytes, actualAgent reads beforedecision",
+    "entry": "normal runHost→original Pi/MCP→original receiver/Git CAS→manualpull/Store; source funcs in report",
+    "actual": "fixedfile33bytes+3bodychunks reassembled hash exact; manualpull modelcalls0; actualoriginalTasknative",
+    "evidence": "typedfacts.json:delivery-preserved-and-native-supplement",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "G05",
+    "basis": "spec §5/6.1/6.3/7/8; AB08–16/19/20; E04–08/E12",
+    "expected": "supplement and rejected controlintents separate cloudconfirmation",
+    "entry": "normal runHost→original Pi/MCP→original receiver/Git CAS→manualpull/Store; source funcs in report",
+    "actual": "r1 pending publication→receiver→pullr2; r2deliver→native rejected→receiver→verified rejected claimnull",
+    "evidence": "typedfacts.json",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "NR23",
+    "basis": "spec §5/6.1/6.3/7/8; AB08–16/19/20; E04–08/E12",
+    "expected": "verified same-rev rejected permits internalchoice retaininghistory",
+    "entry": "normal runHost→original Pi/MCP→original receiver/Git CAS→manualpull/Store; source funcs in report",
+    "actual": "normalHost choose-internal200; originalworks/history deep-equal; noMCPwrites",
+    "evidence": "typedfacts.json:confirmed-rejected-choose-internal-and-quota",
+    "result": "PASS_FIXED"
+  },
+  {
+    "id": "G06",
+    "basis": "spec §5/6.1/6.3/7/8; AB08–16/19/20; E04–08/E12",
+    "expected": "window remainsoccupied",
+    "entry": "normal runHost→original Pi/MCP→original receiver/Git CAS→manualpull/Store; source funcs in report",
+    "actual": "same normalHost normalauthorize429 external_policy_rate_limited; noredispatch",
+    "evidence": "typedfacts.json:confirmed-rejected-choose-internal-and-quota",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "G07",
+    "basis": "spec §5/6.1/6.3/7/8; AB08–16/19/20; E04–08/E12",
+    "expected": "afterwindow new explicitgrant possible retainingoldhistory",
+    "entry": "normal runHost→original Pi/MCP→original receiver/Git CAS→manualpull/Store; source funcs in report",
+    "actual": "actualverifiedHostledger copy + actualStore/Dispatchnow25h; newgrant/work created, oldgrant/work retained; nofake-ready",
+    "evidence": "typedfacts.json:actual-ledger-window-and-negative-guards",
+    "result": "PASS_CONSTRUCTOR_CLOCK_SEAM_NOT_NORMAL_HOST_CLOCK"
+  },
+  {
+    "id": "G08",
+    "basis": "spec §5/6.1/6.3/7/8; AB08–16/19/20; E04–08/E12",
+    "expected": "unproved/wrongrev/localaccepted no cloudterminal notended",
+    "entry": "normal runHost→original Pi/MCP→original receiver/Git CAS→manualpull/Store; source funcs in report",
+    "actual": "threeactualDispatch/Store negatives afterwindow each409 external_work_active; localaccepted usesrealpre-review deliveredr2snapshot",
+    "evidence": "typedfacts.json:actual-ledger-window-and-negative-guards",
+    "result": "PASS_ISOLATED_LEDGER_NEGATIVES"
+  },
+  {
+    "id": "G09",
+    "basis": "spec §5/6.1/6.3/7/8; AB08–16/19/20; E04–08/E12",
+    "expected": "UNKNOWN/submitted/unconfirmedstop cannotresetquota ordispatch",
+    "entry": "normal runHost→original Pi/MCP→original receiver/Git CAS→manualpull/Store; source funcs in report",
+    "actual": "each409 external_work_pending_verification; seededbeforeoldgrantexpires inisolatedledgerthenadvanceclock",
+    "evidence": "typedfacts.json:actual-ledger-window-and-negative-guards",
+    "result": "PASS_ISOLATED_LEDGER_NEGATIVES"
+  },
+  {
+    "id": "G10",
+    "basis": "spec §5/6.1/6.3/7/8; AB08–16/19/20; E04–08/E12",
+    "expected": "cancelpending untilcloudconfirmation; noimplicitpoll",
+    "entry": "normal runHost→original Pi/MCP→original receiver/Git CAS→manualpull/Store; source funcs in report",
+    "actual": "separateTask normalcancel retainsclaimeduntilreceiver/pull→cancelled; finalpages/settings0additionalGitHubcalls",
+    "evidence": "typedfacts.json",
+    "result": "PASS_ENGINEERING"
+  },
+  {
+    "id": "G11",
+    "basis": "spec §5/6.1/6.3/7/8; AB08–16/19/20; E04–08/E12",
+    "expected": "priorFAIL/officialpublicevidence remainsaccessible",
+    "entry": "normal runHost→original Pi/MCP→original receiver/Git CAS→manualpull/Store; source funcs in report",
+    "actual": "81a478 Gitobjects all16 c506FAIL package files hash-identical; original116 remote handoff remains previouslyverified",
+    "evidence": "identity.json;prior frozen archive-handoff-remote.json",
+    "result": "PASS_HANDOFF"
+  },
+  {
+    "id": "RW01",
+    "basis": "spec §5/6.1/6.3/7/8; AB08–16/19/20; E04–08/E12",
+    "expected": "atomic legitimate Store writes must not masquerade asledgercorruption fornormalreaders",
+    "entry": "normal runHost→original Pi/MCP→original receiver/Git CAS→manualpull/Store; source funcs in report",
+    "actual": "Same original publicHost probe:4320/4320 reads200,1800 originalatomicwrites,version1801,quiet20/20,validJSON; no corruption/BUSY observed",
+    "evidence": "store-read-race-observations.json;store-read-race.ts;raw/store-read-race.jsonl",
+    "result": "PASS_FIXED"
+  },
+  {
+    "id": "G12",
+    "basis": "spec §5/6.1/6.3/7/8; AB08–16/19/20; E04–08/E12",
+    "expected": "checks scoped; noinheritUI/CI/liveplatform success",
+    "entry": "normal runHost→original Pi/MCP→original receiver/Git CAS→manualpull/Store; source funcs in report",
+    "actual": "79 scoped repository testsPASS; actual platform install/account/credentials/signing/Actions/CI/UIuseracceptance NOT_RUN by this reviewer",
+    "evidence": "raw/targeted.tap;report.json",
+    "result": "LIMITED_SCOPE"
+  },
+  {
+    "id": "RW02",
+    "basis": "§6.3/8;AB10/16/17;E05/E07",
+    "expected": "Reopen only alreadyopened zero-link handles; preserve strict hardlink/symlink/size/schema/JSON",
+    "entry": "actualnormalrunHost publicGET summary→ExternalWorkStore.#load",
+    "actual": "real hardlink(nlink2),symlink,malformedJSON,schema999,64MiB+1,directory each503corrupt; inode/size/link/backingbytes unchanged; restore onlyown syntheticinput then200, originalSHA/version1801 retained",
+    "evidence": "store-read-race-observations.json:strictNegatives/integrityAfterStrict",
+    "result": "PASS_ENGINEERING_STRICT_NEGATIVES"
+  },
+  {
+    "id": "RW03",
+    "basis": "§6.3;AB10/19;E05",
+    "expected": "Finite reads and no abandoned opened handle on retry",
+    "entry": "ExternalWorkStore.#load",
+    "actual": "source has8totalopen attempts;continue executesfinally close eachattempt; onlyisFile+nlink0 retries, exhaustion409busy. Othernegativepaths throwwithoutretry. Actualforced8-consecutiveexhaustion andfdleaktracing NOT_RUN; stress had0failures",
+    "evidence": "src/host/external-work-store.ts:784–803;store-read-race-observations.json",
+    "result": "PASS_SOURCE_CONTRACT_WITH_NOT_RUN_LIMIT"
+  }
+]
