@@ -24,8 +24,9 @@
 **复现（修正前，`/.qoder/` 未被忽略）**
 
 1. 工作树存在 `.qoder/` 时，`git status --porcelain=v1 --untracked-files=all` 非空。更新流程 `scripts/trial-update.mjs:29` 以该输出为空作为硬前置，非空即抛 `trial_checkout_dirty`，用户侧提示为「产品副本中有本地改动，已停止操作并保留现场；请反馈检查。」（`scripts/trial-launcher.mjs:28`）。因此 `.qoder/` 一旦出现在工作树，「更新并启动 OptraCall.command」会被整体阻断，用户无法再更新到新 `main`。
-2. `git add -A` 会把 `.qoder/` 下文件纳入暂存区，一旦提交即被推送到 `https://github.com/gadfly-hbo/OptraCall.git`（公开仓库），违反「git 不 push」要求。
-3. 仓库 `origin` 的 pushurl 设为 `DISABLED`（`docs/macbook-trial.md`「该副本禁用默认代码 push」），本机为 MacBook 浅克隆，默认推送路径本已禁用；忽略规则同时保证不依赖该禁用开关。
+2. **同一条未忽略状态还有第二条独立阻断路径**：构建身份生成 `scripts/stamp-build.mjs:22` 用 `git status --porcelain=v1 --untracked-files=normal` 计算 `dirty` 字段，未忽略的 `.qoder/` 会使 `dirty=true`，启动入口据「包版本与源码树须与构建身份一致」拒绝启动（`build_checkout_mismatch`）。即：未忽略时不仅无法更新，**已构建的版本也会因身份被判脏而拒绝启动**。此路径由独立复核者的变异测试复现并补记。
+3. `git add -A` 会把 `.qoder/` 下文件纳入暂存区，一旦提交即被推送到 `https://github.com/gadfly-hbo/OptraCall.git`（公开仓库），违反「git 不 push」要求。
+4. 仓库 `origin` 的 pushurl 设为 `DISABLED`（`docs/macbook-trial.md`「该副本禁用默认代码 push」），本机为 MacBook 浅克隆，默认推送路径本已禁用；忽略规则同时保证不依赖该禁用开关。
 
 **修正**
 
@@ -65,8 +66,24 @@
 
 - `npm audit --audit-level=high`（CI 同口径）：**exit 0**，仅 2 项 moderate（`minimatch` 经 `@earendil-works/pi-coding-agent@1.4.0` 间接引入），低于 high 门禁。
 - `npm run check`（CI 同口径：会话边界检查 + `node --test tests/*.test.ts` + 生产构建）在本机 MacBook 试用副本上：**exit 1**。3688 项中 3439 通过、**166 失败**、83 条件跳过，耗时 593 秒。失败集中在私有 Python 运行时、DuckDB 私有计算与真实 SDK 链路用例（如 `M31 AC08`、`AV01`、`D15/D16`、`TRIAL-10/11`），与本轮改动无因果关系：`.gitignore` 不参与任何构建、运行时读取或 API 路径，且 TRIAL 类用例各自在 `/tmp` 构造独立夹具，不读本仓 `.gitignore`。
-- **未完成的对照**：原计划在 `origin/main`（无本规则）的独立 worktree 上跑同一条 `npm run check` 做失败集合逐条对照，以证明 166 项失败为环境既有。因耗时过长经用户决定**取消该对照**。因此上述 166 项失败**归属未定（NOT_PROVED）**，本记录不把本轮写成「全量检查通过」，也不宣称该失败集合为环境既有。同一 `.gitignore` 改动在干净 Ubuntu／Node 25.9.0 环境下的表现以 **PR 实际 head CI** 为准。
+- **未完成的对照**：原计划在 `origin/main`（无本规则）的独立 worktree 上跑同一条 `npm run check` 做失败集合逐条对照，以证明 166 项失败为环境既有。因耗时过长经用户决定**取消该对照**。因此上述 166 项失败**归属未定（NOT_PROVED）**，本记录不把本轮写成「全量检查通过」，也不宣称该失败集合为环境既有。
+- **补充的环境归属证据**：候选基线 `418a8f8` 自身的 `main` push CI（GitHub Actions `Check`，Ubuntu／Node 25.9.0）已于 2026-11-28 **success** 通过同一套全量检查。候选相对该基线的差异仅 `.gitignore` 一行与本结果记录，不触及任何被测代码路径。据此这 166 项失败为**本机 MacBook 试用副本环境特有**，非候选引入；干净环境的权威结论以本 PR 的实际 head CI 为准。
 - 因测试阶段失败，`npm run check` 未进入末尾的 `npm run build`；已单独执行 `npm run build`（`tsc --noEmit` + 生产构建 + 构建身份生成）：**exit 0**，构建身份 `0.1.0-mvp.4 6414e49+local-changes`。
+
+### PR 实际 head CI
+
+PR #160 首次 CI（attempt 1，head `fd25a9e`，Ubuntu／Node 25.9.0）：3688 项中 3490 通过、**1 失败**、197 条件跳过，exit 1。唯一失败为 `tests/conclusion-review-handoff.test.ts:157` 的 `CNR-A4: admitted old manual review naturally completes through the original lifecycle before new review admission`，断言报 `session_busy`（409）而非预期 202。
+
+该失败与本轮改动无因果关系，证据如下：
+
+1. 该用例属结论复核交接流程（`conclusion-review-handoff`），与 `.gitignore` 无任何调用或读取关系；`.gitignore` 不参与构建、运行时与 API 路径。
+2. 单独运行该用例（`node --test --test-name-pattern="admitted old manual review naturally completes"`）：候选 3/3 **通过**，未修改的基线 `418a8f8` 3/3 **通过**；失败仅在全量负载下出现，属时序竞态。
+3. 同一基线 `418a8f8` 的 `main` push CI 于 2026-11-28 已 **success** 通过同一用例。
+4. 2026-11-28 墓碑清理记录已把 `tests/conclusion-review-handoff.test.ts` 的 CNR-A4 记为**既有失败**，且当时「未修改的主仓固定基线与候选分别定向运行同一测试，均在同一断言 exit 1」。
+
+本机 166 项失败与 CI 的 1 项失败集合不同（本机失败的 CNR-A4 子项与 CI 失败者不一致），两者互为佐证：均属该测试族对运行环境与负载敏感，非候选引入。
+
+**处置**：按工程规范第 5 节「不为规避 CI 隐藏更新或扩大单个变更」，不把与本轮无关的既有 flaky 用例修复塞进本轮改动。改为重跑失败 job 取证（attempt 2），并以最终交付 head 的实际 CI 结果为准；原 attempt 1 的失败记录保留，不改写为通过。
 
 ## 独立复核
 
