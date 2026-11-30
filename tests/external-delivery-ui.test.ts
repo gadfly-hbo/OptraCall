@@ -462,32 +462,31 @@ test('S6b assets panel: without reads or grants the panel stays honest and never
   } finally { ui.close(); }
 });
 
-test('S6b settings partition: core four rows, optional three rows unverified-disabled, no simulation buttons', async t => {
+test('S6b settings partition: E09 four frozen sections (GitHub / cloud receiver / local MCP / postponed scope), no simulation buttons', async t => {
   const h = await harness(async (url: string) => String(url).endsWith('/settings') ? Response.json(unverifiedSettings) : Response.json({}));
   const ui = h.mount(h.ExternalDispatchSettings, {});
   try {
     await ui.settle();
     assert.match(ui.text(), /外派与执行方式/);
-    assert.match(ui.text(), /基础路径/);
-    assert.match(ui.text(), /GitHub/);
-    assert.match(ui.text(), /资产与工作 MCP|资产与工作MCP/);
-    assert.match(ui.text(), /资源/);
-    assert.match(ui.text(), /1 work \/ 24|通用联合测试|联合测试/);
-    assert.match(ui.text(), /未配置/);
-    assert.match(ui.text(), /不阻断内部任务/, 'the core not configured never blocks internal work');
-    assert.match(ui.text(), /可选适配/);
-    assert.match(ui.text(), /WorkBuddy/);
-    assert.match(ui.text(), /API\/在线/);
-    assert.match(ui.text(), /Connector/);
-    assert.match(ui.text(), /未验证/);
-    assert.match(ui.text(), /禁用/, 'the optional adapter stays disabled while unverified');
-    assert.match(ui.text(), /3 次|3次/, 'the trigger quota snapshot is shown');
+    // E09: the settings view is rebuilt into the frozen four sections.
+    assert.match(ui.text(), /GitHub 外派连接/, '① GitHub section');
+    assert.match(ui.text(), /GitHub 云端接单器/, '② cloud receiver section');
+    assert.match(ui.text(), /本地语义与分析资产 MCP|本地资产 MCP/, '③ local asset MCP section');
+    assert.match(ui.text(), /后续范围/, '④ postponed scope section');
+    assert.match(ui.text(), /一次性接入由维护者完成，产品不提供安装\/权限变更按钮/, 'no install/permission-change button');
+    assert.match(ui.text(), /Host 自动管理/, 'the local MCP is Host-managed');
+    assert.match(ui.text(), /尚无会话记录/, 'no session yet is honest');
+    assert.match(ui.text(), /不可用（本期延期）/, 'the remote MCP entry stays unavailable');
+    assert.match(ui.text(), /WorkBuddy 自动触发/, 'WB appears only as postponed scope');
+    // E09 removes the old WB optional-adapter card and the protected-MCP copy.
+    assert.ok(!/可选适配/.test(ui.text()), 'the WB optional-adapter card is removed');
+    assert.ok(!/资产与工作 MCP/.test(ui.text()), 'the old protected-MCP copy is removed');
     assert.ok(!/模拟/.test(ui.text()), 'prototype simulation controls are never ported');
-    assert.ok(!/已启用/.test(ui.text()), 'the unverified adapter never claims enabled');
+    assert.ok(!/已就绪/.test(ui.text()), 'an unconfigured receiver never claims ready');
   } finally { ui.close(); }
 });
 
-test('S6b settings partition: a verified GitHub core surfaces green while the optional gate stays honest', async t => {
+test('S6b settings partition: a verified GitHub connection surfaces green while the receiver stays honest', async t => {
   const verified = {
     core: {
       github: { status: 'verified', verified: true, accountLabel: 'gadfly-hbo' },
@@ -501,10 +500,11 @@ test('S6b settings partition: a verified GitHub core surfaces green while the op
   try {
     await ui.settle();
     assert.match(ui.text(), /gadfly-hbo/);
-    assert.match(ui.text(), /已核验/, 'the verified GitHub row is labeled from the real connection');
+    assert.match(ui.text(), /已核验/, 'the verified GitHub connection is labeled from the real connection');
     const pills = findAll(ui.tree(), node => node.props?.['data-tone']).map(node => node.props['data-tone']);
-    assert.ok(pills.includes('green'), 'a verified row uses the green tone');
-    assert.match(ui.text(), /未验证/, 'the remaining core rows stay honest');
+    assert.ok(pills.includes('green'), 'the verified GitHub connection uses the green tone');
+    assert.match(ui.text(), /后续范围/, 'the frozen fourth section is still present');
+    assert.ok(!/已就绪/.test(ui.text()), 'the unconfigured receiver never claims ready');
   } finally { ui.close(); }
 });
 

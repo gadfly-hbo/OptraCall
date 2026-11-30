@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ExternalTaskSummary } from '../external-work-types.ts';
-import { chooseInternalCompletion, externalDispatchErrorText, readTaskExternalDispatch } from './external-dispatch-client.ts';
+import { chooseInternalCompletion, cloudPhaseView, externalDispatchErrorText, localTime, readTaskExternalDispatch, type ExternalWorkSummaryV2Entry } from './external-dispatch-client.ts';
 import { externalWorkStatusView } from './ExternalWorkPanel.tsx';
 import './external-dispatch.css';
 
@@ -8,6 +8,8 @@ import './external-dispatch.css';
  * 右栏「工作方式」卡（冻结 Demo collabCard 的生产实现）：
  * 未授权零外部注记；[在 OptraCall 内完成] 主 / [通过 GitHub 外派] 次；
  * 已外派时改为真实台账状态摘要 + 查看协作进展。内部选择仅记录意图，零出站动作。
+ * v0.5 E09：已授权 v2 工作显示真实云端主状态（claimed=已领取，待开工 与 running=执行中 分开）
+ * 与上次拉取时间（未拉取则「尚未拉取」；本地记录，非实时）；legacy 工作只标注待核对，不拉取。
  */
 
 export type TaskWorkModeCardProps = {
@@ -48,7 +50,7 @@ export function TaskRetentionCard({ taskName, hasDraft, sourceCase, onOpenReport
 }
 
 export function TaskWorkModeCard({ projectId, taskId, suggestion, busy, archived, refreshToken, onSummary, onAuthorize, onOpenWork }: TaskWorkModeCardProps) {
-  const [view, setView] = useState<ExternalTaskSummary>();
+  const [view, setView] = useState<{ internalChoice: string | null; works: ExternalWorkSummaryV2Entry[] }>();
   const [error, setError] = useState('');
   const [actionError, setActionError] = useState('');
   const [working, setWorking] = useState(false);
@@ -63,7 +65,11 @@ export function TaskWorkModeCard({ projectId, taskId, suggestion, busy, archived
   }, [projectId, taskId, nonce, refreshToken]);
   const activeWorks = view?.works.filter(work => work.status !== 'cancelled') ?? [];
   const latest = activeWorks[activeWorks.length - 1];
-  const status = latest ? externalWorkStatusView(latest) : undefined;
+  // v0.5 E09：v2 工作显示云端可信主状态（仅代表上次拉取）；legacy/未拉取回落到台账状态视图。
+  const snapshot = latest?.protocol === 'optracall-work/v2' ? latest.cloudPull?.lastSuccess ?? null : null;
+  const status = latest ? (snapshot ? cloudPhaseView(snapshot.phase) : externalWorkStatusView(latest)) : undefined;
+  const isV2 = latest?.protocol === 'optracall-work/v2';
+  const lastPullLine = isV2 ? (snapshot ? `上次拉取：${localTime(snapshot.pulledAt)}；本地记录，非实时。` : '上次拉取：尚未拉取；目前只保存发布回执。') : null;
   const chooseInternal = async () => {
     setWorking(true); setActionError('');
     try { await chooseInternalCompletion(projectId, taskId); setNonce(value => value + 1); }
@@ -79,11 +85,13 @@ export function TaskWorkModeCard({ projectId, taskId, suggestion, busy, archived
       {error && <div className="ed-notice" data-tone="error" role="alert">{error}<button type="button" className="text-button" onClick={() => setNonce(value => value + 1)}>重新读取</button></div>}
       {status && latest ? <>
         <h3>{latest.summary}</h3>
+        {latest.protocol !== 'optracall-work/v2' && <p className="ed-muted">旧版工作，待核对/迁移安排；不提供一键拉取。</p>}
         <dl className="ed-meta section-space">
           <div><dt>外派渠道</dt><dd>GitHub Issue{latest.publications.some(item => item.action === 'issue-create' && item.issueId) ? ` · Issue #${latest.publications.find(item => item.action === 'issue-create')!.issueId!}` : ''}</dd></div>
-          <div><dt>执行方式</dt><dd>{latest.claim ? `已领取 · ${latest.claim.principal}` : '已批准通用 Agent 集合 · 首个认证有效领取'}</dd></div>
+          <div><dt>执行方式</dt><dd>{snapshot?.claim ? `已领取 · ${snapshot.claim.principal}` : latest.claim ? `已领取 · ${latest.claim.principal}` : '已批准可信 GitHub 账户 · 首个有效领取'}</dd></div>
           <div><dt>状态</dt><dd>{status.label} · 交付 {latest.deliveryCount} · 核验 {latest.reviewCount}</dd></div>
         </dl>
+        {lastPullLine && <p className="ed-muted section-space">{lastPullLine}</p>}
         <button type="button" className="primary-button section-space" onClick={onOpenWork}>查看协作进展 →</button>
       </> : <>
         <div className="eyebrow">Agent 的建议</div>

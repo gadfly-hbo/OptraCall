@@ -98,6 +98,7 @@ import type { CloudWorkReceiverConfig } from './cloud-work-receiver/types.ts';
 import { ExternalDeliveryPreservation } from './external-delivery.ts';
 import { WorkBuddyAdapter } from './workbuddy-adapter.ts';
 import { ExternalWorkError, externalAssetRefText } from './external-work-types.ts';
+import { externalWorkPublicationTemplate, renderExternalWorkIssue } from './external-work-issue.ts';
 import { ServiceConnectionError, isServiceId, serviceKeys, serviceRecord, servicePolicyFingerprint, type TaskServiceBindings } from './service-connection-types.ts';
 import { readTradeAreaStatus } from './trade-area-status.ts';
 import { CaseStore, CaseStoreError } from './case-store.ts';
@@ -2472,6 +2473,10 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
   const externalMcpStart = protectedMcp ? ready.then(() => protectedMcp.start()) : undefined;
   let externalMcpFailure: unknown;
   externalMcpStart?.catch(error => { externalMcpFailure = error; });
+  // v0.5 E09（加法）：最近一次任务会话快照里观察到的 capabilities.localAssetMcp（设置页第③区的真实状态）。
+  // 观察点在 taskState（打开任务/SSE 快照都会经过）；Host 重启后尚无会话经过时保持 null＝「尚无会话记录」，
+  // 绝不伪造运行状态。字段只含工具名与调用计数/失败枚举，不含路径、令牌或正文。
+  let lastLocalAssetMcpObservation: { observedAt: string; projectId: string; taskId: string; tools?: string[]; clientCalls?: number; serverHandlerCalls?: number; failure?: string } | null = null;
   async function taskState(projectId: string, taskId: string, activate = false, inMutation = false) {
     let { project, task } = await pair(projectId, taskId);
     await checkReceivedHistory({ project, task }, { signal: AbortSignal.timeout(30000), assertCurrent() { if (closing) throw new RequestFault(409, 'host_closing'); } });
@@ -2508,6 +2513,19 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     const execution = projectSessions.executionState(ref);
     snapshot.capabilities = { ...snapshot.capabilities, serviceConnections: await taskServiceEligibility(projectId, taskId) };
     snapshot = await presentFrameworkHistory(projectId, taskId, { ...snapshot, status: execution.busy ? 'running' : 'idle', ...(execution.cleanupRequestId ? { cleanupRequestId: execution.cleanupRequestId } : {}) });
+    // v0.5 E09（加法）：记录最近一次任务会话的本地资产 MCP 能力，供设置页第③区如实显示。
+    // 只观察 project-session 已经计算出的 capabilities，绝不新启会话、不改 src/agent；无该能力时保持不动。
+    const observedMcp = (snapshot.capabilities as Record<string, unknown> | undefined)?.localAssetMcp;
+    if (observedMcp && typeof observedMcp === 'object') {
+      const caps = observedMcp as { tools?: string[]; clientCalls?: number; serverHandlerCalls?: number; failure?: string };
+      lastLocalAssetMcpObservation = {
+        observedAt: new Date().toISOString(), projectId, taskId,
+        ...(caps.tools ? { tools: [...caps.tools] } : {}),
+        ...(typeof caps.clientCalls === 'number' ? { clientCalls: caps.clientCalls } : {}),
+        ...(typeof caps.serverHandlerCalls === 'number' ? { serverHandlerCalls: caps.serverHandlerCalls } : {}),
+        ...(caps.failure ? { failure: caps.failure } : {}),
+      };
+    }
     return { project: decorateProject(project), task, snapshot };
   }
   async function settleProjectRun(owner: ProjectOwner, context: SessionContext<ProjectOwner>, requestId: string, startedAt: string, result?: Record<string, any>) {
@@ -3510,6 +3528,13 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
         // the protected MCP endpoint and the generic executor closed loop are not
         // exercised in this slice and are reported as such (never pre-approved).
         const github = (await serviceConnections.list()).find(connection => connection.service === 'github');
+        // v0.5 E09（加法）：云端接单器真实就绪状态；ready 时附带受审 workflow 路径/ref/版本（非机密），
+        // 供设置页第②区在就绪时才显示。未就绪只出 reason，绝不标就绪。
+        const receiver = await externalCloudReceiverReadiness();
+        const receiverConfig = receiver.ready ? await externalCloudReceiverConfig().catch(() => null) : null;
+        const cloudReceiver = receiver.ready
+          ? { ready: true, ...(receiverConfig ? { workflow: { path: receiverConfig.workflowPath, ...(receiverConfig.stateRef ? { stateRef: receiverConfig.stateRef } : {}), reviewedCodeSha: receiverConfig.reviewedCodeSha } } : {}) }
+          : { ready: false, ...(receiver.reason ? { reason: receiver.reason } : {}) };
         json(response, 200, {
           core: {
             github: { status: github?.status ?? 'disconnected', verified: github?.status === 'verified', ...(github?.accountLabel ? { accountLabel: github.accountLabel } : {}) },
@@ -3519,6 +3544,9 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
             executorClosedLoop: { verified: false, reason: 'executor_closed_loop_not_exercised' },
           },
           optional: await externalWorkbuddy.settingsView(),
+          // v0.5 E09（加法）：云端接单器与本地资产 MCP 的真实状态（第②③区）。localMcp=null 表示尚无会话记录。
+          cloudReceiver,
+          localMcp: lastLocalAssetMcpObservation,
         });
         return;
       }
@@ -4160,13 +4188,52 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
               for (const work of summary.works) {
                 const pull = pullByWork.get(work.workId);
                 const deliveries = await externalWorkStore.listDeliveries(work.workId);
-                const deliveryPreservation = deliveries.map(delivery => ({
-                  deliveryId: delivery.deliveryId, revision: delivery.revision, preservation: delivery.preservation, late: delivery.late,
-                  ...(delivery.preservationReason === undefined ? {} : { preservationReason: delivery.preservationReason }),
-                  files: (delivery.storage ?? []).map(entry => ({ logicalPath: entry.logicalPath, sha256: entry.sha256, bytes: entry.bytes })),
-                  links: delivery.links ?? [],
-                }));
-                works.push({ ...work, cloudPull: pull ? { lastSuccess: pull.lastSuccess ?? null, lastAttempt: pull.lastAttempt, preserve: pull.preserve ?? null } : null, deliveryPreservation });
+                const reviews = await externalWorkStore.listReviews(work.workId);
+                const deliveryPreservation = deliveries.map(delivery => {
+                  // v0.5 E09：本地保全/核验分区所需加法字段——pulledAt（本地拉取）与 cloud.acceptedAt（云端接受）
+                  // 分开；review 是该交付最近一次原 Agent 结论；bodyPreview 是评论真实正文前 200 字（Host 切片）。
+                  // 绝不出 Host 私有 relativePath/dataRoot，也不合并云端与本地时间。
+                  const latestReview = reviews.filter(review => review.deliveryId === delivery.deliveryId).at(-1);
+                  return {
+                    deliveryId: delivery.deliveryId, revision: delivery.revision, preservation: delivery.preservation, late: delivery.late,
+                    ...(delivery.preservationReason === undefined ? {} : { preservationReason: delivery.preservationReason }),
+                    ...(delivery.pulledAt === undefined ? {} : { pulledAt: delivery.pulledAt }),
+                    ...(delivery.cloud === undefined ? {} : { cloudAcceptedAt: delivery.cloud.acceptedAt }),
+                    review: latestReview ? { decision: latestReview.decision, reason: latestReview.reason } : null,
+                    bodyPreview: delivery.body ? delivery.body.text.slice(0, 200) : null,
+                    files: (delivery.storage ?? []).map(entry => ({ logicalPath: entry.logicalPath, sha256: entry.sha256, bytes: entry.bytes })),
+                    links: delivery.links ?? [],
+                  };
+                });
+                // v0.5 E09：Issue 预览与 v2 机器段来自 external_work_read 的同源渲染（不手工搬运）。
+                // grant 必须与 work.grantVersion 精确匹配且归属本 project/task，否则一律 null（不猜测、不伪造）。
+                const fullWork = await externalWorkStore.getWork(work.workId);
+                const grant = await externalWorkStore.getGrant(work.grantId);
+                const matchedGrant = grant && grant.grantVersion === work.grantVersion && grant.projectId === projectId && grant.taskId === taskId ? grant : null;
+                const protocol = matchedGrant?.protocol;
+                const publicationTemplate = fullWork ? await externalWorkPublicationTemplate(externalWorkStore, matchedGrant, fullWork) : null;
+                // 已发布修订没有待发布模板；只有用同一确定性渲染器逐字节复现出与发布回执 bodyHash 一致的
+                // 正文时才暴露只读回放（sha256 不匹配一律 null，绝不用相近内容冒充已发布正文）。
+                let issuePreview: { revision: number; body: string; bodySha256: string } | null = null;
+                if (!publicationTemplate && protocol === 'optracall-work/v2' && matchedGrant && fullWork) {
+                  const publications = await externalWorkStore.listPublications(work.workId);
+                  const created = publications.find(item => item.action === 'issue-create' && item.status === 'succeeded');
+                  if (created) {
+                    try {
+                      const body = renderExternalWorkIssue(matchedGrant, fullWork, 1, 'issue-create');
+                      const bodySha256 = createHash('sha256').update(body, 'utf8').digest('hex');
+                      if (bodySha256 === created.bodyHash) issuePreview = { revision: 1, body, bodySha256 };
+                    } catch { issuePreview = null; }
+                  }
+                }
+                works.push({
+                  ...work,
+                  ...(protocol === undefined ? {} : { protocol }),
+                  cloudPull: pull ? { lastSuccess: pull.lastSuccess ?? null, lastAttempt: pull.lastAttempt, preserve: pull.preserve ?? null } : null,
+                  deliveryPreservation,
+                  publicationTemplate: publicationTemplate ?? null,
+                  ...(issuePreview ? { issuePreview } : {}),
+                });
               }
               json(response, 200, { summary: { ...summary, works }, pause, pull: { mode: 'manual', polling: false } });
               return;

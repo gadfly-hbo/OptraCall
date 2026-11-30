@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react';
-import { externalDispatchErrorText, readExternalDispatchSettings, type ExternalDispatchSettings as ExternalDispatchSettingsView } from './external-dispatch-client.ts';
+import { externalDispatchErrorText, localTime, readExternalDispatchSettings, type ExternalDispatchSettings as ExternalDispatchSettingsView } from './external-dispatch-client.ts';
 import './external-dispatch.css';
 
 /**
- * 设置·连接与执行方式中的「外派与执行方式」分区（冻结 Demo #setup 的生产实现，additive 挂入
- * ServiceConnections 设置视图）。基础路径卡（GitHub／资产与工作 MCP／资源／通用联合测试）与
- * 可选适配卡（WorkBuddy API/在线、Connector、联合测试）分开显示：全部数据来自真实 Host
- * 设置事实（settingsView），未验证的可选适配保持禁用陈述，绝不显示模拟按钮或已启用假象；
- * 核心未配置不阻断内部任务。
+ * 设置·连接与执行方式中的「外派与执行方式」分区（冻结 Demo v0.5 #setup 的生产实现）。
+ * v0.5 E09 四区：① GitHub 外派连接（真实连接/账号/仓库范围）；② GitHub 云端接单器
+ * （ready/reason 中文；一次性接入由维护者完成，产品不提供安装/权限变更按钮；workflow 路径/ref/
+ * 受审版本只在 ready 且 Host 提供时显示）；③ 本地语义与分析资产 MCP（Host 自动管理，随原任务会话
+ * 启动，无端口/证书配置；最近一次任务会话的 capabilities.localAssetMcp 如实显示，失败可定位，
+ * 「重试」只提示在原任务重新发起，产品不伪造重启）；④ 后续范围（WB 自动触发、第三方本地/远端资产
+ * MCP、云端资产库/同步、飞书邮箱完整外派、远程 Skill 计算、正式资产写入——仅说明，无任何可启用
+ * 开关；远端 MCP 入口保持不可用（本期延期））。WB 可选适配卡与「资产工作 MCP」旧文案已删除；
+ * 不显示任何模拟按钮；核心未配置不阻断内部任务。
  */
 
 const githubStatusLabel: Record<string, { label: string; tone: 'green' | 'amber' | 'red' | 'gray' }> = {
@@ -19,16 +23,20 @@ const githubStatusLabel: Record<string, { label: string; tone: 'green' | 'amber'
   error: { label: '核验未通过', tone: 'red' },
   disconnected: { label: '未配置', tone: 'gray' },
 };
-const testLabel: Record<string, { label: string; tone: 'green' | 'amber' | 'red' | 'gray' }> = {
-  passed: { label: '通过', tone: 'green' },
-  failed: { label: '未通过', tone: 'red' },
-  unverified: { label: '未验证', tone: 'gray' },
+
+/** 云端接单器 reason → 中文；未知 reason 保留原枚举，可定位。 */
+const receiverReasonText: Record<string, string> = {
+  cloud_receiver_not_configured: '未配置',
+  protection_unverified: '保护或写者证明未核验',
+  receiver_not_installed: '接单工作流尚未安装',
+  state_ref_missing: '可信状态存储缺失',
 };
 
 export function ExternalDispatchSettings() {
   const [settings, setSettings] = useState<ExternalDispatchSettingsView>();
   const [error, setError] = useState('');
   const [nonce, setNonce] = useState(0);
+  const [retryHint, setRetryHint] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
     readExternalDispatchSettings(controller.signal)
@@ -37,40 +45,83 @@ export function ExternalDispatchSettings() {
     return () => controller.abort();
   }, [nonce]);
   const github = settings ? (githubStatusLabel[settings.core.github.status] ?? githubStatusLabel.disconnected!) : githubStatusLabel.disconnected!;
-  const coreReady = settings?.core.github.verified === true && settings.core.protectedMcp.available && settings.core.executorClosedLoop.verified;
-  const optional = settings?.optional;
+  const receiver = settings?.cloudReceiver ?? null;
+  const receiverLabel = receiver?.ready
+    ? { label: '已就绪', tone: 'green' as const }
+    : receiver && receiver.reason && receiver.reason !== 'cloud_receiver_not_configured'
+      ? { label: `未就绪（${receiverReasonText[receiver.reason] ?? receiver.reason}）`, tone: 'amber' as const }
+      : { label: receiverReasonText.cloud_receiver_not_configured!, tone: 'gray' as const };
+  const localMcp = settings?.localMcp ?? null;
+  const localMcpState = localMcp
+    ? localMcp.failure
+      ? { label: '未就绪', tone: 'red' as const }
+      : { label: '运行中（最近任务会话）', tone: 'green' as const }
+    : { label: '尚无会话记录', tone: 'gray' as const };
   return <section className="ed-settings" aria-label="外派与执行方式">
     <header className="ed-settings-intro">
       <h3>外派与执行方式</h3>
-      <p>核心路径就绪后，获准通用 Agent 可在授权内认领外派工作；可选适配未验证时保持禁用。核心未配置不阻断内部任务。</p>
+      <p>沿已有连接设置；本地 MCP 由产品自动管理，日常不填写技术字段。核心未配置不阻断内部任务。</p>
     </header>
     {error && <div className="ed-notice" data-tone="error" role="alert">{error}<button type="button" className="text-button" onClick={() => setNonce(value => value + 1)}>重读设置状态</button></div>}
     {!settings && !error && <p className="ed-notice" role="status">正在读取外派设置…</p>}
     {settings && <div className="ed-settings-grid">
-      <article className="ed-card" aria-label="基础路径">
-        <div className="ed-card-head"><h2>基础路径 · GitHub Issue＋资产工作 MCP</h2><span className="ed-pill" data-tone={coreReady ? 'green' : 'amber'}>{coreReady ? '核心路径就绪' : '核心路径未配置'}</span></div>
+      <article className="ed-card" aria-label="① GitHub 外派连接">
+        <div className="ed-card-head"><h2>GitHub 外派连接</h2><span className="ed-pill" data-tone={github.tone}>{github.label}</span></div>
         <div className="ed-card-body">
-          <p>获准通用 Agent 自主领取；不需要可选适配的账号、在线助手或其 Connector。</p>
-          <dl className="ed-meta section-space">
-            <div><dt>GitHub</dt><dd>{settings.core.github.verified ? `已核验 · ${settings.core.github.accountLabel ?? '当前账号'}` : `未配置（${github.label}）`} <span className="ed-pill" data-tone={github.tone}>{github.label}</span></dd></div>
-            <div><dt>资产与工作 MCP</dt><dd>{settings.core.protectedMcp.available ? '受保护入口已挂载，认证通用 Agent 接入' : `未挂载（${settings.core.protectedMcp.reason ?? '待接入'}）`} <span className="ed-pill" data-tone={settings.core.protectedMcp.available ? 'green' : 'amber'}>{settings.core.protectedMcp.available ? '就绪' : '待接入'}</span></dd></div>
-            <div><dt>资源</dt><dd>默认策略 1 work / 24 小时；较低已批准策略优先，超过默认需另行确认 <span className="ed-pill" data-tone="gray">默认生效</span></dd></div>
-            <div><dt>通用联合测试</dt><dd>{settings.core.executorClosedLoop.verified ? '领取/查读/回交/原任务核验闭环验证通过' : `未验证（${settings.core.executorClosedLoop.reason ?? 'not_exercised'}）`} <span className="ed-pill" data-tone={settings.core.executorClosedLoop.verified ? 'green' : 'gray'}>{settings.core.executorClosedLoop.verified ? '通过' : '未验证'}</span></dd></div>
-          </dl>
-          <p className="ed-muted section-space">真实产品需要自己的 GitHub 连接、受保护 MCP 入口与认证接单者。未配置这些外派条件，不阻断内部任务。</p>
+          {settings.core.github.verified
+            ? <>
+                <p>当前连接：{settings.core.github.accountLabel ?? '当前账号'}（已核验）。</p>
+                {settings.core.github.repositories?.length
+                  ? <p>仓库范围：{settings.core.github.repositories.join('、')}（来自已核验连接；任务级绑定以任务账号连接为准）。</p>
+                  : <p className="ed-muted">仓库范围按任务级可信绑定选择；本页不输入仓库地址。</p>}
+              </>
+            : <p role={settings.core.github.status === 'disconnected' ? 'alert' : undefined}>尚未连接 GitHub（{github.label}）。尚不能发布外派；内部工作和本地 MCP 不受影响。</p>}
+          <p className="ed-muted section-space">本页不输入真实令牌；连接与核验沿既有服务连接流程。</p>
         </div>
       </article>
-      <article className="ed-card" aria-label="可选适配">
-        <div className="ed-card-head"><h2>可选适配 · WorkBuddy 在线本机助手</h2><span className="ed-pill" data-tone={optional?.ready ? 'amber' : 'gray'}>{optional?.ready ? '工程闭环通过 · 真实联调另核' : '未验证，禁用'}</span></div>
+      <article className="ed-card" aria-label="② GitHub 云端接单器">
+        <div className="ed-card-head"><h2>GitHub 云端接单器</h2><span className="ed-pill" data-tone={receiverLabel.tone}>{receiverLabel.label}</span></div>
         <div className="ed-card-body">
-          <p>不作为纯 GitHub 外派的前提。只在用户选用且该具体配置的真实联合测试通过后，才允许尝试远程触发；单项通过不足以启用。</p>
-          <dl className="ed-meta section-space">
-            <div><dt>API/在线</dt><dd>{testLabel[optional?.verification.apiOnline ?? 'unverified'].label} <span className="ed-pill" data-tone={testLabel[optional?.verification.apiOnline ?? 'unverified'].tone}>{testLabel[optional?.verification.apiOnline ?? 'unverified'].label}</span></dd></div>
-            <div><dt>WorkBuddy Connector</dt><dd>{testLabel[optional?.verification.connector ?? 'unverified'].label} <span className="ed-pill" data-tone={testLabel[optional?.verification.connector ?? 'unverified'].tone}>{testLabel[optional?.verification.connector ?? 'unverified'].label}</span></dd></div>
-            <div><dt>联合测试</dt><dd>{optional?.verification.joint === 'passed' ? '触发→领取→同 MCP 查读→回交→原任务核验闭环通过；真实账号联调另核' : '未验证，不允许启用'} <span className="ed-pill" data-tone={optional?.verification.joint === 'passed' ? 'green' : 'gray'}>{optional?.verification.joint === 'passed' ? '通过' : '未验证 · 禁用'}</span></dd></div>
-            <div><dt>触发额度</dt><dd>每份授权最多 {optional?.quota.limit ?? 3} 次 API 触发（含修订）；submitted/UNKNOWN 占额，不跨轮次或修订重置</dd></div>
-          </dl>
-          <p className="ed-muted section-space">未验证状态由 Host 合同强制：任何触发请求都会被拒绝，纯 GitHub 路径不受影响、不消耗其额度。可跨机器调用，但目标助手须已授权在线且能访问受保护资产 MCP；不承诺唤醒睡眠电脑、启动退出应用或精确选定同账号多台设备。</p>
+          <p>仓库维护者一次性安装受审接单工作流与可信状态存储/保护，核对权限和 Actions 额度。启用后本机关闭也可接单。</p>
+          <p>本地仅按用户点击拉取；没有状态轮询，也不要求填写证书或端口。</p>
+          {receiver?.ready && receiver.workflow && <dl className="ed-meta section-space">
+            <div><dt>工作流</dt><dd className="ed-mono">{receiver.workflow.path}</dd></div>
+            {receiver.workflow.stateRef && <div><dt>状态 ref</dt><dd className="ed-mono">{receiver.workflow.stateRef}</dd></div>}
+            {receiver.workflow.reviewedCodeSha && <div><dt>受审版本</dt><dd className="ed-mono">{receiver.workflow.reviewedCodeSha}</dd></div>}
+          </dl>}
+          <p className="ed-callout section-space">一次性接入由维护者完成，产品不提供安装/权限变更按钮；未证明就绪前绝不标就绪。</p>
+        </div>
+      </article>
+      <article className="ed-card" aria-label="③ 本地语义与分析资产 MCP">
+        <div className="ed-card-head"><h2>本地语义与分析资产 MCP</h2><span className="ed-pill" data-tone={localMcpState.tone}>{localMcpState.label}</span></div>
+        <div className="ed-card-body">
+          <p>Host 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。</p>
+          {localMcp
+            ? localMcp.failure
+              ? <>
+                  <p className="ed-callout red section-space" data-tone="red" role="alert">最近一次任务会话启动失败：{localMcp.failure}（{localTime(localMcp.observedAt)} 记录）。</p>
+                  <button type="button" className="secondary-button" onClick={() => setRetryHint(true)}>重试</button>
+                  {retryHint && <p className="ed-muted section-space">请在原任务重新发起会话以重试；本地 MCP 由 Host 随原任务会话管理，产品不代替原任务伪造重启。</p>}
+                </>
+              : <dl className="ed-meta section-space">
+                  <div><dt>工具</dt><dd>{localMcp.tools?.length ? localMcp.tools.join(' · ') : '本次会话未登记工具'}</dd></div>
+                  <div><dt>调用</dt><dd>客户端调用 {localMcp.clientCalls ?? 0} 次 · 服务端处理 {localMcp.serverHandlerCalls ?? 0} 次</dd></div>
+                  <div><dt>最近记录</dt><dd>{localTime(localMcp.observedAt)}</dd></div>
+                </dl>
+            : <p className="ed-muted section-space">尚无会话记录；打开一个原任务会话后，这里显示该会话的真实本地 MCP 状态。</p>}
+          <p className="ed-muted section-space">创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。</p>
+        </div>
+      </article>
+      <article className="ed-card" aria-label="④ 后续范围">
+        <div className="ed-card-head"><h2>后续范围 · 仅说明，不可启用</h2></div>
+        <div className="ed-card-body">
+          <div className="ed-list-row"><div><strong>WorkBuddy 自动触发</strong><small>本期延期，不提供启用开关；纯 GitHub 外派不受影响。</small></div></div>
+          <div className="ed-list-row"><div><strong>第三方访问本地/远端资产 MCP</strong><small>远端 MCP 入口：不可用（本期延期）；后续接入并联调，本期不提供可调用地址。</small></div></div>
+          <div className="ed-list-row"><div><strong>云端资产库/同步</strong><small>仅后续说明；云端接单不持有原资产库。</small></div></div>
+          <div className="ed-list-row"><div><strong>飞书/邮箱完整外派</strong><small>仅后续说明；本期外派渠道只有 GitHub Issue。</small></div></div>
+          <div className="ed-list-row"><div><strong>远程 Skill 计算</strong><small>仅后续说明；Skill 执行仍在本地 Pi 原运行时。</small></div></div>
+          <div className="ed-list-row"><div><strong>正式资产写入</strong><small>仍走原业务候选/核定/发布流程；外部交付不直接成为正式资产。</small></div></div>
+          <p className="ed-muted section-space">以上各项本期均不能在产品内启用；没有任何可启用开关。</p>
         </div>
       </article>
     </div>}

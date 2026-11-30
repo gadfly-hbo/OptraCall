@@ -1,5 +1,6 @@
-import type { ExternalWork, WorkGrant, PublicationAttempt, ExternalTaskSummary, InternalChoice, ExternalAssetRef, ExternalConnectionRef, ExternalDisclosure, ExternalDeliveryRef, ExternalWorkSummaryEntry, ExternalWorkStatus, ExternalPublicationAction, ExternalPublicationStatus, ExternalResourcePolicy, ReviewDecision, ClaimStatus } from '../external-work-types.ts';
+import type { ExternalWork, WorkGrant, PublicationAttempt, ExternalTaskSummary, InternalChoice, ExternalAssetRef, ExternalConnectionRef, ExternalDisclosure, ExternalDeliveryRef, ExternalWorkSummaryEntry, ExternalWorkStatus, ExternalPublicationAction, ExternalPublicationStatus, ExternalResourcePolicy, ReviewDecision, ClaimStatus, CloudPullSnapshot, CloudPullAttempt, CloudPreserveReport, CloudPullFailureReason } from '../external-work-types.ts';
 import type { ExternalStopRequestRecord, ResumePauseRecord } from '../external-work-store.ts';
+import type { ExternalWorkPublicationTemplate } from '../external-work-issue.ts';
 
 /** S6a browser client for the owner-bound external dispatch routes (same pattern as service-connections-client). */
 
@@ -32,17 +33,137 @@ export type ExternalDispatchGrantInput = {
   /** v2: the exact texts allowed to leave for GitHub; zero excerpts is valid. */
   disclosures?: ExternalDisclosure[];
 };
-export type ExternalDispatchView = { summary: ExternalTaskSummary; pause: ResumePauseRecord | null };
+export type ExternalDispatchView = { summary: ExternalTaskSummaryV2; pause: ResumePauseRecord | null; pull: { mode: 'manual'; polling: boolean } };
 export type ExternalAuthorizeResult = { grant: WorkGrant; work: ExternalWork };
 export type ExternalCancelResult = { work: ExternalWork; stopRequest: ExternalStopRequestRecord };
 export type ExternalPublishResult = { attempt: PublicationAttempt; dispatched: boolean };
+
+/**
+ * v0.5 E09：本地保全/核验分区所需的每交付投影（Host summary 加法字段）。
+ * pulledAt（本地拉取时间）与 cloudAcceptedAt（云端接受时间）分开；review 是该交付的最近一次
+ * 原 Agent 结论；bodyPreview 是云端评论真实正文的前 200 字（Host 切片，UI 不再截断伪造）。
+ */
+export type ExternalDeliveryPreservationEntry = {
+  deliveryId: string;
+  revision: number;
+  preservation: ExternalDeliveryRef['preservation'];
+  late: boolean;
+  preservationReason?: string;
+  pulledAt?: string;
+  cloudAcceptedAt?: string;
+  review?: { decision: ReviewDecision['decision']; reason: string } | null;
+  bodyPreview?: string | null;
+  files: Array<{ logicalPath: string; sha256: string; bytes: number }>;
+  links: Array<{ logicalPath: string; url: string }>;
+};
+/** v0.5 E09：summary 加法字段后的每 work 视图（旧 Host 响应缺字段时全部按缺省处理）。 */
+export type ExternalWorkSummaryV2Entry = ExternalWorkSummaryEntry & {
+  protocol?: 'optracall-work/v2';
+  cloudPull?: { lastSuccess: CloudPullSnapshot | null; lastAttempt: CloudPullAttempt; preserve: CloudPreserveReport | null } | null;
+  deliveryPreservation?: ExternalDeliveryPreservationEntry[];
+  publicationTemplate?: ExternalWorkPublicationTemplate | null;
+  /** Host 对已发布修订做的逐字节核对后的只读回放（sha256 与发布回执一致才暴露）。 */
+  issuePreview?: { revision: number; body: string; bodySha256: string } | null;
+};
+export type ExternalTaskSummaryV2 = Omit<ExternalTaskSummary, 'works'> & { works: ExternalWorkSummaryV2Entry[] };
+
+/** v0.5 E09：一键拉取的客户端封装。POST 触发一轮有界拉取；客户端断开即取消（signal 透传）。 */
+export type ExternalCloudPullOutcome =
+  | { status: 'succeeded'; snapshot: CloudPullSnapshot; record?: unknown; report?: { preserve?: CloudPreserveReport } }
+  | { status: 'failed'; reason: CloudPullFailureReason; record?: unknown; requests: number }
+  | { status: 'cancelled'; record?: unknown; requests: number };
+export async function pullExternalWork(projectId: string, taskId: string, workId: string, signal?: AbortSignal): Promise<{ pull: ExternalCloudPullOutcome }> {
+  return request(`${owner(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`)}/works/${encodeURIComponent(workId)}/pull`, 'POST', {}, signal);
+}
+
+/** v0.5 E08/E09：手动单次核验（resume-resume）的真实结果；pending 原因原样展示，不自动重试。 */
+export type ExternalResumeOutcome = { dispatched: number; skipped: number; pending: Array<{ deliveryId: string; reason: string }> };
+
+/** v0.5 E09：拉取失败/取消原因枚举 → 中文（只翻译固定枚举，绝不携带正文/令牌/自由文本）。 */
+export const cloudPullFailureText: Record<string, string> = {
+  account_changed: '账号资格已变化，本次未导入新状态。',
+  binding_changed: '任务的 GitHub 绑定已变化，请核对任务账号连接。',
+  connector_failed: 'GitHub 连接读取失败，请核对连接后重试。',
+  rate_limited: 'GitHub 读取被限流，请稍后重试。',
+  cloud_state_missing: '云端可信状态记录缺失；接单器可能尚未登记本工作。',
+  cloud_read_shape_invalid: '云端状态读取结果不合法，本次未导入。',
+  issue_body_changed: '工单登记正文已变化，只读核定前不导入新状态。',
+  'not-published': '工单尚未确认发布，没有可拉取的云端状态。',
+  'work-not-pullable': '当前工作不处于可拉取状态。',
+  sync_in_progress: '已有一轮拉取正在进行。',
+  cancelled: '本次拉取已取消。',
+  host_closing: '本机服务正在关闭，拉取已中止。',
+  grant_expired: '外派授权期限已结束；历史事实保留，可只读核定。',
+  work_cancelled: '外派已取消，停止拉取。',
+  budget_exceeded: '本轮读取额度已用尽。',
+};
+export const cloudPullFailureLabel = (reason: string | undefined, fallback = '本次拉取未完成。'): string => (reason ? cloudPullFailureText[reason] ?? `本次拉取未完成（${reason}）。` : fallback);
+
+/** v0.5 E09：resume-resume pending 原因 → 中文（未知原因保留原枚举，可定位）。 */
+export const resumePendingText: Record<string, string> = {
+  busy: '原任务正忙',
+  paused: '原任务核验已暂停',
+  auto_resume_disabled: '本次授权未允许自动核验',
+  grant_not_valid: '授权窗口已变化',
+  stopped: '已记录停止请求',
+  late: '迟到交付已隔离',
+  not_preserved: '交付未保全',
+  already_reviewed: '该交付已有核验结论',
+  task_unavailable: '原任务当前不可运行',
+  work_cancelled: '外派已取消',
+  work_not_found: '工作记录缺失',
+  grant_mismatch: '授权版本不匹配',
+  unrelated: '记录不属于本任务',
+  no_delivery_binding: '交付绑定缺失',
+  delivery_missing: '交付记录缺失',
+  native_status_unknown: '原会话状态未知',
+  dispatch_failed: '派发失败',
+};
+export const resumePendingLabel = (reason: string): string => resumePendingText[reason] ?? `待处理（${reason}）`;
+
+/**
+ * v0.5 E09：云端 phase → 主状态文案（spec §6 L127 七类；claimed=已领取，待开工 与 running=执行中 严格分开）。
+ * 未知 phase 如实标待核并保留原枚举，绝不猜测。
+ */
+export type CloudPhaseView = { label: string; tone: 'green' | 'amber' | 'red' | 'gray' };
+export function cloudPhaseView(phase: string | undefined): CloudPhaseView {
+  switch (phase) {
+    case 'awaiting-claim': return { label: '等待领取', tone: 'gray' };
+    case 'claim-pending': return { label: '领取请求待云端确认', tone: 'amber' };
+    case 'claimed': return { label: '已领取，待开工', tone: 'gray' };
+    case 'running': return { label: '执行中', tone: 'green' };
+    case 'delivered': return { label: '已交付，待拉取或核验', tone: 'amber' };
+    case 'accepted': return { label: '云端已接受', tone: 'green' };
+    case 'rejected': return { label: '云端已不接受', tone: 'red' };
+    case 'cancelled': return { label: '云端已取消，停止待核', tone: 'red' };
+    case 'expired': return { label: '云端已到期', tone: 'red' };
+    default: return { label: `云端状态待核（${phase ?? 'unknown'}）`, tone: 'amber' };
+  }
+}
+/** 本地保全状态 → 文案（已保全／未保全／仅链接／待核／失败〈原因〉）。 */
+export const preservationLabel = (preservation: string, reason?: string): string =>
+  preservation === 'preserved' ? '已保全'
+  : preservation === 'link-only' ? '仅链接'
+  : preservation === 'unknown' ? '待核'
+  : preservation === 'failed' ? `失败（${reason ?? '原因未记录'}）`
+  : '未保全';
+/** 冻结 Demo 的本地时间格式（zh-CN、24 小时制）；无效时间如实返回原值。 */
+export const localTime = (iso: string | undefined | null): string => {
+  if (!iso) return '';
+  const moment = Date.parse(iso);
+  return Number.isFinite(moment) ? new Date(moment).toLocaleString('zh-CN', { hour12: false }) : iso;
+};
 export type ExternalDispatchSettings = {
   core: {
-    github: { status: string; verified: boolean; accountLabel?: string };
+    github: { status: string; verified: boolean; accountLabel?: string; repositories?: string[] };
     protectedMcp: { available: boolean; reason?: string };
     executorClosedLoop: { verified: boolean; reason?: string };
   };
   optional: { optional: true; defaultState: 'integration_unverified'; connection: string; ready: boolean; verification: { apiOnline: string; connector: string; joint: string }; quota: { limit: number } };
+  /** v0.5 E09 加法：云端接单器的真实就绪状态；workflow 细节只在 ready 且 Host 提供时出现。 */
+  cloudReceiver?: { ready: boolean; reason?: string; workflow?: { path: string; stateRef?: string; reviewedCodeSha?: string } };
+  /** v0.5 E09 加法：最近一次任务会话观察到的本地资产 MCP 能力；null＝尚无会话记录。 */
+  localMcp?: { observedAt: string; projectId: string; taskId: string; tools?: string[]; clientCalls?: number; serverHandlerCalls?: number; failure?: string } | null;
 };
 
 const errorMessages: Record<string, string> = {
@@ -71,6 +192,8 @@ const errorMessages: Record<string, string> = {
   external_account_not_trusted: '允许的 GitHub 账户必须来自当前可信连接；不接受 generic-agent 或自报名称。',
   external_disclosure_hash_mismatch: '披露摘录的正文与 hash 不一致；请重新读取候选后再确认。',
   external_disclosure_invalid: '披露摘录内容不合法（为空、超过 64KiB 或含控制字符）。',
+  sync_in_progress: '已有一轮拉取正在进行；等待完成或取消后再试。',
+  host_closing: '本机服务正在关闭，本次操作已中止。',
 };
 export class ExternalDispatchRequestError extends Error {
   readonly code: string;
@@ -110,9 +233,10 @@ function assertOwner(summary: { projectId: string; taskId: string; works: unknow
 }
 
 export async function readTaskExternalDispatch(projectId: string, taskId: string, signal?: AbortSignal): Promise<ExternalDispatchView> {
-  const value = await request<{ summary: ExternalTaskSummary; pause: ResumePauseRecord | null }>(owner(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`), 'GET', undefined, signal);
+  const value = await request<{ summary: ExternalTaskSummaryV2; pause: ResumePauseRecord | null; pull?: { mode: 'manual'; polling: boolean } }>(owner(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`), 'GET', undefined, signal);
   assertOwner(value.summary, projectId, taskId);
-  return { summary: value.summary, pause: value.pause ?? null };
+  // 缺省 pull 字段按最保守语义处理：手动、零轮询（旧 Host 也不会因此变成自动拉取）。
+  return { summary: value.summary, pause: value.pause ?? null, pull: value.pull ?? { mode: 'manual', polling: false } };
 }
 export async function authorizeExternalWork(projectId: string, taskId: string, grant: ExternalDispatchGrantInput): Promise<ExternalAuthorizeResult> {
   const value = await request<ExternalAuthorizeResult>(`${owner(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`)}/authorize`, 'POST', grant);
@@ -130,7 +254,7 @@ export async function cancelExternalWork(projectId: string, taskId: string, work
 export async function pauseExternalResume(projectId: string, taskId: string, reason: string): Promise<{ pause: ResumePauseRecord }> {
   return request(`${owner(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`)}/pause-resume`, 'POST', { reason });
 }
-export async function resumeExternalResume(projectId: string, taskId: string): Promise<{ pause: null; resumed?: ResumePauseRecord }> {
+export async function resumeExternalResume(projectId: string, taskId: string): Promise<{ pause: null; resumed?: ResumePauseRecord; resume?: ExternalResumeOutcome }> {
   return request(`${owner(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`)}/resume-resume`, 'POST', {});
 }
 export async function publishExternalWork(projectId: string, taskId: string, workId: string, input: { revision: number; action: 'issue-create' | 'issue-comment'; body: string }): Promise<ExternalPublishResult> {

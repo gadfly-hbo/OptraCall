@@ -503,7 +503,7 @@ test('S6a drawer: missing enterprise or repository blocks confirm with visible r
   } finally { ui.close(); }
 });
 
-test('S6a panel: dispatched work renders the work card, dual status grid, ledger timeline, three boundaries and receipt', async t => {
+test('S6a panel: dispatched work renders the frozen v0.5 skeleton (work card, ledger timeline, cloud/local split, receipt)', async t => {
   const h = await harness(async () => Response.json({ summary: { ...emptySummary, works: [authorizedEntry] }, pause: null }));
   const actions = { drawer: 0, chat: 0, pause: 0, cancel: 0 };
   const ui = h.mount(h.ExternalWorkPanel, {
@@ -515,20 +515,16 @@ test('S6a panel: dispatched work renders the work card, dual status grid, ledger
     await ui.settle();
     assert.match(ui.text(), /一段工作，始终回到原任务/);
     assert.match(ui.text(), /核查四店会员字段映射与重复记录/);
-    assert.match(ui.text(), /GitHub 通信 \/ 证据|GitHub.*证据/);
-    assert.match(ui.text(), /Host 台账|原任务验收/);
-    assert.match(ui.text(), /Host 工作台账|台账/);
-    assert.match(ui.text(), /三个边界/);
-    assert.match(ui.text(), /工单 \/ GitHub/);
-    assert.match(ui.text(), /远端 MCP \/ 两组权限/);
-    assert.match(ui.text(), /验收 \/ 原任务 Agent/);
-    assert.match(ui.text(), /工作交接与回执/);
+    // E09: authorizedEntry carries no protocol → it is a legacy work, labeled and never pulled.
+    assert.match(ui.text(), /旧版工作，待核对\/迁移安排/, 'a legacy (no-protocol) work is labeled, not offered the v2 pull');
+    assert.match(ui.text(), /云端与本地分开/, 'the frozen aside explains the cloud/local split');
+    assert.match(ui.text(), /已拉取回执与本地处理记录/, 'the ledger timeline card');
     assert.match(ui.text(), /Issue #42/);
     assert.match(ui.text(), /授权已确认|外派授权/, 'the timeline starts from the real authorize fact');
     assert.match(ui.text(), /executor-a/, 'the active claim surfaces its principal');
     click(ui.tree(), node => node.type === 'button' && text(node).includes('查看本次授权'));
     assert.equal(actions.drawer, 1);
-    click(ui.tree(), node => node.type === 'button' && text(node).includes('暂停本 Task 续接'));
+    click(ui.tree(), node => node.type === 'button' && text(node).includes('暂停原任务核验'));
     assert.ok(actions.pause >= 0);
   } finally { ui.close(); }
 });
@@ -585,7 +581,7 @@ test('S6a panel: paused auto-resume offers resume and the pause reason stays vis
   try {
     await ui.settle();
     assert.match(ui.text(), /自动续接已暂停|已暂停/);
-    assert.match(ui.text(), /恢复本 Task 续接/);
+    assert.match(ui.text(), /恢复原任务核验/);
   } finally { ui.close(); }
 });
 

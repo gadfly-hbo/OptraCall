@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ExternalAssetRef, ExternalDeliveryRef, ReviewDecision } from '../external-work-types.ts';
-import { externalDispatchErrorText, readTaskExternalDeliveries, type ExternalDeliveryWorkEntry } from './external-dispatch-client.ts';
+import { externalDispatchErrorText, localTime, readTaskExternalDeliveries, type ExternalDeliveryWorkEntry } from './external-dispatch-client.ts';
 import { externalWorkStatusView, type WorkStatusTone } from './ExternalWorkPanel.tsx';
 import './external-dispatch.css';
 
@@ -9,6 +9,9 @@ import './external-dispatch.css';
  * 全部内容来自真实 Host 台账——交付保全事实（字节/链接/缺件）、外部声明事实（done/notDone/
  * failed/unknown）与原 Agent 的 ReviewDecision 分开显示；GitHub 关闭不等于验收完成，
  * 本页不代外部宣称专业质量，也不把外部交付伪造成 native 成果。
+ * v0.5 E09：current/previous 交付卡；云端正式接收（acceptedAt/commit/seq）与本地保存（pulledAt）
+ * 分开显示；评论真实正文可读（plain text）；文件清单只出 logicalPath/sha256/bytes，绝不出
+ * Host 私有 relativePath；接受/补充/不接受只由原 Agent 的 review 决定显示，UI 不提供代替核验的按钮。
  */
 
 export type ExternalDeliveryPanelProps = {
@@ -91,6 +94,13 @@ function DeliveryCard({ work, delivery }: { work: ExternalDeliveryWorkEntry; del
         <span className="ed-pill" data-tone={review?.decision === 'accepted' ? 'green' : 'amber'}>{review?.decision === 'accepted' ? 'Agent 已接受这一片段' : review ? 'Agent 已给出核验结论' : 'Agent 尚未接受'}</span>
         {delivery.preservation !== 'preserved' && <span className="ed-pill" data-tone={delivery.preservation === 'failed' ? 'red' : 'amber'}>{delivery.preservation === 'failed' ? '保全未通过' : delivery.preservation === 'link-only' ? '仅链接 · 待保全' : '保全待核'}</span>}
       </div>
+      <div className="ed-time-split section-space">
+        <p className="ed-muted-line">云端正式接收：{delivery.cloud ? `${localTime(delivery.cloud.acceptedAt)} · commit ${delivery.cloud.stateCommit.slice(0, 12)} · seq ${delivery.cloud.seq}` : '尚无可信接受回执'}</p>
+        <p className="ed-muted-line">本地保存：{delivery.pulledAt ? localTime(delivery.pulledAt) : '尚未拉取到本地'}</p>
+      </div>
+      {delivery.body
+        ? <details className="ed-preview section-space"><summary>交付正文（原 Agent 已保全，可读取）</summary><pre className="ed-disclosure-pre">{delivery.body.text}</pre></details>
+        : <p className="ed-muted section-space">本交付没有已保全的评论正文{delivery.preservationReason ? `（${delivery.preservationReason}）` : ''}；不宣称已读正文。</p>}
       <div className="ed-table-wrap section-space" tabIndex={0} role="region" aria-label="交付核验表">
         <table>
           <thead><tr><th scope="col">检查项</th><th scope="col">外部交付声明</th><th scope="col">原任务核验状态</th></tr></thead>

@@ -73,6 +73,15 @@
 .ed-receipt { display: grid; gap: 12px; }
 .ed-receipt-row { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--accent-wash); }
 .ed-receipt-row strong { font-size: 13px; }
+/* v0.5 E09：GitHub 进展快照卡（一键拉取＋上次时间/尚未拉取＋非实时声明）与本地保全分区。
+   全部沿现有生产令牌（--surface/--line/--muted/--accent-wash），亮暗主题自动跟随。 */
+.ed-sync-heading { margin: 0; font-size: 16px; }
+.ed-time-split { display: grid; gap: 4px; }
+.ed-delivery-row { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+.ed-delivery-row:first-of-type { border-top: 0; padding-top: 0; }
+.ed-delivery-row strong { font-size: 13px; overflow-wrap: anywhere; }
+.ed-body-pre { margin: 6px 0 0; padding: 8px 10px; max-height: 200px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.external-work-page button:focus-visible, .external-work-page summary:focus-visible, .ed-settings button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .ed-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
 .ed-preview summary { cursor: pointer; color: var(--muted); font-size: 12px; }
 .ed-preview dl { display: grid; gap: 6px; margin: 10px 0 0; }
@@ -119,7 +128,7 @@ body:has(.ed-drawer-backdrop) { overflow: hidden; }
 .ed-disclosure-preview:first-of-type { border-top: none; }
 .ed-disclosure-pre { margin: 4px 0 0; padding: 8px 10px; max-height: 180px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-@media (max-width: 1130px) {
+@media (max-width: 1023px) {
   .external-work-grid { grid-template-columns: minmax(0, 1fr); }
   .external-work-scroll { padding: 24px 25px 36px; }
 }

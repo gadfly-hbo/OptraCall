@@ -1,12 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ExternalWorkSummaryEntry } from '../external-work-types.ts';
-import { cancelExternalWork, externalDispatchErrorText, pauseExternalResume, readTaskExternalDispatch, resumeExternalResume, type ExternalDispatchView } from './external-dispatch-client.ts';
+import {
+  cancelExternalWork, cloudPhaseView, cloudPullFailureLabel, externalDispatchErrorText, localTime,
+  pauseExternalResume, preservationLabel, pullExternalWork, readTaskExternalDispatch,
+  resumeExternalResume, resumePendingLabel, type ExternalDispatchView, type ExternalResumeOutcome,
+  type ExternalWorkSummaryV2Entry,
+} from './external-dispatch-client.ts';
 import './external-dispatch.css';
 
 /**
- * 外部协作页（冻结 Demo `#work` 的生产实现）：一段工作，始终回到原任务。
- * 所有状态来自真实 Host 台账摘要（发布/领取/交付/核验分开的事实），
- * 不伪造"成功"字段；交付/资产/设置分区属于后续切片。
+ * 外部协作页（冻结 Demo v0.5 `workPage` 的生产实现）：一段工作，始终回到原任务。
+ * v0.5 E09 骨架：顶部「GitHub 进展快照」（发布回执＋一键拉取＋上次成功时间/尚未拉取＋非实时声明）、
+ * 云端快照分区（phase 主状态/principal/lease/commit/seq/acceptedAt/证明状态）、本地保全与原任务核验分区
+ * （preservation/pulledAt 与云端 acceptedAt 分开/late/核验结论/正文前 200 字/单次核验入口）、
+ * Issue 预览与 v2 机器段（只读 publicationTemplate）。全部状态来自真实 Host 台账与拉取投影，
+ * 打开/聚焦/定时器零自动拉取；失败/取消保留旧快照与时间；legacy work 只标注不拉取。
  */
 
 export type WorkStatusTone = 'green' | 'amber' | 'red' | 'gray';
@@ -25,34 +33,48 @@ export function externalWorkStatusView(entry: ExternalWorkSummaryEntry): { label
   return { label: '待领取', tone: 'gray' };
 }
 
-const statusDescription = (entry: ExternalWorkSummaryEntry, status: { label: string }): string => {
-  if (entry.status === 'cancelled') return '外派已取消：新的领取与资产访问资格已撤回；外部动作的实际停止状态以台账核定为准，不假称已停止。原任务不受影响。';
-  switch (status.label) {
-    case '准备发布': return '我正把已确认的目标和准确资产引用整理为外派工作。';
-    case '发布待核 · UNKNOWN': return '正在核对 GitHub 发布回执。发布结果确认前不会重复发单，也不会盲重发。';
-    case '发布被拒': return '发布被连接或仓库权限拒绝；原授权不变，可在授权内修正后重新发布。';
-    case '待领取': return '工单已确认发布。等待指定执行者按可信身份领取；GitHub 留言不授予身份或资产权限。';
-    case '执行中': return '指定执行者已取得 Host 台账中的唯一有效领取。我会在授权内跟进并核对交付。';
-    case '待验收': return '交付已按原领取回交并保全。我正核验引用与交付内容；接受与验收只由原任务作出。';
-    case '已接受': return '我已在授权内核验并接受这一工作片段。原任务可继续；资料仍未成为正式资产。';
-    case '需补充': return '发现差异或定位不足。我已要求补充：同一工作继续，旧交付保留可查，不自动扩大范围。';
-    default: return '工作状态待核定；已保留全部台账事实，不自动重派。';
+const isV2 = (work: ExternalWorkSummaryV2Entry): boolean => work.protocol === 'optracall-work/v2';
+const shortId = (value: string) => value.length > 18 ? `${value.slice(0, 18)}…` : value;
+
+/** 发布回执行：只陈述台账里的发布事实（Issue #n／修订），不代外部宣称内容。 */
+function publicationReceipt(work: ExternalWorkSummaryV2Entry): string {
+  const created = work.publications.find(item => item.action === 'issue-create');
+  if (created?.status === 'succeeded' && created.issueId) return `已发布回执：Issue #${created.issueId} · 修订 r${work.revision}`;
+  if (created && ['unknown', 'prepared', 'submitted'].includes(created.status)) return '发布结果待核 · UNKNOWN：确认前不重复发单，也不盲重发。';
+  if (created?.status === 'rejected') return '发布被拒：连接或仓库权限拒绝；原授权不变。';
+  return '准备发布，尚无发布回执。';
+}
+
+/** 云端主状态的一句话说明（沿冻结 Demo description；未拉取时如实说明只是发布回执）。 */
+const phaseDescription = (phase: string | undefined, pulled: boolean): string => {
+  if (!pulled) return '仅确认工单已发布，云端最新进展尚未拉取；云端可在本地关闭后继续接单。';
+  switch (phase) {
+    case 'awaiting-claim': return '截至上次拉取尚无有效领取；GitHub 留言不授予身份或资产权限。';
+    case 'claim-pending': return '已收到领取请求，云端尚未作有效确认，执行者不能先开工。';
+    case 'claimed': return '云端已确认唯一领取；尚未收到明确开工回执。';
+    case 'running': return '截至上次拉取，执行者已报告开工；非实时在线状态，仅代表该次记录。';
+    case 'delivered': return '云端已登记交付，文件保全和原 Agent 核验分别记录。';
+    case 'accepted': return '云端已登记接受；本地核验结论以原任务为准。';
+    case 'rejected': return '云端已登记不接受；产物与理由保留。';
+    case 'cancelled': return '云端已结束后续资格；对方进程是否已停仍待核。';
+    case 'expired': return '云端资格已到期，历史及按时提交事实仍保留。';
+    default: return '云端状态待核定；已保留全部台账事实，不自动重派。';
   }
 };
 
-const githubState = (entry: ExternalWorkSummaryEntry): string => {
-  const created = entry.publications.find(item => item.action === 'issue-create');
-  if (!created) return '准备发布';
-  if (created.status === 'unknown' || created.status === 'prepared' || created.status === 'submitted') return '发布结果待核';
-  if (created.status === 'rejected') return 'Open · 发布被拒';
-  return entry.latestReview?.decision === 'accepted' ? 'Closed · 已回传' : 'Open · 已关联';
-};
-const hostState = (entry: ExternalWorkSummaryEntry, status: { label: string }): string => {
-  if (entry.status === 'cancelled') return '已取消 · 外部停止待核';
-  if (status.label === '已接受') return '已接受这一片段';
-  if (status.label === '待验收') return 'Agent 正在核验';
-  return '尚未接受';
-};
+const proofText = (snapshot: { proofStatus: string; proofReason?: string }): string =>
+  snapshot.proofStatus === 'verified' ? '写者与版本证明已核验'
+  : snapshot.proofStatus === 'unproven' ? `证明不可得，待核${snapshot.proofReason ? `（${snapshot.proofReason}）` : ''}`
+  : `证明无效${snapshot.proofReason ? `（${snapshot.proofReason}）` : ''}`;
+
+const reviewLabel = (review: { decision: string } | null | undefined): { label: string; tone: WorkStatusTone } =>
+  review?.decision === 'accepted' ? { label: '核验结论：接受', tone: 'green' }
+  : review?.decision === 'needs-supplement' ? { label: '核验结论：需补充', tone: 'amber' }
+  : review?.decision === 'rejected' ? { label: '核验结论：不接受', tone: 'red' }
+  : { label: '核验结论：待核验', tone: 'gray' };
+
+const preservationTone = (preservation: string): WorkStatusTone =>
+  preservation === 'preserved' ? 'green' : preservation === 'failed' ? 'red' : preservation === 'pending' ? 'gray' : 'amber';
 
 type TimelineItem = { time: string; label: string; body: string };
 const timelineOf = (view: ExternalDispatchView): TimelineItem[] => {
@@ -62,8 +84,11 @@ const timelineOf = (view: ExternalDispatchView): TimelineItem[] => {
     for (const publication of work.publications) {
       items.push({ time: work.createdAt, label: publication.action === 'issue-create' ? 'GitHub 工单发布' : 'GitHub 工单追加', body: `${publication.action} · ${publication.status}${publication.issueId ? ` · Issue #${publication.issueId}` : ''}` });
     }
+    const pull = work.cloudPull;
+    if (pull?.lastSuccess) items.push({ time: pull.lastSuccess.pulledAt, label: '手动拉取成功', body: `云端 commit ${pull.lastSuccess.cloudStateCommit.slice(0, 12)} · seq ${pull.lastSuccess.cloudSeq} · 主状态 ${cloudPhaseView(pull.lastSuccess.phase).label}（仅代表该次记录）` });
+    if (pull && pull.lastAttempt.status !== 'succeeded') items.push({ time: pull.lastAttempt.finishedAt, label: pull.lastAttempt.status === 'cancelled' ? '拉取已取消' : '拉取失败', body: `${cloudPullFailureLabel(pull.lastAttempt.reason)}旧快照和时间保留。` });
     if (work.claim) items.push({ time: work.claim.leaseDeadline, label: '有效领取', body: `principal ${work.claim.principal} · epoch ${work.claim.epoch} · 租约至 ${work.claim.leaseDeadline}` });
-    if (work.deliveryCount > 0) items.push({ time: work.createdAt, label: '外部交付已保全', body: `${work.deliveryCount} 份交付进入原任务核验` });
+    for (const entry of work.deliveryPreservation ?? []) items.push({ time: entry.pulledAt ?? work.createdAt, label: `本地保全 · ${preservationLabel(entry.preservation, entry.preservationReason)}`, body: `交付 ${shortId(entry.deliveryId)} · 文件 ${entry.files.length} 件${entry.late ? ' · 云端已判迟到' : ''}` });
     if (work.latestReview) items.push({ time: work.createdAt, label: work.latestReview.decision === 'accepted' ? '核验：已接受' : work.latestReview.decision === 'needs-supplement' ? '核验：需补充' : '核验：已拒绝', body: work.latestReview.reason });
   }
   return items.sort((a, b) => Date.parse(a.time) - Date.parse(b.time));
@@ -95,6 +120,10 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
   const [busy, setBusy] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState<string>();
   const [nonce, setNonce] = useState(0);
+  // v0.5 E09：一键拉取只在点击时发生；同步中禁用按钮并提供取消（客户端断开即取消）。
+  const [syncingWork, setSyncingWork] = useState<string | null>(null);
+  const pullAbort = useRef<AbortController | null>(null);
+  const [resumeOutcome, setResumeOutcome] = useState<ExternalResumeOutcome | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     setView(undefined); setError('');
@@ -103,11 +132,35 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
       .catch(fault => { if (!controller.signal.aborted && (fault as Error).name !== 'AbortError') setError(externalDispatchErrorText(fault)); });
     return () => controller.abort();
   }, [projectId, taskId, nonce, refreshToken]);
+  useEffect(() => () => pullAbort.current?.abort(), []);
   const refresh = () => setNonce(value => value + 1);
   const run = async (operation: () => Promise<unknown>) => {
     setBusy(true); setActionError('');
     try { await operation(); refresh(); }
     catch (fault) { setActionError(externalDispatchErrorText(fault)); }
+    finally { setBusy(false); }
+  };
+  const doPull = async (workId: string) => {
+    const ac = new AbortController();
+    pullAbort.current = ac; setSyncingWork(workId); setActionError('');
+    try {
+      await pullExternalWork(projectId, taskId, workId, ac.signal);
+      refresh();
+    } catch (fault) {
+      if (ac.signal.aborted) refresh(); // 取消也是台账事实：刷新后显示「本次拉取已取消」
+      else setActionError(externalDispatchErrorText(fault));
+    } finally {
+      if (pullAbort.current === ac) pullAbort.current = null;
+      setSyncingWork(null);
+    }
+  };
+  const verifyWithOriginalAgent = async () => {
+    setBusy(true); setActionError('');
+    try {
+      const value = await resumeExternalResume(projectId, taskId);
+      setResumeOutcome(value.resume ?? { dispatched: 0, skipped: 0, pending: [] });
+      refresh();
+    } catch (fault) { setActionError(externalDispatchErrorText(fault)); }
     finally { setBusy(false); }
   };
   const works = view?.summary.works ?? [];
@@ -131,7 +184,7 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
     </div>
     <div className="external-work-scroll">
       <header className="page-heading external-work-heading">
-        <div><p className="eyebrow">EXTERNAL COLLABORATION</p><h1>一段工作，始终回到原任务</h1><p>Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。</p></div>
+        <div><p className="eyebrow">EXTERNAL COLLABORATION</p><h1>一段工作，始终回到原任务</h1><p>Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。</p></div>
         <button type="button" className="text-button" onClick={() => onSwitchPanel('chat')}>← 继续查看原任务</button>
       </header>
       {(error || actionError) && <div className="ed-notice" data-tone="error" role="alert">{actionError || error}<button type="button" className="text-button" onClick={refresh}>刷新台账状态</button></div>}
@@ -148,58 +201,153 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
         <div className="ed-stack">
           {works.map(work => {
             const status = externalWorkStatusView(work);
-            return <section className="ed-card" key={work.workId} aria-label={`外派工作 ${work.summary}`}>
-              <div className="ed-card-body">
-                <div className="ed-status-heading">
-                  <div className="ed-status-symbol" aria-hidden="true">⇄</div>
-                  <div>
-                    <div className="ed-row-wrap"><h2>{work.summary}</h2><span className="ed-pill" data-tone={status.tone}>{status.label}</span></div>
-                    <p className="ed-muted">GitHub Issue 渠道 · 授权版本 {work.grantVersion} · 修订 r{work.revision}</p>
+            const v2 = isV2(work);
+            const pull = work.cloudPull ?? null;
+            const snapshot = pull?.lastSuccess ?? null;
+            const attempt = pull?.lastAttempt ?? null;
+            const syncing = syncingWork === work.workId;
+            const phase = snapshot ? cloudPhaseView(snapshot.phase) : { label: '已发布，尚未拉取', tone: 'gray' as WorkStatusTone };
+            const executor = snapshot?.claim?.principal ?? work.claim?.principal ?? null;
+            const template = work.publicationTemplate ?? work.issuePreview ?? null;
+            const deliveries = work.deliveryPreservation ?? [];
+            return <div className="ed-stack" key={work.workId}>
+              {v2 && <section className="ed-card ed-sync-card" aria-label="GitHub 进展快照">
+                <div className="ed-card-body">
+                  <div className="ed-row-wrap">
+                    <h2 className="ed-sync-heading">GitHub 进展快照</h2>
+                    <button type="button" className="primary-button" disabled={syncing || Boolean(syncingWork) || !activeWorks.some(item => item.workId === work.workId)} onClick={() => void doPull(work.workId)}>
+                      {syncing ? '正在拉取…' : '拉取 GitHub 最新进展'}
+                    </button>
+                    {syncing && <button type="button" className="secondary-button" onClick={() => pullAbort.current?.abort()}>取消本次拉取</button>}
+                  </div>
+                  <p className="ed-muted section-space">
+                    {snapshot ? `上次成功拉取：${localTime(snapshot.pulledAt)}（仅代表该次记录，非实时）` : '尚未拉取；目前只保存发布回执。'} 本地不默认轮询。
+                  </p>
+                  <p className="ed-muted-line">{publicationReceipt(work)}</p>
+                  {attempt && attempt.status !== 'succeeded' && <div className="ed-callout amber section-space" data-tone="amber" role="alert">
+                    {cloudPullFailureLabel(attempt.reason)} 旧快照和时间保留。
+                    {!syncing && <button type="button" className="text-button" disabled={Boolean(syncingWork)} onClick={() => void doPull(work.workId)}>重试</button>}
+                  </div>}
+                  <div className="ed-row-wrap section-space">
+                    <strong>上次取得的外部状态</strong>
+                    <span className="ed-pill" data-tone={phase.tone}>{phase.label}</span>
+                    <span className="ed-muted">执行者：{executor ?? '尚无已拉取的有效领取'}</span>
+                  </div>
+                  <p className="ed-status-text">{phaseDescription(snapshot?.phase, Boolean(snapshot))}</p>
+                  {view.pause && <p className="ed-muted">本地处理：原任务核验已暂停（{view.pause.reason}）。</p>}
+                </div>
+              </section>}
+              {!v2 && <section className="ed-card" aria-label="旧版工作">
+                <div className="ed-card-body">
+                  <div className="ed-callout amber" data-tone="amber" role="status">旧版工作，待核对/迁移安排</div>
+                  <p className="ed-muted">旧版工作不提供一键拉取；历史台账保留可查，不重发、不重放，旧远端入口本期默认不启用。</p>
+                </div>
+              </section>}
+              <section className="ed-card" aria-label={`外派工作 ${work.summary}`}>
+                <div className="ed-card-body">
+                  <div className="ed-status-heading">
+                    <div className="ed-status-symbol" aria-hidden="true">⇄</div>
+                    <div>
+                      <div className="ed-row-wrap"><h2>{work.summary}</h2><span className="ed-pill" data-tone={status.tone}>{status.label}</span></div>
+                      <p className="ed-muted">GitHub Issue 渠道 · 授权版本 {work.grantVersion} · 修订 r{work.revision}</p>
+                    </div>
+                  </div>
+                  <dl className="ed-meta section-space">
+                    <div><dt>工单</dt><dd>{work.publications.find(item => item.action === 'issue-create')?.issueId ? `GitHub Issue #${work.publications.find(item => item.action === 'issue-create')!.issueId} · 本地修订 r${work.revision}` : '尚未确认发布'}</dd></div>
+                    <div><dt>本地保全</dt><dd>{deliveries.length ? `${deliveries.filter(entry => entry.preservation === 'preserved').length}/${deliveries.length} 件已保全${deliveries.some(entry => entry.bodyPreview) ? '，正文可读' : ''}` : snapshot ? '尚未拉取到交付' : '尚未拉取到交付'}</dd></div>
+                    <div><dt>原任务核验</dt><dd>{work.latestReview ? `${reviewLabel(work.latestReview).label.replace('核验结论：', '')} · ${work.latestReview.reason}` : work.deliveryCount > 0 ? '交付已到，尚未核验' : '尚未核验'}</dd></div>
+                  </dl>
+                  <div className="ed-actions section-space">
+                    <button type="button" className="text-button" onClick={() => onSwitchPanel('delivery')}>交付与原 Agent 核验</button>
+                    <button type="button" className="text-button" onClick={() => onSwitchPanel('assets')}>查看资产取用</button>
+                    <button type="button" className="text-button" onClick={() => onOpenGrantSnapshot ? onOpenGrantSnapshot(work.workId) : onOpenDrawer()}>查看本次授权</button>
+                    {work.status === 'authorized' && !archived && (confirmCancel === work.workId
+                      ? <span className="ed-cancel-confirm">
+                          <span className="ed-callout amber" data-tone="amber">取消外派将撤回新的领取与资产访问资格，并记录外部停止请求；外部动作的实际停止状态以台账核定为准，不假称已停止。原任务不受影响。</span>
+                          <button type="button" className="secondary-button" disabled={busy} onClick={() => setConfirmCancel(undefined)}>保留外派</button>
+                          <button type="button" className="secondary-button ed-danger" disabled={busy} onClick={() => void run(() => cancelExternalWork(projectId, taskId, work.workId, '从原任务取消外派'))}>确认取消外派</button>
+                        </span>
+                      : <button type="button" className="text-button ed-danger-text" disabled={busy} onClick={() => setConfirmCancel(work.workId)}>取消外派并撤回访问</button>)}
+                    {work.status === 'cancelled' && <span className="ed-muted">外部停止请求已记录；迟到或未核事实保留在台账。</span>}
                   </div>
                 </div>
-                <p className="ed-status-text">{statusDescription(work, status)}</p>
-                <div className="ed-callout ed-resource">通用 GitHub 接单：WorkBuddy 触发 0 次，不申请其额度。1 个工作片段；发布 UNKNOWN 不盲重发。</div>
-                <div className="ed-two-stat section-space">
-                  <div className="ed-stat-box"><small>GitHub 通信 / 证据</small><strong>{githubState(work)}</strong></div>
-                  <div className="ed-stat-box"><small>Host 台账 / 原任务验收</small><strong>{hostState(work, status)}</strong></div>
+              </section>
+              {v2 && <section className="ed-card" aria-label="云端快照">
+                <div className="ed-card-head"><h2>云端快照 · 仅代表上次拉取</h2>{snapshot && <span className="ed-pill" data-tone={phase.tone}>{phase.label}</span>}</div>
+                <div className="ed-card-body">
+                  {snapshot ? <>
+                    <dl className="ed-meta">
+                      <div><dt>云端主状态</dt><dd>{phase.label}</dd></div>
+                      <div><dt>执行者</dt><dd>{snapshot.claim ? `${snapshot.claim.principal}（claim epoch ${snapshot.claim.epoch}）` : '尚无有效领取'}</dd></div>
+                      <div><dt>修订</dt><dd>r{snapshot.revision}</dd></div>
+                      <div><dt>领取租约截止</dt><dd>{snapshot.claim ? snapshot.claim.leaseDeadline : '无有效领取租约'}</dd></div>
+                      <div><dt>云端状态版本</dt><dd className="ed-mono">commit {snapshot.cloudStateCommit} · seq {snapshot.cloudSeq}</dd></div>
+                      <div><dt>云端接受时间</dt><dd>{snapshot.cloudAcceptedAt ? localTime(snapshot.cloudAcceptedAt) : '尚无可信接受回执'}</dd></div>
+                      <div><dt>证明状态</dt><dd>{proofText(snapshot)}</dd></div>
+                    </dl>
+                    <p className="ed-muted section-space">云端是领取/开工/交付/按时性的唯一权威；本地只保存该次读取的投影，绝不用当前时刻改判云端已接受的提交。</p>
+                  </> : <p className="ed-muted">尚无云端快照；拉取后仅记录该次读取结果。发布 UNKNOWN 可经拉取只读核定，不自动重发。</p>}
+                  {pull?.preserve?.skipped === 'unproven' && <p className="ed-callout amber" data-tone="amber">本轮云端证明不可得，交付未保全（skipped: unproven）；不冒充完整。</p>}
                 </div>
-                <div className="ed-actions section-space">
-                  <button type="button" className="text-button" onClick={() => onSwitchPanel('delivery')}>查看交付与验收</button>
-                  <button type="button" className="text-button" onClick={() => onSwitchPanel('assets')}>查看资产取用</button>
-                  <button type="button" className="text-button" onClick={() => onOpenGrantSnapshot ? onOpenGrantSnapshot(work.workId) : onOpenDrawer()}>查看本次授权</button>
-                  {work.status === 'authorized' && !archived && (confirmCancel === work.workId
-                    ? <span className="ed-cancel-confirm">
-                        <span className="ed-callout amber" data-tone="amber">取消外派将撤回新的领取与资产访问资格，并记录外部停止请求；外部动作的实际停止状态以台账核定为准，不假称已停止。原任务不受影响。</span>
-                        <button type="button" className="secondary-button" disabled={busy} onClick={() => setConfirmCancel(undefined)}>保留外派</button>
-                        <button type="button" className="secondary-button ed-danger" disabled={busy} onClick={() => void run(() => cancelExternalWork(projectId, taskId, work.workId, '从原任务取消外派'))}>确认取消外派</button>
-                      </span>
-                    : <button type="button" className="text-button ed-danger-text" disabled={busy} onClick={() => setConfirmCancel(work.workId)}>取消外派并撤回访问</button>)}
-                  {work.status === 'cancelled' && <span className="ed-muted">外部停止请求已记录；迟到或未核事实保留在台账。</span>}
+              </section>}
+              {v2 && <section className="ed-card" aria-label="本地保全与原任务核验">
+                <div className="ed-card-head"><h2>本地保全与原任务核验</h2><span className="ed-pill" data-tone="gray">与云端接收分开</span></div>
+                <div className="ed-card-body">
+                  {deliveries.length ? deliveries.map(entry => {
+                    const review = reviewLabel(entry.review);
+                    return <div className="ed-delivery-row" key={entry.deliveryId}>
+                      <div className="ed-row-wrap">
+                        <strong>交付 {shortId(entry.deliveryId)}</strong>
+                        <span className="ed-pill" data-tone={preservationTone(entry.preservation)}>{preservationLabel(entry.preservation, entry.preservationReason)}</span>
+                        {entry.late && <span className="ed-pill" data-tone="red">云端已判迟到</span>}
+                        <span className="ed-pill" data-tone={review.tone}>{review.label}</span>
+                      </div>
+                      <p className="ed-muted">本地拉取：{entry.pulledAt ? localTime(entry.pulledAt) : '尚未拉取到本地'} · 云端接受：{entry.cloudAcceptedAt ? localTime(entry.cloudAcceptedAt) : '尚无可信接受回执'}</p>
+                      <p className="ed-muted">文件 {entry.files.length} 件{entry.links.length ? ` · 仅链接 ${entry.links.length} 条（字节未保全）` : ''}{entry.late ? ' · 迟到交付已隔离保存，不接受、不复活原工作' : ''}</p>
+                      {entry.bodyPreview && <details className="ed-preview">
+                        <summary>交付正文预览（前 200 字）</summary>
+                        <p className="ed-body-pre">{entry.bodyPreview}</p>
+                      </details>}
+                      {!entry.bodyPreview && <p className="ed-muted">本交付没有已保全的评论正文{entry.preservationReason ? `（${entry.preservationReason}）` : ''}；不宣称已读正文。</p>}
+                      {entry.preservation === 'preserved' && !entry.late && work.status !== 'cancelled' && <div className="ed-actions section-space">
+                        <button type="button" className="secondary-button" disabled={busy} onClick={() => void verifyWithOriginalAgent()}>用原 Agent 核验此交付</button>
+                        <span className="ed-muted">单次手动核验；busy/暂停时保留待处理，不自动重试。</span>
+                      </div>}
+                    </div>;
+                  }) : <p className="ed-muted">尚未拉取到交付；云端交付经拉取保全后在此逐件显示。</p>}
+                  {resumeOutcome && <div className="ed-callout section-space" data-tone={resumeOutcome.pending.length ? 'amber' : 'green'} role="status">
+                    {resumeOutcome.dispatched > 0 && <span>已请原 Agent 核验：本次派发 {resumeOutcome.dispatched} 条。</span>}
+                    {resumeOutcome.skipped > 0 && <span> 已跳过 {resumeOutcome.skipped} 条（已有结论或已处理）。</span>}
+                    {resumeOutcome.pending.length > 0 && <span> 保留待处理：{resumeOutcome.pending.map(item => `${shortId(item.deliveryId)} · ${resumePendingLabel(item.reason)}`).join('；')}。等下一次显式触发，不自动重试。</span>}
+                    {!resumeOutcome.dispatched && !resumeOutcome.skipped && !resumeOutcome.pending.length && <span>本次没有待核验的交付。</span>}
+                  </div>}
                 </div>
-              </div>
-            </section>;
+              </section>}
+              {v2 && <section className="ed-card" aria-label="GitHub Issue 预览与交接规则">
+                <div className="ed-card-head"><h2>GitHub Issue 预览与交接规则</h2><span className="ed-pill" data-tone="gray">只读</span></div>
+                <div className="ed-card-body">
+                  {template ? <>
+                    <details className="ed-preview">
+                      <summary>查看 Issue 与交接规则 · GitHub Issue 预览（修订 r{template.revision} · 只读）</summary>
+                      <pre className="ed-disclosure-pre">{template.body}</pre>
+                    </details>
+                    <p className="ed-muted section-space">正文 sha256：<span className="ed-mono">{template.bodySha256}</span> · 机器段（optracall-work/v2 register）由 Host 按冻结授权确定性生成；claim/deliver 示例只展示字段名与规则，不伪造 requestId。</p>
+                  </> : <p className="ed-muted">当前修订没有待发布模板；已发布正文以发布回执与授权快照为准，本页不代外部宣称内容。</p>}
+                </div>
+              </section>}
+            </div>;
           })}
-          <section className="ed-card" aria-label="工作交接与回执">
-            <div className="ed-card-head"><h2>工作交接与回执</h2></div>
-            <div className="ed-card-body">
-              <div className="ed-receipt">
-                {works.flatMap(work => work.publications.map(publication => <div className="ed-receipt-row" key={publication.operationId}>
-                  <strong>{publication.action === 'issue-create' ? 'GitHub 工单' : '工单追加'}{publication.issueId ? ` · Issue #${publication.issueId}` : ''}</strong>
-                  <span className="ed-mono">{publication.status}{publication.issueId ? ` · issueId ${publication.issueId}` : ''}</span>
-                  <details className="ed-preview"><summary>预览工单记录</summary><dl>
-                    <div><dt>操作身份</dt><dd className="ed-mono">{publication.operationId}</dd></div>
-                    <div><dt>状态</dt><dd>{publication.status}</dd></div>
-                    <div><dt>动作</dt><dd>{publication.action}</dd></div>
-                  </dl><p className="ed-muted">工单正文哈希保留在 Host 台账；确切出站内容以授权快照与台账为准，本页不代外部宣称内容。</p></details>
-                </div>))}
-                {!works.some(work => work.publications.length) && <p className="ed-muted">授权范围已固定，正在准备外派内容；还没有对外发布记录。</p>}
-              </div>
-            </div>
-          </section>
         </div>
         <aside className="ed-stack">
-          <section className="ed-card" aria-label="Host 工作台账">
-            <div className="ed-card-head"><h2>Host 工作台账 · 自主推进</h2></div>
+          <section className="ed-card" aria-label="云端与本地分开">
+            <div className="ed-card-head"><h2>云端与本地分开</h2></div>
+            <div className="ed-card-body">
+              <p>领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。</p>
+              <p className="ed-muted section-space">已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。</p>
+            </div>
+          </section>
+          <section className="ed-card" aria-label="已拉取回执与本地处理记录">
+            <div className="ed-card-head"><h2>已拉取回执与本地处理记录</h2></div>
             <div className="ed-card-body">
               {timelineOf(view).map((item, index) => <div className="ed-event" key={`${item.time}-${index}`}>
                 <div className="ed-when">{item.time}<span className="ed-source"> · OptraCall Host 台账</span></div>
@@ -208,23 +356,15 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
               </div>)}
             </div>
           </section>
-          <section className="ed-card" aria-label="三个边界">
-            <div className="ed-card-head"><h2>三个边界</h2></div>
-            <div className="ed-card-body">
-              <div className="ed-list-row"><div><strong>工单 / GitHub</strong><small>传递要求、领取、评论与回传</small></div></div>
-              <div className="ed-list-row"><div><strong>远端 MCP / 两组权限</strong><small>资产只读；工作领取、续租与交付</small></div></div>
-              <div className="ed-list-row"><div><strong>验收 / 原任务 Agent</strong><small>空闲且授权有效时核验并沿原工具保存</small></div></div>
-            </div>
-          </section>
-          <section className="ed-card" aria-label="本任务自动续接">
+          <section className="ed-card" aria-label="本 Task 自动续接">
             <div className="ed-card-head"><h2>本 Task 自动续接</h2></div>
             <div className="ed-card-body">
               {view.pause
                 ? <p className="ed-callout amber" data-tone="amber">本 Task 自动续接已暂停（{view.pause.reason}）；外部工作及其授权继续有效。这不会停止外部执行者。恢复后仅在授权有效、模型空闲时继续处理。</p>
                 : <p className="ed-muted">外部交付到达后，原任务在空闲且授权有效时自动核验续接。</p>}
               {!archived && (view.pause
-                ? <button type="button" className="secondary-button" disabled={busy} onClick={() => void run(() => resumeExternalResume(projectId, taskId))}>恢复本 Task 续接</button>
-                : <button type="button" className="text-button" disabled={busy || !activeWorks.length} onClick={() => void run(() => pauseExternalResume(projectId, taskId, 'manual'))}>暂停本 Task 续接</button>)}
+                ? <button type="button" className="secondary-button" disabled={busy} onClick={() => void run(() => resumeExternalResume(projectId, taskId))}>恢复原任务核验</button>
+                : <button type="button" className="text-button" disabled={busy || !activeWorks.length} onClick={() => void run(() => pauseExternalResume(projectId, taskId, 'manual'))}>暂停原任务核验</button>)}
             </div>
           </section>
         </aside>
