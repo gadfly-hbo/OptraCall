@@ -27,6 +27,7 @@ secrets.*.json
 # Local SDK state and product workspaces; reusable assets belong in reviewed source
 /.pi/
 /.optracall/
+/.qoder/
 /.local/
 /data/
 /datasets/
