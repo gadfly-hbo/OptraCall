@@ -1,0 +1,57 @@
+{
+  "sourceOriginal": {
+    "reference": "ui-52aea80/asset-current-revoke-observe.json",
+    "bytes": 2698,
+    "sha256": "b333f306aac2dd23ab4a281859a7ffb469a6d5250b009bb02518d2fe2d45e496"
+  },
+  "export": "Typed extraction of original independently-run synthetic facts; raw Provider steps/messages/REST traces/credential-role labels omitted. No rerun or changed source conclusion implied. Original private evidence unchanged.",
+  "facts": {
+    "candidate": "52aea8064da415ed537781471d8ef0b2aec3e878",
+    "status": 200,
+    "body": {
+      "schemaVersion": 1,
+      "type": "optracall.semantic-context-result",
+      "action": "read",
+      "state": "disabled",
+      "items": [
+        {
+          "target": {
+            "kind": "enterprise",
+            "storeId": "a27318bc-a4fb-4fb3-a283-ee119421c73a",
+            "materialId": "053c794d-abc9-473d-a623-2b26ed7a6b84",
+            "revisionId": "8acf602c-2ab2-4e5b-840d-f66517aff698"
+          },
+          "title": "会员与有效会员定义 · 合成",
+          "state": "disabled",
+          "sha256": "e89c6db53a90502bffc3f447cdff22b68ae0e44b68a786de17e89de4ee033d60",
+          "body": "本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。",
+          "range": {
+            "start": 0,
+            "end": 46,
+            "total": 46
+          },
+          "recordedAt": {
+            "field": "createdAt",
+            "value": "2026-11-30T10:35:42.836Z"
+          },
+          "businessTime": [],
+          "governance": {
+            "enabled": false
+          },
+          "declaration": null,
+          "relations": [],
+          "gaps": []
+        }
+      ],
+      "unknownTime": [],
+      "indexRevision": 1,
+      "coverage": {
+        "complete": true,
+        "continuation": null,
+        "gaps": []
+      }
+    },
+    "ui": "LOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n当前项目可查用的资产\n本地 MCP 已有会话记录\n类型\n全部\n语义\n分析\n查找\n查找\n会员与有效会员定义 · 合成\nenterprise · 8acf602c-2ab2-4e5b-840d-f66517aff698 · available\n读取准确版本\n060_reports/ui-original-report.md\ndata-citation · 原准确引用 · available\n读取准确版本\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n准确来源正文\n收起正文\n会员与有效会员定义 · 合成\n\n8acf602c-2ab2-4e5b-840d-f66517aff698 · disabled\n\n本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。\n准确来源、摘要与范围\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；四店资料一致性核查 的草稿、原报告和历史引用保持。",
+    "at": "2026-11-30T10:50:03.572Z"
+  }
+}

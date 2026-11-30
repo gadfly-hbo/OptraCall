@@ -1,0 +1,70 @@
+{
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "parts": [
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/external-dispatch/deliveries/ui-delivery-1/file?logicalPath=result.txt&offset=0",
+      "deliveryId": "ui-delivery-1",
+      "logicalPath": "result.txt",
+      "offset": 0,
+      "nextOffset": 16000,
+      "sha256": "2e050e2985ce69e6db77a877c5465318eae02ddbb98c5d4c85aee540dd72ee1c",
+      "bytes": 36906
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/external-dispatch/deliveries/ui-delivery-1/file?logicalPath=result.txt&offset=16000",
+      "deliveryId": "ui-delivery-1",
+      "logicalPath": "result.txt",
+      "offset": 16000,
+      "nextOffset": 32000,
+      "sha256": "2e050e2985ce69e6db77a877c5465318eae02ddbb98c5d4c85aee540dd72ee1c",
+      "bytes": 36906
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/external-dispatch/deliveries/ui-delivery-1/file?logicalPath=result.txt&offset=32000",
+      "deliveryId": "ui-delivery-1",
+      "logicalPath": "result.txt",
+      "offset": 32000,
+      "nextOffset": null,
+      "sha256": "2e050e2985ce69e6db77a877c5465318eae02ddbb98c5d4c85aee540dd72ee1c",
+      "bytes": 36906
+    }
+  ],
+  "concatenatedBytes": 36906,
+  "concatenatedSHA256": "2e050e2985ce69e6db77a877c5465318eae02ddbb98c5d4c85aee540dd72ee1c",
+  "matchesManifest": true,
+  "facts": [
+    {
+      "tail": "/external-dispatch/deliveries/ui-delivery-1/file?logicalPath=../result.txt&offset=0",
+      "status": 404,
+      "body": {
+        "code": "external_delivery_file_not_found",
+        "message": "请求未完成，请检查输入或本地服务后重试。"
+      }
+    },
+    {
+      "tail": "/external-dispatch/deliveries/ui-delivery-1/file?logicalPath=result.txt&offset=-1",
+      "status": 400,
+      "body": {
+        "code": "external_delivery_read_invalid",
+        "message": "请求未完成，请检查输入或本地服务后重试。"
+      }
+    },
+    {
+      "tail": "/external-dispatch/deliveries/ui-delivery-1/file?logicalPath=missing.txt&offset=0",
+      "status": 404,
+      "body": {
+        "code": "external_delivery_file_not_found",
+        "message": "请求未完成，请检查输入或本地服务后重试。"
+      }
+    },
+    {
+      "kind": "wrong-owner",
+      "status": 404,
+      "body": {
+        "code": "external_delivery_not_found",
+        "message": "请求未完成，请检查输入或本地服务后重试。"
+      }
+    }
+  ],
+  "at": "2026-11-30T11:55:05.675Z"
+}

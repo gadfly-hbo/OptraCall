@@ -1,0 +1,81 @@
+{
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "tree": "5247140ac3e7e2facee28e12903dfeb5b6592238",
+  "builtAt": "2026-11-30T11:42:44.407Z",
+  "facts": [
+    {
+      "url": "http://127.0.0.1:52565/assets/main-4XIJTLDU.css",
+      "status": 200,
+      "path": "assets/main-4XIJTLDU.css",
+      "bytes": 426354,
+      "sha256": "326a1f482e0144cf0e2ebb84238c9f86e233628e37b0da697b2dbf846222d475",
+      "exactImmutableDist": true
+    },
+    {
+      "url": "http://127.0.0.1:52565/assets/main-TRFFPGQA.js",
+      "status": 200,
+      "path": "assets/main-TRFFPGQA.js",
+      "bytes": 3707702,
+      "sha256": "9d5fe06149086caf6a7fdcc5248bb2ed96c1a39bc2a40b76d2e0855fcbe293af",
+      "exactImmutableDist": true
+    },
+    {
+      "url": "http://127.0.0.1:52565/",
+      "status": 200,
+      "path": "index.html",
+      "bytes": 584,
+      "sha256": "cd7285667e0ca9fa8835eef01d078be22b084d3f813ad623d373008cd7bfecec",
+      "exactImmutableDist": true
+    },
+    {
+      "url": "http://127.0.0.1:52567/assets/main-4XIJTLDU.css",
+      "status": 200,
+      "path": "assets/main-4XIJTLDU.css",
+      "bytes": 426354,
+      "sha256": "326a1f482e0144cf0e2ebb84238c9f86e233628e37b0da697b2dbf846222d475",
+      "exactImmutableDist": true
+    },
+    {
+      "url": "http://127.0.0.1:52567/assets/main-TRFFPGQA.js",
+      "status": 200,
+      "path": "assets/main-TRFFPGQA.js",
+      "bytes": 3707702,
+      "sha256": "9d5fe06149086caf6a7fdcc5248bb2ed96c1a39bc2a40b76d2e0855fcbe293af",
+      "exactImmutableDist": true
+    },
+    {
+      "url": "http://127.0.0.1:52567/",
+      "status": 200,
+      "path": "index.html",
+      "bytes": 584,
+      "sha256": "cd7285667e0ca9fa8835eef01d078be22b084d3f813ad623d373008cd7bfecec",
+      "exactImmutableDist": true
+    },
+    {
+      "url": "http://127.0.0.1:52575/assets/main-4XIJTLDU.css",
+      "status": 200,
+      "path": "assets/main-4XIJTLDU.css",
+      "bytes": 426354,
+      "sha256": "326a1f482e0144cf0e2ebb84238c9f86e233628e37b0da697b2dbf846222d475",
+      "exactImmutableDist": true
+    },
+    {
+      "url": "http://127.0.0.1:52575/assets/main-TRFFPGQA.js",
+      "status": 200,
+      "path": "assets/main-TRFFPGQA.js",
+      "bytes": 3707702,
+      "sha256": "9d5fe06149086caf6a7fdcc5248bb2ed96c1a39bc2a40b76d2e0855fcbe293af",
+      "exactImmutableDist": true
+    },
+    {
+      "url": "http://127.0.0.1:52575/",
+      "status": 200,
+      "path": "index.html",
+      "bytes": 584,
+      "sha256": "cd7285667e0ca9fa8835eef01d078be22b084d3f813ad623d373008cd7bfecec",
+      "exactImmutableDist": true
+    }
+  ],
+  "allExact": true,
+  "at": "2026-11-30T12:12:35.759Z"
+}

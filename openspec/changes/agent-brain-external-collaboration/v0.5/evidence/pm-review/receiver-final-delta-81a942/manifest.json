@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "evidence": "Independent non-author readonly receiver review",
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "scope": "Receiver/connector/pull/control/owner-projection source applicability and PM status overclaim audit; unchanged longchain/heavy stress not mechanically rerun. New same-trace report evidence is a separately identified BDE supplement. Not whole-product/UI/CI acceptance.",
+  "publicArtifacts": [
+    {
+      "path": "README.md",
+      "bytes": 794,
+      "sha256": "083c4dbfb2a6f7c362609f20188a93fdc3cf4f363de6df166f39b77a0c0f3f8c"
+    },
+    {
+      "path": "report.json",
+      "bytes": 5887,
+      "sha256": "3d9615e31585d9b2218063ace1c0fdfa5130b14ab4e10580eb13e6b40c512352"
+    },
+    {
+      "path": "matrix.csv",
+      "bytes": 2454,
+      "sha256": "47cbac0b0f52e73147167972848dd4d0a1c6afc47d690c44db38c1b5564fb97c"
+    },
+    {
+      "path": "source-equivalence.json",
+      "bytes": 29817,
+      "sha256": "4000a4f3c6ccdfb67ff472bc8e274e715c4562c232824cf8ca8d06713100398d"
+    },
+    {
+      "path": "delta-summary.json",
+      "bytes": 1441,
+      "sha256": "594540d10df5e2c352e78ff26109b37b0e82388330144b274879fac0abde1044"
+    },
+    {
+      "path": "old-reports-integrity.json",
+      "bytes": 564,
+      "sha256": "09bedd7631773f6f85bbfe18e1ce6ecb5ea758097cad2233115ffa2e8cbd9d79"
+    },
+    {
+      "path": "raw/status-at-81a942.md",
+      "bytes": 10058,
+      "sha256": "6319b5d46c11a88026d8c34c7113987e50d4212642241a1fcacd390280b608fb"
+    },
+    {
+      "path": "raw/status-at-observed-head.md",
+      "bytes": 10741,
+      "sha256": "0c415811882c0bee0646836a1793e23c750374eaf495ee033bdc707ba869d8e7"
+    },
+    {
+      "path": "raw/peer-CNR-report.md",
+      "bytes": 4729,
+      "sha256": "ea7a89b94bf9bec3cd8cbb19fae00acb32d16594618466db86a91e4a93b5455c"
+    }
+  ],
+  "privateDataExported": false,
+  "publicPrivacyScan": {
+    "patOrPrivateKeyMaterialFound": false,
+    "fullNativeExported": false,
+    "fullProviderMessagesExported": false,
+    "realCredentialOrBusinessDataUsed": false,
+    "syntheticCredentialLiteralsInProbe": "Explicit fake local credentials only; generated ephemeral private key never in package."
+  },
+  "oldReportsNotRewritten": true,
+  "createdAt": "2026-11-30T12:10:02.236180+00:00"
+}

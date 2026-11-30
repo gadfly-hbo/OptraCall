@@ -1,6 +1,6 @@
 {
   "custodian": "PM Agent /root",
-  "scope": "Explicit synthetic stdout/status, causal probes and official package integrity only; no native/Provider capture, credentials or runtime roots. Historical failures and fixture mistakes retained. d53 full check first-boundary FAIL and original outputs ARE copied; current bde full check RUNNING and not included yet.",
+  "scope": "Explicit synthetic stdout/status, causal probes, frozen/input and package integrity only; no full native/Provider capture, credentials or runtime roots. Historical FAIL and fixture mistakes retained. d53 first-boundary FAIL and bde full-check FINISHED exit1 (4355 total,4155 pass,1 obsolete320px assertion fail,199 skip) copied. Corrected310px 67-targeted PASS separately; no claim final fixed-head fullCheck or CI PASS.",
   "files": [
     {
       "path": "original-3459/full-check.log",
@@ -463,6 +463,54 @@
       "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/remote-bde3de6-readback.json",
       "bytes": 1740,
       "sha256": "6058b9df973f8a2cf01a0853bb3f0aa69f537680a8f23bf90a8eba2756ec7d9a"
+    },
+    {
+      "path": "repairs/frozen-rail-ui-green.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/frozen-rail-ui-green.log",
+      "bytes": 7926,
+      "sha256": "4e4ff39dd2f87dfdb4f9da0d4c8b65749ef6b3ebf3af643e77063086019ede5b"
+    },
+    {
+      "path": "repairs/frozen-input-readback-final.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/frozen-input-readback-final.json",
+      "bytes": 667,
+      "sha256": "4f7a9485b63c5c0ab63235f5e2773d74faf9ad3cf07694d61cc6adc85539c8cf"
+    },
+    {
+      "path": "repairs/terminal-newline-only-facts.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/terminal-newline-only-facts.json",
+      "bytes": 1435,
+      "sha256": "f829ed79f2e74608c2ff276637073e34f9dba2fe6980877f6ff7bb9d7d511a12"
+    },
+    {
+      "path": "repairs/root-viewed-bde-modals.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/root-viewed-bde-modals.json",
+      "bytes": 4640,
+      "sha256": "8b7245fada18993cdce1dd63dcd9ff774eb95c594d030b803c1d52f7522d6394"
+    },
+    {
+      "path": "repairs/root-viewed-bde-pages.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/root-viewed-bde-pages.json",
+      "bytes": 16747,
+      "sha256": "d6cd918deeb3b53e8428543052f83651a6b5bb2acdb19b8c058ecc13242db87a"
+    },
+    {
+      "path": "repairs/final-source-whitespace-check.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/final-source-whitespace-check.log",
+      "bytes": 260,
+      "sha256": "e18f45e84945ca001dc3ea50cf46ba60662c4ac0ff0015a9c38dc626bec56946"
+    },
+    {
+      "path": "repairs/full-check-bde3de6.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-bde3de6.log",
+      "bytes": 551634,
+      "sha256": "4138cfbe9cc609192aa81e90a2015cb3c85d7eb4073c84b5bf2ab360afe5718b"
+    },
+    {
+      "path": "repairs/full-check-bde3de6-result.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-bde3de6-result.json",
+      "bytes": 608,
+      "sha256": "4bfb56cf06f51e239bd2fe1ba7506b82deedbb6a8463784ea4540270acc4eb3a"
     }
   ]
 }

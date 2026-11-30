@@ -1,0 +1,34 @@
+{
+  "base": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "scope": "Terminal LF-only source/test formatting; no tokens, imports, assertions, runtime, UI/build settings or frozen inputs changed",
+  "files": [
+    {
+      "path": "src/agent/task-skill-read.ts",
+      "removedTerminalLFBytes": 1,
+      "oldSHA256": "f65d22c7f6ee058977909f1263004169c0456c4fd1a3fc9838ee11c3860ff5c5",
+      "newSHA256": "50707fbcc9daaaa9976bf1c51a7354f0f605347ecb367d5b762597eeaee7b5a9",
+      "otherwiseExact": true
+    },
+    {
+      "path": "src/host/cloud-work-receiver/protection.ts",
+      "removedTerminalLFBytes": 1,
+      "oldSHA256": "c427a61e0d0d8c5c799c510756089ee4bc84493e2df153eda6a5934998f18bb1",
+      "newSHA256": "96e9b8b00d32916eded77215a9023f0d2843494db6b46c94a5e0d26621e4f6f0",
+      "otherwiseExact": true
+    },
+    {
+      "path": "tests/external-dispatch-v2.test.ts",
+      "removedTerminalLFBytes": 1,
+      "oldSHA256": "fde463925163f9d3ba3e9ff9a94d8de6700c0fc1339c7032328e43cdf063a783",
+      "newSHA256": "628f716cfb5a8c360c3d1966ccdf2374ef8b84384f7ad00a54740c265d1d7d19",
+      "otherwiseExact": true
+    },
+    {
+      "path": "tests/service-connection-host-read.test.ts",
+      "removedTerminalLFBytes": 1,
+      "oldSHA256": "ea56f5b4626213053eb3c5703222689a83554888a23d57214ba6db2a50ad9d66",
+      "newSHA256": "8c1feda88b012b9b6b6bd5e43e8c159bc9ee08de4a92cc8b366bd7ecdc499c73",
+      "otherwiseExact": true
+    }
+  ]
+}

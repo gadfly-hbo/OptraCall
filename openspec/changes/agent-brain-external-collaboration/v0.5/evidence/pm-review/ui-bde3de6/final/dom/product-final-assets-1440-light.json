@@ -1,0 +1,119 @@
+{
+  "at": "2026-11-30T11:54:23.258Z",
+  "url": "http://127.0.0.1:52567/?project=861656ce-5ccd-4af9-87ab-e1536f84c1fa&task=b7b37fab-b88a-43b3-8184-3e121a273b8e",
+  "name": "product-final-assets-1440-light",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "timeZone": "Asia/Shanghai",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "theme": "light",
+  "documentWidth": 1440,
+  "bodyWidth": 1440,
+  "focus": {
+    "tag": "BODY",
+    "id": "",
+    "text": "\n    跳到主内容OptraCall持续做出更好的决策当当前工作区Case 与项目工作空间新建项目主导航⌄日常工作工作台首页Decision Case基础建设总览›战略选择目标管理语义资产分析资产项"
+  },
+  "elements": [
+    {
+      "tag": "ASIDE",
+      "class": "sidebar",
+      "x": 0,
+      "y": 0,
+      "w": 180,
+      "h": 1000,
+      "color": "rgb(251, 248, 255)",
+      "background": "rgb(25, 22, 33)",
+      "fontSize": "14px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "visible"
+    },
+    {
+      "tag": "DIV",
+      "class": "task-external-shell",
+      "x": 180,
+      "y": 55.140625,
+      "w": 1260,
+      "h": 944.859375,
+      "color": "rgb(31, 30, 40)",
+      "background": "rgb(246, 245, 250)",
+      "fontSize": "14px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "visible"
+    },
+    {
+      "tag": "DIV",
+      "class": "page-head task-view-head",
+      "x": 213,
+      "y": 81.140625,
+      "w": 1194,
+      "h": 91.4375,
+      "color": "rgb(31, 30, 40)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "visible"
+    },
+    {
+      "tag": "DIV",
+      "class": "task-entry-context",
+      "x": 213,
+      "y": 190.578125,
+      "w": 1194,
+      "h": 44.796875,
+      "color": "rgb(88, 86, 104)",
+      "background": "rgb(255, 255, 255)",
+      "fontSize": "12px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "visible"
+    },
+    {
+      "tag": "NAV",
+      "class": "tabs task-view-tabs",
+      "x": 213,
+      "y": 247.375,
+      "w": 1194,
+      "h": 43.140625,
+      "color": "rgb(31, 30, 40)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "auto"
+    },
+    {
+      "tag": "DIV",
+      "class": "external-work-scroll",
+      "x": 180,
+      "y": 304.515625,
+      "w": 1260,
+      "h": 695.484375,
+      "color": "rgb(31, 30, 40)",
+      "background": "rgb(246, 245, 250)",
+      "fontSize": "14px",
+      "display": "block",
+      "grid": "none",
+      "overflow": "auto"
+    },
+    {
+      "tag": "DIV",
+      "class": "external-work-grid",
+      "x": 213,
+      "y": 448.1875,
+      "w": 1194,
+      "h": 376.03125,
+      "color": "rgb(31, 30, 40)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "display": "grid",
+      "grid": "867px 310px",
+      "overflow": "visible"
+    }
+  ]
+}

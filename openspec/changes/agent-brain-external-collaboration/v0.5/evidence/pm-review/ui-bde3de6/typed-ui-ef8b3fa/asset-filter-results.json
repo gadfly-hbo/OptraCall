@@ -1,0 +1,127 @@
+{
+  "sourceOriginal": {
+    "reference": "ui-ef8b3fa/asset-filter-results.json",
+    "bytes": 4668,
+    "sha256": "099bdcf7f4e27a225d2df1c42872a52427dcbd841f20946fb2e36eb2407b15f2"
+  },
+  "export": "Typed extraction of original independently-run synthetic facts; raw Provider steps/messages/REST traces/credential-role labels omitted. No rerun or changed source conclusion implied. Original private evidence unchanged.",
+  "facts": {
+    "checks": [
+      {
+        "kind": "semantic-firstpage",
+        "text": "当前项目可查用的资产\n本地 MCP 已有会话记录\n类型\n全部\n语义\n分析\n查找\n查找\n会员与有效会员定义 · 合成\nenterprise · ee611799-dad1-49a4-86a9-28a6cbd1e031 · available\n读取准确版本\n060_reports/ui-original-report.md\ndata-citation · 原准确引用 · available\n读取准确版本\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。",
+        "hasNext": 0
+      },
+      {
+        "kind": "analysis-first",
+        "rows": [
+          "UI分页合成分析方法01sap-method · 1 · available读取准确版本",
+          "UI分页合成分析方法02sap-method · 1 · available读取准确版本",
+          "UI分页合成分析方法03sap-method · 1 · available读取准确版本",
+          "UI分页合成分析方法04sap-method · 1 · available读取准确版本",
+          "UI分页合成分析方法05sap-method · 1 · available读取准确版本",
+          "UI分页合成分析方法06sap-method · 1 · available读取准确版本",
+          "UI分页合成分析方法07sap-method · 1 · available读取准确版本",
+          "UI分页合成分析方法08sap-method · 1 · available读取准确版本",
+          "UI分页合成分析方法09sap-method · 1 · available读取准确版本",
+          "UI分页合成分析方法10sap-method · 1 · available读取准确版本",
+          "data-analysis2.0.0-candidate.1 · 原启用包读取准确版本"
+        ]
+      },
+      {
+        "kind": "analysis-second",
+        "rows": [
+          "UI分页合成分析方法11sap-method · 1 · available读取准确版本",
+          "UI分页合成分析方法12sap-method · 1 · available读取准确版本",
+          "data-analysis2.0.0-candidate.1 · 原启用包读取准确版本"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "url": "http://127.0.0.1:52515/api/projects/78a0d5ca-1753-4ac3-9758-430afa236df6/tasks/dc65217d-c8d3-4427-9348-d86905d1940b/semantic-context",
+        "body": {
+          "action": "find",
+          "query": "",
+          "pageSize": 10
+        }
+      },
+      {
+        "url": "http://127.0.0.1:52515/api/projects/78a0d5ca-1753-4ac3-9758-430afa236df6/tasks/dc65217d-c8d3-4427-9348-d86905d1940b/semantic-context",
+        "body": {
+          "action": "find",
+          "query": "",
+          "kinds": [
+            "sap",
+            "enterprise",
+            "data-input",
+            "data-description",
+            "data-citation",
+            "data-evidence",
+            "case-decision",
+            "case-choice",
+            "source",
+            "personal"
+          ],
+          "pageSize": 10
+        }
+      },
+      {
+        "url": "http://127.0.0.1:52515/api/projects/78a0d5ca-1753-4ac3-9758-430afa236df6/tasks/dc65217d-c8d3-4427-9348-d86905d1940b/semantic-context",
+        "body": {
+          "action": "find",
+          "query": "",
+          "kinds": [
+            "sap-method"
+          ],
+          "pageSize": 10
+        }
+      },
+      {
+        "url": "http://127.0.0.1:52515/api/projects/78a0d5ca-1753-4ac3-9758-430afa236df6/tasks/dc65217d-c8d3-4427-9348-d86905d1940b/semantic-context",
+        "body": {
+          "action": "find",
+          "query": "",
+          "kinds": [
+            "sap-method"
+          ],
+          "pageSize": 10,
+          "continuation": "eyJpZGVudGl0eSI6ImVlNjM5OGNiZWIzNjY5NWIyZDJjMmQ1MTU3ZmYxMTg2ODE5NzJmNjJhNTk3NzUyZTlmMGY3N2EwZmJhZTdlYjQiLCJ2ZXJzaW9uIjoiNmRiNmQ1MzcwZjQ0NDA4MGExYjk1MzgyZDAxYmE5MWFkNmU4NGZlOTM1N2U0NzEyYjA0MDc1ZGUxODZiNzRkMCIsIml0ZW0iOjEwLCJib2R5IjowLCJyZWxhdGlvbiI6MCwibWV0YWRhdGEiOjB9"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:52515/api/projects/78a0d5ca-1753-4ac3-9758-430afa236df6/tasks/dc65217d-c8d3-4427-9348-d86905d1940b/semantic-context",
+        "body": {
+          "action": "find",
+          "query": "",
+          "kinds": [
+            "sap",
+            "enterprise",
+            "data-input",
+            "data-description",
+            "data-citation",
+            "data-evidence",
+            "case-decision",
+            "case-choice",
+            "source",
+            "personal"
+          ],
+          "pageSize": 10
+        }
+      },
+      {
+        "url": "http://127.0.0.1:52515/api/projects/78a0d5ca-1753-4ac3-9758-430afa236df6/tasks/dc65217d-c8d3-4427-9348-d86905d1940b/semantic-context",
+        "body": {
+          "action": "read",
+          "target": {
+            "kind": "enterprise",
+            "storeId": "83b71fa3-97af-4b32-84ca-1b74bd627651",
+            "materialId": "d58a73f0-6015-4255-96e4-1cd9da87d33a",
+            "revisionId": "ee611799-dad1-49a4-86a9-28a6cbd1e031"
+          }
+        }
+      }
+    ],
+    "at": "2026-11-30T10:26:14.243Z"
+  }
+}

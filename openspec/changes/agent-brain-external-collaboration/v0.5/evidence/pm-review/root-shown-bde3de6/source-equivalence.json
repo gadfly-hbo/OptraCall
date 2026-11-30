@@ -1,0 +1,22 @@
+{
+  "baseProductBuild": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "finalCheckpointAtRecord": "ba79f15d8e056795046bbeeb81097bfdf8748ff0",
+  "uiSubtree": "334ac2f30775f37e9843bc2c961973ff38ad26e9",
+  "uiSubtreeExact": true,
+  "buildDependencyConfigExact": [
+    "scripts/frontend.mjs",
+    "scripts/stamp-build.mjs",
+    "package.json",
+    "package-lock.json",
+    ".github/workflows/check.yml"
+  ],
+  "onlyHostSourceDelta": {
+    "files": [
+      "src/agent/task-skill-read.ts",
+      "src/host/cloud-work-receiver/protection.ts"
+    ],
+    "eachOnlyRemovedOneTerminalLF": true
+  },
+  "testDelta": "one frozen rail assertion320→310; two other test files terminalLF only; no test changes product build",
+  "result": "No visible UI/data/permission/runtime behavior change since this exact clean bde product build; later evidence-only commits require scope comparison, not inferred identity."
+}

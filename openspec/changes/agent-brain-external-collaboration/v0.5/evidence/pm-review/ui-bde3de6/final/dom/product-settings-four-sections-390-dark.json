@@ -1,0 +1,35 @@
+{
+  "at": "2026-11-30T11:55:40.515Z",
+  "url": "http://127.0.0.1:52565/?project=bfc79508-23e3-4581-8c59-3f1fe07cf20e&task=2e03fce4-5991-4100-b7d4-f4416bb62d4b",
+  "name": "product-settings-four-sections-390-dark",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "timeZone": "Asia/Shanghai",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "theme": "dark",
+  "documentWidth": 390,
+  "bodyWidth": 390,
+  "focus": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": ""
+  },
+  "elements": [
+    {
+      "tag": "SECTION",
+      "class": "ed-settings",
+      "x": 31,
+      "y": -328.78125,
+      "w": 328,
+      "h": 1555.09375,
+      "color": "rgb(239, 239, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "display": "block",
+      "grid": "none",
+      "overflow": "visible"
+    }
+  ]
+}

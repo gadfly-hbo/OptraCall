@@ -6,7 +6,7 @@
 
 - 确认件：`7cc59ea57d16848667d3f743d37c743dfb5650d1` 的 spec、任务清单、Demo，原摘要及旧二审不变。
 - 原交回：`3459f7650e98cc1336132b857416e6746d050055`，初审 FAIL 保留。
-- 当前受验产品／测试：`bde3de6cdcf4da38476a91068ae42921dff7d6b3`。归档／结果后续文档与最终交付 head 另核；完整检查、最终 UI 及截图确认待完成，不自动继承旧结论。当前收尾总状态见 [PM状态](../../pm-delivery-status-2026-11-30.md)。
+- 当前受验产品／测试：`bde3de6cdcf4da38476a91068ae42921dff7d6b3`。归档／结果后续文档与最终交付 head 另核；最终UI已限定核定；完整bde本地检查已结束（1旧断言FAIL已定向修正）；最终head CI及用户截图确认待完成，不自动继承旧结论。当前收尾总状态见 [PM状态](../../pm-delivery-status-2026-11-30.md)。
 
 | 范围 | 持久位置 | 当前结论 |
 | --- | --- | --- |
@@ -17,8 +17,11 @@
 | 后续运行时／清理 | [9b](runtime-9b4f719/README.md)、[ef](runtime-ef8b3fa/README.md)、[331](runtime-3315453/README.md) | 对应delta及档案读回限定通过；331的CNR OPEN保留 |
 | CNR关闭窗口 | [1544原FAIL](runtime-1544fb1/REPORT-1544fb1.md)、[e53修后](runtime-e53ddef/REPORT-e53ddef.md) | 保留pre-close残余FAIL；e53独立waiting／waiting／ready与原firstPOST202限定通过 |
 | 原实际UI失败 | [历史原包](ui-history/README.md)、[真实公开子集](ui-history/COPY-INDEX.json)、[引用更正](ui-history/REFERENCE-CORRECTION.json) | 原3459／109／81／9b／ef／52／c419原图与FAIL不覆盖；原完整manifest仅溯源，不等于私有包全部已公开 |
-| PM检查 | [说明](pm-checks/README.md)、[复制清单](pm-checks/COPY-INDEX.json) | 原完整FAIL、因果RED／修后GREEN和夹具错误分别保存；当前bde完整运行尚未复制，最终结论待到 |
-| 最终UI／交付 | 新候选独立报告及原图待回 | 截图展示／用户明确确认、实际PR head Check／main push Check均未执行；当前不得据本目录开PR或结案 |
+| PM检查 | [说明](pm-checks/README.md)、[复制清单](pm-checks/COPY-INDEX.json) | 原完整FAIL、因果RED／修后GREEN和夹具错误分别保存；bde完整4355项4155P／1旧320断言FAIL／199SKIP已复制，修后310定向绿不覆盖原FAIL，最终head CI待执行 |
+| 最终运行时delta | [bde/5ea限定报告](runtime-bde3de6/REPORT-bde3de6-5ea3c76.md) | 11模态生命周期／AST／原测试搬运／合法预期与档案限定通过；87项原FAIL及16串行PASS分开 |
+| 同交付至原报告 | [新独立单链](receiver-bde3de6-report-chain/README.md)、[源适用／文档审阅](receiver-final-delta-81a942/README.md) | bde同receiver交付→pull→原Pi真读→接受→write_report→原Task持久读回；不拼接81/9404为同次实跑 |
+| 最终UI | [独立报告](ui-bde3de6/final/report.md)、[171矩阵](ui-bde3de6/final/matrix.json)、[165件manifest](ui-bde3de6/manifest.json) | 158限定通过／7N/A／6NOT_RUN，0未关闭确定UI差异；三宽亮暗及关键失败重拍，限定源适用明确 |
+| 实际展示／后续交付 | [PM实际展示原图](root-shown-bde3de6/README.md)、[24图事实](root-shown-bde3de6/VIEWED.json) | PM已实际view并输出24原图；尚无用户候选特定确认、实际PR head Check／main push Check，当前不得据展示自行开PR或结案 |
 
 `.gitattributes` 禁止归档证据换行转换，保留 CSV 等原字节摘要。原始清单与本次复制清单分别保存，已发生的 FAIL／中间错误不会因后续修复被改为 PASS。全量命令、退出结果和必要诊断输出将在完成后补入 PM 检查目录。
 

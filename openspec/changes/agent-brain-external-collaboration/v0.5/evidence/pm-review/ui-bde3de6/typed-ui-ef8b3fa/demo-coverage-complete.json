@@ -1,0 +1,14 @@
+{
+  "sourceOriginal": {
+    "reference": "ui-ef8b3fa/demo-coverage-complete.json",
+    "bytes": 90,
+    "sha256": "4ee5791f610a6beaee08f77f4b116d4f8d6793245ebc1e43bb9b323d5bb21b70"
+  },
+  "export": "Typed extraction of original independently-run synthetic facts; raw Provider steps/messages/REST traces/credential-role labels omitted. No rerun or changed source conclusion implied. Original private evidence unchanged.",
+  "facts": {
+    "at": "2026-11-30T10:28:28.366Z",
+    "allScenes": 25,
+    "viewports": 3,
+    "themes": 2
+  }
+}

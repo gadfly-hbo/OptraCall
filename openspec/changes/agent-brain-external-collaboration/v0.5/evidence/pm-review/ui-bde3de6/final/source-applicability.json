@@ -1,0 +1,91 @@
+{
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "head": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "trackedStatus": "",
+  "changedProductSince52": [
+    "src/host/ui/ExternalAssetAccessPanel.tsx",
+    "src/host/ui/ExternalDeliveryPanel.tsx",
+    "src/host/ui/ExternalReadDialog.tsx",
+    "src/host/ui/external-dispatch.css",
+    "src/host/verification-sessions.ts"
+  ],
+  "unchangedPaths": [
+    {
+      "path": "src/host/ui/App.tsx",
+      "exactTextFrom52": true,
+      "sha256": "594d6f25b57a8542be1beb5fea0ee19dd1b4c024c276b6aa03b7e4f9c7525eed"
+    },
+    {
+      "path": "src/host/ui/TaskReportDesk.tsx",
+      "exactTextFrom52": true,
+      "sha256": "c38ea6c733250c1f240cbed4374a561e34b500ad53fc3838940c98fe838440fe"
+    },
+    {
+      "path": "src/host/main.ts",
+      "exactTextFrom52": true,
+      "sha256": "19afdd8b0656a3a2e36226c19067bd9bf2ffcdd56bd4bf09243e954680d62a82"
+    },
+    {
+      "path": "src/host/external-cloud-pull.ts",
+      "exactTextFrom52": true,
+      "sha256": "a6f47a9f126063df50e10f294ca9fbbac9475df8c84f819113b908fcb8f0a61e"
+    },
+    {
+      "path": "src/host/external-cloud-preserve.ts",
+      "exactTextFrom52": true,
+      "sha256": "ad4d74a439a438edbcadc5e6347d763f2f0aac9e30a477672607495956e74e19"
+    },
+    {
+      "path": "src/host/external-work-store.ts",
+      "exactTextFrom52": true,
+      "sha256": "fc3b931fdadcfda118354d123e95f57e64627100e1fb743373d38609d67793b6"
+    },
+    {
+      "path": "src/host/external-dispatch.ts",
+      "exactTextFrom52": true,
+      "sha256": "a4101df5e9dd6c9828ebf0b9ae4d1c2d5ed98eae1a78262a4d6ddc9b9f1bace6"
+    },
+    {
+      "path": "src/agent/task-skill-read.ts",
+      "exactTextFrom52": true,
+      "sha256": "f65d22c7f6ee058977909f1263004169c0456c4fd1a3fc9838ee11c3860ff5c5"
+    },
+    {
+      "path": "src/agent/sdk.ts",
+      "exactTextFrom52": true,
+      "sha256": "3707010ce40099bba80a64232699211a64ac1d389d5d4d5c688d5032553abc8d"
+    },
+    {
+      "path": "src/host/ui/TaskWorkModeCard.tsx",
+      "exactTextFrom52": true,
+      "sha256": "3299d25c01cc3778a527b9181801bebefebc0d28f24afaa0aa517ac6992c7dd5"
+    },
+    {
+      "path": "src/host/ui/CaseBoard.tsx",
+      "exactTextFrom52": true,
+      "sha256": "7dd378bc5d16f7b057ddb4ccf832e16351743ecfe0d6cdf320fcd98d52201b9f"
+    },
+    {
+      "path": "src/host/ui/ExternalDispatchDrawer.tsx",
+      "exactTextFrom52": true,
+      "sha256": "b85cfc66992a258e456691ed7008f46a29f2c620795978a4758e5905cf88f9b5"
+    },
+    {
+      "path": "src/host/ui/ExternalDispatchSettings.tsx",
+      "exactTextFrom52": true,
+      "sha256": "264b360d18a3f79d84d9144876561bb18ddc458939276985d023997858217e8b"
+    },
+    {
+      "path": "package.json",
+      "exactTextFrom52": true,
+      "sha256": "9b645f6a7f3ddc628d60d3ce777932c36a80669f0fac870bd53d81c059f394bf"
+    },
+    {
+      "path": "package-lock.json",
+      "exactTextFrom52": true,
+      "sha256": "bd1e93ef5210e74225b8af38afd11d439b0a35050750bb83080117b745df81b3"
+    }
+  ],
+  "scope": "Earlier UI52/ef/9b/81 observations remain attributed to original source/build/time; backend unchanged paths do not claim fresh rerun. New modal/read abort, 310/gap17 & responsive chrome measured on this exact build; CNR lifecycle/helper delta belongs independently executed runtime-e53ddef scope. LF-only后续版本由后端同伴另核，不把未运行的新SHA标本次build。",
+  "at": "2026-11-30T12:13:11.968535+00:00"
+}

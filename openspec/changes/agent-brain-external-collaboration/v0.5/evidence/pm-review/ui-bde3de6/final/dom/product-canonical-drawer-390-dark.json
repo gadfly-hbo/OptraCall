@@ -1,0 +1,105 @@
+{
+  "at": "2026-11-30T11:50:01.174Z",
+  "url": "http://127.0.0.1:52565/?project=bfc79508-23e3-4581-8c59-3f1fe07cf20e&task=2e03fce4-5991-4100-b7d4-f4416bb62d4b",
+  "name": "product-canonical-drawer-390-dark",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "timeZone": "Asia/Shanghai",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "theme": "dark",
+  "documentWidth": 390,
+  "bodyWidth": 390,
+  "focus": {
+    "tag": "TEXTAREA",
+    "id": "ed-goal",
+    "text": "核对四店合成资料的一致性，交回可追溯差异与UNKNOWN。"
+  },
+  "elements": [
+    {
+      "tag": "SECTION",
+      "class": "ed-drawer",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "color": "rgb(239, 239, 245)",
+      "background": "rgb(32, 31, 42)",
+      "fontSize": "14px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "visible"
+    },
+    {
+      "tag": "DIV",
+      "class": "page-head task-view-head",
+      "x": 14,
+      "y": -1967,
+      "w": 362,
+      "h": 156.96875,
+      "color": "rgb(239, 239, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "visible"
+    },
+    {
+      "tag": "DIV",
+      "class": "task-entry-context",
+      "x": 14,
+      "y": -1800.03125,
+      "w": 362,
+      "h": 96.640625,
+      "color": "rgb(183, 181, 198)",
+      "background": "rgb(32, 31, 42)",
+      "fontSize": "12px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "visible"
+    },
+    {
+      "tag": "NAV",
+      "class": "tabs task-view-tabs",
+      "x": 14,
+      "y": -1691.390625,
+      "w": 362,
+      "h": 41.59375,
+      "color": "rgb(239, 239, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "auto"
+    },
+    {
+      "tag": "DIV",
+      "class": "task-workspace-layout",
+      "x": 0,
+      "y": -1635.796875,
+      "w": 390,
+      "h": 2536.390625,
+      "color": "rgb(239, 239, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "display": "grid",
+      "grid": "390px",
+      "overflow": "visible"
+    },
+    {
+      "tag": "ASIDE",
+      "class": "task-workspace-rail",
+      "x": 0,
+      "y": 161.546875,
+      "w": 362,
+      "h": 739.046875,
+      "color": "rgb(239, 239, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "display": "grid",
+      "grid": "362px",
+      "overflow": "visible"
+    }
+  ]
+}

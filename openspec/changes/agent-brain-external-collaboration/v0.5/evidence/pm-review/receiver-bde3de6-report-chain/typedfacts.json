@@ -1,0 +1,143 @@
+{
+  "name": "complete-receiver-pull-native-original-report",
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "projectId": "c9779e1f-fb1f-4581-b4ab-7941b64e5fa5",
+  "taskId": "14f74575-61ae-4450-abda-4917215e0212",
+  "workId": "c87c7979-2c6f-4cf8-bb95-bee1b75d24ce",
+  "issueNumber": 101,
+  "deliveryId": "delivery-round1",
+  "manifestHash": "31cf4c3218b503d73c43bb88bc98de889de70ba7b84f2c24af5ed83ac1853280",
+  "cloudDelivery": {
+    "stateCommit": "414793c9840c4563ad4cbf754b825d81e854851b",
+    "seq": 4,
+    "acceptedAt": "2026-11-30T11:55:46.412Z",
+    "commentCreatedAt": "2026-11-30T11:55:43.609Z",
+    "inputCommentId": 1009
+  },
+  "capturedSnapshot": {
+    "workId": "c87c7979-2c6f-4cf8-bb95-bee1b75d24ce",
+    "roundId": "64e7f11a-3a52-4e33-8f70-265f53a03d72",
+    "startedAt": "2026-11-30T11:55:52.112Z",
+    "finishedAt": "2026-11-30T11:55:54.163Z",
+    "pulledAt": "2026-11-30T11:55:54.163Z",
+    "cloudStateCommit": "414793c9840c4563ad4cbf754b825d81e854851b",
+    "cloudTipCommit": "414793c9840c4563ad4cbf754b825d81e854851b",
+    "trustDomain": "cabc6460de129703f53a952b2fa7101dcbf2f7b2e7fcdbdfc25df7bd5217a669",
+    "cloudSeq": 4,
+    "cloudAcceptedAt": "2026-11-30T11:55:46.412Z",
+    "phase": "delivered",
+    "revision": 1,
+    "claim": null,
+    "proofStatus": "verified",
+    "deliveries": [
+      {
+        "deliveryId": "delivery-round1",
+        "stateCommit": "414793c9840c4563ad4cbf754b825d81e854851b",
+        "seq": 4,
+        "acceptedAt": "2026-11-30T11:55:46.412Z",
+        "commentCreatedAt": "2026-11-30T11:55:43.609Z",
+        "late": false,
+        "files": [
+          {
+            "logicalPath": "result.txt",
+            "commit": "85bdcb7159c5b778dccf8845010f4d520279fc47",
+            "sha256": "14cad5cb41a90de207a51850838d1d60709db346c08fcfa30f78b8949bea225b",
+            "bytes": 33
+          }
+        ]
+      }
+    ],
+    "controlReceipts": [],
+    "counts": {
+      "requests": 34,
+      "comments": 8,
+      "events": 4,
+      "saved": 4,
+      "duplicates": 0
+    }
+  },
+  "bodySha256": "54a7fabacf80caa3231dab3ac56230df41af6025e80effddfe6e842cbc420bf1",
+  "fileSha256": "14cad5cb41a90de207a51850838d1d60709db346c08fcfa30f78b8949bea225b",
+  "bodyChunks": [
+    {
+      "offset": 0,
+      "chars": 8000,
+      "next": 8000
+    },
+    {
+      "offset": 8000,
+      "chars": 8000,
+      "next": 16000
+    },
+    {
+      "offset": 16000,
+      "chars": 6045,
+      "next": null
+    }
+  ],
+  "originalSessionId": "01a22c4f-7aef-75c0-9d19-36c17c6b823f",
+  "sameOriginalNative": true,
+  "report": {
+    "filename": "external-reviewed-from-delivery.md",
+    "relativePath": "060_reports/external-reviewed-from-delivery.md",
+    "sha256": "d14761c33f8c14bd97413835156e3903a471413d1a0697d91b201bb847be488b",
+    "bytes": 56173,
+    "writeToolEntryId": "a41099a2",
+    "writeToolCallId": "call_9_0",
+    "writeDetails": {
+      "schemaVersion": 1,
+      "type": "optracall.project-report-write",
+      "projectId": "c9779e1f-fb1f-4581-b4ab-7941b64e5fa5",
+      "taskId": "14f74575-61ae-4450-abda-4917215e0212",
+      "filename": "external-reviewed-from-delivery.md",
+      "relativePath": "060_reports/external-reviewed-from-delivery.md",
+      "sha256": "d14761c33f8c14bd97413835156e3903a471413d1a0697d91b201bb847be488b",
+      "bytes": 56173,
+      "requestId": "12bc9081-8e08-472d-8cc7-3bf3de36ef6c",
+      "sessionId": "01a22c4f-7aef-75c0-9d19-36c17c6b823f",
+      "toolCallId": "call_9_0"
+    },
+    "httpPersistentReadStatus": 200,
+    "persistedBytesMatch": true,
+    "bodyUniqueTokenPresent": true,
+    "tailUniqueTokenPresent": true,
+    "fileUniqueTokenPresent": true
+  },
+  "actualDeliveryToolEntries": [
+    {
+      "entryId": "606db5d1",
+      "toolCallId": "call_4_0"
+    },
+    {
+      "entryId": "31d9fb4b",
+      "toolCallId": "call_5_0"
+    },
+    {
+      "entryId": "72212544",
+      "toolCallId": "call_6_0"
+    },
+    {
+      "entryId": "3378187b",
+      "toolCallId": "call_7_0"
+    }
+  ],
+  "nativeSha256After": "0920d33899dc416c5fad62be9bdb62590a9da956be57fca7506125c7f5a9a5d3",
+  "businessAuthorities": {
+    "before": {},
+    "after": {},
+    "changed": false,
+    "scope": "Unassociated synthetic Task; no Case/goal/formalasset created or modified in this fixture"
+  },
+  "reviewDecision": "accepted",
+  "reviewControlPendingBeforeCloud": true,
+  "cloudPhaseAfterManualConfirmation": "accepted",
+  "manualPullModelCalls": 0,
+  "directStoreGrantDeliveryInboxSeeding": false,
+  "source": "Provider report content composed only from actual external_delivery_read tool outputs, not closure expected text; Pi actual write_report produced original Task binding.",
+  "zeroImplicitAfterReport": {
+    "name": "zero-implicit-after-report",
+    "additionalPlatformCalls": 0,
+    "providerErrors": []
+  },
+  "platformFacts": "SYNTHETIC signature/author/protection/rulesets/run/job/log/token responses; actual local original receiver/Pi/MCP/Host and Git byte/CAS paths"
+}

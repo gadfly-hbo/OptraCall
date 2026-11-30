@@ -1,0 +1,19 @@
+{
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "171BaselineIDExpectedExact": true,
+  "counts": {
+    "N/A": 7,
+    "PASS_SCOPED": 158,
+    "NOT_RUN": 6
+  },
+  "actualViewedOriginalCount": 57,
+  "publicOriginalPNG47Exact": true,
+  "all56MatrixReferencesResolvedWithSHA": 56,
+  "rawProviderCredentialFields": [],
+  "secretPatterns": [],
+  "forbiddenArtifacts": [],
+  "actualServiceBundle9of9": true,
+  "noWholePageOverflow18of18": true,
+  "fullCheckUserGateCINotClaimed": true,
+  "at": "2026-11-30T12:14:14.154888+00:00"
+}

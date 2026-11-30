@@ -1,0 +1,176 @@
+{
+  "projection": "Actual normalHost HTTP routes/method/status only; successful 200 report bytes separately checked and archived.",
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "requests": [
+    {
+      "route": "/api/external-dispatch/settings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/configuration",
+      "method": "PUT",
+      "status": 200
+    },
+    {
+      "route": "/api/service-connections/github",
+      "method": "PUT",
+      "status": 200
+    },
+    {
+      "route": "/api/service-connections/github/verify",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "route": "/api/studio/enterprises",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/projects",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212/service-connections/github",
+      "method": "PUT",
+      "status": 200
+    },
+    {
+      "route": "/api/external-dispatch/receiver-check",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212/open",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212/external-dispatch/authorize",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212/external-dispatch",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212/external-dispatch",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212/external-dispatch",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212/external-dispatch",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212/external-dispatch",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212/external-dispatch/works/c87c7979-2c6f-4cf8-bb95-bee1b75d24ce/pull",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212/external-dispatch",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212/external-dispatch/works/c87c7979-2c6f-4cf8-bb95-bee1b75d24ce/pull",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212/messages",
+      "method": "POST",
+      "status": 202
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/files",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212/external-dispatch",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212/external-dispatch/works/c87c7979-2c6f-4cf8-bb95-bee1b75d24ce/pull",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "route": "/api/projects/c9779e1f-fb1f-4581-b4ab-7941b64e5fa5/tasks/14f74575-61ae-4450-abda-4917215e0212/external-dispatch",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/external-dispatch/settings",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "normalConfiguration": {
+    "defaultPrivateRegistry": true,
+    "registryMode": "0600",
+    "constructorReadyOrConfigInjection": false,
+    "officialIssueWriteMethodCreate": true,
+    "checkReads": 24,
+    "runtimePlatform": "SYNTHETIC signature/author/protection/rulesets/run/job/log/token responses; actual local original receiver/Pi/MCP/Host and Git byte/CAS paths"
+  },
+  "completeRun": true,
+  "providerErrors": []
+}

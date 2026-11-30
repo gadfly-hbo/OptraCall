@@ -1,0 +1,149 @@
+{
+  "projection": "Read-only projection from actual original native; full native and Provider requests deliberately not public. No content fabricated.",
+  "sessionId": "01a22c4f-7aef-75c0-9d19-36c17c6b823f",
+  "nativeSha256": "0920d33899dc416c5fad62be9bdb62590a9da956be57fca7506125c7f5a9a5d3",
+  "tools": [
+    {
+      "entryId": "38041702",
+      "toolName": "external_work_read",
+      "toolCallId": "call_1_0",
+      "isError": false
+    },
+    {
+      "entryId": "4fd7f1e3",
+      "toolName": "external_work_publish",
+      "toolCallId": "call_2_0",
+      "isError": false
+    },
+    {
+      "entryId": "606db5d1",
+      "toolName": "external_delivery_read",
+      "toolCallId": "call_4_0",
+      "isError": false,
+      "workId": "c87c7979-2c6f-4cf8-bb95-bee1b75d24ce",
+      "deliveryId": "delivery-round1",
+      "revision": 1,
+      "manifestHash": "31cf4c3218b503d73c43bb88bc98de889de70ba7b84f2c24af5ed83ac1853280",
+      "preservation": "preserved",
+      "late": false,
+      "cloud": {
+        "stateCommit": "414793c9840c4563ad4cbf754b825d81e854851b",
+        "seq": 4,
+        "acceptedAt": "2026-11-30T11:55:46.412Z",
+        "commentCreatedAt": "2026-11-30T11:55:43.609Z",
+        "inputCommentId": 1009
+      },
+      "body": {
+        "commentId": 1009,
+        "sha256": "54a7fabacf80caa3231dab3ac56230df41af6025e80effddfe6e842cbc420bf1",
+        "textChars": 22045,
+        "bodyOffset": 0,
+        "nextBodyOffset": 8000
+      }
+    },
+    {
+      "entryId": "31d9fb4b",
+      "toolName": "external_delivery_read",
+      "toolCallId": "call_5_0",
+      "isError": false,
+      "workId": "c87c7979-2c6f-4cf8-bb95-bee1b75d24ce",
+      "deliveryId": "delivery-round1",
+      "revision": 1,
+      "manifestHash": "31cf4c3218b503d73c43bb88bc98de889de70ba7b84f2c24af5ed83ac1853280",
+      "preservation": "preserved",
+      "late": false,
+      "cloud": {
+        "stateCommit": "414793c9840c4563ad4cbf754b825d81e854851b",
+        "seq": 4,
+        "acceptedAt": "2026-11-30T11:55:46.412Z",
+        "commentCreatedAt": "2026-11-30T11:55:43.609Z",
+        "inputCommentId": 1009
+      },
+      "body": {
+        "commentId": 1009,
+        "sha256": "54a7fabacf80caa3231dab3ac56230df41af6025e80effddfe6e842cbc420bf1",
+        "textChars": 22045,
+        "bodyOffset": 8000,
+        "nextBodyOffset": 16000
+      }
+    },
+    {
+      "entryId": "72212544",
+      "toolName": "external_delivery_read",
+      "toolCallId": "call_6_0",
+      "isError": false,
+      "workId": "c87c7979-2c6f-4cf8-bb95-bee1b75d24ce",
+      "deliveryId": "delivery-round1",
+      "revision": 1,
+      "manifestHash": "31cf4c3218b503d73c43bb88bc98de889de70ba7b84f2c24af5ed83ac1853280",
+      "preservation": "preserved",
+      "late": false,
+      "cloud": {
+        "stateCommit": "414793c9840c4563ad4cbf754b825d81e854851b",
+        "seq": 4,
+        "acceptedAt": "2026-11-30T11:55:46.412Z",
+        "commentCreatedAt": "2026-11-30T11:55:43.609Z",
+        "inputCommentId": 1009
+      },
+      "body": {
+        "commentId": 1009,
+        "sha256": "54a7fabacf80caa3231dab3ac56230df41af6025e80effddfe6e842cbc420bf1",
+        "textChars": 22045,
+        "bodyOffset": 16000,
+        "nextBodyOffset": null
+      }
+    },
+    {
+      "entryId": "3378187b",
+      "toolName": "external_delivery_read",
+      "toolCallId": "call_7_0",
+      "isError": false,
+      "workId": "c87c7979-2c6f-4cf8-bb95-bee1b75d24ce",
+      "deliveryId": "delivery-round1",
+      "revision": 1,
+      "manifestHash": "31cf4c3218b503d73c43bb88bc98de889de70ba7b84f2c24af5ed83ac1853280",
+      "preservation": "preserved",
+      "late": false,
+      "cloud": {
+        "stateCommit": "414793c9840c4563ad4cbf754b825d81e854851b",
+        "seq": 4,
+        "acceptedAt": "2026-11-30T11:55:46.412Z",
+        "commentCreatedAt": "2026-11-30T11:55:43.609Z",
+        "inputCommentId": 1009
+      },
+      "file": {
+        "logicalPath": "result.txt",
+        "sha256": "14cad5cb41a90de207a51850838d1d60709db346c08fcfa30f78b8949bea225b",
+        "bytes": 33,
+        "textChars": 33,
+        "fileOffset": 0,
+        "nextFileOffset": null
+      }
+    },
+    {
+      "entryId": "49eea11c",
+      "toolName": "external_delivery_review",
+      "toolCallId": "call_8_0",
+      "isError": false
+    },
+    {
+      "entryId": "a41099a2",
+      "toolName": "write_report",
+      "toolCallId": "call_9_0",
+      "isError": false,
+      "details": {
+        "schemaVersion": 1,
+        "type": "optracall.project-report-write",
+        "projectId": "c9779e1f-fb1f-4581-b4ab-7941b64e5fa5",
+        "taskId": "14f74575-61ae-4450-abda-4917215e0212",
+        "filename": "external-reviewed-from-delivery.md",
+        "relativePath": "060_reports/external-reviewed-from-delivery.md",
+        "sha256": "d14761c33f8c14bd97413835156e3903a471413d1a0697d91b201bb847be488b",
+        "bytes": 56173,
+        "requestId": "12bc9081-8e08-472d-8cc7-3bf3de36ef6c",
+        "sessionId": "01a22c4f-7aef-75c0-9d19-36c17c6b823f",
+        "toolCallId": "call_9_0"
+      }
+    }
+  ]
+}

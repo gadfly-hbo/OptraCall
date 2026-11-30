@@ -1,0 +1,63 @@
+{
+  "at": "2026-11-30T11:49:59.955Z",
+  "url": "http://127.0.0.1:52565/?project=bfc79508-23e3-4581-8c59-3f1fe07cf20e&task=2e03fce4-5991-4100-b7d4-f4416bb62d4b&panel=report&report=060_reports%2Fui-original-report.md&sha256=66bc885358266b8a23d3bf8c90d85a9f47525c00cc0bf36b89d5b4a488ebdf5f",
+  "name": "product-canonical-report-390-dark",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "timeZone": "Asia/Shanghai",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "theme": "dark",
+  "documentWidth": 390,
+  "bodyWidth": 390,
+  "focus": {
+    "tag": "BODY",
+    "id": "",
+    "text": "\n    跳到主内容四店会员资料核查 · 合成 / 四店资料一致性核查分析决策搜索工作区/帮助使用指南OptraCall 操作手册从澄清需求、创建 Case、整理资料和独立分析，到记录决定、本地模拟与"
+  },
+  "elements": [
+    {
+      "tag": "DIV",
+      "class": "page-head task-view-head",
+      "x": 12,
+      "y": 78,
+      "w": 366,
+      "h": 156.96875,
+      "color": "rgb(239, 239, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "visible"
+    },
+    {
+      "tag": "DIV",
+      "class": "task-entry-context",
+      "x": 12,
+      "y": 252.96875,
+      "w": 366,
+      "h": 96.640625,
+      "color": "rgb(183, 181, 198)",
+      "background": "rgb(32, 31, 42)",
+      "fontSize": "12px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "visible"
+    },
+    {
+      "tag": "NAV",
+      "class": "tabs task-view-tabs",
+      "x": 12,
+      "y": 367.609375,
+      "w": 366,
+      "h": 41.59375,
+      "color": "rgb(239, 239, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "auto"
+    }
+  ]
+}

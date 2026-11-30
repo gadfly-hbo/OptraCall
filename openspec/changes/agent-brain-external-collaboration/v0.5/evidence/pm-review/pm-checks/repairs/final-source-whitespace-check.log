@@ -1,0 +1,4 @@
+src/agent/task-skill-read.ts:29: new blank line at EOF.
+src/host/cloud-work-receiver/protection.ts:22: new blank line at EOF.
+tests/external-dispatch-v2.test.ts:432: new blank line at EOF.
+tests/service-connection-host-read.test.ts:303: new blank line at EOF.

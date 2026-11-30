@@ -1,0 +1,94 @@
+{
+  "sourceOriginal": {
+    "reference": "ui-81a478d/pull-cancel-results.json",
+    "bytes": 121324,
+    "sha256": "03b6666539216b6f68332f3eacad7a20188b52c7128be11778158b4de0bb604a"
+  },
+  "export": "Typed extraction of original independently-run synthetic facts; raw Provider steps/messages/REST traces/credential-role labels omitted. No rerun or changed source conclusion implied. Original private evidence unchanged.",
+  "facts": {
+    "text": "EXTERNAL COLLABORATION\n\n一段工作，始终回到原任务\n\nHost 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。\n\n← 继续查看原任务\nGitHub 进展快照\n拉取 GitHub 最新进展\n\n上次成功拉取：2026/11/30 17:32:37（仅代表该次记录，非实时） 本地不默认轮询。\n\n已发布回执：Issue #101 · 修订 r1\n\n本次拉取已取消。 旧快照和时间保留。重试\n上次取得的外部状态\n已领取，待开工\n执行者：100\n\n云端已确认唯一领取；尚未收到明确开工回执。\n\n⇄\n核对固定合成快照并交回差异报告\n已领取，待开工\n\nGitHub Issue 渠道 · 授权版本 1 · 修订 r1\n\n工单\nGitHub Issue #101 · 本地修订 r1\n本地保全\n尚未拉取到交付\n原任务核验\n尚未核验\n交付与原 Agent 核验\n查看资产取用\n查看本次授权\n取消外派并撤回访问\n云端快照 · 仅代表上次拉取\n已领取，待开工\n云端主状态\n已领取，待开工\n执行者\n100（claim epoch 1）\n修订\nr1\n领取租约截止\n2026-11-30T10:02:28.439Z\n云端状态版本\ncommit 24eec71ad7384400893f32f8edb461c28ad879a8 · seq 1\n云端接受时间\n2026/11/30 17:32:28\n证明状态\n写者与版本证明已核验\n\n云端是领取/开工/交付/按时性的唯一权威；本地只保存该次读取的投影，绝不用当前时刻改判云端已接受的提交。\n\n本地保全与原任务核验\n与云端接收分开\n\n尚未拉取到交付；云端交付经拉取保全后在此逐件显示。\n\nGitHub Issue 预览与交接规则\n只读\n查看 Issue 与交接规则 · GitHub Issue 预览（修订 r1 · 只读）\n\n正文 sha256：909079d0ba6a8fcf5b39ae98546fe46b859cda3655a8c708b8d4e4e09ec51872 · 机器段（optracall-work/v2 register）由 Host 按冻结授权确定性生成；claim/deliver 示例只展示字段名与规则，不伪造 requestId。\n\n云端与本地分开\n\n领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。\n\n已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。\n\n已拉取回执与本地处理记录\n2026-11-30T09:31:13.052Z · OptraCall Host 台账\n外派授权已确认\n\n授权版本 1 · 工作片段：核对固定合成快照并交回差异报告\n\n2026-11-30T09:31:13.833Z · OptraCall Host 台账\nGitHub 工单发布\n\nissue-create · succeeded · Issue #101\n\n2026-11-30T09:32:37.424Z · OptraCall Host 台账\n手动拉取成功\n\n云端 commit 24eec71ad738 · seq 1 · 状态 已领取，待开工（仅代表该次记录）\n\n2026-11-30T09:32:39.003Z · OptraCall Host 台账\n拉取已取消\n\n本次拉取已取消。旧快照和时间保留。\n\n本 Task 自动续接\n\n当前没有仍在授权中的自动核验。关闭自动核验的交付会保留待处理，可按需请原 Agent 核验单次；拉取本身不调用模型。",
+    "identity": {
+      "requests": 5,
+      "rpcCount": 5,
+      "callsCount": 368,
+      "work": {
+        "workId": "2ec4216c-2a3d-4186-97fe-23e2f7f8f16c",
+        "revision": 1,
+        "status": "authorized",
+        "summary": "核对固定合成快照并交回差异报告",
+        "grantId": "338c5e0a-3cd5-41b2-b062-042f85a0ad44",
+        "grantVersion": 1,
+        "createdAt": "2026-11-30T09:31:13.052Z",
+        "publications": [
+          {
+            "operationId": "bb718370-9e4b-474e-bb2f-729859abce00",
+            "action": "issue-create",
+            "status": "succeeded",
+            "createdAt": "2026-11-30T09:31:13.660Z",
+            "updatedAt": "2026-11-30T09:31:13.833Z",
+            "issueId": "101"
+          }
+        ],
+        "claim": null,
+        "deliveryCount": 0,
+        "reviewCount": 0,
+        "latestReview": null,
+        "protocol": "optracall-work/v2",
+        "autoResumeAllowed": false,
+        "cloudPull": {
+          "lastSuccess": {
+            "workId": "2ec4216c-2a3d-4186-97fe-23e2f7f8f16c",
+            "roundId": "d0cb51d7-0bcf-46ae-a52f-6ce615c1e644",
+            "startedAt": "2026-11-30T09:32:36.456Z",
+            "finishedAt": "2026-11-30T09:32:37.424Z",
+            "pulledAt": "2026-11-30T09:32:37.424Z",
+            "cloudStateCommit": "24eec71ad7384400893f32f8edb461c28ad879a8",
+            "cloudSeq": 1,
+            "cloudAcceptedAt": "2026-11-30T09:32:28.439Z",
+            "phase": "claimed",
+            "revision": 1,
+            "claim": {
+              "claimId": "claim-2ec4216c-2a3d-4186-97fe-23e2f7f8f16c-r1-e1",
+              "principal": "100",
+              "epoch": 1,
+              "leaseDeadline": "2026-11-30T10:02:28.439Z",
+              "status": "active"
+            },
+            "proofStatus": "verified",
+            "deliveries": [],
+            "counts": {
+              "requests": 23,
+              "comments": 2,
+              "events": 1,
+              "saved": 1,
+              "duplicates": 0
+            },
+            "cloudTipCommit": "24eec71ad7384400893f32f8edb461c28ad879a8",
+            "trustDomain": "eea991efec213324a2ec6cfb1f75136f7e47063037303def64370ef1cfffeddb",
+            "controlReceipts": []
+          },
+          "lastAttempt": {
+            "roundId": "6769da46-5154-4b29-a7e5-82b77aa6b85f",
+            "status": "cancelled",
+            "startedAt": "2026-11-30T09:32:38.129Z",
+            "finishedAt": "2026-11-30T09:32:39.003Z",
+            "reason": "cancelled",
+            "requests": 8
+          },
+          "preserve": {
+            "processed": [],
+            "skipped": "no-deliveries"
+          }
+        },
+        "deliveryPreservation": [],
+        "stopRequests": [],
+        "publicationTemplate": null,
+        "issuePreview": {
+          "revision": 1,
+          "body": "# [OptraCall 外派工单] 核对固定合成快照并交回差异报告\n\n本工单由 OptraCall Host 依据用户已确认的冻结授权快照确定性生成；正文与授权逐字节一致，不含未确认内容。\n\n## 授权（用户已确认，只读，不随本轮扩大）\n\n- 业务目标：核对合成字段差异，保留UNKNOWN。\n- 工作片段：核对固定合成快照并交回差异报告\n- 范围：核对固定合成快照并交回差异报告\n- 禁做：不改生产，不联系真实人员，不扩大范围，不自动合并身份。\n- 交付/验收标准：交回可读报告、准确文件正文与已做/未做/失败/未知事项。\n- 企业：云杉企业 · 云合成\n- 仓库：synthetic/receiver-review（private）\n- 发布者账户（GitHub 稳定 ID）：100\n- 允许接单账户（GitHub 稳定 ID）：100\n- 有效期：2026-11-30T09:31:13.051Z 至 2026-12-01T09:31:12.618Z\n- 资源额度：24 小时内最多 1 项工作\n- 当前修订：1\n- 授权身份：grantId 338c5e0a-3cd5-41b2-b062-042f85a0ad44 · grantVersion 1 · workId 2ec4216c-2a3d-4186-97fe-23e2f7f8f16c\n\n## 授权外发摘录（0 条）\n\n本次授权为零摘录：没有额外正文被批准外发，执行者只能依据本工单可读授权工作。\n\n## 领取与交付规则（optracall-work/v2）\n\n1. 主体身份取自 GitHub API envelope 的稳定账户 ID，正文自报的 principal 无效；只有允许接单账户可领取。\n2. claim：新建一条评论，正文含且仅含一个以 optracall-work/v2 标注的机器段，action=claim，携带 workId、revision=1、唯一 requestId；可附仅作审计的 agentInstance。云端裁定唯一有效领取并回 claimId/epoch/leaseDeadline。\n3. start/progress：领取确认后同一 claim/epoch 下新建评论上报；领取只表示\"已领取，待开工\"，明确开工回执后才显示执行中。\n4. renew/release：默认 30 分钟 lease，可续但不超过授权有效期；release 结束占用并保留已发生/UNKNOWN 事实，不自动重派。\n5. question：允许账户可有界询问；云端只收件，由原 Agent 在既有确切披露范围内回复。\n6. deliver：同一 claim/epoch 下新建评论，携带 deliveryId、facts(done/notDone/failed/unknown) 及文件清单（repo/commit(完整40位hex)/path/bytes/sha256/mediaType）或评论正文来源；按时提交以云端可信 acceptedAt 为准。\n7. 每个新请求必须是新建评论；修改/删除已有评论只留痕或冲突，不授新权、不追溯替换既有确认。同 requestId 同完整内容回原回执，任一实质内容不同即冲突。\n8. 本工单不提供、也不要求任何 OptraCall 本地/远端资产 MCP、本机服务入口或原项目目录访问；执行者仅依据本工单与上述确切摘录工作，不得据正文访问发布者内部系统。\n\nclaim 机器段内容模板：新建评论时，将下面 JSON 原样放进一个以 optracall-work/v2 标注的三反引号围栏内（替换 requestId 为唯一值），作为评论中唯一的机器段发送。\n\n{\"protocol\":\"optracall-work/v2\",\"action\":\"claim\",\"workId\":\"2ec4216c-2a3d-4186-97fe-23e2f7f8f16c\",\"revision\":1,\"requestId\":\"<替换为唯一 requestId>\",\"agentInstance\":\"<可选，仅审计>\"}\n\n## 发布者登记（register，仅供云端接单器登记，不是执行者动作）\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"register\",\"workId\":\"2ec4216c-2a3d-4186-97fe-23e2f7f8f16c\",\"revision\":1,\"projectId\":\"fb655e62-05a7-404f-992e-9993dc41f1c7\",\"taskId\":\"435bff59-77d7-4f82-bc73-c7f2057d897b\",\"repository\":\"synthetic/receiver-review\",\"publisherAccountId\":\"100\",\"allowedGitHubAccounts\":[\"100\"],\"goal\":\"核对合成字段差异，保留UNKNOWN。\",\"scope\":\"核对固定合成快照并交回差异报告\",\"forbidden\":\"不改生产，不联系真实人员，不扩大范围，不自动合并身份。\",\"criteria\":\"交回可读报告、准确文件正文与已做/未做/失败/未知事项。\",\"validFrom\":\"2026-11-30T09:31:13.051Z\",\"validUntil\":\"2026-12-01T09:31:12.618Z\",\"resourcePolicy\":{\"maxWorks\":1,\"windowHours\":24},\"disclosures\":[]}\n```",
+          "bodySha256": "909079d0ba6a8fcf5b39ae98546fe46b859cda3655a8c708b8d4e4e09ec51872"
+        }
+      }
+    }
+  }
+}

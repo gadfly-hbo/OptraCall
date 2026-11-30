@@ -1,0 +1,957 @@
+{
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "at": "2026-11-30T11:54:45.605Z",
+  "facts": [
+    {
+      "part": "work",
+      "width": 1440,
+      "mode": "light",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "gutter": "",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "task-entry-context",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "external-work-grid",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        }
+      ],
+      "button": [
+        {
+          "text": "← 继续查看原任务",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 1308.296875,
+          "right": 1407,
+          "width": 98.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "delivery",
+      "width": 1440,
+      "mode": "light",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "gutter": "",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "task-entry-context",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "external-work-grid",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        }
+      ],
+      "button": [
+        {
+          "text": "← 协作进展",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 1344.296875,
+          "right": 1407,
+          "width": 62.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "assets",
+      "width": 1440,
+      "mode": "light",
+      "theme": "light",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "gutter": "",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "task-entry-context",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "external-work-grid",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        }
+      ],
+      "button": [
+        {
+          "text": "← 原任务",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 1356.296875,
+          "right": 1407,
+          "width": 50.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "work",
+      "width": 1440,
+      "mode": "dark",
+      "theme": "dark",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "gutter": "",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "task-entry-context",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "external-work-grid",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        }
+      ],
+      "button": [
+        {
+          "text": "← 继续查看原任务",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 1308.296875,
+          "right": 1407,
+          "width": 98.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "delivery",
+      "width": 1440,
+      "mode": "dark",
+      "theme": "dark",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "gutter": "",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "task-entry-context",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "external-work-grid",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        }
+      ],
+      "button": [
+        {
+          "text": "← 协作进展",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 1344.296875,
+          "right": 1407,
+          "width": 62.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "assets",
+      "width": 1440,
+      "mode": "dark",
+      "theme": "dark",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "gutter": "",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "task-entry-context",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        },
+        {
+          "class": "external-work-grid",
+          "left": 213,
+          "right": 1407,
+          "width": 1194
+        }
+      ],
+      "button": [
+        {
+          "text": "← 原任务",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 1356.296875,
+          "right": 1407,
+          "width": 50.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "work",
+      "width": 1024,
+      "mode": "light",
+      "theme": "light",
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "gutter": "",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "task-entry-context",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "external-work-grid",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        }
+      ],
+      "button": [
+        {
+          "text": "← 继续查看原任务",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 892.296875,
+          "right": 991,
+          "width": 98.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "delivery",
+      "width": 1024,
+      "mode": "light",
+      "theme": "light",
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "gutter": "",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "task-entry-context",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "external-work-grid",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        }
+      ],
+      "button": [
+        {
+          "text": "← 协作进展",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 928.296875,
+          "right": 991,
+          "width": 62.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "assets",
+      "width": 1024,
+      "mode": "light",
+      "theme": "light",
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "gutter": "",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "task-entry-context",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "external-work-grid",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        }
+      ],
+      "button": [
+        {
+          "text": "← 原任务",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 940.296875,
+          "right": 991,
+          "width": 50.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "work",
+      "width": 1024,
+      "mode": "dark",
+      "theme": "dark",
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "gutter": "",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "task-entry-context",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "external-work-grid",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        }
+      ],
+      "button": [
+        {
+          "text": "← 继续查看原任务",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 892.296875,
+          "right": 991,
+          "width": 98.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "delivery",
+      "width": 1024,
+      "mode": "dark",
+      "theme": "dark",
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "gutter": "",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "task-entry-context",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "external-work-grid",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        }
+      ],
+      "button": [
+        {
+          "text": "← 协作进展",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 928.296875,
+          "right": 991,
+          "width": 62.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "assets",
+      "width": 1024,
+      "mode": "dark",
+      "theme": "dark",
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "gutter": "",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "task-entry-context",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        },
+        {
+          "class": "external-work-grid",
+          "left": 213,
+          "right": 991,
+          "width": 778
+        }
+      ],
+      "button": [
+        {
+          "text": "← 原任务",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 940.296875,
+          "right": 991,
+          "width": 50.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "work",
+      "width": 390,
+      "mode": "light",
+      "theme": "light",
+      "viewport": 390,
+      "documentWidth": 390,
+      "gutter": "16px",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "task-entry-context",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "external-work-grid",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        }
+      ],
+      "button": [
+        {
+          "text": "← 继续查看原任务",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 275.296875,
+          "right": 374,
+          "width": 98.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "delivery",
+      "width": 390,
+      "mode": "light",
+      "theme": "light",
+      "viewport": 390,
+      "documentWidth": 390,
+      "gutter": "16px",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "task-entry-context",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "external-work-grid",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        }
+      ],
+      "button": [
+        {
+          "text": "← 协作进展",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 311.296875,
+          "right": 374,
+          "width": 62.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "assets",
+      "width": 390,
+      "mode": "light",
+      "theme": "light",
+      "viewport": 390,
+      "documentWidth": 390,
+      "gutter": "16px",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "task-entry-context",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "external-work-grid",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        }
+      ],
+      "button": [
+        {
+          "text": "← 原任务",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 323.296875,
+          "right": 374,
+          "width": 50.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "work",
+      "width": 390,
+      "mode": "dark",
+      "theme": "dark",
+      "viewport": 390,
+      "documentWidth": 390,
+      "gutter": "16px",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "task-entry-context",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "external-work-grid",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        }
+      ],
+      "button": [
+        {
+          "text": "← 继续查看原任务",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 275.296875,
+          "right": 374,
+          "width": 98.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "delivery",
+      "width": 390,
+      "mode": "dark",
+      "theme": "dark",
+      "viewport": 390,
+      "documentWidth": 390,
+      "gutter": "16px",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "task-entry-context",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "external-work-grid",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        }
+      ],
+      "button": [
+        {
+          "text": "← 协作进展",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 311.296875,
+          "right": 374,
+          "width": 62.703125,
+          "height": 28.59375
+        }
+      ]
+    },
+    {
+      "part": "assets",
+      "width": 390,
+      "mode": "dark",
+      "theme": "dark",
+      "viewport": 390,
+      "documentWidth": 390,
+      "gutter": "16px",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "task-entry-context",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "page-heading external-work-heading",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "class": "external-work-grid",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        }
+      ],
+      "button": [
+        {
+          "text": "← 原任务",
+          "whiteSpace": "nowrap",
+          "flexShrink": "0",
+          "left": 323.296875,
+          "right": 374,
+          "width": 50.703125,
+          "height": 28.59375
+        }
+      ]
+    }
+  ],
+  "allBoundsEqual": true,
+  "allThemesCorrect": true,
+  "noWholePageOverflow": true,
+  "readonlyCounts": {
+    "before": {
+      "provider": 5,
+      "rpc": 3,
+      "rest": 519
+    },
+    "after": {
+      "provider": 5,
+      "rpc": 3,
+      "rest": 519
+    }
+  }
+}

@@ -1,0 +1,381 @@
+{
+  "sourceOriginal": {
+    "reference": "ui-ef8b3fa/cloud-extra-states-results.json",
+    "bytes": 35973,
+    "sha256": "97602cfd9f6bf59cab8a6b98463071a88c0f09406bde3c26e1c2b90f045fdbe9"
+  },
+  "export": "Typed extraction of original independently-run synthetic facts; raw Provider steps/messages/REST traces/credential-role labels omitted. No rerun or changed source conclusion implied. Original private evidence unchanged.",
+  "facts": {
+    "candidate": "ef8b3fa7fcefc94948e1b816c579f06b533cf723",
+    "at": "2026-11-30T10:31:27.822Z",
+    "checks": [
+      {
+        "kind": "unknown-readonly-reconciled",
+        "taskId": "7e4f0bec-9bd2-4071-b17b-afb64af24f6e",
+        "text": "EXTERNAL COLLABORATION\n\n一段工作，始终回到原任务\n\nHost 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。\n\n← 继续查看原任务\nGitHub 进展快照\n拉取 GitHub 最新进展\n\n尚未拉取；目前只保存发布回执。 本地不默认轮询。\n\n已发布回执：Issue #104 · 修订 r1\n\n云端可信状态记录缺失；接单器可能尚未登记本工作。 旧快照和时间保留。重试\n上次取得的外部状态\n待领取\n执行者：尚无已拉取的有效领取\n\n仅确认工单已发布，云端最新进展尚未拉取；云端可在本地关闭后继续接单。\n\n⇄\n核对固定合成快照并交回差异报告\n待领取\n\nGitHub Issue 渠道 · 授权版本 1 · 修订 r1\n\n工单\nGitHub Issue #104 · 本地修订 r1\n本地保全\n尚未拉取到交付\n原任务核验\n尚未核验\n交付与原 Agent 核验\n查看资产取用\n查看本次授权\n取消外派并撤回访问\n云端快照 · 仅代表上次拉取\n\n尚无云端快照；拉取后仅记录该次读取结果。发布 UNKNOWN 可经拉取只读核定，不自动重发。\n\n本地保全与原任务核验\n与云端接收分开\n\n尚未拉取到交付；云端交付经拉取保全后在此逐件显示。\n\nGitHub Issue 预览与交接规则\n只读\n查看 Issue 与交接规则 · GitHub Issue 预览（修订 r1 · 只读）\n\n正文 sha256：aada5d6a333b1d420cba124e7e92cc29808776f3c9b6013edf823c4551022d30 · 机器段（optracall-work/v2 register）由 Host 按冻结授权确定性生成；claim/deliver 示例只展示字段名与规则，不伪造 requestId。\n\n云端与本地分开\n\n领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。\n\n已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。\n\n已拉取回执与本地处理记录\n2026-11-30T10:30:58.866Z · OptraCall Host 台账\n外派授权已确认\n\n授权版本 1 · 工作片段：核对固定合成快照并交回差异报告\n\n2026-11-30T10:31:04.213Z · OptraCall Host 台账\nGitHub 工单发布\n\nissue-create · succeeded · Issue #104\n\n2026-11-30T10:31:04.311Z · OptraCall Host 台账\n拉取失败\n\n云端可信状态记录缺失；接单器可能尚未登记本工作。旧快照和时间保留。\n\n本 Task 自动续接\n\n当前没有仍在授权中的自动核验。关闭自动核验的交付会保留待处理，可按需请原 Agent 核验单次；拉取本身不调用模型。",
+        "works": [
+          {
+            "workId": "0b88ade1-d441-48bd-bb4b-def01a3b5252",
+            "cloudPull": {
+              "lastSuccess": null,
+              "lastAttempt": {
+                "roundId": "23cf99d1-2f96-44f7-a068-a1792a30bc48",
+                "status": "failed",
+                "startedAt": "2026-11-30T10:31:04.056Z",
+                "finishedAt": "2026-11-30T10:31:04.311Z",
+                "reason": "cloud_state_missing",
+                "requests": 11
+              },
+              "preserve": null
+            },
+            "deliveryCount": 0,
+            "reviews": []
+          }
+        ]
+      },
+      {
+        "kind": "unknown-causal",
+        "rpcBefore": 15,
+        "rpcAfter": 23,
+        "providerBefore": 25,
+        "providerAfter": 25,
+        "publications": [
+          {
+            "operationId": "d72f595e-de88-47af-b1e5-eff673bda8ae",
+            "action": "issue-create",
+            "status": "succeeded",
+            "createdAt": "2026-11-30T10:30:59.150Z",
+            "updatedAt": "2026-11-30T10:31:04.213Z",
+            "issueId": "104"
+          }
+        ]
+      },
+      {
+        "kind": "actual-duplicate-claim-single-winner",
+        "taskId": "7e4f0bec-9bd2-4071-b17b-afb64af24f6e",
+        "text": "EXTERNAL COLLABORATION\n\n一段工作，始终回到原任务\n\nHost 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。\n\n← 继续查看原任务\nGitHub 进展快照\n拉取 GitHub 最新进展\n\n上次成功拉取：2026/11/30 18:31:07（仅代表该次记录，非实时） 本地不默认轮询。\n\n已发布回执：Issue #104 · 修订 r1\n\n上次取得的外部状态\n已领取，待开工\n执行者：100\n\n云端已确认唯一领取；尚未收到明确开工回执。\n\n⇄\n核对固定合成快照并交回差异报告\n已领取，待开工\n\nGitHub Issue 渠道 · 授权版本 1 · 修订 r1\n\n工单\nGitHub Issue #104 · 本地修订 r1\n本地保全\n尚未拉取到交付\n原任务核验\n尚未核验\n交付与原 Agent 核验\n查看资产取用\n查看本次授权\n取消外派并撤回访问\n云端快照 · 仅代表上次拉取\n已领取，待开工\n云端主状态\n已领取，待开工\n执行者\n100（claim epoch 1）\n修订\nr1\n领取租约截止\n2026-11-30T11:01:05.144Z\n云端状态版本\ncommit 96deb6973acc77d0e5b9f318d1a247d80f11f559 · seq 2\n云端接受时间\n2026/11/30 18:31:05\n证明状态\n写者与版本证明已核验\n\n云端是领取/开工/交付/按时性的唯一权威；本地只保存该次读取的投影，绝不用当前时刻改判云端已接受的提交。\n\n本地保全与原任务核验\n与云端接收分开\n\n尚未拉取到交付；云端交付经拉取保全后在此逐件显示。\n\nGitHub Issue 预览与交接规则\n只读\n查看 Issue 与交接规则 · GitHub Issue 预览（修订 r1 · 只读）\n\n正文 sha256：aada5d6a333b1d420cba124e7e92cc29808776f3c9b6013edf823c4551022d30 · 机器段（optracall-work/v2 register）由 Host 按冻结授权确定性生成；claim/deliver 示例只展示字段名与规则，不伪造 requestId。\n\n云端与本地分开\n\n领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。\n\n已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。\n\n已拉取回执与本地处理记录\n2026-11-30T10:30:58.866Z · OptraCall Host 台账\n外派授权已确认\n\n授权版本 1 · 工作片段：核对固定合成快照并交回差异报告\n\n2026-11-30T10:31:04.213Z · OptraCall Host 台账\nGitHub 工单发布\n\nissue-create · succeeded · Issue #104\n\n2026-11-30T10:31:07.032Z · OptraCall Host 台账\n手动拉取成功\n\n云端 commit 96deb6973acc · seq 2 · 状态 已领取，待开工（仅代表该次记录）\n\n本 Task 自动续接\n\n当前没有仍在授权中的自动核验。关闭自动核验的交付会保留待处理，可按需请原 Agent 核验单次；拉取本身不调用模型。",
+        "works": [
+          {
+            "workId": "0b88ade1-d441-48bd-bb4b-def01a3b5252",
+            "cloudPull": {
+              "lastSuccess": {
+                "workId": "0b88ade1-d441-48bd-bb4b-def01a3b5252",
+                "roundId": "5d71bd6d-5575-4778-a433-987bdbdbfb12",
+                "startedAt": "2026-11-30T10:31:06.463Z",
+                "finishedAt": "2026-11-30T10:31:07.032Z",
+                "pulledAt": "2026-11-30T10:31:07.032Z",
+                "cloudStateCommit": "96deb6973acc77d0e5b9f318d1a247d80f11f559",
+                "cloudSeq": 2,
+                "cloudAcceptedAt": "2026-11-30T10:31:05.144Z",
+                "phase": "claimed",
+                "revision": 1,
+                "claim": {
+                  "claimId": "claim-0b88ade1-d441-48bd-bb4b-def01a3b5252-r1-e1",
+                  "principal": "100",
+                  "epoch": 1,
+                  "leaseDeadline": "2026-11-30T11:01:05.144Z",
+                  "status": "active"
+                },
+                "proofStatus": "verified",
+                "deliveries": [],
+                "counts": {
+                  "requests": 30,
+                  "comments": 4,
+                  "events": 2,
+                  "saved": 2,
+                  "duplicates": 0
+                },
+                "cloudTipCommit": "96deb6973acc77d0e5b9f318d1a247d80f11f559",
+                "trustDomain": "0d467fe6835aea8e2e51d7610db43992e3d1615356e47b714f86d90a86a1f36d",
+                "controlReceipts": []
+              },
+              "lastAttempt": {
+                "roundId": "5d71bd6d-5575-4778-a433-987bdbdbfb12",
+                "status": "succeeded",
+                "startedAt": "2026-11-30T10:31:06.463Z",
+                "finishedAt": "2026-11-30T10:31:07.032Z",
+                "requests": 30
+              },
+              "preserve": {
+                "processed": [],
+                "skipped": "no-deliveries"
+              }
+            },
+            "deliveryCount": 0,
+            "reviews": []
+          }
+        ]
+      },
+      {
+        "kind": "actual-link-only-work",
+        "taskId": "7e4f0bec-9bd2-4071-b17b-afb64af24f6e",
+        "text": "EXTERNAL COLLABORATION\n\n一段工作，始终回到原任务\n\nHost 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。\n\n← 继续查看原任务\nGitHub 进展快照\n拉取 GitHub 最新进展\n\n上次成功拉取：2026/11/30 18:31:09（仅代表该次记录，非实时） 本地不默认轮询。\n\n已发布回执：Issue #104 · 修订 r1\n\n上次取得的外部状态\n已交付，待拉取或核验\n执行者：尚无已拉取的有效领取\n\n云端已登记交付，文件保全和原 Agent 核验分别记录。\n\n⇄\n核对固定合成快照并交回差异报告\n已交付，待拉取或核验\n\nGitHub Issue 渠道 · 授权版本 1 · 修订 r1\n\n工单\nGitHub Issue #104 · 本地修订 r1\n本地保全\n0/1 件已保全，正文可读\n原任务核验\n交付已到，尚未核验\n交付与原 Agent 核验\n查看资产取用\n查看本次授权\n取消外派并撤回访问\n云端快照 · 仅代表上次拉取\n已交付，待拉取或核验\n云端主状态\n已交付，待拉取或核验\n执行者\n尚无有效领取\n修订\nr1\n领取租约截止\n无有效领取租约\n云端状态版本\ncommit 2c2fd69ed978f046657c65a6b8fdea02ee513be4 · seq 3\n云端接受时间\n2026/11/30 18:31:07\n证明状态\n写者与版本证明已核验\n\n云端是领取/开工/交付/按时性的唯一权威；本地只保存该次读取的投影，绝不用当前时刻改判云端已接受的提交。\n\n本地保全与原任务核验\n与云端接收分开\n交付 ui-delivery-4\n仅链接\n核验结论：待核验\n\n本地拉取：2026/11/30 18:31:09 · 云端接受：2026/11/30 18:31:07\n\n文件 0 件 · 仅链接 1 条（字节未保全）\n\n交付正文预览（前 200 字）\nGitHub Issue 预览与交接规则\n只读\n查看 Issue 与交接规则 · GitHub Issue 预览（修订 r1 · 只读）\n\n正文 sha256：aada5d6a333b1d420cba124e7e92cc29808776f3c9b6013edf823c4551022d30 · 机器段（optracall-work/v2 register）由 Host 按冻结授权确定性生成；claim/deliver 示例只展示字段名与规则，不伪造 requestId。\n\n云端与本地分开\n\n领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。\n\n已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。\n\n已拉取回执与本地处理记录\n2026-11-30T10:30:58.866Z · OptraCall Host 台账\n外派授权已确认\n\n授权版本 1 · 工作片段：核对固定合成快照并交回差异报告\n\n2026-11-30T10:31:04.213Z · OptraCall Host 台账\nGitHub 工单发布\n\nissue-create · succeeded · Issue #104\n\n2026-11-30T10:31:09.673Z · OptraCall Host 台账\n手动拉取成功\n\n云端 commit 2c2fd69ed978 · seq 3 · 状态 已交付，待拉取或核验（仅代表该次记录）\n\n2026-11-30T10:31:09.683Z · OptraCall Host 台账\n本地保全 · 仅链接\n\n交付 ui-delivery-4 · 文件 0 件\n\n本 Task 自动续接\n\n当前没有仍在授权中的自动核验。关闭自动核验的交付会保留待处理，可按需请原 Agent 核验单次；拉取本身不调用模型。",
+        "works": [
+          {
+            "workId": "0b88ade1-d441-48bd-bb4b-def01a3b5252",
+            "cloudPull": {
+              "lastSuccess": {
+                "workId": "0b88ade1-d441-48bd-bb4b-def01a3b5252",
+                "roundId": "e89f1dd6-eb23-4cf6-800d-f0f630a0a120",
+                "startedAt": "2026-11-30T10:31:09.233Z",
+                "finishedAt": "2026-11-30T10:31:09.673Z",
+                "pulledAt": "2026-11-30T10:31:09.673Z",
+                "cloudStateCommit": "2c2fd69ed978f046657c65a6b8fdea02ee513be4",
+                "cloudSeq": 3,
+                "cloudAcceptedAt": "2026-11-30T10:31:07.938Z",
+                "phase": "delivered",
+                "revision": 1,
+                "claim": null,
+                "proofStatus": "verified",
+                "deliveries": [
+                  {
+                    "deliveryId": "ui-delivery-4",
+                    "stateCommit": "2c2fd69ed978f046657c65a6b8fdea02ee513be4",
+                    "seq": 3,
+                    "acceptedAt": "2026-11-30T10:31:07.938Z",
+                    "commentCreatedAt": "2026-11-30T10:31:07.938Z",
+                    "late": false,
+                    "files": []
+                  }
+                ],
+                "counts": {
+                  "requests": 42,
+                  "comments": 6,
+                  "events": 3,
+                  "saved": 1,
+                  "duplicates": 2
+                },
+                "cloudTipCommit": "2c2fd69ed978f046657c65a6b8fdea02ee513be4",
+                "trustDomain": "0d467fe6835aea8e2e51d7610db43992e3d1615356e47b714f86d90a86a1f36d",
+                "controlReceipts": []
+              },
+              "lastAttempt": {
+                "roundId": "e89f1dd6-eb23-4cf6-800d-f0f630a0a120",
+                "status": "succeeded",
+                "startedAt": "2026-11-30T10:31:09.233Z",
+                "finishedAt": "2026-11-30T10:31:09.673Z",
+                "requests": 42
+              },
+              "preserve": {
+                "processed": [
+                  {
+                    "deliveryId": "ui-delivery-4",
+                    "preservation": "link-only",
+                    "files": 1,
+                    "bytes": 0
+                  }
+                ]
+              }
+            },
+            "deliveryCount": 1,
+            "reviews": []
+          }
+        ]
+      },
+      {
+        "kind": "link-only-delivery",
+        "text": "DELIVERY & ACCEPTANCE\n\n外部交付，核验后接回原任务\n\n以下附件均为外部来源；原任务 Agent 接受后沿原保存工具形成任务成果。原任务：UNKNOWN只读核定与重复领取 · 合成\n\n← 协作进展\n核对固定合成快照并交回差异报告\n已交付，待拉取或核验\n\n交付标准：交回可读报告、准确文件正文与已做/未做/失败/未知事项。\n\n上次手动拉取：2026/11/30 18:31:09；仅代表该次云端记录，本地不默认轮询。\n\n外部来源 · 工作片段交付\n待验收\nGitHub Closed ≠ 验收完成\nAgent 尚未接受\n仅链接 · 待保全\n\n云端正式接收：2026/11/30 18:31:07 · commit 2c2fd69ed978 · seq 3\n\n本地保存：2026/11/30 18:31:09\n\n交付正文（原 Agent 已保全，可读取）\n检查项\t外部交付声明\t原任务核验状态\n读取合成字段\t外部声明已完成\t待核验\n专业效果UNKNOWN\t外部声称未知\tUNKNOWN · 外部声称未知\n真实业务未运行\t外部声明未执行\t未验证\n附件 manifest · 外部来源 / revision 1\n本交付仅有外部链接，字节未在本机保全；链接失效或后来变更不等于原材料已保存。\nLINK\nsynthetic-result.txt\n\n仅链接 · 未保全（不冒充字节已验；仅登记，未下载）\n\nhttps://example.invalid/synthetic-result.txt\n\n摘要核对：未核对（尚无本机字节）\n\n清单承诺 sha256：c7518c3fe047a256678c9d677fa27b2c21d8a4e9cf6d8024c3cbb2a71eb79548 · 待与本机保全字节核对\n\nAgent 的验收结论\n原任务判断\n\n收到附件不表示专业质量通过。原任务 Agent 会在获准范围内核查内容、准确引用与未知事项；GitHub 的关闭状态不能替代验收。\n\n交付声明的实际引用\n\n尚无获准资产的实际引用记录，交付不作资产采用声明。\n\n查看资产取用 → 核对来源、版本与读取记录\n验收范围\n\nHost 校验身份、权限、清单与保存回执。原任务 Agent 判断专业内容与适用性；重要业务取舍回到用户及原 Case。"
+      },
+      {
+        "kind": "before-late-valid-claim",
+        "taskId": "8364aea6-6224-4e92-b28a-d75d20c5c334",
+        "text": "EXTERNAL COLLABORATION\n\n一段工作，始终回到原任务\n\nHost 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。\n\n← 继续查看原任务\nGitHub 进展快照\n拉取 GitHub 最新进展\n\n上次成功拉取：2026/11/30 18:31:20（仅代表该次记录，非实时） 本地不默认轮询。\n\n已发布回执：Issue #105 · 修订 r1\n\n上次取得的外部状态\n已领取，待开工\n执行者：100\n\n云端已确认唯一领取；尚未收到明确开工回执。\n\n⇄\n核对固定合成快照并交回差异报告\n已领取，待开工\n\nGitHub Issue 渠道 · 授权版本 1 · 修订 r1\n\n工单\nGitHub Issue #105 · 本地修订 r1\n本地保全\n尚未拉取到交付\n原任务核验\n尚未核验\n交付与原 Agent 核验\n查看资产取用\n查看本次授权\n取消外派并撤回访问\n云端快照 · 仅代表上次拉取\n已领取，待开工\n云端主状态\n已领取，待开工\n执行者\n100（claim epoch 1）\n修订\nr1\n领取租约截止\n2026-11-30T11:01:17.184Z\n云端状态版本\ncommit 99a928220738cc0150e212494b974708f246d042 · seq 1\n云端接受时间\n2026/11/30 18:31:17\n证明状态\n写者与版本证明已核验\n\n云端是领取/开工/交付/按时性的唯一权威；本地只保存该次读取的投影，绝不用当前时刻改判云端已接受的提交。\n\n本地保全与原任务核验\n与云端接收分开\n\n尚未拉取到交付；云端交付经拉取保全后在此逐件显示。\n\nGitHub Issue 预览与交接规则\n只读\n查看 Issue 与交接规则 · GitHub Issue 预览（修订 r1 · 只读）\n\n正文 sha256：99a8de6ddfc12becd2589978ab3806bb17f310b46e1c0767eaf148843db03fb9 · 机器段（optracall-work/v2 register）由 Host 按冻结授权确定性生成；claim/deliver 示例只展示字段名与规则，不伪造 requestId。\n\n云端与本地分开\n\n领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。\n\n已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。\n\n已拉取回执与本地处理记录\n2026-11-30T10:31:16.294Z · OptraCall Host 台账\n外派授权已确认\n\n授权版本 1 · 工作片段：核对固定合成快照并交回差异报告\n\n2026-11-30T10:31:16.864Z · OptraCall Host 台账\nGitHub 工单发布\n\nissue-create · succeeded · Issue #105\n\n2026-11-30T10:31:20.088Z · OptraCall Host 台账\n手动拉取成功\n\n云端 commit 99a928220738 · seq 1 · 状态 已领取，待开工（仅代表该次记录）\n\n本 Task 自动续接\n\n当前没有仍在授权中的自动核验。关闭自动核验的交付会保留待处理，可按需请原 Agent 核验单次；拉取本身不调用模型。",
+        "works": [
+          {
+            "workId": "a4f2c16a-f694-4272-ae8e-631e08d6b97c",
+            "cloudPull": {
+              "lastSuccess": {
+                "workId": "a4f2c16a-f694-4272-ae8e-631e08d6b97c",
+                "roundId": "060a4fe3-9c6b-4ff1-a644-21563d4c904d",
+                "startedAt": "2026-11-30T10:31:18.944Z",
+                "finishedAt": "2026-11-30T10:31:20.088Z",
+                "pulledAt": "2026-11-30T10:31:20.088Z",
+                "cloudStateCommit": "99a928220738cc0150e212494b974708f246d042",
+                "cloudSeq": 1,
+                "cloudAcceptedAt": "2026-11-30T10:31:17.184Z",
+                "phase": "claimed",
+                "revision": 1,
+                "claim": {
+                  "claimId": "claim-a4f2c16a-f694-4272-ae8e-631e08d6b97c-r1-e1",
+                  "principal": "100",
+                  "epoch": 1,
+                  "leaseDeadline": "2026-11-30T11:01:17.184Z",
+                  "status": "active"
+                },
+                "proofStatus": "verified",
+                "deliveries": [],
+                "counts": {
+                  "requests": 33,
+                  "comments": 2,
+                  "events": 1,
+                  "saved": 1,
+                  "duplicates": 0
+                },
+                "cloudTipCommit": "99a928220738cc0150e212494b974708f246d042",
+                "trustDomain": "0d467fe6835aea8e2e51d7610db43992e3d1615356e47b714f86d90a86a1f36d",
+                "controlReceipts": []
+              },
+              "lastAttempt": {
+                "roundId": "060a4fe3-9c6b-4ff1-a644-21563d4c904d",
+                "status": "succeeded",
+                "startedAt": "2026-11-30T10:31:18.944Z",
+                "finishedAt": "2026-11-30T10:31:20.088Z",
+                "requests": 33
+              },
+              "preserve": {
+                "processed": [],
+                "skipped": "no-deliveries"
+              }
+            },
+            "deliveryCount": 0,
+            "reviews": []
+          }
+        ]
+      },
+      {
+        "kind": "actual-late-expired-work",
+        "taskId": "8364aea6-6224-4e92-b28a-d75d20c5c334",
+        "text": "EXTERNAL COLLABORATION\n\n一段工作，始终回到原任务\n\nHost 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。\n\n← 继续查看原任务\nGitHub 进展快照\n拉取 GitHub 最新进展\n\n上次成功拉取：2026/11/30 18:31:22（仅代表该次记录，非实时） 本地不默认轮询。\n\n已发布回执：Issue #105 · 修订 r1\n\n上次取得的外部状态\n云端已到期\n执行者：尚无已拉取的有效领取\n\n云端资格已到期，历史及按时提交事实仍保留。\n\n⇄\n核对固定合成快照并交回差异报告\n云端已到期\n\nGitHub Issue 渠道 · 授权版本 1 · 修订 r1\n\n工单\nGitHub Issue #105 · 本地修订 r1\n本地保全\n1/1 件已保全，正文可读\n原任务核验\n交付已到，尚未核验\n交付与原 Agent 核验\n查看资产取用\n查看本次授权\n取消外派并撤回访问\n云端快照 · 仅代表上次拉取\n云端已到期\n云端主状态\n云端已到期\n执行者\n尚无有效领取\n修订\nr1\n领取租约截止\n无有效领取租约\n云端状态版本\ncommit 35f25cd4288395248cf5b00956e09c4125550258 · seq 2\n云端接受时间\n2026/11/30 19:02:20\n证明状态\n写者与版本证明已核验\n\n云端是领取/开工/交付/按时性的唯一权威；本地只保存该次读取的投影，绝不用当前时刻改判云端已接受的提交。\n\n本地保全与原任务核验\n与云端接收分开\n交付 ui-delivery-5\n已保全\n云端已判迟到\n核验结论：待核验\n\n本地拉取：2026/11/30 18:31:22 · 云端接受：2026/11/30 19:02:20\n\n文件 1 件 · 迟到交付已隔离保存，不接受、不复活原工作\n\n交付正文预览（前 200 字）\nGitHub Issue 预览与交接规则\n只读\n查看 Issue 与交接规则 · GitHub Issue 预览（修订 r1 · 只读）\n\n正文 sha256：99a8de6ddfc12becd2589978ab3806bb17f310b46e1c0767eaf148843db03fb9 · 机器段（optracall-work/v2 register）由 Host 按冻结授权确定性生成；claim/deliver 示例只展示字段名与规则，不伪造 requestId。\n\n云端与本地分开\n\n领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。\n\n已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。\n\n已拉取回执与本地处理记录\n2026-11-30T10:31:16.294Z · OptraCall Host 台账\n外派授权已确认\n\n授权版本 1 · 工作片段：核对固定合成快照并交回差异报告\n\n2026-11-30T10:31:16.864Z · OptraCall Host 台账\nGitHub 工单发布\n\nissue-create · succeeded · Issue #105\n\n2026-11-30T10:31:22.308Z · OptraCall Host 台账\n手动拉取成功\n\n云端 commit 35f25cd42883 · seq 2 · 状态 云端已到期（仅代表该次记录）\n\n2026-11-30T10:31:22.334Z · OptraCall Host 台账\n本地保全 · 已保全\n\n交付 ui-delivery-5 · 文件 1 件 · 云端已判迟到\n\n本 Task 自动续接\n\n当前没有仍在授权中的自动核验。关闭自动核验的交付会保留待处理，可按需请原 Agent 核验单次；拉取本身不调用模型。",
+        "works": [
+          {
+            "workId": "a4f2c16a-f694-4272-ae8e-631e08d6b97c",
+            "cloudPull": {
+              "lastSuccess": {
+                "workId": "a4f2c16a-f694-4272-ae8e-631e08d6b97c",
+                "roundId": "bfa9df7b-6fd3-4bd9-a210-d24a145496b9",
+                "startedAt": "2026-11-30T10:31:21.845Z",
+                "finishedAt": "2026-11-30T10:31:22.308Z",
+                "pulledAt": "2026-11-30T10:31:22.308Z",
+                "cloudStateCommit": "35f25cd4288395248cf5b00956e09c4125550258",
+                "cloudSeq": 2,
+                "cloudAcceptedAt": "2026-11-30T11:02:20.914Z",
+                "phase": "expired",
+                "revision": 1,
+                "claim": null,
+                "proofStatus": "verified",
+                "deliveries": [
+                  {
+                    "deliveryId": "ui-delivery-5",
+                    "stateCommit": "35f25cd4288395248cf5b00956e09c4125550258",
+                    "seq": 2,
+                    "acceptedAt": "2026-11-30T11:02:20.914Z",
+                    "commentCreatedAt": "2026-11-30T11:02:20.914Z",
+                    "late": true,
+                    "files": [
+                      {
+                        "logicalPath": "result.txt",
+                        "commit": "e8328260a5d60865b0a78711949c13906755cdb2",
+                        "sha256": "f730363a24c57964024b4a336e9fddb5a8217fa287802274fe8090c6890bd7ad",
+                        "bytes": 79
+                      }
+                    ]
+                  }
+                ],
+                "counts": {
+                  "requests": 45,
+                  "comments": 4,
+                  "events": 2,
+                  "saved": 1,
+                  "duplicates": 1
+                },
+                "cloudTipCommit": "35f25cd4288395248cf5b00956e09c4125550258",
+                "trustDomain": "0d467fe6835aea8e2e51d7610db43992e3d1615356e47b714f86d90a86a1f36d",
+                "controlReceipts": []
+              },
+              "lastAttempt": {
+                "roundId": "bfa9df7b-6fd3-4bd9-a210-d24a145496b9",
+                "status": "succeeded",
+                "startedAt": "2026-11-30T10:31:21.845Z",
+                "finishedAt": "2026-11-30T10:31:22.308Z",
+                "requests": 45
+              },
+              "preserve": {
+                "processed": [
+                  {
+                    "deliveryId": "ui-delivery-5",
+                    "preservation": "preserved",
+                    "files": 1,
+                    "bytes": 79
+                  }
+                ]
+              }
+            },
+            "deliveryCount": 1,
+            "reviews": []
+          }
+        ]
+      },
+      {
+        "kind": "late-delivery",
+        "text": "DELIVERY & ACCEPTANCE\n\n外部交付，核验后接回原任务\n\n以下附件均为外部来源；原任务 Agent 接受后沿原保存工具形成任务成果。原任务：领取到期后迟到交付 · 合成\n\n← 协作进展\n核对固定合成快照并交回差异报告\n云端已到期\n\n交付标准：交回可读报告、准确文件正文与已做/未做/失败/未知事项。\n\n上次手动拉取：2026/11/30 18:31:22；仅代表该次云端记录，本地不默认轮询。\n\n外部来源 · 工作片段交付\n待验收\n迟到交付已隔离保存，属于待核材料。原授权已撤回，不接受、不复活原工作。\nGitHub Closed ≠ 验收完成\nAgent 尚未接受\n\n云端正式接收：2026/11/30 19:02:20 · commit 35f25cd42883 · seq 2\n\n本地保存：2026/11/30 18:31:22\n\n交付正文（原 Agent 已保全，可读取）\n检查项\t外部交付声明\t原任务核验状态\n读取合成字段\t外部声明已完成\t待核验\n专业效果UNKNOWN\t外部声称未知\tUNKNOWN · 外部声称未知\n真实业务未运行\t外部声明未执行\t未验证\n附件 manifest · 外部来源 / revision 1\n已保全产物的本机字节保全与摘要核对通过；内容验收另由原任务 Agent 判断。\nTXT\nresult.txt\n\nrevision 1 · 已保存字节 · 79 B\n\n本机保全摘要 sha256：f730363a24c57964024b4a336e9fddb5a8217fa287802274fe8090c6890bd7ad\n\n查看已保全内容 · result.txt\n\n清单承诺 sha256：2a5962b0d308f401b2d84eaad49444aeeff67a47d67d669d436dc8825505a607 · 与本机保全字节核对一致\n\n迟到交付已隔离保存，属于待核材料。原授权已撤回，不接受、不复活原工作。交付 ui-delivery-5 · revision 1 · 保全状态 preserved。\nAgent 的验收结论\n原任务判断\n\n收到附件不表示专业质量通过。原任务 Agent 会在获准范围内核查内容、准确引用与未知事项；GitHub 的关闭状态不能替代验收。\n\n交付声明的实际引用\n\n尚无获准资产的实际引用记录，交付不作资产采用声明。\n\n查看资产取用 → 核对来源、版本与读取记录\n验收范围\n\nHost 校验身份、权限、清单与保存回执。原任务 Agent 判断专业内容与适用性；重要业务取舍回到用户及原 Case。"
+      },
+      {
+        "kind": "actual-connection-binding-changed-retains-old",
+        "taskId": "7e4f0bec-9bd2-4071-b17b-afb64af24f6e",
+        "text": "EXTERNAL COLLABORATION\n\n一段工作，始终回到原任务\n\nHost 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。\n\n← 继续查看原任务\nGitHub 进展快照\n拉取 GitHub 最新进展\n\n上次成功拉取：2026/11/30 18:31:09（仅代表该次记录，非实时） 本地不默认轮询。\n\n已发布回执：Issue #104 · 修订 r1\n\n任务的 GitHub 绑定已变化，请核对任务账号连接。 旧快照和时间保留。重试\n上次取得的外部状态\n已交付，待拉取或核验\n执行者：尚无已拉取的有效领取\n\n云端已登记交付，文件保全和原 Agent 核验分别记录。\n\n⇄\n核对固定合成快照并交回差异报告\n已交付，待拉取或核验\n\nGitHub Issue 渠道 · 授权版本 1 · 修订 r1\n\n工单\nGitHub Issue #104 · 本地修订 r1\n本地保全\n0/1 件已保全，正文可读\n原任务核验\n交付已到，尚未核验\n交付与原 Agent 核验\n查看资产取用\n查看本次授权\n取消外派并撤回访问\n云端快照 · 仅代表上次拉取\n已交付，待拉取或核验\n云端主状态\n已交付，待拉取或核验\n执行者\n尚无有效领取\n修订\nr1\n领取租约截止\n无有效领取租约\n云端状态版本\ncommit 2c2fd69ed978f046657c65a6b8fdea02ee513be4 · seq 3\n云端接受时间\n2026/11/30 18:31:07\n证明状态\n写者与版本证明已核验\n\n云端是领取/开工/交付/按时性的唯一权威；本地只保存该次读取的投影，绝不用当前时刻改判云端已接受的提交。\n\n本地保全与原任务核验\n与云端接收分开\n交付 ui-delivery-4\n仅链接\n核验结论：待核验\n\n本地拉取：2026/11/30 18:31:09 · 云端接受：2026/11/30 18:31:07\n\n文件 0 件 · 仅链接 1 条（字节未保全）\n\n交付正文预览（前 200 字）\nGitHub Issue 预览与交接规则\n只读\n查看 Issue 与交接规则 · GitHub Issue 预览（修订 r1 · 只读）\n\n正文 sha256：aada5d6a333b1d420cba124e7e92cc29808776f3c9b6013edf823c4551022d30 · 机器段（optracall-work/v2 register）由 Host 按冻结授权确定性生成；claim/deliver 示例只展示字段名与规则，不伪造 requestId。\n\n云端与本地分开\n\n领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。\n\n已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。\n\n已拉取回执与本地处理记录\n2026-11-30T10:30:58.866Z · OptraCall Host 台账\n外派授权已确认\n\n授权版本 1 · 工作片段：核对固定合成快照并交回差异报告\n\n2026-11-30T10:31:04.213Z · OptraCall Host 台账\nGitHub 工单发布\n\nissue-create · succeeded · Issue #104\n\n2026-11-30T10:31:09.673Z · OptraCall Host 台账\n手动拉取成功\n\n云端 commit 2c2fd69ed978 · seq 3 · 状态 已交付，待拉取或核验（仅代表该次记录）\n\n2026-11-30T10:31:09.683Z · OptraCall Host 台账\n本地保全 · 仅链接\n\n交付 ui-delivery-4 · 文件 0 件\n\n2026-11-30T10:31:26.752Z · OptraCall Host 台账\n拉取失败\n\n任务的 GitHub 绑定已变化，请核对任务账号连接。旧快照和时间保留。\n\n本 Task 自动续接\n\n当前没有仍在授权中的自动核验。关闭自动核验的交付会保留待处理，可按需请原 Agent 核验单次；拉取本身不调用模型。",
+        "works": [
+          {
+            "workId": "0b88ade1-d441-48bd-bb4b-def01a3b5252",
+            "cloudPull": {
+              "lastSuccess": {
+                "workId": "0b88ade1-d441-48bd-bb4b-def01a3b5252",
+                "roundId": "e89f1dd6-eb23-4cf6-800d-f0f630a0a120",
+                "startedAt": "2026-11-30T10:31:09.233Z",
+                "finishedAt": "2026-11-30T10:31:09.673Z",
+                "pulledAt": "2026-11-30T10:31:09.673Z",
+                "cloudStateCommit": "2c2fd69ed978f046657c65a6b8fdea02ee513be4",
+                "cloudSeq": 3,
+                "cloudAcceptedAt": "2026-11-30T10:31:07.938Z",
+                "phase": "delivered",
+                "revision": 1,
+                "claim": null,
+                "proofStatus": "verified",
+                "deliveries": [
+                  {
+                    "deliveryId": "ui-delivery-4",
+                    "stateCommit": "2c2fd69ed978f046657c65a6b8fdea02ee513be4",
+                    "seq": 3,
+                    "acceptedAt": "2026-11-30T10:31:07.938Z",
+                    "commentCreatedAt": "2026-11-30T10:31:07.938Z",
+                    "late": false,
+                    "files": []
+                  }
+                ],
+                "counts": {
+                  "requests": 42,
+                  "comments": 6,
+                  "events": 3,
+                  "saved": 1,
+                  "duplicates": 2
+                },
+                "cloudTipCommit": "2c2fd69ed978f046657c65a6b8fdea02ee513be4",
+                "trustDomain": "0d467fe6835aea8e2e51d7610db43992e3d1615356e47b714f86d90a86a1f36d",
+                "controlReceipts": []
+              },
+              "lastAttempt": {
+                "roundId": "91b5b249-8096-417e-8afb-14fe0b7b10ca",
+                "status": "failed",
+                "startedAt": "2026-11-30T10:31:26.714Z",
+                "finishedAt": "2026-11-30T10:31:26.752Z",
+                "reason": "binding_changed",
+                "requests": 1
+              },
+              "preserve": {
+                "processed": [
+                  {
+                    "deliveryId": "ui-delivery-4",
+                    "preservation": "link-only",
+                    "files": 1,
+                    "bytes": 0
+                  }
+                ]
+              }
+            },
+            "deliveryCount": 1,
+            "reviews": []
+          }
+        ]
+      }
+    ]
+  }
+}

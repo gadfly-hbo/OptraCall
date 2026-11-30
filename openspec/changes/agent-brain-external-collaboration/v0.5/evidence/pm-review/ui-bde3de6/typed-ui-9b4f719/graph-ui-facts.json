@@ -1,0 +1,22 @@
+{
+  "sourceOriginal": {
+    "reference": "ui-9b4f719/graph-ui-facts.json",
+    "bytes": 412,
+    "sha256": "3f72335fdf93c5eaba4f20c6315fb621930152e8c4e06a51809c37d260cf5529"
+  },
+  "export": "Typed extraction of original independently-run synthetic facts; raw Provider steps/messages/REST traces/credential-role labels omitted. No rerun or changed source conclusion implied. Original private evidence unchanged.",
+  "facts": {
+    "candidate": "9b4f719344d21c8316f12c0a7726b8bea3fbd93e",
+    "entry": {
+      "host": "http://127.0.0.1:52505",
+      "projectId": "e49fbf71-89eb-4d0a-8541-1050cb3d140c",
+      "taskId": "14383e71-00a3-45a9-a419-5c26679f18d6",
+      "snapshotId": "ab8b1d9e-7286-4121-a97d-b1f736df76bd"
+    },
+    "count": 3,
+    "hasExactSource": true,
+    "hasSnapshot": false,
+    "noActiveHandles": true,
+    "at": "2026-11-30T10:03:30.369Z"
+  }
+}
