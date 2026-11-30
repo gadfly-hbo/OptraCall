@@ -1,0 +1,30 @@
+{
+  "version": "0.5",
+  "status": "AWAITING_USER_CONFIRMATION",
+  "issue_number": 155,
+  "issue_updated_by_this_preparation": false,
+  "product_implementation_started": false,
+  "cloud_receiver_installed": false,
+  "pushed": false,
+  "main": "418a8f8a2d6c627cd1984a4e87924b1349228bb2",
+  "implementation_candidate": "2f6907bd0becb7d72ad52187259f051c2e1875a3",
+  "review_record_base": "7dbfee3fd09915c9209aef3a720ac53ecee0f0ef",
+  "files": [
+    {
+      "path": "spec.md",
+      "bytes": 31571,
+      "sha256": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c"
+    },
+    {
+      "path": "tasks.md",
+      "bytes": 6482,
+      "sha256": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703"
+    },
+    {
+      "path": "ui-demo.html",
+      "bytes": 108566,
+      "sha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    }
+  ],
+  "notes": "HEAD is the old review-record base, not these uncommitted draft inputs. Direction confirmed; this triple still needs user confirmation before Issue sync, push or product implementation."
+}

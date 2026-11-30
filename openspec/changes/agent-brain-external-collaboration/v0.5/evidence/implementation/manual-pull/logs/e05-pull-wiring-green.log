@@ -1,0 +1,14 @@
+✔ R-W3 AB13: delivery.commit records a delivery-bound InboxEvent, resumes the live original task without restart, the Agent reviews through the original tool and markSettled settles the receipt (restart never re-resumes) (5010.943333ms)
+✔ R-W3 AB14: a preserved delivery stays pending while paused; the resume-resume route triggers resumeDue and resumes on the idle task (3463.865208ms)
+✔ E05 spec §6.3/AB10: the dispatch summary reports manual pull with zero polling and no inbox diagnostics; the pull routes are wired (2672.821084ms)
+✔ E05: createHost no longer exposes an externalInbox polling option (compile-time guard) (0.136042ms)
+✔ R-W3: the 24h staging cleanup runs from the product lifecycle and only removes expired incomplete sessions (1077.058958ms)
+✔ R-W3 spec §5: the reconcile product entry settles a submitted publication only through the read-only probe, keeps UNKNOWN otherwise and never crosses the owner (201.179041ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15577.909708

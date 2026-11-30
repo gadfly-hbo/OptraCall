@@ -1,0 +1,25 @@
+[
+  {
+    "decision": "accepted",
+    "result": {
+      "created": true,
+      "workId": "301f851d-3ec5-4962-961f-6c272ffa1b7a"
+    },
+    "now": "2026-11-30T08:57:28.842Z",
+    "priorWorkCreatedAt": "2026-11-28T08:57:28.842Z",
+    "quotaWindowHours": 24,
+    "unknownPublicationCount": 0
+  },
+  {
+    "decision": "rejected",
+    "result": {
+      "created": false,
+      "code": "external_work_active",
+      "status": 409
+    },
+    "now": "2026-11-30T08:57:28.842Z",
+    "priorWorkCreatedAt": "2026-11-28T08:57:28.842Z",
+    "quotaWindowHours": 24,
+    "unknownPublicationCount": 0
+  }
+]

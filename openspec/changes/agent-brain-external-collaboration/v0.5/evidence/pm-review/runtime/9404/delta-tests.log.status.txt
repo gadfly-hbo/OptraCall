@@ -1,0 +1,30 @@
+✔ DA08: SDK task reads data-analysis, runs both selftests, decomposes and saves a gated report (5531.239485ms)
+✔ E06 §6: delivery-read without logicalPath returns metadata plus the real body first chunk (49.426402ms)
+✔ E06 §6: delivery-read reassembles a long body exactly through bodyOffset chunks (49.965603ms)
+✔ E06 §6: delivery-read returns a preserved text file chunk by logicalPath (+fileOffset) (29.932535ms)
+✔ E06 §6: a binary preserved file returns { binary:true, bytes, sha256 } and never its content (17.261425ms)
+✔ E06 §6/§7: neither the delivery-read response nor the resume text leaks a Host-private path (23.834137ms)
+✔ E06 §9: another Task original Agent reading the same deliveryId gets external_delivery_not_found (15.878544ms)
+✔ PM AB11/12: changed preserved bytes are refused before any model-visible file content (15.254968ms)
+✔ PM AB12: legal large facts never hide the body, files, or metadata continuation (39.202628ms)
+✔ PM AB12: multibyte file chunks reassemble exactly using the returned byte offsets (16.876823ms)
+✔ #155 E02/AB02/AB03: an ordinary Host task reads the real published SAP metric, SAP method, enterprise material and the fixed Skill package through the local asset MCP (5388.578381ms)
+✔ #155 E02/AB03: an ordinary analysis task reads the real published formal Studio body through the local asset MCP (10951.110585ms)
+✔ #155 E02/AB03: the real SAP method-extraction source-reader session reads the bound session record through the local asset MCP (9055.056248ms)
+✔ #155 E01: an ordinary unmanaged task routes read_semantic_context find/read/trace through the local MCP and returns exact Host body/version/hash (2470.289981ms)
+✔ #155 E01: graph action routes through the local MCP only when the original graphReader capability is present (2572.517039ms)
+✔ #155 E01: a task without the semantic capability registers no compatible tool and performs zero semantic IO (3247.658911ms)
+✔ #155 E01: a source-reader workspace keeps its original scoped contract and is not widened to graph (3601.605068ms)
+✔ #155 E02: an analysisOnly studio reader routes catalog/read/read-source through the local MCP; reason stays direct and writes are refused (3867.195105ms)
+✔ #155 E02: a studio construction owner keeps write actions on the original direct path while reads still route through MCP (1970.816941ms)
+✔ #155 E02: a source-reader SAP extraction workspace routes the read-only method-source actions through the local MCP (1747.135252ms)
+✔ #155 E02: an ordinary task with the pinned analysis Skill reads SKILL.md and same-package references through the local MCP without executing scripts (1766.70947ms)
+✔ #155 E02: a failed semantic read stays a typed failure and the same bridge retries without crossing states (2058.740751ms)
+﹣ #155 E02: a managed ordinary execution routes only its original graph read through the internal MCP (1.839859ms) # SKIP
+✔ #155 E02: sealed fixed-input profiles create no internal MCP and perform zero asset IO (1744.666153ms)
+ℹ tests 24
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ duration_ms 57593.70236

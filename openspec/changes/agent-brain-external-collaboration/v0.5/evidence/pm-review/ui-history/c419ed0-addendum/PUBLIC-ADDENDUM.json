@@ -1,0 +1,11 @@
+{
+  "candidate": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+  "scope": "additive safe actual-view record; frozen29 manifest and reports unchanged",
+  "files": [
+    {
+      "path": "viewed-originals-addendum.json",
+      "bytes": 992,
+      "sha256": "7efc5361c7846c6fdf3109d3de1cd1e9187d1d1e5997756ab2995e06bcc0ceba"
+    }
+  ]
+}

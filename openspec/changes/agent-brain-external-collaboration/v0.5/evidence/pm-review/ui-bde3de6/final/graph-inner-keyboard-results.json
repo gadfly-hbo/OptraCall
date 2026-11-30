@@ -1,0 +1,604 @@
+{
+  "checks": [
+    {
+      "width": 1440,
+      "kind": "inner-source-scroll",
+      "before": {
+        "tag": "PRE",
+        "cls": "sc-paper",
+        "text": "{\"name\": \"net_retail_sales\", \"display_name\": \"零售额\", \"type\": \"derived\", \"definition\": \"店铺销售",
+        "top": 0,
+        "height": 446,
+        "client": 338
+      },
+      "after": {
+        "top": 107,
+        "tag": "PRE",
+        "cls": "sc-paper"
+      }
+    },
+    {
+      "width": 1440,
+      "kind": "inner-source-scroll",
+      "before": {
+        "tag": "PRE",
+        "cls": "sc-paper",
+        "text": "{\"name\":\"net_retail_sales\",\"display_name\":\"零售额\",\"type\":\"derived\",\"definition\":\"店铺销售额扣减退款后的",
+        "top": 0,
+        "height": 468,
+        "client": 338
+      },
+      "after": {
+        "top": 130,
+        "tag": "PRE",
+        "cls": "sc-paper"
+      }
+    },
+    {
+      "width": 1440,
+      "kind": "inner-source-scroll",
+      "before": {
+        "tag": "PRE",
+        "cls": "sc-paper",
+        "text": "{\"role\": \"orders.gross_amount_yuan\", \"pointers\": [\"/orders/0/gross_amount_yuan\", \"/orders/",
+        "top": 0,
+        "height": 446,
+        "client": 338
+      },
+      "after": {
+        "top": 108,
+        "tag": "PRE",
+        "cls": "sc-paper"
+      }
+    },
+    {
+      "width": 1440,
+      "kind": "inner-source-scroll",
+      "before": {
+        "tag": "PRE",
+        "cls": "sc-paper",
+        "text": "{\"title\": \"两期零售额同口径拆解与核查（条件限定参考）\", \"content\": {\"conditions\": \"用于核对同一明确业务范围两个已结束、等长期间的终端成交额",
+        "top": 0,
+        "height": 1311,
+        "client": 338
+      },
+      "after": {
+        "top": 295,
+        "tag": "PRE",
+        "cls": "sc-paper"
+      }
+    },
+    {
+      "width": 1440,
+      "kind": "inner-source-scroll",
+      "before": {
+        "tag": "PRE",
+        "cls": "sc-paper",
+        "text": "{\"name\": \"terminal_sales_amount\", \"display_name\": \"终端成交额\", \"type\": \"simple\", \"definition\":",
+        "top": 0,
+        "height": 379,
+        "client": 338
+      },
+      "after": {
+        "top": 41,
+        "tag": "PRE",
+        "cls": "sc-paper"
+      }
+    },
+    {
+      "width": 1440,
+      "kind": "inner-source-scroll",
+      "before": {
+        "tag": "PRE",
+        "cls": "sc-paper",
+        "text": "{\"name\": \"net_retail_sales\", \"display_name\": \"零售额\", \"type\": \"derived\", \"definition\": \"店铺销售",
+        "top": 107,
+        "height": 446,
+        "client": 338
+      },
+      "after": {
+        "top": 107,
+        "tag": "PRE",
+        "cls": "sc-paper"
+      }
+    },
+    {
+      "width": 1440,
+      "kind": "tab-sequence",
+      "sequence": [
+        {
+          "tag": "DIV",
+          "cls": "external-read-dialog-body",
+          "text": "当时返回的业务含义这是原工具当次实际提供的语义，不代表已正确采用或专业正确性已获证。条件、冲突与未知仍须结合原文核对；图中的依赖不证明因果。部分结果 · 本次返回范围完整；不代表全",
+          "top": 0,
+          "height": 6266,
+          "client": 813
+        },
+        {
+          "tag": "PRE",
+          "cls": "sc-paper",
+          "text": "{\"name\": \"net_retail_sales\", \"display_name\": \"零售额\", \"type\": \"derived\", \"definition\": \"店铺销售",
+          "top": 0,
+          "height": 446,
+          "client": 338
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "原始元数据与准确引用",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "准确派生身份",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "当时图快照的准确身份与校验信息",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "PRE",
+          "cls": "sc-paper",
+          "text": "{\"name\":\"net_retail_sales\",\"display_name\":\"零售额\",\"type\":\"derived\",\"definition\":\"店铺销售额扣减退款后的",
+          "top": 0,
+          "height": 468,
+          "client": 338
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "当时图快照的准确身份与校验信息",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "PRE",
+          "cls": "sc-paper",
+          "text": "{\"role\": \"orders.gross_amount_yuan\", \"pointers\": [\"/orders/0/gross_amount_yuan\", \"/orders/",
+          "top": 0,
+          "height": 446,
+          "client": 338
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "原始元数据与准确引用",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "准确派生身份",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "PRE",
+          "cls": "sc-paper",
+          "text": "{\"title\": \"两期零售额同口径拆解与核查（条件限定参考）\", \"content\": {\"conditions\": \"用于核对同一明确业务范围两个已结束、等长期间的终端成交额",
+          "top": 0,
+          "height": 1311,
+          "client": 338
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "原始元数据与准确引用",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "准确派生身份",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "PRE",
+          "cls": "sc-paper",
+          "text": "{\"name\": \"terminal_sales_amount\", \"display_name\": \"终端成交额\", \"type\": \"simple\", \"definition\":",
+          "top": 0,
+          "height": 379,
+          "client": 338
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "原始元数据与准确引用",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "准确派生身份",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "原始元数据与准确引用",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "原始元数据与准确引用",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "当时图快照的准确身份与校验信息",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "secondary-button",
+          "text": "关闭",
+          "top": 0,
+          "height": 34,
+          "client": 34
+        },
+        {
+          "tag": "BODY",
+          "cls": "",
+          "text": "\n    跳到主内容OptraCall持续做出更好的决策当当前工作区Case 与项目工作空间新建项目主导航⌄日常工作工作台首页Decision Case基础建设总览›战略选择目标管",
+          "top": 0,
+          "height": 1000,
+          "client": 1000
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "secondary-button",
+          "text": "×",
+          "top": 0,
+          "height": 34,
+          "client": 34
+        },
+        {
+          "tag": "DIV",
+          "cls": "external-read-dialog-body",
+          "text": "当时返回的业务含义这是原工具当次实际提供的语义，不代表已正确采用或专业正确性已获证。条件、冲突与未知仍须结合原文核对；图中的依赖不证明因果。部分结果 · 本次返回范围完整；不代表全",
+          "top": 5453,
+          "height": 6266,
+          "client": 813
+        },
+        {
+          "tag": "PRE",
+          "cls": "sc-paper",
+          "text": "{\"name\": \"net_retail_sales\", \"display_name\": \"零售额\", \"type\": \"derived\", \"definition\": \"店铺销售",
+          "top": 107,
+          "height": 446,
+          "client": 338
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "kind": "inner-source-scroll",
+      "before": {
+        "tag": "PRE",
+        "cls": "sc-paper",
+        "text": "{\"name\": \"net_retail_sales\", \"display_name\": \"零售额\", \"type\": \"derived\", \"definition\": \"店铺销售",
+        "top": 0,
+        "height": 801,
+        "client": 338
+      },
+      "after": {
+        "top": 295,
+        "tag": "PRE",
+        "cls": "sc-paper"
+      }
+    },
+    {
+      "width": 390,
+      "kind": "inner-source-scroll",
+      "before": {
+        "tag": "PRE",
+        "cls": "sc-paper",
+        "text": "{\"name\":\"net_retail_sales\",\"display_name\":\"零售额\",\"type\":\"derived\",\"definition\":\"店铺销售额扣减退款后的",
+        "top": 0,
+        "height": 845,
+        "client": 338
+      },
+      "after": {
+        "top": 295,
+        "tag": "PRE",
+        "cls": "sc-paper"
+      }
+    },
+    {
+      "width": 390,
+      "kind": "inner-source-scroll",
+      "before": {
+        "tag": "PRE",
+        "cls": "sc-paper",
+        "text": "{\"role\": \"orders.gross_amount_yuan\", \"pointers\": [\"/orders/0/gross_amount_yuan\", \"/orders/",
+        "top": 0,
+        "height": 845,
+        "client": 338
+      },
+      "after": {
+        "top": 295,
+        "tag": "PRE",
+        "cls": "sc-paper"
+      }
+    },
+    {
+      "width": 390,
+      "kind": "inner-source-scroll",
+      "before": {
+        "tag": "PRE",
+        "cls": "sc-paper",
+        "text": "{\"title\": \"两期零售额同口径拆解与核查（条件限定参考）\", \"content\": {\"conditions\": \"用于核对同一明确业务范围两个已结束、等长期间的终端成交额",
+        "top": 0,
+        "height": 2376,
+        "client": 338
+      },
+      "after": {
+        "top": 295,
+        "tag": "PRE",
+        "cls": "sc-paper"
+      }
+    },
+    {
+      "width": 390,
+      "kind": "inner-source-scroll",
+      "before": {
+        "tag": "PRE",
+        "cls": "sc-paper",
+        "text": "{\"name\": \"terminal_sales_amount\", \"display_name\": \"终端成交额\", \"type\": \"simple\", \"definition\":",
+        "top": 0,
+        "height": 645,
+        "client": 338
+      },
+      "after": {
+        "top": 295,
+        "tag": "PRE",
+        "cls": "sc-paper"
+      }
+    },
+    {
+      "width": 390,
+      "kind": "inner-source-scroll",
+      "before": {
+        "tag": "PRE",
+        "cls": "sc-paper",
+        "text": "{\"name\": \"net_retail_sales\", \"display_name\": \"零售额\", \"type\": \"derived\", \"definition\": \"店铺销售",
+        "top": 295,
+        "height": 801,
+        "client": 338
+      },
+      "after": {
+        "top": 463,
+        "tag": "PRE",
+        "cls": "sc-paper"
+      }
+    },
+    {
+      "width": 390,
+      "kind": "tab-sequence",
+      "sequence": [
+        {
+          "tag": "DIV",
+          "cls": "external-read-dialog-body",
+          "text": "当时返回的业务含义这是原工具当次实际提供的语义，不代表已正确采用或专业正确性已获证。条件、冲突与未知仍须结合原文核对；图中的依赖不证明因果。部分结果 · 本次返回范围完整；不代表全",
+          "top": 0,
+          "height": 7902,
+          "client": 637
+        },
+        {
+          "tag": "PRE",
+          "cls": "sc-paper",
+          "text": "{\"name\": \"net_retail_sales\", \"display_name\": \"零售额\", \"type\": \"derived\", \"definition\": \"店铺销售",
+          "top": 0,
+          "height": 801,
+          "client": 338
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "原始元数据与准确引用",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "准确派生身份",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "当时图快照的准确身份与校验信息",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "PRE",
+          "cls": "sc-paper",
+          "text": "{\"name\":\"net_retail_sales\",\"display_name\":\"零售额\",\"type\":\"derived\",\"definition\":\"店铺销售额扣减退款后的",
+          "top": 0,
+          "height": 845,
+          "client": 338
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "当时图快照的准确身份与校验信息",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "PRE",
+          "cls": "sc-paper",
+          "text": "{\"role\": \"orders.gross_amount_yuan\", \"pointers\": [\"/orders/0/gross_amount_yuan\", \"/orders/",
+          "top": 0,
+          "height": 845,
+          "client": 338
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "原始元数据与准确引用",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "准确派生身份",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "PRE",
+          "cls": "sc-paper",
+          "text": "{\"title\": \"两期零售额同口径拆解与核查（条件限定参考）\", \"content\": {\"conditions\": \"用于核对同一明确业务范围两个已结束、等长期间的终端成交额",
+          "top": 0,
+          "height": 2376,
+          "client": 338
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "原始元数据与准确引用",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "准确派生身份",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "PRE",
+          "cls": "sc-paper",
+          "text": "{\"name\": \"terminal_sales_amount\", \"display_name\": \"终端成交额\", \"type\": \"simple\", \"definition\":",
+          "top": 0,
+          "height": 645,
+          "client": 338
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "原始元数据与准确引用",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "准确派生身份",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "原始元数据与准确引用",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "原始元数据与准确引用",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "text": "当时图快照的准确身份与校验信息",
+          "top": 0,
+          "height": 23,
+          "client": 23
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "secondary-button",
+          "text": "关闭",
+          "top": 0,
+          "height": 34,
+          "client": 34
+        },
+        {
+          "tag": "BODY",
+          "cls": "",
+          "text": "\n    跳到主内容Independent public synthetic graph engineering fixture / 图与来源UI核对 · 合成分析决策搜索工作区/",
+          "top": 0,
+          "height": 844,
+          "client": 844
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "secondary-button",
+          "text": "×",
+          "top": 0,
+          "height": 34,
+          "client": 34
+        },
+        {
+          "tag": "DIV",
+          "cls": "external-read-dialog-body",
+          "text": "当时返回的业务含义这是原工具当次实际提供的语义，不代表已正确采用或专业正确性已获证。条件、冲突与未知仍须结合原文核对；图中的依赖不证明因果。部分结果 · 本次返回范围完整；不代表全",
+          "top": 7265,
+          "height": 7902,
+          "client": 637
+        },
+        {
+          "tag": "PRE",
+          "cls": "sc-paper",
+          "text": "{\"name\": \"net_retail_sales\", \"display_name\": \"零售额\", \"type\": \"derived\", \"definition\": \"店铺销售",
+          "top": 295,
+          "height": 801,
+          "client": 338
+        }
+      ]
+    }
+  ]
+}

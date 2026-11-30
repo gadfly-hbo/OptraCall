@@ -1,0 +1,91 @@
+✔ E06 §2: an unproven snapshot is skipped with zero reads and zero writes (122.733541ms)
+✔ E06 §2: an invalid-proof snapshot is skipped exactly like unproven (89.4115ms)
+✔ E06 §2: a verified snapshot with no deliveries reports skipped:no-deliveries (71.009584ms)
+✔ E06 §3: a missing delivery comment yields unknown(comment_missing), never a fake success (86.919041ms)
+✔ E06 §3: an edited comment (recomputed requestHash ≠ cloud record) yields unknown(comment_hash_mismatch) (80.083ms)
+✔ E06 §4/§5: a verified delivery preserves exact bytes to the Host path and records body/cloud/storage (139.037209ms)
+✖ E06 §5: the local record keeps the cloud deliveryId as its identity (no second id) (156.427833ms)
+✔ E06 §4: a file whose bytes do not match the manifest sha256 fails with zero half-written pieces (139.684791ms)
+✔ E06 §4: a two-file delivery where the second file is missing cleans up the first (no partial delivery) (120.656792ms)
+✔ E06 §4: an empty file manifest with a URL in the comment is link-only (registered, never downloaded) (135.141667ms)
+✔ E06 §4: an empty manifest with no URL is failed(missing_pieces), not a fake link-only (109.420959ms)
+✔ E06 §8: repeated preservation of the same delivery is idempotent (one ledger row, no duplicate disk write) (177.525ms)
+✔ E07 §8: recordDelivery with the same idempotency key but different content conflicts and leaks no original field (153.772792ms)
+✔ E06 §10: a cloud on-time delivery pulled 5h later keeps late=false with a separate pulledAt (152.11475ms)
+✔ E06 §10: a cloud late delivery is preserved as history with late=true verbatim (158.814417ms)
+✔ E07 §11: a terminal cloud phase revokes the local active claim (cloud_claim_ended) (182.282292ms)
+✔ E07 §11: a non-terminal cloud phase with an active claim leaves the local claim untouched (136.508ms)
+✖ E06: the preservation report is persisted on the cloud pull record so a later GET still shows failed/unpreserved deliveries (126.486083ms)
+✔ E05 item5: preflight refusals reject with zero connector reads (248.620709ms)
+✔ E05 item5: cancelled work and expired grant refuse with zero reads (149.488333ms)
+✔ E05 item5: edited issue body (hash mismatch) fails closed as issue_body_changed (122.703209ms)
+✔ E05 item5: pull request is refused as work-not-pullable (127.01625ms)
+✔ E05 item5: issue author not the registered publisher fails closed as account_changed (150.112375ms)
+✔ E05 item4: default null receiver config yields an unproven snapshot (receiver-config-missing) (149.986083ms)
+✔ E05 item4: a fully proven state verifies with a matching config and run relationship (141.707458ms)
+✔ E05 item4: without an ACK comment from the claimed writer the proof stays unproven (run.actor is not a writer identity) (154.850833ms)
+✔ E05 item4: an ACK authored by an account other than the claimed writer never verifies (135.615459ms)
+✔ E05 item4: untrusted writer keeps the snapshot unproven (never verified) (120.843458ms)
+✔ E05 item4: missing cloud state fails as cloud_state_missing without a snapshot (138.1895ms)
+✔ E05 item4: an invalid cloud read shape fails closed (no guessing) (125.604292ms)
+✔ E05 item6: repeated pull dedupes cloud events and never re-registers inbox facts (202.059708ms)
+✔ E05 item7: a later failure keeps the old lastSuccess and only updates lastAttempt (155.5445ms)
+✔ E05 item8: concurrent pull of the same work is refused sync_in_progress (409) (91.131417ms)
+✔ E05 item8: a cancelled round that is superseded never overwrites the new round (late response discarded) (106.061917ms)
+✔ E05 item8: cancelling an in-flight (current) round records lastAttempt=cancelled without a snapshot (91.204292ms)
+✔ E05 item9: a cloud-accepted on-time delivery pulled 5h later stays late=false with a separate pulledAt (96.522459ms)
+✔ E05 item9: a cloud late-delivery stays late=true in the projection (82.750375ms)
+✔ E05 item10: an epoch/binding change mid-read fails as binding_changed with zero partial writes (100.761875ms)
+✔ E05 item10: an account change detected before persistence refuses with account_changed (97.64475ms)
+✔ E05 item10: an account change at the pre-persistence check leaves zero partial writes (no inbox facts, UNKNOWN stays unknown) (150.067083ms)
+✔ E05 item11: unknown publications are reconciled read-only from this round data with zero writes (138.7055ms)
+✔ E05 item12: onDeliveryPulled is never called in E05 (deliveries stay pending, never preserved) (100.936208ms)
+✔ E05 item2: comment pagination is bounded at 5 pages of 100 (85.515708ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 41
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3534.095125
+
+✖ failing tests:
+
+test at tests/external-cloud-preserve.test.ts:265:1
+✖ E06 §5: the local record keeps the cloud deliveryId as its identity (no second id) (156.427833ms)
+  AssertionError [ERR_ASSERTION]: the ledger id is the cloud deliveryId: the same id the executor, the ACK, delivery-read and resume all reference
+  + actual - expected
+  
+  + '1328f8f5-47dd-4566-aa14-cf11cc94fb79'
+  - 'dl-cloud-7'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:276:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '1328f8f5-47dd-4566-aa14-cf11cc94fb79',
+    expected: 'dl-cloud-7',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-cloud-pull.test.ts:179:1
+✖ E06: the preservation report is persisted on the cloud pull record so a later GET still shows failed/unpreserved deliveries (126.486083ms)
+  AssertionError [ERR_ASSERTION]: the failed preservation is a durable local fact, not only an HTTP response
+  + actual - expected
+  
+  + undefined
+  - 'dl-x'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:195:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'dl-x',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,32 @@
+✖ E08 host (1): pull with autoResumeAllowed=false records the inbox fact with zero model runs; the manual single-shot verification reads the real body through the original tool, reviews accepted and never flips the grant (17842.259083ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18624.684958
+
+✖ failing tests:
+
+test at tests/external-resume-v2.test.ts:373:1
+✖ E08 host (1): pull with autoResumeAllowed=false records the inbox fact with zero model runs; the manual single-shot verification reads the real body through the original tool, reviews accepted and never flips the grant (17842.259083ms)
+  AssertionError [ERR_ASSERTION]: the resume run must complete, got: {"id":"8e57ba56-dedd-8673-b236-1bdeb9f63c71","status":"failed","startedAt":"2026-11-30T03:18:11.165Z","settledAt":"2026-11-30T03:18:25.906Z","diagnostic":{"code":"request_failed","stage":"native_request","message":"原生模型请求未能完成，具体原因尚未确定。","retryCount":3}}; provider errors: ["tool result #2 is not JSON (tool call rejected?): external_agent_input_invalid","tool result #2 is not JSON (tool call rejected?): external_agent_input_invalid","tool result #2 is not JSON (tool call rejected?): external_agent_input_invalid"]
+  + actual - expected
+  
+  + 'failed'
+  - 'completed'
+  
+      at waitForRun (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume-v2.test.ts:254:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume-v2.test.ts:460:17)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'completed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

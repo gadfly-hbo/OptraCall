@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "evidence": "Independent non-author readonly receiver review",
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "scope": "Supplementary AB20 same external delivery → original Task/Pi read/review → original write_report and persisted report, plus source-applicability companion. Not complete product/actual platform adoption.",
+  "publicArtifacts": [
+    {
+      "path": "README.md",
+      "bytes": 1429,
+      "sha256": "c4b5cbff6c163ec325a005c9ea9a723f1ed5c27212811d5501aebb498e7cc92c"
+    },
+    {
+      "path": "report.json",
+      "bytes": 7097,
+      "sha256": "1485fc9bcf6d1bdbca6b496d0310c99ccc4dc9eba93ae89c52f5fa91f8315a31"
+    },
+    {
+      "path": "typedfacts.json",
+      "bytes": 4937,
+      "sha256": "2f804940181ace136566199d449711ae2408bee33009ece2946d2f8262fff554"
+    },
+    {
+      "path": "matrix.csv",
+      "bytes": 2215,
+      "sha256": "d465cfecc46c5a53389aa1a721e524e4256239a1d4e34ce622a3128da9c1e807"
+    },
+    {
+      "path": "identity.json",
+      "bytes": 330,
+      "sha256": "10f438a6793e3d5972866bc9f8a7a4f3839874928d0af496029ffadfdc6af997"
+    },
+    {
+      "path": "fixture.ts",
+      "bytes": 18350,
+      "sha256": "298dc839e0ae2e0a6cd3b469aeafe5d4f7e358f6d595b8158c663e73a168bc0f"
+    },
+    {
+      "path": "runhost-entry.ts",
+      "bytes": 816,
+      "sha256": "52ef60771a1ac98b43af62781278a786cee9b0452baa975d7f2b6227d23e97ff"
+    },
+    {
+      "path": "normal-host-report-chain.ts",
+      "bytes": 17672,
+      "sha256": "15a9e2757d338c7d04a66b1250ffcd852e4faf5547f9d6b02c3a0129d735bd0f"
+    },
+    {
+      "path": "synthetic-external-body.txt",
+      "bytes": 55045,
+      "sha256": "54a7fabacf80caa3231dab3ac56230df41af6025e80effddfe6e842cbc420bf1"
+    },
+    {
+      "path": "synthetic-fixed-file.txt",
+      "bytes": 33,
+      "sha256": "14cad5cb41a90de207a51850838d1d60709db346c08fcfa30f78b8949bea225b"
+    },
+    {
+      "path": "synthetic-original-report.md",
+      "bytes": 56173,
+      "sha256": "d14761c33f8c14bd97413835156e3903a471413d1a0697d91b201bb847be488b"
+    },
+    {
+      "path": "raw/native-tool-facts.json",
+      "bytes": 5013,
+      "sha256": "fef1d4bf39a23541c59996d0a60cd66ec73404c1ac342121a594b90c58c97067"
+    },
+    {
+      "path": "raw/http-flow-facts.json",
+      "bytes": 5838,
+      "sha256": "9f4855d4f9815fca156fe6c2987dec53795523acaa39ce657f2d4db4a4a6832a"
+    }
+  ],
+  "privateDataExported": false,
+  "publicPrivacyScan": {
+    "patOrPrivateKeyMaterialFound": false,
+    "fullNativeExported": false,
+    "fullProviderMessagesExported": false,
+    "realCredentialOrBusinessDataUsed": false,
+    "syntheticCredentialLiteralsInProbe": "Explicit fake local credentials only; generated ephemeral private key never in package."
+  },
+  "oldReportsNotRewritten": true,
+  "createdAt": "2026-11-30T12:10:02.232203+00:00"
+}

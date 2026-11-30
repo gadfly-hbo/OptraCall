@@ -1,0 +1,152 @@
+{
+  "time": "2026-11-29T09:47:29.873Z",
+  "url": "http://127.0.0.1:4190/openspec/changes/agent-brain-external-collaboration/v0.4/ui-demo.html#project",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "scroll": {
+    "x": 0,
+    "y": 0
+  },
+  "document": {
+    "width": 1440,
+    "height": 1000
+  },
+  "theme": "light",
+  "active": {
+    "id": "",
+    "text": "跳到主要内容\nOptraCall\n持续做出更好的决策\n▣\n当前工作区\nCase 与项目工作空间\n日常工作\n▦　工作台首页\n◫　Decision Case\n基础建设总览\n语义资产\n分析资产\n项目空间 (1)\n▱　四店会员资料核查\n四店资料一致性核查\n⚙ 设置与连接v0.4 · 合成原型说明 ↗\n四店资料核查\n分析\n决策\n明 / 暗\nGitHub 可用 · 合成\n◈ v0.4 · 待确认交互提案\n全部合成 / 不连接账号、模型或 MCP\n演示控制\n发布后等待领取\n完整闭环\nGitHub 未连接\n本地 MCP 离线\n资产目录读取失败\n发布结果未知\n重复领取\n需补充后交回第二版\n原任务忙，交付待处理\n仅链接，文件尚未保全\n交付摘要不一致\nGitHub 账号权限变化\n授权到期\n取消后迟到\n同键内容冲突\n补充请求超出范围\n模拟外部领取与交回\n重置演示\nPROJECT\n四店会员资料核查\n\n原六类 Task 保持自身用途；可内部完成或按片段外派。\n\n查看关联 Case\n原任务\t用途\t当前记录\t入口\n明确会员资料核查范围\t需求\t原报告与草稿保持\t打开任务\n四店资料一致性核查\t分析\t原报告与草稿保持\t打开任务\n字段治理计划\t计划\t原报告与草稿保持\t打开任务\n核查执行记录\t决策\t原报告与草稿保持\t打开任务\n试用反馈复盘\t试用\t原报告与草稿保持\t打开任务\n本轮经验回顾\t复盘\t原报告与草稿保持\t打开任务\n已切换合成场景；原任务草稿保留。",
+    "tag": "BODY"
+  },
+  "elements": [
+    {
+      "tag": "ASIDE",
+      "cls": "rail",
+      "id": "",
+      "x": 0,
+      "y": 0,
+      "width": 180,
+      "height": 1000,
+      "display": "flex",
+      "grid": "none",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "color": "rgb(216, 207, 232)",
+      "background": "rgb(30, 25, 40)",
+      "fontSize": "14px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "shell",
+      "id": "",
+      "x": 180,
+      "y": 0,
+      "width": 1260,
+      "height": 717.421875,
+      "display": "block",
+      "grid": "none",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "color": "rgb(41, 38, 54)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px"
+    },
+    {
+      "tag": "MAIN",
+      "cls": "",
+      "id": "main",
+      "x": 180,
+      "y": 102,
+      "width": 1260,
+      "height": 615.421875,
+      "display": "block",
+      "grid": "none",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "color": "rgb(41, 38, 54)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "page-head",
+      "id": "",
+      "x": 212,
+      "y": 130,
+      "width": 1196,
+      "height": 87.828125,
+      "display": "flex",
+      "grid": "none",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "color": "rgb(41, 38, 54)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "table-wrap",
+      "id": "",
+      "x": 233,
+      "y": 260.828125,
+      "width": 1154,
+      "height": 395.59375,
+      "display": "block",
+      "grid": "none",
+      "overflowX": "auto",
+      "overflowY": "auto",
+      "color": "rgb(41, 38, 54)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px"
+    },
+    {
+      "tag": "HEADER",
+      "cls": "dialog-head",
+      "id": "",
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "display": "flex",
+      "grid": "none",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "color": "rgb(41, 38, 54)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "dialog-body",
+      "id": "",
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "display": "block",
+      "grid": "none",
+      "overflowX": "auto",
+      "overflowY": "auto",
+      "color": "rgb(41, 38, 54)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px"
+    },
+    {
+      "tag": "FOOTER",
+      "cls": "dialog-foot",
+      "id": "",
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "display": "flex",
+      "grid": "none",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "color": "rgb(41, 38, 54)",
+      "background": "rgb(253, 251, 255)",
+      "fontSize": "14px"
+    }
+  ]
+}

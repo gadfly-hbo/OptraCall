@@ -1,0 +1,64 @@
+✔ UPDATE-01: a trial copy on a development branch is refused without fetching or installing (184.436002ms)
+✔ UPDATE-03: real npm build children receive trusted bundled CA without inherited preloads or disabled TLS (1094.230009ms)
+✔ UPDATE-01: a clean shallow consumer adopts the exact successful main CI commit, installs and builds, preserving user data (1064.853316ms)
+▶ UPDATE-01: modified, staged or untracked local work is preserved and blocks update before network
+  ✔ modified (93.643728ms)
+  ✔ staged (111.796156ms)
+  ✔ untracked (97.014503ms)
+✔ UPDATE-01: modified, staged or untracked local work is preserved and blocks update before network (303.256769ms)
+✔ UPDATE-01: an unexpected fetch origin or running application is refused without changing the checkout (101.393381ms)
+▶ UPDATE-01: local ahead and divergent histories are never reset or merged
+  ✔ ahead (163.70738ms)
+  ✔ diverged (228.80753ms)
+✔ UPDATE-01: local ahead and divergent histories are never reset or merged (393.383858ms)
+▶ UPDATE-01: only the exact current successful official main push Check can admit a commit
+  ✔ pending (189.045873ms)
+  ✔ failed (230.167829ms)
+  ✔ wrongSha (200.52573ms)
+  ✔ pullRequest (219.154599ms)
+  ✔ wrongBranch (301.36049ms)
+  ✔ wrongWorkflow (181.844421ms)
+  ✔ wrongName (181.317205ms)
+  ✔ otherRepo (190.305092ms)
+  ✔ fork (183.10964ms)
+✔ UPDATE-01: only the exact current successful official main push Check can admit a commit (1878.671538ms)
+▶ UPDATE-01: a newer failed run or same-run newer failed attempt defeats an older success
+  ✔ false (179.112271ms)
+  ✔ true (185.646474ms)
+✔ UPDATE-01: a newer failed run or same-run newer failed attempt defeats an older success (365.310871ms)
+✔ UPDATE-01: unavailable or malformed CI leaves source and user data untouched (184.810922ms)
+▶ UPDATE-01: the stopped/clean conditions are rechecked after CI latency before modifying files
+  ✔ running (191.018014ms)
+  ✔ dirty (195.599816ms)
+✔ UPDATE-01: the stopped/clean conditions are rechecked after CI latency before modifying files (387.264081ms)
+✔ UPDATE-01: a remote advance during CI does not substitute its later unverified commit (962.524443ms)
+✔ UPDATE-01: explicit install ignores lifecycle hooks and does not run checkout hooks (814.226635ms)
+✔ UPDATE-01: installation failure keeps the approved source and user data, without a build or rollback (579.042418ms)
+✔ UPDATE-01: a failed build is preserved and the same approved commit can be repaired and retried (1567.212719ms)
+✔ UPDATE-02: authenticated GitHub CLI admits the verified commit even when anonymous quota is exhausted (972.47752ms)
+✔ UPDATE-02: an installed CLI without a login keeps the public-repository update path (848.259033ms)
+✔ UPDATE-02: a missing CLI keeps the public path without installing software or changing user data (829.22278ms)
+▶ UPDATE-02: no-login anonymous quota exhaustion has an actionable error and never adopts source
+  ✔ 403 (284.161241ms)
+  ✔ 429 (234.867309ms)
+✔ UPDATE-02: no-login anonymous quota exhaustion has an actionable error and never adopts source (519.621168ms)
+▶ UPDATE-02: a configured CLI failure or invalid response never falls back to anonymous or leaks output
+  ✔ exit 1 (222.84547ms)
+  ✔ exit 0 (225.568016ms)
+  ✔ oversized response (299.871965ms)
+✔ UPDATE-02: a configured CLI failure or invalid response never falls back to anonymous or leaks output (759.988297ms)
+▶ UPDATE-02: authenticated results keep the same exact-commit and latest-attempt CI gate
+  ✔ failed (221.201055ms)
+  ✔ wrong SHA (218.277726ms)
+  ✔ newer failed attempt (214.847332ms)
+✔ UPDATE-02: authenticated results keep the same exact-commit and latest-attempt CI gate (655.230898ms)
+✔ UPDATE-02: custom API fixtures never invoke GitHub authentication (895.546871ms)
+✔ UPDATE-02: inherited host, repository, debug and token overrides are not forwarded to the CI CLI (872.824024ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16434.562083

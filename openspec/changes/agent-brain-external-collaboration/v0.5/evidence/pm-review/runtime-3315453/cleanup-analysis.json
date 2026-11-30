@@ -1,0 +1,14 @@
+{
+  "conclusion": "PASS_CLEANUP_ONLY_NOT_STARTUP_OR_TEST_PASS",
+  "oldFailedCaseAtMilliseconds": 10080.107419,
+  "oldAliveAfter16Seconds": true,
+  "ownOldProcessGroupStoppedAfter16Seconds": true,
+  "newNaturalExitSeconds": 10.259876633001113,
+  "newNaturalExitCode": 1,
+  "expectedStartupFAILPreserved": true,
+  "sameFaultPreloadSHA256": "3d0a0bcef5773350ed72fd6473787a08446219a84fcc1238fb426816fe1f0bc5",
+  "sameOriginalHostFixtureSHA256": "13e3197ab810177dbc276d3e27d5b1e0f99d2b407ba90f235874963dd11981a7",
+  "originalProbeAssertionFailurePreserved": "cleanup-probe.py incorrectly required literal startup error text in unfinished old worker output; old FAIL line existed but reason stack was buffered. Raw facts/stdout/stderr unchanged. This classifier uses actual fail line/liveness plus source-bound same no-ready injection and explicit fixed timeout error.",
+  "underlyingHostStartupFailureCause": "Not fixed or diagnosed by cleanup change; injected startup failure deliberately remains a failure",
+  "scope": "Only MC01 provider cleanup registration; not all fixtures or wholefullcheck"
+}

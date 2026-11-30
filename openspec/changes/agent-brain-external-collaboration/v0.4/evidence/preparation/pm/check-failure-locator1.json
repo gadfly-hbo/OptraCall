@@ -1,0 +1,7 @@
+{
+  "message": "locator.click: Error: strict mode violation: locator('[data-act=\"close\"]') resolved to 2 elements:\n    1) <button class=\"close\" data-act=\"close\" aria-label=\"关闭对话框\">×</button> aka getByRole('button', { name: '关闭对话框' })\n    2) <button class=\"btn \" data-act=\"close\">关闭</button> aka getByRole('button', { name: '关闭', exact: true })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-act=\"close\"]')\u001b[22m\n",
+  "stack": "locator.click: Error: strict mode violation: locator('[data-act=\"close\"]') resolved to 2 elements:\n    1) <button class=\"close\" data-act=\"close\" aria-label=\"关闭对话框\">×</button> aka getByRole('button', { name: '关闭对话框' })\n    2) <button class=\"btn \" data-act=\"close\">关闭</button> aka getByRole('button', { name: '关闭', exact: true })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-act=\"close\"]')\u001b[22m\n\n    at /workspace/OptraCall/.local/issue155-v04/check-demo.cjs:5:1129",
+  "results": [],
+  "errors": [],
+  "external": []
+}

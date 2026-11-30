@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": "checkpoint-findings.json",
+      "bytes": 932,
+      "sha256": "85490047bef056123b7a607a94851acc2b6a8a7cd7776c20099ff76829902e29"
+    },
+    {
+      "path": "mobile-boundary-check.mjs",
+      "bytes": 1940,
+      "sha256": "ca54db2ffc52d937ea49d2b32555a1ede9266395f01705c23d90164cc8a1086a"
+    },
+    {
+      "path": "mobile-boundary-facts.json",
+      "bytes": 7529,
+      "sha256": "4dbd4925900cea2d97e0361e97880cdf325e01bca5ae84eb9e371b8e84c3040c"
+    },
+    {
+      "path": "screenshots/product-mobile-boundary-delivery-390-light.png",
+      "bytes": 81457,
+      "sha256": "79462cecc8fecfa8fb6efff4814921f1dea887b862d8225e87cacc8eccd8d6ea"
+    },
+    {
+      "path": "screenshots/demo-mobile-boundary-delivery-390-light.png",
+      "bytes": 72156,
+      "sha256": "fce59f9a18cfbfd6ff31ad0a1e0110814595ef5d0b827ab1f38311eaa4e46254"
+    }
+  ]
+}

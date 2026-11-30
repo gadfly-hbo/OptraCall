@@ -1,0 +1,58 @@
+baseline,item,expected,entry,evidence,difference_or_limit,result
+7cc59ea57d16848667d3f743d37c743dfb5650d1,spec §2 / AB19 Host,Host仅管理环境/权限/保存，不代业务核验,external-resume.ts152；external-agent-port.ts280；真实工具review由合成Provider选择,runhost-facts.json; logs/targeted-tests.log,R1外发边界失败；云端规则由另位复核；非专业质量结论,PARTIAL_PASS
+7cc59ea57d16848667d3f743d37c743dfb5650d1,spec §2 / AB19 Agent,零次或多次按需查询，不强制分析顺序,project-session.ts550-600/692；真实普通Task原工具,runhost-facts.json; logs/adjacent-tests.log,合成Provider选择不证明真实模型自主方法质量,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,spec §2 / AB19 Pi复用,固定官方公开API/无覆写/无第二Runtime,local-asset-mcp.ts公开McpClient/McpServer/InMemoryTransport；原project-tasks公共域,logs/targeted-tests.log; logs/boundary-check.log,原包逐文件比对由PM独立执行，见../pm/package-integrity/result.json；全产品未逐行审查,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,spec §2 / AB19 减少操作,内部MCP自动装配，无端口/claim/UUID前置,scripts/host-entry.mjs→main.runHost→server.createHost→原worker内本地MCP,runhost-facts.json,UI交互、六用途按钮与企业名称选择由UI复核者,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB01 / §3.1,无GitHub/WB/远端MCP仍可内部工作，原Task报告草稿保全,正常runHost零外部连接，原Store/Skill和write_report,runhost-facts.json,只独立实际跑analysis用途；六用途UI/草稿导航未跑,PARTIAL_PASS
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB02 / §4.1,正常生产启动，合格原Task无需外派实际查原资产正文并用于受控任务,runhost-probe.ts自有计划，原企业修订→MCP2次→原write_report保存,runhost-facts.json; probe-host/projects/*/060_reports/independent-internal.md,仅本机合成Store/loopback Provider；无真实模型,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB03 SAP指标,准确已发布指标正文/version/hash，不缺版fallback,真实runHost metric-factory publish/enable→read_semantic_context,logs/targeted-tests.log (#155 E02 Host),重跑固定候选测试，另有自有企业探针互证,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB03 SAP方法,原方法库已发布准确正文及缺版反例,真实Host原sap方法创建/发布→MCP读取,logs/targeted-tests.log; logs/adjacent-tests.log,,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB03 企业修订,原enabled企业准确修订正文及撤回/缺版/空/失败区别,正常Host EnterpriseMaterialsStore→SemanticContextService→MCP→SDK,runhost-provider-requests.json; logs/adjacent-tests.log,,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB03 Studio正式正文,原Store候选发布后正式正文/来源分页及version/hash,真实runHost Studio construction/read-source/save/prepare-human-publish→普通analysis读取,logs/targeted-tests.log (#155 E02 studio body),合成业务/实际Store；不证明业务正确,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB03 Skill固定包/参考,固定包身份、同包参考、防逃逸、脚本读不执行,read_task_skill与原Pi loadSkills；同包reference和../拒绝,runhost-facts.json; logs/targeted-tests.log,,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB03 Pi Skill执行,MCP读取不使原Pi Skill计算/保存能力退化,data-analysis-skill真实SDK读Skill、自测、计算及保存；strategy-skills原消费者,logs/adjacent-tests.log,合成Provider；平台专有managed读取另列,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB03 / AB04 graph真实Host,原SemanticGraphService/真实快照及来源正文,两个local-asset-mcp-graph-host测试因缺显式隔离S3/Python而skip,logs/targeted-tests.log,环境缺失而非产品PASS；未安装/读取真实图或业务资料,NOT_RUN
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB04 semantic owner/profile/current run,当前真实owner/run/profile，取消后无迟到；不新增写权,project-runtime.ts186-209/275前后assertCurrent；worker原manager/session/signal；MCP action白名单,logs/targeted-tests.log; logs/adjacent-tests.log,source-reader、sealed/无端口、取消/close/late合成实跑；完整真实图跨owner/withdraw未跑,PARTIAL_PASS
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB04 managed ordinary,仅原许可graph子集，不加载全MCP,project-session.ts560-568 managedGraphSession/action graph；原测试skip,logs/targeted-tests.log,Linux无macOS受管保护；未放宽保护取绿,NOT_RUN_PLATFORM
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB05 / §4.2,MCP故障typed可定位/恢复，不静默直连、不强制建设,构桥失败零HostIO；同bridge失败typed重试；无能力零IO,logs/targeted-tests.log,真实设置UI错误恢复由UI复核,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB06 / §5 固化授权,goal/scope/forbidden/criteria/企业/可信连接账户仓库/期限额度/auto真实保存,ExternalDispatch v2 normalize与原企业关联、原可信binding；默认就绪false阻断,logs/adjacent-tests.log,真实authorize UI/取消零出站由UI；runHost receiver配置缺口由云复核,PARTIAL_PASS
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB07 / §5 初发披露,零摘录有效、所选准确UTF8 hash、未选正文不初发,v2固定Issue模板精确校验；zero-disclosure首Issue不含原企业正文,logs/adjacent-tests.log; supplement-source-facts.json,不含后续补充评论，见R1,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB07 / §5 补充披露,新增原资料正文须补确认，不因可内读自动可外发,review.reason任意原文→render r2→Publisher动态模板放行→合成transport,supplement-source-facts.json; supplement-source-probe.ts,R1：真实原Store曾经MCP进入SDK的准确正文，disclosures=[]仍评论出站,FAIL
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB11 / §6.3,评论/固定SHA文件原connector实际取字节、校验/原子保全,本子复核从已保全Store种子开始，端到端connector由云复核,logs/targeted-tests.log; runhost-facts.json,本报告不把seeded保全当connector下载证明,PARTIAL_NOT_RUN
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB11 / AB12 固定文件回读,回读准确已验字节；变动/hash不符不得继续假称preserved准确正文,runHost注册external_delivery_read读被修改的隔离保全文件，配旧hash/bytes返回新字节,runhost-facts.json; logs/runhost-probe.log,R2：已保存后模拟本地字节变化，实际34→46 bytes，无新下载或真实外部副作用,FAIL
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB12 / §7 正文分块,原Agent工具首块/续块/文件真实进入模型，绝不猜Host路径,原native external_delivery_read 8000+2012字正文/文件→review→write_report,runhost-facts.json; runhost-provider-requests.json,正向小metadata数据；R3为合法大metadata失败,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB12 / §7 合法大metadata,有界但可继续，不能永久只返manifest,合法34196-byte v2评论/48条facts，三种delivery-read均fallback truncated无正文/续读,delivery-metadata-budget-facts.json; delivery-metadata-budget-probe.ts,R3：parser/Store均接受，保全状态preserved；没有实际connector阶段,FAIL
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB12 私有路径/代码执行,只给逻辑名与正文，外部代码不自动执行,port去relativePath/dataRoot；provider只选读取和原报告保存,logs/targeted-tests.log; runhost-provider-requests.json,普通原write_report会给项目报告路径，属于原工具合法回执；与Host私有交付路径不同,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB14 接受/原工具保存,真实读正文后由原Agent判断，并用原Task工具保存成果,独立runHost原SDK4工具读/accept后调用write_report，真实060_reports新报告,runhost-facts.json; probe-host/projects/*/060_reports/independent-external-reviewed.md,不以review台账等同Task报告；本探针两者均核,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB14 补充/不接受/云端终止,同work/Issue新revision；原专业判断不改Case/目标/资产,候选E08真实工具supplement/rejected与Case/goal/asset快照；本地review控制出站线索交云复核,logs/targeted-tests.log; supplement-source-facts.json,补充reason R1；云端结束work完整确认由另位复核,PARTIAL_FAIL
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB15 auto=false / busy / pause,新拉取后依授权单次核验；false零模型；手动不绕busy/暂停,候选E08真实pull+原SDK；独立同owner手动单次,logs/targeted-tests.log; runhost-facts.json,resume-resume清pause属于显式恢复入口，未单独定为绕暂停缺陷,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB15 stop/restart/UNKNOWN,停止持久暂停；accepted/settled/native UNKNOWN不重放不换requestId,真实runHost stop后重启零模型；共享receipt重启反例,logs/targeted-tests.log,本子复核重跑作者长期测试并源码核,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB15 configuration changed,配置变化失效不换owner/Provider或fallback,独立正常runHost原配置线路改变后重启6s：0模型/0resume receipt，原native保留,gates2/facts.json,,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB15 goal/native changed,任务目标/原native变化需按现合同核当前续接资格,阶段goal OLD→NEW后重启模型1次；官方fork变native后重启模型1次/settled,gates2/facts.json; continuation-gates2-probe.ts,O1观察事实；阶段目标是否本条target、合法fork是否允许沿当前同Task native，需PM解释，不在本子复核额外发明不准fork要求,NOT_PROVED
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB15 外部输入非用户原话,providedContext准确external且userQuoteEligible=false,独立runHost原native.started记录原requestId/receipt；真实cloud坐标候选测试,runhost-facts.json; logs/targeted-tests.log,,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB17 legacy native/store/UNKNOWN,旧资料兼容只读，不迁移旧work重派或覆写历史,resume legacy ledger/dedup；语义旧SAP/企业修订继续可读,logs/targeted-tests.log; logs/adjacent-tests.log,未跑原v0.3二进制回退，也未导入用户旧业务历史；完整回退NOT_RUN,PARTIAL_PASS
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB19 官方来源原包,声明锁定Pi1.4.0/MCP1.32.2且实际未改,本子复核检查声明/公开调用/无覆写；PM报告逐字节官方包比对,logs/targeted-tests.log; ../pm/package-integrity/result.json,PM负责归档比对，本子复核未重复网络下载；不从包完整性证明所有运行路径,PASS_SHARED_EVIDENCE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB20 两条完整工程链,实际Host/Pi/标准本地MCP/原Store与云receiver/pull闭环,内部原链正向已实跑；外部seed→原native读/判断/Task报告已跑，源下载云端由另一复核,runhost-facts.json; logs/targeted-tests.log,R1-R3；不是本报告全部AB20通过；真实图Host缺环境,PARTIAL_FAIL
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB08,对应固定spec验收,本子复核源码接缝检查，主要运行由云端/权限复核者负责,本报告交叉线索; receiver子报告,不能据本子报告PASS,OUT_OF_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB09,对应固定spec验收,本子复核源码接缝检查，主要运行由云端/权限复核者负责,本报告交叉线索; receiver子报告,不能据本子报告PASS,OUT_OF_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB10,对应固定spec验收,本子复核源码接缝检查，主要运行由云端/权限复核者负责,本报告交叉线索; receiver子报告,不能据本子报告PASS,OUT_OF_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB13,对应固定spec验收,本子复核源码接缝检查，主要运行由云端/权限复核者负责,本报告交叉线索; receiver子报告,不能据本子报告PASS,OUT_OF_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB16,对应固定spec验收,本子复核源码接缝检查，主要运行由云端/权限复核者负责,本报告交叉线索; receiver子报告,不能据本子报告PASS,OUT_OF_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB18,Demo/产品三宽亮暗及焦点,UI/PM验收职责,UI子报告/PM总记录,本子复核已全文读Demo源码/指南；未用浏览器亲自查看，不声称视觉阅读或一致,OUT_OF_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB21,全矩阵/用户截图确认/完整Check/PR/CI,UI/PM验收职责,UI子报告/PM总记录,本子复核已全文读Demo源码/指南；未用浏览器亲自查看，不声称视觉阅读或一致,OUT_OF_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E01,正常启动本地MCP贯通原Task,普通runHost/SDK/MCP/Store/报告,runhost-facts.json,真实图环境缺失,PASS_IN_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E02,原资产/Skill身份权限及原执行,实际原Store/Studio/Skill，语义历史/撤回/取消及原Skill计算,logs/targeted-tests.log; logs/adjacent-tests.log,图Host/managed平台未跑,PARTIAL_PASS
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E03,准确授权/内读与外发分开,v2授权定向通过；补充reason实际原文外发反例,supplement-source-facts.json,R1,FAIL
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E04,原connector发布/云协议,接口静态核，核心云端由另位复核,receiver子报告,不继承其尚未交付结论,OUT_OF_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E05,手动pull/零默认轮询,重跑E08 pull→原SDK，默认状态静态接线,logs/targeted-tests.log,完整pull权限负例由云复核,PARTIAL_PASS
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E06,字节保全与真实正文分块,正向正文/文件进原SDK；R2/R3,runhost-facts.json; delivery-metadata-budget-facts.json,R2/R3,FAIL
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E07,幂等与终局撤权,主要云端范围；原终局review出站线索交接,receiver子报告,不以台账单测替代云端,OUT_OF_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E08,原owner/native核验/保存和续接,独立原SDK读/accept/write_report；busy/stop/auto/配置等实跑,runhost-facts.json; logs/targeted-tests.log; gates2/facts.json,R1/R2/R3；目标/native变化NOT_PROVED,PARTIAL_FAIL
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E09,Demo及UI/移除覆写,无覆写已跑；视觉独立另员,logs/targeted-tests.log; UI子报告,本人无视觉验收结论,PARTIAL_NOT_RUN
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E10,因果反例/适用检查/官方边界,139长期测试(136pass/3skip)+自有新反例+边界检查,logs/targeted-tests.log; logs/adjacent-tests.log; logs/boundary-check.log,自有FAIL均保留；全量Check由PM执行，不沿用作者,PARTIAL_FAIL
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E11,固定候选非作者矩阵/截图门禁/CI,本固定SHA只读子复核矩阵及manifest,matrix.csv; manifest.json,用户截图确认/PR/CI/合并未执行,PARTIAL_NOT_RUN
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E12,云端接单器最小切片/真实CAS/安装保护,由独立云端复核者/PM；真实仓库未授权,receiver子报告,本子复核零真实外部账号/仓库写入,OUT_OF_SCOPE
+7cc59ea57d16848667d3f743d37c743dfb5650d1,D01,冻结基准和确认/生产映射,三hash已核同固定确认件；源码Demo已完整读,manifest.json,UI浏览器由UI复核,PARTIAL_PASS
+7cc59ea57d16848667d3f743d37c743dfb5650d1,D02,两完整正常失败恢复链,内部链正向通过；外部原核验段通过但R1-R3,runhost-facts.json; matrix.csv,不可报整个闭环PASS,FAIL
+7cc59ea57d16848667d3f743d37c743dfb5650d1,D03,四原则专项,本报告四原则局部结论,report.md,外发权限与正文可靠性未过,PARTIAL_FAIL
+7cc59ea57d16848667d3f743d37c743dfb5650d1,D04,全部AB/未验/截图/CI/采用分列,本报告已分列并交PM整合,matrix.csv; report.md,完整总矩阵非本子报告独立完成,PARTIAL_NOT_RUN

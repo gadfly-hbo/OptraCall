@@ -1,0 +1,95 @@
+{
+  "source": "PM ef actual retained synthetic test receipt",
+  "originalPath": "/workspace/OptraCall-issue155-check-32aefd/.local/conclusion-recommendation-review/handoff/run-fU7tCK/receipt.json",
+  "receiptSHA256": "f1eb905a803f1c50539406e901d556c99aeb1b58f752933a1451cff85f7d3c07",
+  "name": "CNR-A4: admitted old manual review naturally completes through the original lifecycle before new review admission",
+  "modelRequestCount": 3,
+  "oldTerminalState": "completed",
+  "httpTail": [
+    {
+      "method": "POST",
+      "route": "/api/projects/6db3afd1-f0b1-4ea8-8771-5aab77b00bfd/tasks/13975cea-9f58-443b-bbb7-63b9d14f6414/verifications",
+      "status": 409,
+      "state": null,
+      "code": "review_entry_replaced"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/6db3afd1-f0b1-4ea8-8771-5aab77b00bfd/tasks/13975cea-9f58-443b-bbb7-63b9d14f6414/conclusion-reviews/preview",
+      "status": 409,
+      "state": null,
+      "code": "review_transition_pending"
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/6db3afd1-f0b1-4ea8-8771-5aab77b00bfd/tasks/13975cea-9f58-443b-bbb7-63b9d14f6414/conclusion-reviews",
+      "status": 409,
+      "state": null,
+      "code": "review_transition_pending"
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/6db3afd1-f0b1-4ea8-8771-5aab77b00bfd/tasks/13975cea-9f58-443b-bbb7-63b9d14f6414/conclusion-reviews/transition",
+      "status": 200,
+      "state": "waiting",
+      "code": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/6db3afd1-f0b1-4ea8-8771-5aab77b00bfd/tasks/13975cea-9f58-443b-bbb7-63b9d14f6414/conclusion-reviews",
+      "status": 200,
+      "state": null,
+      "code": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/6db3afd1-f0b1-4ea8-8771-5aab77b00bfd/tasks/13975cea-9f58-443b-bbb7-63b9d14f6414/verifications/91e7c646-5610-4389-b35f-282f06ee3c67",
+      "status": 200,
+      "state": null,
+      "code": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/6db3afd1-f0b1-4ea8-8771-5aab77b00bfd/tasks/13975cea-9f58-443b-bbb7-63b9d14f6414/verifications/91e7c646-5610-4389-b35f-282f06ee3c67",
+      "status": 200,
+      "state": null,
+      "code": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/6db3afd1-f0b1-4ea8-8771-5aab77b00bfd/tasks/13975cea-9f58-443b-bbb7-63b9d14f6414/verifications/91e7c646-5610-4389-b35f-282f06ee3c67",
+      "status": 200,
+      "state": null,
+      "code": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/6db3afd1-f0b1-4ea8-8771-5aab77b00bfd/tasks/13975cea-9f58-443b-bbb7-63b9d14f6414/verifications/91e7c646-5610-4389-b35f-282f06ee3c67",
+      "status": 200,
+      "state": null,
+      "code": null
+    },
+    {
+      "method": "GET",
+      "route": "/api/projects/6db3afd1-f0b1-4ea8-8771-5aab77b00bfd/tasks/13975cea-9f58-443b-bbb7-63b9d14f6414/conclusion-reviews/transition",
+      "status": 200,
+      "state": "ready",
+      "code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/6db3afd1-f0b1-4ea8-8771-5aab77b00bfd/tasks/13975cea-9f58-443b-bbb7-63b9d14f6414/conclusion-reviews/preview",
+      "status": 200,
+      "state": null,
+      "code": null
+    },
+    {
+      "method": "POST",
+      "route": "/api/projects/6db3afd1-f0b1-4ea8-8771-5aab77b00bfd/tasks/13975cea-9f58-443b-bbb7-63b9d14f6414/conclusion-reviews",
+      "status": 409,
+      "state": null,
+      "code": "session_busy"
+    }
+  ],
+  "scope": "Actual historic HTTPready/preview200/start409 correlate with proven public close window; original full Provider/native content not exported; no direct old domain occupancy was logged at the failing instant"
+}

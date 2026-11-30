@@ -115,7 +115,9 @@ test('PG02: a later known-error change fails only the existing affected Task sta
   const bad = result.confirmation.tasks.find((receipt: any) => receipt.taskKey === 'bad'), good = result.confirmation.tasks.find((receipt: any) => receipt.taskKey === 'good');
   assert.equal(bad.createStatus, 'created'); assert.equal(bad.startStatus, 'failed'); assert.equal(bad.startCode, 'project_plan_method_unavailable'); assert.equal(good.startStatus, 'accepted');
   await completed(f, good.taskId, good.startRequestId);
-  assert.equal(refused.items[0].state, 'disabled'); assert.equal(refused.items[0].body, null); assert.ok(refused.items[0].gaps.includes('known-error-not-current-evidence'));
+  // Issue #155 E01/E02: a confirmed known error reads as `excluded` (not current evidence) with the published-SAP-method governance record;
+  // the precise read stays refused exactly as before: body null, gap reason kept, exact old version/hash exposed for audit.
+  assert.equal(refused.items[0].state, 'excluded'); assert.equal(refused.items[0].body, null); assert.ok(refused.items[0].gaps.includes('known-error-not-current-evidence')); assert.equal(refused.items[0].governance?.authority, 'published-SAP-method');
   assert.equal(refused.items[0].target.version, 1); assert.equal(refused.items[0].target.publishedHash, f.old.version.contentSha256);
   const original = await f.request(`/api/projects/${f.project.id}/tasks/${bad.taskId}`); assert.equal(original.task.lastRun, undefined); assert.equal(original.task.sessionFile, undefined);
   assert.equal(result.confirmation.plan.tasks[0].capabilities[0].version, '1'); assert.equal((await f.request(`/api/projects/${f.project.id}`)).project.tasks.length, 2); assert.deepEqual(f.provider.errors, []);

@@ -1,0 +1,12 @@
+{
+  "recordedAt": "2026-11-30T08:45:02.155913+00:00",
+  "candidate": "1098159e61035c0c80eb6e7c3b313932792c5b58",
+  "frozen": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+  "inputSha256": {
+    "spec.md": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c",
+    "tasks.md": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703",
+    "ui-demo.html": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+    "demo-guide.md": "0c66e3361289f38d1b59e27c0bd597e821d1eb213e6a4254c3d70b1c2700585f"
+  },
+  "graphTool": "No codebase graph tool available; rg fallback"
+}

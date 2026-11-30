@@ -1,0 +1,14 @@
+import {fixture,ROOT,REPO,T,iso,sha256} from './fixture.ts';
+import {ExternalWorkStore} from './worktree/src/host/external-work-store.ts';
+import {ExternalDispatch} from './worktree/src/host/external-dispatch.ts';
+import {assessCloudReceiverReadiness} from './worktree/src/host/cloud-work-receiver/readiness.ts';
+import {writeFileSync} from 'node:fs';import path from 'node:path';
+const f=await fixture('rejected-new-grant-window');f.addIssue(7);f.add(7,'claim');await f.run(7);let clock=T-2*86400000;const store=new ExternalWorkStore({dataRoot:path.join(f.dir,'local'),now:()=>clock});await store.init();
+const input:any={protocol:'optracall-work/v2',goal:'SYNTHETIC goal',scope:'SYNTHETIC scope',forbidden:'No real actions',deliveryCriteria:'Synthetic check',summary:'Synthetic rejected work',allowedExecutors:['100'],allowedGitHubAccounts:['100'],repository:{stableId:REPO,visibility:'private'},assetRefs:[],inputs:[],enterpriseId:'ent-1',connection:{stableId:'conn-1',accountId:'100'},disclosures:[],validUntil:iso(T+86400000),autoResumeAllowed:false};
+const dispatch=new ExternalDispatch({store,profiles:()=>({externalDispatchAllowed:true}),qualifyAssets:()=>new Set(),trustedGithubBinding:async()=>({connectionId:'conn-1',accountId:'100',repositories:[REPO]}),enterpriseDirectory:{get:()=>({id:'ent-1',name:'Synthetic'}),enterpriseIdForProject:()=> 'ent-1',associateProject:()=>{}},cloudReceiverReady:async()=>assessCloudReceiverReadiness(f.config,f.adapter()),now:()=>clock});
+const obs:any[]=[];
+try{
+ for(const decision of ['accepted','rejected'] as const){const owner={projectId:'project-'+decision,taskId:'task-'+decision};const created=await dispatch.authorize(owner.projectId,owner.taskId,input);const d=await store.recordDelivery({workId:created.work.workId,revision:1,claimId:'cloud-claim',idempotencyKey:'delivery-'+decision,manifestHash:sha256('manifest-'+decision),preservation:'preserved',storage:[],body:{commentId:1,text:'Synthetic result',sha256:sha256('Synthetic result')},cloud:{stateCommit:f.ref(),seq:1,acceptedAt:iso(clock),commentCreatedAt:iso(clock),inputCommentId:1},createdAt:iso(clock)});await store.recordReview({workId:created.work.workId,deliveryId:d.delivery.deliveryId,decision,reason:'Synthetic local review',deliveryHash:d.delivery.manifestHash});}
+ clock=T;
+ for(const decision of ['accepted','rejected'] as const){let result:any;try{const r=await dispatch.authorize('project-'+decision,'task-'+decision,input);result={created:true,workId:r.work.workId}}catch(e){result={created:false,code:e.code,status:e.status}};obs.push({decision,result,now:iso(clock),priorWorkCreatedAt:iso(T-2*86400000),quotaWindowHours:24,unknownPublicationCount:0});}
+}catch(e){obs.push({probeError:e.message,stack:e.stack})}finally{await f.close();writeFileSync(path.join(ROOT,'rejected-new-grant-observations.json'),JSON.stringify(obs,null,2)+'\n');console.log(JSON.stringify(obs))}

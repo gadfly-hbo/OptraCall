@@ -1,0 +1,100 @@
+✖ normal ledger readers tolerate the original atomic rename while retaining complete snapshots (5335.446963ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6199.001186
+
+✖ failing tests:
+
+test at tests/external-work-store.test.ts:34:1
+✖ normal ledger readers tolerate the original atomic rename while retaining complete snapshots (5335.446963ms)
+  AssertionError [ERR_ASSERTION]: an unlinked old inode from the original atomic writer is not ledger corruption
+  + actual - expected
+  
+  + [
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt',
+  +   'external_store_corrupt'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-work-store.test.ts:50:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt', 'external_store_corrupt',
+      'external_store_corrupt'
+    ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

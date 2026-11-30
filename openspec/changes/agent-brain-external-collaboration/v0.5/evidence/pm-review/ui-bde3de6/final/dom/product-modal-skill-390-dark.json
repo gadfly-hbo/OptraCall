@@ -1,0 +1,119 @@
+{
+  "at": "2026-11-30T11:50:33.257Z",
+  "url": "http://127.0.0.1:52565/?project=bfc79508-23e3-4581-8c59-3f1fe07cf20e&task=2e03fce4-5991-4100-b7d4-f4416bb62d4b",
+  "name": "product-modal-skill-390-dark",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "timeZone": "Asia/Shanghai",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "theme": "dark",
+  "documentWidth": 390,
+  "bodyWidth": 390,
+  "focus": {
+    "tag": "DIV",
+    "id": "",
+    "text": "data-analysis · 2.0.0-candidate.1 · 固定原包 · SKILL.md---\nname: data-analysis\ndescription: 运营数据分析——对业务数"
+  },
+  "elements": [
+    {
+      "tag": "DIV",
+      "class": "task-external-shell",
+      "x": 0,
+      "y": 54,
+      "w": 390,
+      "h": 790,
+      "color": "rgb(239, 239, 245)",
+      "background": "rgb(23, 22, 30)",
+      "fontSize": "14px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "visible"
+    },
+    {
+      "tag": "DIV",
+      "class": "page-head task-view-head",
+      "x": 16,
+      "y": 80,
+      "w": 358,
+      "h": 104.828125,
+      "color": "rgb(239, 239, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "visible"
+    },
+    {
+      "tag": "DIV",
+      "class": "task-entry-context",
+      "x": 16,
+      "y": 202.828125,
+      "w": 358,
+      "h": 96.640625,
+      "color": "rgb(183, 181, 198)",
+      "background": "rgb(32, 31, 42)",
+      "fontSize": "12px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "visible"
+    },
+    {
+      "tag": "NAV",
+      "class": "tabs task-view-tabs",
+      "x": 16,
+      "y": 311.46875,
+      "w": 358,
+      "h": 41.59375,
+      "color": "rgb(239, 239, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "auto"
+    },
+    {
+      "tag": "DIV",
+      "class": "external-work-scroll",
+      "x": 0,
+      "y": 367.0625,
+      "w": 390,
+      "h": 476.9375,
+      "color": "rgb(239, 239, 245)",
+      "background": "rgb(23, 22, 30)",
+      "fontSize": "14px",
+      "display": "block",
+      "grid": "none",
+      "overflow": "auto"
+    },
+    {
+      "tag": "DIV",
+      "class": "external-work-grid",
+      "x": 16,
+      "y": 255.875,
+      "w": 358,
+      "h": 901.203125,
+      "color": "rgb(239, 239, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "display": "grid",
+      "grid": "358px",
+      "overflow": "visible"
+    },
+    {
+      "tag": "PRE",
+      "class": "ed-file-body",
+      "x": 40,
+      "y": -3551.4375,
+      "w": 310,
+      "h": 4021.0625,
+      "color": "rgb(239, 239, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "display": "block",
+      "grid": "none",
+      "overflow": "visible"
+    }
+  ]
+}

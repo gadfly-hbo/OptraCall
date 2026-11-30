@@ -1,0 +1,37 @@
+✔ R-U1 facade: a workbuddy mode is refused unless the joint verification says ready, and zero records persist (15.188375ms)
+✔ R-U1 facade: a joint-verified workbuddy mode persists on the work and names the optional executor (26.871916ms)
+✔ R-U1 facade: qualifiedRefs exposes the real qualification seam for candidate reads (9.835334ms)
+✖ R-U1 host: authorize kicks the original Task Agent turn and its real publish advances the ledger past 准备发布 (778.163542ms)
+✔ R-U1 host: workbuddy mode is refused until the real joint verification marks ready; github mode persists (187.007625ms)
+✔ R-U1 host: asset candidates come from the real qualification seam and are honestly empty without a qualified directory (154.167333ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1932.571125
+
+✖ failing tests:
+
+test at tests/external-authorize-progression.test.ts:174:1
+✖ R-U1 host: authorize kicks the original Task Agent turn and its real publish advances the ledger past 准备发布 (778.163542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'submitted'
+  - 'succeeded'
+       ^
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-authorize-progression.test.ts:206:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'submitted',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

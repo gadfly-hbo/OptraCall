@@ -1,0 +1,15 @@
+{
+  "frozenAt": "2026-11-30T05:35:39.468049+00:00",
+  "candidate": "3459f7650e98cc1336132b857416e6746d050055",
+  "artifacts": {
+    "report.md": "eaad639127325c1e2f69f25cff3fa5fe5897ea782dbe43795f9c0157a4a057a8",
+    "matrix.md": "ffac210dd583804f73f5f4d2edf884e54c608ef797f1bd7c9962886b56e1da08",
+    "matrix.json": "58c2b588db72e275948c8bc54cc0b4cfe176c1be92c868a9115f6cdb91471683",
+    "findings.json": "3710218e3ba20b0456f1d3c6e789a26b92457e25bf71ab7ac763298e604d56e1",
+    "screenshots-manifest.json": "d8dd0630c3217e6e06d792fc3770324388a5973eb9a71ebc414d1ae9fabc3de8",
+    "theme-audit.json": "5f1f1d19726d3839b31d798747196a6a63ac0908913d819cfda8b5d06eb71763",
+    "viewed-originals.json": "1a977f59895a90073b56293dd8f6564c56e39fa0021dff669d9b76f86964319b",
+    "manifest.json": "c88f78b3ac6480fa39c3361005543806decbd8000d611af696e9391252944219"
+  },
+  "noFurtherWritesToFrozenEvidence": true
+}

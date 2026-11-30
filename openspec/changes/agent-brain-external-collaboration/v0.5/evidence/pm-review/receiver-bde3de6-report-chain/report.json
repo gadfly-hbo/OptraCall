@@ -1,0 +1,122 @@
+{
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "reviewer": "/root/v05_3459_receiver_review, independent non-author; source/tests/spec read-only, isolated synthetic fixture only, no delegation",
+  "result": "PASS_SCOPED_SINGLE_TRACE",
+  "scope": "Supplementary AB20 same external delivery → original Task/Pi read/review → original write_report and persisted report, plus source-applicability companion. Not complete product/actual platform adoption.",
+  "findingsInScope": [],
+  "baseline": {
+    "confirmation": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "spec": "§6.1/6.2/8 and AB08/09/10/20",
+    "tasks": "E04/E05/E06/E08/E12",
+    "frozenHashes": "../followup-final-delta-81a942/source-equivalence.json"
+  },
+  "actualEntry": "Original runHost CLI with default0600 private registry; original Task/service connection/authorization and original Pi tool execution; officialMCP schema/ACK transport; original receiver entry and GitHubRestAdapter through synthetic local HTTP into actual bareGit/CAS; original manualpull/preservation; explicit same native review/report turn.",
+  "sameTrace": {
+    "projectId": "c9779e1f-fb1f-4581-b4ab-7941b64e5fa5",
+    "taskId": "14f74575-61ae-4450-abda-4917215e0212",
+    "workId": "c87c7979-2c6f-4cf8-bb95-bee1b75d24ce",
+    "issueNumber": 101,
+    "deliveryId": "delivery-round1",
+    "manifestHash": "31cf4c3218b503d73c43bb88bc98de889de70ba7b84f2c24af5ed83ac1853280",
+    "cloudDelivery": {
+      "stateCommit": "414793c9840c4563ad4cbf754b825d81e854851b",
+      "seq": 4,
+      "acceptedAt": "2026-11-30T11:55:46.412Z",
+      "commentCreatedAt": "2026-11-30T11:55:43.609Z",
+      "inputCommentId": 1009
+    },
+    "bodySha256": "54a7fabacf80caa3231dab3ac56230df41af6025e80effddfe6e842cbc420bf1",
+    "fileSha256": "14cad5cb41a90de207a51850838d1d60709db346c08fcfa30f78b8949bea225b",
+    "originalSessionId": "01a22c4f-7aef-75c0-9d19-36c17c6b823f",
+    "sameOriginalNative": true,
+    "report": {
+      "filename": "external-reviewed-from-delivery.md",
+      "relativePath": "060_reports/external-reviewed-from-delivery.md",
+      "sha256": "d14761c33f8c14bd97413835156e3903a471413d1a0697d91b201bb847be488b",
+      "bytes": 56173,
+      "writeToolEntryId": "a41099a2",
+      "writeToolCallId": "call_9_0",
+      "writeDetails": {
+        "schemaVersion": 1,
+        "type": "optracall.project-report-write",
+        "projectId": "c9779e1f-fb1f-4581-b4ab-7941b64e5fa5",
+        "taskId": "14f74575-61ae-4450-abda-4917215e0212",
+        "filename": "external-reviewed-from-delivery.md",
+        "relativePath": "060_reports/external-reviewed-from-delivery.md",
+        "sha256": "d14761c33f8c14bd97413835156e3903a471413d1a0697d91b201bb847be488b",
+        "bytes": 56173,
+        "requestId": "12bc9081-8e08-472d-8cc7-3bf3de36ef6c",
+        "sessionId": "01a22c4f-7aef-75c0-9d19-36c17c6b823f",
+        "toolCallId": "call_9_0"
+      },
+      "httpPersistentReadStatus": 200,
+      "persistedBytesMatch": true,
+      "bodyUniqueTokenPresent": true,
+      "tailUniqueTokenPresent": true,
+      "fileUniqueTokenPresent": true
+    },
+    "actualDeliveryToolEntries": [
+      {
+        "entryId": "606db5d1",
+        "toolCallId": "call_4_0"
+      },
+      {
+        "entryId": "31d9fb4b",
+        "toolCallId": "call_5_0"
+      },
+      {
+        "entryId": "72212544",
+        "toolCallId": "call_6_0"
+      },
+      {
+        "entryId": "3378187b",
+        "toolCallId": "call_7_0"
+      }
+    ],
+    "nativeSha256After": "0920d33899dc416c5fad62be9bdb62590a9da956be57fca7506125c7f5a9a5d3"
+  },
+  "verification": {
+    "body": "Three actual external_delivery_read chunks at0/8000/16000; exact sha256 of reconstructed actual tool outputs equals preserved body.",
+    "file": "One actual external_delivery_read fixed file read,33B, hash preserved; report includes actual tool text.",
+    "report": "Synthetic Provider composes content from actual prior tool outputs only; original Pi invokes write_report once; tool details bind sameproject/task/request/session; persisted original report bytes/hash exact, original HTTP bytes read200 and project filetree includes report. HTTP only verifies persistence after actual tool, not substitute.",
+    "cloudControl": "Actual original external_delivery_review accepted publishes one originalMCP control; localpending true while actualcloud delivered; receiver processed then explicitmanualpull confirms accepted. Review private reason absent from outbound request.",
+    "manualPullModelCalls": 0,
+    "noImplicitPlatformReadsAfterReport": 0,
+    "businessAuthorities": {
+      "before": {},
+      "after": {},
+      "changed": false,
+      "scope": "Unassociated synthetic Task; no Case/goal/formalasset created or modified in this fixture"
+    },
+    "directStoreGrantDeliveryInboxSeeding": false
+  },
+  "fourPrinciples": {
+    "HostEnvironment": "Host manages credentials, grant, provenance, hash, owner/current-task and persistence; uses original cloud proof gates.",
+    "AgentAutonomy": "Actual original Pi invokes read/review/write_report under synthetic Provider decisions; Host does not generate professional content or adopt external report. This proves tool integration, not professional quality.",
+    "ReusePi": "Original Task session and Pi1.4.0/MCP1.32.2/current tools and report binding reused, no package or source changes/second Agent runtime.",
+    "ReduceHumanWork": "One explicit authorize and manualpull plus original Task turn; no polling or hidden modelturn. One-time maintainer installation remains prerequisite."
+  },
+  "evidenceLimits": [
+    "All GitHub signatures, App/token/ruleset/protection/run/job/log metadata are explicit local synthetic responses. Actual Git objects/nonforce CAS, HTTP server, originalSDK tools, original Host and report filesystem are real local operations.",
+    "No directStore grant/delivery/inbox seed. Bootstrap installation uses separate fully synthetic Issue7 processed by originalreceiver, no usernormalpublishgate bypass.",
+    "Unassociated synthetic Task has no Case/goal/formalasset authority files before/after; unchanged empty snapshots prove no writes in this scenario, not complete existingCase/goal compatibility.",
+    "No actual model/professional/business correctness, GitHub installation/actions/entitlement/signing, realaccounts, devices, UIbrowser, fullCheck/headCI/mainCI/PR/merge/userGate verified by this reviewer in this supplement.",
+    "This newBDE single-trace evidence supplements old81 receiver→read/review and9404 seededreport slices; neither old report is rewritten or retroactively expanded."
+  ],
+  "rawEvidence": [
+    "typedfacts.json",
+    "raw/native-tool-facts.json",
+    "raw/http-flow-facts.json",
+    "synthetic-external-body.txt",
+    "synthetic-fixed-file.txt",
+    "synthetic-original-report.md"
+  ],
+  "privateOnly": [
+    "tmp/ actualnative/privateconfig/RSAkeys/ledger",
+    "raw/provider-report-steps.json",
+    "raw/provider-report-requests.json",
+    "raw/normal-host-report.stderr",
+    "normal-host-personal-observations.json"
+  ],
+  "generatedAt": "2026-11-30T12:07:45.342611+00:00"
+}

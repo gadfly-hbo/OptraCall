@@ -1,0 +1,217 @@
+✔ #155 E02/AB02/AB03: an ordinary Host task reads the real published SAP metric, SAP method, enterprise material and the fixed Skill package through the local asset MCP (1901.653542ms)
+✔ #155 E02/AB03: an ordinary analysis task reads the real published formal Studio body through the local asset MCP (2738.391834ms)
+✔ #155 E02/AB03: the real SAP method-extraction source-reader session reads the bound session record through the local asset MCP (2145.774875ms)
+✔ #155 E01: an ordinary unmanaged task routes read_semantic_context find/read/trace through the local MCP and returns exact Host body/version/hash (616.514083ms)
+✔ #155 E01: graph action routes through the local MCP only when the original graphReader capability is present (557.788417ms)
+✔ #155 E01: a task without the semantic capability registers no compatible tool and performs zero semantic IO (562.103625ms)
+✔ #155 E01: a source-reader workspace keeps its original scoped contract and is not widened to graph (543.442416ms)
+✔ #155 E02: an analysisOnly studio reader routes catalog/read/read-source through the local MCP; reason stays direct and writes are refused (564.956625ms)
+✔ #155 E02: a studio construction owner keeps write actions on the original direct path while reads still route through MCP (564.174584ms)
+✔ #155 E02: a source-reader SAP extraction workspace routes the read-only method-source actions through the local MCP (544.104917ms)
+✔ #155 E02: an ordinary task with the pinned analysis Skill reads SKILL.md and same-package references through the local MCP without executing scripts (605.698417ms)
+✔ #155 E02: a failed semantic read stays a typed failure and the same bridge retries without crossing states (562.908541ms)
+✔ #155 E02: a managed ordinary execution routes only its original graph read through the internal MCP (1448.997292ms)
+✔ #155 E02: sealed fixed-input profiles create no internal MCP and perform zero asset IO (475.958584ms)
+✔ adapter forwards SDK transport messages to Pi listeners and unsubscribes (0.820459ms)
+✔ adapter send dispatches to the linked SDK end and fans out errors/close (0.112458ms)
+✔ adapter does not dispatch a send after the Pi signal is already aborted (0.081708ms)
+✔ bridge performs a real initialize + tools/list and exposes semantic_context (7.415875ms)
+✔ bridge callSemanticContext passes action/input/_meta binding and returns Host body/version/hash (2.6245ms)
+✔ bridge exposes an observable tools/call count proving the compatible tool is actually invoked (0.848375ms)
+✔ bridge propagates a Host denial code without letting _meta bypass it (0.824083ms)
+✔ bridge maps a mid-call cancellation to the semantic error code (33.531625ms)
+✔ bridge rejects new and in-flight calls after close, refusing late content (0.800834ms)
+✔ an eligible worker never silently bypasses MCP after bridge construction fails (1.304541ms)
+✔ bridge registers exactly the capability-selected read-only tools (1.726416ms)
+✔ studio_assets forwards catalog/read/read-source and refuses write or non-listed actions with zero Host IO (1.7585ms)
+✔ sap_method_source forwards every read-only action and refuses anything else with zero Host IO (0.871ms)
+✔ task_skill routes through the MCP handler, keeps pagination params and preserves typed failure codes (0.862416ms)
+✔ calling a tool the capability set did not register fails instead of widening the surface (0.362625ms)
+✔ bridge source uses only public registration and never overwrites official instances/prototypes (1.091834ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7288.027875
+✔ #155 E02/AB04: an ordinary Host task queries the real SemanticGraphService through the local asset MCP with the original snapshot, pagination and owner contracts (6728.192416ms)
+✔ #155 E02/AB04: a same-run enterprise withdrawal discards the prepared graph source through the local asset MCP (2790.042833ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10561.452
+✔ L1 ordinary task may query an empty semantic directory without opening an Agent or requiring materials (1413.843667ms)
+✔ an ordinary Agent explicitly saves a report source through the original M2 citation store and history survives reopening (3202.49225ms)
+✔ L1 L107/L110: an ordinary project task with the Host capability advertises explicit query and source-save tools (638.793792ms)
+▶ L1 L101/L102/L107: direct and SDK nested calls keep exact query/save arguments, real run identity, hooks and native results
+  ✔ direct (1388.4435ms)
+  ✔ nested (1464.59275ms)
+✔ L1 L101/L102/L107: direct and SDK nested calls keep exact query/save arguments, real run identity, hooks and native results (2853.3505ms)
+✔ L1 L109/L110/L113: callback-free and forbidden profiles keep original tools; no-query work performs zero semantic IO (6041.426958ms)
+ℹ ordinary without SAP query port: SAP hint occurrences 0; original question preserved
+ℹ without project owner: SAP hint occurrences 0; original question preserved
+ℹ without task owner: SAP hint occurrences 0; original question preserved
+ℹ dedicated workspace: SAP hint occurrences 0; original question preserved
+ℹ fixed-draft: SAP hint occurrences 0; original question preserved
+ℹ text-only: SAP hint occurrences 0; original question preserved
+ℹ managed ordinary: SAP hint occurrences 0; original question preserved
+ℹ managed protected: SAP hint occurrences 0; original question preserved
+ℹ ordinary with SAP query port: remaining system prompt and tool declarations sha256 df32e2edcbff1f3fd4042298ea115f3e2a894f3fa85b11c07406dd7b4e85d768
+ℹ ordinary with SAP query port: SAP hint occurrences 1; original question preserved
+ℹ ordinary follow-up with SAP query port: remaining system prompt and tool declarations sha256 df32e2edcbff1f3fd4042298ea115f3e2a894f3fa85b11c07406dd7b4e85d768
+ℹ ordinary follow-up with SAP query port: SAP hint occurrences 1; original question preserved
+▶ L1 L113: absent/empty/error queries and rejected/unknown saves do not block actual original Python analysis
+  ✔ no-query (596.8325ms)
+  ✔ empty (585.979416ms)
+  ✔ query-error (581.170208ms)
+  ✔ save-rejected (540.367ms)
+  ✔ save-unknown (544.2405ms)
+✔ L1 L113: absent/empty/error queries and rejected/unknown saves do not block actual original Python analysis (2849.114708ms)
+▶ L1 L107/L110: stop revokes direct/nested query and save callbacks; late results cannot enter a new request
+  ✔ direct read (536.388458ms)
+  ✔ direct save (529.071834ms)
+  ✔ nested read (576.862167ms)
+  ✔ nested save (576.536625ms)
+✔ L1 L107/L110: stop revokes direct/nested query and save callbacks; late results cannot enter a new request (2219.267416ms)
+▶ L1 L101/L107/L110: SDK rejects incomplete exact targets and forged save identity before Host IO
+  ✔ direct (522.776167ms)
+  ✔ nested (577.768209ms)
+✔ L1 L101/L107/L110: SDK rejects incomplete exact targets and forged save identity before Host IO (1100.801208ms)
+▶ L1 L110: original SDK permission hooks can deny direct/nested semantic reads and writes before Host IO
+  ✔ direct (582.700958ms)
+  ✔ nested (643.296792ms)
+✔ L1 L110: original SDK permission hooks can deny direct/nested semantic reads and writes before Host IO (1226.255041ms)
+✔ L1 L110: a settled SDK caller cannot reuse its captured executeTool in a subsequent run (608.811458ms)
+▶ L1 wire: semantic Union fields reach the original Anthropic SDK without changing argument conversion
+  ✔ L1 capability (538.361958ms)
+  ✔ L2 capability (516.61675ms)
+✔ L1 wire: semantic Union fields reach the original Anthropic SDK without changing argument conversion (1055.341584ms)
+✔ L1 wire: serialization projection preserves original schema identity and does not inject absent or restricted capabilities (4.213292ms)
+✔ RAF-A1: Pi requirement source workspace can call only the authorized read tool with its actual run identity (497.2065ms)
+✔ SV03: Host delivery receipts associate selected RAP and Case with the actual native SAP resource (3527.097041ms)
+✔ ST03: the real Host lists an empty Studio without creating projects or starting a model (1231.934834ms)
+✔ ST07/14: the existing project Pi session autonomously reads its bound Studio through a real tool turn (1935.375708ms)
+✔ ST02/18: starting a Studio uses one real project task and its exact operation receipt prevents duplicates (1077.809042ms)
+✔ Studio use declaration advertises an array, explains invalid sources and saves the corrected declaration (1855.086334ms)
+✔ SAP validation identifies package.id and accepts the corrected candidate through the same Studio tool path (1669.417958ms)
+✔ SAP unknown field error does not echo the raw key name in message or details (1677.383583ms)
+✔ Studio graph unavailable fails before dispatch and leaves independent source work usable (973.540166ms)
+﹣ Studio graph with no eligible formal sources records a known preparation failure instead of permanent UNKNOWN (0.063292ms) # SKIP
+✔ an unavailable historical graph selection is a known failed read check and never changes the selected graph (975.420542ms)
+✔ v2 graph delegates only declared formal source identities to an injected Studio authority and preserves the real analysis owner (18.072708ms)
+✔ the existing graph service accepts variable-sized v2 source manifests without imposing the old nine-input fixture (22.809417ms)
+✔ unconfigured Studio source authority and mismatched published hashes stay unavailable (15.68925ms)
+✔ source inventory exposes enabled exact enterprise metadata and only this project 020 materials without marking any read (274.409125ms)
+✔ exact project file reads reject changed bytes and never grant another project raw data access (69.591333ms)
+✔ only reviewed formal Studio sources can be shared while withdrawal of original sources remains effective (143.231792ms)
+✔ feedback native reply references require a Host reader, current task ownership and exact visible text identity (43.8205ms)
+✔ SAP reads keep exact project package adoption and published-method qualification in their original authorities (126.642042ms)
+✔ RAP reads resolve an exact original release and reject unknown authorities rather than accepting visible labels (87.297583ms)
+✔ inventory metadata does not scan unrelated enterprise bodies (99.561583ms)
+✔ known erroneous exact history remains inspectable with governance while default supply and withdrawn dependencies stay blocked (195.520791ms)
+✔ a Studio source dependency cannot bypass the using project exact SAP package adoption (361.672875ms)
+✔ only the real construction owner can reread exact task report/native references already retained in feedback, without extending raw data access (174.49975ms)
+✔ construction can inspect exact reports already retained in system uses and appended assessments without arbitrary task access (123.703792ms)
+✔ construction reads only its exactly registered original SAP candidate while ordinary supply still requires formal adoption (84.23325ms)
+✔ corrupt original enterprise body revokes a derived Studio rule even while its metadata remains enabled (103.519791ms)
+✔ construction inherits exact own-system candidate dependencies through multiple source levels and original unpublished methods without changing ordinary supply (165.205458ms)
+ℹ tests 57
+ℹ suites 0
+ℹ pass 56
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 19403.103708
+✔ embedded coverage refs pass original authorization even when omitted from outer sources (279.830667ms)
+✔ coverage source selections verify item, metric and fragment existence through original exact reads (200.680458ms)
+✔ coverage GET qualifies its exact candidate and drops all evidence after its source is disabled (243.853667ms)
+✔ references with an unavailable input hash retain their exact tuple without duplicate strengthened identities (164.311ms)
+✔ unknown report formats expose authorized original raw text without derived evidence or false coverage (105.227458ms)
+✔ bad exact hashes and observation/question/selection hidden foreign refs fail through the same original readers (168.302083ms)
+✔ report cycles fail through the original bounded dependency walk rather than recursively expanding source projections (151.11775ms)
+✔ Studio engineering flow uses real Host/Pi tools to construct sources and original SAP candidates, then publish exact versions (5019.772417ms)
+✔ Studio reads exact M2 input pages through the original agent reader without losing UTF-16 boundaries or frozen bytes (88.430083ms)
+✔ Studio retains the M2 description record hash and its unverified binding warning rather than hashing pretty JSON as the record (73.516292ms)
+✔ Studio preserves exact old Case decision and human choice identities, current archived governance and complete original metadata fragments (82.510083ms)
+✔ Studio refuses mismatched locator identities and cross-project M2 refs before invoking the original reader (1.002833ms)
+✔ Studio refuses an unknown exact input or original hash conflict and never substitutes another saved version (96.650667ms)
+✔ Studio explicitly refuses a source above 512KB instead of returning a silently truncated body (112.9665ms)
+✔ Studio rejects changing hashes, broken ranges, unavailable states and incomplete transport rather than presenting a complete source (0.597916ms)
+✔ the actual Studio source bridge qualifies Case and M2 dependencies in their original authorities without granting another project raw M2 bodies (288.471458ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5161.914584
+✔ #155 E02/AB04: an ordinary Host task queries the real SemanticGraphService through the local asset MCP with the original snapshot, pagination and owner contracts (7857.890417ms)
+✔ #155 E02/AB04: a same-run enterprise withdrawal discards the prepared graph source through the local asset MCP (3120.357375ms)
+✖ S4 native source qualification preserves actual project enablement, governance and exact owner (183.832042ms)
+✔ S4 source reads exclude raw transaction/control values and enforce frozen-source identity (77.553709ms)
+✔ S4 native authority rejects undeclared exact Refs and build locations before original reads (70.389209ms)
+✔ S4A01/09 HTTP unmanaged full Host to Pi to Python to native Store authority and passive history (3894.192ms)
+ℹ retained synthetic root: /var/folders/sr/3yqhm2kn4zsfxhnhmr67yjg40000gn/T/optracall-s4-host-QfPCS8
+﹣ S4A01/09 HTTP managed full Host to Pi to Python to native Store authority and passive history (136.684625ms) # NOT_RUN: 旧自动核算入口已停用，设置与记录仅供回看。
+ℹ retained synthetic root: /var/folders/sr/3yqhm2kn4zsfxhnhmr67yjg40000gn/T/optracall-s4-host-NFlUEB
+▶ S4A04 HTTP current enterprise disable and confirmed method issue revoke captured graph source handles within the actual SDK run
+  ✔ enterprise-disable (3321.47025ms)
+  ℹ retained synthetic root: /var/folders/sr/3yqhm2kn4zsfxhnhmr67yjg40000gn/T/optracall-s4-host-Ev4hiE
+  ✔ method-confirmed (3167.104084ms)
+  ℹ retained synthetic root: /var/folders/sr/3yqhm2kn4zsfxhnhmr67yjg40000gn/T/optracall-s4-host-vclqDr
+✔ S4A04 HTTP current enterprise disable and confirmed method issue revoke captured graph source handles within the actual SDK run (6488.919ms)
+✔ S4A03 HTTP current-run source metadata stays narrow and old handles cannot be replayed by another task or run (4249.627125ms)
+ℹ retained synthetic root: /var/folders/sr/3yqhm2kn4zsfxhnhmr67yjg40000gn/T/optracall-s4-host-zfAJoB
+✔ S4A08/10 HTTP without the graph binding preserves original L1 reads, rejects graph calls and continues native calculation (796.547125ms)
+✔ graph query rejects model owner/path parameters before dispatch (1.296125ms)
+✔ pagination fixes the exact snapshot, rejects cross-run/query owner and changed source governance (12.975542ms)
+✔ final source qualification changes discard content, including permitted-before-worker results (5.902708ms)
+✔ SEC-PRE-01 qualification changes during final snapshot validation discard stale model content (3.641833ms)
+✔ source handles are authenticated per run and source fragments preserve original UTF16 coordinates under 24KiB (36.887167ms)
+✔ overlong semantic definitions continue original Unicode content with complete source metadata (46.846042ms)
+✔ parallel paths page as whole bundles with original edges endpoints operand roles and sources (6.606959ms)
+✔ snapshot drift during final native qualification rejects before returning content (13.045333ms)
+✔ a complete structural unit that cannot fit reports too-large and keeps qualified source entry points (5.496916ms)
+✔ actual Host Stores and pinned Semantica worker deliver all six operations without exposing frozen transaction bodies (8446.044ms)
+ℹ {"operation":"definition","state":"partial","gaps":["source-validation-gap"]}
+ℹ {"operation":"find","state":"partial","gaps":["source-validation-gap"]}
+ℹ {"operation":"neighbors","state":"partial","gaps":["source-validation-gap"]}
+ℹ {"operation":"dependencies","state":"partial","gaps":["source-validation-gap"]}
+ℹ {"operation":"impact","state":"partial","gaps":["source-validation-gap"]}
+ℹ tests 22
+ℹ suites 0
+ℹ pass 20
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 16457.67
+
+✖ failing tests:
+
+test at tests/s4-graph-authority.test.ts:39:1
+✖ S4 native source qualification preserves actual project enablement, governance and exact owner (183.832042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'disabled'
+  - 'excluded'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/s4-graph-authority.test.ts:53:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'disabled',
+    expected: 'excluded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

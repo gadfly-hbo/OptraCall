@@ -1,0 +1,17 @@
+{
+  "atUTC": "2026-11-30T10:35:36.960978+00:00",
+  "pid": 206781,
+  "parent": 185222,
+  "candidate": "ef8b3fa7fcefc94948e1b816c579f06b533cf723",
+  "test": "project-data-context-host.test.ts",
+  "listeningSockets": [
+    {
+      "family": "tcp",
+      "localHex": "0100007F:8DE5",
+      "state": "LISTEN"
+    }
+  ],
+  "socketFDCount": 4,
+  "originalFailure": "10second Host startup timed out before t.after(provider.close) registration",
+  "caseOtherReportedTestsEnded": true
+}

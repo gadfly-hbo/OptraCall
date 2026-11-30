@@ -1,0 +1,42 @@
+[
+  {
+    "class": "page-head task-view-head",
+    "x": 400,
+    "y": 73.140625,
+    "width": 820,
+    "height": 91.4375,
+    "grid": "none"
+  },
+  {
+    "class": "task-entry-context",
+    "x": 400,
+    "y": 174.578125,
+    "width": 820,
+    "height": 73.84375,
+    "grid": "none"
+  },
+  {
+    "class": "tabs task-view-tabs",
+    "x": 400,
+    "y": 260.421875,
+    "width": 820,
+    "height": 43.140625,
+    "grid": "none"
+  },
+  {
+    "class": "task-workspace-layout",
+    "x": 180,
+    "y": 317.5625,
+    "width": 1260,
+    "height": 1132.84375,
+    "grid": "882px 310px"
+  },
+  {
+    "class": "task-workspace-rail",
+    "x": 1106,
+    "y": 317.5625,
+    "width": 310,
+    "height": 758.390625,
+    "grid": "310px"
+  }
+]

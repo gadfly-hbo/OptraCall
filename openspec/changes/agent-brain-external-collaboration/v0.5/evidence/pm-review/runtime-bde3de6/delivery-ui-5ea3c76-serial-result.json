@@ -1,0 +1,19 @@
+{
+  "candidate": "5ea3c76e2a0f90df22e99fcd5111f27fd99aff95",
+  "argv": [
+    "node",
+    "--test",
+    "tests/external-delivery-ui.test.ts"
+  ],
+  "seconds": 17.97770380973816,
+  "exit": 0,
+  "originalAssertionsAndTimeoutsUnchanged": true,
+  "doesNotEraseOriginal87Fail": true,
+  "counts": {
+    "tests": 16,
+    "pass": 16,
+    "fail": 0,
+    "skipped": 0
+  },
+  "stdoutSHA256": "29eac2761fea551611ab0f1be08fee51c18cca540377d3247696b12c09478194"
+}

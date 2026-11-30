@@ -1,0 +1,42 @@
+{
+  "productCandidate": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "failures": [
+    {
+      "case": "original graph test using adoption-v0.2 fixture",
+      "outcome": "1FAIL/1PASS",
+      "cause": "test asked build.keys[field-orders.gross_amount_yuan], absent in v0.2 fixture which accurately declares paid_amount_yuan; actual SDK refused undefined nodeId; first4 graph calls succeeded",
+      "followup": "separate S3 input fixture with explicit gross M2 mapping; original tests unchanged then2PASS"
+    },
+    {
+      "case": "own initial graph probe",
+      "outcome": "FAIL",
+      "cause": "same fixture field mismatch; original native request failure after tool schema refusal",
+      "followup": "separate exact S3 fixture"
+    },
+    {
+      "case": "own S3 fixture initial preparation",
+      "outcome": "FAIL",
+      "cause": "field-scoped statement missing required pointer; strict original validation rejects",
+      "followup": "new preparer with explicit /orders/0/gross_amount_yuan pointer"
+    },
+    {
+      "case": "own normal final probe",
+      "outcome": "FAIL",
+      "cause": "own JSON.stringify(...).includes(raw multiline body) is invalid escaped-string comparison; graph reads and saved report already completed",
+      "followup": "new script decodes actual Provider tool JSON and compares exact source body"
+    },
+    {
+      "case": "own normal final2 first attempt",
+      "outcome": "10second startup timeout",
+      "cause": "NOT_PROVED; fixture timer elapsed, no product defect established",
+      "followup": "same script unchanged, fresh isolated root succeeds in normal-graph-final3.stdout.txt"
+    },
+    {
+      "case": "own rollback first probe",
+      "outcome": "FAIL",
+      "cause": "own helper JSON-parsed raw text file-contentHTTP200",
+      "followup": "new script reads exact response.text,then fullpass; further UNKNOWNfixturepass"
+    }
+  ],
+  "originalOutputsAndScriptsPreserved": true
+}

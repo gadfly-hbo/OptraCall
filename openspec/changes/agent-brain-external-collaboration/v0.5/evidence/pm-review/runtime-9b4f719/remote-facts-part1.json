@@ -1,0 +1,47 @@
+[
+  {
+    "path": "manifest.json",
+    "encoding": "base64",
+    "gitBlobSHA": "3d6731522cf52726ed5df94ee6a050b8c59b23a6",
+    "url": "https://github.com/gadfly-hbo/OptraCall/blob/9b4f719344d21c8316f12c0a7726b8bea3fbd93e/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/manifest.json",
+    "bytes": 8056,
+    "sha256": "b0db05336612b53617416a60f148245598db838e6114d05ca5bf9bc94776c877",
+    "gitBlobMatches": true
+  },
+  {
+    "path": "REPORT-81a478.md",
+    "encoding": "base64",
+    "gitBlobSHA": "62200f6835d9ee5f2428a9501811359b9f328b12",
+    "url": "https://github.com/gadfly-hbo/OptraCall/blob/9b4f719344d21c8316f12c0a7726b8bea3fbd93e/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/REPORT-81a478.md",
+    "bytes": 8328,
+    "sha256": "c43423731db11092506a2dfacbe8056a84129cd1a1e6545de2aeb711f19706bb",
+    "gitBlobMatches": true
+  },
+  {
+    "path": "result-81a478.json",
+    "encoding": "base64",
+    "gitBlobSHA": "7acf87bd033612c1ecab8d8f831e4b51853452bb",
+    "url": "https://github.com/gadfly-hbo/OptraCall/blob/9b4f719344d21c8316f12c0a7726b8bea3fbd93e/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/result-81a478.json",
+    "bytes": 733,
+    "sha256": "ae0087c18a8244d5285a4a9be3f095e07a49f5eab1b2bf9740ff4c5be9e34ecc",
+    "gitBlobMatches": true
+  },
+  {
+    "path": "matrix-81a478.json",
+    "encoding": "base64",
+    "gitBlobSHA": "c98cbdc044a5c0979b79594deec50d331f0030dd",
+    "url": "https://github.com/gadfly-hbo/OptraCall/blob/9b4f719344d21c8316f12c0a7726b8bea3fbd93e/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/matrix-81a478.json",
+    "bytes": 5795,
+    "sha256": "758b61eddc0627cbedea11bfcbc1d34ed80aee50f93b485b9fdbd25ff35dbdc7",
+    "gitBlobMatches": true
+  },
+  {
+    "path": "normal-graph-final2-facts.json",
+    "encoding": "base64",
+    "gitBlobSHA": "b1c35165c7526158245fc6899a5acd0721dcba67",
+    "url": "https://github.com/gadfly-hbo/OptraCall/blob/9b4f719344d21c8316f12c0a7726b8bea3fbd93e/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/normal-graph-final2-facts.json",
+    "bytes": 1704,
+    "sha256": "2b63ffe9832f759da1618fcd6e6fb3ef9dc910010ea9e558d1f4b0887cb367c6",
+    "gitBlobMatches": true
+  }
+]

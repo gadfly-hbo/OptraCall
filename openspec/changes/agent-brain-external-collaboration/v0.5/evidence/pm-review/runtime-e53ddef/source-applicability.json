@@ -1,0 +1,14 @@
+{
+  "candidate": "e53ddef8d5f8dcf554ccb0ef168d31cff97ccf62",
+  "base": "1544fb14c3f970825b533e60243ddea837b35658",
+  "changes": [
+    "M\tsrc/host/verification-sessions.ts",
+    "M\ttests/verification-legacy-close-state.test.ts"
+  ],
+  "prepareReviewGuardExact": true,
+  "unknownFormulaExact": true,
+  "publicDomainSDKDependencyDiff": "",
+  "sourceStatus": "?? node_modules\n",
+  "testCommand": "node --test --test-concurrency=1 tests/verification-legacy-close-state.test.ts tests/conclusion-review-handoff.test.ts tests/conclusion-review-transition.test.ts tests/conclusion-review-sessions.test.ts tests/agent-sessions.test.ts",
+  "testNode": "25.9.0"
+}

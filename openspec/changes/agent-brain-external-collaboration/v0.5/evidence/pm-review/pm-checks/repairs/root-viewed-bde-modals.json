@@ -1,0 +1,87 @@
+{
+  "recordedAtUTC": "2026-11-30T11:55:31.758579+00:00",
+  "viewTiming": "Each listed original was actually viewed and emitted in this root turn before recordedAtUTC; no exact historical viewing timestamp is invented.",
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "buildTree": "5247140ac3e7e2facee28e12903dfeb5b6592238",
+  "builtAtUTC": "2026-11-30T11:42:44.407Z",
+  "dirty": false,
+  "scope": "First actual fixed modal screenshots; final full-page/status set and user explicit confirmation still pending. No claim that this viewing is user confirmation.",
+  "images": [
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-bde3de6/screenshots/product-modal-skill-1440-light.png",
+      "file": "product-modal-skill-1440-light.png",
+      "bytes": 383329,
+      "sha256": "c1498ccb9a9b9801a75ebf13321b3d18dba1d65404799e0dcf3174c45676648c",
+      "viewportImageWidth": 1440,
+      "viewportImageHeight": 1000,
+      "actuallyViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "syntheticData": true,
+      "imageEdited": false,
+      "preservedCopy": "/workspace/OptraCall/.local/issue155-v05-fix/pm/ui-product/root-shown-bde/product-modal-skill-1440-light.png"
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-bde3de6/screenshots/product-modal-reference-390-dark.png",
+      "file": "product-modal-reference-390-dark.png",
+      "bytes": 99426,
+      "sha256": "3ae85111aee1d2c1b95d8728a51a197eb328327324f80b322030eb41c0df5f4b",
+      "viewportImageWidth": 390,
+      "viewportImageHeight": 844,
+      "actuallyViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "syntheticData": true,
+      "imageEdited": false,
+      "preservedCopy": "/workspace/OptraCall/.local/issue155-v05-fix/pm/ui-product/root-shown-bde/product-modal-reference-390-dark.png"
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-bde3de6/screenshots/product-modal-asset-1024-dark.png",
+      "file": "product-modal-asset-1024-dark.png",
+      "bytes": 204531,
+      "sha256": "f224126ab8e9a99307da7740f558a12700581b7e709478b9d9a46c2c6886a22d",
+      "viewportImageWidth": 1024,
+      "viewportImageHeight": 900,
+      "actuallyViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "syntheticData": true,
+      "imageEdited": false,
+      "preservedCopy": "/workspace/OptraCall/.local/issue155-v05-fix/pm/ui-product/root-shown-bde/product-modal-asset-1024-dark.png"
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-bde3de6/screenshots/product-modal-graph-source-1440-light.png",
+      "file": "product-modal-graph-source-1440-light.png",
+      "bytes": 350152,
+      "sha256": "985a96ffb9bd35eac5a13579c1c35edae90f990efb798870bf840627732e6594",
+      "viewportImageWidth": 1440,
+      "viewportImageHeight": 1000,
+      "actuallyViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "syntheticData": true,
+      "imageEdited": false,
+      "preservedCopy": "/workspace/OptraCall/.local/issue155-v05-fix/pm/ui-product/root-shown-bde/product-modal-graph-source-1440-light.png"
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-bde3de6/screenshots/product-modal-graph-relations-390-dark.png",
+      "file": "product-modal-graph-relations-390-dark.png",
+      "bytes": 94628,
+      "sha256": "709f465b562102aae3b901b99647d8c878b90c2e592b530ae6289b47e3b136a1",
+      "viewportImageWidth": 390,
+      "viewportImageHeight": 844,
+      "actuallyViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "syntheticData": true,
+      "imageEdited": false,
+      "preservedCopy": "/workspace/OptraCall/.local/issue155-v05-fix/pm/ui-product/root-shown-bde/product-modal-graph-relations-390-dark.png"
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-bde3de6/screenshots/product-modal-file-390-dark.png",
+      "file": "product-modal-file-390-dark.png",
+      "bytes": 42186,
+      "sha256": "025f20bdf260e1b720016019556c1022b086bf80614687da5e5e2bfbeb1e4dfb",
+      "viewportImageWidth": 390,
+      "viewportImageHeight": 844,
+      "actuallyViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "syntheticData": true,
+      "imageEdited": false,
+      "preservedCopy": "/workspace/OptraCall/.local/issue155-v05-fix/pm/ui-product/root-shown-bde/product-modal-file-390-dark.png"
+    }
+  ],
+  "preservationAudit": {
+    "copyingChangesNoImageBytes": true,
+    "changedSinceViewingRecord": []
+  }
+}

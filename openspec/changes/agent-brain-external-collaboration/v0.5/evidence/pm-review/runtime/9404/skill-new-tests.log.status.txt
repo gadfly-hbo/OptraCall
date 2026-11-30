@@ -1,0 +1,8 @@
+✔ fixed Skill human preview returns the pinned package, refuses invalid paths/line offsets, and never falls back to another Task (555.561604ms)
+✔ every bound fixed Skill read is covered by the same package member set as its pinned digest (61.472684ms)
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ duration_ms 3564.384956

@@ -1,0 +1,49 @@
+{
+  "at": "2026-11-30T11:55:38.118Z",
+  "url": "http://127.0.0.1:52565/?project=bfc79508-23e3-4581-8c59-3f1fe07cf20e&task=2e03fce4-5991-4100-b7d4-f4416bb62d4b",
+  "name": "product-settings-four-sections-1440-light",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "timeZone": "Asia/Shanghai",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "theme": "light",
+  "documentWidth": 1440,
+  "bodyWidth": 1440,
+  "focus": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "连接配置"
+  },
+  "elements": [
+    {
+      "tag": "ASIDE",
+      "class": "sidebar",
+      "x": 0,
+      "y": 0,
+      "w": 252,
+      "h": 1000,
+      "color": "rgb(251, 248, 255)",
+      "background": "rgb(25, 22, 33)",
+      "fontSize": "14px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "visible"
+    },
+    {
+      "tag": "SECTION",
+      "class": "ed-settings",
+      "x": 539,
+      "y": 86.328125,
+      "w": 738,
+      "h": 913.25,
+      "color": "rgb(31, 30, 40)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "display": "block",
+      "grid": "none",
+      "overflow": "visible"
+    }
+  ]
+}

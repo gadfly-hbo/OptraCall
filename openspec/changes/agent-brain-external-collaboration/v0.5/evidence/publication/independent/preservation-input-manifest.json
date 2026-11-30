@@ -1,0 +1,98 @@
+{
+  "timeUtc": "2026-11-29T13:35:48.497337+00:00",
+  "scope": "Supplement to publication report: exact-path raw evidence attributes and publication metadata only",
+  "inputs": [
+    {
+      "path": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.4/.gitattributes",
+      "bytes": 2226,
+      "sha256": "7e1b3f5c0139b4567d9a823f8b37aff170e0047107b60c0c7f48425334c7e561"
+    },
+    {
+      "path": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/.gitattributes",
+      "bytes": 1864,
+      "sha256": "ea6de81af551f13495c58a250382fbf9de5db6f40a9b82a1681e7691e888926b"
+    },
+    {
+      "path": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/publication/inputs/issue-body-template.md",
+      "bytes": 12853,
+      "sha256": "6fcbfb3426092bcbcbf2d3b309f1c1947bb0881a96493bb296db4f24d88cb7d8"
+    },
+    {
+      "path": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/publication/pm-checks.json",
+      "bytes": 1389,
+      "sha256": "ddbe9bc4e5e302a2b283cef1d5f8d9f6e2cdd4b884384bb853f83744d8f0c4a6"
+    }
+  ],
+  "sourceHead": "7dbfee3fd09915c9209aef3a720ac53ecee0f0ef",
+  "sourceBranch": "codex/issue-155-v05-confirmed",
+  "unchangedInitialReviewInputs": [
+    {
+      "path": "/workspace/OptraCall-issue155-v04/AGENTS.md",
+      "original": "6444be652979ada8284d5eda7fbd2ebf836a8e94204adb4d1d5c42ac1dc95b98",
+      "current": "6444be652979ada8284d5eda7fbd2ebf836a8e94204adb4d1d5c42ac1dc95b98",
+      "match": true
+    },
+    {
+      "path": "/workspace/OptraCall-issue155-v04/docs/engineering-workflow.md",
+      "original": "52acc3fd2fc770a47892f38a118dd8d2423925fc01ce5678c68b34e5c6de16f9",
+      "current": "52acc3fd2fc770a47892f38a118dd8d2423925fc01ce5678c68b34e5c6de16f9",
+      "match": true
+    },
+    {
+      "path": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/publication.md",
+      "original": "d4edbc619390a874d4323852fa22b6fe621fd90ea548828150275e6a78b91e07",
+      "current": "d4edbc619390a874d4323852fa22b6fe621fd90ea548828150275e6a78b91e07",
+      "match": true
+    },
+    {
+      "path": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/history/issue-before-v05.json",
+      "original": "f38e6293dea8716afc0dba9d6a66ec39b07f68e24ed87d7368cee94968de08c6",
+      "current": "f38e6293dea8716afc0dba9d6a66ec39b07f68e24ed87d7368cee94968de08c6",
+      "match": true
+    },
+    {
+      "path": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/history/issue-body-before-v05.md",
+      "original": "e8472e999fcfe5d29d2b83f97389310a245b4a28a12fb950e2cc7b8870d670e4",
+      "current": "e8472e999fcfe5d29d2b83f97389310a245b4a28a12fb950e2cc7b8870d670e4",
+      "match": true
+    },
+    {
+      "path": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/spec.md",
+      "original": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c",
+      "current": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c",
+      "match": true
+    },
+    {
+      "path": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/tasks.md",
+      "original": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703",
+      "current": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703",
+      "match": true
+    },
+    {
+      "path": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html",
+      "original": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+      "current": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+      "match": true
+    },
+    {
+      "path": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+      "original": "6fcbfb3426092bcbcbf2d3b309f1c1947bb0881a96493bb296db4f24d88cb7d8",
+      "current": "6fcbfb3426092bcbcbf2d3b309f1c1947bb0881a96493bb296db4f24d88cb7d8",
+      "match": true
+    }
+  ],
+  "priorReportsUntouched": [
+    {
+      "path": "/workspace/OptraCall/.local/issue155-v05/publication-independent/report.md",
+      "sha256": "60459dbf8aaa34ad787d51775854923ccefe784b8a0754e0065cdb4ec76c7012"
+    },
+    {
+      "path": "/workspace/OptraCall/.local/issue155-v05/publication-independent/checks.json",
+      "sha256": "73a7a5436cb1707409c37193759049393009b82c1b58971973574c4f528ccb5f"
+    },
+    {
+      "path": "/workspace/OptraCall/.local/issue155-v05/publication-independent/input-manifest.json",
+      "sha256": "22984f73036f4fbc0e9d4f63c75fb854086e7711bf6e06fa07159f56f7f9bc4d"
+    }
+  ]
+}

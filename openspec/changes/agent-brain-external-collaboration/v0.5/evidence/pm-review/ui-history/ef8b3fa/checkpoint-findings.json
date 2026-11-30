@@ -1,0 +1,27 @@
+{
+  "candidate": "ef8b3fa7fcefc94948e1b816c579f06b533cf723",
+  "result": "FAIL",
+  "findings": [
+    {
+      "id": "UIEF-01",
+      "basis": "frozen demo statuses.published; spec6.3/6.4/9",
+      "actual": "v2 succeeded no cloud snapshot shown待领取 though no cloudread happened",
+      "evidence": [
+        "screenshots/cloud-work-published-never-pulled-1440-light.png",
+        "dom/cloud-work-published-never-pulled-1440-light.json"
+      ]
+    },
+    {
+      "id": "UIEF-02",
+      "basis": "spec2reduceoperations;9actualinteraction",
+      "actual": "initial original Task events delayed2200ms: prepare enabled; click0POST/no feedback; after real connection retry1POST/originalproposal; native send guard correctly refuses unconnected",
+      "evidence": [
+        "prepare-connection-repro.json",
+        "prepare-connection-repro.mjs",
+        "screenshots/product-prepare-enabled-before-original-connection-noop-1440-light.png",
+        "screenshots/product-prepare-retry-after-original-connection-1440-light.png"
+      ]
+    }
+  ],
+  "originalsPersonallyViewed": true
+}

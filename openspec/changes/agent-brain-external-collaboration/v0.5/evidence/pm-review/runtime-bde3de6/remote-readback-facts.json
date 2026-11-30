@@ -1,0 +1,52 @@
+[
+  {
+    "path": "runtime-1544fb1/manifest.json",
+    "ref": "d53f71b5a6c6817aef3e75ff3951b57f45feb88b",
+    "bytes": 1895,
+    "sha256": "9c16ce76b57a4294463b4be2ac27b5f9e28c45b6b4bd9fa451fb392113b149e1",
+    "remoteBlobSHA": "a8df076d809e2f037cbc2084d1b439290e536b27",
+    "gitBlobSHAExact": true,
+    "localGitObjectExact": true,
+    "display_url": "https://github.com/gadfly-hbo/OptraCall/blob/d53f71b5a6c6817aef3e75ff3951b57f45feb88b/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-1544fb1/manifest.json"
+  },
+  {
+    "path": "runtime-1544fb1/REPORT-1544fb1.md",
+    "ref": "d53f71b5a6c6817aef3e75ff3951b57f45feb88b",
+    "bytes": 4655,
+    "sha256": "ece632112d67a6cd54cd9e1889321c4d10ccfcfa974da9d2688f9bf7f2aa89c6",
+    "remoteBlobSHA": "70f44ec35414965207ca883825c7daad27971cca",
+    "gitBlobSHAExact": true,
+    "localGitObjectExact": true,
+    "display_url": "https://github.com/gadfly-hbo/OptraCall/blob/d53f71b5a6c6817aef3e75ff3951b57f45feb88b/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-1544fb1/REPORT-1544fb1.md"
+  },
+  {
+    "path": "runtime-e53ddef/manifest.json",
+    "ref": "d53f71b5a6c6817aef3e75ff3951b57f45feb88b",
+    "bytes": 1748,
+    "sha256": "eb3dc577d2a0880b2f257163904489432f20797b5ae2237af4e50b9cdb4ea490",
+    "remoteBlobSHA": "e4df563a062c8ae89418838c49612d1d25a93eff",
+    "gitBlobSHAExact": true,
+    "localGitObjectExact": true,
+    "display_url": "https://github.com/gadfly-hbo/OptraCall/blob/d53f71b5a6c6817aef3e75ff3951b57f45feb88b/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-e53ddef/manifest.json"
+  },
+  {
+    "path": "runtime-e53ddef/REPORT-e53ddef.md",
+    "ref": "d53f71b5a6c6817aef3e75ff3951b57f45feb88b",
+    "bytes": 4729,
+    "sha256": "ea7a89b94bf9bec3cd8cbb19fae00acb32d16594618466db86a91e4a93b5455c",
+    "remoteBlobSHA": "7a3a58b8c417d2f488d98632dc1469fcbbfc895a",
+    "gitBlobSHAExact": true,
+    "localGitObjectExact": true,
+    "display_url": "https://github.com/gadfly-hbo/OptraCall/blob/d53f71b5a6c6817aef3e75ff3951b57f45feb88b/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-e53ddef/REPORT-e53ddef.md"
+  },
+  {
+    "path": "ui-history/REFERENCE-CORRECTION.json",
+    "ref": "d53f71b5a6c6817aef3e75ff3951b57f45feb88b",
+    "bytes": 661,
+    "sha256": "cfb059457f78f5a4fedbcc33198e9a3af1c45b8cb98c3f9311c114dcba3df633",
+    "remoteBlobSHA": "f32b9c0d1c86da61d176187ce43f834bd5aa7774",
+    "gitBlobSHAExact": true,
+    "localGitObjectExact": true,
+    "display_url": "https://github.com/gadfly-hbo/OptraCall/blob/d53f71b5a6c6817aef3e75ff3951b57f45feb88b/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-history/REFERENCE-CORRECTION.json"
+  }
+]

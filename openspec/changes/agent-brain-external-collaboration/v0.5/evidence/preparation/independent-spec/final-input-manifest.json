@@ -1,0 +1,69 @@
+{
+  "timeUtc": "2026-11-29T13:01:45.832649+00:00",
+  "reviewer": "issue155_v04_spec_review; independent non-author v0.5 preparation review",
+  "root": "/workspace/OptraCall-issue155-v04",
+  "head": "7dbfee3fd09915c9209aef3a720ac53ecee0f0ef",
+  "files": [
+    {
+      "name": "spec.md",
+      "bytes": 31571,
+      "sha256": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c"
+    },
+    {
+      "name": "tasks.md",
+      "bytes": 6482,
+      "sha256": "584cc3075a7434c6216ad68f2896dbd9ea478157b25e56d6bb6dfda83af5e43e"
+    },
+    {
+      "name": "demo-guide.md",
+      "bytes": 5352,
+      "sha256": "0c66e3361289f38d1b59e27c0bd597e821d1eb213e6a4254c3d70b1c2700585f"
+    },
+    {
+      "name": "cloud-receiver-research.md",
+      "bytes": 5279,
+      "sha256": "0997440027b1f7caa0eaf10e68d76a07e752560bce1a47e1be16a1f30afb760f"
+    },
+    {
+      "name": "ui-demo.html",
+      "bytes": 108277,
+      "sha256": "f8e10296d1855ab479229085f0d38561daa761d4b3c87212831f6cfee177fb4d"
+    }
+  ],
+  "scope": "Full v0.5 spec/tasks/research/guide; affected Demo static logic; independent public official GitHub docs. No browser/product/runtime/account verification.",
+  "sources": [
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#issue_comment",
+      "access": "Public official documentation only; independently read on 2026-11-29; not target-repository capability proof"
+    },
+    {
+      "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency",
+      "access": "Public official documentation only; independently read on 2026-11-29; not target-repository capability proof"
+    },
+    {
+      "url": "https://docs.github.com/en/rest/git/refs#update-a-reference",
+      "access": "Public official documentation only; independently read on 2026-11-29; not target-repository capability proof"
+    },
+    {
+      "url": "https://docs.github.com/en/actions/concepts/security/github_token",
+      "access": "Public official documentation only; independently read on 2026-11-29; not target-repository capability proof"
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions",
+      "access": "Public official documentation only; independently read on 2026-11-29; not target-repository capability proof"
+    },
+    {
+      "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow",
+      "access": "Public official documentation only; independently read on 2026-11-29; not target-repository capability proof"
+    },
+    {
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+      "access": "Public official documentation only; independently read on 2026-11-29; not target-repository capability proof"
+    }
+  ],
+  "uiFreezeReceived": "Parent froze f8e10296d1855ab479229085f0d38561daa761d4b3c87212831f6cfee177fb4d; only affected static changes re-read, browser by separate non-author UI reviewer",
+  "intermediateDraftIdentities": {
+    "uiBeforeFinalIncrement": "4b2cbf1a0b15463777fe66af4f7b91465fb8fa11f3648e786bd3e96997348ff9",
+    "previousStaticProtocolQueueReview": "5c7811af42fb55f873a440c9439c06f62508571cd2814fde8ec8bb8d1d266408"
+  }
+}

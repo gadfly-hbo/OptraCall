@@ -1,0 +1,45 @@
+{
+  "candidate": "1544fb14c3f970825b533e60243ddea837b35658",
+  "scope": "Actual new helper + real public domain/transition, synthetic runtime only; no SDK/product monkeypatch",
+  "beforeClose": {
+    "record": "completed",
+    "refBusy": false,
+    "scopedBusy": false,
+    "live": true,
+    "helper": {
+      "busy": false,
+      "unknown": false
+    },
+    "transition": {
+      "state": "ready"
+    }
+  },
+  "duringClose": {
+    "refBusy": false,
+    "scopedBusy": true,
+    "helper": {
+      "busy": true,
+      "unknown": false
+    },
+    "transition": {
+      "state": "waiting",
+      "reason": "legacy_running"
+    }
+  },
+  "afterClose": {
+    "state": "ready"
+  },
+  "isolation": {
+    "busy": false,
+    "unknown": false
+  },
+  "unknown": {
+    "state": "waiting",
+    "reason": "legacy_cleanup_unknown"
+  },
+  "modelOrCommandCalls": 0,
+  "activeCloseWindowFixed": true,
+  "residualPreCloseWindow": true,
+  "productionSourceGap": "legacy initial finally waits writes and eventFile.close after withSession before starting domain.close; completed record/live idle resource can be observed here",
+  "conclusion": "Original active-close P2 window fixed; actual helper can still say ready before idle legacy close starts, then return waiting once close starts. Requires review against CNR08 before complete closure claim."
+}

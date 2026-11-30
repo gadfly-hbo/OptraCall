@@ -1,0 +1,35 @@
+✔ E06 host (a): one verified pull preserves exact bytes to the Host path and the Agent reads the real body + file chunk (836.135437ms)
+✔ E06 host (b): a delivery whose served bytes do not match the manifest hash fails with no directory on disk (876.101084ms)
+✔ E06 host (c): product-default missing receiver config keeps the snapshot unproven and preservation skipped (587.180911ms)
+✔ normal Host receiver check preserves classic protection 404 through the original connector (1221.302649ms)
+✔ normal Host receiver check preserves classic protection 403 through the original connector (253.714144ms)
+✔ v2 authorize persists the full protocol grant with zero assetRefs/inputs and zero outbound records (49.809932ms)
+✔ v2 enterprise binding: unassociated projects go through the original associateProject entry; a different association is refused (56.372539ms)
+✔ v2 enterprise: an unknown enterpriseId is refused and the client never submits a display name as identity (16.31068ms)
+✔ v2 authorize is gated by the injectable cloudReceiverReady seam; the default and ready:false both block new dispatch while internal stays open (124.614883ms)
+✔ v2 identity: connection/account/repository must match the trusted task binding; generic-agent and self-declared names are refused (15.8441ms)
+✔ v2 disclosures: the Host recomputes UTF-8 hashes, qualifies sources with the original seam, and accepts zero excerpts (45.274883ms)
+✔ v2 forbids smuggling legacy remote-asset qualification: non-empty assetRefs/inputs or empty forbidden are refused (10.548087ms)
+✔ v2 autoResumeAllowed defaults to true and persists an explicit false without touching quota policy (34.837282ms)
+✔ v2 cancel keeps zero outbound and preserves the ledger facts; confirmation and cancel never publish (24.935857ms)
+✔ local cancellation atomically rejects a prepared publication before submission (54.46194ms)
+✔ a verified accepted work permits internal continuation and a fresh authorized work after its real quota window (91.599117ms)
+✔ a verified rejected work permits internal continuation and a fresh authorized work after its real quota window (49.18713ms)
+✔ a verified expired work permits internal continuation and a fresh authorized work after its real quota window (144.527219ms)
+✔ a verified cancelled work permits internal continuation and a fresh authorized work after its real quota window (54.747076ms)
+✔ unproven or unresolved ended work cannot silently free a new external slot (45.069771ms)
+✔ a local accepted business review still waits for verified cloud settlement before another external work (40.491931ms)
+✔ E07 §11: dispatch.publish refuses a cloud-terminated work with external_work_terminated (97.355298ms)
+✔ E07 §11: a non-terminal cloud phase (delivered) never trips the termination gate (91.415428ms)
+✔ E07 §11: no cloud snapshot yet never fabricates a termination (21.435693ms)
+✔ E07 §11: a cancelled work with an UNKNOWN publication is never deleted and keeps occupying the quota window (56.359727ms)
+✔ E07 §11: a cancelled work with executed history still counts toward resourcePolicy.maxWorks (39.671367ms)
+✔ E07 §8: recordDelivery full-content idempotency reuses the original; a content change conflicts with no leak (92.245753ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7946.844324

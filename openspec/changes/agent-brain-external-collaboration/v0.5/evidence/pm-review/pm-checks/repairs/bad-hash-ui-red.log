@@ -1,0 +1,55 @@
+✖ E06 host (b): a delivery whose served bytes do not match the manifest hash fails with no directory on disk (1028.886726ms)
+✖ delivery page separates trusted cloud phase from failed local preservation with zero local deliveries (280.462455ms)
+✖ a failed pull preservation remains visible without a local DeliveryRef and never offers business review (250.064941ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5734.871205
+
+✖ failing tests:
+
+test at tests/external-cloud-preserve-host.test.ts:300:1
+✖ E06 host (b): a delivery whose served bytes do not match the manifest hash fails with no directory on disk (1028.886726ms)
+  TypeError: Cannot read properties of undefined (reading 'lastSuccess')
+      at TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-cloud-preserve-host.test.ts:316:32)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests/external-delivery-ui.test.ts:352:1
+✖ delivery page separates trusted cloud phase from failed local preservation with zero local deliveries (280.462455ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /已交付，待拉取或核验/. Input:
+  
+  'DELIVERY & ACCEPTANCE外部交付，核验后接回原任务以下附件均为外部来源；原任务 Agent 接受后沿原保存工具形成任务成果。原任务：四店会员资料一致性核查← 协作进展核查四店会员字段映射与重复记录待领取交付标准：覆盖字段映射并列出未核事项Agent 的验收结论原任务判断收到附件不表示专业质量通过。原任务 Agent 会在获准范围内核查内容、准确引用与未知事项；GitHub 的关闭状态不能替代验收。交付声明的实际引用尚无获准资产的实际引用记录，交付不作资产采用声明。查看资产取用 → 核对来源、版本与读取记录验收范围Host 校验身份、权限、清单与保存回执。原任务 Agent 判断专业内容与适用性；重要业务取舍回到用户及原 Case。'
+  
+      at TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-delivery-ui.test.ts:361:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'DELIVERY & ACCEPTANCE外部交付，核验后接回原任务以下附件均为外部来源；原任务 Agent 接受后沿原保存工具形成任务成果。原任务：四店会员资料一致性核查← 协作进展核查四店会员字段映射与重复记录待领取交付标准：覆盖字段映射并列出未核事项Agent 的验收结论原任务判断收到附件不表示专业质量通过。原任务 Agent 会在获准范围内核查内容、准确引用与未知事项；GitHub 的关闭状态不能替代验收。交付声明的实际引用尚无获准资产的实际引用记录，交付不作资产采用声明。查看资产取用 → 核对来源、版本与读取记录验收范围Host 校验身份、权限、清单与保存回执。原任务 Agent 判断专业内容与适用性；重要业务取舍回到用户及原 Case。',
+    expected: /已交付，待拉取或核验/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-work-panel-v2-ui.test.ts:305:1
+✖ a failed pull preservation remains visible without a local DeliveryRef and never offers business review (250.064941ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /交付未保全，不能验收/. Input:
+  
+  'EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。← 继续查看原任务GitHub 进展快照拉取 GitHub 最新进展上次成功拉取：2026/11/29 16:30:00（仅代表该次记录，非实时） 本地不默认轮询。已发布回执：Issue #42 · 修订 r1上次取得的外部状态已交付，待拉取或核验执行者：github-90210云端已登记交付，文件保全和原 Agent 核验分别记录。⇄核查四店会员字段映射与重复记录已交付，待拉取或核验GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单GitHub Issue #42 · 本地修订 r1本地保全尚未拉取到交付原任务核验尚未核验交付与原 Agent 核验查看资产取用查看本次授权取消外派并撤回访问云端快照 · 仅代表上次拉取已交付，待拉取或核验云端主状态已交付，待拉取或核验执行者github-90210（claim epoch 2）修订r1领取租约截止2026-11-29T09:00:00.000Z云端状态版本commit a1b2c3d4e5f60718293a4b5c6d7e8f9012345678 · seq 7云端接受时间2026/11/29 16:00:00证明状态写者与版本证明已核验云端是领取/开工/交付/按时性的唯一权威；本地只保存该次读取的投影，绝不用当前时刻改判云端已接受的提交。本地保全与原任务核验与云端接收分开尚未拉取到交付；云端交付经拉取保全后在此逐件显示。GitHub Issue 预览与交接规则只读当前修订没有待发布模板；已发布正文以发布回执与授权快照为准，本页不代外部宣称内容。云端与本地分开领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。已拉取回执与本地处理记录2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录 · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #422026-11-29T08:30:00.000Z · OptraCall Host 台账手动拉取成功云端 commit a1b2c3d4e5f6 · seq 7 · 状态 已交付，待拉取或核验（仅代表该次记录）本 Task 自动续接当前没有仍在授权中的自动核验。关闭自动核验的交付会保留待处理，可按需请原 Agent 核验单次；拉取本身不调用模型。'
+  
+      at TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-work-panel-v2-ui.test.ts:314:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。← 继续查看原任务GitHub 进展快照拉取 GitHub 最新进展上次成功拉取：2026/11/29 16:30:00（仅代表该次记录，非实时） 本地不默认轮询。已发布回执：Issue #42 · 修订 r1上次取得的外部状态已交付，待拉取或核验执行者：github-90210云端已登记交付，文件保全和原 Agent 核验分别记录。⇄核查四店会员字段映射与重复记录已交付，待拉取或核验GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单GitHub Issue #42 · 本地修订 r1本地保全尚未拉取到交付原任务核验尚未核验交付与原 Agent 核验查看资产取用查看本次授权取消外派并撤回访问云端快照 · 仅代表上次拉取已交付，待拉取或核验云端主状态已交付，待拉取或核验执行者github-90210（claim epoch 2）修订r1领取租约截止2026-11-29T09:00:00.000Z云端状态版本commit a1b2c3d4e5f60718293a4b5c6d7e8f9012345678 · seq 7云端接受时间2026/11/29 16:00:00证明状态写者与版本证明已核验云端是领取/开工/交付/按时性的唯一权威；本地只保存该次读取的投影，绝不用当前时刻改判云端已接受的提交。本地保全与原任务核验与云端接收分开尚未拉取到交付；云端交付经拉取保全后在此逐件显示。GitHub Issue 预览与交接规则只读当前修订没有待发布模板；已发布正文以发布回执与授权快照为准，本页不代外部宣称内容。云端与本地分开领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。已拉取回执与本地处理记录2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录 · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #422026-11-29T08:30:00.000Z · OptraCall Host 台账手动拉取成功云端 commit a1b2c3d4e5f6 · seq 7 · 状态 已交付，待拉取或核验（仅代表该次记录）本 Task 自动续接当前没有仍在授权中的自动核验。关闭自动核验的交付会保留待处理，可按需请原 Agent 核验单次；拉取本身不调用模型。',
+    expected: /交付未保全，不能验收/,
+    operator: 'match',
+    diff: 'simple'
+  }

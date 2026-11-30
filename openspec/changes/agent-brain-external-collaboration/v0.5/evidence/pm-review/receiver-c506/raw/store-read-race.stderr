@@ -1,0 +1,3 @@
+{"kind":"host-shutdown-start","at":"2026-11-30T09:21:11.112Z","pid":121541,"signal":"SIGTERM"}
+{"kind":"host-shutdown-complete","at":"2026-11-30T09:21:11.141Z","pid":121541,"signal":"SIGTERM","exitCode":0}
+{"kind":"host-process-exit","at":"2026-11-30T09:21:11.144Z","pid":121541,"exitCode":0,"reason":"signal_sigterm"}

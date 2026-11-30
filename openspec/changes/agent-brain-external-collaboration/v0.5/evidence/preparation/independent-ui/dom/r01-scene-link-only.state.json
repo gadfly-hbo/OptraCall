@@ -1,0 +1,275 @@
+{
+  "theme": "light",
+  "task": "analysis",
+  "scene": "link-only",
+  "github": true,
+  "mcp": true,
+  "assetError": false,
+  "assetIssue": null,
+  "enterpriseAssigned": true,
+  "origin": null,
+  "caseIssue": "quality",
+  "caseTab": "projects",
+  "caseScope": "current",
+  "drafts": {
+    "requirement": "请保留未知身份映射，不要自动合并会员。",
+    "analysis": "请保留未知身份映射，不要自动合并会员。",
+    "plan": "请保留未知身份映射，不要自动合并会员。",
+    "decision": "请保留未知身份映射，不要自动合并会员。",
+    "trial": "请保留未知身份映射，不要自动合并会员。",
+    "review": "请保留未知身份映射，不要自动合并会员。"
+  },
+  "internal": {},
+  "works": {
+    "analysis": {
+      "task": "analysis",
+      "id": "demo-work-55",
+      "issue": 55,
+      "revision": 1,
+      "status": "failed",
+      "grant": {
+        "goal": "核对四店合成资料的一致性，交回可追溯的差异表和说明。",
+        "scope": "核对四店字段映射与重复记录",
+        "forbidden": "不改生产；不联系会员；不扩大门店范围；不自动合并未知身份；不发布正式资产。",
+        "criteria": "列出准确差异位置、采用依据及版本、已做/未做/失败/未知事项，并交回可读取的报告正文或固定提交文件。",
+        "repo": "yunshan-demo/private-member-audit",
+        "accounts": [
+          "demo-executor-a"
+        ],
+        "disclosures": [
+          {
+            "id": "semantic",
+            "name": "会员与有效会员定义",
+            "v": "v2.1",
+            "text": "本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。"
+          },
+          {
+            "id": "mapping",
+            "name": "四店字段映射",
+            "v": "v0.5",
+            "text": "仅使用脱敏合成字段：甲店 member_key、乙店 member_id；掩码差异不能作为身份合并证据。"
+          }
+        ],
+        "hours": 24,
+        "autoResumeAllowed": true
+      },
+      "events": [
+        {
+          "title": "云端登记工作",
+          "text": "受审接单器按已批准策略记账；没有本地常驻轮询。",
+          "who": "GitHub 云端 / 模拟",
+          "n": 1,
+          "id": "C-1"
+        },
+        {
+          "title": "云端已确认领取",
+          "text": "核验 demo-executor-a，先保存唯一领取再发确认。本地是否在线不影响。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 2,
+          "id": "C-2"
+        },
+        {
+          "title": "执行者已报告开工",
+          "text": "同有效领取的独立开工回执；不凭领取确认推断开工。",
+          "who": "外部执行者 / GitHub 模拟",
+          "n": 3,
+          "id": "C-3"
+        },
+        {
+          "title": "云端收到交付登记",
+          "text": "按云端有效领取和提交时点登记；本地尚未拉取/保全/核验。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 4,
+          "id": "C-4"
+        },
+        {
+          "title": "一次授权已保存",
+          "text": "目标、工作片段、禁做、验收及确切外发摘录已固定。",
+          "who": "用户 / 模拟授权",
+          "n": 1,
+          "id": "L-1"
+        },
+        {
+          "title": "GitHub 发布回执已保存",
+          "text": "云端进展尚未拉取；此后变化由云端继续记录。",
+          "who": "原 Agent / 合成 GitHub",
+          "n": 2,
+          "id": "L-2"
+        },
+        {
+          "title": "手动拉取已完成",
+          "text": "只导入本次可信快照与交付；云端提交时间和本地保存时间分开。",
+          "who": "Host · 模拟回执",
+          "n": 7,
+          "id": "L-3"
+        }
+      ],
+      "claim": {
+        "id": "demo-cloud-claim-1",
+        "epoch": 1,
+        "active": false,
+        "principal": "demo-executor-a"
+      },
+      "delivery": {
+        "revision": 1,
+        "submittedAt": "2026-11-29T12:58:52.138Z",
+        "onTime": true,
+        "preserved": false,
+        "files": [
+          {
+            "name": "member-differences-r1.csv",
+            "state": "未保全：link",
+            "text": "row,item,result\n12,核查项A,仅按本 Issue 获准说明核查\n26,核查项B,对应关系UNKNOWN\n版本 r1：不自动合并身份，不修改生产。",
+            "bytes": 153
+          },
+          {
+            "name": "verification-notes-r1.md",
+            "state": "未保全：link",
+            "text": "# 核查说明 r1\n唯一正文标识：DELIVERY_BODY_R1_READABLE\n依据：会员与有效会员定义 v2.1：本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。；四店字段映射 v0.5：仅使用脱敏合成字段：甲店 member_key、乙店 member_id；掩码差异不能作为身份合并证据。。未读取 OptraCall 原资产库或 MCP。\n限制：未提供的资料未读取、未核验；身份对应关系保留未知。\n未做：生产修改、联系会员、正式资产发布。",
+            "bytes": 541
+          }
+        ],
+        "bad": "link"
+      },
+      "previous": [],
+      "paused": false,
+      "reads": false,
+      "publishCount": 1,
+      "localEvents": [
+        {
+          "title": "一次授权已保存",
+          "text": "目标、工作片段、禁做、验收及确切外发摘录已固定。",
+          "who": "用户 / 模拟授权",
+          "n": 1,
+          "id": "L-1"
+        },
+        {
+          "title": "GitHub 发布回执已保存",
+          "text": "云端进展尚未拉取；此后变化由云端继续记录。",
+          "who": "原 Agent / 合成 GitHub",
+          "n": 2,
+          "id": "L-2"
+        },
+        {
+          "title": "手动拉取已完成",
+          "text": "只导入本次可信快照与交付；云端提交时间和本地保存时间分开。",
+          "who": "Host · 模拟回执",
+          "n": 7,
+          "id": "L-3"
+        }
+      ],
+      "cloudStatus": "delivered",
+      "syncing": false,
+      "syncError": "",
+      "syncMessage": "本次进展已保存，默认不继续轮询。",
+      "syncToken": 1,
+      "lastSyncAt": "2026/11/29 20:58:53",
+      "syncedSeq": 4,
+      "grantExpired": false
+    }
+  },
+  "cloudWorks": {
+    "analysis": {
+      "isCloud": true,
+      "task": "analysis",
+      "id": "demo-work-55",
+      "issue": 55,
+      "revision": 1,
+      "status": "delivered",
+      "grant": {
+        "goal": "核对四店合成资料的一致性，交回可追溯的差异表和说明。",
+        "scope": "核对四店字段映射与重复记录",
+        "forbidden": "不改生产；不联系会员；不扩大门店范围；不自动合并未知身份；不发布正式资产。",
+        "criteria": "列出准确差异位置、采用依据及版本、已做/未做/失败/未知事项，并交回可读取的报告正文或固定提交文件。",
+        "repo": "yunshan-demo/private-member-audit",
+        "accounts": [
+          "demo-executor-a"
+        ],
+        "disclosures": [
+          {
+            "id": "semantic",
+            "name": "会员与有效会员定义",
+            "v": "v2.1",
+            "text": "本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。"
+          },
+          {
+            "id": "mapping",
+            "name": "四店字段映射",
+            "v": "v0.5",
+            "text": "仅使用脱敏合成字段：甲店 member_key、乙店 member_id；掩码差异不能作为身份合并证据。"
+          }
+        ],
+        "hours": 24,
+        "autoResumeAllowed": true
+      },
+      "events": [
+        {
+          "title": "云端登记工作",
+          "text": "受审接单器按已批准策略记账；没有本地常驻轮询。",
+          "who": "GitHub 云端 / 模拟",
+          "n": 1,
+          "id": "C-1"
+        },
+        {
+          "title": "云端已确认领取",
+          "text": "核验 demo-executor-a，先保存唯一领取再发确认。本地是否在线不影响。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 2,
+          "id": "C-2"
+        },
+        {
+          "title": "执行者已报告开工",
+          "text": "同有效领取的独立开工回执；不凭领取确认推断开工。",
+          "who": "外部执行者 / GitHub 模拟",
+          "n": 3,
+          "id": "C-3"
+        },
+        {
+          "title": "云端收到交付登记",
+          "text": "按云端有效领取和提交时点登记；本地尚未拉取/保全/核验。",
+          "who": "GitHub 接单器 / 模拟",
+          "n": 4,
+          "id": "C-4"
+        }
+      ],
+      "cloudSeq": 4,
+      "claim": {
+        "id": "demo-cloud-claim-1",
+        "epoch": 1,
+        "active": false,
+        "principal": "demo-executor-a"
+      },
+      "delivery": {
+        "revision": 1,
+        "submittedAt": "2026-11-29T12:58:52.138Z",
+        "onTime": true,
+        "preserved": false,
+        "files": [
+          {
+            "name": "member-differences-r1.csv",
+            "state": "仅云端引用登记，尚未本地保全",
+            "text": "row,item,result\n12,核查项A,仅按本 Issue 获准说明核查\n26,核查项B,对应关系UNKNOWN\n版本 r1：不自动合并身份，不修改生产。",
+            "bytes": 153
+          },
+          {
+            "name": "verification-notes-r1.md",
+            "state": "仅云端引用登记，尚未本地保全",
+            "text": "# 核查说明 r1\n唯一正文标识：DELIVERY_BODY_R1_READABLE\n依据：会员与有效会员定义 v2.1：本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。；四店字段映射 v0.5：仅使用脱敏合成字段：甲店 member_key、乙店 member_id；掩码差异不能作为身份合并证据。。未读取 OptraCall 原资产库或 MCP。\n限制：未提供的资料未读取、未核验；身份对应关系保留未知。\n未做：生产修改、联系会员、正式资产发布。",
+            "bytes": 541
+          }
+        ],
+        "bad": "link"
+      },
+      "previous": []
+    }
+  },
+  "localOpen": true,
+  "cloudHelper": true,
+  "syncFails": false,
+  "reads": [],
+  "assetKind": "全部",
+  "assetQuery": "",
+  "selectedAsset": "semantic",
+  "seq": 55,
+  "notice": "已切换合成场景；原草稿保留。"
+}

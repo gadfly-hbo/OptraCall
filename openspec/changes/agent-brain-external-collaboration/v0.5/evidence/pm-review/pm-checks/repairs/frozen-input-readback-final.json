@@ -1,0 +1,24 @@
+{
+  "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+  "atCandidate": "5e6a1b8fb4b065e1923364b7989469be8a93f758",
+  "frozenFiles": [
+    {
+      "path": "spec.md",
+      "bytes": 31571,
+      "sha256": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c",
+      "gitBytesEqual": true
+    },
+    {
+      "path": "tasks.md",
+      "bytes": 6482,
+      "sha256": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703",
+      "gitBytesEqual": true
+    },
+    {
+      "path": "ui-demo.html",
+      "bytes": 108566,
+      "sha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+      "gitBytesEqual": true
+    }
+  ]
+}

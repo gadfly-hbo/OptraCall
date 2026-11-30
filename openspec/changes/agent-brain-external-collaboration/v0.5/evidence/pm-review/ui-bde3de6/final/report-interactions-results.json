@@ -1,0 +1,221 @@
+{
+  "checks": [
+    {
+      "kind": "bounds",
+      "width": 1440,
+      "mode": "light",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 211.671875,
+          "right": 1408.328125,
+          "w": 1196.65625
+        },
+        {
+          "class": "task-entry-context",
+          "left": 211.671875,
+          "right": 1408.328125,
+          "w": 1196.65625
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 211.671875,
+          "right": 1408.328125,
+          "w": 1196.65625
+        },
+        {
+          "class": "pv-workspace",
+          "left": 211.671875,
+          "right": 1408.328125,
+          "w": 1196.65625
+        }
+      ]
+    },
+    {
+      "kind": "bounds",
+      "width": 1440,
+      "mode": "dark",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 211.671875,
+          "right": 1408.328125,
+          "w": 1196.65625
+        },
+        {
+          "class": "task-entry-context",
+          "left": 211.671875,
+          "right": 1408.328125,
+          "w": 1196.65625
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 211.671875,
+          "right": 1408.328125,
+          "w": 1196.65625
+        },
+        {
+          "class": "pv-workspace",
+          "left": 211.671875,
+          "right": 1408.328125,
+          "w": 1196.65625
+        }
+      ]
+    },
+    {
+      "kind": "bounds",
+      "width": 1024,
+      "mode": "light",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 202.515625,
+          "right": 1001.484375,
+          "w": 798.96875
+        },
+        {
+          "class": "task-entry-context",
+          "left": 202.515625,
+          "right": 1001.484375,
+          "w": 798.96875
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 202.515625,
+          "right": 1001.484375,
+          "w": 798.96875
+        },
+        {
+          "class": "pv-workspace",
+          "left": 202.515625,
+          "right": 1001.484375,
+          "w": 798.96875
+        }
+      ]
+    },
+    {
+      "kind": "bounds",
+      "width": 1024,
+      "mode": "dark",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 202.515625,
+          "right": 1001.484375,
+          "w": 798.96875
+        },
+        {
+          "class": "task-entry-context",
+          "left": 202.515625,
+          "right": 1001.484375,
+          "w": 798.96875
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 202.515625,
+          "right": 1001.484375,
+          "w": 798.96875
+        },
+        {
+          "class": "pv-workspace",
+          "left": 202.515625,
+          "right": 1001.484375,
+          "w": 798.96875
+        }
+      ]
+    },
+    {
+      "kind": "bounds",
+      "width": 390,
+      "mode": "light",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 12,
+          "right": 378,
+          "w": 366
+        },
+        {
+          "class": "task-entry-context",
+          "left": 12,
+          "right": 378,
+          "w": 366
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 12,
+          "right": 378,
+          "w": 366
+        },
+        {
+          "class": "pv-workspace",
+          "left": 12,
+          "right": 378,
+          "w": 366
+        }
+      ]
+    },
+    {
+      "kind": "reader-keyboard",
+      "width": 390,
+      "mode": "light",
+      "tabEscaped": false,
+      "focus": {
+        "text": "[3]",
+        "cls": "pv-citation"
+      }
+    },
+    {
+      "kind": "bounds",
+      "width": 390,
+      "mode": "dark",
+      "bounds": [
+        {
+          "class": "page-head task-view-head",
+          "left": 12,
+          "right": 378,
+          "w": 366
+        },
+        {
+          "class": "task-entry-context",
+          "left": 12,
+          "right": 378,
+          "w": 366
+        },
+        {
+          "class": "tabs task-view-tabs",
+          "left": 12,
+          "right": 378,
+          "w": 366
+        },
+        {
+          "class": "pv-workspace",
+          "left": 12,
+          "right": 378,
+          "w": 366
+        }
+      ]
+    },
+    {
+      "kind": "reader-keyboard",
+      "width": 390,
+      "mode": "dark",
+      "tabEscaped": false,
+      "focus": {
+        "text": "[3]",
+        "cls": "pv-citation"
+      }
+    }
+  ],
+  "options": [
+    {
+      "value": "060_reports/ui-original-report.md#66bc885358266b8a23d3bf8c90d85a9f47525c00cc0bf36b89d5b4a488ebdf5f",
+      "text": "060_reports/ui-original-report.md · 66bc885358"
+    },
+    {
+      "value": "060_reports/ui-source-evidence.md#d16632604bd7deb04abd797805a8d09cb206779a8f66e81af9a607f68d6d465f",
+      "text": "060_reports/ui-source-evidence.md · d16632604b"
+    }
+  ],
+  "at": "2026-11-30T11:50:09.677Z"
+}

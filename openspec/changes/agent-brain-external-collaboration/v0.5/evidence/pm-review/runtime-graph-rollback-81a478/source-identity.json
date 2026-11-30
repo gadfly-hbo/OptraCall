@@ -1,0 +1,16 @@
+{
+  "productCandidate": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "oldBinaryCandidate": "7f87aa8c1454a36e811c3a62929ac14050507ee6",
+  "priorRuntimeCandidate": "c506f9fe1dab3b521c86e78ebd2e5fb181dc8d0c",
+  "fixtureInitialStoreSource": "c506f9fe1dab3b521c86e78ebd2e5fb181dc8d0c",
+  "fixtureFinalStoreSource": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "diffFromPriorRuntime": [
+    "M\tsrc/host/external-work-store.ts",
+    "M\tsrc/host/ui/external-dispatch.css"
+  ],
+  "sharedDependencyDiffOldMainToCurrent": [],
+  "trackedStatus": {
+    "source-81a478": "?? node_modules\n",
+    "source-old-main": "?? node_modules\n"
+  }
+}

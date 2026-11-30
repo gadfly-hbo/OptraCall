@@ -1,0 +1,85 @@
+{
+  "candidate": "3459f7650e98cc1336132b857416e6746d050055",
+  "conclusion": "FAIL preserved",
+  "files": [
+    {
+      "path": "report.md",
+      "sha256": "330d51b363e174640e7e9bbe92c324b00f4d432db2bd4dfc9e51153531ec6c9b",
+      "bytes": 11116,
+      "original": "/workspace/OptraCall/.local/issue155-v05-review-3459/runtime/report.md"
+    },
+    {
+      "path": "matrix.csv",
+      "sha256": "d85be69f2eecc92905e118919ea9e32e2666764299a42e9e326491aa335e6c95",
+      "bytes": 16224,
+      "original": "/workspace/OptraCall/.local/issue155-v05-review-3459/runtime/matrix.csv"
+    },
+    {
+      "path": "matrix.json",
+      "sha256": "4449697d5d995553d8b8ee670846f061cc96f358347b08c509d62d08d673a79c",
+      "bytes": 24254,
+      "original": "/workspace/OptraCall/.local/issue155-v05-review-3459/runtime/matrix.json"
+    },
+    {
+      "path": "result.json",
+      "sha256": "9c98db51ed37584cda7c51a51a4218de6af352ffbd8b9c578497c0433fc0f3e9",
+      "bytes": 987,
+      "original": "/workspace/OptraCall/.local/issue155-v05-review-3459/runtime/result.json"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "493ccecd349f739edc27560f6920de07aae72e2903970853cc53b741447935a4",
+      "bytes": 13577,
+      "original": "/workspace/OptraCall/.local/issue155-v05-review-3459/runtime/manifest.json"
+    },
+    {
+      "path": "runhost-facts.json",
+      "sha256": "0a9279ce4926a628a0e1bc98094de0ee9aa627c6553fd0d87d5017345873d220",
+      "bytes": 47775,
+      "original": "/workspace/OptraCall/.local/issue155-v05-review-3459/runtime/runhost-facts.json"
+    },
+    {
+      "path": "supplement-disclosure-facts.json",
+      "sha256": "3fa7f9368e7d2c227597f3bdbe9a61594c21cfe24891a0e661fb71db595fbba5",
+      "bytes": 5613,
+      "original": "/workspace/OptraCall/.local/issue155-v05-review-3459/runtime/supplement-disclosure-facts.json"
+    },
+    {
+      "path": "supplement-source-facts.json",
+      "sha256": "69da9b0037c22bba75eb705eb3295cff2fe15f63d7d440a355c569551ae31b99",
+      "bytes": 6205,
+      "original": "/workspace/OptraCall/.local/issue155-v05-review-3459/runtime/supplement-source-facts.json"
+    },
+    {
+      "path": "delivery-metadata-budget-facts.json",
+      "sha256": "668b5dac3ef0c2a9cd9d89bc7d124bc2bf74d9090cdeefbc9486eb39050e9db9",
+      "bytes": 2403,
+      "original": "/workspace/OptraCall/.local/issue155-v05-review-3459/runtime/delivery-metadata-budget-facts.json"
+    },
+    {
+      "path": "runhost-probe.ts",
+      "sha256": "86e0ca7d1e26d54b7bc3e337159c5ae48daf1a6f78880a2b9622de6a16b1c3f7",
+      "bytes": 9114,
+      "original": "/workspace/OptraCall/.local/issue155-v05-review-3459/runtime/runhost-probe.ts"
+    },
+    {
+      "path": "supplement-disclosure-probe.ts",
+      "sha256": "fce630ea586a28ec625c006f89335c4bb8c105286e2e91a5e577166b902a11bf",
+      "bytes": 4199,
+      "original": "/workspace/OptraCall/.local/issue155-v05-review-3459/runtime/supplement-disclosure-probe.ts"
+    },
+    {
+      "path": "supplement-source-probe.ts",
+      "sha256": "0776730f9d41a87571d0a754d52f9dbabb074a646f0b24c930b3f2f22aa40127",
+      "bytes": 5008,
+      "original": "/workspace/OptraCall/.local/issue155-v05-review-3459/runtime/supplement-source-probe.ts"
+    },
+    {
+      "path": "delivery-metadata-budget-probe.ts",
+      "sha256": "0b3fe22f92cb9d69d7946503c54273db3b6061a55a220a9716fddf17f31ae94e",
+      "bytes": 3530,
+      "original": "/workspace/OptraCall/.local/issue155-v05-review-3459/runtime/delivery-metadata-budget-probe.ts"
+    }
+  ],
+  "notExported": "Original native, Provider request bodies, private credentials/configuration and temporary runtime roots remain outside the public package. This copy index enumerates only exported necessary synthetic evidence; the original manifest is not a claim that all its paths were exported."
+}

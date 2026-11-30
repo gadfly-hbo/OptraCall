@@ -1,0 +1,45 @@
+✔ issue_comment(created) 真实事件形状：调用 E12a handleIssueCommentEvent 完成 register+claim (5.545792ms)
+✔ 缺配置文件/无效配置：失败关闭，零适配器调用 (4.438708ms)
+✔ 运行环境核对：错仓库/错 workflow ref/错代码版本/缺令牌均失败关闭 (5.672208ms)
+✔ 事件文件超上限/结构非法/未知 action：失败关闭 (3.887541ms)
+✔ PR 评论防御性跳过：零写入零确认（workflow 层已排除，入口再兜底） (0.780042ms)
+✔ workflow_dispatch 显式补扫：走 rescanIssue，处理全部未处理评论；输入非法失败关闭 (2.838292ms)
+✔ run 身份证明不可得：失败关闭（非零退出），零写入 (0.718375ms)
+✔ 普通非工单 Issue：register 无效按 skipped 退出 0（不使每次评论都失败） (0.595833ms)
+✔ 任意异常只记录受控 reason：错误消息中的敏感文本不进日志 (0.499458ms)
+✔ loadCloudReceiverConfig/readIssueCommentEventFile 直接合同 (1.638167ms)
+✔ 全部证明可得时 ready:true，且逐项 checks pass (1.330792ms)
+✔ Host 默认未配置：ready:false 且零探针调用——不猜测、不自动安装、不扩大权限 (0.076667ms)
+✔ 配置缺失字段/错版本格式/空受信写者/写者用显示名：config-invalid 失败关闭 (0.193917ms)
+✔ 受审版本上 workflow 文件缺失或证明不可得：不 ready，原因分开 (0.151583ms)
+✔ 状态 ref 缺失或不可读：不 ready (0.087583ms)
+✔ 保护撤销（未强制/允许 force/未限制写者）与保护证明不可得：不 ready (0.109709ms)
+✔ run 关系不可证明（无可读 run／错仓库／错 workflow／错代码版本／不受信写者）：不 ready (0.179209ms)
+✔ 请求使用官方 REST 头：Accept、X-GitHub-Api-Version=2026-03-10、Bearer 令牌、User-Agent (22.939ms)
+✔ 凭据脱敏：HTTP 失败错误不携带令牌、URL 查询或响应正文 (0.283166ms)
+✔ updateRef：force=true 直接拒绝且零请求；PATCH 恒 force:false；422/409→CloudRefConflictError (0.6505ms)
+✔ updateRef：PATCH 404 → POST 初始化创建 ref；创建冲突同样映射 CloudRefConflictError (0.425833ms)
+✔ git 数据面映射：readRef 404→null、readCommit/readTree/readBlob 参数与解码、truncated 失败关闭 (0.9175ms)
+✔ 写入面参数：createBlob/createTree/createCommit 的 POST 端点与请求体 (0.323208ms)
+✔ readIssue/readComments/createComment：字段映射、PR 标记、404→null (0.28925ms)
+✔ readComments：per_page=100 分页合并、有界页数、字段与 edited 状态派生 (0.562792ms)
+✔ 超时与取消：每请求超时、外部 AbortSignal 生效，中止后不返回部分数据 (26.353125ms)
+✔ 响应字节上限：超限立即中止并失败关闭，不返回内容 (0.566375ms)
+✔ readRun：映射真实 run/event/workflow/headSHA 与受信 writerId；不可得即 null（显示名不是身份） (0.330875ms)
+✔ readRun：/user 解析结果缓存（不重复请求）；解析失败返回 null 不猜测写者 (0.267916ms)
+✔ 集成：register+claim 经 REST 桥完成，先持久后 ACK，force 恒 false，422 冲突重读重算 (4.394542ms)
+✔ 集成：run 不可读或写者不受信时失败关闭，零状态写入、零评论 (0.209416ms)
+✔ 触发面只有 issue_comment(created/edited/deleted) 与维护者显式 workflow_dispatch，无暗触发 (2.715792ms)
+✔ PR 评论被 job 级条件明确排除（issue_comment 对 PR 也触发） (0.128583ms)
+✔ 权限最小化：只 contents:write、issues:write、actions:read (0.0675ms)
+✔ 并发：同 Issue 串行组、不取消进行中、queue:max（只辅助排队，不代替持久 CAS） (0.043542ms)
+✔ 第三方 action 固定完整官方 SHA（与 check.yml 相同版本，不升级），Node 25.9.0，超时 10 分钟，凭据不落盘 (0.3855ms)
+✔ 无脚本注入：run 不内联表达式、入口固定为受信处理器脚本，未信任输入只经环境变量 (0.364959ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 208.86825

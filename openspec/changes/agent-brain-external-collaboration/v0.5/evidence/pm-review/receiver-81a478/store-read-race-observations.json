@@ -1,0 +1,150 @@
+{
+  "candidate": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "filesystemInterleaving": {
+    "oldInode": 2673465,
+    "oldLinksBefore": 1,
+    "oldLinksAfterAtomicStoreSave": 0,
+    "oldOpenedBytesStillValid": true
+  },
+  "scope": "Only own synthetic Host ledger; original Store APIs, actual normal runHost/public HTTP GET, no source/package/permission edits",
+  "concurrent": {
+    "successfulGets": 4320,
+    "failedGets": 0,
+    "writes": 1800,
+    "errors": [],
+    "quietReadStatuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "finalLedgerJsonValid": true,
+    "finalVersion": 1801
+  },
+  "strictNegatives": [
+    {
+      "variant": "hardlink",
+      "response": {
+        "status": 503,
+        "body": {
+          "code": "external_store_corrupt",
+          "message": "外派操作未完成；原任务与输入保留，请核对外派台账后重试。"
+        }
+      },
+      "inodePreserved": true,
+      "sizePreserved": true,
+      "nlinkBefore": 2,
+      "nlinkAfter": 2,
+      "originalBytesPreserved": true,
+      "fdBefore": 24,
+      "fdAfter": 24
+    },
+    {
+      "variant": "symlink",
+      "response": {
+        "status": 503,
+        "body": {
+          "code": "external_store_corrupt",
+          "message": "外派操作未完成；原任务与输入保留，请核对外派台账后重试。"
+        }
+      },
+      "inodePreserved": true,
+      "sizePreserved": true,
+      "nlinkBefore": 1,
+      "nlinkAfter": 1,
+      "originalBytesPreserved": true,
+      "fdBefore": 24,
+      "fdAfter": 24
+    },
+    {
+      "variant": "malformed-json",
+      "response": {
+        "status": 503,
+        "body": {
+          "code": "external_store_corrupt",
+          "message": "外派操作未完成；原任务与输入保留，请核对外派台账后重试。"
+        }
+      },
+      "inodePreserved": true,
+      "sizePreserved": true,
+      "nlinkBefore": 1,
+      "nlinkAfter": 1,
+      "originalBytesPreserved": true,
+      "fdBefore": 24,
+      "fdAfter": 24
+    },
+    {
+      "variant": "malformed-schema",
+      "response": {
+        "status": 503,
+        "body": {
+          "code": "external_store_corrupt",
+          "message": "外派操作未完成；原任务与输入保留，请核对外派台账后重试。"
+        }
+      },
+      "inodePreserved": true,
+      "sizePreserved": true,
+      "nlinkBefore": 1,
+      "nlinkAfter": 1,
+      "originalBytesPreserved": true,
+      "fdBefore": 24,
+      "fdAfter": 24
+    },
+    {
+      "variant": "oversize",
+      "response": {
+        "status": 503,
+        "body": {
+          "code": "external_store_corrupt",
+          "message": "外派操作未完成；原任务与输入保留，请核对外派台账后重试。"
+        }
+      },
+      "inodePreserved": true,
+      "sizePreserved": true,
+      "nlinkBefore": 1,
+      "nlinkAfter": 1,
+      "originalBytesPreserved": true,
+      "fdBefore": 24,
+      "fdAfter": 24
+    },
+    {
+      "variant": "directory",
+      "response": {
+        "status": 503,
+        "body": {
+          "code": "external_store_corrupt",
+          "message": "外派操作未完成；原任务与输入保留，请核对外派台账后重试。"
+        }
+      },
+      "inodePreserved": true,
+      "sizePreserved": true,
+      "nlinkBefore": 2,
+      "nlinkAfter": 2,
+      "originalBytesPreserved": true,
+      "fdBefore": 24,
+      "fdAfter": 24
+    }
+  ],
+  "integrityAfterStrict": {
+    "sha256": "daa2d6b1d635e3967e0593ba462cd432577d6eeffc02456c9fdb78348dd9aa72",
+    "expectedSha256": "daa2d6b1d635e3967e0593ba462cd432577d6eeffc02456c9fdb78348dd9aa72",
+    "version": 1801,
+    "expectedVersion": 1801
+  }
+}

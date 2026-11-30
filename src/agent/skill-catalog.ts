@@ -2,11 +2,15 @@ import path from 'node:path';
 import { readFileSync, readdirSync, lstatSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { loadSkills, getAgentDir } from './sdk.ts';
+/** The same member set is used for the fixed package digest and bound reads. */
+export function isSkillPackageMemberName(name: string): boolean {
+  return !['.git', 'node_modules', '.DS_Store', '__pycache__', '.pytest_cache', '.mypy_cache', '.ruff_cache'].includes(name) && !name.endsWith('.pyc');
+}
 export function packageIdentity(filePath: string) {
   const root = path.dirname(filePath), entries: [string, string][] = []; let bytes = 0;
   const visit = (directory: string) => {
     for (const entry of readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)) {
-      if (['.git', 'node_modules', '.DS_Store', '__pycache__', '.pytest_cache', '.mypy_cache', '.ruff_cache'].includes(entry.name) || entry.name.endsWith('.pyc')) continue;
+      if (!isSkillPackageMemberName(entry.name)) continue;
       const target = path.join(directory, entry.name), stat = lstatSync(target);
       if (stat.isSymbolicLink() || !stat.isFile() && !stat.isDirectory()) throw new Error('skill_package_identity_unavailable');
       if (stat.isDirectory()) { visit(target); continue; }

@@ -1,0 +1,229 @@
+{
+  "candidate": "52aea8064da415ed537781471d8ef0b2aec3e878",
+  "frozen": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+  "facts": [
+    {
+      "product": "work",
+      "bounds": [
+        {
+          "tag": "DIV",
+          "cls": "page-head task-view-head",
+          "text": "TASK / 通用云端工作台状态核对项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。",
+          "left": 30,
+          "right": 360,
+          "width": 330
+        },
+        {
+          "tag": "DIV",
+          "cls": "task-entry-context",
+          "text": "原归属：通用 Task项目 · 独立UI · 云合成项目　/　原任务归属保持独立打开原任务 · 未因浏览自动带入 Cas",
+          "left": 30,
+          "right": 360,
+          "width": 330
+        },
+        {
+          "tag": "NAV",
+          "cls": "tabs task-view-tabs",
+          "text": "任务对话报告与成果保留的草稿外部协作",
+          "left": 30,
+          "right": 360,
+          "width": 330
+        },
+        {
+          "tag": "HEADER",
+          "cls": "page-heading external-work-heading",
+          "text": "EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "tag": "SECTION",
+          "cls": "ed-card",
+          "text": "云端与本地分开领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。已发送的披",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        }
+      ]
+    },
+    {
+      "product": "delivery",
+      "bounds": [
+        {
+          "tag": "DIV",
+          "cls": "page-head task-view-head",
+          "text": "TASK / 通用云端工作台状态核对项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。",
+          "left": 30,
+          "right": 360,
+          "width": 330
+        },
+        {
+          "tag": "DIV",
+          "cls": "task-entry-context",
+          "text": "原归属：通用 Task项目 · 独立UI · 云合成项目　/　原任务归属保持独立打开原任务 · 未因浏览自动带入 Cas",
+          "left": 30,
+          "right": 360,
+          "width": 330
+        },
+        {
+          "tag": "NAV",
+          "cls": "tabs task-view-tabs",
+          "text": "任务对话报告与成果保留的草稿外部协作",
+          "left": 30,
+          "right": 360,
+          "width": 330
+        },
+        {
+          "tag": "HEADER",
+          "cls": "page-heading external-work-heading",
+          "text": "DELIVERY & ACCEPTANCE外部交付，核验后接回原任务以下附件均为外部来源；原任务 Agent 接受后沿原",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "tag": "SECTION",
+          "cls": "ed-card",
+          "text": "交付声明的实际引用尚无获准资产的实际引用记录，交付不作资产采用声明。查看资产取用 → 核对来源、版本与读取记录",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        }
+      ]
+    },
+    {
+      "product": "assets",
+      "bounds": [
+        {
+          "tag": "DIV",
+          "cls": "page-head task-view-head",
+          "text": "TASK / 分析四店资料一致性核查项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。",
+          "left": 30,
+          "right": 360,
+          "width": 330
+        },
+        {
+          "tag": "DIV",
+          "cls": "task-entry-context",
+          "text": "原归属：分析 Task项目 · 四店会员资料核查 · 合成　/　原任务归属保持独立打开原任务 · 未因浏览自动带入 Ca",
+          "left": 30,
+          "right": 360,
+          "width": 330
+        },
+        {
+          "tag": "NAV",
+          "cls": "tabs task-view-tabs",
+          "text": "任务对话报告与成果保留的草稿外部协作",
+          "left": 30,
+          "right": 360,
+          "width": 330
+        },
+        {
+          "tag": "HEADER",
+          "cls": "page-heading external-work-heading",
+          "text": "LOCAL ASSET MCP语义与分析依据当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "tag": "SECTION",
+          "cls": "ed-card",
+          "text": "当前项目可查用的资产本地 MCP 已有会话记录类型 全部语义分析查找 查找会员与有效会员定义 · 合成enterpris",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        },
+        {
+          "tag": "SECTION",
+          "cls": "ed-card",
+          "text": "读取与外发分开这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。同一原资产 Store、准确版本、来",
+          "left": 16,
+          "right": 374,
+          "width": 358
+        }
+      ]
+    },
+    {
+      "demo": "work",
+      "bounds": [
+        {
+          "tag": "DIV",
+          "cls": "page-head",
+          "text": "TASK / 分析四店资料一致性核查按需内部完成或外派工作片段，结果回到原任务。← 原项目",
+          "left": 14,
+          "right": 376,
+          "width": 362
+        },
+        {
+          "tag": "NAV",
+          "cls": "tabs",
+          "text": "任务对话报告与成果保留的草稿外部协作",
+          "left": 14,
+          "right": 376,
+          "width": 362
+        }
+      ]
+    },
+    {
+      "demo": "delivery",
+      "bounds": [
+        {
+          "tag": "DIV",
+          "cls": "page-head",
+          "text": "TASK / 分析四店资料一致性核查按需内部完成或外派工作片段，结果回到原任务。← 原项目",
+          "left": 14,
+          "right": 376,
+          "width": 362
+        },
+        {
+          "tag": "NAV",
+          "cls": "tabs",
+          "text": "任务对话报告与成果保留的草稿外部协作",
+          "left": 14,
+          "right": 376,
+          "width": 362
+        },
+        {
+          "tag": "DIV",
+          "cls": "page-head",
+          "text": "DELIVERY交付与原 Agent 核验正文可读取、文件已保全与业务接受分别表示。← 协作进展",
+          "left": 14,
+          "right": 376,
+          "width": 362
+        },
+        {
+          "tag": "SECTION",
+          "cls": "card",
+          "text": "尚未收到交付等待执行者按 Issue 规则交回，不提前生成成功回执。",
+          "left": 14,
+          "right": 376,
+          "width": 362
+        }
+      ]
+    },
+    {
+      "demo": "assets",
+      "bounds": [
+        {
+          "tag": "DIV",
+          "cls": "page-head",
+          "text": "LOCAL ASSET MCP语义与分析依据本地读取沿原权限；不依赖 GitHub 或外派领取。外部 Agent 本期不",
+          "left": 14,
+          "right": 376,
+          "width": 362
+        },
+        {
+          "tag": "SECTION",
+          "cls": "card",
+          "text": "当前项目可查用的资产本地 MCP 就绪类型 全部语义分析查找 查找会员与有效会员定义语义 · v2.1 · SAP 已发",
+          "left": 14,
+          "right": 376,
+          "width": 362
+        }
+      ]
+    }
+  ],
+  "at": "2026-11-30T10:43:56.589Z"
+}

@@ -1,0 +1,9 @@
+file:///workspace/OptraCall/.local/issue155-review-2/runtime/independent-chain.mjs:86
+const until=async(fn,label,ms=25000)=>{const end=Date.now()+ms;while(Date.now()<end){const v=await fn();if(v)return v;await delay(30);}throw Error(`timeout ${label}`);};
+                                                                                                                                             ^
+
+Error: timeout live same native review and settled
+    at until (file:///workspace/OptraCall/.local/issue155-review-2/runtime/independent-chain.mjs:86:142)
+    at async file:///workspace/OptraCall/.local/issue155-review-2/runtime/independent-chain.mjs:127:18
+
+Node.js v25.9.0

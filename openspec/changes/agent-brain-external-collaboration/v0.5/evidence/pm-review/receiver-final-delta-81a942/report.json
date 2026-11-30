@@ -1,0 +1,40 @@
+{
+  "productBase": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "requestedEvidenceHead": "81a942aafe5855d032d10cc74ac3a4b7df08f6a5",
+  "sourceEquivalentArchiveHead": "ba79f15d8e056795046bbeeb81097bfdf8748ff0",
+  "reviewer": "/root/v05_3459_receiver_review non-author; source/tests/spec read-only; no delegation",
+  "result": "PASS_SCOPED_SOURCE_APPLICABILITY",
+  "scope": "Receiver/connector/pull/control/owner-projection source applicability and PM status overclaim audit; unchanged longchain/heavy stress not mechanically rerun. New same-trace report evidence is a separately identified BDE supplement. Not whole-product/UI/CI acceptance.",
+  "findingsInScope": [],
+  "sourceConclusion": {
+    "allProductionPaths": "Compared all src/scripts/.github/package manifests: BDE→81a942 exact; BDE→ba79 only extra terminalLF removed from task-skill-read.ts and protection.ts. No behavioral authority/protocol delta. delta-summary.json records all changed paths.",
+    "inherited81": "Receiver, RestAdapter, App auth/identity, rulesets/readiness, postCASseal, sharedDhead, originalconnector/preservation/control/Store code unchanged from81 except earlier alreadyreviewed additive GETdeliveries projection and current CNR helper. 81 scoped single-trace receiver→read/review and RW01 stress/safety evidence remain valid to their exact original boundary.",
+    "inherited9b": "Owner-scoped additive DTO reads original local facts only, no GitHubfetch, Storemutate/newnative. 9b actual8GET ledger/version same and model/GH0 applies to unchanged route; old9b UI stale refresh finding was separate and subsequently changed, not covered by this backendPASS.",
+    "CNR": "Only backendchange9b→BDE is readonly verification-sessions legacy public live/closing readiness helper. Exact helper matches peer e53 source; publicdomain exact81. Peer scopedPASS is attributed peer evidence, not ownruntime rerun.",
+    "fixedSources": "source-equivalence.json contains45 critical files with exact Gitobject SHA256 across81/9b/BDE/81a942/5ea, frozenconfirmation byte hashes; delta-summary adds wholeproductiontree comparison throughba79."
+  },
+  "statusAudit": {
+    "original": "Read pm-delivery-status at requested81a942 plus later8e14 correction.",
+    "AB08_09_10_13_16": "Qualified synthetic engineering claims consistent with preserved actualHost/originalconnector/receiver/realGit evidence and inherited targetednegative paths; no realplatformreadiness/install adopted. For concurrency, UNKNOWN, deadline and sharedDhead examples, original109/81 underlying matrices remain the substantive evidence rather than every claim being newly run atBDE.",
+    "AB20InitialOverclaim": "81 actualreceiver→read/review did not write_report;9404 same native→write_report slice used Store seeded preserved input. These are adjacent slices. Reported toPM; corrected8e14aea6cea9e11e96383fe0e739ae4a5c983cb1 explicitly narrows row and preserves oldhistory.",
+    "AB20NewSupplement": "Separate followup-bde3de6-report-chain now supplies actualsamework/delivery/manifest/native receiver→originalpull→Pi4reads/review→write_report→exactpersistentbytes; no directStoregrant/delivery/inboxseed. This is new evidence, not retroactive81/9404 expansion.",
+    "E04_E05_E07_E12": "Engineering scoped statements supported, provided realApp signing/fullbypass visibility/protectioncredentials/Actionsinstall/realplatform normalusage remain NOT_RUN and missingproof is failclosed. No newdefaultGHpoll ornewAgent creation found.",
+    "pending": "FullCheck/currentheadCI/mainCI/PR/merge/userGate/realUI acceptance owned by respectivePM/reviewers; this report does not infer completion from their RUNNING status or earlier partialPASS.",
+    "remote": "Earlier own9b remote81package readback retained. root pm-checks/repairs/remote-bde3de6-readback.json is attributedroot evidence, not an additional remote fetch by thisreviewer."
+  },
+  "fourPrinciples": {
+    "HostEnvironment": "Source delta keeps Host in resource/owner/provenance/readiness/persistence role. CNR uses publicdomain facts to withhold readiness while live/closing, no authority change or modeljudgment.",
+    "AgentAutonomy": "Actual sameoriginalPi tools decide/read/review/write under syntheticProvider. Hostread/projection never synthesizes professionaldecision; synthetic engineering test is not professional correctness.",
+    "ReusePi": "Original Task/native/Interface3/publicdomain/MCP/originalreport tools remain reused; no secondRuntime,SDKpatch or unofficialdependency change. Native continuation and ownerbound controls remain originalcontracts.",
+    "ReduceHumanWork": "Explicitauthorization/manualpull/check only; no defaultGHpoll ormodelturn fromlocalview refresh. Exactproventerminal permitsinternalcontinuation under preserved quota/UNKNOWN controls. UIreadfocus/refresh result must follow independentactualbrowser evidence."
+  },
+  "frozenBaseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1; spec/tasks/demo SHA unchanged; baseline independently read before candidates, not merely author summaries.",
+  "oldResults": "All original3459/6d67/109/32/c506FAIL unchanged;81/9b scopedPASS retain originalscope. old-reports-integrity.json rechecks necessary oldreport hashes.",
+  "notRun": [
+    "New heavyreceiver/RW01 regressions intentionally not repeated because implementation unchanged;81rawfinite-load results remain bounded empirical evidence.",
+    "ActualGitHubApp installation/credential/protection/fullbypass-entitlement/Actions signing/run/platformconfiguration/refmutation; source/publicofficialcontract research remainsconditional.",
+    "Realmodels/business/professionalvalidity/devices/macOS adoption; actualUIbrowser/fullCheck/headCI/mainCI/PR/merge/userGate bythisreviewer.",
+    "OwnnewremoteBDEbyte readback; rootnewremote evidence explicitly attributed."
+  ],
+  "generatedAt": "2026-11-30T12:08:58.776623+00:00"
+}

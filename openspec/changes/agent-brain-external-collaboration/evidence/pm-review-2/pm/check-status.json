@@ -1,0 +1,8 @@
+{
+  "status": "INCOMPLETE_KNOWN_FAILURE",
+  "known_failure": "tests/external-agent-port-host.test.ts restricted profiles -> sdk_operation_failed cause unsupported_protection; isolated rerun also fails",
+  "reason": "二审必修问题已确认且独立报告收尾，按用户要求复核后停止；中止尚未结束的全库测试，不记全量PASS，不改测试来取绿。",
+  "runner_pids": [
+    19968
+  ]
+}

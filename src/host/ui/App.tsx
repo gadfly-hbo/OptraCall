@@ -29,6 +29,7 @@ import { studioExecutionOwner } from '../../../extensions/business-plugins/studi
 import { associateStudioEnterprise, studioRequest, readStudioOperation, readStudioWorkspace, checkedStudioAnalysisTarget, studioTaskUrl, StudioRequestError } from './studio-api.ts';
 import type { StudioSystem, StudioWorkspace } from './studio-api.ts';
 import { SemanticContextPanel } from './SemanticContextPanel.tsx';
+import { isSemanticGraphResult } from './semantic-context-client.ts';
 import { semanticRecordsForAssistant } from './semantic-context-history.ts';
 import { PersonalContextHistory } from './PersonalContextHistory.tsx';
 import { PersonalContextTargetPicker, PersonalContextSelectionNotice, personalTargetLabel, type PersonalContextChoice } from './PersonalContextControls.tsx';
@@ -58,6 +59,7 @@ import { ConclusionReviewPanel } from './ConclusionReviewPanel.tsx';
 import { carryConclusionReview } from './conclusion-review-client.ts';
 import { ReportCalculationReview } from './ReportCalculationReview.tsx';
 import { TaskWorkflow } from './TaskWorkflow.tsx';
+import { TaskExternalFrame, TaskDraftDesk, TaskEntryBanner, TaskViewTabs, TaskViewTitle, TaskWorkflowDisclosure } from './TaskViewChrome.tsx';
 import { CaseBoard } from './CaseBoard.tsx';
 import { initialCaseMapView } from './case-star-map-view.ts';
 import { initialCaseRelationUi } from './CaseRelationsPanel.tsx';
@@ -86,6 +88,15 @@ import type { RequirementContextSelection } from './requirement-types.ts';
 import { taskPurpose } from '../task-assignment.ts';
 import { FoundationOverview } from './FoundationOverview.tsx';
 import { TaskReportDesk, type TaskReportDeskPersistedState } from './TaskReportDesk.tsx';
+import { TaskWorkModeCard, TaskRetentionCard } from './TaskWorkModeCard.tsx';
+import { ExternalGrantSnapshotDrawer } from './ExternalGrantSnapshotDrawer.tsx';
+import { ExternalDispatchDrawer } from './ExternalDispatchDrawer.tsx';
+import { ExternalWorkPanel } from './ExternalWorkPanel.tsx';
+import { ExternalDeliveryPanel } from './ExternalDeliveryPanel.tsx';
+import { ExternalAssetAccessPanel } from './ExternalAssetAccessPanel.tsx';
+import { chooseInternalCompletion, type ExternalAuthorizeResult } from './external-dispatch-client.ts';
+import type { ExternalTaskSummary } from '../external-work-types.ts';
+import './external-dispatch.css';
 import { WorkspaceHome, type WorkspaceHomeReportTarget } from './WorkspaceHome.tsx';
 import { WorkspaceSearchDialog } from './WorkspaceSearchDialog.tsx';
 import { resolveInitialWorkspaceView, type HomeFoundationId, type WorkspaceSearchTarget } from './workspace-home-model.ts';
@@ -203,11 +214,16 @@ export function App() {
     const projectId = params.get('project'), taskId = params.get('task'), caseId = params.get('case');
     return projectId && taskId && caseId ? { taskKey: taskKey(projectId, taskId), caseId } : undefined;
   });
-  const [taskPanelByTask, setTaskPanelByTask] = useState<Record<string, 'chat' | 'report'>>(() => {
+  const [taskPanelByTask, setTaskPanelByTask] = useState<Record<string, 'chat' | 'report' | 'draft' | 'external' | 'delivery' | 'assets'>>(() => {
     const params = new URL(window.location.href).searchParams;
     const projectId = params.get('project'), taskId = params.get('task');
     return projectId && taskId && params.get('panel') === 'report' ? { [taskKey(projectId, taskId)]: 'report' } : {};
   });
+  // S6a: external collaboration — right-column work-mode card, dispatch drawer and the external work page.
+  const [externalSummaryByTask, setExternalSummaryByTask] = useState<Record<string, ExternalTaskSummary>>({});
+  const [dispatchDrawerTask, setDispatchDrawerTask] = useState<{ projectId: string; taskId: string }>();
+  const [grantSnapshotWork, setGrantSnapshotWork] = useState<{ projectId: string; taskId: string; workId: string }>();
+  const [dispatchNonce, setDispatchNonce] = useState(0);
   const [reportPreviewOpenByTask, setReportPreviewOpenByTask] = useState<Record<string, boolean>>({});
   const [deskStateByTask, setDeskStateByTask] = useState<Record<string, TaskReportDeskPersistedState>>({});
   const [autoOpenReportKey, setAutoOpenReportKey] = useState<string>();
@@ -280,7 +296,7 @@ export function App() {
   const [projectSpaceOpen, setProjectSpaceOpen] = useState(true);
   const sidebarModal = useViewport('(max-width: 760px)');
   const inspectorModal = useViewport('(max-width: 1100px)');
-  const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth > 760), [filesOpen, setFilesOpen] = useState(() => window.innerWidth > 1100 && new URL(window.location.href).searchParams.get('panel') !== 'report');
+  const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth > 760), [filesOpen, setFilesOpen] = useState(false);
   const [projectDialogOpen, setProjectDialogOpen] = useState(false), [taskDialogProject, setTaskDialogProject] = useState<ClientProject>(), [renameTarget, setRenameTarget] = useState<ClientProject>(), [projectActionId, setProjectActionId] = useState<string>();
   const [capabilityUpdating, setCapabilityUpdating] = useState(false);
   const [taskInspector, setTaskInspector] = useState<{ key: string; section: 'report' | 'conclusion' }>();
@@ -411,6 +427,7 @@ export function App() {
         const terminal = value.task.lastRun?.status !== 'running';
         changeUI(key, old => ({ ...old, ...(terminal ? { posting: false, failedPrompt: value.task.lastRun?.status === 'failed' ? old.failedPrompt : undefined } : {}), error: lastRunError(value.task) ?? old.error, notice: value.task.lastRun?.status === 'cancelled' ? '已读回停止状态，已保存的部分输出仍保留。' : old.notice }));
         setFilesRevision(previous => previous + 1);
+        setDispatchNonce(previous => previous + 1);
       },
     }).catch(error => {
       rejectReady(error);
@@ -426,6 +443,7 @@ export function App() {
     const key = taskKey(projectId, taskId);
     if (event.type === 'snapshot') {
       if (!event.statusOnly) applySnapshot(key, event.snapshot);
+      if (!event.statusOnly) setDispatchNonce(previous => previous + 1);
       changeUI(key, old => ({ ...old, connected: true, ...(event.statusOnly ? {
         status: event.snapshot.status, requestId: event.snapshot.status === 'running' ? event.snapshot.lastRun?.requestId : undefined,
       } : {}) }));
@@ -441,11 +459,18 @@ export function App() {
       const native = event.event;
       if (native.type === 'message_start' && native.message?.role === 'assistant') changeUI(key, old => ({ ...old, streaming: '', finalReceived: false }));
       if (native.type === 'tool_execution_start') changeUI(key, old => ({ ...old, toolStatus: `正在执行 ${native.toolName ?? '工具'}`, status: 'running' }));
-      if (native.type === 'tool_execution_end') changeUI(key, old => ({ ...old, toolStatus: undefined }));
+      if (native.type === 'tool_execution_end') {
+        changeUI(key, old => ({ ...old, toolStatus: undefined }));
+        if (native.toolName === 'external_work_publish' || native.toolName === 'external_delivery_review') setDispatchNonce(previous => previous + 1);
+      }
       if (native.type === 'message_end' && native.message) { const message = native.message; if (message.role === 'assistant' && !message.nativeEntryId) unconfirmedReplies.current.add(message); changeUI(key, old => { const snapshot = old.snapshot ?? { sessionId: key, messages: [], tools: [], status: 'running' as const, sdkVersion: '' }, previous = snapshot.messages.at(-1), duplicate = previous && JSON.stringify(previous) === JSON.stringify(message); return { ...old, snapshot: { ...snapshot, messages: duplicate ? snapshot.messages : [...snapshot.messages, message] }, ...(message.role === 'assistant' ? { streaming: '', finalReceived: true } : {}), ...(message.role === 'user' ? { optimistic: undefined } : {}) }; }); }
       return;
     }
     if (event.type === 'run.settled') {
+      // Refresh only the already-persisted local ledger. Nested native tools,
+      // failed/UNKNOWN writes and recovery must not require page navigation;
+      // this never invokes a GitHub pull or starts another Agent turn.
+      setDispatchNonce(previous => previous + 1);
       changeUI(key, old => old.requestId && event.requestId !== old.requestId ? old : ({ ...old, status: 'idle', posting: false, toolStatus: undefined, streaming: '', optimistic: undefined, requestId: undefined, uiRequests: [], deferredRequestId: undefined, error: event.outcome === 'failed' ? [diagnosticText(event.diagnostic), event.error].filter(Boolean).join(' ') || '本次回复未完成，请检查配置后显式重试。' : undefined, failedPrompt: event.outcome === 'failed' ? old.failedPrompt : undefined, notice: event.outcome === 'cancelled' ? '已停止，已保存的部分输出仍保留。' : diagnosticText(event.diagnostic) ?? old.notice }));
       if (event.statusOnly) updateTask(projectId, taskId, task => task.lastRun?.id === event.requestId ? { ...task, lastRun: { ...task.lastRun, status: event.outcome } } : task);
       else void refreshTask(projectId, taskId).catch(error => changeUI(key, old => ({ ...old, error: safeError(error) })));
@@ -802,7 +827,7 @@ export function App() {
         writeRejectedSend(projectId, taskId, null);
         clearLocalDraftIfUnchanged();
       } else if (definitelyRejected || personal.length > 0 || error instanceof HostRequestError) {
-        if ((draftVersions.current.get(key) ?? 0) === draftVersionBeforeSend && !draftQueues.current.has(key)) {
+        if (text === targetTask.draft && (draftVersions.current.get(key) ?? 0) === draftVersionBeforeSend && !draftQueues.current.has(key)) {
           await persistDraft(projectId, taskId, text).catch(() => {});
         }
         if (definitelyRejected && rejectedMessage) {
@@ -869,12 +894,16 @@ export function App() {
     });
   };
   const refreshProjects = async () => { const saved = await listProjects(); for (const project of saved) mergeProject(project); };
-  const boardTask = async (project: ClientProject, task: ClientTask, selection?: CaseContextSelection) => {
+  const taskBrowseReturnFocus = useRef<HTMLElement | null>(null);
+  const taskBrowseReturnPending = useRef(false);
+  const restoreCaseTaskReturnFocus = useCallback(() => { if (!taskBrowseReturnPending.current) return false; taskBrowseReturnPending.current = false; const target = taskBrowseReturnFocus.current; if (!target?.isConnected) return false; target.focus({ preventScroll: true }); return true; }, []);
+  const boardTask = async (project: ClientProject, task: ClientTask, selection?: CaseContextSelection, browse?: { caseId: string; caseTitle?: string }) => {
     const key = taskKey(project.id, task.id);
     try {
       setTaskPanelByTask(previous => ({ ...previous, [key]: 'chat' }));
       if (!selection) {
-        setActiveTaskSourceCase(undefined);
+        taskBrowseReturnFocus.current = browse ? document.activeElement as HTMLElement : null;
+        setActiveTaskSourceCase(browse ? { taskKey: key, ...browse } : undefined);
         await chooseTask(project, task, false);
         setReportCaseReturn(undefined);
         return;
@@ -1057,7 +1086,8 @@ export function App() {
     : activeKey && activeTaskSourceCase?.taskKey === activeKey
       ? { caseId: activeTaskSourceCase.caseId, caseTitle: activeTaskSourceCase.caseTitle }
       : undefined;
-  const currentTaskPanel: 'chat' | 'report' = view === 'chat' && activeKey ? (taskPanelByTask[activeKey] ?? 'chat') : 'chat';
+  const currentTaskPanel: 'chat' | 'report' | 'draft' | 'external' | 'delivery' | 'assets' = view === 'chat' && activeKey ? (taskPanelByTask[activeKey] ?? 'chat') : 'chat';
+  const externalCount = activeKey ? (externalSummaryByTask[activeKey]?.works.filter(work => work.status !== 'cancelled').length ?? 0) : 0;
   useEffect(() => {
     if (view !== 'chat' || !activeId) return;
     const url = new URL(window.location.href);
@@ -1075,7 +1105,7 @@ export function App() {
     }
     if (url.href !== window.location.href) window.history.replaceState(null, '', url);
   }, [view, activeId, activeTaskId, currentTaskPanel, currentTaskSourceCase?.caseId, inspectedVersion?.relativePath, inspectedVersion?.sha256]);
-  const switchTaskPanel = (panel: 'chat' | 'report') => {
+  const switchTaskPanel = (panel: 'chat' | 'report' | 'draft' | 'external' | 'delivery' | 'assets') => {
     if (!activeKey) return;
     setTaskPanelByTask(previous => ({ ...previous, [activeKey]: panel }));
     if (panel === 'report') {
@@ -1083,7 +1113,71 @@ export function App() {
       setFilesOpen(false);
     }
   };
-  const chatContent = active && activeTask ? (view === 'chat' && currentTaskPanel === 'report' ? (
+  // R-U2 冻结 taskEntryBanner：返回链沿用既有 setCaseFocus/reportCaseReturn 路径，不新建权威。
+  const returnActiveTaskSourceCase = () => {
+    if (!active || !activeTask || !currentTaskSourceCase) return;
+    if (!taskBrowseReturnFocus.current?.isConnected && caseFocus !== currentTaskSourceCase.caseId) { setCaseFocus(currentTaskSourceCase.caseId); setCaseFocusSeq(seq => seq + 1); }
+    lastWorkspace.current = 'cases';
+    setView('cases');
+    taskBrowseReturnPending.current = true;
+  };
+  const openActiveTaskLinkedCase = () => {
+    const issueCaseId = active && activeTask?.assignment?.issue?.caseId;
+    if (!active || !issueCaseId) return;
+    setAutoOpenReportKey(undefined);
+    setCaseFocus(issueCaseId);
+    setCaseFocusSeq(seq => seq + 1);
+    setCaseIssueFocus(undefined);
+    lastWorkspace.current = 'cases';
+    setView('cases');
+  };
+  const activeProposal = current?.snapshot?.messages.slice().reverse().flatMap(message => {
+    if (message.role !== 'toolResult' || message.toolName !== 'external_work_propose' || message.isError) return [];
+    try {
+      const value = JSON.parse(nativeMessageText(message));
+      const p = value.proposal;
+      return value.type === 'optracall.external-work-proposal' && value.projectId === active?.id && value.taskId === activeTask?.id && p && ['goal', 'scope', 'forbidden', 'summary', 'deliveryCriteria'].every(key => typeof p[key] === 'string' && p[key].trim()) ? [p as import('../external-work-proposal.ts').ExternalWorkProposal] : [];
+    } catch { return []; }
+  })[0];
+  const activeTaskTypeLabel = activeTask?.assignment ? taskPurpose[activeTask.assignment.type].label.replace(/\s+[A-Za-z].*$/, '') : '通用';
+  const externalChrome = { typeLabel: activeTaskTypeLabel, taskName: activeTask?.name ?? '', projectName: active?.name ?? '', sourceTitle: currentTaskSourceCase?.caseTitle || currentTaskSourceCase?.caseId, onReturnCase: currentTaskSourceCase ? returnActiveTaskSourceCase : undefined, externalCount, onSwitch: switchTaskPanel };
+  const chatContent = active && activeTask ? (view === 'chat' && currentTaskPanel === 'external' ? (
+    <TaskExternalFrame {...externalChrome}><ExternalWorkPanel
+      key={`external-${activeKey}`}
+      projectId={active.id}
+      taskId={activeTask.id}
+      taskName={activeTask.name}
+      archived={Boolean(active.archivedAt || activeTask.archivedAt)}
+      panel={currentTaskPanel}
+      externalCount={externalCount}
+      refreshToken={dispatchNonce}
+      onSwitchPanel={switchTaskPanel}
+      onOpenDrawer={() => setDispatchDrawerTask({ projectId: active.id, taskId: activeTask.id })}
+      onOpenGrantSnapshot={workId => setGrantSnapshotWork({ projectId: active.id, taskId: activeTask.id, workId })}
+    /></TaskExternalFrame>
+  ) : view === 'chat' && currentTaskPanel === 'delivery' ? (
+    <TaskExternalFrame {...externalChrome}><ExternalDeliveryPanel
+      key={`delivery-${activeKey}`}
+      projectId={active.id}
+      taskId={activeTask.id}
+      taskName={activeTask.name}
+      refreshToken={dispatchNonce}
+      onSwitchPanel={switchTaskPanel}
+    /></TaskExternalFrame>
+  ) : view === 'chat' && currentTaskPanel === 'assets' ? (
+    <TaskExternalFrame {...externalChrome}><ExternalAssetAccessPanel
+      key={`assets-${activeKey}`}
+      projectId={active.id}
+      taskId={activeTask.id}
+      taskName={activeTask.name}
+      graphs={current?.snapshot?.messages.flatMap(message => {
+        if (message.role !== 'toolResult' || message.isError) return [];
+        try { const result = JSON.parse(nativeMessageText(message)); return isSemanticGraphResult(result) ? [result] : []; } catch { return []; }
+      })}
+      onSwitchPanel={switchTaskPanel}
+      onOpenSettings={() => openSettingsView('connection-settings')}
+    /></TaskExternalFrame>
+  ) : view === 'chat' && currentTaskPanel === 'report' ? (
     <TaskReportDesk
       key={`desk-${activeKey}`}
       projectId={active.id}
@@ -1093,6 +1187,9 @@ export function App() {
       taskTypeLabel={activeTask.assignment ? taskPurpose[activeTask.assignment.type].label : undefined}
       initialReport={inspectedVersion}
       sourceCase={currentTaskSourceCase}
+      onReturnSourceCase={returnActiveTaskSourceCase}
+      taskChrome={<><TaskViewTitle typeLabel={activeTaskTypeLabel} taskName={activeTask.name} actions={<button type="button" className="secondary-button" onClick={() => openHomeProject(active.id)}>← 原项目</button>} /><TaskEntryBanner typeLabel={activeTaskTypeLabel} projectName={active.name} sourceTitle={currentTaskSourceCase?.caseTitle || currentTaskSourceCase?.caseId} onReturnCase={currentTaskSourceCase ? returnActiveTaskSourceCase : undefined} /><TaskViewTabs current="report" externalCount={externalCount} onSwitch={switchTaskPanel} /></>}
+      retention={<TaskRetentionCard taskName={activeTask.name} hasDraft={Boolean(activeTask.draft.trim())} sourceCase={currentTaskSourceCase ?? (activeTask.assignment?.issue ? { caseId: activeTask.assignment.issue.caseId, caseTitle: '原关联 Case' } : undefined)} onOpenReport={() => switchTaskPanel('report')} onOpenDraft={() => switchTaskPanel('draft')} onOpenAssets={() => switchTaskPanel('assets')} onOpenCase={currentTaskSourceCase ? returnActiveTaskSourceCase : activeTask.assignment?.issue ? openActiveTaskLinkedCase : undefined} />}
       persistedState={activeKey ? deskStateByTask[activeKey] : undefined}
       onPersistedStateChange={next => {
         if (!activeKey) return;
@@ -1102,6 +1199,8 @@ export function App() {
         setInspectedReport(activeKey && version ? { key: activeKey, version } : undefined);
       }}
       onSwitchToChat={() => switchTaskPanel('chat')}
+      onSwitchTaskPanel={panel => switchTaskPanel(panel)}
+      externalCount={externalCount}
       onOpenProject={() => openHomeProject(active.id)}
       onOpenCase={caseId => {
         setAutoOpenReportKey(undefined);
@@ -1118,45 +1217,47 @@ export function App() {
         selectInspector('conclusion');
       }}
     />
+  ) : view === 'chat' && currentTaskPanel === 'draft' ? (
+    <TaskDraftDesk
+      typeLabel={activeTaskTypeLabel}
+      taskName={activeTask.name}
+      projectName={active.name}
+      sourceTitle={currentTaskSourceCase?.caseTitle || currentTaskSourceCase?.caseId}
+      onReturnCase={currentTaskSourceCase ? returnActiveTaskSourceCase : undefined}
+      draft={activeTask.draft}
+      externalCount={externalCount}
+      draftSaving={current?.draftSaving}
+      onDraftChange={value => { void persistDraft(active.id, activeTask.id, value).catch(() => {}); }}
+      onSave={() => { void persistDraft(active.id, activeTask.id, activeTask.draft).then(() => changeUI(activeKey!, old => ({ ...old, notice: '草稿已保存在原任务；未发送不发布。' }))).catch(error => changeUI(activeKey!, old => ({ ...old, error: safeError(error) }))); }}
+      onSwitch={panel => switchTaskPanel(panel)}
+    />
   ) : <div className={`chat-page ${view === 'chat' ? 'analysis-chat-page' : ''} ${messages.length || current?.streaming || current?.optimistic ? 'has-messages' : ''}`}>
-        {view !== 'studio' && (
-          <div className="task-mode-strip" role="region" aria-label="任务视图与来源">
-            <div className="task-mode-strip-inner">
-              <div className="task-mode-tabs" role="group" aria-label="任务工作视图">
-                <button type="button" aria-pressed={true} onClick={() => switchTaskPanel('chat')}>
-                  <span className="pv-chat-icon" aria-hidden="true" />
-                  任务对话
-                </button>
-                <button type="button" aria-pressed={false} onClick={() => switchTaskPanel('report')}>
-                  <span className="pv-paper-icon" aria-hidden="true" />
-                  结论报告
-                </button>
-              </div>
-              {currentTaskSourceCase && (
-                <div className="task-mode-source-case">
-                  <span>来源 Case · <strong>{currentTaskSourceCase.caseTitle || currentTaskSourceCase.caseId}</strong></span>
-                  <button
-                    type="button"
-                    className="text-button"
-                    onClick={() => {
-                      setCaseFocus(currentTaskSourceCase.caseId);
-                      setCaseFocusSeq(seq => seq + 1);
-                      setCaseIssueFocus(undefined);
-                      setReportCaseReturn({ caseId: currentTaskSourceCase.caseId, projectId: active.id, taskId: activeTask.id });
-                      lastWorkspace.current = 'cases';
-                      setView('cases');
-                    }}
-                  >
-                    返回来源 Case
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
+        {view !== 'studio' && <>
+        <TaskViewTitle
+          typeLabel={activeTaskTypeLabel}
+          taskName={activeTask.name}
+          actions={<>
+            <button type="button" className="secondary-button" onClick={() => openHomeProject(active.id)}>← 原项目</button>
+            {activeTask.assignment?.issue && <button type="button" className="secondary-button" onClick={openActiveTaskLinkedCase}>查看原关联 Case</button>}
+          </>}
+        />
+        <TaskEntryBanner
+          typeLabel={activeTaskTypeLabel}
+          projectName={active.name}
+          sourceTitle={currentTaskSourceCase?.caseTitle || currentTaskSourceCase?.caseId}
+          onReturnCase={currentTaskSourceCase ? returnActiveTaskSourceCase : undefined}
+        />
+        <TaskViewTabs
+          current={currentTaskPanel === 'delivery' || currentTaskPanel === 'assets' ? 'external' : currentTaskPanel}
+          externalCount={externalCount}
+          onSwitch={panel => switchTaskPanel(panel)}
+        />
+        </>}
+        <div className={view === 'studio' ? 'task-workspace-layout is-single' : 'task-workspace-layout'}>
+        <div className="task-workspace-main">
         {view !== 'studio' && <TaskUsageContext projectId={active.id} task={activeTask} providedContext={current?.snapshot?.capabilities?.semanticContext} />}
         {archived && <div className="archive-banner" role="status"><span>{active.archivedAt ? '项目' : '任务'}已归档，当前为只读查看。</span><button className="secondary-button" disabled={Boolean(projectActionId)} onClick={() => { if (active.archivedAt) void projectAction(active, 'restore'); else void taskArchiveAction(true); }}>恢复原记录</button></div>}
-        {view !== 'studio' && <><TaskWorkflow projectName={active.name} taskName={activeTask.name} status={archived ? '已归档 · 只读' : currentStatus} busy={busy} hasMessages={Boolean(messages.length)} hasReply={Boolean(lastAssistant)} requirementTitle={attachedRequirement?.title} onFiles={openTaskFiles} onRequirements={openTaskRequirements} onAnalyze={() => { textarea.current?.focus(); }} onResults={() => { resultsPanel.current?.scrollIntoView({ block: 'nearest' }); resultsPanel.current?.focus({ preventScroll: true }); }} /><div className="task-workflow"><button type="button" className="text-button" disabled={busy || Boolean(active.archivedAt)} onClick={() => { void taskArchiveAction(Boolean(activeTask.archivedAt)); }}>{activeTask.archivedAt ? '恢复原任务' : '归档此任务'}</button></div></>}
+        {view !== 'studio' && <TaskWorkflowDisclosure><TaskWorkflow projectName={active.name} taskName={activeTask.name} status={archived ? '已归档 · 只读' : currentStatus} busy={busy} hasMessages={Boolean(messages.length)} hasReply={Boolean(lastAssistant)} requirementTitle={attachedRequirement?.title} onFiles={openTaskFiles} onRequirements={openTaskRequirements} onAnalyze={() => { textarea.current?.focus(); }} onResults={() => { resultsPanel.current?.scrollIntoView({ block: 'nearest' }); resultsPanel.current?.focus({ preventScroll: true }); }} /><div className="task-workflow"><button type="button" className="text-button" disabled={busy || Boolean(active.archivedAt)} onClick={() => { void taskArchiveAction(Boolean(activeTask.archivedAt)); }}>{activeTask.archivedAt ? '恢复原任务' : '归档此任务'}</button></div></TaskWorkflowDisclosure>}
         {view !== 'studio' && <TaskCapabilityNavigation onOpen={openTaskCapability} />}
         <ConversationDrawer key={activeKey} title={view === 'studio' ? '资产建设 Agent' : '任务对话 · ' + activeTask.name} className="workspace-conversation-task">
         {!messages.length && !current?.streaming && !current?.optimistic ? <p className="task-start-hint">{archived ? '此任务尚无对话，恢复原记录后可继续。' : '从一个问题开始，告诉 Pi 你想了解什么。'}</p> : <div className="message-scroll"><div className="messages" role="log" aria-label="对话记录" aria-live="off">{conversationItems.map(renderConversationItem)}{current?.optimistic && <article className="message user"><div className="message-author"><span className="user-mark">你</span><strong>你</strong><span>正在确认发送</span></div><div className="message-content">{current.optimistic}</div></article>}{current?.streaming && <article className="message assistant streaming-message"><AgentAuthor model={activeTask.configuration.model} status="正在回复" /><div className="message-content">{renderAssistantText(current.streaming)}</div></article>}{busy && !current?.streaming && <p className="run-progress" role="status">{current?.toolStatus ?? (current?.opening ? '正在打开任务…' : 'Pi 正在处理…')}</p>}<div ref={end} /></div></div>}
@@ -1196,10 +1297,37 @@ export function App() {
           <button type="button" className="text-button task-case-trigger" disabled={archived || busy} onClick={() => { setComparisonContexts(previous => ({ ...previous, [activeKey!]: { project: structuredClone(active), task: structuredClone(activeTask), personal: structuredClone(attachedPersonal) } })); setComparisonKey(activeKey); }}>准备增量验证</button>
           {!archived && <button type="button" className="text-button task-case-trigger" onClick={event => { event.currentTarget.focus({preventScroll:true}); showManagement({area:'gsa',stage:'adopt'},{kind:'task',projectId:active.id,taskId:activeTask.id}); }}>带着本任务去核对新增 Case</button>}
           </section>}
+        </div>
+        </div>
+        {view !== 'studio' && <aside className="task-workspace-rail" aria-label="工作方式与本任务保留">
+          <TaskWorkModeCard
+            key={`work-mode-${activeKey}`}
+            projectId={active.id}
+            taskId={activeTask.id}
+            proposal={activeProposal}
+            prepareReady={Boolean(current?.connected)}
+            onPrepare={() => { void send('请根据本任务目标和已有材料，判断哪些片段适合外派。需要外派时准备一份可确认的外派建议，列明准确目标、工作片段、禁做事项和验收要求；不要创建工单或发布，保留现有任务草稿。也请说明可以在 OptraCall 内完成的方式。'); }}
+            busy={contextLocked || capabilityUpdating}
+            archived={archived}
+            refreshToken={dispatchNonce}
+            onSummary={summary => setExternalSummaryByTask(previous => ({ ...previous, [activeKey!]: summary }))}
+            onAuthorize={() => setDispatchDrawerTask({ projectId: active.id, taskId: activeTask.id })}
+            onOpenWork={() => switchTaskPanel('external')}
+          />
+          <TaskRetentionCard
+            taskName={activeTask.name}
+            hasDraft={Boolean(activeTask.draft.trim())}
+            sourceCase={currentTaskSourceCase ?? (activeTask.assignment?.issue ? { caseId: activeTask.assignment.issue.caseId, caseTitle: '原关联 Case' } : undefined)}
+            onOpenReport={() => switchTaskPanel('report')}
+            onOpenDraft={() => switchTaskPanel('draft')}
+            onOpenAssets={() => switchTaskPanel('assets')}
+            onOpenCase={currentTaskSourceCase ? returnActiveTaskSourceCase : activeTask.assignment?.issue ? openActiveTaskLinkedCase : undefined}
+          />
+        </aside>}
         </div><footer className="workspace-footer">本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据</footer>
       </div>) : null;
   const sidebarWorkspaceLabel = sidebarEnterpriseName || '当前工作区';
-  return <div className="app" data-daily-workspace={!inSettings && !helpOpen && (view === 'home' || view === 'cases' || view === 'projects' || Boolean(casePreparation)) ? 'true' : undefined} data-preparing-case={Boolean(casePreparation) || undefined} data-theme={theme} data-build="decision-case-daily-workspace">
+  return <div className="app" data-daily-workspace={!inSettings && !helpOpen && (view === 'home' || view === 'cases' || view === 'projects' || Boolean(casePreparation)) ? 'true' : undefined} data-task-workspace={!inSettings && view === 'chat' && active && activeTask ? 'true' : undefined} data-preparing-case={Boolean(casePreparation) || undefined} data-theme={theme} data-build="decision-case-daily-workspace">
     {personalChoice && <PersonalContextTargetPicker projects={projects} lockedTaskKeys={Object.keys(ui).filter(key => Boolean(ui[key]?.uncertainPersonalSend))} title={personalChoice.title} onClose={() => setPersonalChoice(undefined)} onSelect={(project, task) => {
       if (project.archivedAt || task.archivedAt) return;
       const key = taskKey(project.id, task.id), choice = personalChoice;
@@ -1236,6 +1364,36 @@ export function App() {
       {globalError && <div className="global-notice" role="alert"><span>{globalError}</span><button className="text-button" onClick={async () => { try { await refreshConfigurations(); const saved = await listProjects(); for (const project of saved) mergeProject(project); setGlobalError(''); } catch {} }}>重新连接</button><button className="text-button" onClick={() => setGlobalError('')}>关闭提示</button></div>}{globalNotice && <p className="project-notice" role="status">{globalNotice}</p>}
       {studioProjectAssociationPending && <div className="global-notice" role="alert"><span>项目 {studioProjectAssociationPending.projectId} 已创建；企业关联结果 UNKNOWN，原请求保持。</span><button type="button" className="secondary-button" onClick={() => { void inspectStudioProjectAssociation(); }}>核对原企业关联结果</button></div>}
       {studioUsePending && <div className="global-notice" role="alert"><span>进入分析结果 UNKNOWN；原请求 {studioUsePending.requestId} 保留，未重复创建任务。</span><button type="button" className="secondary-button" onClick={() => { void inspectStudioUse(); }}>核对原创建结果</button></div>}
+      {dispatchDrawerTask && active && activeTask && dispatchDrawerTask.projectId === active.id && dispatchDrawerTask.taskId === activeTask.id && !archived && <ExternalDispatchDrawer
+        open
+        projectId={active.id}
+        taskId={activeTask.id}
+        taskName={activeTask.name}
+        piece={activeTask.name}
+        proposal={activeProposal}
+        repositories={[...(activeTask.serviceConnections?.github?.repositories ?? [])]}
+        sourceCaseRef={activeTask.assignment?.issue ? { caseId: activeTask.assignment.issue.caseId, issueId: activeTask.assignment.issue.issueId } : undefined}
+        busy={capabilityUpdating || contextLocked}
+        onClose={() => setDispatchDrawerTask(undefined)}
+        onChooseInternal={() => { void chooseInternalCompletion(active.id, activeTask.id).catch(() => {}); setDispatchNonce(value => value + 1); setDispatchDrawerTask(undefined); }}
+        onAuthorized={(result: ExternalAuthorizeResult) => {
+          const key = taskKey(active.id, activeTask.id);
+          setDispatchNonce(value => value + 1);
+          setDispatchDrawerTask(undefined);
+          setTaskPanelByTask(previous => ({ ...previous, [key]: 'external' }));
+          changeUI(key, old => ({ ...old, notice: `外派授权已确认（工作 ${result.work.workId.slice(0, 8)}…）；已请原任务 Agent 在授权范围内自主推进发布，真实进度见「外部协作」页。` }));
+        }}
+      />}
+      {grantSnapshotWork && active && activeTask && grantSnapshotWork.projectId === active.id && grantSnapshotWork.taskId === activeTask.id && <ExternalGrantSnapshotDrawer
+        open
+        projectId={active.id}
+        taskId={activeTask.id}
+        taskName={activeTask.name}
+        workId={grantSnapshotWork.workId}
+        busy={capabilityUpdating || contextLocked}
+        onClose={() => setGrantSnapshotWork(undefined)}
+        onCancelled={() => { setGrantSnapshotWork(undefined); setDispatchNonce(value => value + 1); }}
+      />}
       <HelpPage open={helpOpen} onBack={closeHelp} />
       <div hidden={helpOpen} className="workbench-content"><div className="workbench-view">
       {(inSettings || personalMounted || webSearchMounted) && <section className="settings-page" aria-labelledby="settings-title" hidden={!inSettings}>
@@ -1287,7 +1445,7 @@ export function App() {
       {capabilityMounted.includes('simlab') && <div className="workspace-page-gutter" hidden={view !== 'simlab'} style={{ display: view === 'simlab' ? 'flex' : 'none', flexDirection: 'column', flex: 1, minWidth: 0, minHeight: 0, overflow: 'auto' }}><SimLabPage backLabel="返回原工作" key={simlabTarget ? JSON.stringify(simlabTarget) : `simlab-records:${capabilityReturn.current.simlab?.projectId || ''}`} initialProjectId={capabilityReturn.current.simlab?.projectId} initialSelection={simlabTarget} projects={projects} onOpenTask={(project, task) => { void chooseTask(project, task); }} onBack={() => backFromCapability('simlab')} /></div>}
       {capabilityMounted.includes('model-pack') && <div className="workspace-page-gutter" hidden={view !== 'model-pack'} style={{ display: view === 'model-pack' ? 'flex' : 'none', flexDirection: 'column', flex: 1, minWidth: 0, minHeight: 0, overflow: 'auto' }}><ModelRegistryPage backLabel="返回原工作" onBack={() => backFromCapability('model-pack')} /></div>}
       {!inSettings && !helpOpen && (view === 'cases' || view === 'projects') && <DecisionCaseTabs area={view === 'projects' ? 'projects' : 'overview'} onSelect={next => { if (next === 'projects') { setCaseProjectTarget(undefined); openWorkspace('projects'); } else { void flushWorkspaceInputs().then(allowed => { if (allowed) { setCaseOverviewSeq(seq => seq + 1); openWorkspace('cases'); } else setGlobalError('输入尚未保存，已保留在当前事项。'); }); } }} />}
-      {caseWorkspaceMounted && <div hidden={view!=='cases'||inSettings||helpOpen} style={{display:view==='cases'&&!inSettings&&!helpOpen?'contents':'none'}}>{<CaseBoard returnProject={caseProjectOrigin && projects.some(project => project.id === caseProjectOrigin.projectId) ? { caseId: caseProjectOrigin.caseId, name: projects.find(project => project.id === caseProjectOrigin.projectId)!.name, onReturn: () => { setCaseProjectTarget(undefined); setProjectReturnFocus(caseProjectOrigin.projectId); setProjectFocusSeq(seq => seq + 1); openWorkspace('projects'); } } : undefined} overviewRequest={caseOverviewSeq} refreshSeq={caseBoardRefreshSeq} onDetailOpenChange={setCaseDetailOpen} visible={view==='cases'&&!inSettings&&!helpOpen} initialRequest={caseRequestFocus} onPrepareCase={input=>{void flushWorkspaceInputs().then(ok=>{if(ok)setCasePreparation(input??{});});}} initialCreate={caseCreatePending} onInitialCreateConsumed={() => setCaseCreatePending(false)} onCaseChanged={() => setHomeRefreshToken(value => value + 1)} onTeachReview={owner=>showManagement(owner.role==='goal'?{area:'gsa',stage:'goals'}:{area:'strategy',stage:'strategy-versions'},undefined,owner)} onReviewGoals={source=>showManagement({area:'gsa',stage:'adopt'},source)} initialSource={caseSource} initialGoal={goalForCase} onInitialGoalConsumed={() => setGoalForCase(undefined)} mapView={caseMapView} onMapViewChange={setCaseMapView} relationUi={caseRelationUi} onRelationUiChange={setCaseRelationUi} onOpenProject={(project, issue) => { if (issue) openProjectCollaboration(project,issue); else { setCaseProjectTarget(project.id); setProjectFocusSeq(seq => seq + 1); openWorkspace('projects'); } }} decisionUi={caseDecisionUi} onDecisionUiChange={(ownerKey, update) => setCaseDecisionUi(previous => ({ ...previous, [ownerKey]: update(previous[ownerKey] ?? emptyCaseDecisionUiState) }))} currentWork={activeId && activeTaskId ? { projectId: activeId, taskId: activeTaskId } : undefined} onOpenDecisionBoard={target => { setFeedbackReview(target); openWorkspace('decision'); }} initialCaseId={caseFocus} initialCaseSeq={caseFocusSeq} initialIssueId={caseIssueFocus} reportReturn={reportCaseReturn} mode={caseMode} onModeChange={setCaseMode} projects={projects} configurations={configurations} onOpenTask={(project, task, context) => { void boardTask(project, task, context); }} onCreateTask={(project, intent) => showTaskDialog(project, document.activeElement as HTMLElement, intent)} onProjectChange={refreshProjects} />}</div>}
+      {caseWorkspaceMounted && <div hidden={view!=='cases'||inSettings||helpOpen} style={{display:view==='cases'&&!inSettings&&!helpOpen?'contents':'none'}}>{<CaseBoard restoreTaskReturnFocus={restoreCaseTaskReturnFocus} returnProject={caseProjectOrigin && projects.some(project => project.id === caseProjectOrigin.projectId) ? { caseId: caseProjectOrigin.caseId, name: projects.find(project => project.id === caseProjectOrigin.projectId)!.name, onReturn: () => { setCaseProjectTarget(undefined); setProjectReturnFocus(caseProjectOrigin.projectId); setProjectFocusSeq(seq => seq + 1); openWorkspace('projects'); } } : undefined} overviewRequest={caseOverviewSeq} refreshSeq={caseBoardRefreshSeq} onDetailOpenChange={setCaseDetailOpen} visible={view==='cases'&&!inSettings&&!helpOpen} initialRequest={caseRequestFocus} onPrepareCase={input=>{void flushWorkspaceInputs().then(ok=>{if(ok)setCasePreparation(input??{});});}} initialCreate={caseCreatePending} onInitialCreateConsumed={() => setCaseCreatePending(false)} onCaseChanged={() => setHomeRefreshToken(value => value + 1)} onTeachReview={owner=>showManagement(owner.role==='goal'?{area:'gsa',stage:'goals'}:{area:'strategy',stage:'strategy-versions'},undefined,owner)} onReviewGoals={source=>showManagement({area:'gsa',stage:'adopt'},source)} initialSource={caseSource} initialGoal={goalForCase} onInitialGoalConsumed={() => setGoalForCase(undefined)} mapView={caseMapView} onMapViewChange={setCaseMapView} relationUi={caseRelationUi} onRelationUiChange={setCaseRelationUi} onOpenProject={(project, issue) => { if (issue) openProjectCollaboration(project,issue); else { setCaseProjectTarget(project.id); setProjectFocusSeq(seq => seq + 1); openWorkspace('projects'); } }} decisionUi={caseDecisionUi} onDecisionUiChange={(ownerKey, update) => setCaseDecisionUi(previous => ({ ...previous, [ownerKey]: update(previous[ownerKey] ?? emptyCaseDecisionUiState) }))} currentWork={activeId && activeTaskId ? { projectId: activeId, taskId: activeTaskId } : undefined} onOpenDecisionBoard={target => { setFeedbackReview(target); openWorkspace('decision'); }} initialCaseId={caseFocus} initialCaseSeq={caseFocusSeq} initialIssueId={caseIssueFocus} reportReturn={reportCaseReturn} mode={caseMode} onModeChange={setCaseMode} projects={projects} configurations={configurations} onOpenTask={(project, task, context, browse) => { void boardTask(project, task, context, browse); }} onCreateTask={(project, intent) => showTaskDialog(project, document.activeElement as HTMLElement, intent)} onProjectChange={refreshProjects} />}</div>}
       {projectWorkspaceMounted && <div hidden={view!=='projects'||inSettings||helpOpen} style={{display:view==='projects'&&!inSettings&&!helpOpen?'contents':'none'}}>{<ProjectBoard visible={view==='projects'&&!inSettings&&!helpOpen} onOpenCase={(id, projectId) => { openHomeCase(id); if (projectId) setCaseProjectOrigin({ caseId: id, projectId }); }} onOpenWorkflow={(project, target) => openCapability(target, project)} onOpenCollaboration={project => openProjectCollaboration(project)} onOpenPlan={openProjectPlan} initialProjectId={caseProjectTarget || projectReturnFocus} initialProjectSeq={projectFocusSeq} onInitialProjectClose={() => { setProjectReturnFocus(undefined); if (caseProjectTarget) { setCaseProjectTarget(undefined); openWorkspace('cases'); } }} mode={projectMode} onModeChange={setProjectMode} projects={projects} onOpenTask={(project, task) => { void boardTask(project, task); }} onCreateProject={() => openProjectCreation()} onCreateTask={project => showTaskDialog(project, document.activeElement as HTMLElement)} onRename={(project, trigger) => { dialogTrigger.current = trigger; setRenameTarget(project); }} onArchive={project => { void projectAction(project, 'archive'); }} onRestore={project => { void projectAction(project, 'restore'); }} onProjectChange={refreshProjects} />}</div>}
       {inSettings ? null : view === 'home' ? <WorkspaceHome active={view === 'home' && !helpOpen} projects={projects} currentProjectId={activeId} selectedEnterpriseId={studioEnterpriseId} onEnterpriseChange={setStudioEnterpriseId} onResolvedEnterpriseName={setSidebarEnterpriseName} refreshToken={homeRefreshToken} preferredCaseId={caseFocus} hidePreparation={Boolean(casePreparation)} onCreateCase={openHomeCreateCase} onOpenCase={openHomeCase} onOpenRequest={openHomeRequest} onOpenStarMap={() => openWorkspace('cases')} onOpenProjectMap={() => { setCaseProjectTarget(undefined); openWorkspace('projects'); }} onOpenDecisionBoard={() => openWorkspace('decision')} onOpenProject={openHomeProject} onOpenTask={(projectId, taskId, sourceCase) => { void openHomeTask(projectId, taskId, sourceCase); }} onOpenReport={target => { void openHomeReport(target); }} onOpenFoundation={openHomeFoundation} onOpenFoundationOverview={() => openWorkspace('foundation')} /> : view === 'foundation' ? <FoundationOverview active={view === 'foundation' && !helpOpen} projects={projects} currentProjectId={activeId} selectedEnterpriseId={studioEnterpriseId} onEnterpriseChange={setStudioEnterpriseId} onResolvedEnterpriseName={setSidebarEnterpriseName} refreshToken={homeRefreshToken} preferredCaseId={caseFocus} onOpenFoundation={openHomeFoundation} onOpenCase={openHomeCase} onCreateCase={openHomeCreateCase} onOpenProjectMap={() => { setCaseProjectTarget(undefined); openWorkspace('projects'); }} onOpenSettings={trigger => openSettings(trigger)} /> : view === 'project-plan' || view === 'goals' ? null : view === 'cases' || view === 'projects' ? null : view === 'decision' ? <DecisionBoardPage initialReport={boardReportFocus} initialReview={feedbackReview} onOpenFeedbackTask={openFeedbackTask} onOrganize={openPersonal} /> : view === 'requirement' || view === 'refiner' || view === 'simlab' || view === 'model-pack' ? null : view === 'studio' ? null : !active && projects.length > 0 ? <div className="project-start"><BrandMark /><p className="eyebrow">原工作定位待核</p><h1>选择已有项目继续</h1><p>原链接对象暂不可读取，未替换到其他项目或任务。可在 项目地图查找准确原记录。</p><button type="button" className="primary-button" onClick={() => openWorkspace('projects')}>查看已有项目</button></div> : !active ? <div className="project-start"><BrandMark /><p className="eyebrow">你好，欢迎来到 OptraCall</p><h1>从一个项目开始</h1><p>让问题、分析与决策，拥有同一个工作空间。</p><button className="primary-button" onClick={() => openProjectCreation()}><Icon name="plus" />创建第一个项目</button><span>项目、文件与任务历史保存在本机</span></div>  : !activeTask && !archived ? <ProjectCollaboration key={active.id + (projectIssue?.projectId === active.id ? projectIssue.issueId : '')} project={active} issue={projectIssue?.projectId === active.id ? {caseId:projectIssue.caseId,issueId:projectIssue.issueId} : undefined} onChangeScope={scope => openProjectCollaboration(active,scope)} onReturnIssue={returnToProjectIssue} onCreate={intent => showTaskDialog(active, document.activeElement as HTMLElement, intent)} onRefresh={refreshProjects} onHistory={() => openProjectPlan(active)}/> : !activeTask ? <div className="project-start"><BrandMark /><p className="eyebrow">{archived ? '已归档项目' : '项目空间'}</p><h1>{active.name}</h1><p>{archived ? '任务、文件与历史完整保留，恢复项目后可继续工作。' : '文件在项目中共享，对话在任务中独立进行。'}</p>{archived ? <button className="primary-button" disabled={Boolean(projectActionId)} onClick={() => { void projectAction(active, 'restore'); }}>恢复此项目</button> : <button className="primary-button" onClick={event => showTaskDialog(active, event.currentTarget)}>{active.tasks.length ? '新建任务' : '新建第一个任务'}</button>}<span>{active.tasks.length} 个任务 · 三个共享项目文件夹</span></div> : chatContent}
       {casePreparation && <section className="daily-case-preparation-shell" aria-label="准备或继续 Decision Case"><button type="button" className="text-button daily-preparation-back" onClick={() => { void flushWorkspaceInputs().then(ok => { if(ok) setCasePreparation(null); }); }}>← 返回工作台 · 保留草稿</button><CasePreparation expanded initialGoal={casePreparation.goal} initialSource={casePreparation.source} onCaseChanged={() => { setHomeRefreshToken(value => value + 1); setCaseBoardRefreshSeq(value => value + 1); }} onOpenCase={(id, issue) => { setCasePreparation(null); openHomeCase(id, issue); }} onOpenAllProjects={() => { setCasePreparation(null); openWorkspace('projects'); }} /></section>}

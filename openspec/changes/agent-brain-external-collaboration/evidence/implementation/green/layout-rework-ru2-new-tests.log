@@ -1,0 +1,18 @@
+✔ RU2-01 TaskViewTabs renders the frozen four entries with real switch callbacks (26.639792ms)
+✔ RU2-02 TaskViewTabs marks the active entry for every panel and folds delivery/assets under external (3.616459ms)
+✔ RU2-03 TaskViewTitle puts TASK / type and the real task name at page top (3.00825ms)
+✔ RU2-04 TaskEntryBanner mirrors the frozen task-entry-context with the real return chain (2.579667ms)
+✔ RU2-05 TaskWorkflowDisclosure collapses the four-step strip out of the frozen main-column top (2.984833ms)
+✔ RU2-06 TaskDraftDesk shows the retained draft in its own tab without losing save semantics (3.274833ms)
+✔ RU2-07 ExternalWorkPanel tab strip offers the four frozen entries and switches to draft (4.547708ms)
+✔ RU2-08 App wires the frozen chrome above the workspace grid and the draft panel (0.815917ms)
+✔ RU2-09 task shell CSS aligns the rail to 180px and keeps the collapsed workflow from per-character wrapping (0.774875ms)
+✔ RU2-10 existing external ledger return actions keep their established wording (2.633583ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 160.373083

@@ -1,0 +1,62 @@
+{
+  "candidate": "c506f9fe1dab3b521c86e78ebd2e5fb181dc8d0c",
+  "scope": "Non-author read-only NR23 repair verification and original normalcloud chain; not completeproductclosure",
+  "result": "FAIL_NEW_RW01_NR23_FIXED",
+  "NR23": "PASS_FIXED_NORMAL_HOST_AND_NATIVE_PLUS_CLOCK_NEGATIVES",
+  "newFinding": {
+    "id": "RW01",
+    "priority": "P2",
+    "classification": "PRODUCT_READ_AVAILABILITY_RACE",
+    "title": "Concurrent legitimate atomic ledger replacement spuriously yields external_store_corrupt to public normalHost readers",
+    "source": "src/host/external-work-store.ts #load lines785–791 open→handle.stat requiresnlink===1; #save atomicrename",
+    "actual": {
+      "normalChainInitial": "publicsummary503 aftersecondTask publication; unchanged finalledger parses clean viaoriginalStore",
+      "controlledConcurrency": {
+        "writes": 600,
+        "publicGets": 1440,
+        "successes": 1241,
+        "falseCorrupt503": 199,
+        "quietGets": 20,
+        "quietAll200": true,
+        "finalLedgerValid": true,
+        "finalVersion": 601
+      },
+      "filesystemWitness": "actualalreadyopenedoldledger nlink1→0 afteroriginalStore recordInternalChoice atomicSave; handlebytesstillvalidJSON"
+    },
+    "evidence": [
+      "store-read-race.ts",
+      "store-read-race-observations.json",
+      "raw/store-read-race.jsonl",
+      "normal-host-personal-observations-initial.json",
+      "raw/ledger-inspection.json"
+    ],
+    "causalLimit": "No monkeypatch, source/hardlink/permission mutation or invalid input used. OriginalStore publicwrites alone and actualnormalHost publicreads reproduce. Specific individualfstat was not tracedinsideStore; standardopenedhandle witness plus fixedsourceexplainslegitimate0link window. Do not loosenhardlinkprotection toacceptunknownfileorigin; maintainerwillimplement boundedreopen andindependentretest."
+  },
+  "normalChain": "secondrun fullnormalpersonalchain complete; first503 preserved. ExactfixedC readbyrealgitHEAD, originalSDK tools/MCPschema/ACK, AppJWT+RESTadapter/localHTTP+realGitCAS; rawsignature/protection/run/job factssynthetic. Firstfailedrun notdeleted.",
+  "guardProof": {
+    "normalHost": "rejected cloudreceipt/verifiedpull→chooseInternal200 historyunchanged zeroMCPwrites; samewindow normalauthorize429",
+    "after25h": "sameactualverifiedledgercopy/actualStore+Dispatch clockseam andactualreceiver readinessproof→newgrant/work withpreviousrecordsretained",
+    "negatives": "unproved,wrongrevision,localacceptedrealcloudstilldelivered active409;UNKNOWN/submitted/stopunproved pendingverification409. Synthetic negativeledger changes explicit; notclaimedrealcloudproof."
+  },
+  "tests": {
+    "pass": 85,
+    "fail": 0,
+    "raw": "raw/targeted.tap",
+    "notMixedWithOld273": true
+  },
+  "fourPrinciples": {
+    "HostEnvironment": "NR23 nowusesactualverifiedsame-revision cloudterminal whilepreservingUNKNOWN/quota. RW01 falselyreportsnormalatomicreadascorrupt andaffectsgovernance availability.",
+    "AgentAutonomy": "normaloriginalAgent actuallyreads andmakesreview; Host onlygovernance. No professionaleffect asserted.",
+    "ReusePi": "sameofficial1.4.0 SDK andexistingoriginalMCP/connector/commonTasknative; no package/sourcechange byreviewer.",
+    "ReduceHumanWork": "confirmedterminal nowreturnsinternal withoutartificialcancel andallowsnewgrantafterwindow;RW01 causes unnecessaryretry/error underlegitimateconcurrency."
+  },
+  "archive": "archive-handoff-remote.json: actualremote9e094 GET ofnecessary4files identical; localGitobjectall116 match;oldFAILunchanged",
+  "notRun": [
+    "RealGitHubaccount/Appinstallation/signaturecreation/protection/rulesetactorentitlement/Actionsqueue/quotas/retention",
+    "Actualmodel/businessdata/professionalcorrectness/deviceadoption",
+    "UIthreewidthsthemes/userrealshotsconfirmation/fullCheck/PR/headCI/mainCI/merge/Issuewrites bythisreviewer"
+  ],
+  "sourceReadOnly": true,
+  "oldVerdicts": "3459/6d67/109/32FAIL unchanged; no retroactivePASS",
+  "generatedAt": "2026-11-30T09:23:36.916623+00:00"
+}

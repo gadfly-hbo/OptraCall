@@ -1,0 +1,49 @@
+✔ v2 authorize persists the full protocol grant with zero assetRefs/inputs and zero outbound records (25.804958ms)
+✔ v2 enterprise binding: unassociated projects go through the original associateProject entry; a different association is refused (34.385ms)
+✔ v2 enterprise: an unknown enterpriseId is refused and the client never submits a display name as identity (9.7215ms)
+✔ v2 authorize is gated by the injectable cloudReceiverReady seam; the default and ready:false both block new dispatch while internal stays open (52.375166ms)
+✔ v2 identity: connection/account/repository must match the trusted task binding; generic-agent and self-declared names are refused (19.7565ms)
+✔ v2 disclosures: the Host recomputes UTF-8 hashes, qualifies sources with the original seam, and accepts zero excerpts (26.625167ms)
+✔ v2 forbids smuggling legacy remote-asset qualification: non-empty assetRefs/inputs or empty forbidden are refused (8.995875ms)
+✔ v2 autoResumeAllowed defaults to true and persists an explicit false without touching quota policy (38.712875ms)
+✔ v2 cancel keeps zero outbound and preserves the ledger facts; confirmation and cancel never publish (35.523125ms)
+✖ E07 §11: dispatch.publish refuses a cloud-terminated work with external_work_terminated (26.690792ms)
+✔ E07 §11: a non-terminal cloud phase (delivered) never trips the termination gate (26.482917ms)
+✔ E07 §11: no cloud snapshot yet never fabricates a termination (17.9495ms)
+✔ E07 §11: a cancelled work with an UNKNOWN publication is never deleted and keeps occupying the quota window (60.029375ms)
+✔ E07 §11: a cancelled work with executed history still counts toward resourcePolicy.maxWorks (51.569667ms)
+✔ E07 §8: recordDelivery full-content idempotency reuses the original; a content change conflicts with no leak (33.20775ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 588.266167
+
+✖ failing tests:
+
+test at tests/external-dispatch-v2.test.ts:280:1
+✖ E07 §11: dispatch.publish refuses a cloud-terminated work with external_work_terminated (26.690792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'external_publication_disclosure_conflict'
+  - 'external_work_terminated'
+              ^
+  
+      at Object.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2.test.ts:36:10)
+      at expectedException (node:assert:553:17)
+      at expectsError (node:assert:678:21)
+      at strict.rejects (node:assert:744:3)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-dispatch-v2.test.ts:286:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'external_publication_disclosure_conflict',
+    expected: 'external_work_terminated',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

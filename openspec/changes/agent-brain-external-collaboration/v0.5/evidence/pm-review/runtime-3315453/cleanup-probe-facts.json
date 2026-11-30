@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "case": "unfixed-ef",
+      "source": "ef8b3fa7fcefc94948e1b816c579f06b533cf723",
+      "testFileSHA256": "df2aae1efeca83d14fbf1cb699b045bbd48f8f545ec6e88ea757cd64f03ad82a",
+      "faultPreloadSHA256": "3d0a0bcef5773350ed72fd6473787a08446219a84fcc1238fb426816fe1f0bc5",
+      "command": [
+        "/workspace/OptraCall/.local/issue155-v05-fix/toolchain/bin/node",
+        "--import",
+        "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-3315453/host-startup-fault.mjs",
+        "--test",
+        "--test-name-pattern=^MC01/04/05/06/07 SDK:",
+        "tests/project-data-context-host.test.ts"
+      ],
+      "durationSeconds": 16.032061039000837,
+      "aliveAfter16Seconds": true,
+      "exit": 1,
+      "startupFailureObserved": false,
+      "scope": "Only own test child host startup is delayed; no Host/SDK loaded in delayed child",
+      "cleanupAction": "SIGTERM only this own diagnostic process group after16seconds"
+    },
+    {
+      "case": "fixed-331",
+      "source": "331545370bd75e8dd5004a3d969a6bba28a19c99",
+      "testFileSHA256": "b80ebfe09b7e66a88591ffc81bdba33b7130cf88a514e25e5133fdf3c0f399f6",
+      "faultPreloadSHA256": "3d0a0bcef5773350ed72fd6473787a08446219a84fcc1238fb426816fe1f0bc5",
+      "command": [
+        "/workspace/OptraCall/.local/issue155-v05-fix/toolchain/bin/node",
+        "--import",
+        "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-3315453/host-startup-fault.mjs",
+        "--test",
+        "--test-name-pattern=^MC01/04/05/06/07 SDK:",
+        "tests/project-data-context-host.test.ts"
+      ],
+      "durationSeconds": 10.259876633001113,
+      "aliveAfter16Seconds": false,
+      "exit": 1,
+      "startupFailureObserved": true,
+      "scope": "Only own test child host startup is delayed; no Host/SDK loaded in delayed child",
+      "cleanupAction": "none; natural exit"
+    }
+  ]
+}

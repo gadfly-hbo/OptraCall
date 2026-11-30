@@ -1,0 +1,227 @@
+{
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "facts": [
+    {
+      "width": 1440,
+      "name": "任务对话",
+      "at": "2026-11-30T11:56:43.778Z",
+      "elements": [
+        {
+          "cls": "task-workspace-layout",
+          "left": 180,
+          "right": 1440,
+          "w": 1260,
+          "grid": "885px 310px",
+          "gap": "17px",
+          "padding": "0px 24px",
+          "overflowX": "visible"
+        },
+        {
+          "cls": "task-workspace-rail",
+          "left": 1106,
+          "right": 1416,
+          "w": 310,
+          "grid": "310px",
+          "gap": "16px",
+          "padding": "0px",
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "报告与成果",
+      "at": "2026-11-30T11:56:44.424Z",
+      "elements": [
+        {
+          "cls": "page-head task-view-head",
+          "left": 211.671875,
+          "right": 1408.328125,
+          "w": 1196.65625,
+          "grid": "none",
+          "gap": "16px",
+          "padding": "0px",
+          "overflowX": "visible"
+        },
+        {
+          "cls": "task-entry-context",
+          "left": 211.671875,
+          "right": 1408.328125,
+          "w": 1196.65625,
+          "grid": "none",
+          "gap": "12px",
+          "padding": "10px 14px",
+          "overflowX": "visible"
+        },
+        {
+          "cls": "tabs task-view-tabs",
+          "left": 211.671875,
+          "right": 1408.328125,
+          "w": 1196.65625,
+          "grid": "none",
+          "gap": "22px",
+          "padding": "0px",
+          "overflowX": "auto"
+        },
+        {
+          "cls": "pv-workspace",
+          "left": 211.671875,
+          "right": 1408.328125,
+          "w": 1196.65625,
+          "grid": "869.656px 310px",
+          "gap": "17px",
+          "padding": "0px",
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "name": "任务对话",
+      "at": "2026-11-30T11:56:45.402Z",
+      "elements": [
+        {
+          "cls": "task-workspace-layout",
+          "left": 180,
+          "right": 1024,
+          "w": 844,
+          "grid": "469px 310px",
+          "gap": "17px",
+          "padding": "0px 24px",
+          "overflowX": "visible"
+        },
+        {
+          "cls": "task-workspace-rail",
+          "left": 690,
+          "right": 1000,
+          "w": 310,
+          "grid": "310px",
+          "gap": "16px",
+          "padding": "0px",
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "name": "报告与成果",
+      "at": "2026-11-30T11:56:46.008Z",
+      "elements": [
+        {
+          "cls": "page-head task-view-head",
+          "left": 202.515625,
+          "right": 1001.484375,
+          "w": 798.96875,
+          "grid": "none",
+          "gap": "16px",
+          "padding": "0px",
+          "overflowX": "visible"
+        },
+        {
+          "cls": "task-entry-context",
+          "left": 202.515625,
+          "right": 1001.484375,
+          "w": 798.96875,
+          "grid": "none",
+          "gap": "12px",
+          "padding": "10px 14px",
+          "overflowX": "visible"
+        },
+        {
+          "cls": "tabs task-view-tabs",
+          "left": 202.515625,
+          "right": 1001.484375,
+          "w": 798.96875,
+          "grid": "none",
+          "gap": "22px",
+          "padding": "0px",
+          "overflowX": "auto"
+        },
+        {
+          "cls": "pv-workspace",
+          "left": 202.515625,
+          "right": 1001.484375,
+          "w": 798.96875,
+          "grid": "471.969px 310px",
+          "gap": "17px",
+          "padding": "0px",
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "name": "任务对话",
+      "at": "2026-11-30T11:56:46.719Z",
+      "elements": [
+        {
+          "cls": "task-workspace-layout",
+          "left": 0,
+          "right": 390,
+          "w": 390,
+          "grid": "390px",
+          "gap": "17px",
+          "padding": "0px",
+          "overflowX": "visible"
+        },
+        {
+          "cls": "task-workspace-rail",
+          "left": 0,
+          "right": 362,
+          "w": 362,
+          "grid": "362px",
+          "gap": "16px",
+          "padding": "0px",
+          "overflowX": "visible"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "name": "报告与成果",
+      "at": "2026-11-30T11:56:47.605Z",
+      "elements": [
+        {
+          "cls": "page-head task-view-head",
+          "left": 12,
+          "right": 378,
+          "w": 366,
+          "grid": "none",
+          "gap": "16px",
+          "padding": "0px",
+          "overflowX": "visible"
+        },
+        {
+          "cls": "task-entry-context",
+          "left": 12,
+          "right": 378,
+          "w": 366,
+          "grid": "none",
+          "gap": "12px",
+          "padding": "10px 14px",
+          "overflowX": "visible"
+        },
+        {
+          "cls": "tabs task-view-tabs",
+          "left": 12,
+          "right": 378,
+          "w": 366,
+          "grid": "none",
+          "gap": "16px",
+          "padding": "0px",
+          "overflowX": "auto"
+        },
+        {
+          "cls": "pv-workspace",
+          "left": 12,
+          "right": 378,
+          "w": 366,
+          "grid": "366px",
+          "gap": "17px",
+          "padding": "0px",
+          "overflowX": "visible"
+        }
+      ]
+    }
+  ]
+}

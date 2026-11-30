@@ -1,0 +1,42 @@
+baseline,item,expected,actual,evidence,result,limits
+7cc59ea57d16848667d3f743d37c743dfb5650d1,R1 / AB07 / §5/§6.4/§7,内读不授披露，新增原文不能经reason外发,两候选自有准确原Store正文反例均不进入control；本地reason保留,supplement-source-facts.json / recheck-9404/supplement-source-facts.json,PASS,仅合成transport，未真实GitHub写入；criteria-only反馈指导较弱是明确限制
+7cc59ea57d16848667d3f743d37c743dfb5650d1,R2 / AB11/12,保存后字节变动不得以旧hash给模型/人,原工具typed拒绝；人读HTTP409；同尺寸/bytes均有长期测试,runhost-facts.json / delivery-http-after-tamper.json / recheck-9404对应文件,PASS,
+7cc59ea57d16848667d3f743d37c743dfb5650d1,R3 / AB12,大metadata下正文/文件及metadata有界可继续,34196-byte合法评论；5页重组metadata hash一致，正文独有token可读,delivery-metadata-budget2-facts.json / recheck-9404对应文件,PASS,
+7cc59ea57d16848667d3f743d37c743dfb5650d1,N1 / AB03/04 / §4.1 Skill,固定版本正文必须受相同package hash覆盖,1098159 fixture加排除文件仍同hash且可读；9404按同源成员谓词两文件皆拒,skill-pinned-file-facts.json / recheck-9404/skill-pinned-file-facts.json,FIXED_ON_9404,原1098159 FAIL保留；真实helper+真实包副本，未改候选包
+7cc59ea57d16848667d3f743d37c743dfb5650d1,N2 / AB05 Skill HTTP,无效offset拒绝，路径/缺件typed可定位,1098159负offset/NaN200及越界500；9404分别400 typed,skill-http-facts.json / recheck-9404/skill-http-facts.json,FIXED_ON_9404,
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB01 / §3.1,无外配仍内部工作、owner/native/成果保持,独立正常runHost，无GitHub/WB/远端MCP；原报告保存,两候选runhost-facts.json,PASS_IN_SCOPE,本人analysis用途实际链；六用途UI由UI复核
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB02 / E01,正式启动原Task实际MCP查原Store并用于任务,clientCalls=serverHandlerCalls=2；准确企业修订与Skill参考→原write_report,两候选runhost-facts.json；私有原始provider/native可回核,PASS_IN_SCOPE,无真实模型质量宣称
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB03 SAP/方法/企业,准确version/hash、缺版/撤回/空/失败区分,真实runHost原metric-factory/SAP方法/企业Store长期测试,logs/targeted.log; recheck-9404/logs/delta-tests.log,PASS_IN_SCOPE,
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB03 Studio,正式原文及来源分页，写留原路径,真实runHost建设/原source/发布/analysis读正式正文,logs/targeted.log; recheck-9404/logs/delta-tests.log,PASS_IN_SCOPE,
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB03 Pi Skill执行,读取不替代/削弱原Pi Skill执行,data-analysis真实SDK读Skill、原脚本自测/计算及保存报告，两候选均跑,logs/targeted.log; recheck-9404/logs/delta-tests.log,PASS_IN_SCOPE,
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB03/04 真实graph Host,原图快照/runToken/当前来源权限实际贯通,本范围未具显式获准S3 fixture及固定Python,原3459记录；本次不继承作者PASS,NOT_RUN_ENVIRONMENT,未触真实图/业务配置、未扩大安装
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB04 owner/profile/current run,准确owner及返回前资格、取消后丢迟到、不增写,原runtime可用性前后assertCurrent；source-reader/closed/无端口/MCP cancel/close真实SDK,logs/targeted.log; recheck-9404/logs/delta-tests.log,PASS_IN_SCOPE,macOS managed普通另列
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB04 managed ordinary,仅原graph子集，不加载全MCP,固定长期测试因Linux缺macOS保护skip,两轮测试各1SKIP,NOT_RUN_PLATFORM,无削弱保护/断言
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB05 故障恢复,桥失败不静默直连，typed失败后可恢复,构桥失败0HostIO；MCP读取失败/关闭/取消/迟到与其它工作分开,logs/targeted.log; recheck-9404/logs/delta-tests.log,PASS_IN_SCOPE,Skill HTTP错误已在9404修
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB06 / E03 新propose,Agent准备、用户编辑确认；未确认零外发,正常runHost新注册工具的真实native回执，work/grant空且未有发布,两轮runhost-facts.json,PASS_IN_SCOPE,本子复核不替UI确认抽屉/账户/默认项
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB07 初发及补充,确切披露、零摘录有效,原Store摘录不可经reason偷渡，control仅已确认criteria,两轮supplement-source-facts.json,PASS_IN_SCOPE,新范围/原文需新决定，原任意reason不恢复
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB11 实际connector下载,原connector取固定SHA文件/评论字节且核hash,定向实际Host+合成GitHub上游pull/preserve工具读正文/文件正负例,logs/targeted.log external-cloud-preserve-host,PASS_IN_SCOPE,供应商真实API/云端CAS范围由云复核；自有normal链从合法保全seed起
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB12 正文/续块/文件,Agent真正读独有正文，不给Host私有路径猜读,原native工具首块8000/续块2012/文件→review→write_report,两轮runhost-facts.json,PASS_IN_SCOPE,仅合成Provider判断协议，不声称专业接受正确
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB12 metadata/UTF8,边界内容不丢正文，返回offset可重组,自有metadata五页sha一致；长期多字节文件重组；二进制只hash,两轮metadata-budget2-facts及长期日志,PASS_IN_SCOPE,
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB12/14 人读交付HTTP,delivery属于本Task，逻辑路径/偏移/字节准确,同owner正确正文/hash；外Task404；伪路径404；负/NaN offset400；变动文件409,两轮delivery-http-facts.json; after-tamper,PASS_IN_SCOPE,未测受管macOS专用读路径
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB03/04 人读SkillHTTP,当前Task启用准确Skill，不能落到另Task或latest,同包准确内容/ref；wrongTask404；disabled无正文；恢复同版本；错误版本任务409；native未变,skill-http-revoke-facts.json及9404重验,PASS_IN_SCOPE,未改候选Skill包；cache反例用包副本
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB14 接受/保存/权威分离,原Agent读后决策并原工具存Task成果，不改Case/目标/正式资产,自有actual write_report及native receipt；长期supplement/rejected及Store前后快照,两轮runhost-facts.json; logs/targeted.log,PASS_IN_SCOPE,云端control接受确认由云端复核
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB15 auto/busy/暂停/stop/UNKNOWN,false等人工单次；原owner/native，不重放UNKNOWN,真实pull+SDK、公共会话与重启测试；自有同精确native续接,logs/targeted.log; runhost-facts.json,PASS_IN_SCOPE,本次目标/fork资格未重跑，原3459 O1事实不改；不自造禁止合法fork规则
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB17 兼容,旧native/旧record/UNKNOWN保全不自动重派,长期旧ledger/receipt/native读取与原Skill/reference回归,logs/targeted.log,PARTIAL_PASS,原二进制回退/真实旧业务历史NOT_RUN
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB19 Host管环境,冻结四原则真实路径检查,owner/权限/hash/范围治理；review由Agent调用，不用测试数裁业务,source检查;真实runhost;长期原消费者测试,PASS_IN_SCOPE,不包含云端/视觉/真实使用质量总验收
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB19 Agent自主,冻结四原则真实路径检查,零/多次按需工具；未强制先查资产或固定调用顺序；proposal可不用,source检查;真实runhost;长期原消费者测试,PASS_IN_SCOPE,不包含云端/视觉/真实使用质量总验收
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB19 优先Pi,冻结四原则真实路径检查,原project-tasks/Interface3/Pi原native；本地MCP公开接口薄桥、无官方覆写,source检查;真实runhost;长期原消费者测试,PASS_IN_SCOPE,不包含云端/视觉/真实使用质量总验收
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB19 减少人操作,冻结四原则真实路径检查,MCP自动；提案供人编辑、普通读取不逐条审批；人读HTTP按需,source检查;真实runhost;长期原消费者测试,PASS_IN_SCOPE,不包含云端/视觉/真实使用质量总验收
+7cc59ea57d16848667d3f743d37c743dfb5650d1,IN01–07,公共生命周期/受限profile/业务差异不绕过,原agent-sessions无本期diff；原runtime只加propose动作，shared helper与原消费者实跑,logs/targeted.log; delta-tests; boundary-ast.log,PASS_IN_SCOPE,完整适用Check和官方归档由PM；本子复核不是全消费者平台保证
+7cc59ea57d16848667d3f743d37c743dfb5650d1,官方SDK/边界,固定1.4.0/1.32.2，无原包/对象/原型覆写,无SDK包/锁diff；无覆写实际长期测试；AST零违规,logs/targeted.log; logs/boundary-ast.log,PASS_IN_SCOPE,完整boundary命令因依赖symlink布局退出1，日志保留；物理根pinned/归档共享PM证据
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB08/09/10/13/16 云端治理,固定共同验收,分工由云端/UI/PM独立矩阵,各专项报告,OUT_OF_SCOPE,不从本子报告PASS推导整项通过
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB18 冻结视觉/焦点/三宽亮暗,固定共同验收,分工由云端/UI/PM独立矩阵,各专项报告,OUT_OF_SCOPE,不从本子报告PASS推导整项通过
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB21 截图用户确认/完整Check/CI/PR/合并,固定共同验收,分工由云端/UI/PM独立矩阵,各专项报告,OUT_OF_SCOPE,不从本子报告PASS推导整项通过
+7cc59ea57d16848667d3f743d37c743dfb5650d1,AB20 / D02,两条完整工程路径不可只看模块/HTTP200,内部正常runHost完整链；外部原Agent实际读/决策/Task报告完成；其它云端阶段另员,真实runhost+实际pull/preserve长期测试,PARTIAL_PASS,真实图Host缺环境；云端安装/权限/公开账号/真实模型/业务/设备均未授权
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E01,固定tasks工程条件,AB02/04/05,本矩阵对应条目,PARTIAL_PASS,完整跨团队结论由PM汇总；1098 N1/N2已在9404重验
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E02,固定tasks工程条件,AB03/04,本矩阵对应条目,PARTIAL_PASS,完整跨团队结论由PM汇总；1098 N1/N2已在9404重验
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E03,固定tasks工程条件,AB06/07,本矩阵对应条目,PARTIAL_PASS,完整跨团队结论由PM汇总；1098 N1/N2已在9404重验
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E06,固定tasks工程条件,AB11/12,本矩阵对应条目,PARTIAL_PASS,完整跨团队结论由PM汇总；1098 N1/N2已在9404重验
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E08,固定tasks工程条件,AB14/15,本矩阵对应条目,PARTIAL_PASS,完整跨团队结论由PM汇总；1098 N1/N2已在9404重验
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E10,固定tasks工程条件,IN/四原则/旧R1-R3,本矩阵对应条目,PARTIAL_PASS,完整跨团队结论由PM汇总；1098 N1/N2已在9404重验
+7cc59ea57d16848667d3f743d37c743dfb5650d1,E11,固定tasks工程条件,本次固定候选只读矩阵/证据,本矩阵对应条目,PARTIAL_PASS,完整跨团队结论由PM汇总；1098 N1/N2已在9404重验

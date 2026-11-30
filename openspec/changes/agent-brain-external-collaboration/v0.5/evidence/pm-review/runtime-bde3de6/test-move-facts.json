@@ -1,0 +1,13 @@
+{
+  "bodyExact": true,
+  "bodyOldBytes": 5628,
+  "bodyNewBytes": 5628,
+  "bodyOldSha256": "62d450c0ad3104406c48feca80139bed5f2326dcced501cef8210db03b48695b",
+  "bodyNewSha256": "62d450c0ad3104406c48feca80139bed5f2326dcced501cef8210db03b48695b",
+  "oldAssertions": 16,
+  "newAssertions": 16,
+  "originalAgentSessionBodyExact": true,
+  "standaloneAbsent": true,
+  "checkerSameAsE53": true,
+  "pass": true
+}

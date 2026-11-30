@@ -1,0 +1,302 @@
+RED R-W1 external agent port — baseline 57f0dcfc, 2026-11-29T04:49:55Z
+
+== tests/external-agent-port.test.ts ==
+✖ R-W1/AB03: external_work_read returns only the current task works with the grant snapshot, never a foreign task ledger (35.42175ms)
+✖ R-W1/AB03: external_work_publish through the port really produces a succeeded publication, not an authorized stop (18.568166ms)
+✖ R-W1/AB03: publish cross-checks owner, revision, binding, cancellation, grant window, internal choice, profile and write permission before any outbound call (23.036208ms)
+✖ R-W1/AB12: external_delivery_read returns preserved manifest, facts and actual asset refs for own deliveries only (66.026458ms)
+✖ R-W1/AB12: external_delivery_review is the production caller of recordReview with accept/reject and the exact hash (65.3315ms)
+✖ R-W1/AB12: a needs-supplement review promotes the same work revision+1, revokes the old claim, appends the original Issue and widens nothing (60.360917ms)
+✖ R-W1/AB12: the supplement append defers honestly without a verified binding and stays recoverable afterwards (63.155667ms)
+✖ R-W1: the port refuses a revoked tool context and forwards the real Host tool identity (59.807833ms)
+✔ R-W1: unknown actions fail closed without touching the ledger (16.151375ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 1
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 528.346292
+
+✖ failing tests:
+
+test at tests/external-agent-port.test.ts:90:1
+✖ R-W1/AB03: external_work_read returns only the current task works with the grant snapshot, never a foreign task ledger (35.42175ms)
+  AssertionError [ERR_ASSERTION]: the port call must succeed: external_agent_port_unavailable
+  + actual - expected
+  
+  + ExternalWorkError: 外派业务记录操作未能完成。
+  +     at file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-agent-port.ts:17:30
+  +     at callPort (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:86:32)
+  +     at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:94:39)
+  +     at async Test.run (node:internal/test_runner/test:1208:7)
+  +     at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+  +   code: 'external_agent_port_unavailable',
+  +   status: 503
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:95:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: ExternalWorkError: 外派业务记录操作未能完成。
+        at file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-agent-port.ts:17:30
+        at callPort (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:86:32)
+        at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:94:39)
+        at async Test.run (node:internal/test_runner/test:1208:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3),
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-agent-port.test.ts:107:1
+✖ R-W1/AB03: external_work_publish through the port really produces a succeeded publication, not an authorized stop (18.568166ms)
+  AssertionError [ERR_ASSERTION]: the publish must not fail: external_agent_port_unavailable
+  + actual - expected
+  
+  + ExternalWorkError: 外派业务记录操作未能完成。
+  +     at file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-agent-port.ts:17:30
+  +     at callPort (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:86:32)
+  +     at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:111:39)
+  +     at async Test.run (node:internal/test_runner/test:1208:7)
+  +     at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+  +   code: 'external_agent_port_unavailable',
+  +   status: 503
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:112:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: ExternalWorkError: 外派业务记录操作未能完成。
+        at file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-agent-port.ts:17:30
+        at callPort (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:86:32)
+        at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:111:39)
+        at async Test.run (node:internal/test_runner/test:1208:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:831:7),
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-agent-port.test.ts:126:1
+✖ R-W1/AB03: publish cross-checks owner, revision, binding, cancellation, grant window, internal choice, profile and write permission before any outbound call (23.036208ms)
+  AssertionError [ERR_ASSERTION]: a work of another task is invisible from this port
+  + actual - expected
+  
+  + 'external_agent_port_unavailable'
+  - 'external_work_not_found'
+              ^
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:133:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'external_agent_port_unavailable',
+    expected: 'external_work_not_found',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-agent-port.test.ts:181:1
+✖ R-W1/AB12: external_delivery_read returns preserved manifest, facts and actual asset refs for own deliveries only (66.026458ms)
+  AssertionError [ERR_ASSERTION]: delivery read must succeed: external_agent_port_unavailable
+  + actual - expected
+  
+  + ExternalWorkError: 外派业务记录操作未能完成。
+  +     at file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-agent-port.ts:17:30
+  +     at callPort (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:86:32)
+  +     at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:185:39)
+  +     at async Test.run (node:internal/test_runner/test:1208:7)
+  +     at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+  +   code: 'external_agent_port_unavailable',
+  +   status: 503
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:186:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: ExternalWorkError: 外派业务记录操作未能完成。
+        at file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-agent-port.ts:17:30
+        at callPort (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:86:32)
+        at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:185:39)
+        at async Test.run (node:internal/test_runner/test:1208:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:831:7),
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-agent-port.test.ts:197:1
+✖ R-W1/AB12: external_delivery_review is the production caller of recordReview with accept/reject and the exact hash (65.3315ms)
+  AssertionError [ERR_ASSERTION]: a review must bind the accurate delivery hash
+  + actual - expected
+  
+  + 'external_agent_port_unavailable'
+  - 'external_review_hash_conflict'
+              ^
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:203:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'external_agent_port_unavailable',
+    expected: 'external_review_hash_conflict',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-agent-port.test.ts:218:1
+✖ R-W1/AB12: a needs-supplement review promotes the same work revision+1, revokes the old claim, appends the original Issue and widens nothing (60.360917ms)
+  AssertionError [ERR_ASSERTION]: the supplement review must persist: external_agent_port_unavailable
+  + actual - expected
+  
+  + ExternalWorkError: 外派业务记录操作未能完成。
+  +     at file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-agent-port.ts:17:30
+  +     at callPort (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:86:32)
+  +     at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:222:24)
+  +     at async Test.run (node:internal/test_runner/test:1208:7)
+  +     at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+  +   code: 'external_agent_port_unavailable',
+  +   status: 503
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:223:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: ExternalWorkError: 外派业务记录操作未能完成。
+        at file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-agent-port.ts:17:30
+        at callPort (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:86:32)
+        at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:222:24)
+        at async Test.run (node:internal/test_runner/test:1208:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:831:7),
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-agent-port.test.ts:253:1
+✖ R-W1/AB12: the supplement append defers honestly without a verified binding and stays recoverable afterwards (63.155667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ExternalWorkError: 外派业务记录操作未能完成。
+  +     at file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-agent-port.ts:17:30
+  +     at callPort (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:86:32)
+  +     at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:264:23)
+  +     at async Test.run (node:internal/test_runner/test:1208:7)
+  +     at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+  +   code: 'external_agent_port_unavailable',
+  +   status: 503
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:265:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ExternalWorkError: 外派业务记录操作未能完成。
+        at file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/src/host/external-agent-port.ts:17:30
+        at callPort (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:86:32)
+        at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:264:23)
+        at async Test.run (node:internal/test_runner/test:1208:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:831:7),
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-agent-port.test.ts:275:1
+✖ R-W1: the port refuses a revoked tool context and forwards the real Host tool identity (59.807833ms)
+  AssertionError [ERR_ASSERTION]: a revoked run context cannot record a review
+  + actual - expected
+  
+  + 'external_agent_port_unavailable'
+  - 'external_work_run_unavailable'
+              ^
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port.test.ts:283:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'external_agent_port_unavailable',
+    expected: 'external_work_run_unavailable',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+== tests/external-agent-port-host.test.ts ==
+✖ R-W1: a real Pi task registers the four external tools and their calls publish and review through runtime-provided tool context (504.53125ms)
+✖ R-W1: restricted profiles never receive the external tools while an ordinary task does (458.040125ms)
+✖ R-W1/AB03+AB12: the real Host task agent reads the ledger and records a supplement review that promotes the revision (1391.670833ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2563.3935
+
+✖ failing tests:
+
+test at tests/external-agent-port-host.test.ts:48:1
+✖ R-W1: a real Pi task registers the four external tools and their calls publish and review through runtime-provided tool context (504.53125ms)
+  AssertionError [ERR_ASSERTION]: snapshot tools must include external_work_read
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port-host.test.ts:92:45)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/external-agent-port-host.test.ts:112:1
+✖ R-W1: restricted profiles never receive the external tools while an ordinary task does (458.040125ms)
+  AssertionError [ERR_ASSERTION]: the ordinary task gets the publish tool
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port-host.test.ts:116:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/external-agent-port-host.test.ts:130:1
+✖ R-W1/AB03+AB12: the real Host task agent reads the ledger and records a supplement review that promotes the revision (1391.670833ms)
+  AssertionError [ERR_ASSERTION]: the real Host task exposes external_work_read
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-agent-port-host.test.ts:165:45)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

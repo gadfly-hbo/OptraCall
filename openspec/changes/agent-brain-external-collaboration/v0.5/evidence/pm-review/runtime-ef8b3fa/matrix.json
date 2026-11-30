@@ -1,0 +1,86 @@
+[
+  {
+    "item": "Runtime9b archive",
+    "expected": "13+manifest fixed Gitbytes match original export",
+    "evidence": "archive-readback.json",
+    "result": "PASS",
+    "limits": "Original scope unchanged"
+  },
+  {
+    "item": "Receiver9b archive",
+    "expected": "11+manifest fixed Gitbytes match original export",
+    "evidence": "archive-readback.json",
+    "result": "PASS",
+    "limits": "Synthetic DTO not actual cloudproof installation"
+  },
+  {
+    "item": "Remote handoff",
+    "expected": "4 actual fetch_file manifest/report bytes and blob identities",
+    "evidence": "remote-facts.json + archive-readback.json",
+    "result": "PASS",
+    "limits": "Fixed full ef SHA"
+  },
+  {
+    "item": "Archive safety/scope",
+    "expected": "all24text artifacts actualread;no rawSDKnative/Provider/credentials",
+    "evidence": "text-safety.json + archive-readback.json",
+    "result": "PASS",
+    "limits": "Original FAIL/NOT_RUN and limited conclusions kept"
+  },
+  {
+    "item": "Delivery refresh wiring",
+    "expected": "App passes originalnonce;optionaldefault0/effectdeps;abort oldresponse",
+    "evidence": "REPORT-ef8b3fa.md + pinnedsource",
+    "result": "STATIC_PASS",
+    "limits": "Actual delayed native review browser verification UIreviewer"
+  },
+  {
+    "item": "Native review mountedpanel",
+    "expected": "new causal harness regression;unrelatedrender noGET,nonce localGET",
+    "evidence": "delta-tests.stdout.txt",
+    "result": "PASS_IN_HARNESS",
+    "limits": "38total;not browser substitute"
+  },
+  {
+    "item": "Prior backend/runtime/graph/rollback",
+    "expected": "no matching critical source/input changes",
+    "evidence": "source-applicability.json",
+    "result": "APPLIES_IN_ORIGINAL_SCOPES",
+    "limits": "No unchanged longchain repeated"
+  },
+  {
+    "item": "Fourprinciples/IN",
+    "expected": "statusenvironment;no Agent reasoning/pull/Runtimechange;lessnavigation",
+    "evidence": "REPORT-ef8b3fa.md",
+    "result": "PASS_IN_DELTA_SCOPE",
+    "limits": "No new confirmation or authority"
+  },
+  {
+    "item": "9b UI staleview finding",
+    "expected": "separate reviewer observed delayed actual accepted with stale delivery",
+    "evidence": "REPORT-ef8b3fa.md",
+    "result": "FAIL_HISTORY_PRESERVED",
+    "limits": "ef cause addressed;UI live result separate"
+  },
+  {
+    "item": "Fullcheck81",
+    "expected": "PMreported4349=4146P4F199SKIP",
+    "evidence": "REPORT-ef8b3fa.md",
+    "result": "FAIL_RETAINED",
+    "limits": "Raw whitelist pending independent check;serialPASS does not erase"
+  },
+  {
+    "item": "Fullcheckef",
+    "expected": "PMreportsFAIL different time windows;stillrunning at assignment",
+    "evidence": "REPORT-ef8b3fa.md",
+    "result": "NOT_PASS_CAUSE_UNRESOLVED",
+    "limits": "No overallPASS or invented timing cause"
+  },
+  {
+    "item": "Browser/macOS/realmodel/business/device/CI",
+    "expected": "perexisting separateexecutor and NOT_RUN limits",
+    "evidence": "REPORT-ef8b3fa.md",
+    "result": "OUTSIDE_THIS_REVIEW_SCOPE",
+    "limits": "EngineeringGitHubread receipts only"
+  }
+]

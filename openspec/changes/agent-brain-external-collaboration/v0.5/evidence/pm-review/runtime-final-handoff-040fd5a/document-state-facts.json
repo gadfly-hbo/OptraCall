@@ -1,0 +1,21 @@
+{
+  "fixedReviewedCandidate": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+  "statusGitObjectSHA256": "e093876c6897c7cc3d912e304519b43a327042bd757345c6d8e4bccbce61b2fe",
+  "observedWorkingTreeStatusSHA256": "8a4f55c004eb91c0d01ce6c4740287e6ce5c3ba7e8b7cd5af3af325ad99ea454",
+  "onlySpecifiedOneLineStatusCorrection": true,
+  "productTestConfigDependencyCIWorkingTreeDiff": [],
+  "scopeConclusion": "No new implementation/permission/evidence blocker in this docs/archive read-only review; historical FAIL and later user/CI gates remain explicit",
+  "gates": {
+    "candidateSpecificUserScreenshotApproval": "NOT_RECEIVED",
+    "PR": "NOT_RUN",
+    "PRHeadFullCheck": "NOT_RUN_MUST_PASS",
+    "mainPushCheck": "NOT_RUN_MUST_PASS",
+    "merge": "NOT_RUN",
+    "realPlatformsModelsBusinessDevices": "NOT_RUN",
+    "bdeLocalFullCheck": "FINISHED_FAIL_EXIT1",
+    "newFixedHeadLocalFullCheck": "NOT_RUN",
+    "independentBdeCleanBuild": "PASS_PEER_PROOF_NOT_THIS_REVIEWER_EXECUTION"
+  },
+  "thisReviewerRanNewHeavyTests": false,
+  "previousPublic32PackageChanged": false
+}

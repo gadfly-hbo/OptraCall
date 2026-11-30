@@ -1,0 +1,90 @@
+✔ E05 item5: preflight refusals reject with zero connector reads (144.43975ms)
+✔ E05 item5: cancelled work and expired grant refuse with zero reads (80.204416ms)
+✔ E05 item5: edited issue body (hash mismatch) fails closed as issue_body_changed (79.131334ms)
+✔ E05 item5: pull request is refused as work-not-pullable (84.212541ms)
+✔ E05 item5: issue author not the registered publisher fails closed as account_changed (87.06875ms)
+✔ E05 item4: default null receiver config yields an unproven snapshot (receiver-config-missing) (95.213917ms)
+✖ E05 item4: a fully proven state verifies with a matching config and run relationship (93.086834ms)
+✖ E05 item4: without an ACK comment from the claimed writer the proof stays unproven (run.actor is not a writer identity) (93.740583ms)
+✔ E05 item4: an ACK authored by an account other than the claimed writer never verifies (103.966541ms)
+✔ E05 item4: untrusted writer keeps the snapshot unproven (never verified) (101.595ms)
+✔ E05 item4: missing cloud state fails as cloud_state_missing without a snapshot (96.104542ms)
+✔ E05 item4: an invalid cloud read shape fails closed (no guessing) (102.028167ms)
+✔ E05 item6: repeated pull dedupes cloud events and never re-registers inbox facts (174.387833ms)
+✔ E05 item7: a later failure keeps the old lastSuccess and only updates lastAttempt (135.090791ms)
+✔ E05 item8: concurrent pull of the same work is refused sync_in_progress (409) (105.010875ms)
+✔ E05 item8: a cancelled round that is superseded never overwrites the new round (late response discarded) (112.570792ms)
+✔ E05 item8: cancelling an in-flight (current) round records lastAttempt=cancelled without a snapshot (104.319917ms)
+✔ E05 item9: a cloud-accepted on-time delivery pulled 5h later stays late=false with a separate pulledAt (108.247625ms)
+✔ E05 item9: a cloud late-delivery stays late=true in the projection (96.011333ms)
+✔ E05 item10: an epoch/binding change mid-read fails as binding_changed with zero partial writes (75.947292ms)
+✔ E05 item10: an account change detected before persistence refuses with account_changed (114.023208ms)
+✖ E05 item10: an account change at the pre-persistence check leaves zero partial writes (no inbox facts, UNKNOWN stays unknown) (215.370417ms)
+✔ E05 item11: unknown publications are reconciled read-only from this round data with zero writes (173.732167ms)
+✔ E05 item12: onDeliveryPulled is never called in E05 (deliveries stay pending, never preserved) (100.905666ms)
+✔ E05 item2: comment pagination is bounded at 5 pages of 100 (142.897375ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 22
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2952.599458
+
+✖ failing tests:
+
+test at tests/external-cloud-pull.test.ts:338:1
+✖ E05 item4: a fully proven state verifies with a matching config and run relationship (93.086834ms)
+  AssertionError [ERR_ASSERTION]: {"workId":"w-verified","roundId":"7c897f82-09e5-492e-9b20-f7dd1985b156","startedAt":"2026-12-01T08:00:00.000Z","finishedAt":"2026-12-01T08:00:00.000Z","pulledAt":"2026-12-01T08:00:00.000Z","cloudStateCommit":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","cloudSeq":0,"cloudAcceptedAt":"2026-12-01T08:00:00.000Z","phase":"awaiting-claim","revision":1,"claim":null,"proofStatus":"invalid","proofReason":"run-mismatch","deliveries":[],"counts":{"requests":9,"comments":1,"events":0,"saved":0,"duplicates":0}}
+  + actual - expected
+  
+  + 'invalid'
+  - 'verified'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:354:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'verified',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-cloud-pull.test.ts:358:1
+✖ E05 item4: without an ACK comment from the claimed writer the proof stays unproven (run.actor is not a writer identity) (93.740583ms)
+  AssertionError [ERR_ASSERTION]: no ACK author → run identity unprovable → never verified
+  + actual - expected
+  
+  + 'invalid'
+  - 'unproven'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:371:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid',
+    expected: 'unproven',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-cloud-pull.test.ts:641:1
+✖ E05 item10: an account change at the pre-persistence check leaves zero partial writes (no inbox facts, UNKNOWN stays unknown) (215.370417ms)
+  AssertionError [ERR_ASSERTION]: no cloud event may be recorded under a changed account
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:665:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,26 @@
+{
+  "sourceOriginal": {
+    "reference": "ui-52aea80/prepare-recheck.json",
+    "bytes": 4061,
+    "sha256": "80cd1647c7b915a6afd5b3b04e1f8551808fabaeb2130dc2733d4a106dc7d91c"
+  },
+  "export": "Typed extraction of original independently-run synthetic facts; raw Provider steps/messages/REST traces/credential-role labels omitted. No rerun or changed source conclusion implied. Original private evidence unchanged.",
+  "facts": {
+    "candidate": "52aea8064da415ed537781471d8ef0b2aec3e878",
+    "taskId": "2127d0a6-a928-4fd7-9f21-82b22ed04ee9",
+    "delayMs": 2200,
+    "before": {
+      "disabled": true,
+      "hint": 1,
+      "internalEnabled": true,
+      "posts": 0,
+      "blocked": 1
+    },
+    "after": {
+      "posts": 1,
+      "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\n四店会员资料核查 · 合成\n＋\n⋯\n明确资料范围\n草稿\n四店资料一致性核查\n草稿\n字段治理计划\n草稿\n核查方案决策\n草稿\n核查执行记录\n草稿\n试用反馈复盘\n草稿\n第二事项限定任务\n连接就绪后明确准备建议 · 合成\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\n四店会员资料核查 · 合成 / 连接就绪后明确准备建议 · 合成\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n连接就绪后明确准备建议 · 合成\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · 四店会员资料核查 · 合成　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n请根据本任务目标和已有材料，判断哪些片段适合外派。需要外派时准备一份可确认的外派建议，列明准确目标、工作片段、禁做事项和验收要求；不要创建工单或发布，保留现有任务草稿。也请说明可以在 OptraCall 内完成的方式。\n随问题发送的完整上下文\n推理过程\n· 1 步\n⌄\nOptraCall\nsynthetic-task-market\n\n已在原任务准备外派建议。可以选择在 OptraCall 内完成；未经确认不会发单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-task-market\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存全局设置\n审查与修订全局设置\nIR 方法提炼全局设置\nCase 反馈全局设置\n资产沉淀全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n原任务 AGENT 的建议\n核对四店字段映射与重复记录\n请原 Agent 更新建议\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+      "toolNameInUserBubble": 0
+    },
+    "at": "2026-11-30T10:36:13.159Z"
+  }
+}

@@ -1,0 +1,515 @@
+[
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "spec §2 / AB19 Host",
+    "expected": "Host仅管理环境/权限/保存，不代业务核验",
+    "entry": "external-resume.ts152；external-agent-port.ts280；真实工具review由合成Provider选择",
+    "evidence": "runhost-facts.json; logs/targeted-tests.log",
+    "difference_or_limit": "R1外发边界失败；云端规则由另位复核；非专业质量结论",
+    "result": "PARTIAL_PASS"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "spec §2 / AB19 Agent",
+    "expected": "零次或多次按需查询，不强制分析顺序",
+    "entry": "project-session.ts550-600/692；真实普通Task原工具",
+    "evidence": "runhost-facts.json; logs/adjacent-tests.log",
+    "difference_or_limit": "合成Provider选择不证明真实模型自主方法质量",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "spec §2 / AB19 Pi复用",
+    "expected": "固定官方公开API/无覆写/无第二Runtime",
+    "entry": "local-asset-mcp.ts公开McpClient/McpServer/InMemoryTransport；原project-tasks公共域",
+    "evidence": "logs/targeted-tests.log; logs/boundary-check.log",
+    "difference_or_limit": "原包逐文件比对由PM独立执行，见../pm/package-integrity/result.json；全产品未逐行审查",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "spec §2 / AB19 减少操作",
+    "expected": "内部MCP自动装配，无端口/claim/UUID前置",
+    "entry": "scripts/host-entry.mjs→main.runHost→server.createHost→原worker内本地MCP",
+    "evidence": "runhost-facts.json",
+    "difference_or_limit": "UI交互、六用途按钮与企业名称选择由UI复核者",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB01 / §3.1",
+    "expected": "无GitHub/WB/远端MCP仍可内部工作，原Task报告草稿保全",
+    "entry": "正常runHost零外部连接，原Store/Skill和write_report",
+    "evidence": "runhost-facts.json",
+    "difference_or_limit": "只独立实际跑analysis用途；六用途UI/草稿导航未跑",
+    "result": "PARTIAL_PASS"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB02 / §4.1",
+    "expected": "正常生产启动，合格原Task无需外派实际查原资产正文并用于受控任务",
+    "entry": "runhost-probe.ts自有计划，原企业修订→MCP2次→原write_report保存",
+    "evidence": "runhost-facts.json; probe-host/projects/*/060_reports/independent-internal.md",
+    "difference_or_limit": "仅本机合成Store/loopback Provider；无真实模型",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB03 SAP指标",
+    "expected": "准确已发布指标正文/version/hash，不缺版fallback",
+    "entry": "真实runHost metric-factory publish/enable→read_semantic_context",
+    "evidence": "logs/targeted-tests.log (#155 E02 Host)",
+    "difference_or_limit": "重跑固定候选测试，另有自有企业探针互证",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB03 SAP方法",
+    "expected": "原方法库已发布准确正文及缺版反例",
+    "entry": "真实Host原sap方法创建/发布→MCP读取",
+    "evidence": "logs/targeted-tests.log; logs/adjacent-tests.log",
+    "difference_or_limit": "",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB03 企业修订",
+    "expected": "原enabled企业准确修订正文及撤回/缺版/空/失败区别",
+    "entry": "正常Host EnterpriseMaterialsStore→SemanticContextService→MCP→SDK",
+    "evidence": "runhost-provider-requests.json; logs/adjacent-tests.log",
+    "difference_or_limit": "",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB03 Studio正式正文",
+    "expected": "原Store候选发布后正式正文/来源分页及version/hash",
+    "entry": "真实runHost Studio construction/read-source/save/prepare-human-publish→普通analysis读取",
+    "evidence": "logs/targeted-tests.log (#155 E02 studio body)",
+    "difference_or_limit": "合成业务/实际Store；不证明业务正确",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB03 Skill固定包/参考",
+    "expected": "固定包身份、同包参考、防逃逸、脚本读不执行",
+    "entry": "read_task_skill与原Pi loadSkills；同包reference和../拒绝",
+    "evidence": "runhost-facts.json; logs/targeted-tests.log",
+    "difference_or_limit": "",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB03 Pi Skill执行",
+    "expected": "MCP读取不使原Pi Skill计算/保存能力退化",
+    "entry": "data-analysis-skill真实SDK读Skill、自测、计算及保存；strategy-skills原消费者",
+    "evidence": "logs/adjacent-tests.log",
+    "difference_or_limit": "合成Provider；平台专有managed读取另列",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB03 / AB04 graph真实Host",
+    "expected": "原SemanticGraphService/真实快照及来源正文",
+    "entry": "两个local-asset-mcp-graph-host测试因缺显式隔离S3/Python而skip",
+    "evidence": "logs/targeted-tests.log",
+    "difference_or_limit": "环境缺失而非产品PASS；未安装/读取真实图或业务资料",
+    "result": "NOT_RUN"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB04 semantic owner/profile/current run",
+    "expected": "当前真实owner/run/profile，取消后无迟到；不新增写权",
+    "entry": "project-runtime.ts186-209/275前后assertCurrent；worker原manager/session/signal；MCP action白名单",
+    "evidence": "logs/targeted-tests.log; logs/adjacent-tests.log",
+    "difference_or_limit": "source-reader、sealed/无端口、取消/close/late合成实跑；完整真实图跨owner/withdraw未跑",
+    "result": "PARTIAL_PASS"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB04 managed ordinary",
+    "expected": "仅原许可graph子集，不加载全MCP",
+    "entry": "project-session.ts560-568 managedGraphSession/action graph；原测试skip",
+    "evidence": "logs/targeted-tests.log",
+    "difference_or_limit": "Linux无macOS受管保护；未放宽保护取绿",
+    "result": "NOT_RUN_PLATFORM"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB05 / §4.2",
+    "expected": "MCP故障typed可定位/恢复，不静默直连、不强制建设",
+    "entry": "构桥失败零HostIO；同bridge失败typed重试；无能力零IO",
+    "evidence": "logs/targeted-tests.log",
+    "difference_or_limit": "真实设置UI错误恢复由UI复核",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB06 / §5 固化授权",
+    "expected": "goal/scope/forbidden/criteria/企业/可信连接账户仓库/期限额度/auto真实保存",
+    "entry": "ExternalDispatch v2 normalize与原企业关联、原可信binding；默认就绪false阻断",
+    "evidence": "logs/adjacent-tests.log",
+    "difference_or_limit": "真实authorize UI/取消零出站由UI；runHost receiver配置缺口由云复核",
+    "result": "PARTIAL_PASS"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB07 / §5 初发披露",
+    "expected": "零摘录有效、所选准确UTF8 hash、未选正文不初发",
+    "entry": "v2固定Issue模板精确校验；zero-disclosure首Issue不含原企业正文",
+    "evidence": "logs/adjacent-tests.log; supplement-source-facts.json",
+    "difference_or_limit": "不含后续补充评论，见R1",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB07 / §5 补充披露",
+    "expected": "新增原资料正文须补确认，不因可内读自动可外发",
+    "entry": "review.reason任意原文→render r2→Publisher动态模板放行→合成transport",
+    "evidence": "supplement-source-facts.json; supplement-source-probe.ts",
+    "difference_or_limit": "R1：真实原Store曾经MCP进入SDK的准确正文，disclosures=[]仍评论出站",
+    "result": "FAIL"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB11 / §6.3",
+    "expected": "评论/固定SHA文件原connector实际取字节、校验/原子保全",
+    "entry": "本子复核从已保全Store种子开始，端到端connector由云复核",
+    "evidence": "logs/targeted-tests.log; runhost-facts.json",
+    "difference_or_limit": "本报告不把seeded保全当connector下载证明",
+    "result": "PARTIAL_NOT_RUN"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB11 / AB12 固定文件回读",
+    "expected": "回读准确已验字节；变动/hash不符不得继续假称preserved准确正文",
+    "entry": "runHost注册external_delivery_read读被修改的隔离保全文件，配旧hash/bytes返回新字节",
+    "evidence": "runhost-facts.json; logs/runhost-probe.log",
+    "difference_or_limit": "R2：已保存后模拟本地字节变化，实际34→46 bytes，无新下载或真实外部副作用",
+    "result": "FAIL"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB12 / §7 正文分块",
+    "expected": "原Agent工具首块/续块/文件真实进入模型，绝不猜Host路径",
+    "entry": "原native external_delivery_read 8000+2012字正文/文件→review→write_report",
+    "evidence": "runhost-facts.json; runhost-provider-requests.json",
+    "difference_or_limit": "正向小metadata数据；R3为合法大metadata失败",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB12 / §7 合法大metadata",
+    "expected": "有界但可继续，不能永久只返manifest",
+    "entry": "合法34196-byte v2评论/48条facts，三种delivery-read均fallback truncated无正文/续读",
+    "evidence": "delivery-metadata-budget-facts.json; delivery-metadata-budget-probe.ts",
+    "difference_or_limit": "R3：parser/Store均接受，保全状态preserved；没有实际connector阶段",
+    "result": "FAIL"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB12 私有路径/代码执行",
+    "expected": "只给逻辑名与正文，外部代码不自动执行",
+    "entry": "port去relativePath/dataRoot；provider只选读取和原报告保存",
+    "evidence": "logs/targeted-tests.log; runhost-provider-requests.json",
+    "difference_or_limit": "普通原write_report会给项目报告路径，属于原工具合法回执；与Host私有交付路径不同",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB14 接受/原工具保存",
+    "expected": "真实读正文后由原Agent判断，并用原Task工具保存成果",
+    "entry": "独立runHost原SDK4工具读/accept后调用write_report，真实060_reports新报告",
+    "evidence": "runhost-facts.json; probe-host/projects/*/060_reports/independent-external-reviewed.md",
+    "difference_or_limit": "不以review台账等同Task报告；本探针两者均核",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB14 补充/不接受/云端终止",
+    "expected": "同work/Issue新revision；原专业判断不改Case/目标/资产",
+    "entry": "候选E08真实工具supplement/rejected与Case/goal/asset快照；本地review控制出站线索交云复核",
+    "evidence": "logs/targeted-tests.log; supplement-source-facts.json",
+    "difference_or_limit": "补充reason R1；云端结束work完整确认由另位复核",
+    "result": "PARTIAL_FAIL"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB15 auto=false / busy / pause",
+    "expected": "新拉取后依授权单次核验；false零模型；手动不绕busy/暂停",
+    "entry": "候选E08真实pull+原SDK；独立同owner手动单次",
+    "evidence": "logs/targeted-tests.log; runhost-facts.json",
+    "difference_or_limit": "resume-resume清pause属于显式恢复入口，未单独定为绕暂停缺陷",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB15 stop/restart/UNKNOWN",
+    "expected": "停止持久暂停；accepted/settled/native UNKNOWN不重放不换requestId",
+    "entry": "真实runHost stop后重启零模型；共享receipt重启反例",
+    "evidence": "logs/targeted-tests.log",
+    "difference_or_limit": "本子复核重跑作者长期测试并源码核",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB15 configuration changed",
+    "expected": "配置变化失效不换owner/Provider或fallback",
+    "entry": "独立正常runHost原配置线路改变后重启6s：0模型/0resume receipt，原native保留",
+    "evidence": "gates2/facts.json",
+    "difference_or_limit": "",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB15 goal/native changed",
+    "expected": "任务目标/原native变化需按现合同核当前续接资格",
+    "entry": "阶段goal OLD→NEW后重启模型1次；官方fork变native后重启模型1次/settled",
+    "evidence": "gates2/facts.json; continuation-gates2-probe.ts",
+    "difference_or_limit": "O1观察事实；阶段目标是否本条target、合法fork是否允许沿当前同Task native，需PM解释，不在本子复核额外发明不准fork要求",
+    "result": "NOT_PROVED"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB15 外部输入非用户原话",
+    "expected": "providedContext准确external且userQuoteEligible=false",
+    "entry": "独立runHost原native.started记录原requestId/receipt；真实cloud坐标候选测试",
+    "evidence": "runhost-facts.json; logs/targeted-tests.log",
+    "difference_or_limit": "",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB17 legacy native/store/UNKNOWN",
+    "expected": "旧资料兼容只读，不迁移旧work重派或覆写历史",
+    "entry": "resume legacy ledger/dedup；语义旧SAP/企业修订继续可读",
+    "evidence": "logs/targeted-tests.log; logs/adjacent-tests.log",
+    "difference_or_limit": "未跑原v0.3二进制回退，也未导入用户旧业务历史；完整回退NOT_RUN",
+    "result": "PARTIAL_PASS"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB19 官方来源原包",
+    "expected": "声明锁定Pi1.4.0/MCP1.32.2且实际未改",
+    "entry": "本子复核检查声明/公开调用/无覆写；PM报告逐字节官方包比对",
+    "evidence": "logs/targeted-tests.log; ../pm/package-integrity/result.json",
+    "difference_or_limit": "PM负责归档比对，本子复核未重复网络下载；不从包完整性证明所有运行路径",
+    "result": "PASS_SHARED_EVIDENCE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB20 两条完整工程链",
+    "expected": "实际Host/Pi/标准本地MCP/原Store与云receiver/pull闭环",
+    "entry": "内部原链正向已实跑；外部seed→原native读/判断/Task报告已跑，源下载云端由另一复核",
+    "evidence": "runhost-facts.json; logs/targeted-tests.log",
+    "difference_or_limit": "R1-R3；不是本报告全部AB20通过；真实图Host缺环境",
+    "result": "PARTIAL_FAIL"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB08",
+    "expected": "对应固定spec验收",
+    "entry": "本子复核源码接缝检查，主要运行由云端/权限复核者负责",
+    "evidence": "本报告交叉线索; receiver子报告",
+    "difference_or_limit": "不能据本子报告PASS",
+    "result": "OUT_OF_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB09",
+    "expected": "对应固定spec验收",
+    "entry": "本子复核源码接缝检查，主要运行由云端/权限复核者负责",
+    "evidence": "本报告交叉线索; receiver子报告",
+    "difference_or_limit": "不能据本子报告PASS",
+    "result": "OUT_OF_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB10",
+    "expected": "对应固定spec验收",
+    "entry": "本子复核源码接缝检查，主要运行由云端/权限复核者负责",
+    "evidence": "本报告交叉线索; receiver子报告",
+    "difference_or_limit": "不能据本子报告PASS",
+    "result": "OUT_OF_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB13",
+    "expected": "对应固定spec验收",
+    "entry": "本子复核源码接缝检查，主要运行由云端/权限复核者负责",
+    "evidence": "本报告交叉线索; receiver子报告",
+    "difference_or_limit": "不能据本子报告PASS",
+    "result": "OUT_OF_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB16",
+    "expected": "对应固定spec验收",
+    "entry": "本子复核源码接缝检查，主要运行由云端/权限复核者负责",
+    "evidence": "本报告交叉线索; receiver子报告",
+    "difference_or_limit": "不能据本子报告PASS",
+    "result": "OUT_OF_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB18",
+    "expected": "Demo/产品三宽亮暗及焦点",
+    "entry": "UI/PM验收职责",
+    "evidence": "UI子报告/PM总记录",
+    "difference_or_limit": "本子复核已全文读Demo源码/指南；未用浏览器亲自查看，不声称视觉阅读或一致",
+    "result": "OUT_OF_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "AB21",
+    "expected": "全矩阵/用户截图确认/完整Check/PR/CI",
+    "entry": "UI/PM验收职责",
+    "evidence": "UI子报告/PM总记录",
+    "difference_or_limit": "本子复核已全文读Demo源码/指南；未用浏览器亲自查看，不声称视觉阅读或一致",
+    "result": "OUT_OF_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "E01",
+    "expected": "正常启动本地MCP贯通原Task",
+    "entry": "普通runHost/SDK/MCP/Store/报告",
+    "evidence": "runhost-facts.json",
+    "difference_or_limit": "真实图环境缺失",
+    "result": "PASS_IN_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "E02",
+    "expected": "原资产/Skill身份权限及原执行",
+    "entry": "实际原Store/Studio/Skill，语义历史/撤回/取消及原Skill计算",
+    "evidence": "logs/targeted-tests.log; logs/adjacent-tests.log",
+    "difference_or_limit": "图Host/managed平台未跑",
+    "result": "PARTIAL_PASS"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "E03",
+    "expected": "准确授权/内读与外发分开",
+    "entry": "v2授权定向通过；补充reason实际原文外发反例",
+    "evidence": "supplement-source-facts.json",
+    "difference_or_limit": "R1",
+    "result": "FAIL"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "E04",
+    "expected": "原connector发布/云协议",
+    "entry": "接口静态核，核心云端由另位复核",
+    "evidence": "receiver子报告",
+    "difference_or_limit": "不继承其尚未交付结论",
+    "result": "OUT_OF_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "E05",
+    "expected": "手动pull/零默认轮询",
+    "entry": "重跑E08 pull→原SDK，默认状态静态接线",
+    "evidence": "logs/targeted-tests.log",
+    "difference_or_limit": "完整pull权限负例由云复核",
+    "result": "PARTIAL_PASS"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "E06",
+    "expected": "字节保全与真实正文分块",
+    "entry": "正向正文/文件进原SDK；R2/R3",
+    "evidence": "runhost-facts.json; delivery-metadata-budget-facts.json",
+    "difference_or_limit": "R2/R3",
+    "result": "FAIL"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "E07",
+    "expected": "幂等与终局撤权",
+    "entry": "主要云端范围；原终局review出站线索交接",
+    "evidence": "receiver子报告",
+    "difference_or_limit": "不以台账单测替代云端",
+    "result": "OUT_OF_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "E08",
+    "expected": "原owner/native核验/保存和续接",
+    "entry": "独立原SDK读/accept/write_report；busy/stop/auto/配置等实跑",
+    "evidence": "runhost-facts.json; logs/targeted-tests.log; gates2/facts.json",
+    "difference_or_limit": "R1/R2/R3；目标/native变化NOT_PROVED",
+    "result": "PARTIAL_FAIL"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "E09",
+    "expected": "Demo及UI/移除覆写",
+    "entry": "无覆写已跑；视觉独立另员",
+    "evidence": "logs/targeted-tests.log; UI子报告",
+    "difference_or_limit": "本人无视觉验收结论",
+    "result": "PARTIAL_NOT_RUN"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "E10",
+    "expected": "因果反例/适用检查/官方边界",
+    "entry": "139长期测试(136pass/3skip)+自有新反例+边界检查",
+    "evidence": "logs/targeted-tests.log; logs/adjacent-tests.log; logs/boundary-check.log",
+    "difference_or_limit": "自有FAIL均保留；全量Check由PM执行，不沿用作者",
+    "result": "PARTIAL_FAIL"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "E11",
+    "expected": "固定候选非作者矩阵/截图门禁/CI",
+    "entry": "本固定SHA只读子复核矩阵及manifest",
+    "evidence": "matrix.csv; manifest.json",
+    "difference_or_limit": "用户截图确认/PR/CI/合并未执行",
+    "result": "PARTIAL_NOT_RUN"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "E12",
+    "expected": "云端接单器最小切片/真实CAS/安装保护",
+    "entry": "由独立云端复核者/PM；真实仓库未授权",
+    "evidence": "receiver子报告",
+    "difference_or_limit": "本子复核零真实外部账号/仓库写入",
+    "result": "OUT_OF_SCOPE"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "D01",
+    "expected": "冻结基准和确认/生产映射",
+    "entry": "三hash已核同固定确认件；源码Demo已完整读",
+    "evidence": "manifest.json",
+    "difference_or_limit": "UI浏览器由UI复核",
+    "result": "PARTIAL_PASS"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "D02",
+    "expected": "两完整正常失败恢复链",
+    "entry": "内部链正向通过；外部原核验段通过但R1-R3",
+    "evidence": "runhost-facts.json; matrix.csv",
+    "difference_or_limit": "不可报整个闭环PASS",
+    "result": "FAIL"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "D03",
+    "expected": "四原则专项",
+    "entry": "本报告四原则局部结论",
+    "evidence": "report.md",
+    "difference_or_limit": "外发权限与正文可靠性未过",
+    "result": "PARTIAL_FAIL"
+  },
+  {
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "item": "D04",
+    "expected": "全部AB/未验/截图/CI/采用分列",
+    "entry": "本报告已分列并交PM整合",
+    "evidence": "matrix.csv; report.md",
+    "difference_or_limit": "完整总矩阵非本子报告独立完成",
+    "result": "PARTIAL_NOT_RUN"
+  }
+]

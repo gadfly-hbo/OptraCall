@@ -1,0 +1,447 @@
+{
+  "at": "2026-11-30T05:34:28.212946+00:00",
+  "groups": [
+    {
+      "group": "product-task",
+      "states": [
+        {
+          "viewport": 1440,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1440,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        }
+      ],
+      "allSixActualThemesCorrect": true
+    },
+    {
+      "group": "product-authorization-default",
+      "states": [
+        {
+          "viewport": 1440,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1440,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        }
+      ],
+      "allSixActualThemesCorrect": true
+    },
+    {
+      "group": "product-case-当前工作",
+      "states": [
+        {
+          "viewport": 1440,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1440,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        }
+      ],
+      "allSixActualThemesCorrect": true
+    },
+    {
+      "group": "product-case-项目与任务",
+      "states": [
+        {
+          "viewport": 1440,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1440,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        }
+      ],
+      "allSixActualThemesCorrect": true
+    },
+    {
+      "group": "product-case-成果与依据",
+      "states": [
+        {
+          "viewport": 1440,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1440,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        }
+      ],
+      "allSixActualThemesCorrect": true
+    },
+    {
+      "group": "product-case-历史",
+      "states": [
+        {
+          "viewport": 1440,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1440,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        }
+      ],
+      "allSixActualThemesCorrect": true
+    },
+    {
+      "group": "product-config-work-delivered",
+      "states": [
+        {
+          "viewport": 1440,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1440,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        }
+      ],
+      "allSixActualThemesCorrect": true
+    },
+    {
+      "group": "product-config-delivery",
+      "states": [
+        {
+          "viewport": 1440,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1440,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        }
+      ],
+      "allSixActualThemesCorrect": true
+    },
+    {
+      "group": "product-config-assets",
+      "states": [
+        {
+          "viewport": 1440,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1440,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        }
+      ],
+      "allSixActualThemesCorrect": true
+    },
+    {
+      "group": "product-config-authorization",
+      "states": [
+        {
+          "viewport": 1440,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1440,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 1024,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "light",
+          "actualTheme": "light",
+          "correct": true
+        },
+        {
+          "viewport": 390,
+          "requestedTheme": "dark",
+          "actualTheme": "dark",
+          "correct": true
+        }
+      ],
+      "allSixActualThemesCorrect": true
+    }
+  ],
+  "mislabeledPreservedOriginals": [
+    {
+      "file": "product-case-list-1440-dark",
+      "actual": "light",
+      "nominal": "dark"
+    },
+    {
+      "file": "product-case-projects-1440-dark",
+      "actual": "light",
+      "nominal": "dark"
+    },
+    {
+      "file": "product-case-source-task-1440-dark",
+      "actual": "light",
+      "nominal": "dark"
+    },
+    {
+      "file": "product-case-current-1440-dark",
+      "actual": "light",
+      "nominal": "dark"
+    }
+  ]
+}

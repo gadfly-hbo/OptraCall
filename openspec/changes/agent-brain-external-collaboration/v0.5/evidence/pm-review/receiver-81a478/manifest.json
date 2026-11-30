@@ -1,0 +1,66 @@
+{
+  "candidate": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "result": "PASS_SCOPED",
+  "artifacts": {
+    "README.md": {
+      "bytes": 732,
+      "sha256": "ef907438be9ecdbfe80ba133bea85ccc2b94f5026c24623cb124dbe4bc1570b5"
+    },
+    "fixture.ts": {
+      "bytes": 18350,
+      "sha256": "ff638b9cd52b96eae3777826a35af6e318f9d22e61e7b37368f1f1f3c2a4ed2a"
+    },
+    "identity.json": {
+      "bytes": 1032,
+      "sha256": "4a4b3ffcdc078310333a233070b62d0f111d97c3ec827611c21bc8b22e5bcf9c"
+    },
+    "matrix.csv": {
+      "bytes": 6681,
+      "sha256": "057c5508f4f487cc259de299ee93921bd1c8bc7eb4aefd5fd3cdfa96496873f4"
+    },
+    "matrix.json": {
+      "bytes": 8608,
+      "sha256": "4c8b39b778a9063f3c1f9252ed76a53112d3e961515e2800715e45545afa3770"
+    },
+    "normal-host-chain.ts": {
+      "bytes": 19827,
+      "sha256": "46bae602bf74b828708de953105551959ad11905b86b2fcef530b63473b320d4"
+    },
+    "raw/normal-host-personal.jsonl": {
+      "bytes": 65080,
+      "sha256": "b03d8c6e36c381e84fe7679ba401d656bf71590e9ce476a0c35e18ccf50ca266"
+    },
+    "raw/store-read-race.jsonl": {
+      "bytes": 2717,
+      "sha256": "66a0cec892fc976ee81bacd44a4efa663d45ba917620e7a9365d17d118bb742f"
+    },
+    "raw/store-read-race.stderr": {
+      "bytes": 319,
+      "sha256": "cd24e227b1498101009bbde28e93db975cf9500e1a59d3e86eff2ce17c88eb94"
+    },
+    "raw/targeted.tap": {
+      "bytes": 8383,
+      "sha256": "eefee3a3321f8568a1b09843162e9bb9c6894be38dd4077d02dcae01b8b0bfaf"
+    },
+    "report.json": {
+      "bytes": 6417,
+      "sha256": "affe579807afd27f5727baa2cc45f26310a19d4534a43762cbdfe480fddc2abb"
+    },
+    "runhost-entry.ts": {
+      "bytes": 816,
+      "sha256": "52ef60771a1ac98b43af62781278a786cee9b0452baa975d7f2b6227d23e97ff"
+    },
+    "store-read-race-observations.json": {
+      "bytes": 3841,
+      "sha256": "424287018078e518b96584850fc01fbbbef8a177ad7cf6f89c14ea3161c00b08"
+    },
+    "store-read-race.ts": {
+      "bytes": 6164,
+      "sha256": "4b44d2e72f9f31d10ec2898916265e2026692da65c23dbafaaf171586d18bb9b"
+    },
+    "typedfacts.json": {
+      "bytes": 14003,
+      "sha256": "00a4e6485f90f7bd2a8739abbd98fde9137947412acd4dc864f056007ac41d69"
+    }
+  }
+}

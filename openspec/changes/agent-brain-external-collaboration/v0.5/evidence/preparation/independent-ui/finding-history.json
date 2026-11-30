@@ -1,0 +1,22 @@
+[
+  {
+    "id": "UI05-TIME",
+    "before": "FAIL: cloud/local time fields missing in r01; state.delivery only submittedAt.",
+    "evidence": "dom/r01-ontime-late-pull-pending.state.json; screenshots/r01-ontime-late-pull-pending.png",
+    "after": "PASS: cloud acceptedAt vs local preservedAt visible; ACK/repeat preserves first saved time.",
+    "retest": "raw/r03-results.json; raw/r04-results.json rendered-localized-time-values; screenshots/r04-pending-reason-on-time-delivery.png"
+  },
+  {
+    "id": "UI05-REASON",
+    "before": "FAIL: pending caused by auto permission/expiry still said busy or paused.",
+    "evidence": "screenshots/r03-ontime-delivery-times-1440-light.png; corresponding DOM/state",
+    "after": "PASS: four real reasons now separate; screenshots individually viewed.",
+    "retest": "screenshots/r04-pending-reason-{normal,busy,paused,on-time-delivery}.png; raw/r04-results.json"
+  },
+  {
+    "id": "COVERAGE-SYNC-FAIL",
+    "before": "Preparation gap: initial sync-failure resets work before first successful timestamp.",
+    "after": "Author added demo failure toggle without resetting work; known time/version/events preserved and explicit retry tested.",
+    "retest": "raw/r03-results.json failure-keeps-known-time-version-events/recover-waits-for-click/explicit-retry-imports-new-claim"
+  }
+]

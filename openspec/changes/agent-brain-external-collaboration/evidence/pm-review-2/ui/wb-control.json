@@ -1,0 +1,35 @@
+{
+  "fixture": "SYNTHETIC_UI_GATE_ONLY_NOT_E08",
+  "settings": {
+    "core": {
+      "github": {
+        "status": "disconnected",
+        "verified": false
+      },
+      "protectedMcp": {
+        "available": false,
+        "reason": "protected_mcp_endpoint_not_mounted"
+      },
+      "executorClosedLoop": {
+        "verified": false,
+        "reason": "executor_closed_loop_not_exercised"
+      }
+    },
+    "optional": {
+      "optional": true,
+      "defaultState": "integration_unverified",
+      "connection": "local-workbuddy",
+      "ready": true,
+      "verification": {
+        "apiOnline": "passed",
+        "connector": "passed",
+        "joint": "passed"
+      },
+      "quota": {
+        "limit": 3
+      }
+    }
+  },
+  "selected": "workbuddy",
+  "preview": "确切内容快照\n业务目标\n（尚未填写）\n工作片段\n字段治理计划\n接单方式\nWorkBuddy 已验证触发 · GitHub Issue 仍为通信与证据\nWorkBuddy 额度\n另含最多 3 次 API 触发（含修订）· submitted/UNKNOWN 占额，不跨 turn/修订重置\n执行者\n已批准通用 Agent 集合（首个认证有效领取）\n仓库\n（尚未选择） · private\n资产\n2 项精确版本 · 只读\n期限\n24 小时或工作结束，以先到为准"
+}

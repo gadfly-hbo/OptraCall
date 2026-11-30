@@ -1,0 +1,77 @@
+{
+  "at": "2026-11-30T11:49:46.551Z",
+  "url": "http://127.0.0.1:52565/?project=bfc79508-23e3-4581-8c59-3f1fe07cf20e&task=2e03fce4-5991-4100-b7d4-f4416bb62d4b",
+  "name": "product-canonical-draft-1440-light",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "timeZone": "Asia/Shanghai",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "theme": "light",
+  "documentWidth": 1440,
+  "bodyWidth": 1440,
+  "focus": {
+    "tag": "BODY",
+    "id": "",
+    "text": "\n    跳到主内容OptraCall持续做出更好的决策当当前工作区Case 与项目工作空间新建项目主导航⌄日常工作工作台首页Decision Case基础建设总览›战略选择目标管理语义资产分析资产项"
+  },
+  "elements": [
+    {
+      "tag": "ASIDE",
+      "class": "sidebar",
+      "x": 0,
+      "y": 0,
+      "w": 180,
+      "h": 1000,
+      "color": "rgb(251, 248, 255)",
+      "background": "rgb(25, 22, 33)",
+      "fontSize": "14px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "visible"
+    },
+    {
+      "tag": "DIV",
+      "class": "page-head task-view-head",
+      "x": 400,
+      "y": 73.140625,
+      "w": 820,
+      "h": 91.4375,
+      "color": "rgb(31, 30, 40)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "visible"
+    },
+    {
+      "tag": "DIV",
+      "class": "task-entry-context",
+      "x": 400,
+      "y": 174.578125,
+      "w": 820,
+      "h": 44.796875,
+      "color": "rgb(88, 86, 104)",
+      "background": "rgb(255, 255, 255)",
+      "fontSize": "12px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "visible"
+    },
+    {
+      "tag": "NAV",
+      "class": "tabs task-view-tabs",
+      "x": 400,
+      "y": 231.375,
+      "w": 820,
+      "h": 43.140625,
+      "color": "rgb(31, 30, 40)",
+      "background": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "display": "flex",
+      "grid": "none",
+      "overflow": "auto"
+    }
+  ]
+}

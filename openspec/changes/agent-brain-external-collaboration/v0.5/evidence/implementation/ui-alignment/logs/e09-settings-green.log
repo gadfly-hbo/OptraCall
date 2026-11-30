@@ -1,0 +1,14 @@
+✔ E09 settings: four frozen sections render from real facts; WB card and 资产工作 MCP copy are gone (31.269625ms)
+✔ E09 settings ②: one-time installation copy, zero buttons in the receiver card, workflow details only when ready (12.640333ms)
+✔ E09 settings ③: Host-managed copy, the latest session capabilities, and 尚无会话记录 without one (17.825791ms)
+✔ E09 settings ③: an explicit failure keeps its reason and 重试 only explains the original-task retry (zero outbound) (4.801459ms)
+✔ E09 settings ④: postponed scope lists every frozen item with zero enable controls; remote MCP stays 不可用（本期延期） (4.070667ms)
+✔ E09 settings ①: a verified connection shows the real account and repository scope when the Host provides it (3.949208ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 177.768208

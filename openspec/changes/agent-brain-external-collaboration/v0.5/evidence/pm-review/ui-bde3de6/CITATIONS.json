@@ -1,0 +1,454 @@
+{
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "suggestedPublicDirectory": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6",
+  "rows": [
+    {
+      "reference": "final/PUBLIC-PACKAGE.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/PUBLIC-PACKAGE.json",
+      "kind": "own-public-package",
+      "bytes": 37271,
+      "sha256": "7a2bea69e652697a01b024cbbb51c4851490dd1e70f4a2b0b5a1f285853919c0",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/busy-escape-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/busy-escape-results.json",
+      "kind": "own-public-package",
+      "bytes": 5141,
+      "sha256": "497477b2495c4e5f9d27e22739bdc3336171786a6dd0260a303178d474ef8f5a",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/dist-manifest.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/dist-manifest.json",
+      "kind": "own-public-package",
+      "bytes": 859,
+      "sha256": "82d8724ac263ee7f377dacb4e11ebc71ac0a5eeb08eebefd5735dc04104db118",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/file-identity-facts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/file-identity-facts.json",
+      "kind": "own-public-package",
+      "bytes": 2728,
+      "sha256": "c189560dd5f1ca0ac7c233632bafb2a41a7b1e6762128cf1e131d3cdd95b92a1",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/file-modal-finish-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/file-modal-finish-results.json",
+      "kind": "own-public-package",
+      "bytes": 83374,
+      "sha256": "116ac38b525a523c5d7c9641f2f2f4fe7c5a4a8bd0379dc1a915c8bad49d0bc2",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/graph-modal-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/graph-modal-results.json",
+      "kind": "own-public-package",
+      "bytes": 186428,
+      "sha256": "d6c5a0ae4d4f17e2661e2684b2f7cc372ed779b39d1ca293cb2652166da76fc1",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/inputs.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/inputs.json",
+      "kind": "own-public-package",
+      "bytes": 777,
+      "sha256": "450e91893cc858fa895029a56559e42ecc4adbd474cf14955db4c4085e1cb6da",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/keyboard-read-followup-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/keyboard-read-followup-results.json",
+      "kind": "own-public-package",
+      "bytes": 356,
+      "sha256": "0fa1cd0a0261429c47f0e1f6939a9340afe4d8fc90767a18b0854730afc5cc11",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/keyboard-read-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/keyboard-read-results.json",
+      "kind": "own-public-package",
+      "bytes": 5920,
+      "sha256": "3a5f9e55a4148652d118feaab2b1e29bf67ad5c12c37a0576822aa8b9c50bc93",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/layout-facts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/layout-facts.json",
+      "kind": "own-public-package",
+      "bytes": 21092,
+      "sha256": "dc90ecbaae93f312e4b23ac6d0c86f68e04c296125b99fb6a1d5d976511ed645",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/matrix.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/matrix.json",
+      "kind": "own-public-package",
+      "bytes": 312094,
+      "sha256": "b4299b1bf343dc942e43d57455329a2c23df24d48fb24ddcf6d587009658f81d",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/modal-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/modal-results.json",
+      "kind": "own-public-package",
+      "bytes": 204292,
+      "sha256": "bca2263055c6ede62289ea413284cf9443fa25b72c2a4d376290735690c56b70",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/normal-suite-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/normal-suite-results.json",
+      "kind": "own-public-package",
+      "bytes": 6974,
+      "sha256": "98937b7f847feb13510ff9a0784b804b56b378471f7a2a1b3f5b278c776cc74b",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/pre-expectations.md",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/pre-expectations.md",
+      "kind": "own-public-package",
+      "bytes": 5975,
+      "sha256": "e13de17ec299bf5337ed9f558cd7002a5b80cb30d1e1858fe7f1ee1bcc4dbd6f",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/report-interactions-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/report-interactions-results.json",
+      "kind": "own-public-package",
+      "bytes": 4893,
+      "sha256": "44a1c514658449ae33cc271e3e62979b0c8a03a9766b3b9b439468886bfb6fd9",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/report.md",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/report.md",
+      "kind": "own-public-package",
+      "bytes": 9630,
+      "sha256": "c8e450f3886e779590e163ca1994ff7e4f7f5158cd60719ed6bd230401b79e77",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/screenshots/product-settings-four-sections-1440-light.png",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/screenshots/product-settings-four-sections-1440-light.png",
+      "kind": "own-public-package",
+      "bytes": 236479,
+      "sha256": "99553db1417c9b54824f65e45ebe66461305c006b150acb8e67f011803f7122e",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/shared-layout-facts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/shared-layout-facts.json",
+      "kind": "own-public-package",
+      "bytes": 5418,
+      "sha256": "99c4f6773c06caa24a82a91fae2e9db8ee91a949173bdb4aeebce5749781d7d0",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/source-equivalence.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/source-equivalence.json",
+      "kind": "own-public-package",
+      "bytes": 72858,
+      "sha256": "c02b13c8411f3d6f4cd23d84fd5375b418d3d07343c2c44ef193d6927cf6ad0e",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/state-delta-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/state-delta-results.json",
+      "kind": "own-public-package",
+      "bytes": 5893,
+      "sha256": "00d127cbc7f3ede354bc4bdadcbf126b4c2ffd4029fe279221e0ad58d07f7ffd",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "final/viewed-originals.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/viewed-originals.json",
+      "kind": "own-public-package",
+      "bytes": 40100,
+      "sha256": "969f696328a565f18f74930112377de325005920d0ca26e670ae43c79cb31bd8",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "historical/COPY-INDEX.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-history/COPY-INDEX.json",
+      "kind": "prior-byte-exact-history",
+      "bytes": 44038,
+      "sha256": "586c7b425126f35416d40d56bc8a6760a019b14697eb0d764b4854dd0406a2a2",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "receiver-81a478/matrix.csv",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-81a478/matrix.csv",
+      "kind": "peer-previously-persisted",
+      "bytes": 6681,
+      "sha256": "057c5508f4f487cc259de299ee93921bd1c8bc7eb4aefd5fd3cdfa96496873f4",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "receiver-81a478/report.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-81a478/report.json",
+      "kind": "peer-previously-persisted",
+      "bytes": 6417,
+      "sha256": "affe579807afd27f5727baa2cc45f26310a19d4534a43762cbdfe480fddc2abb",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "receiver-81a478/typedfacts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-81a478/typedfacts.json",
+      "kind": "peer-previously-persisted",
+      "bytes": 14003,
+      "sha256": "00a4e6485f90f7bd2a8739abbd98fde9137947412acd4dc864f056007ac41d69",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "receiver-9b4f719/report.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-9b4f719/report.json",
+      "kind": "peer-previously-persisted",
+      "bytes": 5015,
+      "sha256": "97725ba543f5452ebf2996af93af16c68179bad84a807fa7b858c2e7b0f14de3",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "receiver-bde3de6-report-chain/report.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/report.json",
+      "kind": "peer-independent-same-trace",
+      "bytes": 7097,
+      "sha256": "1485fc9bcf6d1bdbca6b496d0310c99ccc4dc9eba93ae89c52f5fa91f8315a31",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "receiver-bde3de6-report-chain/typedfacts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/typedfacts.json",
+      "kind": "peer-independent-same-trace",
+      "bytes": 4937,
+      "sha256": "2f804940181ace136566199d449711ae2408bee33009ece2946d2f8262fff554",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "runtime-c506/REPORT.md",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-c506/REPORT.md",
+      "kind": "peer-previously-persisted",
+      "bytes": 5907,
+      "sha256": "344903b29a85f67067630a3e40b46347228c9043fff9a33a2e7bbf7c6996c468",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "runtime-c506/gate-facts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-c506/gate-facts.json",
+      "kind": "peer-previously-persisted",
+      "bytes": 1753,
+      "sha256": "ae4046e2647c4cd62d351d623a9bd1e1667ac74b9664745d3cdb64debfe17d04",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "runtime-e53ddef/REPORT-e53ddef.md",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-e53ddef/REPORT-e53ddef.md",
+      "kind": "peer-previously-persisted",
+      "bytes": 4729,
+      "sha256": "ea7a89b94bf9bec3cd8cbb19fae00acb32d16594618466db86a91e4a93b5455c",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "runtime-graph-rollback-81a478/REPORT-81a478.md",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/REPORT-81a478.md",
+      "kind": "peer-previously-persisted",
+      "bytes": 8328,
+      "sha256": "c43423731db11092506a2dfacbe8056a84129cd1a1e6545de2aeb711f19706bb",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "runtime-graph-rollback-81a478/matrix-81a478.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/matrix-81a478.json",
+      "kind": "peer-previously-persisted",
+      "bytes": 5795,
+      "sha256": "758b61eddc0627cbedea11bfcbc1d34ed80aee50f93b485b9fdbd25ff35dbdc7",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "runtime-graph-rollback-81a478/normal-graph-final2-facts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/normal-graph-final2-facts.json",
+      "kind": "peer-previously-persisted",
+      "bytes": 1704,
+      "sha256": "2b63ffe9832f759da1618fcd6e6fb3ef9dc910010ea9e558d1f4b0887cb367c6",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "runtime-graph-rollback-81a478/rollback-unknown/rollback-facts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/rollback-unknown/rollback-facts.json",
+      "kind": "peer-previously-persisted",
+      "bytes": 7283,
+      "sha256": "bbcc78de3c263e8e5d4787357c196e6c2febc532e1ce8b77811fec89c2feba9d",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "runtime/9404/runhost-typed-facts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime/9404/runhost-typed-facts.json",
+      "kind": "peer-previously-persisted",
+      "bytes": 1708,
+      "sha256": "995d43323da5d69fa0aad13538b4f042626eed49a05b1efb6b2102f396223d3c",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "runtime/9404/skill-http-facts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime/9404/skill-http-facts.json",
+      "kind": "peer-previously-persisted",
+      "bytes": 15774,
+      "sha256": "acd7474829e67dc0342276d124d3bc8bb19d0526dc49aab755369356b0594a29",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "runtime/9404/skill-http-revoke-facts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime/9404/skill-http-revoke-facts.json",
+      "kind": "peer-previously-persisted",
+      "bytes": 15194,
+      "sha256": "eb6734c26faa6bbd5b5ef5aefb43d4dc86f5db88faea36a8b1d40ff9c33a310c",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "runtime/REPORT-9404.md",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime/REPORT-9404.md",
+      "kind": "peer-previously-persisted",
+      "bytes": 6550,
+      "sha256": "3b0de9bc54a20d0000203c43384b95793afdf6f14a48d969a05d58c5da9f0a76",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "runtime/matrix-9404.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime/matrix-9404.json",
+      "kind": "peer-previously-persisted",
+      "bytes": 16411,
+      "sha256": "8da459e9a4d0a5120c3c8d7c55afd7866d86174e7c246523fd6f082215d1cf92",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "typed-ui-52aea80/asset-current-revoke-observe.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-52aea80/asset-current-revoke-observe.json",
+      "kind": "own-public-package",
+      "bytes": 3236,
+      "sha256": "f1c6d8f8debd4c704de19bbd6ff6936b302180246ae67d88bee75b303316c1ab",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "typed-ui-52aea80/cloud-affected-clean-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-52aea80/cloud-affected-clean-results.json",
+      "kind": "own-public-package",
+      "bytes": 42573,
+      "sha256": "2e266fa673017128b13a5be907c388d7a1ae7b9b3f93fbe03da10a3e7c4b0af6",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "typed-ui-52aea80/nopull-status-recheck.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-52aea80/nopull-status-recheck.json",
+      "kind": "own-public-package",
+      "bytes": 30279,
+      "sha256": "98016c6bb3ced8ec76e49daf15ce410c644cf77ee0e57deb42276f93353ef2bb",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "typed-ui-52aea80/normal-functional-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-52aea80/normal-functional-results.json",
+      "kind": "own-public-package",
+      "bytes": 86081,
+      "sha256": "7e8afb6b96912a10f2a9236e45a903bc9071f4700d4254a601f1268a3ca56f05",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "typed-ui-52aea80/prepare-recheck.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-52aea80/prepare-recheck.json",
+      "kind": "own-public-package",
+      "bytes": 4524,
+      "sha256": "be5832ac9817a92b38e6bbc619136132a4bfc1eafdc89a9dad5d34f5e75ec6df",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "typed-ui-52aea80/review-refresh-repro.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-52aea80/review-refresh-repro.json",
+      "kind": "own-public-package",
+      "bytes": 12547,
+      "sha256": "4a19010c495c5fb54890a8234bc11523a5f81246c327019f684adc0fa48b127f",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "typed-ui-81a478d/cloud-cancel-pause-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-81a478d/cloud-cancel-pause-results.json",
+      "kind": "own-public-package",
+      "bytes": 32922,
+      "sha256": "65edd00a054bfb91b1bebb9100b955b2e44980e16d09e63c54f5c4191c207b90",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "typed-ui-81a478d/cloud-state-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-81a478d/cloud-state-results.json",
+      "kind": "own-public-package",
+      "bytes": 122674,
+      "sha256": "7deeee52421810a4a630796cb7e6f7f70b377a2d812624b997accee5edc2f5df",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "typed-ui-81a478d/pull-cancel-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-81a478d/pull-cancel-results.json",
+      "kind": "own-public-package",
+      "bytes": 10733,
+      "sha256": "00fc281ccd42b54581a4fe1277f92f4ccc370aaa7b06c90a3a3d3e806f638f61",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "typed-ui-9b4f719/graph-identity-ui-facts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-9b4f719/graph-identity-ui-facts.json",
+      "kind": "own-public-package",
+      "bytes": 613,
+      "sha256": "7fb787bb99bf975c082a6104d35764ab555f285db03ee1632522c0575a27f75d",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "typed-ui-9b4f719/graph-ui-facts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-9b4f719/graph-ui-facts.json",
+      "kind": "own-public-package",
+      "bytes": 865,
+      "sha256": "87e5261ca3235ad8c125d726ddd0db2560689fb473e67b829a624da276abae9e",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "typed-ui-ef8b3fa/asset-filter-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-ef8b3fa/asset-filter-results.json",
+      "kind": "own-public-package",
+      "bytes": 5338,
+      "sha256": "f58936f711c3077fa1ee143efb183fba7054deefa2c568072eb04c831669a191",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "typed-ui-ef8b3fa/cloud-extra-states-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-ef8b3fa/cloud-extra-states-results.json",
+      "kind": "own-public-package",
+      "bytes": 37158,
+      "sha256": "73e2ae8ae4bc5a11c981f9a01df47521d4f270cc7c508de54511e9b43963b558",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "typed-ui-ef8b3fa/demo-coverage-complete.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-ef8b3fa/demo-coverage-complete.json",
+      "kind": "own-public-package",
+      "bytes": 534,
+      "sha256": "f7df5ceb8abf899d1bbaff2886e2e931a6f8335476f38e1d7db7e18a4a39b667",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "typed-ui-ef8b3fa/normal-functional-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-ef8b3fa/normal-functional-results.json",
+      "kind": "own-public-package",
+      "bytes": 76158,
+      "sha256": "d6f18d4033a9bf0d054c1019268859456dd123ae90a7b146bc0afbdced993657",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    },
+    {
+      "reference": "typed-ui-ef8b3fa/normal-navigation-results.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-ef8b3fa/normal-navigation-results.json",
+      "kind": "own-public-package",
+      "bytes": 5504,
+      "sha256": "848e81ab57e425ec855c4ab0918544ef09849ad449f18036a3d2405de5f1e39b",
+      "persistence": "own/peer-copy and later Git readback are PM responsibility; this file hashes the actually read accessible source artifact, not a claimed remote write"
+    }
+  ]
+}

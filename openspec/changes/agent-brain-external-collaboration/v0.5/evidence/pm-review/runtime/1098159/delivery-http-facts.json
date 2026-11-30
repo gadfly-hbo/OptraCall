@@ -1,0 +1,50 @@
+[
+  {
+    "route": "/api/projects/8f3f288e-fddd-473c-998d-f02ad12adb71/tasks/72107be1-fd1e-4286-9ae9-535698669df0",
+    "query": "logicalPath=report.md",
+    "status": 200,
+    "body": "{\"deliveryId\":\"independent-delivery-59c6b030-a5fa-49ea-a5a4-d1b36c52b208\",\"logicalPath\":\"report.md\",\"sha256\":\"377de752d478245e9d40352622bd77605505ff18e88850cde0bd20a6b06d9608\",\"bytes\":34,\"binary\":false,\"text\":\"ORIGINAL_FIXED_DELIVERY_BYTES_7C93\",\"offset\":0,\"nextOffset\":null}"
+  },
+  {
+    "route": "/api/projects/8f3f288e-fddd-473c-998d-f02ad12adb71/tasks/72107be1-fd1e-4286-9ae9-535698669df0",
+    "query": "logicalPath=..%2Fsecret",
+    "status": 404,
+    "body": "{\"code\":\"external_delivery_file_not_found\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}"
+  },
+  {
+    "route": "/api/projects/8f3f288e-fddd-473c-998d-f02ad12adb71/tasks/72107be1-fd1e-4286-9ae9-535698669df0",
+    "query": "logicalPath=report.md&offset=-1",
+    "status": 400,
+    "body": "{\"code\":\"external_delivery_read_invalid\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}"
+  },
+  {
+    "route": "/api/projects/8f3f288e-fddd-473c-998d-f02ad12adb71/tasks/72107be1-fd1e-4286-9ae9-535698669df0",
+    "query": "logicalPath=report.md&offset=NaN",
+    "status": 400,
+    "body": "{\"code\":\"external_delivery_read_invalid\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}"
+  },
+  {
+    "route": "/api/projects/8f3f288e-fddd-473c-998d-f02ad12adb71/tasks/56c1246a-72ca-4030-a333-0ca67f55bad2",
+    "query": "logicalPath=report.md",
+    "status": 404,
+    "body": "{\"code\":\"external_delivery_not_found\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}"
+  },
+  {
+    "route": "/api/projects/8f3f288e-fddd-473c-998d-f02ad12adb71/tasks/56c1246a-72ca-4030-a333-0ca67f55bad2",
+    "query": "logicalPath=..%2Fsecret",
+    "status": 404,
+    "body": "{\"code\":\"external_delivery_not_found\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}"
+  },
+  {
+    "route": "/api/projects/8f3f288e-fddd-473c-998d-f02ad12adb71/tasks/56c1246a-72ca-4030-a333-0ca67f55bad2",
+    "query": "logicalPath=report.md&offset=-1",
+    "status": 404,
+    "body": "{\"code\":\"external_delivery_not_found\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}"
+  },
+  {
+    "route": "/api/projects/8f3f288e-fddd-473c-998d-f02ad12adb71/tasks/56c1246a-72ca-4030-a333-0ca67f55bad2",
+    "query": "logicalPath=report.md&offset=NaN",
+    "status": 404,
+    "body": "{\"code\":\"external_delivery_not_found\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}"
+  }
+]

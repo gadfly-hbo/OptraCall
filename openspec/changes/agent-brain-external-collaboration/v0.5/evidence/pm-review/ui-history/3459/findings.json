@@ -1,0 +1,72 @@
+[
+  {
+    "id": "UI-01",
+    "severity": "P1",
+    "title": "资产页仍为旧第三方远端资产页，冻结的内部本地资产页未实现",
+    "baseline": "spec §3.1/§4/§9，AB03/05/18，E02/E09，Demo #assets",
+    "code": "ExternalAssetAccessPanel.tsx:48/53/67/121；App.tsx:1145；server.ts:4313",
+    "observed": "有工作时从外部协作→查看资产取用；无工作时任务保留卡没有内部资产入口。实际页为“外部读取的是获准依据”，依赖各work.grant.assetRefs并讲受保护对外入口。v2 assetRefs为空，因此无内部目录/准确正文/Skill同包参考/来源图/错误与重试入口。合成企业原资料已由真实披露候选接口读出正文，不能归因于所有资料均为空。",
+    "productScreenshot": "product-config-assets-1440-light.png",
+    "demoScreenshot": "demo-assets-1440-light.png"
+  },
+  {
+    "id": "UI-02",
+    "severity": "P2",
+    "title": "默认文件栏压缩工作区，标题/来源/页签与主右栏不同边界",
+    "baseline": "spec §9，AB18，E09",
+    "code": "App.tsx:298/1123/1205；external-dispatch.css:181–193",
+    "observed": "1440首次打开Task默认356px文件检视栏，Task工作区止于x1084；冻结要求无默认文件栏挤压。关闭文件栏后，Task标题/来源/页签仍居中820px，主列与310px右栏延伸到更宽区域。外部协作改为页签在标题上方；交付及资产页完全失去Task四页签/准确来源。1024从宽屏缩窄时文件检视器成为前台层并拦截主题按钮，需用户手动关闭后才能继续。",
+    "productScreenshot": "product-task-1440-light.png",
+    "demoScreenshot": "demo-task-analysis-1440-light.png"
+  },
+  {
+    "id": "UI-03",
+    "severity": "P2",
+    "title": "从Case任务行打开任务丢失浏览来源及准确返回",
+    "baseline": "spec §9，AB18，E09",
+    "code": "DailyCaseProjects.tsx:90/99；CaseBoard.tsx:236；App.tsx:887–900",
+    "observed": "真实Case→项目与任务→资料一致性核查任务。行中明确关联该Case/事项；打开后banner写“独立打开原任务”“未关联Case”，无返回原事项/范围按钮。只能另开“查看原关联Case”，无法沿此次浏览来源恢复原页签/范围/触发焦点。该行为不应与是否注入Case执行上下文混为一谈。",
+    "productScreenshot": "product-case-source-task-1440-dark.png",
+    "demoScreenshot": "demo-case-source-task-1440-light.png"
+  },
+  {
+    "id": "UI-04",
+    "severity": "P1",
+    "title": "云端证明未取得时仍以有效领取语气显示",
+    "baseline": "spec §6.1/§6.3/§6.4/§9，AB09/10/18",
+    "code": "ExternalWorkPanel.tsx:50/206/233/279；TaskWorkModeCard.tsx:79",
+    "observed": "正常缺省receiverConfig=null的拉取逻辑，在隔离原connector上取得phase=claimed且proofStatus=unproven的投影。页面顶部仍写“已领取，待开工”“云端已确认唯一领取”；证明不可得仅在下方显示。可信资格未证明时不能把该数据当有效领取。构造器注入配置的verified正控另有截图，不据此宣称生产已部署。",
+    "productScreenshot": "product-config-work-claimed-unproven-1440-light.png",
+    "demoScreenshot": "demo-state-claimed.png"
+  },
+  {
+    "id": "UI-05",
+    "severity": "P2",
+    "title": "同页工作卡状态与云端状态矛盾",
+    "baseline": "spec §6.4/§9，AB18，E09",
+    "code": "ExternalWorkPanel.tsx:26–36/203/245；externalWorkStatusView()",
+    "observed": "合成可信正控拉取后，顶部/云端卡显示“已领取，待开工”，片段卡仍显示“待领取”；running亦保留旧本地状态推导。工作主状态应来自同一受信快照，不能因本地无legacy claim产生相反提示。",
+    "productScreenshot": "product-config-work-claimed-verified-1440-light.png",
+    "demoScreenshot": "demo-state-claimed.png"
+  },
+  {
+    "id": "UI-06",
+    "severity": "P2",
+    "title": "“Agent的建议”是固定Task类型模板，授权仍让用户重填目标和禁做",
+    "baseline": "spec §2/§3.2/§5，AB06/19，E03/D03",
+    "code": "App.tsx:1278；ExternalDispatchDrawer.tsx:17–32/80/191/200",
+    "observed": "Task卡suggestion直接取taskPurpose[type].deliverable。抽屉每次打开setGoal(空)/setForbidden(空)，scope为Task名称；Props无接入原Agent四段提案的字段。六组合实测目标及禁做均空，确认禁用。用户不能检查Agent已准备的准确提案，而需重新写必要业务段落。",
+    "productScreenshot": "product-config-authorization-1440-light.png",
+    "demoScreenshot": "demo-authorization-1440-light.png"
+  },
+  {
+    "id": "UI-07",
+    "severity": "P2",
+    "title": "交付页没有冻结Demo的逐文件正文查看入口",
+    "baseline": "spec §9/AB18，Demo #delivery/file modal",
+    "code": "ExternalDeliveryPanel.tsx:62–88/100–147",
+    "observed": "真实固定SHA文件ui-report.md经原connector取得85字节并实际保全；页面仅有文件名/字节/hash，没有查看文件正文按钮。可展开的“交付正文”仅是评论正文，含COMMENT_BODY_9C33，而文件独有FILE_ONLY_8A92未在UI可读。此项是Demo交互缺失，不据此推断原Agent工具无法读取文件。",
+    "productScreenshot": "product-config-delivery-390-light.png",
+    "demoScreenshot": "demo-delivery-file-body-1440-light.png"
+  }
+]

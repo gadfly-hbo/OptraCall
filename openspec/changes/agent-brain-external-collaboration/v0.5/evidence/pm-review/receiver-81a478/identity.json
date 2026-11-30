@@ -1,0 +1,30 @@
+{
+  "candidate": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "previous": "c506f9fe1dab3b521c86e78ebd2e5fb181dc8d0c",
+  "frozen": {
+    "spec.md": {
+      "bytes": 31571,
+      "sha256": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c",
+      "sameFrozen": true
+    },
+    "tasks.md": {
+      "bytes": 6482,
+      "sha256": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703",
+      "sameFrozen": true
+    },
+    "ui-demo.html": {
+      "bytes": 108566,
+      "sha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+      "sameFrozen": true
+    }
+  },
+  "onlyCloudRuntimeChanged": [
+    "src/host/external-work-store.ts"
+  ],
+  "rulesRead": "AGENTS + engineeringv1.18 + IN01–07 + frozen spec/tasks/Demo previously fully read; samefixedbytes reverified; this repair follows originalRW01 causal requirement",
+  "c506ArchiveFromGitObjects": {
+    "files": 16,
+    "mismatches": [],
+    "manifestSha256": "20f37f4422fa6934972f2561d9e599dafd462aeb03688870fcd3893984c2c4ca"
+  }
+}

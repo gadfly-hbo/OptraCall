@@ -1,0 +1,161 @@
+{
+  "candidate": "9e094909c6eb52a86c98f735ed7eb8554b3601f4",
+  "archivedCandidate": "3459f7650e98cc1336132b857416e6746d050055",
+  "fileCount": 13,
+  "allMatches": true,
+  "files": [
+    {
+      "path": "report.md",
+      "bytes": 11116,
+      "sha256": "330d51b363e174640e7e9bbe92c324b00f4d432db2bd4dfc9e51153531ec6c9b",
+      "matchesIndex": true,
+      "originalExact": true
+    },
+    {
+      "path": "matrix.csv",
+      "bytes": 16224,
+      "sha256": "d85be69f2eecc92905e118919ea9e32e2666764299a42e9e326491aa335e6c95",
+      "matchesIndex": true,
+      "originalExact": true
+    },
+    {
+      "path": "matrix.json",
+      "bytes": 24254,
+      "sha256": "4449697d5d995553d8b8ee670846f061cc96f358347b08c509d62d08d673a79c",
+      "matchesIndex": true,
+      "originalExact": true
+    },
+    {
+      "path": "result.json",
+      "bytes": 987,
+      "sha256": "9c98db51ed37584cda7c51a51a4218de6af352ffbd8b9c578497c0433fc0f3e9",
+      "matchesIndex": true,
+      "originalExact": true
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 13577,
+      "sha256": "493ccecd349f739edc27560f6920de07aae72e2903970853cc53b741447935a4",
+      "matchesIndex": true,
+      "originalExact": true
+    },
+    {
+      "path": "runhost-facts.json",
+      "bytes": 47775,
+      "sha256": "0a9279ce4926a628a0e1bc98094de0ee9aa627c6553fd0d87d5017345873d220",
+      "matchesIndex": true,
+      "originalExact": true
+    },
+    {
+      "path": "supplement-disclosure-facts.json",
+      "bytes": 5613,
+      "sha256": "3fa7f9368e7d2c227597f3bdbe9a61594c21cfe24891a0e661fb71db595fbba5",
+      "matchesIndex": true,
+      "originalExact": true
+    },
+    {
+      "path": "supplement-source-facts.json",
+      "bytes": 6205,
+      "sha256": "69da9b0037c22bba75eb705eb3295cff2fe15f63d7d440a355c569551ae31b99",
+      "matchesIndex": true,
+      "originalExact": true
+    },
+    {
+      "path": "delivery-metadata-budget-facts.json",
+      "bytes": 2403,
+      "sha256": "668b5dac3ef0c2a9cd9d89bc7d124bc2bf74d9090cdeefbc9486eb39050e9db9",
+      "matchesIndex": true,
+      "originalExact": true
+    },
+    {
+      "path": "runhost-probe.ts",
+      "bytes": 9114,
+      "sha256": "86e0ca7d1e26d54b7bc3e337159c5ae48daf1a6f78880a2b9622de6a16b1c3f7",
+      "matchesIndex": true,
+      "originalExact": true
+    },
+    {
+      "path": "supplement-disclosure-probe.ts",
+      "bytes": 4199,
+      "sha256": "fce630ea586a28ec625c006f89335c4bb8c105286e2e91a5e577166b902a11bf",
+      "matchesIndex": true,
+      "originalExact": true
+    },
+    {
+      "path": "supplement-source-probe.ts",
+      "bytes": 5008,
+      "sha256": "0776730f9d41a87571d0a754d52f9dbabb074a646f0b24c930b3f2f22aa40127",
+      "matchesIndex": true,
+      "originalExact": true
+    },
+    {
+      "path": "delivery-metadata-budget-probe.ts",
+      "bytes": 3530,
+      "sha256": "0b3fe22f92cb9d69d7946503c54273db3b6061a55a220a9716fddf17f31ae94e",
+      "matchesIndex": true,
+      "originalExact": true
+    }
+  ],
+  "resultActuallyParsed": {
+    "candidate": "3459f7650e98cc1336132b857416e6746d050055",
+    "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+    "conclusion": "FAIL",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "P1",
+        "ab": [
+          "AB07"
+        ],
+        "evidence": "supplement-source-facts.json"
+      },
+      {
+        "id": "R2",
+        "severity": "P2",
+        "ab": [
+          "AB11",
+          "AB12"
+        ],
+        "evidence": "runhost-facts.json"
+      },
+      {
+        "id": "R3",
+        "severity": "P2",
+        "ab": [
+          "AB12"
+        ],
+        "evidence": "delivery-metadata-budget-facts.json"
+      }
+    ],
+    "observations": [
+      {
+        "id": "O1",
+        "status": "NOT_PROVED",
+        "ab": [
+          "AB15"
+        ],
+        "evidence": "gates2/facts.json"
+      }
+    ],
+    "fixed_tests": {
+      "total": 139,
+      "pass": 136,
+      "fail": 0,
+      "skipped": 3
+    },
+    "original_tree_status": "",
+    "reviewer": "/root/v05_3459_runtime_review",
+    "browser_visual_reading": "NOT_RUN_BY_THIS_REVIEWER"
+  },
+  "reportActuallyRead": "# Issue #155 v0.5 非作者运行时/原资产/原Agent闭环复核\n\n固定候选 `3459f7650e98cc1336132b857416e6746d050055`，冻结确认件 `7cc59ea57d16848667d3f743d37c743dfb5650d1`。本子范围结论 **不通过**：已复现 R1 未选原资料可经补充理由外发、R2 已保全文件变动仍配旧摘要给 Agent、R3 合法较大元数据使正文及文件永久不可读取。正向真实链路与原失败均保留，不能用长期测试绿色替代这些反例。\n\n复核者 `/root/v05_3459_runtime_review` 未参与候选作者工作；只读工作树 `/workspace/OptraCall-review-155-v05`。本报告、脚本、日志与合成数据仅写指定 runtime 根。未实施修复、未 npm ci/build、未 Git/Issue/PR/远端写入，未使用真实账号/模型/业务资料/公网调用。PM已单独安装依赖及构建；本人使用 Node v25.9.0、Linux x86_64、实际官方SDK+loopback合成Provider。真实图/Python/平台专有保护边界另列。\n\n## 依据及先导预期\n\n先读根 AGENTS、工程规范 v1.18 的四原则/官方包/IN01–07/独立复核、统一会话说明；再完整读本固定 v0.5 spec/tasks/ui-demo.html 与同目录 demo-guide，然后查候选实现和作者测试。已读实际 Issue 正文和全部38条评论，v0.3旧FAIL与v0.5授权/写入归属/作者自称PASS均只作历史证据。三冻结文件hash与确认值完全相同（manifest列全值）。图MCP工具精确搜索无可用项，按入口允许回退rg。\n\n由spec导出的关键预期：正式runHost正常Task无需外派授权实际经标准MCP查准确原Store正文；原Skill仍沿Pi执行；Host只提供owner/profile/current-run环境与权限，不选方法/代业务判断。外发必须限确认的确切材料，新增原资料正文须决定。手动拉取与模型独立；原Agent工具能分块实际读评论/固定文件，读后由Agent判断并用原Task工具保存；保留原native、取消/暂停/busy/配置/UNKNOWN和历史兼容。\n\n## 已证实发现\n\n### R1 / P1 / AB07、E03、E08：补充理由可把未选原资料正文发到GitHub\n\n`external-agent-port.ts:286`只校验reason文本长度；`:305-314`将其交给同Issue r2模板并自动dispatch。`external-work-issue.ts:189`原样插入reason；`external-publish.ts:108-115`根据包含该新reason的最新ReviewDecision重新推导模板，因此“模板逐字节一致”未保证这部分来源已获披露批准。\n\n独立两步反例：先确认任意新字符串会出站（`supplement-disclosure-facts.json`，只证参数行为）；再用`EnterpriseMaterialsStore.readRevision(...,{readOnly:true})`取得本人先前正常runHost经MCP实际进入SDK的准确企业资料修订全文，grant的disclosures=[]且首Issue不含该正文。将准确全文放入needs-supplement reason，真实ExternalDispatch→ExternalPublisher→只记录调用的合成transport发一条r2评论，包含该原文，工具返回`published:succeeded`。",
+  "sourceFactsKeysActuallyParsed": [
+    "candidate",
+    "status",
+    "grantDisclosures",
+    "sourceProof",
+    "initialIssueContainedUnconfirmed",
+    "outboundComments",
+    "result",
+    "explanation"
+  ]
+}

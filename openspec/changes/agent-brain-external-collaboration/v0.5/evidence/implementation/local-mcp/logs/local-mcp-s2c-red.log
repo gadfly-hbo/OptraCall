@@ -1,0 +1,102 @@
+✖ #155 E02/AB03: an ordinary analysis task reads the real published formal Studio body through the local asset MCP (15645.453ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15784.500667
+
+✖ failing tests:
+
+test at tests/local-asset-mcp-host.test.ts:130:1
+✖ #155 E02/AB03: an ordinary analysis task reads the real published formal Studio body through the local asset MCP (15645.453ms)
+  AssertionError [ERR_ASSERTION]: {"id":"b8d6521f-bb35-4265-9cb3-2f2054b35659","status":"failed","startedAt":"2026-11-29T18:41:12.938Z","settledAt":"2026-11-29T18:41:27.546Z","diagnostic":{"code":"request_failed","stage":"native_request","message":"原生模型请求未能完成，具体原因尚未确定。","retryCount":3}}
+  + actual - expected
+  
+  + 'failed'
+  - 'completed'
+  
+      at runTurn (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp-host.test.ts:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp-host.test.ts:178:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'completed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+✖ #155 E02/AB03: an ordinary analysis task reads the real published formal Studio body through the local asset MCP (15680.492792ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15827.041625
+
+✖ failing tests:
+
+test at tests/local-asset-mcp-host.test.ts:130:1
+✖ #155 E02/AB03: an ordinary analysis task reads the real published formal Studio body through the local asset MCP (15680.492792ms)
+  AssertionError [ERR_ASSERTION]: {"lastRun":{"id":"81a377dd-4fa9-4271-b711-b35f252b61a3","status":"failed","startedAt":"2026-11-29T18:42:03.709Z","settledAt":"2026-11-29T18:42:18.375Z","diagnostic":{"code":"request_failed","stage":"native_request","message":"原生模型请求未能完成，具体原因尚未确定。","retryCount":3}},"providerErrors":["Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'read-source'\n","Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'read-source'\n","Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'read-source'\n","Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'read-source'\n"],"toolMessages":[{"toolName":"studio_assets","isError":false,"text":"{\"complete\":true,\"ref\":{\"authority\":\"data\",\"id\":\"1226e1ec3030959855581388791013340c9a44170b7aa75d679913827457449d\",\"version\":\"f58d594426792bbabf45ed255aaf79035350567bdca9f2b0f61aaad68361dce5\",\"sha256\":\"f58d594426792bbabf45ed255aaf79035350567bdca9f2b0f61aaad68361dce5\",\"title\":\"refund-policy.md\",\"projectId\":\"8fd243b4-cbb7-4b79-95e7-afd1a2b61419\",\"locator\":\"020_clean/refund-policy.md\"},\"text\":\"# 合成退款"}]}
+  + actual - expected
+  
+  + 'failed'
+  - 'completed'
+  
+      at runTurn (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp-host.test.ts:160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp-host.test.ts:178:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'completed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+✔ #155 E02/AB03: an ordinary analysis task reads the real published formal Studio body through the local asset MCP (2572.430167ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2719.817041
+✔ #155 E02/AB04: an ordinary Host task queries the real SemanticGraphService through the local asset MCP with the original snapshot, pagination and owner contracts (5671.7175ms)
+✖ #155 E02/AB04: a same-run enterprise withdrawal discards the prepared graph source through the local asset MCP (2799.236583ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9209.563959
+
+✖ failing tests:
+
+test at tests/local-asset-mcp-graph-host.test.ts:139:1
+✖ #155 E02/AB04: a same-run enterprise withdrawal discards the prepared graph source through the local asset MCP (2799.236583ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(toolResults.every(message => message.details?.type === 'optracall.semantic-graph-result'))
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/local-asset-mcp-graph-host.test.ts:180:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

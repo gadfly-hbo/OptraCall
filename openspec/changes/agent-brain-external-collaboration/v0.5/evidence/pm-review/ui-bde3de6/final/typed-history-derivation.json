@@ -1,0 +1,82 @@
+[
+  {
+    "reference": "ui-52aea80/asset-current-revoke-observe.json",
+    "publicReference": "typed-ui-52aea80/asset-current-revoke-observe.json",
+    "sha256": "b333f306aac2dd23ab4a281859a7ffb469a6d5250b009bb02518d2fe2d45e496"
+  },
+  {
+    "reference": "ui-52aea80/cloud-affected-clean-results.json",
+    "publicReference": "typed-ui-52aea80/cloud-affected-clean-results.json",
+    "sha256": "5f21c980dd932e25d0073e81a131e37acc714910443e9661c9e1f0b9ce87fdb8"
+  },
+  {
+    "reference": "ui-52aea80/nopull-status-recheck.json",
+    "publicReference": "typed-ui-52aea80/nopull-status-recheck.json",
+    "sha256": "18dc805e1d207c8cd3b27e911ef0ccf4bad4b8c4b7bed8a4e48d0f20d7a036a3"
+  },
+  {
+    "reference": "ui-52aea80/normal-functional-results.json",
+    "publicReference": "typed-ui-52aea80/normal-functional-results.json",
+    "sha256": "5a30d4c4864db89e63c1c7bd55fad7d850679ab8db7049d215aae356aba324ad"
+  },
+  {
+    "reference": "ui-52aea80/prepare-recheck.json",
+    "publicReference": "typed-ui-52aea80/prepare-recheck.json",
+    "sha256": "80cd1647c7b915a6afd5b3b04e1f8551808fabaeb2130dc2733d4a106dc7d91c"
+  },
+  {
+    "reference": "ui-52aea80/review-refresh-repro.json",
+    "publicReference": "typed-ui-52aea80/review-refresh-repro.json",
+    "sha256": "8001036b02288b1ffbf299806fdcd92bd7644fef5cf35de63691ebdc9e3df15c"
+  },
+  {
+    "reference": "ui-81a478d/cloud-cancel-pause-results.json",
+    "publicReference": "typed-ui-81a478d/cloud-cancel-pause-results.json",
+    "sha256": "d4b514707f75c807f3c75847aea8e971e1ce23b789eec778c789b47b666be1f9"
+  },
+  {
+    "reference": "ui-81a478d/cloud-state-results.json",
+    "publicReference": "typed-ui-81a478d/cloud-state-results.json",
+    "sha256": "0a4d472d84a5c78038603ac12f2b5ca39e52d14ad1b3b33f3a62f9a7ceb3fda9"
+  },
+  {
+    "reference": "ui-81a478d/pull-cancel-results.json",
+    "publicReference": "typed-ui-81a478d/pull-cancel-results.json",
+    "sha256": "03b6666539216b6f68332f3eacad7a20188b52c7128be11778158b4de0bb604a"
+  },
+  {
+    "reference": "ui-9b4f719/graph-identity-ui-facts.json",
+    "publicReference": "typed-ui-9b4f719/graph-identity-ui-facts.json",
+    "sha256": "8163989ba47cad16dbd12ca3727c4232ab23b4c4426e1eeb3929aa3c5ff48b52"
+  },
+  {
+    "reference": "ui-9b4f719/graph-ui-facts.json",
+    "publicReference": "typed-ui-9b4f719/graph-ui-facts.json",
+    "sha256": "3f72335fdf93c5eaba4f20c6315fb621930152e8c4e06a51809c37d260cf5529"
+  },
+  {
+    "reference": "ui-ef8b3fa/asset-filter-results.json",
+    "publicReference": "typed-ui-ef8b3fa/asset-filter-results.json",
+    "sha256": "099bdcf7f4e27a225d2df1c42872a52427dcbd841f20946fb2e36eb2407b15f2"
+  },
+  {
+    "reference": "ui-ef8b3fa/cloud-extra-states-results.json",
+    "publicReference": "typed-ui-ef8b3fa/cloud-extra-states-results.json",
+    "sha256": "97602cfd9f6bf59cab8a6b98463071a88c0f09406bde3c26e1c2b90f045fdbe9"
+  },
+  {
+    "reference": "ui-ef8b3fa/demo-coverage-complete.json",
+    "publicReference": "typed-ui-ef8b3fa/demo-coverage-complete.json",
+    "sha256": "4ee5791f610a6beaee08f77f4b116d4f8d6793245ebc1e43bb9b323d5bb21b70"
+  },
+  {
+    "reference": "ui-ef8b3fa/normal-functional-results.json",
+    "publicReference": "typed-ui-ef8b3fa/normal-functional-results.json",
+    "sha256": "275d5f46bfa761de7a122e97c04814f8793d82504863a1002944e6a2f9121403"
+  },
+  {
+    "reference": "ui-ef8b3fa/normal-navigation-results.json",
+    "publicReference": "typed-ui-ef8b3fa/normal-navigation-results.json",
+    "sha256": "e1e39b63120de8de5a2c2423119529f479bd16f2de67cc9ad194cff24863501b"
+  }
+]

@@ -26,6 +26,25 @@ export type VerificationReviewParent = {
   assertCurrent(): void | Promise<void>;
   onCancel: SessionLease<unknown>['onCancel'];
 };
+/** Technical legacy occupancy, read through the original Store and public domain. */
+export async function readVerificationLegacyState(
+  store: Pick<VerificationStore, 'listForManagement'>,
+  domain: Pick<ReturnType<typeof createAgentSessionDomain<VerificationRecord>>, 'ref' | 'live' | 'busy' | 'busyInScope'>,
+  projectId: string, taskId: string,
+) {
+  const records = (await store.listForManagement(projectId, taskId)).filter(record => record.mode !== 'conclusion-review');
+  return {
+    // An idle ref may stop being an operation before its actual close completes.
+    // Use the public domain's complete occupancy for this legacy owner only;
+    // current-contract reviews and unrelated Tasks must not become old work.
+    busy: domain.busyInScope({ projectId }, owner => owner.taskId === taskId && owner.mode !== 'conclusion-review')
+      || records.some(record => {
+        const ref = domain.ref(record);
+        return domain.live(ref) || domain.busy(ref) || ['preparing','ready','running'].includes(record.state) || record.authorRevision?.status === 'running';
+      }),
+    unknown: records.some(record => ['unknown','interrupted'].includes(record.state) || record.authorRevision?.status === 'unknown'),
+  };
+}
 export function createVerificationSessions(options: {
   conclusionReview?: {
     prepare(projectId: string, taskId: string, selection: ConclusionReviewSelection, ifMatch?: string): Promise<CreateVerificationInput>;
@@ -400,7 +419,7 @@ export function createVerificationSessions(options: {
     readFixedAuthor: async (owner: VerificationOwner, relativePath: string) => { const record = await legacyRecord(owner); return store.readFixedAuthor(record, relativePath); },
     startReview, runReviewForParent, readReview, stopReview, listReviews, revalidateReviews,
     readFixedReviewReport: async (owner: VerificationOwner) => { const record = await readReview(owner); const report = await store.readFixedAuthor(record, record.review.report.relativePath); await reviewOptions().assertAuthorized(await store.read(owner)); return report; },
-    legacyState: async (projectId: string, taskId: string) => { const records = (await store.listForManagement(projectId, taskId)).filter(record => record.mode !== 'conclusion-review'); return { busy: records.some(record => domain.busy(domain.ref(record)) || ['preparing','ready','running'].includes(record.state) || record.authorRevision?.status === 'running'), unknown: records.some(record => ['unknown','interrupted'].includes(record.state) || record.authorRevision?.status === 'unknown') }; },
+    legacyState: (projectId: string, taskId: string) => readVerificationLegacyState(store, domain, projectId, taskId),
     /** Host-only automatic consumer of this same domain, never another runtime.
      * Its caller owns material/version records; the common lease owns resources. */
     withAutomaticSession: async <T>(record: VerificationRecord, use: (session: {

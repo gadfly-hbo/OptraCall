@@ -1,0 +1,11 @@
+{"kind":"synthetic-github-read","method":"POST","path":"/mcp/"}
+{"kind":"synthetic-github-read","method":"POST","path":"/mcp/"}
+{"kind":"synthetic-github-read","method":"GET","path":"/user"}
+{"kind":"synthetic-github-read","method":"GET","path":"/repos/synthetic/receiver-review"}
+{"kind":"synthetic-github-read","method":"POST","path":"/mcp/"}
+{"kind":"synthetic-github-read","method":"DELETE","path":"/mcp/"}
+{"kind":"synthetic-github-read","method":"GET","path":"/repos/synthetic/receiver-review/git/ref/heads/optracall-work-state"}
+{"kind":"synthetic-github-read","method":"GET","path":"/repos/synthetic/receiver-review/branches/optracall-work-state/protection"}
+{"kind":"host-shutdown-start","at":"2026-11-30T08:50:35.738Z","pid":83119,"signal":"SIGTERM"}
+{"kind":"host-shutdown-complete","at":"2026-11-30T08:50:35.761Z","pid":83119,"signal":"SIGTERM","exitCode":0}
+{"kind":"host-process-exit","at":"2026-11-30T08:50:35.761Z","pid":83119,"exitCode":0,"reason":"signal_sigterm"}

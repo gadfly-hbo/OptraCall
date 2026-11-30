@@ -1,0 +1,53 @@
+{
+  "scope": "v0.3 triple, v0.4 triple, tracked second review unchanged; first review original git object retained",
+  "files": [
+    {
+      "path": "v0.4/spec.md",
+      "sha256": "94735ea7d215957f5b1079605f903b3b825e6182664e158a41c23bc6d37abf06",
+      "comparison": "v0.4 original confirmation manifest",
+      "unchanged": true
+    },
+    {
+      "path": "v0.4/tasks.md",
+      "sha256": "10867947a30580b0199680b851e99cbac62e1f6c3f304acce03de25b328e4085",
+      "comparison": "v0.4 original confirmation manifest",
+      "unchanged": true
+    },
+    {
+      "path": "v0.4/ui-demo.html",
+      "sha256": "f4c59835d735e6cdb2bbe17e14b0520fbb1ddbfd761826906e5aabb383e3d159",
+      "comparison": "v0.4 original confirmation manifest",
+      "unchanged": true
+    },
+    {
+      "path": "spec.md",
+      "sha256": "56522ef4db656ed047864cd9cc897fec0544bb627dd5fcf8bf26af82a27d9375",
+      "comparison": "HEAD original; original v0.3 commit also matched for triple",
+      "unchanged": true
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "fe12198ab553abc388b74dc3dc94818d09b358b2e27bde527b0b9fed45fbd9bd",
+      "comparison": "HEAD original; original v0.3 commit also matched for triple",
+      "unchanged": true
+    },
+    {
+      "path": "ui-demo.html",
+      "sha256": "9a5626d5efe69f2d5a4c22ee234919a4abd07e4c190a0fb996a9449cd062fcb4",
+      "comparison": "HEAD original; original v0.3 commit also matched for triple",
+      "unchanged": true
+    },
+    {
+      "path": "pm-review-2.md",
+      "sha256": "6a40252c46ca2f881d64daec149ae3e202c4101b1d40fe08632123bf88bbca10",
+      "comparison": "HEAD original; original v0.3 commit also matched for triple",
+      "unchanged": true
+    },
+    {
+      "git_object": "699d8502f59a09741d28b33c2f6222005c0f488d:openspec/changes/agent-brain-external-collaboration/pm-review-1.md",
+      "sha256": "f2eee347482763e53f51ee8b3e7b03decdf000c145b44792ee6c45fcc7b34be5",
+      "comparison": "Original fixed first-review object retained; absent from current task tree",
+      "retained": true
+    }
+  ]
+}

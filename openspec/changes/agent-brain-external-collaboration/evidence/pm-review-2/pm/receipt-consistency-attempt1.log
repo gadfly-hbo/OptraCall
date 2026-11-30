@@ -1,0 +1,19 @@
+file:///workspace/OptraCall-review-155-r2/src/host/external-work-store.ts:206
+  } catch (error) { if (error instanceof ExternalWorkError && error.code !== 'external_record_invalid') throw error; throw new ExternalWorkError(corrupt, corrupt === 'external_store_corrupt' ? 503 : 400); }
+                                                                                                                           ^
+
+ExternalWorkError: 外派业务记录操作未能完成。
+    at parseClaim (file:///workspace/OptraCall-review-155-r2/src/host/external-work-store.ts:206:124)
+    at file:///workspace/OptraCall-review-155-r2/src/host/external-work-store.ts:395:60
+    at Array.map (<anonymous>)
+    at parseState (file:///workspace/OptraCall-review-155-r2/src/host/external-work-store.ts:395:48)
+    at #load (file:///workspace/OptraCall-review-155-r2/src/host/external-work-store.ts:540:14)
+    at async file:///workspace/OptraCall-review-155-r2/src/host/external-work-store.ts:587:21
+    at async #locked (file:///workspace/OptraCall-review-155-r2/src/host/external-work-store.ts:576:126)
+    at async claim (file:///workspace/OptraCall/.local/issue155-review-2/pm/receipt-consistency.ts:10:47)
+    at async file:///workspace/OptraCall/.local/issue155-review-2/pm/receipt-consistency.ts:15:10 {
+  code: 'external_store_corrupt',
+  status: 503
+}
+
+Node.js v25.9.0

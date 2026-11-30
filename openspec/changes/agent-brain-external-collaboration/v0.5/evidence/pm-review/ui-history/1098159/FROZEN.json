@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-30T09:16:58.748439+00:00",
+  "candidate": "1098159e61035c0c80eb6e7c3b313932792c5b58",
+  "reportSha256": "75c8af9427e6862d1dbdef513014ff6f1c561ac1f1c01c5c07fa2c54d6384255",
+  "matrixSha256": "42579df838fd0f4c1cce765b12ec2dd574e41757a8a8a5e343f56c53ccd6b9f5",
+  "manifestSha256": "d97f376d0c3d9dc47bd088dabe1c5bcc408e60a0570c5e0a3b1f5efa1aaca494",
+  "note": "Frozen initial 109 review. Subsequent candidate evidence goes separate root; no report/image rewrite."
+}

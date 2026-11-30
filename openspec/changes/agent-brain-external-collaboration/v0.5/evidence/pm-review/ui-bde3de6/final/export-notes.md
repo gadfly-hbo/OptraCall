@@ -1,0 +1,5 @@
+# Public evidence export boundaries
+
+Only synthetic text and independent browser facts/selected original PNG are eligible. No raw native JSONL, Provider request transcripts, credentials, private configuration, data/Stores, complete DOM HTML, fixture working Git or real business data are exported. The own local roots and ports in provenance identify where the originals were observed; the final public package carries byte-exact minimal originals and relative paths.
+
+The first graph launch used unavailable tsx import and exited before running; retried with built-in Node25 TypeScript. The first modal locator matched both heading and paragraph; a material locator incorrectly used read-original instead of accurate-version. The first file script only requested the second 16,000-character chunk before waiting for a third-chunk EOF. The first finish script used a nonexistent delivery-tab testid. The first Case script clicked before hydration settled; after loading the actual Case, the original same label/selector worked. Failed scripts/logs remain private unchanged and are not classified as product regressions.

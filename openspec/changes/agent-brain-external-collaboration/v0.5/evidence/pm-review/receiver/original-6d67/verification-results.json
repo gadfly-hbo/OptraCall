@@ -1,0 +1,9 @@
+{
+  "uniqueScenarios": 11,
+  "passedIndependentExpectations": 7,
+  "reproducedRequirementFailures": 4,
+  "fixtureErrors": 0,
+  "candidateSourceTests": 109,
+  "initialFailUnchanged": true,
+  "finalCandidateReview": false
+}

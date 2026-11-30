@@ -1,0 +1,59 @@
+[
+  {
+    "probe": "normal-runHost-local-MCP-original-Store-Skill-report",
+    "status": "PASS",
+    "caps": {
+      "tools": [
+        "semantic_context",
+        "studio_assets",
+        "task_skill"
+      ],
+      "clientCalls": 2,
+      "serverHandlerCalls": 2
+    }
+  },
+  {
+    "probe": "runHost-original-native-local-proposal-no-grant-no-work-no-publish",
+    "status": "PASS",
+    "proposalReceipt": {
+      "type": "optracall.external-work-proposal",
+      "projectId": "ead7e723-7023-48a3-b8c5-3f31222746fe",
+      "taskId": "2464be2d-340f-4697-b3d2-22ab4094392d",
+      "requestId": "57c531cf-9340-41f4-97d7-10de926dc924",
+      "sessionId": "01a22ba6-b0f6-7097-b6c8-6096bed4217e",
+      "toolCallId": "call_5_0",
+      "proposal": {
+        "goal": "PROPOSAL_GOAL_5E31",
+        "scope": "只做当前原Task的固定片段",
+        "forbidden": "不新增披露、不改业务",
+        "summary": "合成提案",
+        "deliveryCriteria": "交回准确原文和未知",
+        "disclosureRefs": []
+      }
+    },
+    "workCount": 0,
+    "grantCount": 0
+  },
+  {
+    "probe": "same-native-body-continuation-file-review-original-report",
+    "status": "PASS",
+    "manual": {
+      "pause": null,
+      "resume": {
+        "dispatched": 1,
+        "skipped": 0,
+        "pending": []
+      }
+    },
+    "providerCalls": 6,
+    "sameOriginalNative": true
+  },
+  {
+    "probe": "preserved-file-changed-after-save",
+    "status": "PASS",
+    "typedMismatchRefusal": true,
+    "expectedHash": "377de752d478245e9d40352622bd77605505ff18e88850cde0bd20a6b06d9608",
+    "actualHash": "2e0f7ecffaba7f99329331a06adcd5650a70f24deaec1e0c9b15597c25e6410a",
+    "returnedCorruptTextWithOldHash": false
+  }
+]

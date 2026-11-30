@@ -1,0 +1,240 @@
+✘ [ERROR] Could not resolve "./src/host/ui/TaskViewChrome.tsx"
+
+    <stdin>:1:94:
+      1 │ ...raftDesk} from './src/host/ui/TaskViewChrome.tsx';export {Extern...
+        ╵                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✖ RU2-01 TaskViewTabs renders the frozen four entries with real switch callbacks (10.546792ms)
+✘ [ERROR] Could not resolve "./src/host/ui/TaskViewChrome.tsx"
+
+    <stdin>:1:94:
+      1 │ ...raftDesk} from './src/host/ui/TaskViewChrome.tsx';export {Extern...
+        ╵                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✖ RU2-02 TaskViewTabs marks the active entry for every panel and folds delivery/assets under external (2.87725ms)
+✘ [ERROR] Could not resolve "./src/host/ui/TaskViewChrome.tsx"
+
+    <stdin>:1:94:
+      1 │ ...raftDesk} from './src/host/ui/TaskViewChrome.tsx';export {Extern...
+        ╵                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✖ RU2-03 TaskViewTitle puts TASK / type and the real task name at page top (2.57575ms)
+✘ [ERROR] Could not resolve "./src/host/ui/TaskViewChrome.tsx"
+
+    <stdin>:1:94:
+      1 │ ...raftDesk} from './src/host/ui/TaskViewChrome.tsx';export {Extern...
+        ╵                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✖ RU2-04 TaskEntryBanner mirrors the frozen task-entry-context with the real return chain (2.195083ms)
+✘ [ERROR] Could not resolve "./src/host/ui/TaskViewChrome.tsx"
+
+    <stdin>:1:94:
+      1 │ ...raftDesk} from './src/host/ui/TaskViewChrome.tsx';export {Extern...
+        ╵                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✖ RU2-05 TaskWorkflowDisclosure collapses the four-step strip out of the frozen main-column top (1.814125ms)
+✘ [ERROR] Could not resolve "./src/host/ui/TaskViewChrome.tsx"
+
+    <stdin>:1:94:
+      1 │ ...raftDesk} from './src/host/ui/TaskViewChrome.tsx';export {Extern...
+        ╵                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✖ RU2-06 TaskDraftDesk shows the retained draft in its own tab without losing save semantics (2.260125ms)
+✘ [ERROR] Could not resolve "./src/host/ui/TaskViewChrome.tsx"
+
+    <stdin>:1:94:
+      1 │ ...raftDesk} from './src/host/ui/TaskViewChrome.tsx';export {Extern...
+        ╵                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✖ RU2-07 ExternalWorkPanel tab strip offers the four frozen entries and switches to draft (2.166167ms)
+✖ RU2-08 App wires the frozen chrome above the workspace grid and the draft panel (1.025916ms)
+✖ RU2-09 task shell CSS aligns the rail to 180px and keeps the collapsed workflow from per-character wrapping (0.7005ms)
+✘ [ERROR] Could not resolve "./src/host/ui/TaskViewChrome.tsx"
+
+    <stdin>:1:94:
+      1 │ ...raftDesk} from './src/host/ui/TaskViewChrome.tsx';export {Extern...
+        ╵                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✖ RU2-10 existing external ledger return actions keep their established wording (2.029416ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 0
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.725459
+
+✖ failing tests:
+
+test at tests/external-task-layout.test.ts:75:1
+✖ RU2-01 TaskViewTabs renders the frozen four entries with real switch callbacks (10.546792ms)
+  Error: Build failed with 1 error:
+  <stdin>:1:94: ERROR: Could not resolve "./src/host/ui/TaskViewChrome.tsx"
+      at failureErrorWithLog (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1752:15)
+      at /Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1211:25
+      at runOnEndCallbacks (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1592:45)
+      at buildResponseToResult (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1209:7)
+      at /Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1236:16
+      at responseCallbacks.<computed> (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:886:9)
+      at handleIncomingPacket (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:941:12)
+      at Socket.readFromStdout (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:864:7)
+      at Socket.emit (node:events:509:20)
+      at addChunk (node:internal/streams/readable:564:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'Could not resolve "./src/host/ui/TaskViewChrome.tsx"' } ],
+    warnings: []
+  }
+
+test at tests/external-task-layout.test.ts:100:1
+✖ RU2-02 TaskViewTabs marks the active entry for every panel and folds delivery/assets under external (2.87725ms)
+  Error: Build failed with 1 error:
+  <stdin>:1:94: ERROR: Could not resolve "./src/host/ui/TaskViewChrome.tsx"
+      at failureErrorWithLog (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1752:15)
+      at /Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1211:25
+      at runOnEndCallbacks (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1592:45)
+      at buildResponseToResult (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1209:7)
+      at /Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1236:16
+      at responseCallbacks.<computed> (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:886:9)
+      at handleIncomingPacket (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:941:12)
+      at Socket.readFromStdout (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:864:7)
+      at Socket.emit (node:events:509:20)
+      at addChunk (node:internal/streams/readable:564:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'Could not resolve "./src/host/ui/TaskViewChrome.tsx"' } ],
+    warnings: []
+  }
+
+test at tests/external-task-layout.test.ts:115:1
+✖ RU2-03 TaskViewTitle puts TASK / type and the real task name at page top (2.57575ms)
+  Error: Build failed with 1 error:
+  <stdin>:1:94: ERROR: Could not resolve "./src/host/ui/TaskViewChrome.tsx"
+      at failureErrorWithLog (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1752:15)
+      at /Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1211:25
+      at runOnEndCallbacks (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1592:45)
+      at buildResponseToResult (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1209:7)
+      at /Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1236:16
+      at responseCallbacks.<computed> (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:886:9)
+      at handleIncomingPacket (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:941:12)
+      at Socket.readFromStdout (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:864:7)
+      at Socket.emit (node:events:509:20)
+      at addChunk (node:internal/streams/readable:564:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'Could not resolve "./src/host/ui/TaskViewChrome.tsx"' } ],
+    warnings: []
+  }
+
+test at tests/external-task-layout.test.ts:128:1
+✖ RU2-04 TaskEntryBanner mirrors the frozen task-entry-context with the real return chain (2.195083ms)
+  Error: Build failed with 1 error:
+  <stdin>:1:94: ERROR: Could not resolve "./src/host/ui/TaskViewChrome.tsx"
+      at failureErrorWithLog (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1752:15)
+      at /Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1211:25
+      at runOnEndCallbacks (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1592:45)
+      at buildResponseToResult (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1209:7)
+      at /Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1236:16
+      at responseCallbacks.<computed> (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:886:9)
+      at handleIncomingPacket (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:941:12)
+      at Socket.readFromStdout (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:864:7)
+      at Socket.emit (node:events:509:20)
+      at addChunk (node:internal/streams/readable:564:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'Could not resolve "./src/host/ui/TaskViewChrome.tsx"' } ],
+    warnings: []
+  }
+
+test at tests/external-task-layout.test.ts:155:1
+✖ RU2-05 TaskWorkflowDisclosure collapses the four-step strip out of the frozen main-column top (1.814125ms)
+  Error: Build failed with 1 error:
+  <stdin>:1:94: ERROR: Could not resolve "./src/host/ui/TaskViewChrome.tsx"
+      at failureErrorWithLog (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1752:15)
+      at /Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1211:25
+      at runOnEndCallbacks (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1592:45)
+      at buildResponseToResult (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1209:7)
+      at /Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1236:16
+      at responseCallbacks.<computed> (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:886:9)
+      at handleIncomingPacket (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:941:12)
+      at Socket.readFromStdout (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:864:7)
+      at Socket.emit (node:events:509:20)
+      at addChunk (node:internal/streams/readable:564:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'Could not resolve "./src/host/ui/TaskViewChrome.tsx"' } ],
+    warnings: []
+  }
+
+test at tests/external-task-layout.test.ts:172:1
+✖ RU2-06 TaskDraftDesk shows the retained draft in its own tab without losing save semantics (2.260125ms)
+  Error: Build failed with 1 error:
+  <stdin>:1:94: ERROR: Could not resolve "./src/host/ui/TaskViewChrome.tsx"
+      at failureErrorWithLog (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1752:15)
+      at /Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1211:25
+      at runOnEndCallbacks (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1592:45)
+      at buildResponseToResult (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1209:7)
+      at /Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1236:16
+      at responseCallbacks.<computed> (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:886:9)
+      at handleIncomingPacket (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:941:12)
+      at Socket.readFromStdout (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:864:7)
+      at Socket.emit (node:events:509:20)
+      at addChunk (node:internal/streams/readable:564:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'Could not resolve "./src/host/ui/TaskViewChrome.tsx"' } ],
+    warnings: []
+  }
+
+test at tests/external-task-layout.test.ts:204:1
+✖ RU2-07 ExternalWorkPanel tab strip offers the four frozen entries and switches to draft (2.166167ms)
+  Error: Build failed with 1 error:
+  <stdin>:1:94: ERROR: Could not resolve "./src/host/ui/TaskViewChrome.tsx"
+      at failureErrorWithLog (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1752:15)
+      at /Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1211:25
+      at runOnEndCallbacks (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1592:45)
+      at buildResponseToResult (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1209:7)
+      at /Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1236:16
+      at responseCallbacks.<computed> (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:886:9)
+      at handleIncomingPacket (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:941:12)
+      at Socket.readFromStdout (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:864:7)
+      at Socket.emit (node:events:509:20)
+      at addChunk (node:internal/streams/readable:564:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'Could not resolve "./src/host/ui/TaskViewChrome.tsx"' } ],
+    warnings: []
+  }
+
+test at tests/external-task-layout.test.ts:229:1
+✖ RU2-08 App wires the frozen chrome above the workspace grid and the draft panel (1.025916ms)
+  AssertionError [ERR_ASSERTION]: the draft panel is reachable from the task view
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-task-layout.test.ts:231:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: `import { DecisionCaseTabs } from './DecisionCaseTabs.tsx';\nimport { CasePreparation } from './CasePreparation.tsx';\nimport { flushWorkspaceInputs } from './workspace-input-guards.ts';\nimport type { HomePendingItem } from '../home-pending.ts';\nimport { ConversationDrawer } from "./ConversationDrawer.tsx";\nimport { ResponsiveWorkspacePanel, useViewport } from './ResponsiveWorkspacePanel.tsx';\nimport { TaskReportEvidence } from './TaskReportEvidence.tsx';\nimport type { ConclusionReviewReportCandidate } from '../conclusion-review-materials.ts';\nimport { BrandMark } from "./BrandMark.tsx";\nimport { AgentAuthor, AssistantOutcome, Foldable, ProcessGroup, groupConversation, isPartialAssistantReply, type ConversationItem } from "./conversation-collapse.tsx";\nimport { managementTitle,type ManagementRoute,type ManagementStage } from "./ManagementTabs.tsx";\nimport "./management-workspace.css";\nimport { studioLibraryTitle, studioLibraryProfessionalArea, type StudioLibraryArea, type StudioLibraryRequest } from "./StudioLibraryTabs.tsx";\nimport { TaskUsageContext } from './TaskUsageContext.tsx';\nimport type { UsageContext } from '../usage-context-types.ts';\nimport { UsageContextSettingsPage } from './UsageContextSettingsPage.tsx';\nimport { AutomaticActionSettingsPage, AutomaticActionLocalSwitch } from './AutomaticActionSettingsPage.tsx';\nimport { ProjectPlanPage } from './ProjectPlanPage.tsx';\nimport { resolveProjectLocation } from './project-location.ts';\nimport { SkillCapabilitySettings, ConnectorCapabilitySettings, CapabilityPlansSettings, TaskCapabilityNavigation, type TaskCapabilityDestination } from './CapabilitySettings.tsx';\nimport { ProjectCollaboration, TaskAssignmentPanel } from './ProjectCollaboration.tsx';\nimport type { TaskAssignment, TaskCreateIntent } from '../task-assignment.ts';\nimport { StrategyGoalsPage } from './StrategyGoalsPage.tsx';\nimport { StrategyDiscussionReply } from './StrategyDiscussionReply.tsx';\nimport type { GoalRef } from '../strategy-goals-types.ts';\nimport { StudioPage, type StudioLeaveGuard, type StudioProfessionalTarget } from './StudioPage.tsx';\nimport { StudioFeedbackDialog } from './StudioFeedbackDialog.tsx';\nimport { studioExecutionOwner } from '../../../extensions/business-plugins/studio/contracts.ts';\nimport { associateStudioEnterprise, studioRequest, readStudioOperation, readStudioWorkspace, checkedStudioAnalysisTarget, studioTaskUrl, StudioRequestError } from './studio-api.ts';\nimport type { StudioSystem, StudioWorkspace } from './studio-api.ts';\nimport { SemanticContextPanel } from './SemanticContextPanel.tsx';\nimport { semanticRecordsForAssistant } from './semantic-context-history.ts';\nimport { PersonalContextHistory } from './PersonalContextHistory.tsx';\nimport { PersonalContextTargetPicker, PersonalContextSelectionNotice, personalTargetLabel, type PersonalContextChoice } from './PersonalContextControls.tsx';\nimport type { PersonalContextSelection } from '../personal-context-types.ts';\nimport { readRunDiagnostic } from '../../agent/run-diagnostics.ts';\nimport { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';\nimport { DecisionBoardPage } from '../../../extensions/business-plugins/decision-board/ui/DecisionBoardPage.tsx';\nimport '../../../extensions/business-plugins/decision-board/ui/decision-board.css';\nimport { HelpPage } from './HelpPage.tsx';\nimport { PersonalMaterialsPage } from './PersonalMaterialsPage.tsx';\nimport { ExperienceComparisonDialog, type ComparisonContext } from './ExperienceComparisonDialog.tsx';\nimport type { PersonalRetentionEntry } from './personal-retention-client.ts';\nimport { EnterpriseMaterialPicker, EnterpriseContextReceipt, EnterpriseContextHistory, type EnterpriseCaseSelection } from './EnterpriseMaterialPicker.tsx';\nimport type { EnterpriseMaterialSelection } from '../enterprise-materials-types.ts';\nimport { ProjectDataSelectionNotice, ProjectDataContextHistory } from './ProjectDataContextPanel.tsx';\nimport { addTaskProjectDataSelection, projectDataSelectionKey, type TaskProjectDataSelections } from './project-data-context-client.ts';\nimport type { FeedbackContextSelection } from '../decision-feedback-types.ts';\nimport { FeedbackContextPanel, FeedbackReceiptHistory, FeedbackRequirementDialog, type FeedbackNextSource, type FeedbackReviewStart } from './FeedbackContextPanel.tsx';\nimport './help-page.css';\nimport { NewProjectDialog, ProjectFiles } from './ProjectSpace.tsx';\nimport { DbLinkConnections } from './DbLinkConnections.tsx';\nimport { ModelSettings } from './ModelSettings.tsx';\nimport { WebSearchSettings } from './WebSearchSettings.tsx';\nimport { BrowserInteraction } from './BrowserInteraction.tsx';\nimport type { CaseCreationSource } from '../case-types.ts';\nimport { ConclusionReviewPanel } from './ConclusionReviewPanel.tsx';\nimport { carryConclusionReview } from './conclusion-review-client.ts';\nimport { ReportCalculationReview } from './ReportCalculationReview.tsx';\nimport { TaskWorkflow } from './TaskWorkflow.tsx';\nimport { CaseBoard } from './CaseBoard.tsx';\nimport { initialCaseMapView } from './case-star-map-view.ts';\nimport { initialCaseRelationUi } from './CaseRelationsPanel.tsx';\nimport { emptyCaseDecisionUiState, type CaseDecisionUiState } from './CaseDecisionsPanel.tsx';\nimport { ProjectBoard } from './ProjectBoard.tsx';\nimport * as caseClient from './case-client.ts';\nimport type { CaseContextSelection, CaseRecord, ProjectWorkRecord } from '../case-types.ts';\nimport './case-board.css';\nimport { ProjectNavigation } from './ProjectNavigation.tsx';\nimport { RenameProjectDialog, TaskDialog } from './ProjectDialogs.tsx';\nimport { TaskCapabilityList } from './TaskCapabilities.tsx';\nimport { ServiceConnectionsSettings, TaskServiceConnections } from './ServiceConnections.tsx';\nimport { TASK_CAPABILITIES, type TaskCapability, type TaskCapabilities } from '../task-capabilities.ts';\nimport { bindProjectContext, answerInteraction, archiveTask as archiveDiskTask, restoreTask as restoreDiskTask, archiveProject, createTask as createDiskTask, createProject as createDiskProject, HostRequestError, listProjects, openTask, readConfigurations, readTask, renameProject, restoreProject, runCommand, saveDraft, saveReport, sendMessage, setTaskCapability, stopTask, observeTask, type TaskObservationState } from './runtime-client.ts';\nimport { messageText, nativeMessageText, taskKey, type BrowserUIRequest, type BrowserUIResponse, type ClientProject, type ClientTask, type NativeMessage, type ProjectEvent, type PublicModelConfiguration, type SessionSnapshot } from './project-types.ts';\nimport { SapMethodExtractionPanel } from './SapMethodExtractionPanel.tsx';\nimport type { SapMethodRef } from '../../../extensions/business-plugins/metric-factory/methods/types.ts';\nimport { RequirementPage } from '../../../extensions/business-plugins/requirements-elaboration/ui/RequirementPage.tsx';\nimport { RefinerPage, type RefinerSource, type RefinerLeaveGuard } from '../../../extensions/business-plugins/ppt-refiner/ui/RefinerPage.tsx';\nimport { SimLabPage } from '../../../extensions/business-plugins/sim-lab/ui/SimLabPage.tsx';\nimport { freezeSuggestionFor, type FreezeSuggestion } from '../../../extensions/business-plugins/sim-lab/ui/task-suggestions.ts';\nimport '../../../extensions/business-plugins/sim-lab/ui/simlab.css';\nimport { ModelRegistryPage } from '../../../extensions/business-plugins/model-pack/ui/ModelRegistryPage.tsx';\nimport '../../../extensions/business-plugins/model-pack/ui/model-pack.css';\nimport type { RequirementContextSelection } from './requirement-types.ts';\nimport { taskPurpose } from '../task-assignment.ts';\nimport { FoundationOverview } from './FoundationOverview.tsx';\nimport { TaskReportDesk, type TaskReportDeskPersistedState } from './TaskReportDesk.tsx';\nimport { TaskWorkModeCard, TaskRetentionCard } from './TaskWorkModeCard.tsx';\nimport { ExternalGrantSnapshotDrawer } from './ExternalGrantSnapshotDrawer.tsx';\nimport { ExternalDispatchDrawer } from './ExternalDispatchDrawer.tsx';\nimport { ExternalWorkPanel } from './ExternalWorkPanel.tsx';\nimport { ExternalDeliveryPanel } from './ExternalDeliveryPanel.tsx';\nimport { ExternalAssetAccessPanel } from './ExternalAssetAccessPanel.tsx';\nimport { chooseInternalCompletion, type ExternalAuthorizeResult } from './external-dispatch-client.ts';\nimport type { ExternalTaskSummary } from '../external-work-types.ts';\nimport './external-dispatch.css';\nimport { WorkspaceHome, type WorkspaceHomeReportTarget } from './WorkspaceHome.tsx';\nimport { WorkspaceSearchDialog } from './WorkspaceSearchDialog.tsx';\nimport { resolveInitialWorkspaceView, type HomeFoundationId, type WorkspaceSearchTarget } from './workspace-home-model.ts';\n\ntype SettingsView = 'usage-context-settings' | 'settings' | 'personal-materials' | 'web-search-settings' | 'automatic-action-settings' | 'skill-settings' | 'connection-settings' | 'capability-plans' | 'model-pack-settings';\ntype CapabilityView = 'requirement' | 'refiner' | 'simlab' | 'model-pack';\ntype LegacyAssetView = 'metric' | 'enterprise-materials';\ntype AppView = 'home' | 'foundation' | 'project-plan' | 'goals' | 'studio' | 'cases' | 'projects' | 'chat' | 'decision' | 'requirement' | 'refiner' | 'simlab' | 'model-pack' | SettingsView;\n\ntype IconName = 'home' | 'panel' | 'plus' | 'chat' | 'settings' | 'arrow' | 'stop' | 'check' | 'warning' | 'moon' | 'sun' | 'back' | 'assets' | 'market' | 'folder' | 'help' | 'search';\nfunction Icon({ name, size = 18 }: { name: IconName; size?: number }) {\n  const shapes: Record<IconName, ReactNode> = {\n    home: <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>,\n    help: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 2-2.5 2-2.5 4m0 3v.1" /></>,\n    folder: <path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />,\n    pa`... 157297 more characters,
+    expected: /currentTaskPanel === 'draft'/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-task-layout.test.ts:244:1
+✖ RU2-09 task shell CSS aligns the rail to 180px and keeps the collapsed workflow from per-character wrapping (0.7005ms)
+  AssertionError [ERR_ASSERTION]: frozen v0.2 shell rail is 180px in the task view
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/external-task-layout.test.ts:247:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '.workspace-panel,\n.workspace-panel-body,\n.workspace-inspector {\n  min-width: 0;\n  min-height: 0;\n}\n\ndiv.workspace-panel:not([hidden]),\ndialog.workspace-panel[open],\n.workspace-panel-body,\n.workspace-inspector {\n  display: flex;\n}\n\n.workspace-panel-body,\n.workspace-inspector {\n  flex: 1;\n  flex-direction: column;\n}\n\n.workspace-panel-navigation { flex: 0 0 252px; }\n.workspace-panel-inspector { flex: 0 0 356px; }\n\ndialog.workspace-panel {\n  position: fixed;\n  inset: 0 auto 0 0;\n  width: min(286px, 84vw);\n  max-width: none;\n  height: 100dvh;\n  max-height: none;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  background: var(--sidebar);\n  color: var(--ink);\n  box-shadow: var(--shadow-md);\n  overflow: hidden;\n}\n\ndialog.workspace-panel-inspector {\n  inset: 0 0 0 auto;\n  width: min(380px, 92vw);\n  background: var(--surface);\n}\n\ndialog.workspace-panel::backdrop { background: #120f206b; }\n.sidebar .brand > div { min-width: 0; }\n.sidebar .brand > .sidebar-close { margin-left: auto; font-size: 22px; }\n.sidebar .primary-nav { display: flex; flex-direction: column; gap: 2px; }\n.sidebar .primary-nav[hidden] { display: none; }\n.sidebar .history { scrollbar-width: thin; }\n.sidebar .sidebar-bottom.workspace-sidebar-bottom { margin-top: 6px; }\n.sidebar button:focus-visible { outline-offset: -2px; }\n\n.topbar { flex: 0 0 auto; }\n.topbar-context { flex: 1 1 0; }\n.topbar-actions { flex: 1 1 0; justify-content: flex-end; }\n.topbar .workspace-switch button[aria-pressed="true"] { color: var(--accent); }\n\n.workspace-inspector {\n  width: 100%;\n  overflow: hidden;\n  background: var(--surface);\n  border-left: 1px solid var(--line);\n}\n\n.workspace-inspector-toolbar {\n  display: flex;\n  flex-shrink: 0;\n  justify-content: space-between;\n  align-items: center;\n  gap: 6px;\n  padding: 8px 10px;\n  border-bottom: 1px solid var(--line);\n  background: var(--subtle);\n}\n\n.workspace-inspector-toolbar nav { display: flex; min-width: 0; flex: 1; gap: 3px; }\n.workspace-inspector-toolbar nav button {\n  flex: 1;\n  min-width: 0;\n  min-height: 34px;\n  padding: 5px;\n  border: 1px solid transparent;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--muted);\n  font-size: 12px;\n}\n\n.workspace-inspector-toolbar nav button[aria-pressed="true"] {\n  border-color: var(--line);\n  background: var(--surface);\n  color: var(--accent);\n  box-shadow: var(--shadow-xs);\n  font-weight: 600;\n}\n\n.workspace-inspector-toolbar > .icon-button { font-size: 21px; }\n.workspace-inspector .project-files { border: 0; }\n.workspace-inspector .project-file-tree details { border: 1px solid var(--line); border-radius: var(--radius-sm); margin-bottom: 8px; }\n.workspace-inspector .project-file-tree summary { background: var(--subtle); }\n.workspace-inspector .project-file-tree summary:hover { background: var(--hover); }\n.workspace-inspector .project-file-tree summary code { overflow-wrap: anywhere; }\n.workspace-inspector .cnr-heading { padding-block: 12px; }\n.workspace-inspector .cnr-heading p { margin: 0; }\n.workspace-inspector .cnr-heading p:last-child { overflow-wrap: anywhere; }\n.workspace-inspector .cnr-tabs { gap: 14px; }\n\n.task-report-evidence {\n  flex: 1;\n  min-height: 0;\n  padding: 14px 16px 20px;\n  overflow: auto;\n  overflow-wrap: anywhere;\n  font-size: 13px;\n}\n\n.task-report-evidence h3 { margin: 0 0 8px; font-size: 15px; }\n.task-report-evidence > label { display: block; margin: 10px 0 5px; }\n.task-report-evidence > select {\n  width: 100%;\n  min-height: 38px;\n  padding: 5px 8px;\n  border: 1px solid var(--line);\n  border-radius: var(--radius-sm);\n  background: var(--canvas);\n  color: var(--ink);\n}\n.task-report-evidence .cnr-version { margin: 10px 0; }\n.task-report-evidence .cnr-version p { margin: 5px 0 0; color: var(--muted); }\n.task-report-evidence > .cnr-evidence { margin-top: 12px; }\n.task-report-evidence .cnr-evidence ul { padding-inline-start: 24px; }\n.task-report-case { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); }\n.task-report-text {\n  margin: 12px 0 0;\n  padding: 12px;\n  max-height: 45dvh;\n  overflow: auto;\n  border: 1px solid var(--line);\n  border-radius: var(--radius-sm);\n  background: var(--canvas);\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n\n.analysis-chat-page { --task-column: 820px; --task-gutter: 24px; }\n.analysis-chat-page > header.task-workflow {\n  width: 100%;\n  margin: 0;\n  padding: 14px var(--task-gutter) 10px;\n  border-bottom: 1px solid var(--line);\n  background: var(--surface);\n}\n.analysis-chat-page > header.task-workflow > * { max-width: var(--task-column); margin-inline: auto; }\n.analysis-chat-page .task-workflow-heading { margin-bottom: 10px; flex-wrap: wrap; }\n.analysis-chat-page .task-workflow-heading h1 { font-size: clamp(17px, 2.1vw, 21px); font-weight: 650; }\n.analysis-chat-page .task-workflow-status { flex: 0 1 auto; max-width: 50%; overflow-wrap: anywhere; }\n.analysis-chat-page .task-workflow nav button { min-height: 56px; align-items: center; padding: 7px 9px; background: var(--canvas); }\n.analysis-chat-page .task-workflow nav button[aria-current="step"] { background: var(--accent-wash); border-color: var(--accent); }\n.analysis-chat-page .task-workflow [aria-current="step"] .task-step-number { background: var(--accent); color: var(--surface); border-color: var(--accent); }\n.analysis-chat-page > div.task-workflow { margin-top: 4px; }\n.analysis-chat-page .task-workflow-help { margin-top: 6px; }\n.analysis-chat-page .task-start-hint { padding-block: 12px; }\n.analysis-chat-page .messages { display: flex; flex-direction: column; gap: 12px; padding-block: 14px; }\n.analysis-chat-page .messages > article.message {\n  padding: 15px 18px;\n  border: 1px solid var(--line);\n  border-radius: var(--radius-md);\n  background: var(--surface);\n  box-shadow: var(--shadow-xs);\n}\n.analysis-chat-page .messages > article.user {\n  border-color: color-mix(in srgb, var(--accent) 22%, var(--line));\n  background: var(--accent-wash);\n}\n.analysis-chat-page .message-author { margin-bottom: 8px; }\n.analysis-chat-page .user-mark { color: var(--accent); background: var(--accent-soft); }\n.analysis-chat-page .message-content { min-width: 0; padding-inline-start: 0; line-height: 1.72; }\n.analysis-chat-page .message-meta { padding-inline-start: 0; }\n.analysis-chat-page .messages,\n.analysis-chat-page .composer-area,\n.analysis-chat-page .workspace-conversation-toolbar,\n.analysis-chat-page > div.task-workflow,\n.analysis-chat-page .task-results {\n  width: min(var(--task-column), calc(100% - 2 * var(--task-gutter)));\n}\n.analysis-chat-page .composer {\n  padding: 12px 14px 10px;\n  border-radius: var(--radius-lg);\n  box-shadow: var(--shadow-sm);\n}\n.analysis-chat-page .composer textarea { min-height: 50px; line-height: 1.6; }\n.analysis-chat-page .composer-toolbar { padding-top: 8px; }\n.analysis-chat-page .task-context-options { background: var(--surface); }\n.analysis-chat-page .task-result-links { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }\n.analysis-chat-page .task-result-links .verification-trigger { margin: 0; }\n.analysis-chat-page .workspace-footer { padding: 13px var(--task-gutter); }\n\n.project-board .case-board-toolbar {\n  padding: 10px 12px;\n  border: 1px solid var(--line);\n  border-radius: var(--radius-md);\n  background: var(--surface);\n  box-shadow: var(--shadow-xs);\n}\n.project-board .case-project-card { border-radius: var(--radius-lg); box-shadow: var(--shadow-xs); }\n.project-board .case-project-card:hover { box-shadow: var(--shadow-sm); }\n.project-board .case-project-status { border-radius: 999px; }\n.project-board .case-project-task-slot { border-radius: var(--radius-sm); }\n.project-board .case-project-tasks { gap: 4px; }\n.project-board .case-project-tasks > button { background: var(--subtle); border-radius: var(--radius-sm); }\n.project-board .case-project-tasks > button:hover { background: var(--accent-soft); }\n.project-board .case-table-scroll { border-radius: var(--radius-md); box-shadow: var(--shadow-xs); }\n\n@media (max-width: 760px) {\n  .topbar { display: flex; min-height: 54px; padding: 6px 10px; gap: 6px; }\n  .topbar-context { gap: 2px; }\n  .topbar-title { max-width: 100%; font-size: 12px; }\n  .topbar .workspace-switch { padding: 2px; }\n  .topbar .workspace-switch button { min-height: 28px; padding: 4px 8px; font-size: 12px; }\n  .topbar-actions { flex: 0 0 auto; gap: 0; }\n  .topbar .help-trigger { gap: 0; padding-inline: 5px; font-size: 0; }\n  .analysis-chat-page { --task-gutter: 14px; }\n  .analysis-chat-page .task-workflow-heading { gap: 6px; }\n  .analysis-chat-page .task-workflow-status { max-width: 44%; }\n  .analysis-chat-page .task-workflow nav button { min-height: 58px; }\n  .analysis-chat-page .messages { padding-top: 10px; }\n  .analysis-chat-page .messages > article.message { padding: 12px; }\n  .project-board .case-board-toolbar { padding: 8px; }\n}\n',
+    expected: /data-task-workspace="true"\] \.workspace-panel-navigation\s*\{[^}]*180px/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-task-layout.test.ts:257:1
+✖ RU2-10 existing external ledger return actions keep their established wording (2.029416ms)
+  Error: Build failed with 1 error:
+  <stdin>:1:94: ERROR: Could not resolve "./src/host/ui/TaskViewChrome.tsx"
+      at failureErrorWithLog (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1752:15)
+      at /Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1211:25
+      at runOnEndCallbacks (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1592:45)
+      at buildResponseToResult (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1209:7)
+      at /Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:1236:16
+      at responseCallbacks.<computed> (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:886:9)
+      at handleIncomingPacket (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:941:12)
+      at Socket.readFromStdout (/Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/node_modules/esbuild/lib/main.js:864:7)
+      at Socket.emit (node:events:509:20)
+      at addChunk (node:internal/streams/readable:564:12) {
+    errors: [ { detail: undefined, id: '', location: [Object], notes: [], pluginName: '', text: 'Could not resolve "./src/host/ui/TaskViewChrome.tsx"' } ],
+    warnings: []
+  }

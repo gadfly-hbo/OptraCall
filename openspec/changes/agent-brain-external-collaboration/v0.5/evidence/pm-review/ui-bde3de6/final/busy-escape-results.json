@@ -1,0 +1,140 @@
+{
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "send": 202,
+  "before": {
+    "id": "0002676f-4c32-425f-aed1-233d9dfb6f90",
+    "status": "running",
+    "startedAt": "2026-11-30T11:58:48.507Z"
+  },
+  "after": {
+    "id": "0002676f-4c32-425f-aed1-233d9dfb6f90",
+    "status": "running",
+    "startedAt": "2026-11-30T11:58:48.507Z"
+  },
+  "end": {
+    "id": "0002676f-4c32-425f-aed1-233d9dfb6f90",
+    "status": "completed",
+    "startedAt": "2026-11-30T11:58:48.507Z",
+    "settledAt": "2026-11-30T11:58:56.922Z"
+  },
+  "stopCalls": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:52567/api/configurations",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/enterprise-materials",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/personal-context",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/service-connections",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/connectors/trade-area",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/automatic-actions/settings",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/automatic-actions/settings",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/automatic-actions/settings",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/automatic-actions/settings",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/automatic-actions/settings",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/sap-method-extractions",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/external-dispatch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/events",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/personal-context",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/external-dispatch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/external-dispatch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/external-dispatch/deliveries",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/external-dispatch/deliveries",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/external-dispatch/deliveries",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/external-dispatch/deliveries/ui-delivery-1/file?logicalPath=result.txt&offset=0",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/external-dispatch/deliveries",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/external-dispatch/deliveries",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/external-dispatch/deliveries",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:52567/api/projects/861656ce-5ccd-4af9-87ab-e1536f84c1fa/tasks/b7b37fab-b88a-43b3-8184-3e121a273b8e/external-dispatch/deliveries",
+      "method": "GET"
+    }
+  ],
+  "at": "2026-11-30T11:58:58.889Z"
+}

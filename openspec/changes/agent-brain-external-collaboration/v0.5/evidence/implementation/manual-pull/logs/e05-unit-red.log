@@ -1,0 +1,286 @@
+✖ E05 item5: preflight refusals reject with zero connector reads (18.545458ms)
+✖ E05 item5: cancelled work and expired grant refuse with zero reads (49.175083ms)
+✖ E05 item5: edited issue body (hash mismatch) fails closed as issue_body_changed (42.689708ms)
+✖ E05 item5: pull request is refused as work-not-pullable (43.800375ms)
+✖ E05 item5: issue author not the registered publisher fails closed as account_changed (40.184417ms)
+✖ E05 item4: default null receiver config yields an unproven snapshot (receiver-config-missing) (38.653583ms)
+✖ E05 item4: a fully proven state verifies with a matching config and run relationship (37.120417ms)
+✖ E05 item4: untrusted writer keeps the snapshot unproven (never verified) (42.051042ms)
+✖ E05 item4: missing cloud state fails as cloud_state_missing without a snapshot (42.814125ms)
+✖ E05 item4: an invalid cloud read shape fails closed (no guessing) (41.932708ms)
+✖ E05 item6: repeated pull dedupes cloud events and never re-registers inbox facts (47.157333ms)
+✖ E05 item7: a later failure keeps the old lastSuccess and only updates lastAttempt (42.204167ms)
+✖ E05 item8: concurrent pull of the same work is refused sync_in_progress (409) (44.299459ms)
+✖ E05 item8: a cancelled round that is superseded never overwrites the new round (late response discarded) (40.102583ms)
+✖ E05 item8: cancelling an in-flight (current) round records lastAttempt=cancelled without a snapshot (38.818333ms)
+✖ E05 item9: a cloud-accepted on-time delivery pulled 5h later stays late=false with a separate pulledAt (42.325541ms)
+✖ E05 item9: a cloud late-delivery stays late=true in the projection (44.913625ms)
+✖ E05 item10: an epoch/binding change mid-read fails as binding_changed with zero partial writes (36.787ms)
+✖ E05 item10: an account change detected before persistence refuses with account_changed (38.126959ms)
+✖ E05 item11: unknown publications are reconciled read-only from this round data with zero writes (60.944333ms)
+✖ E05 item12: onDeliveryPulled is never called in E05 (deliveries stay pending, never preserved) (37.068334ms)
+✖ E05 item2: comment pagination is bounded at 5 pages of 100 (38.23475ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 0
+ℹ fail 22
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1038.468
+
+✖ failing tests:
+
+test at tests/external-cloud-pull.test.ts:169:1
+✖ E05 item5: preflight refusals reject with zero connector reads (18.545458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'cloud_pull_not_implemented'
+  - 'external_work_not_found'
+  
+      at Object.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:41:10)
+      at expectedException (node:assert:553:17)
+      at expectsError (node:assert:678:21)
+      at strict.rejects (node:assert:744:3)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:178:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'cloud_pull_not_implemented',
+    expected: 'external_work_not_found',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-cloud-pull.test.ts:245:1
+✖ E05 item5: cancelled work and expired grant refuse with zero reads (49.175083ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:254:28)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:276:1
+✖ E05 item5: edited issue body (hash mismatch) fails closed as issue_body_changed (42.689708ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:284:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:288:1
+✖ E05 item5: pull request is refused as work-not-pullable (43.800375ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:295:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:299:1
+✖ E05 item5: issue author not the registered publisher fails closed as account_changed (40.184417ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:306:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:312:1
+✖ E05 item4: default null receiver config yields an unproven snapshot (receiver-config-missing) (38.653583ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:319:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:328:1
+✖ E05 item4: a fully proven state verifies with a matching config and run relationship (37.120417ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:338:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:345:1
+✖ E05 item4: untrusted writer keeps the snapshot unproven (never verified) (42.051042ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:355:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:361:1
+✖ E05 item4: missing cloud state fails as cloud_state_missing without a snapshot (42.814125ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:369:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:375:1
+✖ E05 item4: an invalid cloud read shape fails closed (no guessing) (41.932708ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:382:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:390:1
+✖ E05 item6: repeated pull dedupes cloud events and never re-registers inbox facts (47.157333ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:401:28)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:418:1
+✖ E05 item7: a later failure keeps the old lastSuccess and only updates lastAttempt (42.204167ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:424:119)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:441:1
+✖ E05 item8: concurrent pull of the same work is refused sync_in_progress (409) (44.299459ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:454:22)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:463:1
+✖ E05 item8: a cancelled round that is superseded never overwrites the new round (late response discarded) (40.102583ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:478:24)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:492:1
+✖ E05 item8: cancelling an in-flight (current) round records lastAttempt=cancelled without a snapshot (38.818333ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:504:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:513:1
+✖ E05 item9: a cloud-accepted on-time delivery pulled 5h later stays late=false with a separate pulledAt (42.325541ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:526:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:536:1
+✖ E05 item9: a cloud late-delivery stays late=true in the projection (44.913625ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:546:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:555:1
+✖ E05 item10: an epoch/binding change mid-read fails as binding_changed with zero partial writes (36.787ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:570:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:577:1
+✖ E05 item10: an account change detected before persistence refuses with account_changed (38.126959ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:586:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:594:1
+✖ E05 item11: unknown publications are reconciled read-only from this round data with zero writes (60.944333ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:613:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:623:1
+✖ E05 item12: onDeliveryPulled is never called in E05 (deliveries stay pending, never preserved) (37.068334ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:634:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-pull.test.ts:643:1
+✖ E05 item2: comment pagination is bounded at 5 pages of 100 (38.23475ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalCloudPull.pull (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-pull.ts:147:11)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-pull.test.ts:656:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_pull_not_implemented',
+    status: 501
+  }

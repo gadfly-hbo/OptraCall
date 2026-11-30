@@ -1,0 +1,82 @@
+{
+  "reviewer": "issue155_v04_spec_review (independent of all authors)",
+  "timeUtc": "2026-11-29T09:52:27.767810+00:00",
+  "root": "/workspace/OptraCall-issue155-v04",
+  "head": "7dbfee3fd09915c9209aef3a720ac53ecee0f0ef",
+  "scope": "Preparation documents and affected static Demo logic only; no browser/product/runtime/account/service/model verification",
+  "candidateStatus": "untracked v0.4 confirmation package; HEAD does not identify package",
+  "files": [
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.4/spec.md",
+      "bytes": 26477,
+      "sha256": "f693c231bcff9e147c7d031abe553843af5e55a9ea5accb0f47b489b752a5d05"
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.4/tasks.md",
+      "bytes": 5775,
+      "sha256": "63a2d34e6bbd5102de0852611176fc0ab8ceadf5ec27285afd511102422f5a9c"
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.4/demo-guide.md",
+      "bytes": 6058,
+      "sha256": "8779e418ba20b6c1a108a10b08be2a68226f8f1e75e14a7603f549db178b618d"
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.4/ui-demo.html",
+      "bytes": 97248,
+      "sha256": "287d3f6db2665135e0fbe2426f2bb0f8d76c4968700246a2d9be864ef027d627"
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.4/README.md",
+      "bytes": 931,
+      "sha256": "ba6ac7552b337584c20cfdd2a9739260a67981774cdeb156eb11aa49f39bbf53"
+    }
+  ],
+  "localLinkCheck": [
+    {
+      "source": "openspec/changes/agent-brain-external-collaboration/v0.4/spec.md",
+      "target": "../pm-review-2.md",
+      "exists": true
+    },
+    {
+      "source": "openspec/changes/agent-brain-external-collaboration/v0.4/tasks.md",
+      "target": "spec.md",
+      "exists": true
+    },
+    {
+      "source": "openspec/changes/agent-brain-external-collaboration/v0.4/tasks.md",
+      "target": "ui-demo.html",
+      "exists": true
+    },
+    {
+      "source": "openspec/changes/agent-brain-external-collaboration/v0.4/demo-guide.md",
+      "target": "ui-demo.html",
+      "exists": true
+    },
+    {
+      "source": "openspec/changes/agent-brain-external-collaboration/v0.4/README.md",
+      "target": "spec.md",
+      "exists": true
+    },
+    {
+      "source": "openspec/changes/agent-brain-external-collaboration/v0.4/README.md",
+      "target": "tasks.md",
+      "exists": true
+    },
+    {
+      "source": "openspec/changes/agent-brain-external-collaboration/v0.4/README.md",
+      "target": "ui-demo.html",
+      "exists": true
+    },
+    {
+      "source": "openspec/changes/agent-brain-external-collaboration/v0.4/README.md",
+      "target": "demo-guide.md",
+      "exists": true
+    },
+    {
+      "source": "openspec/changes/agent-brain-external-collaboration/v0.4/README.md",
+      "target": "../pm-review-2.md",
+      "exists": true
+    }
+  ]
+}

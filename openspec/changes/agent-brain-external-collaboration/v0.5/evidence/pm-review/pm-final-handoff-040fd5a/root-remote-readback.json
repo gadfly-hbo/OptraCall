@@ -1,0 +1,41 @@
+{
+  "candidate": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+  "method": "GitHub connector fetch_file base64: actual decoded bytes vs fixed local files plus Git blob hash verification",
+  "files": [
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/manifest.json",
+      "bytes": 29847,
+      "sha256": "f670ebece922f81033fce4e3b125877b03cd013c2e39539ac1461717decc9af5",
+      "blob": "f3581686a74457bd37c29c9b13aced518358a635",
+      "actualRemoteDecodedBytesEqual": true
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/manifest.json",
+      "bytes": 2837,
+      "sha256": "3a048c4ed9d86e386156c91c6df04851dcf8283bce3ce05bacbb6accf6736833",
+      "blob": "e75c3b8bd7376f6974aaff13b0458f27a332cdaf",
+      "actualRemoteDecodedBytesEqual": true
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/pm-checks/COPY-INDEX.json",
+      "bytes": 23632,
+      "sha256": "92a004c26c6690df592dab4c617f5ced20a8f09f8e50c9c85120f8dcf0dc0219",
+      "blob": "221c1cc0f9aaecff490183c6f766dc04c0a80f1e",
+      "actualRemoteDecodedBytesEqual": true
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/pm-delivery-status-2026-11-30.md",
+      "bytes": 16418,
+      "sha256": "e093876c6897c7cc3d912e304519b43a327042bd757345c6d8e4bccbce61b2fe",
+      "blob": "4b0f11708a81dfacb7abb31473675ed02ae732f9",
+      "actualRemoteDecodedBytesEqual": true
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/root-shown-bde3de6/screenshots/product-current-bad-hash-delivery-390-dark.png",
+      "bytes": 92000,
+      "sha256": "c3ffefa1fec923670eb9e4be690bd029a399e1d06fdc816bb09893e93a118b40",
+      "blob": "0bd2f9603a4136e474f9fbb5e23d01397a6f49b8",
+      "actualRemoteDecodedBytesEqual": true
+    }
+  ]
+}

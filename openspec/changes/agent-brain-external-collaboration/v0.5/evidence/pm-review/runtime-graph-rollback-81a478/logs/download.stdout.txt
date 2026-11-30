@@ -1,0 +1,299 @@
+Collecting annotated-types==0.8.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 1))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting anyio==4.16.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 2))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting attrs==26.1.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 3))
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting certifi==2026.10.23 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 4))
+  Downloading certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+Collecting cffi==2.1.1 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 5))
+  Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting chardet==7.7.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 6))
+  Downloading chardet-7.7.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+Collecting charset-normalizer==3.5.2 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 7))
+  Downloading charset_normalizer-3.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (46 kB)
+Collecting click==8.5.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 8))
+  Downloading click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+Collecting cloudpickle==3.1.2 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 9))
+  Downloading cloudpickle-3.1.2-py3-none-any.whl.metadata (7.1 kB)
+Collecting cryptography==50.0.2 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 10))
+  Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+Collecting grpcio==1.85.1 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 11))
+  Downloading grpcio-1.85.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+Collecting h11==0.16.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 12))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting html5rdf==1.2.1 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 13))
+  Downloading html5rdf-1.2.1-py2.py3-none-any.whl.metadata (7.5 kB)
+Collecting httpcore==1.0.9 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 14))
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting httpcore2==2.16.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 15))
+  Downloading httpcore2-2.16.0-py3-none-any.whl.metadata (27 kB)
+Collecting httpx==0.28.1 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 16))
+  Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting httpx2==2.16.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 17))
+  Downloading httpx2-2.16.0-py3-none-any.whl.metadata (10 kB)
+Collecting idna==3.20 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 18))
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting joblib==1.6.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 19))
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting jsonschema==4.26.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 20))
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting jsonschema-specifications==2025.9.1 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 21))
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting loguru==0.7.3 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 22))
+  Downloading loguru-0.7.3-py3-none-any.whl.metadata (22 kB)
+Collecting markdown-it-py==4.2.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 23))
+  Downloading markdown_it_py-4.2.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting mcp==2.3.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 24))
+  Downloading mcp-2.3.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting mcp-types==2.3.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 25))
+  Downloading mcp_types-2.3.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting mdurl==0.1.2 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 26))
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Collecting narwhals==2.28.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 27))
+  Downloading narwhals-2.28.0-py3-none-any.whl.metadata (15 kB)
+Collecting networkx==3.7 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 28))
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting numpy==2.5.4 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 29))
+  Downloading numpy-2.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting opentelemetry-api==1.45.2 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 30))
+  Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+Collecting owlrl==7.6.2 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 31))
+  Downloading owlrl-7.6.2-py3-none-any.whl.metadata (4.6 kB)
+Collecting packaging==26.3 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 32))
+  Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+Collecting pandas==3.1.1 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 33))
+  Downloading pandas-3.1.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting pillow==13.0.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 34))
+  Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pip==25.0.1 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 35))
+  Downloading pip-25.0.1-py3-none-any.whl.metadata (3.7 kB)
+Collecting prettytable==3.18.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 36))
+  Downloading prettytable-3.18.0-py3-none-any.whl.metadata (37 kB)
+Collecting protobuf==7.36.2 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 37))
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+Collecting pyarrow==26.0.1 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 38))
+  Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting pycparser==3.12 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 39))
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting pydantic==2.14.2 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 40))
+  Downloading pydantic-2.14.2-py3-none-any.whl.metadata (137 kB)
+Collecting pydantic_core==2.50.2 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 41))
+  Downloading pydantic_core-2.50.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.5 kB)
+Collecting Pygments==2.21.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 42))
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting PyJWT==2.15.1 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 43))
+  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyparsing==3.3.3 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 44))
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting pyshacl==0.40.2 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 45))
+  Downloading pyshacl-0.40.2-py3-none-any.whl.metadata (38 kB)
+Collecting python-dateutil==4.0.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 46))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting python-dotenv==1.2.4 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 47))
+  Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting python-multipart==0.0.33 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 48))
+  Downloading python_multipart-0.0.33-py3-none-any.whl.metadata (6.3 kB)
+Collecting PyYAML==6.0.3 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 49))
+  Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting rdflib==7.6.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 50))
+  Downloading rdflib-7.6.0-py3-none-any.whl.metadata (12 kB)
+Collecting referencing==0.37.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 51))
+  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting requests==2.34.2 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 52))
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting rich==15.0.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 53))
+  Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting rpds-py==2026.9.1 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 54))
+  Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Collecting scikit-learn==1.9.1 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 55))
+  Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+Collecting scipy==1.18.1 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 56))
+  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting semantica==0.7.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 57))
+  Downloading semantica-0.7.0-py3-none-any.whl.metadata (91 kB)
+Collecting sse-starlette==3.6.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 58))
+  Downloading sse_starlette-3.6.0-py3-none-any.whl.metadata (15 kB)
+Collecting starlette==1.10.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 59))
+  Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting structlog==26.1.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 60))
+  Downloading structlog-26.1.0-py3-none-any.whl.metadata (9.7 kB)
+Collecting threadpoolctl==3.7.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 61))
+  Downloading threadpoolctl-3.7.0-py3-none-any.whl.metadata (24 kB)
+Collecting toml==0.10.2 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 62))
+  Downloading toml-0.10.2-py2.py3-none-any.whl.metadata (7.1 kB)
+Collecting tqdm==4.70.1 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 63))
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting truststore==0.10.5 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 64))
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting typing_extensions==4.16.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 65))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection==0.4.5 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 66))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting tzdata==2026.6 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 67))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting urllib3==2.8.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 68))
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting uvicorn==0.54.0 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 69))
+  Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting wcwidth==0.9.4 (from -r /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/exact-versions.txt (line 70))
+  Downloading wcwidth-0.9.4-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (23 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Downloading chardet-7.7.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 37.9 MB/s eta 0:00:00
+Downloading charset_normalizer-3.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (257 kB)
+Downloading click-8.5.0-py3-none-any.whl (125 kB)
+Downloading cloudpickle-3.1.2-py3-none-any.whl (22 kB)
+Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 38.0 MB/s eta 0:00:00
+Downloading grpcio-1.85.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 17.3 MB/s eta 0:00:00
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading html5rdf-1.2.1-py2.py3-none-any.whl (109 kB)
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+Downloading httpcore2-2.16.0-py3-none-any.whl (85 kB)
+Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+Downloading httpx2-2.16.0-py3-none-any.whl (97 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Downloading loguru-0.7.3-py3-none-any.whl (61 kB)
+Downloading markdown_it_py-4.2.0-py3-none-any.whl (91 kB)
+Downloading mcp-2.3.0-py3-none-any.whl (368 kB)
+Downloading mcp_types-2.3.0-py3-none-any.whl (69 kB)
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading narwhals-2.28.0-py3-none-any.whl (490 kB)
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 28.2 MB/s eta 0:00:00
+Downloading numpy-2.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 39.9 MB/s eta 0:00:00
+Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+Downloading owlrl-7.6.2-py3-none-any.whl (55 kB)
+Downloading packaging-26.3-py3-none-any.whl (129 kB)
+Downloading pandas-3.1.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 31.5 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 31.9 MB/s eta 0:00:00
+Downloading pip-25.0.1-py3-none-any.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 34.1 MB/s eta 0:00:00
+Downloading prettytable-3.18.0-py3-none-any.whl (37 kB)
+Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (55.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 39.3 MB/s eta 0:00:00
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+Downloading pydantic-2.14.2-py3-none-any.whl (490 kB)
+Downloading pydantic_core-2.50.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 38.8 MB/s eta 0:00:00
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 44.1 MB/s eta 0:00:00
+Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading pyshacl-0.40.2-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 28.0 MB/s eta 0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Downloading python_multipart-0.0.33-py3-none-any.whl (32 kB)
+Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (807 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.9/807.9 kB 39.8 MB/s eta 0:00:00
+Downloading rdflib-7.6.0-py3-none-any.whl (615 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 615.4/615.4 kB 7.3 MB/s eta 0:00:00
+Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.2/9.2 MB 54.1 MB/s eta 0:00:00
+Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 45.3 MB/s eta 0:00:00
+Downloading semantica-0.7.0-py3-none-any.whl (2.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 30.3 MB/s eta 0:00:00
+Downloading sse_starlette-3.6.0-py3-none-any.whl (17 kB)
+Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+Downloading structlog-26.1.0-py3-none-any.whl (73 kB)
+Downloading threadpoolctl-3.7.0-py3-none-any.whl (26 kB)
+Downloading toml-0.10.2-py2.py3-none-any.whl (16 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+Downloading wcwidth-0.9.4-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (785 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 785.9/785.9 kB 14.7 MB/s eta 0:00:00
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/annotated_types-0.8.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/anyio-4.16.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/attrs-26.1.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/certifi-2026.10.23-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/chardet-7.7.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/charset_normalizer-3.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/click-8.5.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/cloudpickle-3.1.2-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/grpcio-1.85.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/h11-0.16.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/html5rdf-1.2.1-py2.py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/httpcore-1.0.9-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/httpcore2-2.16.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/httpx-0.28.1-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/httpx2-2.16.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/idna-3.20-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/joblib-1.6.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/jsonschema-4.26.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/jsonschema_specifications-2025.9.1-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/loguru-0.7.3-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/markdown_it_py-4.2.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/mcp-2.3.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/mcp_types-2.3.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/mdurl-0.1.2-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/narwhals-2.28.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/networkx-3.7-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/numpy-2.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/opentelemetry_api-1.45.2-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/owlrl-7.6.2-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/packaging-26.3-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/pandas-3.1.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/pip-25.0.1-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/prettytable-3.18.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/pycparser-3.12-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/pydantic-2.14.2-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/pydantic_core-2.50.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/pygments-2.21.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/pyjwt-2.15.1-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/pyparsing-3.3.3-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/pyshacl-0.40.2-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/python_dateutil-4.0.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/python_dotenv-1.2.4-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/python_multipart-0.0.33-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/rdflib-7.6.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/referencing-0.37.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/requests-2.34.2-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/rich-15.0.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/semantica-0.7.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/sse_starlette-3.6.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/starlette-1.10.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/structlog-26.1.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/threadpoolctl-3.7.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/toml-0.10.2-py2.py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/tqdm-4.70.1-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/truststore-0.10.5-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/typing_extensions-4.16.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/typing_inspection-0.4.5-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/tzdata-2026.6-py2.py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/urllib3-2.8.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/uvicorn-0.54.0-py3-none-any.whl
+Saved ./OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/wheelhouse/wcwidth-0.9.4-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Successfully downloaded annotated-types anyio attrs certifi cffi chardet charset-normalizer click cloudpickle cryptography grpcio h11 html5rdf httpcore httpcore2 httpx httpx2 idna joblib jsonschema jsonschema-specifications loguru markdown-it-py mcp mcp-types mdurl narwhals networkx numpy opentelemetry-api owlrl packaging pandas pillow pip prettytable protobuf pyarrow pycparser pydantic pydantic_core Pygments PyJWT pyparsing pyshacl python-dateutil python-dotenv python-multipart PyYAML rdflib referencing requests rich rpds-py scikit-learn scipy semantica sse-starlette starlette structlog threadpoolctl toml tqdm truststore typing_extensions typing-inspection tzdata urllib3 uvicorn wcwidth

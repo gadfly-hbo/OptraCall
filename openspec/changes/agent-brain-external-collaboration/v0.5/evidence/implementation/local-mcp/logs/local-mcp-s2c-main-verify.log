@@ -1,0 +1,50 @@
+✔ #155 E02/AB04: an ordinary Host task queries the real SemanticGraphService through the local asset MCP with the original snapshot, pagination and owner contracts (7787.087625ms)
+✔ #155 E02/AB04: a same-run enterprise withdrawal discards the prepared graph source through the local asset MCP (2802.184042ms)
+✔ #155 E02/AB02/AB03: an ordinary Host task reads the real published SAP metric, SAP method, enterprise material and the fixed Skill package through the local asset MCP (2090.025292ms)
+✔ #155 E02/AB03: an ordinary analysis task reads the real published formal Studio body through the local asset MCP (3046.62725ms)
+✔ #155 E02/AB03: the real SAP method-extraction source-reader session reads the bound session record through the local asset MCP (2393.001ms)
+✔ #155 E01: an ordinary unmanaged task routes read_semantic_context find/read/trace through the local MCP and returns exact Host body/version/hash (656.681375ms)
+✔ #155 E01: graph action routes through the local MCP only when the original graphReader capability is present (607.395792ms)
+✔ #155 E01: a task without the semantic capability registers no compatible tool and performs zero semantic IO (627.573416ms)
+✔ #155 E01: a source-reader workspace keeps its original scoped contract and is not widened to graph (605.733916ms)
+✔ #155 E02: an analysisOnly studio reader routes catalog/read/read-source through the local MCP; reason stays direct and writes are refused (634.649167ms)
+✔ #155 E02: a studio construction owner keeps write actions on the original direct path while reads still route through MCP (610.751667ms)
+✔ #155 E02: a source-reader SAP extraction workspace routes the read-only method-source actions through the local MCP (595.777625ms)
+✔ #155 E02: an ordinary task with the pinned analysis Skill reads SKILL.md and same-package references through the local MCP without executing scripts (674.988ms)
+✔ #155 E02: a failed semantic read stays a typed failure and the same bridge retries without crossing states (633.111625ms)
+✔ #155 E02: a managed ordinary execution routes only its original graph read through the internal MCP (1542.420834ms)
+✔ #155 E02: sealed fixed-input profiles create no internal MCP and perform zero asset IO (537.14775ms)
+✔ adapter forwards SDK transport messages to Pi listeners and unsubscribes (0.879917ms)
+✔ adapter send dispatches to the linked SDK end and fans out errors/close (0.111834ms)
+✔ adapter does not dispatch a send after the Pi signal is already aborted (0.102583ms)
+✔ bridge performs a real initialize + tools/list and exposes semantic_context (11.070083ms)
+✔ bridge callSemanticContext passes action/input/_meta binding and returns Host body/version/hash (2.782875ms)
+✔ bridge exposes an observable tools/call count proving the compatible tool is actually invoked (0.892833ms)
+✔ bridge propagates a Host denial code without letting _meta bypass it (1.079ms)
+✔ bridge maps a mid-call cancellation to the semantic error code (34.08025ms)
+✔ bridge rejects new and in-flight calls after close, refusing late content (0.694625ms)
+✔ an eligible worker never silently bypasses MCP after bridge construction fails (1.223958ms)
+✔ bridge registers exactly the capability-selected read-only tools (1.654834ms)
+✔ studio_assets forwards catalog/read/read-source and refuses write or non-listed actions with zero Host IO (0.891625ms)
+✔ sap_method_source forwards every read-only action and refuses anything else with zero Host IO (0.696792ms)
+✔ task_skill routes through the MCP handler, keeps pagination params and preserves typed failure codes (0.722792ms)
+✔ calling a tool the capability set did not register fails instead of widening the surface (0.368167ms)
+✔ bridge source uses only public registration and never overwrites official instances/prototypes (0.895583ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11512.267
+
+> optracall@0.1.0-mvp.4 check:agent-sessions
+> node scripts/check-agent-session-boundary.mjs
+
+Agent session integration boundary and pinned SDK materials: PASS (official archive check is separate)
+
+> optracall@0.1.0-mvp.4 build
+> tsc --noEmit && node scripts/frontend.mjs build && node scripts/stamp-build.mjs
+
+Trial build: 0.1.0-mvp.4 1189b81

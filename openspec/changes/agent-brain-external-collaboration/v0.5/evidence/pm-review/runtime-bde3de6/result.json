@@ -1,0 +1,86 @@
+{
+  "reviewer": "/root/v05_3459_runtime_review",
+  "product": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "latestTestAndLFOnlyDelta": "5ea3c76e2a0f90df22e99fcd5111f27fd99aff95",
+  "conclusion": "PASS_ONLY_MODAL_DATA_LIFECYCLE_TEST_RELOCATION_ARCHIVE_AND_SEMANTIC_DELTA_SCOPE",
+  "overallPass": false,
+  "componentProbe": {
+    "cases": 11,
+    "pass": 11,
+    "httpRequests": 21,
+    "actualDOMBrowserProof": false,
+    "actualBackendPermissionRetestHere": false
+  },
+  "bdeTests": {
+    "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+    "argv": [
+      "node",
+      "--test",
+      "tests/agent-sessions.test.ts",
+      "tests/external-delivery-ui.test.ts",
+      "tests/external-dispatch-v2-ui.test.ts",
+      "tests/external-work-panel-v2-ui.test.ts"
+    ],
+    "exit": 1,
+    "seconds": 28.099390029907227,
+    "counts": {
+      "tests": 87,
+      "pass": 86,
+      "fail": 1,
+      "skipped": 0
+    },
+    "stdoutSHA256": "d6f8c52fd8f96a8a494644b90240ea47ed59a56bdde8295b03fcdc83c2cf45b8"
+  },
+  "fiveEaTests": {
+    "candidate": "5ea3c76e2a0f90df22e99fcd5111f27fd99aff95",
+    "argv": [
+      "node",
+      "--test",
+      "tests/agent-sessions.test.ts",
+      "tests/external-delivery-ui.test.ts",
+      "tests/external-dispatch-v2-ui.test.ts",
+      "tests/external-work-panel-v2-ui.test.ts"
+    ],
+    "seconds": 37.78186368942261,
+    "exit": 1,
+    "counts": {
+      "tests": 87,
+      "pass": 86,
+      "fail": 1,
+      "skipped": 0
+    },
+    "stdoutSHA256": "b07d131599f9e9851cfd581d91e77bfe2a524e561d17e7083b31f4dc20b90e6e"
+  },
+  "fiveEaSerialFile": {
+    "candidate": "5ea3c76e2a0f90df22e99fcd5111f27fd99aff95",
+    "argv": [
+      "node",
+      "--test",
+      "tests/external-delivery-ui.test.ts"
+    ],
+    "seconds": 17.97770380973816,
+    "exit": 0,
+    "originalAssertionsAndTimeoutsUnchanged": true,
+    "doesNotEraseOriginal87Fail": true,
+    "counts": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "skipped": 0
+    },
+    "stdoutSHA256": "29eac2761fea551611ab0f1be08fee51c18cca540377d3247696b12c09478194"
+  },
+  "originalFailOutputsRetained": true,
+  "archives": {
+    "runtime1544": 11,
+    "runtimeE53": 10,
+    "UIHistory": 111,
+    "PMChecks": 77,
+    "allExact": true
+  },
+  "remoteNecessaryFiles": 5,
+  "matrixRows": 33,
+  "AB20SingleContinuousReceiverToReport": "NOT_PROVED_AT_THIS_REVIEW_AWAIT_SUPPLEMENT",
+  "finalUIfullcheckPRMainUserGates": "PENDING",
+  "realAccountsModelsBusinessDevices": false
+}

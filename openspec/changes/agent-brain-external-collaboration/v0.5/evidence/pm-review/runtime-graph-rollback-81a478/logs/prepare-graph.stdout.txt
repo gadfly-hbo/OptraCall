@@ -1,0 +1,2 @@
+openai library not installed. Install with: pip install semantica[llm-openai]
+{"snapshotId": "00529857-9926-41ee-ba57-4c87c615ee45", "counts": {"nodes": 119, "edges": 106}, "conforms": true, "nodeBinary": "/workspace/OptraCall/.local/issue155-v05-fix/toolchain/bin/node"}

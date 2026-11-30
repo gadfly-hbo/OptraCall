@@ -1,0 +1,47 @@
+{
+  "candidate": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "at": "2026-11-30T09:48:02.053618+00:00",
+  "files": [
+    {
+      "path": "checkpoint-report.md",
+      "bytes": 1441,
+      "sha256": "0272e24e18ecf8cb5b58ea116597bfe2c896d2e908ab7516a8375b0b50bce504"
+    },
+    {
+      "path": "checkpoint-findings.json",
+      "bytes": 1140,
+      "sha256": "962864e24692ad2189328086c10caff4dc56f8f6519e5d6151e6b782e2a1bc04"
+    },
+    {
+      "path": "negative-preservation-facts.json",
+      "bytes": 19822,
+      "sha256": "7f09b47b9610b88bd7f5e0bfcca843d87ec785dd0d128e4f91b8e72de4610367"
+    },
+    {
+      "path": "publication-refresh-repro.json",
+      "bytes": 10632,
+      "sha256": "aa5b44032906d829c7899a3f32b6671c66bcd2671cbac012b6364219a0238509"
+    },
+    {
+      "path": "screenshots/product-publication-local-receipt-stale-before-navigation-1440-light.png",
+      "bytes": 230853,
+      "sha256": "26208d6af3a59c4843f4a386188b54902e82b4d33cb9adb97cc30dd8b9d8a6f9"
+    },
+    {
+      "path": "screenshots/product-publication-receipt-refreshed-after-navigation-1440-light.png",
+      "bytes": 231377,
+      "sha256": "0ed893e40578cb76d7bb14135a68cfa66eee33e665fd964767d8789d2c14ac11"
+    },
+    {
+      "path": "screenshots/product-cloud-bad-hash-preservation-work-1440-light.png",
+      "bytes": 234698,
+      "sha256": "c0b16895f874d0cf54db19b64d4ac5d7d37cf8f8124a53a269c7b8d10a2b4b77"
+    },
+    {
+      "path": "screenshots/product-cloud-bad-hash-delivery-1440-light.png",
+      "bytes": 162259,
+      "sha256": "61e8a0a2b09fa9eca53986d1c2dd15548cd32da80f513c66ad264aa2322f6b3a"
+    }
+  ],
+  "publicSafe": "Whitelisted synthetic evidence; no configuration/native/provider raw."
+}

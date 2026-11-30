@@ -1,0 +1,593 @@
+✖ 提交成功但 ACK 丢失：恢复只核原提交与回执并补同一通知，不重新分配资格 (4.183125ms)
+✖ 评论已创建但响应不明：重读核定既有 ACK，不双发通知、不双发状态 (0.1665ms)
+✖ 补扫按稳定评论 ID 处理全部未处理合法评论并去重；不 dispatch、不产生新资格 (0.143292ms)
+✖ 按时接受以云端 acceptedAt 为准：Actions 排队后处理仍按时，晚拉取不改判；迟到交付隔离 (0.139459ms)
+✖ verifyProof：完整证明链通过；错误 workflow/写者/代码版本/合并历史/自报 commit 均不通过 (0.154292ms)
+✖ verifyProof：保护撤销/状态缺失保持待核；合并提交与 seq 断链是无效证明 (0.119375ms)
+✖ run 身份不可读（Actions 元数据缺失）时拒绝处理，零写入 (0.106333ms)
+✖ 状态 ref 404 时以 0 parent 初始化；其后每次提交都是单父快进 (3.1685ms)
+✖ 提交消息含 workId/seq/requestId；状态含 runId/eventId/workflowPath/reviewedCodeSha/writerId/parentCommit/acceptedAt (0.335292ms)
+✖ 422 冲突触发重读重算：后到请求在新 tip 上落账，绝不覆盖先到结果 (0.268417ms)
+✖ 两个并发 run 竞争同一 claim：CAS 只放行一个胜者，败者重算为拒绝 (0.298875ms)
+✖ seq 沿单父历史严格递增且与提交一一对应；findCommitBySeq 可定位历史提交 (0.278ms)
+✖ 状态文件按 Issue 分路径共存：其他工单的 tree 条目在提交中保留 (0.271ms)
+✖ 先持久后 ACK：确认评论只在其状态提交成功后出现，且引用准确 stateCommit/seq/requestId/outcome (0.261125ms)
+✖ 同 requestId 同完整内容重放返回原回执，不产生第二次资格或新提交 (15.748666ms)
+✖ 同 requestId 任一实质差异（facts/文件/正文/claim/epoch/revision/主体）都是冲突，不泄漏原收据 (0.470625ms)
+✖ 幂等键覆盖可信账户与 work/revision/claim：同 requestId 异 work 是冲突，不泄漏收据 (0.24875ms)
+✖ requestHash 与 externalWorkV2RequestHash 一致：覆盖账户/claim/epoch/facts/文件/正文 (0.255417ms)
+✖ 同账户另一实例不能用同内容 claim 接管，也不能用新 requestId 抢占 (0.2645ms)
+✖ 编辑旧评论改成新 requestId/action 不授权；确认后事实不被追溯替换 (0.228083ms)
+✖ publisher 控制请求同样幂等：重放 cancel 返回原回执，不重复入历史 (0.23075ms)
+✖ register 只在 Issue 作者是已登记发布者时建立云端权威状态 (2.679416ms)
+✖ assignee、关单、机器人显示名、正文自报 principal 都不授予登记或领取资格 (0.1595ms)
+✖ 跨账户与同账户并发下 claim 唯一；已领取待开工与执行中分开 (0.128583ms)
+✖ renew 不超过 grant；release 保留事实并结束占用；到期不复活 (0.11525ms)
+✖ release 后占用结束可再领取；question 只收件不改阶段 (0.135333ms)
+✖ deliver 结束占用进入已交付待核验；已交付不能因 claim 结束而重领 (0.103375ms)
+✖ supplement 是同 Issue 新 revision；旧失败/claim/交付保留；cancel/review 终止后续资格 (0.130709ms)
+✖ cancel 由 publisher 终止；执行者请求与迟到评论只入历史 (0.115208ms)
+✖ edited/deleted 评论只留痕：不授新 requestId/action、不撤销已确认事实 (0.134834ms)
+✖ 非法协议评论留痕且无回执；PR 事件与非工单 Issue 被排除 (0.148417ms)
+✖ 错误 workflow/受审代码版本/写者身份的运行被整体拒绝，零写入 (0.099875ms)
+✖ 离线零本地通信：仅内存适配器即可完成领取/开工/交付全链，模块不引入本地 service (0.109334ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 0
+ℹ fail 33
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 159.846917
+
+✖ failing tests:
+
+test at tests/cloud-work-receiver-ack-proof.test.ts:27:1
+✖ 提交成功但 ACK 丢失：恢复只核原提交与回执并补同一通知，不重新分配资格 (4.183125ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-ack-proof.test.ts:22:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-ack-proof.test.ts:31:20)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-ack-proof.test.ts:54:1
+✖ 评论已创建但响应不明：重读核定既有 ACK，不双发通知、不双发状态 (0.1665ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-ack-proof.test.ts:22:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-ack-proof.test.ts:58:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-ack-proof.test.ts:70:1
+✖ 补扫按稳定评论 ID 处理全部未处理合法评论并去重；不 dispatch、不产生新资格 (0.143292ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.rescanIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:8:105)
+      at rescan (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-ack-proof.test.ts:23:33)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-ack-proof.test.ts:76:24)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-ack-proof.test.ts:98:1
+✖ 按时接受以云端 acceptedAt 为准：Actions 排队后处理仍按时，晚拉取不改判；迟到交付隔离 (0.139459ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-ack-proof.test.ts:22:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-ack-proof.test.ts:101:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-ack-proof.test.ts:144:1
+✖ verifyProof：完整证明链通过；错误 workflow/写者/代码版本/合并历史/自报 commit 均不通过 (0.154292ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-ack-proof.test.ts:22:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-ack-proof.test.ts:147:24)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-ack-proof.test.ts:200:1
+✖ verifyProof：保护撤销/状态缺失保持待核；合并提交与 seq 断链是无效证明 (0.119375ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.verifyStateProof (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:10:137)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-ack-proof.test.ts:203:40)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-ack-proof.test.ts:231:1
+✖ run 身份不可读（Actions 元数据缺失）时拒绝处理，零写入 (0.106333ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-ack-proof.test.ts:235:33)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-cas.test.ts:27:1
+✖ 状态 ref 404 时以 0 parent 初始化；其后每次提交都是单父快进 (3.1685ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-cas.test.ts:23:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-cas.test.ts:31:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-cas.test.ts:51:1
+✖ 提交消息含 workId/seq/requestId；状态含 runId/eventId/workflowPath/reviewedCodeSha/writerId/parentCommit/acceptedAt (0.335292ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-cas.test.ts:23:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-cas.test.ts:54:24)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-cas.test.ts:76:1
+✖ 422 冲突触发重读重算：后到请求在新 tip 上落账，绝不覆盖先到结果 (0.268417ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-cas.test.ts:23:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-cas.test.ts:80:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-cas.test.ts:98:1
+✖ 两个并发 run 竞争同一 claim：CAS 只放行一个胜者，败者重算为拒绝 (0.298875ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-cas.test.ts:104:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-cas.test.ts:118:1
+✖ seq 沿单父历史严格递增且与提交一一对应；findCommitBySeq 可定位历史提交 (0.278ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-cas.test.ts:23:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-cas.test.ts:121:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-cas.test.ts:145:1
+✖ 状态文件按 Issue 分路径共存：其他工单的 tree 条目在提交中保留 (0.271ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-cas.test.ts:149:18)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-cas.test.ts:167:1
+✖ 先持久后 ACK：确认评论只在其状态提交成功后出现，且引用准确 stateCommit/seq/requestId/outcome (0.261125ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-cas.test.ts:23:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-cas.test.ts:176:24)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-idempotency.test.ts:36:1
+✖ 同 requestId 同完整内容重放返回原回执，不产生第二次资格或新提交 (15.748666ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:25:14)
+      at claimed (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:31:24)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:38:29)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-idempotency.test.ts:60:1
+✖ 同 requestId 任一实质差异（facts/文件/正文/claim/epoch/revision/主体）都是冲突，不泄漏原收据 (0.470625ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:25:14)
+      at claimed (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:31:24)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:62:29)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-idempotency.test.ts:98:1
+✖ 幂等键覆盖可信账户与 work/revision/claim：同 requestId 异 work 是冲突，不泄漏收据 (0.24875ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:25:14)
+      at claimed (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:31:24)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:100:29)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-idempotency.test.ts:115:1
+✖ requestHash 与 externalWorkV2RequestHash 一致：覆盖账户/claim/epoch/facts/文件/正文 (0.255417ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:25:14)
+      at claimed (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:31:24)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:117:29)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-idempotency.test.ts:131:1
+✖ 同账户另一实例不能用同内容 claim 接管，也不能用新 requestId 抢占 (0.2645ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:25:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:134:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-idempotency.test.ts:150:1
+✖ 编辑旧评论改成新 requestId/action 不授权；确认后事实不被追溯替换 (0.228083ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:25:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:153:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-idempotency.test.ts:164:1
+✖ publisher 控制请求同样幂等：重放 cancel 返回原回执，不重复入历史 (0.23075ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:25:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-idempotency.test.ts:168:20)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-protocol.test.ts:29:1
+✖ register 只在 Issue 作者是已登记发布者时建立云端权威状态 (2.679416ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:25:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:32:24)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-protocol.test.ts:46:1
+✖ assignee、关单、机器人显示名、正文自报 principal 都不授予登记或领取资格 (0.1595ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at Object.fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:25:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:50:29)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-protocol.test.ts:66:1
+✖ 跨账户与同账户并发下 claim 唯一；已领取待开工与执行中分开 (0.128583ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:25:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:72:25)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-protocol.test.ts:97:1
+✖ renew 不超过 grant；release 保留事实并结束占用；到期不复活 (0.11525ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:25:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:101:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-protocol.test.ts:125:1
+✖ release 后占用结束可再领取；question 只收件不改阶段 (0.135333ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:25:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:128:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-protocol.test.ts:145:1
+✖ deliver 结束占用进入已交付待核验；已交付不能因 claim 结束而重领 (0.103375ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:25:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:148:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-protocol.test.ts:169:1
+✖ supplement 是同 Issue 新 revision；旧失败/claim/交付保留；cancel/review 终止后续资格 (0.130709ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:25:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:172:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-protocol.test.ts:218:1
+✖ cancel 由 publisher 终止；执行者请求与迟到评论只入历史 (0.115208ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:25:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:221:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-protocol.test.ts:235:1
+✖ edited/deleted 评论只留痕：不授新 requestId/action、不撤销已确认事实 (0.134834ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:25:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:238:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-protocol.test.ts:266:1
+✖ 非法协议评论留痕且无回执；PR 事件与非工单 Issue 被排除 (0.148417ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:25:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:269:27)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-protocol.test.ts:288:1
+✖ 错误 workflow/受审代码版本/写者身份的运行被整体拒绝，零写入 (0.099875ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at Object.fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:25:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:291:34)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }
+
+test at tests/cloud-work-receiver-protocol.test.ts:312:1
+✖ 离线零本地通信：仅内存适配器即可完成领取/开工/交付全链，模块不引入本地 service (0.109334ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at notImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:3:30)
+      at CloudWorkReceiver.handleIssueCommentEvent (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/cloud-work-receiver/receiver.ts:7:106)
+      at fire (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:25:14)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/cloud-work-receiver-protocol.test.ts:315:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_receiver_not_implemented',
+    status: 501
+  }

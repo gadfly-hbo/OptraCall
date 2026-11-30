@@ -1,0 +1,73 @@
+✔ E06 host (a): one verified pull preserves exact bytes to the Host path and the Agent reads the real body + file chunk (927.45975ms)
+✔ E06 host (b): a delivery whose served bytes do not match the manifest hash fails with no directory on disk (667.903791ms)
+✔ E06 host (c): product-default missing receiver config keeps the snapshot unproven and preservation skipped (548.529709ms)
+✔ E06 §2: an unproven snapshot is skipped with zero reads and zero writes (125.634833ms)
+✔ E06 §2: an invalid-proof snapshot is skipped exactly like unproven (105.588083ms)
+✔ E06 §2: a verified snapshot with no deliveries reports skipped:no-deliveries (117.585667ms)
+✔ E06 §3: a missing delivery comment yields unknown(comment_missing), never a fake success (130.178667ms)
+✔ E06 §3: an edited comment (recomputed requestHash ≠ cloud record) yields unknown(comment_hash_mismatch) (112.588917ms)
+✔ E06 §4/§5: a verified delivery preserves exact bytes to the Host path and records body/cloud/storage (151.349167ms)
+✔ E06 §5: the local record keeps the cloud deliveryId as its identity (no second id) (125.340292ms)
+✔ E06 §4: a file whose bytes do not match the manifest sha256 fails with zero half-written pieces (82.871958ms)
+✔ E06 §4: a two-file delivery where the second file is missing cleans up the first (no partial delivery) (98.05625ms)
+✔ E06 §4: an empty file manifest with a URL in the comment is link-only (registered, never downloaded) (135.970125ms)
+✔ E06 §4: an empty manifest with no URL is failed(missing_pieces), not a fake link-only (126.877959ms)
+✔ E06 §8: repeated preservation of the same delivery is idempotent (one ledger row, no duplicate disk write) (182.389708ms)
+✔ E07 §8: recordDelivery with the same idempotency key but different content conflicts and leaks no original field (220.9305ms)
+✔ E06 §10: a cloud on-time delivery pulled 5h later keeps late=false with a separate pulledAt (188.096667ms)
+✖ E06 §10: a cloud late delivery is preserved as history with late=true verbatim (201.662208ms)
+✔ E07 §11: a terminal cloud phase revokes the local active claim (cloud_claim_ended) (225.871917ms)
+✔ E07 §11: a non-terminal cloud phase with an active claim leaves the local claim untouched (192.783333ms)
+✔ E06: the preservation report is persisted on the cloud pull record so a later GET still shows failed/unpreserved deliveries (180.05575ms)
+✔ E05 item5: preflight refusals reject with zero connector reads (333.844333ms)
+✔ E05 item5: cancelled work and expired grant refuse with zero reads (200.704167ms)
+✔ E05 item5: edited issue body (hash mismatch) fails closed as issue_body_changed (120.968125ms)
+✔ E05 item5: pull request is refused as work-not-pullable (92.070417ms)
+✔ E05 item5: issue author not the registered publisher fails closed as account_changed (119.646334ms)
+✔ E05 item4: default null receiver config yields an unproven snapshot (receiver-config-missing) (110.040625ms)
+✔ E05 item4: a fully proven state verifies with a matching config and run relationship (141.88525ms)
+✔ E05 item4: without an ACK comment from the claimed writer the proof stays unproven (run.actor is not a writer identity) (159.786625ms)
+✔ E05 item4: an ACK authored by an account other than the claimed writer never verifies (185.72475ms)
+✔ E05 item4: untrusted writer keeps the snapshot unproven (never verified) (149.49375ms)
+✔ E05 item4: missing cloud state fails as cloud_state_missing without a snapshot (168.041916ms)
+✔ E05 item4: an invalid cloud read shape fails closed (no guessing) (161.243083ms)
+✔ E05 item6: repeated pull dedupes cloud events and never re-registers inbox facts (272.012708ms)
+✔ E05 item7: a later failure keeps the old lastSuccess and only updates lastAttempt (200.265166ms)
+✔ E05 item8: concurrent pull of the same work is refused sync_in_progress (409) (124.158417ms)
+✔ E05 item8: a cancelled round that is superseded never overwrites the new round (late response discarded) (110.756375ms)
+✔ E05 item8: cancelling an in-flight (current) round records lastAttempt=cancelled without a snapshot (134.75175ms)
+✔ E05 item9: a cloud-accepted on-time delivery pulled 5h later stays late=false with a separate pulledAt (139.8185ms)
+✔ E05 item9: a cloud late-delivery stays late=true in the projection (124.183584ms)
+✔ E05 item10: an epoch/binding change mid-read fails as binding_changed with zero partial writes (110.788042ms)
+✔ E05 item10: an account change detected before persistence refuses with account_changed (83.764666ms)
+✔ E05 item10: an account change at the pre-persistence check leaves zero partial writes (no inbox facts, UNKNOWN stays unknown) (120.368041ms)
+✔ E05 item11: unknown publications are reconciled read-only from this round data with zero writes (134.600125ms)
+✔ E05 item12: onDeliveryPulled is never called in E05 (deliveries stay pending, never preserved) (91.680167ms)
+✔ E05 item2: comment pagination is bounded at 5 pages of 100 (106.470167ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 45
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4022.210166
+
+✖ failing tests:
+
+test at tests/external-cloud-preserve.test.ts:409:1
+✖ E06 §10: a cloud late delivery is preserved as history with late=true verbatim (201.662208ms)
+  AssertionError [ERR_ASSERTION]: the local deliveryId is Host-assigned, not the cloud id
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:429:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

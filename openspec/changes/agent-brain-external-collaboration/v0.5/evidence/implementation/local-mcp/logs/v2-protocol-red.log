@@ -1,0 +1,89 @@
+✖ v2 claim trusts the GitHub envelope id and treats instance/principal text as audit only (0.641417ms)
+✖ v2 only accepts a new comment with exactly one strict machine block (0.692041ms)
+✖ v2 deliver preserves comment text, facts, fixed files and their hashes (0.261666ms)
+✔ v2 file manifest rejects mutable sources, traversal, bad hashes and every byte/count overflow (0.267209ms)
+✖ v2 request hash covers principal and every material field, not only the request id (0.060708ms)
+✔ v2 comment limit is measured in UTF-8 bytes (0.050625ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111.689875
+
+✖ failing tests:
+
+test at tests/external-work-v2-protocol.test.ts:16:1
+✖ v2 claim trusts the GitHub envelope id and treats instance/principal text as audit only (0.641417ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at parseOptraCallWorkV2Comment (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-v2.ts:23:9)
+      at parse (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-v2-protocol.test.ts:13:124)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-v2-protocol.test.ts:17:19)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    code: 'external_v2_protocol_invalid',
+    status: 400
+  }
+
+test at tests/external-work-v2-protocol.test.ts:24:1
+✖ v2 only accepts a new comment with exactly one strict machine block (0.692041ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'external_v2_protocol_invalid'
+  - 'external_v2_comment_not_new'
+                 ^
+  
+      at Object.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-v2-protocol.test.ts:14:129)
+      at expectedException (node:assert:553:17)
+      at expectsError (node:assert:678:21)
+      at strict.throws (node:assert:734:3)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-v2-protocol.test.ts:25:65)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'external_v2_protocol_invalid',
+    expected: 'external_v2_comment_not_new',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-work-v2-protocol.test.ts:31:1
+✖ v2 deliver preserves comment text, facts, fixed files and their hashes (0.261666ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at parseOptraCallWorkV2Comment (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-v2.ts:23:9)
+      at parse (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-v2-protocol.test.ts:13:124)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-v2-protocol.test.ts:32:19)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_v2_protocol_invalid',
+    status: 400
+  }
+
+test at tests/external-work-v2-protocol.test.ts:57:1
+✖ v2 request hash covers principal and every material field, not only the request id (0.060708ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at parseOptraCallWorkV2Comment (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-v2.ts:23:9)
+      at parse (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-v2-protocol.test.ts:13:124)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-work-v2-protocol.test.ts:58:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_v2_protocol_invalid',
+    status: 400
+  }

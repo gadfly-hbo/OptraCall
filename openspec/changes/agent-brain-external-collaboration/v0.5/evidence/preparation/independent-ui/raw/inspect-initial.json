@@ -1,0 +1,294 @@
+{
+  "url": "http://127.0.0.1:4190/openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html",
+  "body": "跳到主要内容\nOptraCall\n持续做出更好的决策\n▣\n当前工作区\nCase 与项目工作空间\n日常工作\n▦　工作台首页\n◫　Decision Case\n基础建设总览\n语义资产\n分析资产\n项目空间 (1)\n▱　四店会员资料核查\n四店资料一致性核查\n⚙ 设置与连接v0.5 · 合成原型说明 ↗\n工作台首页\n分析\n决策\n明 / 暗\nGitHub 可用 · 合成\n◈ v0.5 · 待确认交互提案\n全部合成 / 不连接账号、模型或 MCP\n演示控制\n云端等待领取 / 本地手动拉取\n云端交付后，一键拉取并核验\n领取已确认，尚未开工\n本地关闭，云端继续接单\n拉取失败，保留旧快照\n仓库云端接单未启用\n领取请求在云端排队\nGitHub 未连接\n本地 MCP 离线\n本地资产目录失败\n发布回执未知，只读核定\n并发重复领取\n同一 Issue 补充第二版\n拉取后原任务忙\n交付仅链接，未保全\n交付摘要不一致\n账号资格变化\n云端拒绝过期交付\n按时提交，稍后本地拉取\n云端取消后迟到\n同键内容冲突\n补充请求超范围\n项目未关联企业\n准确版本缺失\n原资产资格撤回\n模拟云端确认领取\n模拟开工与交付\n模拟关闭/恢复本地\n重置演示\nWORKSPACE\n继续手头的工作\n\n日常工作台 · 合成示例，不新增外派首页收件队列。\n\n会员资料治理\n\n先查清四店资料差异与未知，再决定后续动作。\n\n目标：形成可追溯的核查依据。当前目标实绩尚未核定。\n继续 Case →\n原项目与六类任务\n本任务保留\n原报告与 UNKNOWN\n外部交付不覆盖原结论\n打开 ↗\n任务草稿\n跨页保留\n查看\n语义与分析依据\n本地 MCP · 按需查用\n查看",
+  "controls": [
+    {
+      "tag": "A",
+      "text": "跳到主要内容",
+      "id": "",
+      "href": "#main",
+      "name": null
+    },
+    {
+      "tag": "A",
+      "text": "OptraCall\n持续做出更好的决策",
+      "id": "",
+      "href": "#home",
+      "name": null
+    },
+    {
+      "tag": "A",
+      "text": "▦　工作台首页",
+      "id": "",
+      "href": "#home",
+      "name": null
+    },
+    {
+      "tag": "A",
+      "text": "◫　Decision Case",
+      "id": "",
+      "href": "#case/projects",
+      "name": null
+    },
+    {
+      "tag": "A",
+      "text": "语义资产",
+      "id": "",
+      "href": "#assets",
+      "name": null
+    },
+    {
+      "tag": "A",
+      "text": "分析资产",
+      "id": "",
+      "href": "#assets",
+      "name": null
+    },
+    {
+      "tag": "A",
+      "text": "▱　四店会员资料核查",
+      "id": "",
+      "href": "#project",
+      "name": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "四店资料一致性核查",
+      "id": "",
+      "href": null,
+      "name": null
+    },
+    {
+      "tag": "A",
+      "text": "⚙ 设置与连接",
+      "id": "",
+      "href": "#setup",
+      "name": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "v0.5 · 合成原型说明 ↗",
+      "id": "",
+      "act": "about",
+      "href": null,
+      "name": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "☰",
+      "id": "",
+      "act": "menu",
+      "href": null,
+      "name": "切换工作区"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "分析",
+      "id": "",
+      "href": null,
+      "name": null
+    },
+    {
+      "tag": "A",
+      "text": "决策",
+      "id": "",
+      "href": "#case/current",
+      "name": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "明 / 暗",
+      "id": "",
+      "act": "theme",
+      "href": null,
+      "name": "切换明暗主题"
+    },
+    {
+      "tag": "A",
+      "text": "GitHub 可用 · 合成",
+      "id": "",
+      "href": "#setup",
+      "name": null
+    },
+    {
+      "tag": "SELECT",
+      "text": "云端等待领取 / 本地手动拉取\n云端交付后，一键拉取并核验\n领取已确认，尚未开工\n本地关闭，云端继续接单\n拉取失败，保留旧快照\n仓库云端接单未启用\n领取请求在云端排队\nGitHub 未连接\n本地 MCP 离线\n本地资产目录失败\n发布回执未知，只读核定\n并发重复领取\n同一 Issue 补充第二版\n拉取后原任务忙\n交付仅链接，未保全\n交付摘要不一致\n账号资格变化\n云端拒绝过期交付\n按时提交，稍后本地拉取\n云端取消后迟到\n同键内容冲突\n补充请求超范围\n项目未关联企业\n准确版本缺失\n原资产资格撤回",
+      "id": "scene",
+      "href": null,
+      "name": "演示场景",
+      "options": [
+        {
+          "v": "waiting",
+          "t": "云端等待领取 / 本地手动拉取"
+        },
+        {
+          "v": "normal",
+          "t": "云端交付后，一键拉取并核验"
+        },
+        {
+          "v": "claimed",
+          "t": "领取已确认，尚未开工"
+        },
+        {
+          "v": "offline-cloud",
+          "t": "本地关闭，云端继续接单"
+        },
+        {
+          "v": "sync-failure",
+          "t": "拉取失败，保留旧快照"
+        },
+        {
+          "v": "helper-offline",
+          "t": "仓库云端接单未启用"
+        },
+        {
+          "v": "workflow-delay",
+          "t": "领取请求在云端排队"
+        },
+        {
+          "v": "no-github",
+          "t": "GitHub 未连接"
+        },
+        {
+          "v": "mcp-offline",
+          "t": "本地 MCP 离线"
+        },
+        {
+          "v": "asset-error",
+          "t": "本地资产目录失败"
+        },
+        {
+          "v": "unknown",
+          "t": "发布回执未知，只读核定"
+        },
+        {
+          "v": "duplicate",
+          "t": "并发重复领取"
+        },
+        {
+          "v": "supplement",
+          "t": "同一 Issue 补充第二版"
+        },
+        {
+          "v": "busy",
+          "t": "拉取后原任务忙"
+        },
+        {
+          "v": "link-only",
+          "t": "交付仅链接，未保全"
+        },
+        {
+          "v": "bad-hash",
+          "t": "交付摘要不一致"
+        },
+        {
+          "v": "identity",
+          "t": "账号资格变化"
+        },
+        {
+          "v": "expired",
+          "t": "云端拒绝过期交付"
+        },
+        {
+          "v": "on-time-delivery",
+          "t": "按时提交，稍后本地拉取"
+        },
+        {
+          "v": "late",
+          "t": "云端取消后迟到"
+        },
+        {
+          "v": "conflict",
+          "t": "同键内容冲突"
+        },
+        {
+          "v": "human",
+          "t": "补充请求超范围"
+        },
+        {
+          "v": "enterprise-unlinked",
+          "t": "项目未关联企业"
+        },
+        {
+          "v": "asset-missing",
+          "t": "准确版本缺失"
+        },
+        {
+          "v": "asset-revoked",
+          "t": "原资产资格撤回"
+        }
+      ]
+    },
+    {
+      "tag": "BUTTON",
+      "text": "模拟云端确认领取",
+      "id": "",
+      "act": "simulate",
+      "href": null,
+      "name": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "模拟开工与交付",
+      "id": "",
+      "act": "simulate-start",
+      "href": null,
+      "name": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "模拟关闭/恢复本地",
+      "id": "",
+      "act": "toggle-local",
+      "href": null,
+      "name": null
+    },
+    {
+      "tag": "BUTTON",
+      "text": "重置演示",
+      "id": "",
+      "act": "reset",
+      "href": null,
+      "name": null
+    },
+    {
+      "tag": "A",
+      "text": "继续 Case →",
+      "id": "",
+      "href": "#case/projects",
+      "name": null
+    },
+    {
+      "tag": "A",
+      "text": "原项目与六类任务",
+      "id": "",
+      "href": "#project",
+      "name": null
+    },
+    {
+      "tag": "A",
+      "text": "打开 ↗",
+      "id": "",
+      "href": "#report",
+      "name": null
+    },
+    {
+      "tag": "A",
+      "text": "查看",
+      "id": "",
+      "href": "#draft",
+      "name": null
+    },
+    {
+      "tag": "A",
+      "text": "查看",
+      "id": "",
+      "href": "#assets",
+      "name": null
+    }
+  ],
+  "network": [
+    "http://127.0.0.1:4190/openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html"
+  ],
+  "errors": []
+}

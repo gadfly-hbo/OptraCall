@@ -1,0 +1,46 @@
+✔ S01: work.deliver after the lease lapsed never records a current delivery; it isolates late evidence and persists the expiry fact (355.422343ms)
+✔ S01b: work.deliver refuses a current delivery whose grant window already lapsed (ledger boundary) (203.354627ms)
+✔ S02: preserved byte commit straddling lease expiry is rechecked before ledger entry: isolated late evidence, never preserved/late:false (251.442526ms)
+✔ S02b: commit fully inside the lease still records a current preserved delivery (positive control) (108.77519ms)
+✔ S03: an idempotency key collision across two unrelated tasks is refused without leaking the other delivery facts (work.deliver) (141.515914ms)
+✔ S03b: byte-preservation commit and the store ledger paths scope the idempotency key to the authorized identity domain (505.129485ms)
+✔ S04: a work revision with an accepted review cannot be claimed again; a supplemented revision still can (386.715762ms)
+✔ S05: cancelling a work with an unverified external action blocks blind re-dispatch and keeps the historical quota occupancy (198.089237ms)
+✔ S06: publishing a new external write after the grant lapsed is refused with zero transport calls; terminal receipts stay readable (72.032863ms)
+✔ R03: cancelWork with an owner context refuses foreign works at the facade boundary (185.615529ms)
+✔ R03b: the task-scoped cancel route refuses another owner work id with 403/404 and never 200 (6280.205837ms)
+✔ normal ledger readers tolerate the original atomic rename while retaining complete snapshots (4255.704068ms)
+✔ atomic-save read recovery still refuses hard links, symlinks and malformed ledger bytes (41.717978ms)
+✔ ledger stays one private atomic file with no lock or temp residue (36.839704ms)
+✔ expectedVersion CAS admits exactly one competing writer (162.95873ms)
+✔ startup keeps own submissions and marks foreign submitted publications unknown without retrying (130.995124ms)
+▶ strict schema parsing rejects corrupt ledgers instead of guessing
+  ✔ schema bump (189.015789ms)
+  ✔ unknown top-level key (133.866732ms)
+  ✔ dangling claim reference (82.445908ms)
+  ✔ malformed body hash (132.787977ms)
+  ✔ duplicate delivery identity (224.338037ms)
+  ✔ non-ISO timestamp (94.34309ms)
+  ✔ review hash mismatch (141.048731ms)
+  ✔ invalid internal choice mode (206.649245ms)
+  ✔ broken json (297.32178ms)
+✔ strict schema parsing rejects corrupt ledgers instead of guessing (1569.850132ms)
+✔ a failed mutation leaves the ledger byte-identical with no half records (97.763216ms)
+✔ one work revision keeps at most one active claim; the winner gets idempotent duplicates (189.577135ms)
+✔ renew and release verify the exact epoch; released revisions can be claimed again with a new epoch (427.257858ms)
+✔ claim eligibility: unpublished work, unlisted principal and cancelled work are all rejected (92.633548ms)
+✔ lease deadlines are bounded by grant validity and expired claims cannot be released or renewed (112.460335ms)
+✔ publication identity is unique per work revision and action; transitions follow the guarded table (71.536488ms)
+✔ deliveries dedupe by idempotency key, reviews bind the exact delivery hash, and inbox/resume identities are unique (89.656008ms)
+✔ cancel revokes active claims and keeps every recorded fact without creating external records (54.092501ms)
+✔ empty ledgers read like legacy tasks and grant validation rejects overreach (10.405334ms)
+✔ asset references and summaries round-trip without losing identity separation (38.975346ms)
+✔ PM: a trust-domain head is shared by all works and atomically rejects competing history advances (45.143419ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9341.927537

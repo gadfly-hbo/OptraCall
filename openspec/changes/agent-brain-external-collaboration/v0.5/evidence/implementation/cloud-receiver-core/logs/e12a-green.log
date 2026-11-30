@@ -1,0 +1,41 @@
+✔ 提交成功但 ACK 丢失：恢复只核原提交与回执并补同一通知，不重新分配资格 (9.061292ms)
+✔ 评论已创建但响应不明：重读核定既有 ACK，不双发通知、不双发状态 (0.583875ms)
+✔ 补扫按稳定评论 ID 处理全部未处理合法评论并去重；不 dispatch、不产生新资格 (0.698875ms)
+✔ 按时接受以云端 acceptedAt 为准：Actions 排队后处理仍按时，晚拉取不改判；迟到交付隔离 (1.78125ms)
+✔ verifyProof：完整证明链通过；错误 workflow/写者/代码版本/合并历史/自报 commit 均不通过 (0.673958ms)
+✔ verifyProof：保护撤销/状态缺失保持待核；合并提交与 seq 断链是无效证明 (0.365333ms)
+✔ run 身份不可读（Actions 元数据缺失）时拒绝处理，零写入 (0.142083ms)
+✔ 状态 ref 404 时以 0 parent 初始化；其后每次提交都是单父快进 (15.239541ms)
+✔ 提交消息含 workId/seq/requestId；状态含 runId/eventId/workflowPath/reviewedCodeSha/writerId/parentCommit/acceptedAt (1.267083ms)
+✔ 422 冲突触发重读重算：后到请求在新 tip 上落账，绝不覆盖先到结果 (1.966875ms)
+✔ 两个并发 run 竞争同一 claim：CAS 只放行一个胜者，败者重算为拒绝 (3.155209ms)
+✔ seq 沿单父历史严格递增且与提交一一对应；findCommitBySeq 可定位历史提交 (1.825583ms)
+✔ 状态文件按 Issue 分路径共存：其他工单的 tree 条目在提交中保留 (0.687583ms)
+✔ 先持久后 ACK：确认评论只在其状态提交成功后出现，且引用准确 stateCommit/seq/requestId/outcome (0.347459ms)
+✔ 同 requestId 同完整内容重放返回原回执，不产生第二次资格或新提交 (13.735166ms)
+✔ 同 requestId 任一实质差异（facts/文件/正文/claim/epoch/revision/主体）都是冲突，不泄漏原收据 (2.072833ms)
+✔ 幂等键覆盖可信账户与 work/revision/claim：同 requestId 异 work 是冲突，不泄漏收据 (0.537375ms)
+✔ requestHash 与 externalWorkV2RequestHash 一致：覆盖账户/claim/epoch/facts/文件/正文 (0.56ms)
+✔ 同账户另一实例不能用同内容 claim 接管，也不能用新 requestId 抢占 (0.48ms)
+✔ 编辑旧评论改成新 requestId/action 不授权；确认后事实不被追溯替换 (0.378208ms)
+✔ publisher 控制请求同样幂等：重放 cancel 返回原回执，不重复入历史 (1.454459ms)
+✔ register 只在 Issue 作者是已登记发布者时建立云端权威状态 (9.408166ms)
+✔ assignee、关单、机器人显示名、正文自报 principal 都不授予登记或领取资格 (0.520917ms)
+✔ 跨账户与同账户并发下 claim 唯一；已领取待开工与执行中分开 (0.875417ms)
+✔ renew 不超过 grant；release 保留事实并结束占用；到期不复活 (0.877708ms)
+✔ release 后占用结束可再领取；question 只收件不改阶段 (0.770833ms)
+✔ deliver 结束占用进入已交付待核验；已交付不能因 claim 结束而重领 (0.757625ms)
+✔ supplement 是同 Issue 新 revision；旧失败/claim/交付保留；cancel/review 终止后续资格 (1.949917ms)
+✔ cancel 由 publisher 终止；执行者请求与迟到评论只入历史 (0.516625ms)
+✔ edited/deleted 评论只留痕：不授新 requestId/action、不撤销已确认事实 (1.126958ms)
+✔ 非法协议评论留痕且无回执；PR 事件与非工单 Issue 被排除 (0.305584ms)
+✔ 错误 workflow/受审代码版本/写者身份的运行被整体拒绝，零写入 (0.109375ms)
+✔ 离线零本地通信：仅内存适配器即可完成领取/开工/交付全链，模块不引入本地 service (0.888334ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 177.896583

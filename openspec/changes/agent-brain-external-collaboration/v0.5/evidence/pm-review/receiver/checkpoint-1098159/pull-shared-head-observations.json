@@ -1,0 +1,21 @@
+[
+  {
+    "name": "global-watermark-cross-work",
+    "actual": {
+      "priorA": "succeeded",
+      "oldKnownTip": "8201fe6a96a9b2de018c116eb63defd433b25720",
+      "newTip": "eb7c77580af29f096ad96e6caeb3c0c2c60ab2df",
+      "newB": "failed",
+      "newBReason": "cloud_history_changed",
+      "sharedHeadBefore": "8201fe6a96a9b2de018c116eb63defd433b25720",
+      "sharedHeadAfter": "8201fe6a96a9b2de018c116eb63defd433b25720",
+      "bEventsBefore": 0,
+      "bEventsAfter": 0,
+      "bSnapshotAfter": null,
+      "newA": "failed",
+      "newAReason": "cloud_history_changed",
+      "fixture": "/workspace/OptraCall/.local/issue155-v05-fix/independent-receiver-1098159/tmp/global-watermark-cross-work-1796029279276-1",
+      "meaning": "Same local store already saw old repo tip via A; B must now fail with cloud_history_changed before events/preservation"
+    }
+  }
+]

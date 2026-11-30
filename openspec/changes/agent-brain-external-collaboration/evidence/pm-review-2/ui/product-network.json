@@ -1,0 +1,42 @@
+[
+  {
+    "url": "http://127.0.0.1:4187/api/projects/89baabcb-e4c3-4df1-869e-41c8165d905f/tasks/b1c9baf9-dce4-4640-a56c-f467fb7ac33f/external-dispatch/choose-internal",
+    "method": "POST",
+    "body": "{}"
+  },
+  {
+    "url": "http://127.0.0.1:4187/api/projects/89baabcb-e4c3-4df1-869e-41c8165d905f/tasks/d2fe7999-b869-49a2-9c60-633918abdc72/external-dispatch/choose-internal",
+    "method": "POST",
+    "body": "{}"
+  },
+  {
+    "url": "http://127.0.0.1:4187/api/projects/89baabcb-e4c3-4df1-869e-41c8165d905f/tasks/9284e18f-e962-4ea2-9ed3-aab22c8af644/external-dispatch/choose-internal",
+    "method": "POST",
+    "body": "{}"
+  },
+  {
+    "url": "http://127.0.0.1:4187/api/projects/89baabcb-e4c3-4df1-869e-41c8165d905f/tasks/6ad2d935-d144-43e4-8259-b0c1ff2a51a3/external-dispatch/choose-internal",
+    "method": "POST",
+    "body": "{}"
+  },
+  {
+    "url": "http://127.0.0.1:4187/api/projects/89baabcb-e4c3-4df1-869e-41c8165d905f/tasks/2b032bb1-e94e-41ff-b694-f5ff2ec58771/external-dispatch/choose-internal",
+    "method": "POST",
+    "body": "{}"
+  },
+  {
+    "url": "http://127.0.0.1:4187/api/projects/89baabcb-e4c3-4df1-869e-41c8165d905f/tasks/cfa47fc7-c81e-4d9d-a4cc-52422b1338ae/external-dispatch/choose-internal",
+    "method": "POST",
+    "body": "{}"
+  },
+  {
+    "url": "http://127.0.0.1:4187/api/projects/89baabcb-e4c3-4df1-869e-41c8165d905f/tasks/d2fe7999-b869-49a2-9c60-633918abdc72/draft",
+    "method": "PATCH",
+    "body": "{\"text\":\"二审跨页草稿：保留UNKNOWN不自动发布\"}"
+  },
+  {
+    "url": "http://127.0.0.1:4187/api/projects/89baabcb-e4c3-4df1-869e-41c8165d905f/tasks/d2fe7999-b869-49a2-9c60-633918abdc72/draft",
+    "method": "PATCH",
+    "body": "{\"text\":\"二审跨页草稿：保留UNKNOWN不自动发布\"}"
+  }
+]

@@ -108,8 +108,11 @@ async function eventually<T>(read: () => Promise<T>, done: (value: T) => boolean
 }
 
 test('MC01/04/05/06/07 SDK: append fixed data and exact sources to the original task, execute native tools, record distinct draft provenance and reopen', { timeout: 90_000 }, async t => {
-  const provider = await startToolProvider(); let host = await startTestHost();
-  t.after(async () => { await host.close(); await provider.close(); });
+  const provider = await startToolProvider();
+  let closeHost: (() => Promise<void>) | undefined;
+  t.after(async () => { try { await closeHost?.(); } finally { await provider.close(); } });
+  let host = await startTestHost();
+  closeHost = () => host.close();
   await readJson(await host.request('/api/configuration', 'PUT', { name: 'M2原生工具合成配置', provider: 'openai-compatible',
     baseUrl: provider.baseUrl, model: 'synthetic-m2-tools', apiKey: 'synthetic-only-m2-tools' }));
   const { project } = await readJson(await host.request('/api/projects', 'POST', { name: 'M2制度追加数据' }), 201);

@@ -1,0 +1,10 @@
+{
+  "atUTC": "2026-11-30T10:36:54.206067+00:00",
+  "candidate": "ef8b3fa7fcefc94948e1b816c579f06b533cf723",
+  "pid": 206781,
+  "parent": 185222,
+  "testFile": "project-data-context-host.test.ts",
+  "action": "SIGTERM only this failed test-file worker after all its cases reported and over 12 minutes of leaked listening fixture service; no active Host child",
+  "reason": "Confirmed provider close hook is registered after awaited Host startup; startup failure leaves provider listening. Other full check workers continue unchanged.",
+  "interpretation": "This full check is diagnostic FAIL with explicit worker cleanup, never a normal full PASS."
+}

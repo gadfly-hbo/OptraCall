@@ -1,0 +1,61 @@
+[
+  {
+    "id": "enterprise-unlinked-name-selector",
+    "ok": true
+  },
+  {
+    "id": "enterprise-empty-no-grant",
+    "ok": true
+  },
+  {
+    "id": "enterprise-cancel-zero-return",
+    "ok": true
+  },
+  {
+    "id": "enterprise-unlinked-internal-zero",
+    "ok": true
+  },
+  {
+    "id": "enterprise-selection-returns-authorization",
+    "ok": true
+  },
+  {
+    "id": "enterprise-auth-cancel-zero-return",
+    "ok": true
+  },
+  {
+    "id": "enterprise-mobile-no-overflow",
+    "ok": true
+  },
+  {
+    "id": "enterprise-mobile-return-focus",
+    "ok": true
+  },
+  {
+    "id": "normal-auth-after-enterprise-change",
+    "ok": true
+  },
+  {
+    "id": "normal-waiting-smoke",
+    "ok": true
+  },
+  {
+    "id": "normal-accepted-smoke",
+    "ok": true
+  },
+  {
+    "id": "enterprise-browser-errors",
+    "ok": true,
+    "actual": []
+  },
+  {
+    "id": "enterprise-loopback-only",
+    "ok": true,
+    "actual": [
+      {
+        "url": "http://127.0.0.1:4190/openspec/changes/agent-brain-external-collaboration/v0.4/ui-demo.html",
+        "allowed": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "candidate": "3459f7650e98cc1336132b857416e6746d050055",
+  "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+  "conclusion": "FAIL",
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "P1",
+      "ab": [
+        "AB07"
+      ],
+      "evidence": "supplement-source-facts.json"
+    },
+    {
+      "id": "R2",
+      "severity": "P2",
+      "ab": [
+        "AB11",
+        "AB12"
+      ],
+      "evidence": "runhost-facts.json"
+    },
+    {
+      "id": "R3",
+      "severity": "P2",
+      "ab": [
+        "AB12"
+      ],
+      "evidence": "delivery-metadata-budget-facts.json"
+    }
+  ],
+  "observations": [
+    {
+      "id": "O1",
+      "status": "NOT_PROVED",
+      "ab": [
+        "AB15"
+      ],
+      "evidence": "gates2/facts.json"
+    }
+  ],
+  "fixed_tests": {
+    "total": 139,
+    "pass": 136,
+    "fail": 0,
+    "skipped": 3
+  },
+  "original_tree_status": "",
+  "reviewer": "/root/v05_3459_runtime_review",
+  "browser_visual_reading": "NOT_RUN_BY_THIS_REVIEWER"
+}

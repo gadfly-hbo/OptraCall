@@ -1,0 +1,15 @@
+{
+  "candidate": "9404b2ecf96c1941f0ba3c019ce0765881911701",
+  "status": "PASS",
+  "commentBytes": 34196,
+  "commentParserAccepted": true,
+  "storedPreservation": "preserved",
+  "metadataReconstruction": {
+    "reads": 5,
+    "sha256": "580f7c1d2d39d820757d4e2dfabd304614aa3b12c692d1253ccd46bb58b1495d",
+    "expectedSha256": "580f7c1d2d39d820757d4e2dfabd304614aa3b12c692d1253ccd46bb58b1495d",
+    "fullCharacters": 34588,
+    "match": true
+  },
+  "bodyReadable": true
+}

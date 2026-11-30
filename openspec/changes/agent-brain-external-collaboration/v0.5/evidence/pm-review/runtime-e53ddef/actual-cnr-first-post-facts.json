@@ -1,0 +1,15 @@
+{
+  "candidate": "e53ddef8d5f8dcf554ccb0ef168d31cff97ccf62",
+  "records": [
+    {
+      "receiptPath": "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-e53ddef/source/.local/conclusion-recommendation-review/handoff/run-OpDqLD/receipt.json",
+      "receiptSHA256": "1ed877db44dc8b396c17b83627c227ce06cdadd04ceb77085936412e6d21c6c9",
+      "modelRequestCount": 4,
+      "previewStatus": 200,
+      "firstPOSTAfterPreviewStatus": 202,
+      "firstPOSTAfterPreviewRoute": "/api/projects/b2852881-f3e0-41dd-8fae-5bfe9161312f/tasks/f83407f9-4c5d-4118-a0ca-d948c028d61e/conclusion-reviews",
+      "newReviewState": "completed",
+      "entryScope": "Original createHost legacy-deployment fixture, actual officialSDK + syntheticloopbackProvider; originalfirstPOST202 assertion unchanged; no POSTretry"
+    }
+  ]
+}

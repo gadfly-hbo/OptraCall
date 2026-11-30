@@ -1,0 +1,68 @@
+{
+  "message": "The expression evaluated to a falsy value:\n\n  assert((await p.locator('#main').innerText()).includes('尚不能发布外派'))\n",
+  "stack": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert((await p.locator('#main').innerText()).includes('尚不能发布外派'))\n\n    at /workspace/OptraCall/.local/issue155-v04/check-demo.cjs:17:216",
+  "results": [
+    {
+      "case": "internal-draft-local-read-exact-auth-disclosure-snapshot",
+      "status": "PASS"
+    },
+    {
+      "case": "normal",
+      "status": "PASS"
+    },
+    {
+      "case": "unknown",
+      "status": "PASS"
+    },
+    {
+      "case": "supplement",
+      "status": "PASS"
+    },
+    {
+      "case": "busy",
+      "status": "PASS"
+    },
+    {
+      "case": "link-only",
+      "status": "PASS"
+    },
+    {
+      "case": "bad-hash",
+      "status": "PASS"
+    },
+    {
+      "case": "identity",
+      "status": "PASS"
+    },
+    {
+      "case": "expired",
+      "status": "PASS"
+    },
+    {
+      "case": "late",
+      "status": "PASS"
+    },
+    {
+      "case": "duplicate",
+      "status": "PASS"
+    },
+    {
+      "case": "conflict",
+      "status": "PASS"
+    },
+    {
+      "case": "human",
+      "status": "PASS"
+    },
+    {
+      "case": "mcp-offline",
+      "status": "PASS"
+    },
+    {
+      "case": "asset-read-error-retry-empty-distinct",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "external": []
+}

@@ -1,0 +1,20 @@
+{
+  "candidate": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "conclusion": "PASS_IN_SUPPLEMENTAL_REVIEW_SCOPE",
+  "originalFailuresUnchanged": true,
+  "normalGraphAllAssertionsPassed": true,
+  "normalGraphProviderErrors": [],
+  "originalGraphTests": {
+    "tests": 2,
+    "pass": 2,
+    "skip": 0,
+    "exit": 0
+  },
+  "oldBinary": "7f87aa8c1454a36e811c3a62929ac14050507ee6",
+  "oldReadOnlyAllAssertionsPassed": true,
+  "unknownPublicationPreserved": true,
+  "providerCallsDuringOldReads": 0,
+  "matrixRows": 21,
+  "realModelsAccountsBusinessDevices": false,
+  "scope": "AB03/04 graph and AB20 local graph complete engineering subpath; AB17 isolated old binary read/preservation; not cloud path or product/professional adoption"
+}

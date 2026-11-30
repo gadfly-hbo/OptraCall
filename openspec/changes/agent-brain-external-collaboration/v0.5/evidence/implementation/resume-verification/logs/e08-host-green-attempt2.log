@@ -1,0 +1,28 @@
+✖ E08 host (1): pull with autoResumeAllowed=false records the inbox fact with zero model runs; the manual single-shot verification reads the real body in chunks, reviews accepted through the original tool and never flips the grant (3551.708208ms)
+✔ E08 host (2): a paused task keeps the pulled delivery pending with zero model runs; resume-resume lifts the pause and the verification runs once (3467.600458ms)
+✔ E08 host (3): a busy task keeps the pulled delivery pending; nothing dispatches spontaneously once idle; the manual verification runs once (4577.244584ms)
+✔ E08 host (4): the original Agent supplements and rejects through the original tools; an expired grant never revives publishing; Case/goal/asset authorities stay untouched (2068.038708ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14779.600792
+
+✖ failing tests:
+
+test at tests/external-resume-v2.test.ts:373:1
+✖ E08 host (1): pull with autoResumeAllowed=false records the inbox fact with zero model runs; the manual single-shot verification reads the real body in chunks, reviews accepted through the original tool and never flips the grant (3551.708208ms)
+  AssertionError [ERR_ASSERTION]: the GitHub anchor reaches the model context as a ledger fact
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-resume-v2.test.ts:470:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

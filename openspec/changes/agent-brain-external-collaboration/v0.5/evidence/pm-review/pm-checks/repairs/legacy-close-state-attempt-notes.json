@@ -1,0 +1,7 @@
+{
+  "firstRedAndGreen": "Original logs kept. First case used a wrong transition callback signature; typecheck also found missing synthetic runtime startCommand and managementPorts. These fixture errors are not product findings and the first pair does not prove both cases.",
+  "correctedRed": "legacy-close-state-red-2.log; both cases now use correctly typed public contracts and the exact former per-record busy behavior, after a behavior-preserving helper extraction. Both fail causally while public close is held.",
+  "testFileSHA256": "af50453ea420cd0e302fd072cbf90f0ef301c01019ac0d9ac983f025041a8ede",
+  "oldBehaviorHelperSourceSHA256": "c27aae5810e52a6a4ec3901dab7e45ccf35f9b39d9bea4f2f29539c4bd85a40b",
+  "frozenSpecChanges": false
+}

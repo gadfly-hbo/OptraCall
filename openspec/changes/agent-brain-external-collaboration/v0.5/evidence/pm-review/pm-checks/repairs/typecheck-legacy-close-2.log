@@ -1,0 +1,9 @@
+
+> optracall@0.1.0-mvp.4 typecheck
+> tsc --noEmit
+
+tests/verification-legacy-close-state.test.ts(30,36): error TS2322: Type 'Promise<{ projectId: string; workspace: { cwd: string; }; sessionDirectory: string; codeRoot: string; resourceRoot: string; managementPorts: never[]; }>' is not assignable to type 'Omit<ProjectAgentOptions, "configuration"> | Promise<Omit<ProjectAgentOptions, "configuration">>'.
+  Type 'Promise<{ projectId: string; workspace: { cwd: string; }; sessionDirectory: string; codeRoot: string; resourceRoot: string; managementPorts: never[]; }>' is not assignable to type 'Promise<Omit<ProjectAgentOptions, "configuration">>'.
+    Type '{ projectId: string; workspace: { cwd: string; }; sessionDirectory: string; codeRoot: string; resourceRoot: string; managementPorts: never[]; }' is not assignable to type 'Omit<ProjectAgentOptions, "configuration">'.
+      Types of property 'workspace' are incompatible.
+        Property 'systemPrompt' is missing in type '{ cwd: string; }' but required in type 'AgentWorkspace'.

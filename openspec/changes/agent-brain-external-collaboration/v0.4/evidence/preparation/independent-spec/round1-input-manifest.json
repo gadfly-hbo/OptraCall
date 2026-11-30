@@ -1,0 +1,34 @@
+{
+  "reviewer": "issue155_v04_spec_review (non-author)",
+  "scope": "Read-only preparation review; no product implementation, GitHub writes, push, PR, real services, or model calls",
+  "timeUtc": "2026-11-29T09:45:49.238318+00:00",
+  "root": "/workspace/OptraCall-issue155-v04",
+  "head": "7dbfee3fd09915c9209aef3a720ac53ecee0f0ef",
+  "files": [
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.4/spec.md",
+      "bytes": 23582,
+      "sha256": "e187614d665a6e2f435dcf38a3b28a56807b1b0e1712b572423925d5385056e1"
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.4/tasks.md",
+      "bytes": 5721,
+      "sha256": "ddf5a3ba550f012d8d083efaaaa42615e108f8b6546065d47cdf6c9813a40b10"
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.4/demo-guide.md",
+      "bytes": 5907,
+      "sha256": "b91bde669bc8cb2c6d267c4a14d9b47b47f74e83cde5d6639140151202136641"
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.4/ui-demo.html",
+      "bytes": 93318,
+      "sha256": "a71ba2dcac037d55852576321a60c6a11308d393a268a8914432d7d285fc4751"
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.4/README.md",
+      "bytes": 931,
+      "sha256": "ba6ac7552b337584c20cfdd2a9739260a67981774cdeb156eb11aa49f39bbf53"
+    }
+  ]
+}

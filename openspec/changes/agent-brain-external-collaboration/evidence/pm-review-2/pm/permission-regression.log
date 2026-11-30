@@ -1,0 +1,19 @@
+✔ S01: work.deliver after the lease lapsed never records a current delivery; it isolates late evidence and persists the expiry fact (139.725957ms)
+✔ S01b: work.deliver refuses a current delivery whose grant window already lapsed (ledger boundary) (76.412905ms)
+✔ S02: preserved byte commit straddling lease expiry is rechecked before ledger entry: isolated late evidence, never preserved/late:false (146.954036ms)
+✔ S02b: commit fully inside the lease still records a current preserved delivery (positive control) (104.160326ms)
+✔ S03: an idempotency key collision across two unrelated tasks is refused without leaking the other delivery facts (work.deliver) (170.313735ms)
+✔ S03b: byte-preservation commit and the store ledger paths scope the idempotency key to the authorized identity domain (153.973216ms)
+✔ S04: a work revision with an accepted review cannot be claimed again; a supplemented revision still can (159.3662ms)
+✔ S05: cancelling a work with an unverified external action blocks blind re-dispatch and keeps the historical quota occupancy (159.024479ms)
+✔ S06: publishing a new external write after the grant lapsed is refused with zero transport calls; terminal receipts stay readable (42.34094ms)
+✔ R03: cancelWork with an owner context refuses foreign works at the facade boundary (36.499353ms)
+✔ R03b: the task-scoped cancel route refuses another owner work id with 403/404 and never 200 (3682.876429ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5340.321914

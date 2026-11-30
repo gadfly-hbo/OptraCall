@@ -1,0 +1,49 @@
+✖ B1 inset: renders only on the row truly bound to this Case via assignment.issue, with the frozen wording (45.052166ms)
+✖ B1 inset: issue scope keeps the inset on the matching issue row only (7.678125ms)
+✔ B1 inset: an empty ledger renders no inset while the table stays intact (6.361125ms)
+✔ B1 inset: cancelled-only ledgers never re-surface an inset (6.896334ms)
+✔ B1 inset: a failed summary read keeps the Case rows and never blocks the table (5.428ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176.182167
+
+✖ failing tests:
+
+test at tests/daily-case-projects-external-inset.test.ts:97:1
+✖ B1 inset: renders only on the row truly bound to this Case via assignment.issue, with the frozen wording (45.052166ms)
+  AssertionError [ERR_ASSERTION]: only the two rows bound to case-1 (issue-9 and issue-8) get an inset
+  
+  4 !== 2
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/daily-case-projects-external-inset.test.ts:109:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/daily-case-projects-external-inset.test.ts:119:1
+✖ B1 inset: issue scope keeps the inset on the matching issue row only (7.678125ms)
+  AssertionError [ERR_ASSERTION]: issue scope narrows both the rows and the inset to the active issue
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-agent-brain-external-collaboration/tests/daily-case-projects-external-inset.test.ts:127:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

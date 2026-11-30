@@ -1,0 +1,25 @@
+✔ DW-AGENT-02: Pi tool schemas expose case-directory on goal-draft and save-issue-edge/save-decision-request on Case Agent (0.149583ms)
+✔ DW-HTTP-03: real Host HTTP POST /api/workspace/create-case adopts candidate goal via StrategyGoalsStore and continues on exact G/S (1983.486333ms)
+✔ DW-PI-LOOP-01: real Host -> official Pi 1.4.0 -> synthetic Provider invokes case-directory on goal-draft and save-issue-edge/save-decision-request on {role:case} (5558.884084ms)
+✔ DW10/11: first explicit workspace create opts in through original storage initialization; GET never does (1775.267833ms)
+✔ DW16/18: first-create convenience never initializes over an unmarked existing database (2929.319625ms)
+✔ incomplete action sources leave the total unknown while retaining verified records (1.393334ms)
+✔ project actions keep their own scope and independent Case references survive shared projects (7.759083ms)
+✔ unknown project states and inaccessible Case records do not become confirmed work (1.647875ms)
+✔ home and Studio share an explicit, project-bound or unselected enterprise (0.149958ms)
+✔ a Case description or judgement cannot substitute for an unreadable or missing G/S binding (0.1505ms)
+✔ W01: resolveInitialWorkspaceView defaults plain launch to home while preserving deep links (0.978166ms)
+✔ W01: buildWorkspaceHomeModel distinguishes empty, forbidden, and unavailable states cleanly (2.524292ms)
+✔ W01/W02: buildWorkspaceHomeModel pins exact goal version, separates Case vs Project action status, and wires report source (7.062084ms)
+✔ W03: summarizeProjectTaskTypes counts all 6 types plus unassigned without inferring missing types (0.144625ms)
+✔ W09: filterWorkspaceSearchItems searches across modules, foundation overview, settings, projects, tasks, and cases read-only (0.255792ms)
+✔ R2 Finding 2: studio foundation aggregation scopes by selected enterprise, counts only formal-current as published, and surfaces 403/500 (0.388375ms)
+✔ R2 Finding 2 & 3: forbidden/unavailable Case states avoid empty-Case copy; multi-project completed/cancelled, report owner, and Decision Board actions stay accurate (2.123375ms)
+ℹ tests 3910
+ℹ suites 0
+ℹ pass 3799
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 111
+ℹ todo 0
+ℹ duration_ms 478814.615917

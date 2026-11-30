@@ -1,0 +1,19 @@
+{
+  "source": "3459f7650e98cc1336132b857416e6746d050055",
+  "testFileSHA256": "df2aae1efeca83d14fbf1cb699b045bbd48f8f545ec6e88ea757cd64f03ad82a",
+  "command": [
+    "node",
+    "--import",
+    "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/host-startup-fault.mjs",
+    "--test",
+    "--test-name-pattern=^MC01/04/05/06/07 SDK:",
+    "tests/project-data-context-host.test.ts"
+  ],
+  "injection": "test-only Host child startup deliberately delayed; no product Host/SDK code modified",
+  "observedAtUTC": "2026-11-30T10:36:51.332446+00:00",
+  "durationSeconds": 16.0286754200024,
+  "remainedAliveAfter16Seconds": true,
+  "exit": 1,
+  "probeConclusion": "RED_EXPECTED_LEAK",
+  "realAccountsModelsBusinessDevices": false
+}

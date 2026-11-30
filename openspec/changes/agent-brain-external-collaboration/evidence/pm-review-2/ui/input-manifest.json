@@ -1,0 +1,74 @@
+{
+  "candidate": "2f6907bd0becb7d72ad52187259f051c2e1875a3",
+  "sourceRoot": "/workspace/OptraCall-review-155-r2",
+  "frozen": [
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/spec.md",
+      "commit": "2f6013fd759ebac5b37999c82817e3461a245107",
+      "sha256": "56522ef4db656ed047864cd9cc897fec0544bb627dd5fcf8bf26af82a27d9375",
+      "bytes": 37308
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/tasks.md",
+      "commit": "2f6013fd759ebac5b37999c82817e3461a245107",
+      "sha256": "fe12198ab553abc388b74dc3dc94818d09b358b2e27bde527b0b9fed45fbd9bd",
+      "bytes": 3221
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/ui-demo.html",
+      "commit": "2f6013fd759ebac5b37999c82817e3461a245107",
+      "sha256": "9a5626d5efe69f2d5a4c22ee234919a4abd07e4c190a0fb996a9449cd062fcb4",
+      "bytes": 157525
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/ui-mapping.md",
+      "commit": "2f6013fd759ebac5b37999c82817e3461a245107",
+      "sha256": "e81ca5e6874bd7dbfc791cfb2c582652c43672d5ea5ec61a4c13256e5e665e2e",
+      "bytes": 2246
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/demo-guide.md",
+      "commit": "2f6013fd759ebac5b37999c82817e3461a245107",
+      "sha256": "be419719f80c0e62d122cca7cb13daf957c252da41cb6622cd3528c5bf4daedd",
+      "bytes": 2297
+    }
+  ],
+  "expectationsSHA256": "732bf339af9d8da685c7c986d8a61ba23220ab11b8d3754fc2900b951a6c2c09",
+  "expectationsBeforeSourceRead": true,
+  "build": {
+    "schema": 1,
+    "version": "0.1.0-mvp.4",
+    "commit": "2f6907bd0becb7d72ad52187259f051c2e1875a3",
+    "tree": "8e0236f85ffafe6643abea04752a917916390363",
+    "builtAt": "2026-11-29T08:35:03.389Z",
+    "dirty": false,
+    "files": [
+      {
+        "path": "assets/favicon-E4MYU2T6.svg",
+        "bytes": 278,
+        "sha256": "95a5a1b4a7f74b683e11655f73fece2a7920dfb0615859cad802513f9acf69c5"
+      },
+      {
+        "path": "assets/main-G4N66XZ6.css",
+        "bytes": 420711,
+        "sha256": "e2a0bcb774e89c1d05835e65fb20fd1dfa0adf8607c91cf421a53846988d130b"
+      },
+      {
+        "path": "assets/main-ZLVFSFLD.js",
+        "bytes": 3656569,
+        "sha256": "90d9c27e0cf96ef6b047159694ca10983909d0b090b73eb4ff09ef8db1c8a12f"
+      },
+      {
+        "path": "index.html",
+        "bytes": 582,
+        "sha256": "8e4efce021e6d4d11ae67343ada63df8219facf5a90100f5069ef31968446278"
+      }
+    ]
+  },
+  "actualHostPort": 4187,
+  "baselinePort": 4188,
+  "provider": "synthetic loopback:1 unreachable; no request authored by UI reviewer",
+  "businessData": "native isolated synthetic stores only",
+  "browserExternalRouting": "all non-4187 blocked (baseline all non-4188 blocked)",
+  "recordedAt": "2026-11-29T08:40:28.328744+00:00"
+}

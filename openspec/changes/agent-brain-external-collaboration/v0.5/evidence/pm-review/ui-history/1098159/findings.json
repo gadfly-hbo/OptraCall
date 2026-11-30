@@ -1,0 +1,66 @@
+[
+  {
+    "id": "UI109-01",
+    "priority": "P2",
+    "title": "报告页仍偏离共同标题/来源/四页签和310px保留栏",
+    "expected": "spec §9 / AB18、冻结#task/report",
+    "actual": "真实报告存在后转TaskReportDesk独立标题/返回条；无共同来源条，396px读者栏替换保留栏。",
+    "evidence": [
+      "screenshots/repro-case-after-report.png",
+      "screenshots/product-canonical-report-390-dark.png",
+      "screenshots/demo-report-1440-light.png"
+    ],
+    "code": "src/host/ui/{App,TaskReportDesk}.tsx"
+  },
+  {
+    "id": "UI109-02",
+    "priority": "P2",
+    "title": "Case返回焦点落标题而不是原任务行",
+    "expected": "Case事项/范围/页签/原触发焦点保持",
+    "actual": "Case全部范围原分析任务行打开，经报告或assets统一返回；项目与任务及all范围保留，activeElement为Case标题。",
+    "evidence": [
+      "normal-suite-results.json",
+      "report-repro.log",
+      "screenshots/repro-case-report-return.png"
+    ],
+    "code": "src/host/ui/{App,CaseBoard,TaskReportDesk}.tsx"
+  },
+  {
+    "id": "UI109-03",
+    "priority": "P2",
+    "title": "资产类型过滤先分页导致范围假空",
+    "expected": "目录类型选择应显示当前范围真实匹配结果",
+    "actual": "原API发布/企业绑定12个合成方法；语义过滤第一页10个方法后显示范围无匹配，下一页出现原企业资料。",
+    "evidence": [
+      "asset-pagination-results.json",
+      "screenshots/product-filter-semantic-false-empty-firstpage-1440-light.png",
+      "screenshots/product-filter-semantic-laterpage-present-1440-light.png"
+    ],
+    "code": "src/host/ui/ExternalAssetAccessPanel.tsx:38/72"
+  },
+  {
+    "id": "UI109-04",
+    "priority": "P2",
+    "title": "关闭自动核验后工作页仍承诺自动续接",
+    "expected": "autoResumeAllowed=false待手动且清楚显示",
+    "actual": "真实grant=false且Provider在拉取/浏览期间5→5，后台未自动核验；工作页仍无条件说到达后自动核验并给暂停入口。问题限定为UI许可文案。",
+    "evidence": [
+      "cloud-state-results.json",
+      "cloud-delivery-view-zero-model.json",
+      "dom/cloud-work-inspect-1440-light.txt"
+    ],
+    "code": "src/host/ui/ExternalWorkPanel.tsx:357"
+  },
+  {
+    "id": "UI109-05",
+    "priority": "P2",
+    "title": "已核终态工作卡没有内部继续或新片段授权入口",
+    "expected": "spec §7 新片段重核范围/额度，内部工作继续",
+    "actual": "真实Agent读正文与result.txt并accepted，receiver处理后手动pull verified accepted；卡仅查看进展，没有两项选择。",
+    "evidence": [
+      "agent-read-review-facts.json",
+      "screenshots/cloud-v4-terminal-task-no-new-choice-1440-light.png"
+    ],
+    "code": "src/host/ui/TaskWorkModeCard.tsx"
+  }
+]

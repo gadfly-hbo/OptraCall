@@ -1,0 +1,192 @@
+{
+  "confirmedHashes": {
+    "spec.md": {
+      "expected": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c",
+      "actual": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c",
+      "match": true
+    },
+    "tasks.md": {
+      "expected": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703",
+      "actual": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703",
+      "match": true
+    },
+    "ui-demo.html": {
+      "expected": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+      "actual": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+      "match": true
+    }
+  },
+  "history": {
+    "issueNumber": 155,
+    "url": "https://github.com/gadfly-hbo/OptraCall/issues/155",
+    "stateAtCapture": "open",
+    "capturedAtUtc": "2026-11-29T13:27:52Z",
+    "updatedAt": "2026-11-29T08:51:08Z",
+    "bodyExactMatch": true,
+    "bodyBytes": 12347,
+    "commentIndexCount": 27,
+    "qoderStoppedReceiptIndex": [
+      {
+        "id": 7253079400,
+        "url": "https://github.com/gadfly-hbo/OptraCall/issues/155#issuecomment-7253079400",
+        "heading": "## 领取方返工回执 · 交回 PM 二审终审（Qoder 领取 Agent，停止写入任务分支）"
+      }
+    ],
+    "oldFailIndex": [
+      {
+        "id": 7253373509,
+        "url": "https://github.com/gadfly-hbo/OptraCall/issues/155#issuecomment-7253373509",
+        "heading": "## PM 二审终审结果 · 任务市场一期：不通过，按用户要求暂停"
+      }
+    ],
+    "commentsAreIndexNotFullBackup": true
+  },
+  "gitReadOnly": {
+    "head": "7dbfee3fd09915c9209aef3a720ac53ecee0f0ef",
+    "mainIsAncestorExit": 0,
+    "candidateToHeadPathsCount": 148,
+    "candidateToHeadOutsideChangePrefix": [],
+    "candidateToHeadProductTreesChanged": false,
+    "workingTreeTrackedDiffCount": 1413,
+    "workingTreeTrackedOutsideChangePrefix": [],
+    "gitReadErrors": []
+  },
+  "links": [
+    {
+      "source": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/publication.md",
+      "url": "spec.md",
+      "kind": "relative",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/publication.md",
+      "url": "tasks.md",
+      "kind": "relative",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/publication.md",
+      "url": "ui-demo.html",
+      "kind": "relative",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/publication.md",
+      "url": "confirmation-manifest.json",
+      "kind": "relative",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/publication.md",
+      "url": "https://github.com/gadfly-hbo/OptraCall/issues/155#issuecomment-7253079400",
+      "kind": "same Issue reference; not accessed online",
+      "existsLocally": null
+    },
+    {
+      "source": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/publication.md",
+      "url": "history/issue-body-before-v05.md",
+      "kind": "relative",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall-issue155-v04/openspec/changes/agent-brain-external-collaboration/v0.5/publication.md",
+      "url": "evidence/preparation/README.md",
+      "kind": "relative",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/__FROZEN_SHA__/openspec/changes/agent-brain-external-collaboration/v0.5/spec.md",
+      "kind": "local expected fixed-commit target",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/__FROZEN_SHA__/openspec/changes/agent-brain-external-collaboration/v0.5/tasks.md",
+      "kind": "local expected fixed-commit target",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/__FROZEN_SHA__/openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html",
+      "kind": "local expected fixed-commit target",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+      "url": "https://raw.githubusercontent.com/gadfly-hbo/OptraCall/__FROZEN_SHA__/openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html",
+      "kind": "local expected raw download target",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/__FROZEN_SHA__/openspec/changes/agent-brain-external-collaboration/v0.5/demo-guide.md",
+      "kind": "local expected fixed-commit target",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/__FROZEN_SHA__/openspec/changes/agent-brain-external-collaboration/v0.5/publication.md",
+      "kind": "local expected fixed-commit target",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/__FROZEN_SHA__/openspec/changes/agent-brain-external-collaboration/v0.5/tasks.md",
+      "kind": "local expected fixed-commit target",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/__FROZEN_SHA__/openspec/changes/agent-brain-external-collaboration/v0.5/spec.md#11-验收清单全部为后续工程要求",
+      "kind": "local expected fixed-commit target",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/__FROZEN_SHA__/openspec/changes/agent-brain-external-collaboration/v0.5/cloud-receiver-research.md",
+      "kind": "local expected fixed-commit target",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+      "url": "https://github.com/gadfly-hbo/OptraCall/issues/155#issuecomment-7253079400",
+      "kind": "same Issue reference; not accessed online",
+      "existsLocally": null
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/__FROZEN_SHA__/openspec/changes/agent-brain-external-collaboration/v0.5/history/issue-body-before-v05.md",
+      "kind": "local expected fixed-commit target",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/699d8502f59a09741d28b33c2f6222005c0f488d/openspec/changes/agent-brain-external-collaboration/pm-review-1.md",
+      "kind": "fixed historical Git object",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/7dbfee3fd09915c9209aef3a720ac53ecee0f0ef/openspec/changes/agent-brain-external-collaboration/pm-review-2.md",
+      "kind": "fixed historical Git object",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+      "url": "https://github.com/gadfly-hbo/OptraCall/tree/__FROZEN_SHA__/openspec/changes/agent-brain-external-collaboration/v0.4",
+      "kind": "local expected fixed-commit target",
+      "existsLocally": true
+    },
+    {
+      "source": "/workspace/OptraCall/.local/issue155-v05/publication/issue-body-template.md",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/__FROZEN_SHA__/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/preparation/README.md",
+      "kind": "local expected fixed-commit target",
+      "existsLocally": true
+    }
+  ],
+  "missingTargets": [],
+  "placeholderOccurrences": 14,
+  "accountVerification": "Publication declares PM-checked owner gadfly-hbo; this reviewer deliberately did not access account/network. Actual authenticated publish/readback remains PM execution evidence.",
+  "fullFrozenCommit": "Not created/provided yet; placeholder template only; substitution/readback pending execution."
+}

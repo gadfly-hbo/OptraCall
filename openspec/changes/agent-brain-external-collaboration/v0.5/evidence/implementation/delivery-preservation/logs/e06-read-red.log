@@ -1,0 +1,58 @@
+✖ E06 §6: delivery-read without logicalPath returns metadata plus the real body first chunk (33.558167ms)
+✖ E06 §6: delivery-read reassembles a long body exactly through bodyOffset chunks (27.842125ms)
+✖ E06 §6: delivery-read returns a preserved text file chunk by logicalPath (+fileOffset) (25.48275ms)
+✖ E06 §6: a binary preserved file returns { binary:true, bytes, sha256 } and never its content (27.082167ms)
+✖ E06 §6/§7: neither the delivery-read response nor the resume text leaks a Host-private path (25.371583ms)
+✔ E06 §9: another Task original Agent reading the same deliveryId gets external_delivery_not_found (25.523917ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 1
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 278.677583
+
+✖ failing tests:
+
+test at tests/external-delivery-read-v2.test.ts:91:1
+✖ E06 §6: delivery-read without logicalPath returns metadata plus the real body first chunk (33.558167ms)
+  TypeError: Cannot read properties of undefined (reading 'commentId')
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-delivery-read-v2.test.ts:99:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests/external-delivery-read-v2.test.ts:110:1
+✖ E06 §6: delivery-read reassembles a long body exactly through bodyOffset chunks (27.842125ms)
+  TypeError: Cannot read properties of undefined (reading 'text')
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-delivery-read-v2.test.ts:115:27)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-delivery-read-v2.test.ts:126:1
+✖ E06 §6: delivery-read returns a preserved text file chunk by logicalPath (+fileOffset) (25.48275ms)
+  TypeError: Cannot read properties of undefined (reading 'logicalPath')
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-delivery-read-v2.test.ts:131:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-delivery-read-v2.test.ts:140:1
+✖ E06 §6: a binary preserved file returns { binary:true, bytes, sha256 } and never its content (27.082167ms)
+  TypeError: Cannot read properties of undefined (reading 'binary')
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-delivery-read-v2.test.ts:145:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-delivery-read-v2.test.ts:151:1
+✖ E06 §6/§7: neither the delivery-read response nor the resume text leaks a Host-private path (25.371583ms)
+  AssertionError [ERR_ASSERTION]: the resume text names the chunked read entry
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-delivery-read-v2.test.ts:163:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

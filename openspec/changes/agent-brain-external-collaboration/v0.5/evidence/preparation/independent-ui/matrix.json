@@ -1,0 +1,874 @@
+[
+  {
+    "基准版本/条目": "v0.5 spec §1/§12",
+    "预期": "新决定：云端自动接单，本地手动拉；三件待确认；v0.4保留",
+    "实际Demo入口/代码": "顶部合成/待确认标记；新STORE；只读准备",
+    "证据": "expectations-before-browser.md; input-initial-identity.json; input-final-identity.json",
+    "差异/限制": "v0.4三件摘要与前轮固定版一致；无Git/Issue/推送/产品源码/真实服务操作",
+    "结论": "准备边界通过"
+  },
+  {
+    "基准版本/条目": "spec §2 Host",
+    "预期": "云端接单器仅环境治理；专业判断归原Agent",
+    "实际Demo入口/代码": "work/云端登记与本地核验分区",
+    "证据": "r01-local-accepted-cloud-delivered.png; raw/r01-results.json",
+    "差异/限制": "实际Actions/Host/Pi职责与代码合规未验证",
+    "结论": "设计层通过"
+  },
+  {
+    "基准版本/条目": "spec §2 Agent/Pi/减少操作",
+    "预期": "查读可选、原Pi复用、正常默认/一次授权/按需拉取",
+    "实际Demo入口/代码": "Task internal/资产页/授权/一键pull",
+    "证据": "raw/r02-results.json six-internal-zero-work/no-gh-local-assets; r02-task-analysis-1440-light.png",
+    "差异/限制": "没有实际SDK/Runtime检查；首次仓库维护明确，普通用户不填技术身份",
+    "结论": "设计层通过"
+  },
+  {
+    "基准版本/条目": "spec §3.1",
+    "预期": "六类Task内部可继续，外部无配置也不强迫外派",
+    "实际Demo入口/代码": "project→六Task→internal→四入口",
+    "证据": "raw/r02-results.json independent-task-*/draft-*/report-unknown-*/six-internal-zero-work",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §3.2",
+    "预期": "云端登记/本地拉取/原Agent判断分别推进",
+    "实际Demo入口/代码": "publish→simulate→simulate-start→pull→review/control",
+    "证据": "raw/r01-results.json cloud-claim-not-local-snapshot/cloud-register-not-local-preservation/pull-before-independent-review",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §4.1 语义/图/Skill",
+    "预期": "精确版本原文/身份/同包参考/图来源",
+    "实际Demo入口/代码": "assets→read-*→Skill reference/graph",
+    "证据": "r02-skill-identity.png; r02-skill-reference.png; r02-graph.png; raw/r02-results.json",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §4.2 故障",
+    "预期": "空、目录失败、离线、精确版缺失/撤回分开并可恢复",
+    "实际Demo入口/代码": "asset query/四种资产场景",
+    "证据": "raw/r02-results.json empty-is-success/asset-retry/mcp-retry/asset-missing-no-read/asset-revoked-no-read",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §4.2 权限/兼容",
+    "预期": "owner/run/profile/前后复核/原内部其他目标不删",
+    "实际Demo入口/代码": "Demo说明及本地失败保护",
+    "证据": "spec.md §4.2",
+    "差异/限制": "真正权限负例/分页/返回前撤权/Case个人参考等原工具兼容未跑",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec §5 范围字段",
+    "预期": "可改目标/片段/禁做/验收，可信账户/仓库/期限，读写分开",
+    "实际Demo入口/代码": "authorize/summary/snapshot/Issue",
+    "证据": "raw/r04-results.json snapshot-readonly/cloud-and-local-claim-b-only/zero-excerpts-no-unstated-basis; r04-b-only-zero-snapshot.png",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §5 企业",
+    "预期": "缺归属时名称关联，不填ID；取消零发单",
+    "实际Demo入口/代码": "enterprise-unlinked→associate-enterprise",
+    "证据": "raw/r02-results.json enterprise-returns-auth/enterprise-cancel-zero; r02-enterprise-name-selector.png",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §5 自动核验授权",
+    "预期": "仅拉取新交付后可独立运行，false待单次，未允许自动轮询",
+    "实际Demo入口/代码": "auth-auto=false→pull→pending→manual review；busy/pause",
+    "证据": "raw/r01-results.json auto-false-waits-*/manual-does-not-enable-auto-*; raw/r04-results.json manual-paused-stays-pending/resume-no-new-pull-or-publish",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §5 首次云端接入",
+    "预期": "GitHub连接不等于接单就绪；未就绪阻新单，内部可继续",
+    "实际Demo入口/代码": "helper-offline→settings→synthetic enable",
+    "证据": "raw/r03-results.json helper-offline-preserves-internal-and-blocks-new/synthetic-helper-enable-auth-only; r03-helper-offline.png",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §6.1 离线/唯一权威",
+    "预期": "本地关闭云端仍领取/开工/交付；恢复只旧快照",
+    "实际Demo入口/代码": "offline-cloud→toggle-local→manual pull",
+    "证据": "raw/r01-results.json offline-cloud-claim/offline-cloud-delivery-not-local/restore-no-auto-pull; r01-offline-cloud-claimed.png",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §6.1 信任/CAS/存储/ACK",
+    "预期": "受审workflow/写者/提交历史/持久条件；不能仅相信机器人",
+    "实际Demo入口/代码": "仅文档合同与合成标签",
+    "证据": "cloud-receiver-research.md; tasks E12",
+    "差异/限制": "真实云端切片、权限、可信证明、并发/丢ACK/事件补扫均NOT_RUN",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec §6.2 claim/start/progress",
+    "预期": "领取只待开工，开工独立回执；本地直到pull才知",
+    "实际Demo入口/代码": "simulate→pull claimed；simulate-start→pull running",
+    "证据": "raw/r01-results.json claimed-is-not-running/start-is-independent; r01-pulled-claimed.png; r01-pulled-running.png",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §6.2 协议v2/排队/重领",
+    "预期": "Issue v2；队列无有效claim；已交付不能重领",
+    "实际Demo入口/代码": "Issue machine segment；workflow-delay→resume-cloud",
+    "证据": "raw/r01-results.json issue-machine-protocol-v2/queued-not-effective-claim/queue-recovery-explicit-pull; r01-issue-v2.png; raw/r05-results.json delivered-cannot-reclaim",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §6.2 renew/release/question/编辑/伪造",
+    "预期": "按稳定身份/新评论/版本核；云端不答业务",
+    "实际Demo入口/代码": "文档合同，无逐动作真实协议",
+    "证据": "spec.md §6.2; cloud-receiver-research.md",
+    "差异/限制": "真实账户/lease/攻击负例、评论编辑者身份与恢复不可由Demo证明",
+    "结论": "待工程/未逐一UI模拟"
+  },
+  {
+    "基准版本/条目": "spec §6.2 deliver",
+    "预期": "云端登记不等于本地字节保全",
+    "实际Demo入口/代码": "cloud delivered但local仍旧running；pull后保存",
+    "证据": "raw/r01-results.json cloud-register-not-local-preservation; r01-cloud-delivered-local-old-running.png",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §6.2/§6.4 控制确认",
+    "预期": "本地请求不等于云端确认，后续手动pull导入匹配request",
+    "实际Demo入口/代码": "cancel/accepted/supplement→controlPending→pull",
+    "证据": "raw/r01-results.json cancel-request-not-cloud-confirm/old-inflight-snapshot-not-control-ack/cancel-next-pull-confirms/manual-pull-confirms-feedback; raw/r05-results.json local-rejected-not-cloud-ack/cloud-reject-not-implicit-local-import/reject-ack-only-after-explicit-pull",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §6.3 无隐式读取",
+    "预期": "启动/打开/焦点/在线/计时/恢复不自动同步",
+    "实际Demo入口/代码": "reload/navigation/focus/online/toggle-local",
+    "证据": "raw/r01-results.json reload-open-focus-online-no-auto-pull/restore-no-auto-pull/network-recovery-no-auto-pull",
+    "差异/限制": "观察及Demo源码范围；不等于实际产品后台零网络验证",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §6.3 一次有界/取消/重叠",
+    "预期": "按钮同步中禁重入；取消旧响应不能覆盖新轮",
+    "实际Demo入口/代码": "pull→disabled/cancel→new pull",
+    "证据": "raw/r01-results.json single-sync-disabled/sync-cancel-preserves-old/close-during-sync-prevents-import; raw/r04-results.json new-round-keeps-current-claim/cancelled-response-cannot-revert-new",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §6.3 失败保旧/恢复",
+    "预期": "已知成功时间/版本/事件失败不丢；恢复再点击",
+    "实际Demo入口/代码": "toggle-sync-failure/recover-sync",
+    "证据": "raw/r03-results.json failure-keeps-known-time-version-events/recover-waits-for-click/explicit-retry-imports-new-claim; r03-failed-pull-keeps-known-snapshot.png",
+    "差异/限制": "初稿只能失败于尚未拉取状态；现新增故障开关，不清已有work",
+    "结论": "UI准备通过（补覆盖入口）"
+  },
+  {
+    "基准版本/条目": "spec §6.3 去重/快照",
+    "预期": "单次开始固定快照；重复不核验/发单/重保存",
+    "实际Demo入口/代码": "running期间cloud变delivered；ACK/重复pull",
+    "证据": "raw/r01-results.json repeat-pull-no-review-or-publish; raw/r03-results.json control-ack-keeps-preserved-time/repeat-pull-keeps-preserved-time",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §6.3 UNKNOWN/资格变化",
+    "预期": "只读核定不重发；变号停止不改旧记录",
+    "实际Demo入口/代码": "unknown/identity scenes",
+    "证据": "raw/r01-results.json unknown-pull-no-republish/scene-identity; r01-scene-identity.png",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §6.3 字节保全",
+    "预期": "链接/hash失败不保全/不判断/不执行",
+    "实际Demo入口/代码": "link-only/bad-hash→pull→delivery",
+    "证据": "raw/r01-results.json link-only-no-preservation/bad-hash-no-model-buttons; raw/r03-results.json failed-preservation-has-no-saved-time; r03-failed-preservation-time-empty.png",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §6.3 时间分开/晚拉取",
+    "预期": "acceptedAt与本地preservedAt分别展示；晚取不改按时事实",
+    "实际Demo入口/代码": "on-time-delivery→pull pending→manual",
+    "证据": "raw/r03-results.json cloud-distinct-accepted-submitted-no-local-preserved/local-preserved-time-after-cloud-acceptance; raw/r04-results.json rendered-localized-time-values; r04-pending-reason-on-time-delivery.png",
+    "差异/限制": "合成时间；真实Actions排队跨期、可信acceptedAt与小时级离线未运行",
+    "结论": "UI准备通过（UI05-TIME已修）"
+  },
+  {
+    "基准版本/条目": "spec §6.4 分层状态",
+    "预期": "published/unpulled、cloud snapshot、local saved/review、pending控制分开",
+    "实际Demo入口/代码": "workPage / collab上次取得 / project已保存",
+    "证据": "r02-unpulled-work-1440-light.png; r01-local-accepted-cloud-delivered.png; r03-task-unpulled-cloud-claim.png",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §7 独立核验/续接",
+    "预期": "pull本身不创建模型；新交付后独立原Agent、busy/paused guard",
+    "实际Demo入口/代码": "pull→review延后；auto false/manual、busy/idle、pause/resume",
+    "证据": "raw/r01-results.json pull-before-independent-review/manual-respects-busy; raw/r04-results.json manual-paused-stays-pending/resume-no-new-pull-or-publish",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §7 判断/补充",
+    "预期": "同Issue补充新revision、旧不足保留；控制未确认不本地加版本",
+    "实际Demo入口/代码": "supplement→receive-v2 guard→cloud r2→manual pull",
+    "证据": "raw/r03-results.json no-local-revision-increment-before-ack/cloud-supplement-one-increment/supplement-r2-same-work-preserves-history",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §7/§8 准确待处理原因",
+    "预期": "未授权/忙/暂停/已到期按时交付原因真实",
+    "实际Demo入口/代码": "pendingReason用于工作说明/交付",
+    "证据": "r04-pending-reason-normal.png; r04-pending-reason-busy.png; r04-pending-reason-paused.png; r04-pending-reason-on-time-delivery.png",
+    "差异/限制": "busy原断言“原任务忙”未容纳“原任务正忙”；原图/DOM显示正确，单列验证器误报",
+    "结论": "UI准备通过（UI05-REASON已修）"
+  },
+  {
+    "基准版本/条目": "spec §8 终态/迟到/冲突",
+    "预期": "已发生保留、不盲重派；取消外部停止待核；真正迟到隔离",
+    "实际Demo入口/代码": "expired/late/conflict；cancel explicit confirmation",
+    "证据": "raw/r01-results.json scene-expired/scene-late/scene-conflict; r01-cancel-confirmed-later-pull.png",
+    "差异/限制": "真实资格收回/跨期原子性/对方进程停止未证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §8 兼容/回退/旧远端",
+    "预期": "旧资料/UNKNOWN/native不重放、不自动迁协议",
+    "实际Demo入口/代码": "文档合同，原Task草稿/报告合成保留",
+    "证据": "raw/r02-results.json; spec.md §8",
+    "差异/限制": "旧远端工作模式/真实回退/配置变化/归档未逐一模拟",
+    "结论": "兼容UI通过；工程待执行"
+  },
+  {
+    "基准版本/条目": "spec §9 导航与主骨架",
+    "预期": "180侧栏/310Task右栏，同边界四入口/Case四tabs/六Task/准确返回",
+    "实际Demo入口/代码": "Task/Case/project",
+    "证据": "raw/r02-results.json case-four-tabs/case-exact-return/independent-task-*; dom/r02-task-analysis-1440-light.json",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §9 三宽亮暗/滚动",
+    "预期": "1440×1000/1024×900/390×844，窄屏单列局部表滚，无整页横溢",
+    "实际Demo入口/代码": "Task/Case/assets/setup/work/delivery",
+    "证据": "raw/r02-results.json no-overflow-*/local-table-scroll-*/unpulled-work-no-overflow-*; raw/r03-results.json times-no-page-overflow-*",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §9 授权键盘",
+    "预期": "540px/窄屏全宽；初始/Tab/ShiftTab/Escape返回",
+    "实际Demo入口/代码": "native dialog drawer",
+    "证据": "raw/r02-results.json initial-focus-*/drawer-width-*/tab-contained-*/shift-tab-wrap-*/escape-return-*",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §9 设置/演示",
+    "预期": "连接与云接单就绪分开；本地MCP自动管理；WB/远端MCP后续",
+    "实际Demo入口/代码": "setup及显著合成栏",
+    "证据": "r02-setup-1440-light.png; r03-helper-offline.png; r02-setup-390-light.png",
+    "差异/限制": "仅合成原型；真实产品/服务仍待工程验收",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "spec §10/§11/§12",
+    "预期": "新旧问题分列；所有工程门禁后续；不把静态通过当真实Actions",
+    "实际Demo入口/代码": "三件及research、准备记录",
+    "证据": "input-final-identity.json; package-metadata-identity.json",
+    "差异/限制": "PM preparation-result仅汇总/NOT_RUN声明，不改合同；本复核未独立查外部官方链接",
+    "结论": "准备边界符合"
+  },
+  {
+    "基准版本/条目": "spec AB01",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB02",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB03",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB04",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB05",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB06",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB07",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB08",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB09",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB10",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB11",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB12",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB13",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB14",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB15",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB16",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB17",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB18",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB19",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB20",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "spec AB21",
+    "预期": "按spec工程验收的完整可观察条件",
+    "实际Demo入口/代码": "本轮静态原型对应UI行；无产品实施/真实服务",
+    "证据": "raw/input-final-spec.md; 上述UI矩阵行",
+    "差异/限制": "全部AB的实际工程结果NOT_RUN；UI准备不转写为AB PASS",
+    "结论": "工程待执行"
+  },
+  {
+    "基准版本/条目": "tasks P01",
+    "预期": "按本版准备清单",
+    "实际Demo入口/代码": "只读Demo准备复核",
+    "证据": "package-metadata-identity.json; raw/tasks-metadata.diff",
+    "差异/限制": "作者收尾仅勾选P03/P04，未改要求、产品、构建、配置或UI；P05/P06仍未完成",
+    "结论": "只核规范/输入，Git/Issue非本UI复核范围"
+  },
+  {
+    "基准版本/条目": "tasks P02",
+    "预期": "按本版准备清单",
+    "实际Demo入口/代码": "只读Demo准备复核",
+    "证据": "package-metadata-identity.json; raw/tasks-metadata.diff",
+    "差异/限制": "作者收尾仅勾选P03/P04，未改要求、产品、构建、配置或UI；P05/P06仍未完成",
+    "结论": "文档方向符合"
+  },
+  {
+    "基准版本/条目": "tasks P03",
+    "预期": "按本版准备清单",
+    "实际Demo入口/代码": "只读Demo准备复核",
+    "证据": "package-metadata-identity.json; raw/tasks-metadata.diff",
+    "差异/限制": "作者收尾仅勾选P03/P04，未改要求、产品、构建、配置或UI；P05/P06仍未完成",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "tasks P04",
+    "预期": "按本版准备清单",
+    "实际Demo入口/代码": "只读Demo准备复核",
+    "证据": "package-metadata-identity.json; raw/tasks-metadata.diff",
+    "差异/限制": "作者收尾仅勾选P03/P04，未改要求、产品、构建、配置或UI；P05/P06仍未完成",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "tasks P05",
+    "预期": "按本版准备清单",
+    "实际Demo入口/代码": "只读Demo准备复核",
+    "证据": "package-metadata-identity.json; raw/tasks-metadata.diff",
+    "差异/限制": "作者收尾仅勾选P03/P04，未改要求、产品、构建、配置或UI；P05/P06仍未完成",
+    "结论": "待用户确认"
+  },
+  {
+    "基准版本/条目": "tasks P06",
+    "预期": "按本版准备清单",
+    "实际Demo入口/代码": "只读Demo准备复核",
+    "证据": "package-metadata-identity.json; raw/tasks-metadata.diff",
+    "差异/限制": "作者收尾仅勾选P03/P04，未改要求、产品、构建、配置或UI；P05/P06仍未完成",
+    "结论": "确认后待执行；当前禁止"
+  },
+  {
+    "基准版本/条目": "tasks E01",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks E02",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks E03",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks E04",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks E05",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks E06",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks E07",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks E08",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks E09",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks E10",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks E11",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks E12",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks D01",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks D02",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks D03",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks D04",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks L01",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks L02",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks L03",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "tasks L04",
+    "预期": "按确认后工程/交付/后续范围执行",
+    "实际Demo入口/代码": "本轮未实施/未安装/未发布",
+    "证据": "raw/package-tasks.md",
+    "差异/限制": "含E12真实云端接单/CAS/证明/安装探针；无实际Actions、账号、模型或设备",
+    "结论": "待执行/后续范围"
+  },
+  {
+    "基准版本/条目": "Demo 场景 waiting",
+    "预期": "发布尚未拉/手动取得等待",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 normal",
+    "预期": "云登记不本地变；pull后独立核验",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 claimed",
+    "预期": "领取仅待开工",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 offline-cloud",
+    "预期": "本地关闭云端继续，恢复不拉",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 sync-failure",
+    "预期": "失败保旧/恢复须再点",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 helper-offline",
+    "预期": "新外派阻断/内部可用",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 workflow-delay",
+    "预期": "claim-pending无有效领取；恢复再拉",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 no-github",
+    "预期": "内部可用/外派未就绪",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 mcp-offline",
+    "预期": "原内部可继续；资产恢复",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 asset-error",
+    "预期": "错误非空结果，重试恢复",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 unknown",
+    "预期": "手动只读核定，发布一次",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 duplicate",
+    "预期": "同一有效领取，第二份拒绝",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 supplement",
+    "预期": "同work/Issue r2，原不足保留",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 busy",
+    "预期": "已保存pending，空闲按许可核验",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 link-only",
+    "预期": "未保全无核验/读正文",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 bad-hash",
+    "预期": "未保全无核验/读正文",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 identity",
+    "预期": "读取错误/保旧，不切身份",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 expired",
+    "预期": "云端拒绝真实过期提交",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 on-time-delivery",
+    "预期": "按时接受晚拉取不改迟到；当前权限手动核验",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 late",
+    "预期": "云取消后迟到另存",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 conflict",
+    "预期": "同键变内容拒绝/原有效记录保持",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 human",
+    "预期": "超范围阻断/未披露额外资料",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 enterprise-unlinked",
+    "预期": "按已有企业名称关联/取消",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 asset-missing",
+    "预期": "不返正文不改latest",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  },
+  {
+    "基准版本/条目": "Demo 场景 asset-revoked",
+    "预期": "不返正文/参考/不生成成功",
+    "实际Demo入口/代码": "顶部场景+指南正常入口",
+    "证据": "raw/r01-results.json; raw/r02-results.json; raw/r03-results.json; raw/r04-results.json",
+    "差异/限制": "仅所测合成状态；无真实协议/权限/模型/后台证明",
+    "结论": "UI准备通过"
+  }
+]

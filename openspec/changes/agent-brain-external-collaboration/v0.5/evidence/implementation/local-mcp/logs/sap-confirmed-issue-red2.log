@@ -1,0 +1,30 @@
+✖ a confirmed SAP method issue is excluded with its governance rather than merely disabled (68.360375ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 455.44975
+
+✖ failing tests:
+
+test at tests/semantic-context-service.test.ts:74:1
+✖ a confirmed SAP method issue is excluded with its governance rather than merely disabled (68.360375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'disabled'
+  - 'excluded'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/semantic-context-service.test.ts:81:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'disabled',
+    expected: 'excluded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

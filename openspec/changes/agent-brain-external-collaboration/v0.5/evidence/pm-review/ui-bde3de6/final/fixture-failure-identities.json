@@ -1,0 +1,44 @@
+[
+  {
+    "file": "graph-host.log",
+    "bytes": 1025,
+    "sha256": "62c51b228434619fa2ec75a0578ac4b1aa416c6587ef8aac048c885060565c7e",
+    "originalRetainedPrivate": true
+  },
+  {
+    "file": "modal-suite.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "originalRetainedPrivate": true
+  },
+  {
+    "file": "file-modal.log",
+    "bytes": 526,
+    "sha256": "c7a15dccf5c2ce8d0f298d0d352f3bfac3044d3ddb95f636b0aa63122d141ea4",
+    "originalRetainedPrivate": true
+  },
+  {
+    "file": "file-modal-finish.log",
+    "bytes": 383,
+    "sha256": "a4815c614e3db757a85e24b5376e2c08af90e0352e630448934566077c55d1db",
+    "originalRetainedPrivate": true
+  },
+  {
+    "file": "normal-suite.log",
+    "bytes": 424,
+    "sha256": "8ea91b1e141fedb3041a05fd2d4571892c8403c0af9d6b159a64f0e759873f21",
+    "originalRetainedPrivate": true
+  },
+  {
+    "file": "state-delta.log",
+    "bytes": 4658,
+    "sha256": "008322b1323cc2cde4306239664a1d361bc56ed16c8f5780df7c5beed37adde3",
+    "originalRetainedPrivate": true
+  },
+  {
+    "file": "busy-escape.log",
+    "bytes": 464,
+    "sha256": "b0f2c50aa03705db0094add0d9e77ac8b39489ee5de90c250ef3038526533fa2",
+    "originalRetainedPrivate": true
+  }
+]

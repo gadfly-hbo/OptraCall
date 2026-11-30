@@ -1,0 +1,8 @@
+{
+  "productCandidate": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "all11OriginalRegularFilesCompared": true,
+  "sqliteOriginalFilesPresent": false,
+  "databaseRollbackClaim": "NOT_RUN/NOT_APPLICABLE_TO_THIS_FIXTURE; no original DB supplied",
+  "exactPathRemapFiles": 2,
+  "rawNativeExported": false
+}

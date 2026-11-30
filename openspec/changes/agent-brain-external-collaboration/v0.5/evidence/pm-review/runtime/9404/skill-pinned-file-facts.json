@@ -1,0 +1,26 @@
+{
+  "before": "05402899ac630de257799686828ae4b8a5f2ec1056427f711cc79a9eaf6ce0f6",
+  "after": "05402899ac630de257799686828ae4b8a5f2ec1056427f711cc79a9eaf6ce0f6",
+  "unchangedPackageHash": true,
+  "unhashedFilesReadable": [
+    {
+      "file": "__pycache__/not-in-package-hash.txt",
+      "readable": false
+    },
+    {
+      "file": "outside-cache.pyc",
+      "readable": false
+    }
+  ],
+  "reads": [
+    {
+      "file": "__pycache__/not-in-package-hash.txt",
+      "error": "Error: task_skill_file_unavailable"
+    },
+    {
+      "file": "outside-cache.pyc",
+      "error": "Error: task_skill_file_unavailable"
+    }
+  ],
+  "scope": "Real helper+packageIdentity, fixture copy only; no candidate source/package edit, no HTTP claim."
+}

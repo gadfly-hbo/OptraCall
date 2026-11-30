@@ -1,0 +1,52 @@
+{
+  "candidate": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+  "reviewer": "/root/v05_3459_receiver_review non-author independent remoteGET",
+  "result": "PASS_SCOPED_REMOTE_RECEIPT_HANDOFF",
+  "remoteSamples": [
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/manifest.json",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/040fd5a9210e003b2d0fceac9cdc6e0a08897d04/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/manifest.json",
+      "ref": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+      "transport": "GitHub connector fetch_file GET, encodingbase64, independentlycalledbythisreviewer",
+      "decodedBytes": 2837,
+      "sha256": "3a048c4ed9d86e386156c91c6df04851dcf8283bce3ce05bacbb6accf6736833",
+      "gitBlobSha1": "e75c3b8bd7376f6974aaff13b0458f27a332cdaf",
+      "reportedBlobSha1": "e75c3b8bd7376f6974aaff13b0458f27a332cdaf",
+      "matchesOriginalPublicPackage": true,
+      "matchesLocalGitObject": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-final-delta-81a942/manifest.json",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/040fd5a9210e003b2d0fceac9cdc6e0a08897d04/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-final-delta-81a942/manifest.json",
+      "ref": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+      "transport": "GitHub connector fetch_file GET, encodingbase64, independentlycalledbythisreviewer",
+      "decodedBytes": 2291,
+      "sha256": "b5a7fc740adcdfddfedc4914700f86ef14e2e6128d95e0094ff1b1f1d150d865",
+      "gitBlobSha1": "403cba35fdbd30394aa73bd6ee8054a8a9f7c04d",
+      "reportedBlobSha1": "403cba35fdbd30394aa73bd6ee8054a8a9f7c04d",
+      "matchesOriginalPublicPackage": true,
+      "matchesLocalGitObject": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/typedfacts.json",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/040fd5a9210e003b2d0fceac9cdc6e0a08897d04/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/typedfacts.json",
+      "ref": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+      "transport": "GitHub connector fetch_file GET, encodingbase64, independentlycalledbythisreviewer",
+      "decodedBytes": 4937,
+      "sha256": "2f804940181ace136566199d449711ae2408bee33009ece2946d2f8262fff554",
+      "gitBlobSha1": "e076784fb8a871e4f1bf65c0f797c40abacd8ad8",
+      "reportedBlobSha1": "e076784fb8a871e4f1bf65c0f797c40abacd8ad8",
+      "matchesOriginalPublicPackage": true,
+      "matchesLocalGitObject": true
+    }
+  ],
+  "sampleCount": 3,
+  "allDecodedBytesExact": true,
+  "localAll24ArtifactCheck": "git-object-readback.json records independentlocal Gitobjectexact verification for bothfullpackages, including manifests. Thisnewremote samplecheck supplementsits earlier NOT_YET_PERFORMEDremotestatus; originalrecord is unchanged.",
+  "scope": "Proof of durable remote accessandoriginalbytehandoff only; no newruntime/source/tests/check/CI/UI/platforminstallation result.",
+  "rootRemoteReadback": "root pm/proof/remote-040fd5a-readback.json is rootwork, not substituted for these3ownGET calls.",
+  "platformQualification": "CloudApp/signature/protection/run/job/log/token facts inside engineeringfixture remainexplicitlysynthetic; actualGitHub installation notperformed.",
+  "remainingGates": "SpecificcandidateUI confirmation, PRhead/mainCI andmerge remainpending asparentreported; no PRcreatedbythisreviewer.",
+  "oldReportsAndPublicPackages": "Read-only andunchanged. OriginalFAIL andscopequalifications preserved.",
+  "checkedAt": "2026-11-30T12:21:36.125130+00:00"
+}

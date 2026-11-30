@@ -1,0 +1,35 @@
+✔ dedicated writer mints a short-lived RS256 JWT and repository-scoped installation token, then verifies the real bot identity (57.026839ms)
+✔ App credentials refuse untrusted-app (0.418555ms)
+✔ App credentials refuse wrong-app (2.337373ms)
+✔ App credentials refuse wrong-installation (3.424992ms)
+✔ App credentials refuse suspended (3.236109ms)
+✔ App credentials refuse wrong-bot (2.778002ms)
+✔ App credentials refuse expired (3.579216ms)
+✔ App credentials refuse missing-actions (2.303769ms)
+✔ personal repository: an App-only update gate plus independent no-bypass force/deletion rules prove the narrow policy (2.784673ms)
+✔ ruleset proof refuses redacted-actors (0.430519ms)
+✔ ruleset proof refuses admin-bypass (0.285286ms)
+✔ ruleset proof refuses wrong-app (0.230831ms)
+✔ ruleset proof refuses force-bypass (0.248967ms)
+✔ ruleset proof refuses inactive (0.28207ms)
+✔ ruleset proof refuses extra-restriction (0.199038ms)
+✔ ruleset proof refuses fetch-merge (0.24684ms)
+✔ ruleset proof refuses missing-delete (0.268222ms)
+✔ ruleset proof refuses permission-denied (0.393248ms)
+✔ ruleset proof refuses classic-lock (0.153716ms)
+✔ E06 host (a): one verified pull preserves exact bytes to the Host path and the Agent reads the real body + file chunk (490.245608ms)
+✔ E06 host (b): a delivery whose served bytes do not match the manifest hash fails with no directory on disk (329.965377ms)
+✔ E06 host (c): product-default missing receiver config keeps the snapshot unproven and preservation skipped (221.010039ms)
+✔ normal Host receiver check preserves classic protection 404 through the original connector (438.755649ms)
+✔ normal Host receiver check preserves classic protection 403 through the original connector (109.820439ms)
+✔ official consolidated and legacy minimal Issue results, JSON text and embedded resources resolve the same scoped Issue (1.857965ms)
+✔ an explicit MCP App form is known not performed; missing or conflicting receipts stay UNKNOWN (0.339822ms)
+✔ comment receipts bind the exact repository, Issue, numeric comment id and URL; a reaction is not a posted comment (0.505415ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3494.966057

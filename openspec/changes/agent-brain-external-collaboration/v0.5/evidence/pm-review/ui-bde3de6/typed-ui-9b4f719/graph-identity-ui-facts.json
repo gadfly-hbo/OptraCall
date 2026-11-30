@@ -1,0 +1,14 @@
+{
+  "sourceOriginal": {
+    "reference": "ui-9b4f719/graph-identity-ui-facts.json",
+    "bytes": 167,
+    "sha256": "8163989ba47cad16dbd12ca3727c4232ab23b4c4426e1eeb3929aa3c5ff48b52"
+  },
+  "export": "Typed extraction of original independently-run synthetic facts; raw Provider steps/messages/REST traces/credential-role labels omitted. No rerun or changed source conclusion implied. Original private evidence unchanged.",
+  "facts": {
+    "snapshot": "ab8b1d9e-7286-4121-a97d-b1f736df76bd",
+    "snapshotDisplayedAfterExplicitExpand": true,
+    "noActiveHandles": true,
+    "at": "2026-11-30T10:07:48.377Z"
+  }
+}

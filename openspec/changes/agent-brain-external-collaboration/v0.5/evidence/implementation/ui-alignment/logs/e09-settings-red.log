@@ -1,0 +1,106 @@
+✖ E09 settings: four frozen sections render from real facts; WB card and 资产工作 MCP copy are gone (29.685209ms)
+✖ E09 settings ②: one-time installation copy, zero buttons in the receiver card, workflow details only when ready (5.072917ms)
+✖ E09 settings ③: Host-managed copy, the latest session capabilities, and 尚无会话记录 without one (3.914208ms)
+✖ E09 settings ③: an explicit failure keeps its reason and 重试 only explains the original-task retry (zero outbound) (4.00925ms)
+✖ E09 settings ④: postponed scope lists every frozen item with zero enable controls; remote MCP stays 不可用（本期延期） (3.438666ms)
+✖ E09 settings ①: a verified connection shows the real account and repository scope when the Host provides it (4.156375ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.798708
+
+✖ failing tests:
+
+test at tests/external-settings-v2-ui.test.ts:94:1
+✖ E09 settings: four frozen sections render from real facts; WB card and 资产工作 MCP copy are gone (29.685209ms)
+  AssertionError [ERR_ASSERTION]: ① GitHub section
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-settings-v2-ui.test.ts:101:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '外派与执行方式核心路径就绪后，获准通用 Agent 可在授权内认领外派工作；可选适配未验证时保持禁用。核心未配置不阻断内部任务。基础路径 · GitHub Issue＋资产工作 MCP核心路径未配置获准通用 Agent 自主领取；不需要可选适配的账号、在线助手或其 Connector。GitHub未配置（未配置） 未配置资产与工作 MCP未挂载（protected_mcp_endpoint_not_mounted） 待接入资源默认策略 1 work / 24 小时；较低已批准策略优先，超过默认需另行确认 默认生效通用联合测试未验证（executor_closed_loop_not_exercised） 未验证真实产品需要自己的 GitHub 连接、受保护 MCP 入口与认证接单者。未配置这些外派条件，不阻断内部任务。可选适配 · WorkBuddy 在线本机助手未验证，禁用不作为纯 GitHub 外派的前提。只在用户选用且该具体配置的真实联合测试通过后，才允许尝试远程触发；单项通过不足以启用。API/在线未验证 未验证WorkBuddy Connector未验证 未验证联合测试未验证，不允许启用 未验证 · 禁用触发额度每份授权最多 3 次 API 触发（含修订）；submitted/UNKNOWN 占额，不跨轮次或修订重置未验证状态由 Host 合同强制：任何触发请求都会被拒绝，纯 GitHub 路径不受影响、不消耗其额度。可跨机器调用，但目标助手须已授权在线且能访问受保护资产 MCP；不承诺唤醒睡眠电脑、启动退出应用或精确选定同账号多台设备。',
+    expected: /GitHub 外派连接/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-settings-v2-ui.test.ts:114:1
+✖ E09 settings ②: one-time installation copy, zero buttons in the receiver card, workflow details only when ready (5.072917ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /一次性接入由维护者完成，产品不提供安装\/权限变更按钮/. Input:
+  
+  '外派与执行方式核心路径就绪后，获准通用 Agent 可在授权内认领外派工作；可选适配未验证时保持禁用。核心未配置不阻断内部任务。基础路径 · GitHub Issue＋资产工作 MCP核心路径未配置获准通用 Agent 自主领取；不需要可选适配的账号、在线助手或其 Connector。GitHub未配置（未配置） 未配置资产与工作 MCP未挂载（protected_mcp_endpoint_not_mounted） 待接入资源默认策略 1 work / 24 小时；较低已批准策略优先，超过默认需另行确认 默认生效通用联合测试未验证（executor_closed_loop_not_exercised） 未验证真实产品需要自己的 GitHub 连接、受保护 MCP 入口与认证接单者。未配置这些外派条件，不阻断内部任务。可选适配 · WorkBuddy 在线本机助手未验证，禁用不作为纯 GitHub 外派的前提。只在用户选用且该具体配置的真实联合测试通过后，才允许尝试远程触发；单项通过不足以启用。API/在线未验证 未验证WorkBuddy Connector未验证 未验证联合测试未验证，不允许启用 未验证 · 禁用触发额度每份授权最多 3 次 API 触发（含修订）；submitted/UNKNOWN 占额，不跨轮次或修订重置未验证状态由 Host 合同强制：任何触发请求都会被拒绝，纯 GitHub 路径不受影响、不消耗其额度。可跨机器调用，但目标助手须已授权在线且能访问受保护资产 MCP；不承诺唤醒睡眠电脑、启动退出应用或精确选定同账号多台设备。'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-settings-v2-ui.test.ts:120:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '外派与执行方式核心路径就绪后，获准通用 Agent 可在授权内认领外派工作；可选适配未验证时保持禁用。核心未配置不阻断内部任务。基础路径 · GitHub Issue＋资产工作 MCP核心路径未配置获准通用 Agent 自主领取；不需要可选适配的账号、在线助手或其 Connector。GitHub未配置（未配置） 未配置资产与工作 MCP未挂载（protected_mcp_endpoint_not_mounted） 待接入资源默认策略 1 work / 24 小时；较低已批准策略优先，超过默认需另行确认 默认生效通用联合测试未验证（executor_closed_loop_not_exercised） 未验证真实产品需要自己的 GitHub 连接、受保护 MCP 入口与认证接单者。未配置这些外派条件，不阻断内部任务。可选适配 · WorkBuddy 在线本机助手未验证，禁用不作为纯 GitHub 外派的前提。只在用户选用且该具体配置的真实联合测试通过后，才允许尝试远程触发；单项通过不足以启用。API/在线未验证 未验证WorkBuddy Connector未验证 未验证联合测试未验证，不允许启用 未验证 · 禁用触发额度每份授权最多 3 次 API 触发（含修订）；submitted/UNKNOWN 占额，不跨轮次或修订重置未验证状态由 Host 合同强制：任何触发请求都会被拒绝，纯 GitHub 路径不受影响、不消耗其额度。可跨机器调用，但目标助手须已授权在线且能访问受保护资产 MCP；不承诺唤醒睡眠电脑、启动退出应用或精确选定同账号多台设备。',
+    expected: /一次性接入由维护者完成，产品不提供安装\/权限变更按钮/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-settings-v2-ui.test.ts:146:1
+✖ E09 settings ③: Host-managed copy, the latest session capabilities, and 尚无会话记录 without one (3.914208ms)
+  AssertionError [ERR_ASSERTION]: the Host-managed statement
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-settings-v2-ui.test.ts:152:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '外派与执行方式核心路径就绪后，获准通用 Agent 可在授权内认领外派工作；可选适配未验证时保持禁用。核心未配置不阻断内部任务。基础路径 · GitHub Issue＋资产工作 MCP核心路径未配置获准通用 Agent 自主领取；不需要可选适配的账号、在线助手或其 Connector。GitHub未配置（未配置） 未配置资产与工作 MCP未挂载（protected_mcp_endpoint_not_mounted） 待接入资源默认策略 1 work / 24 小时；较低已批准策略优先，超过默认需另行确认 默认生效通用联合测试未验证（executor_closed_loop_not_exercised） 未验证真实产品需要自己的 GitHub 连接、受保护 MCP 入口与认证接单者。未配置这些外派条件，不阻断内部任务。可选适配 · WorkBuddy 在线本机助手未验证，禁用不作为纯 GitHub 外派的前提。只在用户选用且该具体配置的真实联合测试通过后，才允许尝试远程触发；单项通过不足以启用。API/在线未验证 未验证WorkBuddy Connector未验证 未验证联合测试未验证，不允许启用 未验证 · 禁用触发额度每份授权最多 3 次 API 触发（含修订）；submitted/UNKNOWN 占额，不跨轮次或修订重置未验证状态由 Host 合同强制：任何触发请求都会被拒绝，纯 GitHub 路径不受影响、不消耗其额度。可跨机器调用，但目标助手须已授权在线且能访问受保护资产 MCP；不承诺唤醒睡眠电脑、启动退出应用或精确选定同账号多台设备。',
+    expected: /Host 自动管理/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-settings-v2-ui.test.ts:173:1
+✖ E09 settings ③: an explicit failure keeps its reason and 重试 only explains the original-task retry (zero outbound) (4.00925ms)
+  AssertionError [ERR_ASSERTION]: the failure reason stays locatable
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-settings-v2-ui.test.ts:179:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '外派与执行方式核心路径就绪后，获准通用 Agent 可在授权内认领外派工作；可选适配未验证时保持禁用。核心未配置不阻断内部任务。基础路径 · GitHub Issue＋资产工作 MCP核心路径未配置获准通用 Agent 自主领取；不需要可选适配的账号、在线助手或其 Connector。GitHub未配置（未配置） 未配置资产与工作 MCP未挂载（protected_mcp_endpoint_not_mounted） 待接入资源默认策略 1 work / 24 小时；较低已批准策略优先，超过默认需另行确认 默认生效通用联合测试未验证（executor_closed_loop_not_exercised） 未验证真实产品需要自己的 GitHub 连接、受保护 MCP 入口与认证接单者。未配置这些外派条件，不阻断内部任务。可选适配 · WorkBuddy 在线本机助手未验证，禁用不作为纯 GitHub 外派的前提。只在用户选用且该具体配置的真实联合测试通过后，才允许尝试远程触发；单项通过不足以启用。API/在线未验证 未验证WorkBuddy Connector未验证 未验证联合测试未验证，不允许启用 未验证 · 禁用触发额度每份授权最多 3 次 API 触发（含修订）；submitted/UNKNOWN 占额，不跨轮次或修订重置未验证状态由 Host 合同强制：任何触发请求都会被拒绝，纯 GitHub 路径不受影响、不消耗其额度。可跨机器调用，但目标助手须已授权在线且能访问受保护资产 MCP；不承诺唤醒睡眠电脑、启动退出应用或精确选定同账号多台设备。',
+    expected: /local_asset_mcp_unavailable/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-settings-v2-ui.test.ts:189:1
+✖ E09 settings ④: postponed scope lists every frozen item with zero enable controls; remote MCP stays 不可用（本期延期） (3.438666ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /WorkBuddy 自动触发/. Input:
+  
+  '外派与执行方式核心路径就绪后，获准通用 Agent 可在授权内认领外派工作；可选适配未验证时保持禁用。核心未配置不阻断内部任务。基础路径 · GitHub Issue＋资产工作 MCP核心路径未配置获准通用 Agent 自主领取；不需要可选适配的账号、在线助手或其 Connector。GitHub未配置（未配置） 未配置资产与工作 MCP未挂载（protected_mcp_endpoint_not_mounted） 待接入资源默认策略 1 work / 24 小时；较低已批准策略优先，超过默认需另行确认 默认生效通用联合测试未验证（executor_closed_loop_not_exercised） 未验证真实产品需要自己的 GitHub 连接、受保护 MCP 入口与认证接单者。未配置这些外派条件，不阻断内部任务。可选适配 · WorkBuddy 在线本机助手未验证，禁用不作为纯 GitHub 外派的前提。只在用户选用且该具体配置的真实联合测试通过后，才允许尝试远程触发；单项通过不足以启用。API/在线未验证 未验证WorkBuddy Connector未验证 未验证联合测试未验证，不允许启用 未验证 · 禁用触发额度每份授权最多 3 次 API 触发（含修订）；submitted/UNKNOWN 占额，不跨轮次或修订重置未验证状态由 Host 合同强制：任何触发请求都会被拒绝，纯 GitHub 路径不受影响、不消耗其额度。可跨机器调用，但目标助手须已授权在线且能访问受保护资产 MCP；不承诺唤醒睡眠电脑、启动退出应用或精确选定同账号多台设备。'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-settings-v2-ui.test.ts:195:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '外派与执行方式核心路径就绪后，获准通用 Agent 可在授权内认领外派工作；可选适配未验证时保持禁用。核心未配置不阻断内部任务。基础路径 · GitHub Issue＋资产工作 MCP核心路径未配置获准通用 Agent 自主领取；不需要可选适配的账号、在线助手或其 Connector。GitHub未配置（未配置） 未配置资产与工作 MCP未挂载（protected_mcp_endpoint_not_mounted） 待接入资源默认策略 1 work / 24 小时；较低已批准策略优先，超过默认需另行确认 默认生效通用联合测试未验证（executor_closed_loop_not_exercised） 未验证真实产品需要自己的 GitHub 连接、受保护 MCP 入口与认证接单者。未配置这些外派条件，不阻断内部任务。可选适配 · WorkBuddy 在线本机助手未验证，禁用不作为纯 GitHub 外派的前提。只在用户选用且该具体配置的真实联合测试通过后，才允许尝试远程触发；单项通过不足以启用。API/在线未验证 未验证WorkBuddy Connector未验证 未验证联合测试未验证，不允许启用 未验证 · 禁用触发额度每份授权最多 3 次 API 触发（含修订）；submitted/UNKNOWN 占额，不跨轮次或修订重置未验证状态由 Host 合同强制：任何触发请求都会被拒绝，纯 GitHub 路径不受影响、不消耗其额度。可跨机器调用，但目标助手须已授权在线且能访问受保护资产 MCP；不承诺唤醒睡眠电脑、启动退出应用或精确选定同账号多台设备。',
+    expected: /WorkBuddy 自动触发/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-settings-v2-ui.test.ts:208:1
+✖ E09 settings ①: a verified connection shows the real account and repository scope when the Host provides it (4.156375ms)
+  AssertionError [ERR_ASSERTION]: the repository scope when present
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-settings-v2-ui.test.ts:219:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '外派与执行方式核心路径就绪后，获准通用 Agent 可在授权内认领外派工作；可选适配未验证时保持禁用。核心未配置不阻断内部任务。基础路径 · GitHub Issue＋资产工作 MCP核心路径未配置获准通用 Agent 自主领取；不需要可选适配的账号、在线助手或其 Connector。GitHub已核验 · synthetic-bot 已核验资产与工作 MCP未挂载（protected_mcp_endpoint_not_mounted） 待接入资源默认策略 1 work / 24 小时；较低已批准策略优先，超过默认需另行确认 默认生效通用联合测试未验证（executor_closed_loop_not_exercised） 未验证真实产品需要自己的 GitHub 连接、受保护 MCP 入口与认证接单者。未配置这些外派条件，不阻断内部任务。可选适配 · WorkBuddy 在线本机助手未验证，禁用不作为纯 GitHub 外派的前提。只在用户选用且该具体配置的真实联合测试通过后，才允许尝试远程触发；单项通过不足以启用。API/在线未验证 未验证WorkBuddy Connector未验证 未验证联合测试未验证，不允许启用 未验证 · 禁用触发额度每份授权最多 3 次 API 触发（含修订）；submitted/UNKNOWN 占额，不跨轮次或修订重置未验证状态由 Host 合同强制：任何触发请求都会被拒绝，纯 GitHub 路径不受影响、不消耗其额度。可跨机器调用，但目标助手须已授权在线且能访问受保护资产 MCP；不承诺唤醒睡眠电脑、启动退出应用或精确选定同账号多台设备。',
+    expected: /example-org\/private-work/,
+    operator: 'match',
+    diff: 'simple'
+  }

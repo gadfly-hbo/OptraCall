@@ -1,0 +1,10 @@
+{
+  "candidate": "1098159e61035c0c80eb6e7c3b313932792c5b58",
+  "trackedClean": true,
+  "followup": "32aefd06ad9f898917620fbeb64840ee249a5857",
+  "followupTrackedClean": true,
+  "original6d67ReportSha256": "c6c44c233dd2e234ff88ef61dd9052bc00e82ad49f73a41b634891070b78f35b",
+  "original6d67ManifestSha256": "02b816e5e7c4f824d41cac3251cc6f4bd3b18328a0f3949fd0a515425fb998bc",
+  "terminalGuardSourceEqual109And32": true,
+  "nodeModules": "Temporary dependency symlinks removed; Git status completely clean in both isolated checkouts; no package modifications"
+}

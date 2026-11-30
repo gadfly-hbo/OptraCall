@@ -1,0 +1,966 @@
+[
+  {
+    "id": "fixed-case-return-focus",
+    "ok": true,
+    "actual": {
+      "active": "open-trial",
+      "scope": "all",
+      "heading": "试用反馈 · 项目与任务"
+    }
+  },
+  {
+    "id": "fixed-case-report-return-focus",
+    "ok": true
+  },
+  {
+    "id": "fixed-allowed-account-b-only",
+    "ok": true
+  },
+  {
+    "id": "fixed-zero-disclosure-file-basis",
+    "ok": true
+  },
+  {
+    "id": "auto-review-default-true",
+    "ok": true
+  },
+  {
+    "id": "auto-review-false-preview",
+    "ok": false
+  },
+  {
+    "id": "auto-review-false-no-model-read",
+    "ok": true
+  },
+  {
+    "id": "manual-single-review-keeps-false",
+    "ok": true
+  },
+  {
+    "id": "manual-review-respects-busy",
+    "ok": true
+  },
+  {
+    "id": "reject-respects-busy",
+    "ok": true,
+    "actual": {
+      "work": {
+        "task": "analysis",
+        "id": "demo-work-45",
+        "issue": 45,
+        "revision": 1,
+        "status": "pending",
+        "grant": {
+          "goal": "核对四店合成资料的一致性，交回可追溯的差异表和说明。",
+          "scope": "核对四店字段映射与重复记录",
+          "forbidden": "不改生产；不联系会员；不扩大门店范围；不自动合并未知身份；不发布正式资产。",
+          "criteria": "列出准确差异位置、采用依据及版本、已做/未做/失败/未知事项，并交回可读取的报告正文或固定提交文件。",
+          "repo": "yunshan-demo/private-member-audit",
+          "accounts": [
+            "demo-executor-a"
+          ],
+          "disclosures": [
+            {
+              "id": "semantic",
+              "name": "会员与有效会员定义",
+              "v": "v2.1",
+              "text": "本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。"
+            },
+            {
+              "id": "mapping",
+              "name": "四店字段映射",
+              "v": "v0.4",
+              "text": "仅使用脱敏合成字段：甲店 member_key、乙店 member_id；掩码差异不能作为身份合并证据。"
+            }
+          ],
+          "hours": 24,
+          "autoResumeAllowed": false
+        },
+        "events": [
+          {
+            "title": "一次授权已保存",
+            "text": "目标、工作片段、禁做、验收及确切外发摘录已固定。",
+            "who": "用户 / 模拟授权",
+            "n": 1
+          },
+          {
+            "title": "已发布准确 Issue",
+            "text": "仅发确认说明和 2 段摘录，没有 MCP 访问地址。",
+            "who": "原 Agent / 合成 GitHub",
+            "n": 2
+          },
+          {
+            "title": "GitHub 领取请求已确认",
+            "text": "核验 demo-executor-a，台账原子登记后回复领取确认；无需资产 MCP。",
+            "who": "Host · 模拟回执",
+            "n": 3
+          },
+          {
+            "title": "交付内容已保全",
+            "text": "正文和固定文件内容可按准确交付读取，原评论及版本留痕。",
+            "who": "Host · 模拟回执",
+            "n": 4
+          },
+          {
+            "title": "等待同原任务处理",
+            "text": "原任务忙或暂停，保存后再续接，不重发工单。",
+            "who": "Host · 模拟回执",
+            "n": 5
+          },
+          {
+            "title": "用户请求核验此交付",
+            "text": "仅这次处理，后续自动核验仍未开启。",
+            "who": "用户 / 明确单次处理",
+            "n": 6
+          }
+        ],
+        "claim": {
+          "id": "demo-claim-1",
+          "epoch": 1,
+          "active": true,
+          "principal": "demo-executor-a"
+        },
+        "delivery": {
+          "revision": 1,
+          "preserved": true,
+          "files": [
+            {
+              "name": "member-differences-r1.csv",
+              "state": "正文与摘要匹配 · 模拟保全",
+              "text": "row,item,result\n12,核查项A,仅按本 Issue 获准说明核查\n26,核查项B,对应关系UNKNOWN\n版本 r1：不自动合并身份，不修改生产。",
+              "bytes": 153
+            },
+            {
+              "name": "verification-notes-r1.md",
+              "state": "正文与摘要匹配 · 模拟保全",
+              "text": "# 核查说明 r1\n唯一正文标识：DELIVERY_BODY_R1_READABLE\n依据：会员与有效会员定义 v2.1：本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。；四店字段映射 v0.4：仅使用脱敏合成字段：甲店 member_key、乙店 member_id；掩码差异不能作为身份合并证据。。未读取 OptraCall 原资产库或 MCP。\n限制：未提供的资料未读取、未核验；身份对应关系保留未知。\n未做：生产修改、联系会员、正式资产发布。",
+              "bytes": 541
+            }
+          ]
+        },
+        "previous": [],
+        "paused": false,
+        "reads": false,
+        "publishCount": 1
+      }
+    }
+  },
+  {
+    "id": "skill-exact-version-and-content",
+    "ok": false
+  },
+  {
+    "id": "skill-reference-readable",
+    "ok": true
+  },
+  {
+    "id": "asset-missing-no-read-success",
+    "ok": false
+  },
+  {
+    "id": "asset-missing-no-graph-success",
+    "ok": true
+  },
+  {
+    "id": "asset-revoked-no-read-success",
+    "ok": false
+  },
+  {
+    "id": "asset-revoked-no-graph-success",
+    "ok": true
+  },
+  {
+    "id": "restore-after-asset-issues",
+    "ok": true
+  },
+  {
+    "id": "final-task-overflow-1440-light",
+    "ok": true
+  },
+  {
+    "id": "final-case-overflow-1440-light",
+    "ok": true
+  },
+  {
+    "id": "final-auth-initial-1440-light",
+    "ok": true
+  },
+  {
+    "id": "final-drawer-width-1440-light",
+    "ok": true,
+    "actual": {
+      "x": 900,
+      "y": 0,
+      "width": 540,
+      "height": 1000
+    }
+  },
+  {
+    "id": "final-tab-contained-1440-light-0",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-1",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-2",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-3",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-4",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-5",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-6",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-7",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-8",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-9",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-10",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-11",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-12",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-13",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-14",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-15",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-16",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-17",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-18",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-19",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-20",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-21",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-22",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-light-23",
+    "ok": true
+  },
+  {
+    "id": "final-escape-return-1440-light",
+    "ok": true
+  },
+  {
+    "id": "final-close-return-1440-light",
+    "ok": true
+  },
+  {
+    "id": "final-task-overflow-1440-dark",
+    "ok": true
+  },
+  {
+    "id": "final-case-overflow-1440-dark",
+    "ok": true
+  },
+  {
+    "id": "final-auth-initial-1440-dark",
+    "ok": true
+  },
+  {
+    "id": "final-drawer-width-1440-dark",
+    "ok": true,
+    "actual": {
+      "x": 900,
+      "y": 0,
+      "width": 540,
+      "height": 1000
+    }
+  },
+  {
+    "id": "final-tab-contained-1440-dark-0",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-1",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-2",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-3",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-4",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-5",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-6",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-7",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-8",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-9",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-10",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-11",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-12",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-13",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-14",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-15",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-16",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-17",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-18",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-19",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-20",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-21",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-22",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1440-dark-23",
+    "ok": true
+  },
+  {
+    "id": "final-escape-return-1440-dark",
+    "ok": true
+  },
+  {
+    "id": "final-close-return-1440-dark",
+    "ok": true
+  },
+  {
+    "id": "final-task-overflow-1024-light",
+    "ok": true
+  },
+  {
+    "id": "final-case-overflow-1024-light",
+    "ok": true
+  },
+  {
+    "id": "final-auth-initial-1024-light",
+    "ok": true
+  },
+  {
+    "id": "final-drawer-width-1024-light",
+    "ok": true,
+    "actual": {
+      "x": 484,
+      "y": 0,
+      "width": 540,
+      "height": 900
+    }
+  },
+  {
+    "id": "final-tab-contained-1024-light-0",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-1",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-2",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-3",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-4",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-5",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-6",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-7",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-8",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-9",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-10",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-11",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-12",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-13",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-14",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-15",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-16",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-17",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-18",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-19",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-20",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-21",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-22",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-light-23",
+    "ok": true
+  },
+  {
+    "id": "final-escape-return-1024-light",
+    "ok": true
+  },
+  {
+    "id": "final-close-return-1024-light",
+    "ok": true
+  },
+  {
+    "id": "final-task-overflow-1024-dark",
+    "ok": true
+  },
+  {
+    "id": "final-case-overflow-1024-dark",
+    "ok": true
+  },
+  {
+    "id": "final-auth-initial-1024-dark",
+    "ok": true
+  },
+  {
+    "id": "final-drawer-width-1024-dark",
+    "ok": true,
+    "actual": {
+      "x": 484,
+      "y": 0,
+      "width": 540,
+      "height": 900
+    }
+  },
+  {
+    "id": "final-tab-contained-1024-dark-0",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-1",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-2",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-3",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-4",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-5",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-6",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-7",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-8",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-9",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-10",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-11",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-12",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-13",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-14",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-15",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-16",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-17",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-18",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-19",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-20",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-21",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-22",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-1024-dark-23",
+    "ok": true
+  },
+  {
+    "id": "final-escape-return-1024-dark",
+    "ok": true
+  },
+  {
+    "id": "final-close-return-1024-dark",
+    "ok": true
+  },
+  {
+    "id": "final-task-overflow-390-light",
+    "ok": true
+  },
+  {
+    "id": "final-case-overflow-390-light",
+    "ok": true
+  },
+  {
+    "id": "final-table-local-scroll-light",
+    "ok": true,
+    "actual": {
+      "client": 324,
+      "scroll": 560,
+      "overflow": "auto"
+    }
+  },
+  {
+    "id": "final-auth-initial-390-light",
+    "ok": true
+  },
+  {
+    "id": "final-drawer-width-390-light",
+    "ok": true,
+    "actual": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    }
+  },
+  {
+    "id": "final-tab-contained-390-light-0",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-1",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-2",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-3",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-4",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-5",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-6",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-7",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-8",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-9",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-10",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-11",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-12",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-13",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-14",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-15",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-16",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-17",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-18",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-19",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-20",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-21",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-22",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-light-23",
+    "ok": true
+  },
+  {
+    "id": "final-escape-return-390-light",
+    "ok": true
+  },
+  {
+    "id": "final-close-return-390-light",
+    "ok": true
+  },
+  {
+    "id": "final-task-overflow-390-dark",
+    "ok": true
+  },
+  {
+    "id": "final-case-overflow-390-dark",
+    "ok": true
+  },
+  {
+    "id": "final-table-local-scroll-dark",
+    "ok": true,
+    "actual": {
+      "client": 324,
+      "scroll": 560,
+      "overflow": "auto"
+    }
+  },
+  {
+    "id": "final-auth-initial-390-dark",
+    "ok": true
+  },
+  {
+    "id": "final-drawer-width-390-dark",
+    "ok": true,
+    "actual": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    }
+  },
+  {
+    "id": "final-tab-contained-390-dark-0",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-1",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-2",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-3",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-4",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-5",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-6",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-7",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-8",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-9",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-10",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-11",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-12",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-13",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-14",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-15",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-16",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-17",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-18",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-19",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-20",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-21",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-22",
+    "ok": true
+  },
+  {
+    "id": "final-tab-contained-390-dark-23",
+    "ok": true
+  },
+  {
+    "id": "final-escape-return-390-dark",
+    "ok": true
+  },
+  {
+    "id": "final-close-return-390-dark",
+    "ok": true
+  },
+  {
+    "id": "final-browser-errors",
+    "ok": true,
+    "actual": []
+  },
+  {
+    "id": "final-network-loopback-only",
+    "ok": true,
+    "actual": [
+      {
+        "url": "http://127.0.0.1:4190/openspec/changes/agent-brain-external-collaboration/v0.4/ui-demo.html",
+        "method": "GET",
+        "allowed": true
+      }
+    ]
+  }
+]

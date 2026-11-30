@@ -1,0 +1,90 @@
+{
+  "enterprise": {
+    "id": "89dbda97-c244-435c-bc8c-73603b46079b",
+    "name": "二审合成企业 · 四店资料治理",
+    "revision": 1,
+    "createdAt": "2026-11-29T08:37:13.519Z"
+  },
+  "records": [
+    {
+      "storeId": "c5f24cb2-c18c-4ab5-882c-7164b0e80e51",
+      "material": {
+        "id": "e3c98b28-7141-472c-acc7-2661e222ffa1",
+        "version": 2,
+        "createdAt": "2026-11-29T08:37:13.525Z",
+        "updatedAt": "2026-11-29T08:37:13.532Z",
+        "enabled": true,
+        "activeRevisionId": "9e937f7c-3d71-42cc-85e5-21049e7557c9",
+        "draft": {
+          "title": "合成会员定义准则",
+          "category": "",
+          "source": "",
+          "owner": "",
+          "scope": "",
+          "effectiveTime": "",
+          "sourceFileId": null,
+          "body": "仅合成复核：会员指登记且具有明确门店关系的主体；UNKNOWN身份保留，不允许生产写入。"
+        },
+        "revisions": [
+          {
+            "title": "合成会员定义准则",
+            "category": "",
+            "source": "",
+            "owner": "",
+            "scope": "",
+            "effectiveTime": "",
+            "sourceFileId": null,
+            "body": "仅合成复核：会员指登记且具有明确门店关系的主体；UNKNOWN身份保留，不允许生产写入。",
+            "revisionId": "9e937f7c-3d71-42cc-85e5-21049e7557c9",
+            "number": 1,
+            "createdAt": "2026-11-29T08:37:13.532Z",
+            "bodySha256": "799dfeabaa60c69d5fe01ba465ee5f2a3ab89cb5945bba74539905b54fba8897",
+            "bodyPath": "/workspace/OptraCall/.local/issue155-review-2/ui/host/enterprise-business-materials/bodies/77723ad5-ac8c-4d08-af51-ee82df2133c7.txt",
+            "sourceFile": null
+          }
+        ],
+        "files": []
+      }
+    },
+    {
+      "storeId": "c5f24cb2-c18c-4ab5-882c-7164b0e80e51",
+      "material": {
+        "id": "abe85681-55fe-4ce1-9074-005a5034d67e",
+        "version": 2,
+        "createdAt": "2026-11-29T08:37:13.537Z",
+        "updatedAt": "2026-11-29T08:37:13.546Z",
+        "enabled": true,
+        "activeRevisionId": "43b7dccf-23f0-46db-b604-aaa0b01c366d",
+        "draft": {
+          "title": "合成字段映射说明",
+          "category": "",
+          "source": "",
+          "owner": "",
+          "scope": "",
+          "effectiveTime": "",
+          "sourceFileId": null,
+          "body": "仅合成复核：会员指登记且具有明确门店关系的主体；UNKNOWN身份保留，不允许生产写入。"
+        },
+        "revisions": [
+          {
+            "title": "合成字段映射说明",
+            "category": "",
+            "source": "",
+            "owner": "",
+            "scope": "",
+            "effectiveTime": "",
+            "sourceFileId": null,
+            "body": "仅合成复核：会员指登记且具有明确门店关系的主体；UNKNOWN身份保留，不允许生产写入。",
+            "revisionId": "43b7dccf-23f0-46db-b604-aaa0b01c366d",
+            "number": 1,
+            "createdAt": "2026-11-29T08:37:13.546Z",
+            "bodySha256": "799dfeabaa60c69d5fe01ba465ee5f2a3ab89cb5945bba74539905b54fba8897",
+            "bodyPath": "/workspace/OptraCall/.local/issue155-review-2/ui/host/enterprise-business-materials/bodies/57b2c61e-eb67-48b8-ac95-4f354c1c4da2.txt",
+            "sourceFile": null
+          }
+        ],
+        "files": []
+      }
+    }
+  ]
+}

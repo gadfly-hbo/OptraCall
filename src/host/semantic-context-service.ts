@@ -121,7 +121,7 @@ export class SemanticContextService {
       } else if (target.kind === 'sap-method') {
         if (!this.options.methodLibrary) { item.state = 'unknown'; item.gaps.push('sap-method-library-unavailable'); return item; }
         const value = this.options.methodLibrary.getPublished(target.methodId, target.version);
-        if (options.audience === 'agent' && value.issue?.status === 'confirmed') return { ...item, state: 'disabled', gaps: ['known-error-not-current-evidence'] };
+        if (options.audience === 'agent' && value.issue?.status === 'confirmed') return { ...item, state: 'excluded', governance: { authority: 'published-SAP-method', issue: value.issue }, gaps: ['known-error-not-current-evidence'] };
         if (target.publishedHash != null && target.publishedHash !== value.version.contentSha256) { item.state = 'hash-conflict'; item.code = 'semantic_context_sap_method_hash_conflict'; return item; }
         item.title = value.version.title; item.body = JSON.stringify(value.version, null, 2); item.sha256 = value.version.contentSha256;
         item.recordedAt = { field: 'publishedAt', value: value.publication.publishedAt };

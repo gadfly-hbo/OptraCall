@@ -1,0 +1,9 @@
+
+> optracall@0.1.0-mvp.4 check
+> npm run check:agent-sessions && npm run test && npm run build
+
+
+> optracall@0.1.0-mvp.4 check:agent-sessions
+> node scripts/check-agent-session-boundary.mjs
+
+tests/verification-legacy-close-state.test.ts:3: Host registers domains and injects owner-bound ports into features

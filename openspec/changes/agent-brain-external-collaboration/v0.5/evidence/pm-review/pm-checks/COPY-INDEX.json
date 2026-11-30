@@ -1,0 +1,516 @@
+{
+  "custodian": "PM Agent /root",
+  "scope": "Explicit synthetic stdout/status, causal probes, frozen/input and package integrity only; no full native/Provider capture, credentials or runtime roots. Historical FAIL and fixture mistakes retained. d53 first-boundary FAIL and bde full-check FINISHED exit1 (4355 total,4155 pass,1 obsolete320px assertion fail,199 skip) copied. Corrected310px 67-targeted PASS separately; no claim final fixed-head fullCheck or CI PASS.",
+  "files": [
+    {
+      "path": "original-3459/full-check.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-review-3459/pm/full-check.log",
+      "bytes": 532783,
+      "sha256": "06bded3e0f8e7be2debc143f94b70b83cce4e578d9dd2645b0a98e476e5add0f"
+    },
+    {
+      "path": "original-3459/full-check-result.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-review-3459/pm/full-check-result.json",
+      "bytes": 235,
+      "sha256": "527b14a559868ab072240dec59899902925841cc95bbef8ebfc68dde14b8bc5f"
+    },
+    {
+      "path": "original-3459/build.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-review-3459/pm/build.log",
+      "bytes": 147,
+      "sha256": "904b28e18e2b6178b0a14f8c0b93ad46a4351e61d5f8b3c7140f8cec75393c55"
+    },
+    {
+      "path": "original-3459/build-result.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-review-3459/pm/build-result.json",
+      "bytes": 173,
+      "sha256": "e8ca185cf580723d5099da68d3571a4e7ecae4226609018ec7262a1bedca6cd5"
+    },
+    {
+      "path": "original-3459/npm-audit.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-review-3459/pm/npm-audit.json",
+      "bytes": 1761,
+      "sha256": "6cbb329d63c0ccc6406298e20762bc7a74158fd5157407fec011bacd32c71a10"
+    },
+    {
+      "path": "original-3459/npm-ci.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-review-3459/pm/npm-ci.log",
+      "bytes": 797,
+      "sha256": "232a2caf9345a56b04466202272eeaaef2cd0bbdfe5bb9452e2634ecc36d2854"
+    },
+    {
+      "path": "original-3459/npm-ci-result.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-review-3459/pm/npm-ci-result.json",
+      "bytes": 166,
+      "sha256": "8c4ae0e6f78c57919669106a59909dfae20fb7ecd0e02b401c48a67c49b8d863"
+    },
+    {
+      "path": "original-3459/trial-update-complete-toolchain.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-review-3459/pm/trial-update-complete-toolchain.log",
+      "bytes": 4102,
+      "sha256": "3d0c0ed6b776b368e48c72ff1e8383a268186d8266d69222eee6156f96849ad6"
+    },
+    {
+      "path": "original-3459/package-integrity/result.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-review-3459/pm/package-integrity/result.json",
+      "bytes": 1132,
+      "sha256": "5d7046e88d1388ae978be3e554b67585aa778f13313c57ac670af545d5b7f0d3"
+    },
+    {
+      "path": "repairs/audit-ef8b3fa.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/audit-ef8b3fa.json",
+      "bytes": 1761,
+      "sha256": "6cbb329d63c0ccc6406298e20762bc7a74158fd5157407fec011bacd32c71a10"
+    },
+    {
+      "path": "repairs/audit-ef8b3fa-result.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/audit-ef8b3fa-result.json",
+      "bytes": 330,
+      "sha256": "a4f7083e9a6f4b11a118b7bf2c2079a6b9a8397d82f3033b94d2f02544160e3a"
+    },
+    {
+      "path": "repairs/bad-hash-ui-red.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/bad-hash-ui-red.log",
+      "bytes": 9485,
+      "sha256": "54749cb5db8e5048134971a31469fd2815893e8002797019dd8dcd7c7e535f35"
+    },
+    {
+      "path": "repairs/bad-hash-ui-green-2.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/bad-hash-ui-green-2.log",
+      "bytes": 5037,
+      "sha256": "559e29ddb4d4bb5220b19da2f7b23e94928ef3622252da7cdc87143bf5d27e82"
+    },
+    {
+      "path": "repairs/delivery-refresh-red.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/delivery-refresh-red.log",
+      "bytes": 5463,
+      "sha256": "6e70979e215985b4b4f740711e0ca1572c403509f982d83f5b9bec4737983f78"
+    },
+    {
+      "path": "repairs/delivery-refresh-green.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/delivery-refresh-green.log",
+      "bytes": 4532,
+      "sha256": "db5fb6d571974cecd217be576e5470b4571d22227460448ba86a141f56600bac"
+    },
+    {
+      "path": "repairs/build-delivery-refresh.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/build-delivery-refresh.log",
+      "bytes": 161,
+      "sha256": "0b1997b340e7ba903a4685b018dc3efa8fc16f32da086ad0603f11432dccc590"
+    },
+    {
+      "path": "repairs/build-bad-hash-ui-2.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/build-bad-hash-ui-2.log",
+      "bytes": 161,
+      "sha256": "4b122193920e1a3fa1f327328a245c2f745cbff44c5084b0747cf70fabd3f9fc"
+    },
+    {
+      "path": "repairs/full-check-81a478d.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-81a478d.log",
+      "bytes": 542164,
+      "sha256": "db48798fc4c7a3014359831ece304a5d88a9f8b70cd433af5d3f1da8627639dd"
+    },
+    {
+      "path": "repairs/full-check-81a478d-result.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-81a478d-result.json",
+      "bytes": 729,
+      "sha256": "9e06ed183104cbbbe25fda34a01636af6c52f26b653c24decf969c9775ec11af"
+    },
+    {
+      "path": "repairs/full-check-81-failures-isolated.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-81-failures-isolated.log",
+      "bytes": 691,
+      "sha256": "39fb068dce64bd7580b5aa46c098f5975ec7e8fbfc163758b2f0303800b0165c"
+    },
+    {
+      "path": "repairs/full-check-81-failures-isolated-result.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-81-failures-isolated-result.json",
+      "bytes": 587,
+      "sha256": "fb61ac41c7d14a3b87683f7a22199d14cf1287967c22b815f96a0813ee285245"
+    },
+    {
+      "path": "repairs/full-check-1098159-status.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-1098159-status.json",
+      "bytes": 434,
+      "sha256": "750e8ce7e11b82dc76134455ac9ce2d28c5348214f5f02e29a624c49761fd281"
+    },
+    {
+      "path": "repairs/full-check-frozen-after-filter-status.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-frozen-after-filter-status.json",
+      "bytes": 325,
+      "sha256": "a197b101f234c22fb13c2e7d703046e6f206f1d2acfd7c2b2dc6c400d53b3295"
+    },
+    {
+      "path": "repairs/local-receipt-refresh-startup-retry.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/local-receipt-refresh-startup-retry.log",
+      "bytes": 234,
+      "sha256": "c116b0ba84f2d291302b45402f32fd59705ecf5896217c0c4d0aadd177020603"
+    },
+    {
+      "path": "repairs/full-check-ef8b3fa.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-ef8b3fa.log",
+      "bytes": 542224,
+      "sha256": "be25ed1ed06366630ffafe452c3906306140108436cf30b44c9b151173d89cf6"
+    },
+    {
+      "path": "repairs/full-check-ef8b3fa-result.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-ef8b3fa-result.json",
+      "bytes": 608,
+      "sha256": "ec56beb0ca936264b6d0dbc7e1356db47bb242b98aff06e56e4b3e237c7325a4"
+    },
+    {
+      "path": "repairs/full-check-ef8b3fa-child-cleanup.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-ef8b3fa-child-cleanup.json",
+      "bytes": 650,
+      "sha256": "240debfd1e954bb3f775e9cc8729f1cb4673e755b358a0df5e0908432d207451"
+    },
+    {
+      "path": "repairs/failed-fixture-open-handle-facts.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/failed-fixture-open-handle-facts.json",
+      "bytes": 477,
+      "sha256": "318cf6c9521827a21a538d74b5069f29eeac04aff54f393421ba776905ff250a"
+    },
+    {
+      "path": "repairs/full-check-ef-failures-isolated.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-ef-failures-isolated.log",
+      "bytes": 790,
+      "sha256": "ea646218b582d088b307d66ba7e4933ce39077f8b4c2dc6be8f36ddf8f108d11"
+    },
+    {
+      "path": "repairs/full-check-ef-failures-isolated-result.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-ef-failures-isolated-result.json",
+      "bytes": 692,
+      "sha256": "33a42ebb0c867f7f0f6ee4625d9064ec84407e425831cdc7a98234b0ead8a39d"
+    },
+    {
+      "path": "repairs/host-startup-fault.mjs",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/host-startup-fault.mjs",
+      "bytes": 689,
+      "sha256": "3d0a0bcef5773350ed72fd6473787a08446219a84fcc1238fb426816fe1f0bc5"
+    },
+    {
+      "path": "repairs/fixture-cleanup-red.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/fixture-cleanup-red.log",
+      "bytes": 285,
+      "sha256": "ede24efcbefd62b2b7171de026c25c1565a0b76748d4c8876714c0a5b11aca9a"
+    },
+    {
+      "path": "repairs/fixture-cleanup-red-result.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/fixture-cleanup-red-result.json",
+      "bytes": 726,
+      "sha256": "3b925f3d37d9505f993ce480ab9c6356259ecd1f7744a5ebc91e0dc7f15e5433"
+    },
+    {
+      "path": "repairs/fixture-cleanup-green.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/fixture-cleanup-green.log",
+      "bytes": 788,
+      "sha256": "aec83f2a8d4479ddb952e8942617c54bd51a07b5365a100fd5477af4f3392234"
+    },
+    {
+      "path": "repairs/fixture-cleanup-green-result.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/fixture-cleanup-green-result.json",
+      "bytes": 868,
+      "sha256": "b53d0b0283ed53f1c06a913448773f73bd8c24a028604c1c59fb1178a6293b21"
+    },
+    {
+      "path": "repairs/fixture-cleanup-normal.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/fixture-cleanup-normal.log",
+      "bytes": 283,
+      "sha256": "268251424317c6c222f80c5e0d1192731f0d0528e32669b92f90eed5becdfc3c"
+    },
+    {
+      "path": "repairs/fixture-cleanup-normal-result.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/fixture-cleanup-normal-result.json",
+      "bytes": 420,
+      "sha256": "434318e79a7be6c3a0a7c156be8fdfae49328e3df1f93338fe0fe81985acd208"
+    },
+    {
+      "path": "repairs/legacy-close-state-attempt-notes.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/legacy-close-state-attempt-notes.json",
+      "bytes": 741,
+      "sha256": "a44a26d67edba789d72f159d73cf1f2d755cdca4ea1abac79af029ecc9aecea1"
+    },
+    {
+      "path": "repairs/legacy-close-state-red.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/legacy-close-state-red.log",
+      "bytes": 1790,
+      "sha256": "2ec2eacfd66770b1bb69e25a7f780b4eb5ff049e334fa4ea22d48b5d6826fd4f"
+    },
+    {
+      "path": "repairs/legacy-close-state-red-2.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/legacy-close-state-red-2.log",
+      "bytes": 1790,
+      "sha256": "103eef350efc76af4e3a9cac7c72bdc9615d1fc2589f8e0a4b532afb0980cba0"
+    },
+    {
+      "path": "repairs/legacy-close-state-green.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/legacy-close-state-green.log",
+      "bytes": 10164,
+      "sha256": "dcfabb22fda09fd591e80342af3cfb94a5e7d85995b36dd5cbc6a75fd410bb03"
+    },
+    {
+      "path": "repairs/legacy-close-state-green-3.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/legacy-close-state-green-3.log",
+      "bytes": 9411,
+      "sha256": "9e31fea046f21f2dbe53a8470a99b3b9dc9a1f780649fafab07b7e5362b09367"
+    },
+    {
+      "path": "repairs/legacy-close-state-unit-green-2.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/legacy-close-state-unit-green-2.log",
+      "bytes": 345,
+      "sha256": "59d5efd66fae9fffd5668bfd7070875b8afe6ae38f12d33ae25f33dc2a06d861"
+    },
+    {
+      "path": "repairs/legacy-live-idle-red.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/legacy-live-idle-red.log",
+      "bytes": 1056,
+      "sha256": "ef9252fbbb3353dc89a05a304820412b5b537c7442375ea008b060c56229690f"
+    },
+    {
+      "path": "repairs/legacy-live-idle-green.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/legacy-live-idle-green.log",
+      "bytes": 9400,
+      "sha256": "bfb80b2d1eb40f98bf53b38939dff096e46c7be9c2d8532c8d125863f8dd8e17"
+    },
+    {
+      "path": "repairs/typecheck-legacy-close.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/typecheck-legacy-close.log",
+      "bytes": 2365,
+      "sha256": "ec8d2846bcd15e747e058106afd352743191e3d7ee57d4dce91b3c6b69b981da"
+    },
+    {
+      "path": "repairs/typecheck-legacy-close-2.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/typecheck-legacy-close-2.log",
+      "bytes": 1038,
+      "sha256": "902fe5f026870dad77fa204fb697c11340bf5b9b4bdc413d68b7242855b9ee62"
+    },
+    {
+      "path": "repairs/typecheck-legacy-close-3.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/typecheck-legacy-close-3.log",
+      "bytes": 51,
+      "sha256": "db5c96b645fff91890872e0b7343c2a3abf00454754bfc578fba7bbce5bbb99d"
+    },
+    {
+      "path": "repairs/typecheck-legacy-live.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/typecheck-legacy-live.log",
+      "bytes": 51,
+      "sha256": "db5c96b645fff91890872e0b7343c2a3abf00454754bfc578fba7bbce5bbb99d"
+    },
+    {
+      "path": "repairs/reader-modal-ui-1.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/reader-modal-ui-1.log",
+      "bytes": 7925,
+      "sha256": "ca8e2ae0a940f7b2e1b634b828a8a6f3aa323c189a21edc39c3414139ffc9801"
+    },
+    {
+      "path": "repairs/reader-modal-ui-final.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/reader-modal-ui-final.log",
+      "bytes": 7913,
+      "sha256": "6d800451955d2b4ca5a9ac7629793a58d481a668ed6e305b6135b80751aa6325"
+    },
+    {
+      "path": "repairs/build-reader-modal-1.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/build-reader-modal-1.log",
+      "bytes": 161,
+      "sha256": "2fa7d2061d15fd978545656e1fa18774be884bb6eb178623ab979ab70c9ea49c"
+    },
+    {
+      "path": "repairs/build-reader-modal-final.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/build-reader-modal-final.log",
+      "bytes": 161,
+      "sha256": "2fa7d2061d15fd978545656e1fa18774be884bb6eb178623ab979ab70c9ea49c"
+    },
+    {
+      "path": "repairs/typecheck-reader-modal-1.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/typecheck-reader-modal-1.log",
+      "bytes": 51,
+      "sha256": "db5c96b645fff91890872e0b7343c2a3abf00454754bfc578fba7bbce5bbb99d"
+    },
+    {
+      "path": "repairs/prepare-connection-red.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/prepare-connection-red.log",
+      "bytes": 982,
+      "sha256": "d67a23adc8044cb6ff061131550634ba78182eec8db940af062fa503eea4c663"
+    },
+    {
+      "path": "repairs/prepare-connection-green.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/prepare-connection-green.log",
+      "bytes": 7937,
+      "sha256": "316d3a50feb58d3baf5241bcc4c3f42c071acf9ac8a5aadce9593eb5e64fb446"
+    },
+    {
+      "path": "repairs/unpulled-status-red.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/unpulled-status-red.log",
+      "bytes": 2989,
+      "sha256": "368b921a8f3899f6644445d7de2ae30411b99c5d6bb2edcef6c01ab432cee5b2"
+    },
+    {
+      "path": "repairs/unpulled-status-green.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/unpulled-status-green.log",
+      "bytes": 7819,
+      "sha256": "14145a9ea963a943369c5f6b2eb7b4dcf29e0fd27575dead0f8c57e3824eb84f"
+    },
+    {
+      "path": "repairs/store-rename-race-red.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/store-rename-race-red.log",
+      "bytes": 3736,
+      "sha256": "9aef99925c8a3f0f29fd7320bc59c5390f8cb030dff51190461b6fe8d43ef17e"
+    },
+    {
+      "path": "repairs/store-rename-race-green-1.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/store-rename-race-green-1.log",
+      "bytes": 6369,
+      "sha256": "ea4f7021ce721616268c48304c351697cb395bcba68fb917e18342b66e34629d"
+    },
+    {
+      "path": "repairs/store-rename-race-green-2.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/store-rename-race-green-2.log",
+      "bytes": 3790,
+      "sha256": "f5ba62b44b5852e3dcbf0df37368833e033509e16a39cfdc4f01dcdb7ceef3d2"
+    },
+    {
+      "path": "repairs/terminal-reauthorize-red.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/terminal-reauthorize-red.log",
+      "bytes": 4391,
+      "sha256": "17e7d13c5721bd845adc7831501fbede7899782181080d9e8b0ec063e65a5923"
+    },
+    {
+      "path": "repairs/terminal-reauthorize-green-1.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/terminal-reauthorize-green-1.log",
+      "bytes": 12458,
+      "sha256": "a5a614c6aa691f07588abd39de6f5a6668cdaa9abccd340abe869d952b5bf553"
+    },
+    {
+      "path": "repairs/terminal-reauthorize-green-2.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/terminal-reauthorize-green-2.log",
+      "bytes": 8789,
+      "sha256": "229564a0c34c30253e59e38e0e92e1d1fc5bf4749590e2cb502a2990451c6656"
+    },
+    {
+      "path": "repairs/terminal-reauthorize-green-3.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/terminal-reauthorize-green-3.log",
+      "bytes": 9767,
+      "sha256": "254035fd79815f96f9d56988ff4f7f70778459a4f681947025ff60aadf2d26f0"
+    },
+    {
+      "path": "repairs/terminal-reauthorize-green-4.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/terminal-reauthorize-green-4.log",
+      "bytes": 9061,
+      "sha256": "9614e5b982ca261b0b3106ed36a01900fbb2f676c486b9d72d3211696cb580f3"
+    },
+    {
+      "path": "repairs/receiver-404-host-red.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/receiver-404-host-red.log",
+      "bytes": 1386,
+      "sha256": "bf5b25d7b6c2aeba609beabad03cb13ba0bb75f32ad404d566908582de09ea70"
+    },
+    {
+      "path": "repairs/receiver-404-host-green.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/receiver-404-host-green.log",
+      "bytes": 2440,
+      "sha256": "c9c9e6216ffdcacf39556edf8f53f3f522ede94674fcdbf44f9a5570a164c699"
+    },
+    {
+      "path": "repairs/skill-preview-params-1.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/skill-preview-params-1.log",
+      "bytes": 901,
+      "sha256": "49bec137e6d59ca70e1d10579980822663d948546c1521f48b70b673393aa8f1"
+    },
+    {
+      "path": "repairs/skill-preview-params-2.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/skill-preview-params-2.log",
+      "bytes": 373,
+      "sha256": "9b70963a46bf2a612d6009177bdaf2c0b8e13bb8216588dade8505936680d097"
+    },
+    {
+      "path": "repairs/full-check-d53f71b.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-d53f71b.log",
+      "bytes": 307,
+      "sha256": "2e488bfe8d2de0c028603eae42870cb324baa060ba9bcdfe3a31605db6b8a555"
+    },
+    {
+      "path": "repairs/full-check-d53f71b-result.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-d53f71b-result.json",
+      "bytes": 608,
+      "sha256": "fcc24de35d21a7ea7a702cb0cdc988500b0aa89c9db538d4a9dce7f93dda079c"
+    },
+    {
+      "path": "repairs/legacy-boundary-relocation.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/legacy-boundary-relocation.log",
+      "bytes": 198,
+      "sha256": "107e10d5c225b32308e0748a4172b55923c26b7d460ac459ca5ac310da3f7152"
+    },
+    {
+      "path": "repairs/legacy-boundary-relocation-tests.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/legacy-boundary-relocation-tests.log",
+      "bytes": 9414,
+      "sha256": "4934625874393bf31c68d1a2618b75c9124b88dcc4b034b7b2dfb1ab775b19e8"
+    },
+    {
+      "path": "repairs/typecheck-legacy-relocation.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/typecheck-legacy-relocation.log",
+      "bytes": 51,
+      "sha256": "db5c96b645fff91890872e0b7343c2a3abf00454754bfc578fba7bbce5bbb99d"
+    },
+    {
+      "path": "repairs/build-modal-grid-final.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/build-modal-grid-final.log",
+      "bytes": 161,
+      "sha256": "c9eb748fe2abed3bc04756f6029cc8708c5b9c1a8faf0c17b4dadbcde45126d1"
+    },
+    {
+      "path": "repairs/remote-bde3de6-readback.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/remote-bde3de6-readback.json",
+      "bytes": 1740,
+      "sha256": "6058b9df973f8a2cf01a0853bb3f0aa69f537680a8f23bf90a8eba2756ec7d9a"
+    },
+    {
+      "path": "repairs/frozen-rail-ui-green.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/frozen-rail-ui-green.log",
+      "bytes": 7926,
+      "sha256": "4e4ff39dd2f87dfdb4f9da0d4c8b65749ef6b3ebf3af643e77063086019ede5b"
+    },
+    {
+      "path": "repairs/frozen-input-readback-final.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/frozen-input-readback-final.json",
+      "bytes": 667,
+      "sha256": "4f7a9485b63c5c0ab63235f5e2773d74faf9ad3cf07694d61cc6adc85539c8cf"
+    },
+    {
+      "path": "repairs/terminal-newline-only-facts.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/terminal-newline-only-facts.json",
+      "bytes": 1435,
+      "sha256": "f829ed79f2e74608c2ff276637073e34f9dba2fe6980877f6ff7bb9d7d511a12"
+    },
+    {
+      "path": "repairs/root-viewed-bde-modals.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/root-viewed-bde-modals.json",
+      "bytes": 4640,
+      "sha256": "8b7245fada18993cdce1dd63dcd9ff774eb95c594d030b803c1d52f7522d6394"
+    },
+    {
+      "path": "repairs/root-viewed-bde-pages.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/root-viewed-bde-pages.json",
+      "bytes": 16747,
+      "sha256": "d6cd918deeb3b53e8428543052f83651a6b5bb2acdb19b8c058ecc13242db87a"
+    },
+    {
+      "path": "repairs/final-source-whitespace-check.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/final-source-whitespace-check.log",
+      "bytes": 260,
+      "sha256": "e18f45e84945ca001dc3ea50cf46ba60662c4ac0ff0015a9c38dc626bec56946"
+    },
+    {
+      "path": "repairs/full-check-bde3de6.log",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-bde3de6.log",
+      "bytes": 551634,
+      "sha256": "4138cfbe9cc609192aa81e90a2015cb3c85d7eb4073c84b5bf2ab360afe5718b"
+    },
+    {
+      "path": "repairs/full-check-bde3de6-result.json",
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/full-check-bde3de6-result.json",
+      "bytes": 608,
+      "sha256": "4bfb56cf06f51e239bd2fe1ba7506b82deedbb6a8463784ea4540270acc4eb3a"
+    }
+  ]
+}

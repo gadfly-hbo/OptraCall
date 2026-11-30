@@ -1,0 +1,146 @@
+{
+  "custodian": "PM /root",
+  "scope": "Original screenshots actually viewed and emitted; not explicit user confirmation",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1201,
+      "sha256": "86bd96d6250d6ac5d08cff6c2cf5ceef636f927715b7d184ec4f665146b26af2"
+    },
+    {
+      "path": "VIEWED.json",
+      "bytes": 18564,
+      "sha256": "9fb45d80a2401826a33a50eb7b7bcf6b06212a5ff0d36751666df5528b03eea2"
+    },
+    {
+      "path": "dist-manifest.json",
+      "bytes": 859,
+      "sha256": "82d8724ac263ee7f377dacb4e11ebc71ac0a5eeb08eebefd5735dc04104db118"
+    },
+    {
+      "path": "screenshots/product-canonical-draft-1024-dark.png",
+      "bytes": 110392,
+      "sha256": "b4a759305420706917b3cd7a715d8a5e3f63db8286a6aca73409ecb3294d52b3"
+    },
+    {
+      "path": "screenshots/product-canonical-drawer-1440-light.png",
+      "bytes": 236199,
+      "sha256": "507b7602984f25cdd65cc2f8e6f312d4a76b0a4748cd9a54adeeefce25abd478"
+    },
+    {
+      "path": "screenshots/product-canonical-task-1440-light.png",
+      "bytes": 223879,
+      "sha256": "b51a3f81a3c07166eba5228f06c1d2e3bc87fb337e2e162587b98c1943a1c21d"
+    },
+    {
+      "path": "screenshots/product-case-return-focus-1440-light.png",
+      "bytes": 162790,
+      "sha256": "e741f594128914bb1ba0e91e82dbf4cf266f42593f6f18428c39ebd96820f503"
+    },
+    {
+      "path": "screenshots/product-current-bad-hash-delivery-1440-light.png",
+      "bytes": 189963,
+      "sha256": "7fd58fbd1d9dbfc696ef481ff3bffab966db3ef2885016345f7643de35d40c4d"
+    },
+    {
+      "path": "screenshots/product-current-bad-hash-delivery-390-dark.png",
+      "bytes": 92000,
+      "sha256": "c3ffefa1fec923670eb9e4be690bd029a399e1d06fdc816bb09893e93a118b40"
+    },
+    {
+      "path": "screenshots/product-current-bad-hash-work-1440-light.png",
+      "bytes": 237455,
+      "sha256": "19c34fabb634e9d9a9fbd1a2df06bb5ac3dadef456068ff3e1dd10ae8fefd91a"
+    },
+    {
+      "path": "screenshots/product-current-claimed-waiting-start-1440-light.png",
+      "bytes": 227918,
+      "sha256": "dfe9fe1ffbd3f5b0c6ac15d4b2ce6a882aeb77fa9c2ab5288ae3c7e2620fea1c"
+    },
+    {
+      "path": "screenshots/product-final-assets-1440-light.png",
+      "bytes": 174215,
+      "sha256": "e4e8c2c4410c35bb9a2a0f8298de445eb4028ff433bb450a6a2a194e94d8b602"
+    },
+    {
+      "path": "screenshots/product-final-delivery-1440-light.png",
+      "bytes": 197049,
+      "sha256": "54bc2183419b85950d6f2f9ea98fedd73d36b2ab0334ab420022ca9e29426d56"
+    },
+    {
+      "path": "screenshots/product-final-delivery-390-dark.png",
+      "bytes": 83597,
+      "sha256": "9b4046fab62a808e5f7daae835f4327448d0c2dd736803b7e98b5b0f635709f9"
+    },
+    {
+      "path": "screenshots/product-final-work-1440-light.png",
+      "bytes": 231463,
+      "sha256": "c59d1c5c3b0d82e79c90e10e9f7253b9cf0731fbb855f6024c97e3eb2de50ecb"
+    },
+    {
+      "path": "screenshots/product-modal-asset-1024-dark.png",
+      "bytes": 204531,
+      "sha256": "f224126ab8e9a99307da7740f558a12700581b7e709478b9d9a46c2c6886a22d"
+    },
+    {
+      "path": "screenshots/product-modal-file-390-dark.png",
+      "bytes": 42186,
+      "sha256": "025f20bdf260e1b720016019556c1022b086bf80614687da5e5e2bfbeb1e4dfb"
+    },
+    {
+      "path": "screenshots/product-modal-file-read-failure-1440-light.png",
+      "bytes": 220313,
+      "sha256": "3251a157d116fd69d140d5887abcea703d06c20871d35cd75ad56595f7623b4b"
+    },
+    {
+      "path": "screenshots/product-modal-file-recovered-1440-light.png",
+      "bytes": 217521,
+      "sha256": "5dee29c59608f7229d0bb8b6d019869d5cfcdbb5f6b327e5546b3e60d52d342f"
+    },
+    {
+      "path": "screenshots/product-modal-graph-relations-390-dark.png",
+      "bytes": 94628,
+      "sha256": "709f465b562102aae3b901b99647d8c878b90c2e592b530ae6289b47e3b136a1"
+    },
+    {
+      "path": "screenshots/product-modal-graph-source-1440-light.png",
+      "bytes": 350152,
+      "sha256": "985a96ffb9bd35eac5a13579c1c35edae90f990efb798870bf840627732e6594"
+    },
+    {
+      "path": "screenshots/product-modal-reference-390-dark.png",
+      "bytes": 99426,
+      "sha256": "3ae85111aee1d2c1b95d8728a51a197eb328327324f80b322030eb41c0df5f4b"
+    },
+    {
+      "path": "screenshots/product-modal-skill-1440-light.png",
+      "bytes": 383329,
+      "sha256": "c1498ccb9a9b9801a75ebf13321b3d18dba1d65404799e0dcf3174c45676648c"
+    },
+    {
+      "path": "screenshots/product-report-final-1440-light.png",
+      "bytes": 185393,
+      "sha256": "1446001371b29a31e19b80fd84b68c7c169f65db57d2fccdf5407f119bc187ba"
+    },
+    {
+      "path": "screenshots/product-report-source-drawer-390-dark.png",
+      "bytes": 75780,
+      "sha256": "2844fb7dff155099235a31e5040479737b8b0e821bca523fae065a772c5ac4d7"
+    },
+    {
+      "path": "screenshots/product-settings-four-sections-1440-light.png",
+      "bytes": 236479,
+      "sha256": "99553db1417c9b54824f65e45ebe66461305c006b150acb8e67f011803f7122e"
+    },
+    {
+      "path": "screenshots/product-settings-four-sections-390-dark.png",
+      "bytes": 89228,
+      "sha256": "b64e75a092d5e0731274bc1e38b4ff8d4cdee344afb953e66d1924f34cfcc4fa"
+    },
+    {
+      "path": "source-equivalence.json",
+      "bytes": 898,
+      "sha256": "3862c2ee7b36a5e6cb443ec665ef3b7d657492e840e25e213b58f49b8f8efb11"
+    }
+  ]
+}

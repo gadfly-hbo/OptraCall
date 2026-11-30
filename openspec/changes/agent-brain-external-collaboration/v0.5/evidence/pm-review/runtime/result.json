@@ -1,0 +1,66 @@
+{
+  "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+  "originalCandidate": "1098159e61035c0c80eb6e7c3b313932792c5b58",
+  "originalConclusion": "FAIL",
+  "finalCandidate": "9404b2ecf96c1941f0ba3c019ce0765881911701",
+  "finalConclusion": "PASS_IN_REVIEWED_SCOPE",
+  "closedOriginalFindings": [
+    "3459-R1",
+    "3459-R2",
+    "3459-R3"
+  ],
+  "newFindings": [
+    {
+      "id": "N1",
+      "severity": "P2",
+      "candidate": "1098159e61035c0c80eb6e7c3b313932792c5b58",
+      "status": "FAIL_FIXED_ON_9404",
+      "evidence": "skill-pinned-file-facts.json"
+    },
+    {
+      "id": "N2",
+      "severity": "P3",
+      "candidate": "1098159e61035c0c80eb6e7c3b313932792c5b58",
+      "status": "FAIL_FIXED_ON_9404",
+      "evidence": "skill-http-facts.json"
+    }
+  ],
+  "trackedSourceEditsByReviewer": false,
+  "dependencyLayout": "untracked node_modules symlink only",
+  "realAccountsModelsBusinessDevicesUsed": false,
+  "commands": [
+    {
+      "candidate": "1098159e61035c0c80eb6e7c3b313932792c5b58",
+      "command": "node --test --test-concurrency=1 tests/local-asset-mcp.test.ts tests/local-asset-mcp-runtime.test.ts tests/local-asset-mcp-host.test.ts tests/external-agent-port-host.test.ts tests/external-agent-port-v2.test.ts tests/external-delivery-read-v2.test.ts tests/external-resume.test.ts tests/external-resume-host.test.ts tests/external-resume-v2.test.ts tests/external-cloud-preserve-host.test.ts tests/data-analysis-skill.test.ts tests/agent-sessions.test.ts tests/strategy-skills-host.test.ts tests/external-mcp-no-override.test.ts",
+      "log": "logs/targeted.log",
+      "exit": 0,
+      "tests": 117,
+      "pass": 116,
+      "skip": 1
+    },
+    {
+      "candidate": "1098159e61035c0c80eb6e7c3b313932792c5b58",
+      "command": "node scripts/check-agent-session-boundary.mjs",
+      "log": "logs/boundary.log",
+      "exit": 1,
+      "classification": "test dependency symlink layout; AST separately passes"
+    },
+    {
+      "candidate": "9404b2ecf96c1941f0ba3c019ce0765881911701",
+      "command": "node --test --test-concurrency=1 tests/local-asset-mcp-runtime.test.ts tests/local-asset-mcp-host.test.ts tests/data-analysis-skill.test.ts tests/external-delivery-read-v2.test.ts",
+      "log": "recheck-9404/logs/delta-tests.log",
+      "exit": 0,
+      "tests": 24,
+      "pass": 23,
+      "skip": 1
+    },
+    {
+      "candidate": "9404b2ecf96c1941f0ba3c019ce0765881911701",
+      "command": "node --test --test-concurrency=1 tests/local-skill-preview-host.test.ts tests/task-skill-pinned-members.test.ts",
+      "log": "recheck-9404/logs/skill-new-tests.log",
+      "exit": 0,
+      "tests": 2,
+      "pass": 2
+    }
+  ]
+}

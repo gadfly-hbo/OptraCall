@@ -1,0 +1,20 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: /api/service-connections/github/verify: {"code":"service_read_tools_unavailable","message":"服务连接未完成，请核对当前账号、权限和原操作记录。"}
+
+502 !== 200
+
+    at request (file:///workspace/OptraCall/.local/issue155-review-2/runtime/independent-chain.mjs:90:292)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///workspace/OptraCall/.local/issue155-review-2/runtime/independent-chain.mjs:93:17 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 502,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v25.9.0

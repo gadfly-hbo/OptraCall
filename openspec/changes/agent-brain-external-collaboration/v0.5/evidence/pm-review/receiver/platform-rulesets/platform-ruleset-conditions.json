@@ -1,0 +1,94 @@
+{
+  "title": "个人仓库专用App + 分层ruleset：公开官方合同与未证明边界",
+  "generatedAt": "2026-11-30T07:56:43.973541+00:00",
+  "scope": "PM请求的后续实现前建议；只读公开官方研究，不是6d67已实现能力。无真实App/凭据/安装/保护写入。6d67专项FAIL不变。",
+  "verdict": "CONDITIONALLY FEASIBLE：维护者专用GitHub App可用于个人账户仓库，避免假设内建Actions集成一定可列入ruleset bypass。完整bypass actors可见性与实际自动签名必须通过真实响应证明；本轮NOT_RUN，不能称个人仓库接入已完成。",
+  "minimalPolicy": [
+    {
+      "id": "RP1",
+      "condition": "两个独立active branch ruleset，准确匹配运行ref R",
+      "detail": "update gate中只设update限制，parameters.update_allows_fetch_and_merge明确false，bypass_actors完整且仅登记可信App的Integration稳定ID、bypass_mode=always。不得有User/RepositoryRole/Team/OrganizationAdmin/DeployKey或陌生App。App ID、installation ID、bot账户ID是不同身份。"
+    },
+    {
+      "id": "RP2",
+      "condition": "force/delete保护不授App bypass",
+      "detail": "另一独立active ruleset对R包含non_fast_forward与deletion，bypass_actors必须是实际返回的空数组。若把这些规则与带App always bypass的update gate合在同一个ruleset，App也能绕过force/delete，不能证明所需不回退保护。"
+    },
+    {
+      "id": "RP3",
+      "condition": "核完整实际规则集合与可写性",
+      "detail": "先GET rules/branches/{R}有界分页取得所有active有效规则，再取完整ruleset详情（含父级），核target/conditions/enforcement/完整bypass列表。缺字段、未知条件/分页不足、evaluate/disabled不算保护。规则叠加取最限制；另有PR/checks/merge_queue/deployment或经典锁分支等阻碍当前写法时不得仅因最低三规则存在就ready。"
+    },
+    {
+      "id": "RP4",
+      "condition": "管理员正常push受约束，仍信任其不篡改配置",
+      "detail": "空bypass的保护组不允许管理员仅凭角色正常force/delete；但仓库owner/admin仍可编辑/停用ruleset或管理App。这不能用ruleset自身永久排除。保留明确管理员/保护不回退信任前提，Host按整个D/ref共享已证head防已见历史回退，不能只按work。"
+    },
+    {
+      "id": "RP5",
+      "condition": "先安装验证，再开放业务入口",
+      "detail": "维护者先登记空genesis和确切保护，再完成全合成Issue的真实issue_comment→合法claim/交付或cancel→CAS/marker/ACK。用专用App token发ACK会触发事件，receiver须跳过自身稳定bot账户，不能依赖GITHUB_TOKEN递归抑制；不创建新READY业务marker或常驻服务。"
+    }
+  ],
+  "readerAuthorization": {
+    "endpointMinimum": "官方GET /repos/{owner}/{repo}/rules/branches/{branch}、/rulesets及/rulesets/{id}的细粒度最低权限是Metadata(read)。它只说明能读端点，不保证敏感bypass_actors返回。",
+    "additionalFieldContract": "GET ruleset官方明确：仅请求者对ruleset有write access时返回bypass_actors。官方角色文档将repo admin或自定义edit repository rules角色列为可管理规则者；普通repo read/write代码权限不等于可写ruleset。",
+    "exactTokenScopeGap": "公开资料没有明确承诺“人类有admin角色＋fine-grained Administration(read)”一定满足该字段的额外可见性检查。不能将它预写成PASS。Administration(write)是官方可修改ruleset的权限，但这是更强凭据，不能为了读取在代码中自动申请/升级，也不能称最小只读权限。",
+    "requiredProductionBehavior": "产品只GET；维护者提供能返回完整bypass_actors的证明凭据，安装检查核实际字段存在且为数组。未返回字段、403/404、权限变化时unproven。若部署要求凭据本身严格只读，完整actors可见性在未现场证明前为UNKNOWN。Host仍经原连接/作用域/epoch读取，原连接凭据不够不能暗换身份或伪造空列表。",
+    "noPermanentPermissionClaim": "一次旧marker不能永久替代当前规则证明；token权限不足或日志保留期失效时保旧已证事实并暂停新外派。"
+  },
+  "dedicatedAppAuthentication": {
+    "officialFlow": "维护者把专用App安装到确切个人账户仓库；Actions内由已审入口用App私钥RS256 JWT向POST /app/installations/{installation_id}/access_tokens临时取token。JWT issuer为App client ID或App ID，iat容许漂移，exp不超过未来10分钟；installation token通常1小时。请求repository_ids限制为当前numeric repo ID，permissions取安装已授子集；验证响应实际权限/仓库/到期时间，不能读事件正文自授ID。",
+    "minimumPermissions": "状态blob/tree/commit/ref写入需Contents(write)，ACK需Issues(write)。若读run/job/log等仍用同token，需要Actions(read)；若全部证明读取由专门evidence凭据承担，写者不必为这些读取额外扩权。Metadata(read)为基础；安装token不能超出App安装已有权限。checkout所用GITHUB_TOKEN与状态写App身份分开。",
+    "seamBoundary": "无需新Runtime/常驻服务或业务Agent持私钥；Node内置crypto足以实现标准JWT。私钥/JWT/token不得进入日志、marker、Issue、Host公开配置或模型上下文。缺配置/错App/错installation/错repo/过期/权限不符均失败关闭，不能退回未登记写者。",
+    "claimLimit": "这是官方认证机制可行性，不是本轮成功签发/真实App安装的证据。"
+  },
+  "signatureAndWriter": {
+    "officialBotCondition": "官方bot签名文档要求真实认证为App/bot且请求无自定义author/committer/signature。REST Create Git commit接受App installation token并需Contents(write)，响应包含verification；默认author/committer来自认证信息。",
+    "necessaryNotAnObservedSuccess": "省略字段和配置App ID不能替代真实签名事实。REST该页没有无条件保证本轮请求一定自动签名。本轮没有真实签名创建；实际POST/GET必须验证verification.verified=true/reason=valid及稳定bot账户、exact tree/parent/message，再允许ref接受。签名只证身份，不证本次workflow/run，仍核exact marker。",
+    "identityMapping": "规则中的Integration actor_id是App ID；提交关联的author/committer.id是bot账户ID，不可互相代用。配置登记及真实响应须证明匹配；不能拿run.actor（触发人）或/user安装令牌失败后的猜测当写者。",
+    "documentedFallbackOnly": "官方GraphQL createCommitOnBranch明确描述在支持时自动签名、以当前HEAD作父并更新ref，expectedHeadOid提供精确旧head条件；但其committer与web界面一致、author是凭据owner，不能直接沿现有committer.id=App bot的规则。此项仅备查，不建议本轮未经新审查替换API，也未执行。"
+  },
+  "mustTestBeforeClaimingSupport": [
+    "原形状返回缺bypass_actors、未知actor、管理员/Team/User/DeployKey、错误App ID、pull_request-only bypass、无bypass的update导致合法App也不能写。",
+    "两组规则与单组混用正负例；force/delete任何writer（包括可信App）受独立保护。",
+    "准确ref命中/排除、父级规则、非active、分页/预算、旧响应/账号改变、规则元数据可见但完整actors不可见。",
+    "专用App真实签名commit、稳定bot身份、当前规则下能正常fast-forward；其余写者不能更新运行ref。工程fixture通过不代这次真实安装实证。",
+    "JWT错签名/issuer/过期/installation/repo；token过期/权限降级；错误响应不记录任何密钥/JWT/token。",
+    "App ACK触发自己事件不循环写状态；post-CAS无marker仍冻结；缺当前证据不能借旧安装marker常驻ready。"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.github.com/en/rest/repos/rules#get-a-repository-ruleset",
+      "facts": "Metadata(read)端点权限；bypass_actors额外要求ruleset write access；active有效规则/规则类型/actor种类"
+    },
+    {
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository",
+      "facts": "repo admin/custom edit repository rules角色；个人仓库计划条件；GitHub Apps可作为bypass"
+    },
+    {
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets",
+      "facts": "全部适用ruleset和经典保护叠加、最严格规则生效"
+    },
+    {
+      "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/authenticating-as-a-github-app-installation",
+      "facts": "个人账户/仓库安装与临时installation token、限仓库/权限、1h有效期"
+    },
+    {
+      "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app",
+      "facts": "RS256、iat/exp/iss约束、AppID与clientID"
+    },
+    {
+      "url": "https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification#signature-verification-for-bots",
+      "facts": "App/bot与无自定义author/committer/signature的签名条件"
+    },
+    {
+      "url": "https://docs.github.com/en/rest/git/commits#create-a-commit",
+      "facts": "installation token/Contents(write)、默认作者与verification实际响应"
+    },
+    {
+      "url": "https://docs.github.com/en/graphql/reference/commits#createcommitonbranch",
+      "facts": "可选备查：自动签名if supported、作者/committer语义、expectedHeadOid"
+    }
+  ]
+}

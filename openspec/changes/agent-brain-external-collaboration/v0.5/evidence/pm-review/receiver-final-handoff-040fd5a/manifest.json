@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "candidate": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+  "scope": "Independent local all24objects plus3actualremoteGET readback; no source/test/runtime rerun",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "bytes": 1489,
+      "sha256": "d7169575003fdfd9cc118a1e655b685983e6adf62be10771c3ce64b5aadec10b"
+    },
+    {
+      "path": "git-object-readback.json",
+      "bytes": 10409,
+      "sha256": "c0f220d5123fd26b4b7fd84bc6bc4463e9da3e63fb7c772ec1328b374f103d18"
+    },
+    {
+      "path": "remote-readback.json",
+      "bytes": 3866,
+      "sha256": "0ca6c1139b14a42669661a8ec601730d69da550caa845e11e93842ca198d2f06"
+    }
+  ],
+  "safeWhitelistOnly": true,
+  "oldPackagesUnchanged": true,
+  "privateCredentialsNativeOrProviderTranscriptsExported": false
+}

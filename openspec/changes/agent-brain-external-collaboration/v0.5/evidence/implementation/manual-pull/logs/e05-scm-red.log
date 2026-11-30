@@ -1,0 +1,115 @@
+✔ E04: issue_read get/get_comments reach the connector with the official arguments and never journal a foreground call (38.380208ms)
+✔ E04: page/perPage hard bounds are enforced before any call (25.726ms)
+✔ E04: get_file_contents only accepts a full 40-hex commit ref and a safe bounded path (24.232209ms)
+✔ E04: repository scope, service, tool kind and read permission are checked against the binding (56.188125ms)
+✔ E04: cancellation fails closed before and during the call (28.792208ms)
+✔ E04: a disconnected or mid-call changed account refuses the read and discards the late value (39.302583ms)
+✔ E04: read results are scrubbed of credential material (28.976792ms)
+✖ E05: list_branches reaches the connector with official bounded pagination arguments (31.180625ms)
+✖ E05: get_commit only accepts a full 40-hex sha and normalizes it to lowercase (29.612083ms)
+✖ E05: get_workflow_run only accepts a positive integer run id (34.178ms)
+✖ E05: the new read tools keep the original permission, cancellation and epoch gates (73.197541ms)
+✖ E05: a mid-call account change on a new tool refuses the read and discards the late value (36.152333ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 7
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1151.565375
+
+✖ failing tests:
+
+test at tests/service-connection-host-read.test.ts:187:1
+✖ E05: list_branches reaches the connector with official bounded pagination arguments (31.180625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'rejected'
+  - 'succeeded'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/service-connection-host-read.test.ts:190:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'rejected',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/service-connection-host-read.test.ts:211:1
+✖ E05: get_commit only accepts a full 40-hex sha and normalizes it to lowercase (29.612083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'rejected'
+  - 'succeeded'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/service-connection-host-read.test.ts:214:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'rejected',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/service-connection-host-read.test.ts:226:1
+✖ E05: get_workflow_run only accepts a positive integer run id (34.178ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'rejected'
+  - 'succeeded'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/service-connection-host-read.test.ts:229:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'rejected',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/service-connection-host-read.test.ts:241:1
+✖ E05: the new read tools keep the original permission, cancellation and epoch gates (73.197541ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'invalid_service_operation'
+  - 'service_permission_missing'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/service-connection-host-read.test.ts:252:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid_service_operation',
+    expected: 'service_permission_missing',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/service-connection-host-read.test.ts:265:1
+✖ E05: a mid-call account change on a new tool refuses the read and discards the late value (36.152333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/service-connection-host-read.test.ts:274:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

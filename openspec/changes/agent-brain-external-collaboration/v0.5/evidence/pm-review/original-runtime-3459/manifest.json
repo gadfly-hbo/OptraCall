@@ -1,0 +1,318 @@
+{
+  "candidate": "3459f7650e98cc1336132b857416e6746d050055",
+  "baseline": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+  "environment": {
+    "node": "v25.9.0",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "arch": "x86_64",
+    "sourceRoot": "/workspace/OptraCall-review-155-v05",
+    "outputRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/runtime",
+    "realAccountsModelsBusinessData": false,
+    "outboundNetworkUsed": false
+  },
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 5639,
+      "sha256": "6444be652979ada8284d5eda7fbd2ebf836a8e94204adb4d1d5c42ac1dc95b98"
+    },
+    {
+      "path": "docs/engineering-workflow.md",
+      "bytes": 66816,
+      "sha256": "52acc3fd2fc770a47892f38a118dd8d2423925fc01ce5678c68b34e5c6de16f9"
+    },
+    {
+      "path": "docs/agent-session-integration.md",
+      "bytes": 33663,
+      "sha256": "b96657d443e8434f348bc4dcd298007e43e6d097aa279db8b5133eb9c780f086"
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/spec.md",
+      "bytes": 31571,
+      "sha256": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c"
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/tasks.md",
+      "bytes": 6482,
+      "sha256": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703"
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html",
+      "bytes": 108566,
+      "sha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/demo-guide.md",
+      "bytes": 5352,
+      "sha256": "0c66e3361289f38d1b59e27c0bd597e821d1eb213e6a4254c3d70b1c2700585f"
+    }
+  ],
+  "commands": [
+    {
+      "name": "targeted-tests",
+      "cwd": "/workspace/OptraCall-review-155-v05",
+      "command": "PATH=/home/agent/.npm/_npx/8f41b8c1dcbbced9/node_modules/node/bin:$PATH TMPDIR=/workspace/OptraCall/.local/issue155-v05-review-3459/runtime/tmp node --test --test-concurrency=1 tests/local-asset-mcp.test.ts tests/local-asset-mcp-runtime.test.ts tests/local-asset-mcp-host.test.ts tests/local-asset-mcp-graph-host.test.ts tests/external-delivery-read-v2.test.ts tests/external-resume.test.ts tests/external-resume-host.test.ts tests/external-resume-v2.test.ts tests/external-mcp-no-override.test.ts",
+      "exit": 0,
+      "log": "logs/targeted-tests.log"
+    },
+    {
+      "name": "adjacent-tests",
+      "cwd": "/workspace/OptraCall-review-155-v05",
+      "command": "PATH=<Node25.9.0> TMPDIR=<runtime/tmp> node --test --test-concurrency=1 tests/agent-sessions.test.ts tests/data-analysis-skill.test.ts tests/strategy-skills-host.test.ts tests/semantic-context-reader.test.ts tests/semantic-context-service.test.ts tests/external-disclosures.test.ts tests/external-dispatch-v2.test.ts",
+      "exit": 0,
+      "log": "logs/adjacent-tests.log"
+    },
+    {
+      "name": "boundary",
+      "cwd": "/workspace/OptraCall-review-155-v05",
+      "command": "PATH=<Node25.9.0> TMPDIR=<runtime/tmp> node scripts/check-agent-session-boundary.mjs",
+      "exit": 0,
+      "log": "logs/boundary-check.log"
+    },
+    {
+      "name": "runhost-probe",
+      "cwd": "/workspace/OptraCall-review-155-v05",
+      "command": "PATH=<Node25.9.0> TMPDIR=<runtime/tmp> node /workspace/OptraCall/.local/issue155-v05-review-3459/runtime/runhost-probe.ts",
+      "exit": 0,
+      "behavior_result": "See JSON; exit0 is execution success, not behavior PASS",
+      "log": "logs/runhost-probe.log"
+    },
+    {
+      "name": "supplement-disclosure-probe",
+      "cwd": "/workspace/OptraCall-review-155-v05",
+      "command": "PATH=<Node25.9.0> TMPDIR=<runtime/tmp> node /workspace/OptraCall/.local/issue155-v05-review-3459/runtime/supplement-disclosure-probe.ts",
+      "exit": 0,
+      "behavior_result": "See JSON; exit0 is execution success, not behavior PASS",
+      "log": "logs/supplement-disclosure-probe.log"
+    },
+    {
+      "name": "supplement-source-probe",
+      "cwd": "/workspace/OptraCall-review-155-v05",
+      "command": "PATH=<Node25.9.0> TMPDIR=<runtime/tmp> node /workspace/OptraCall/.local/issue155-v05-review-3459/runtime/supplement-source-probe.ts",
+      "exit": 0,
+      "behavior_result": "See JSON; exit0 is execution success, not behavior PASS",
+      "log": "logs/supplement-source-probe.log"
+    },
+    {
+      "name": "continuation-gates-probe",
+      "cwd": "/workspace/OptraCall-review-155-v05",
+      "command": "PATH=<Node25.9.0> TMPDIR=<runtime/tmp> node /workspace/OptraCall/.local/issue155-v05-review-3459/runtime/continuation-gates-probe.ts",
+      "exit": 0,
+      "behavior_result": "See JSON; exit0 is execution success, not behavior PASS",
+      "log": "logs/continuation-gates-probe.log"
+    },
+    {
+      "name": "continuation-gates2-probe",
+      "cwd": "/workspace/OptraCall-review-155-v05",
+      "command": "PATH=<Node25.9.0> TMPDIR=<runtime/tmp> node /workspace/OptraCall/.local/issue155-v05-review-3459/runtime/continuation-gates2-probe.ts",
+      "exit": 0,
+      "behavior_result": "See JSON; exit0 is execution success, not behavior PASS",
+      "log": "logs/continuation-gates2-probe.log"
+    },
+    {
+      "name": "delivery-metadata-budget-probe",
+      "cwd": "/workspace/OptraCall-review-155-v05",
+      "command": "PATH=<Node25.9.0> TMPDIR=<runtime/tmp> node /workspace/OptraCall/.local/issue155-v05-review-3459/runtime/delivery-metadata-budget-probe.ts",
+      "exit": 0,
+      "behavior_result": "See JSON; exit0 is execution success, not behavior PASS",
+      "log": "logs/delivery-metadata-budget-probe.log"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "continuation-gates-probe.ts",
+      "bytes": 6126,
+      "sha256": "fd8b62ee13a4befe96c5fd33cffba41fec32a7bc0fe537925af275ded9270850"
+    },
+    {
+      "path": "continuation-gates2-probe.ts",
+      "bytes": 6127,
+      "sha256": "c80e9bd0e73fc962c694e84e5b32609440d0112fc55da8025493ad14e32ea433"
+    },
+    {
+      "path": "delivery-metadata-budget-facts.json",
+      "bytes": 2403,
+      "sha256": "668b5dac3ef0c2a9cd9d89bc7d124bc2bf74d9090cdeefbc9486eb39050e9db9"
+    },
+    {
+      "path": "delivery-metadata-budget-probe.ts",
+      "bytes": 3530,
+      "sha256": "0b3fe22f92cb9d69d7946503c54273db3b6061a55a220a9716fddf17f31ae94e"
+    },
+    {
+      "path": "gates/configuration-route-changed/data/projects/bddf809b-b243-4d98-a14c-181bdf21b565/tasks/13541cde-98cf-4b5d-9211-6cff0146e2cc/sessions/2026-11-30T05-16-42-680Z_01a22ae2-4937-7603-b6c1-eb4b062e56cb.jsonl",
+      "bytes": 125765,
+      "sha256": "bacb466bc9dba1152b8260360f3372d389fd7b784ea44f41489a06586c709ccf"
+    },
+    {
+      "path": "gates/facts.json",
+      "bytes": 9152,
+      "sha256": "965ff35375d77254fa17f46db4e1a8e4a32f83b2f4ade2776d49f0db00f884e9"
+    },
+    {
+      "path": "gates/goal-stage-changed/data/projects/edfde243-74ba-4fcd-aeab-7a6dd61e65c8/tasks/5af91b33-9f52-48cf-bc64-10c283ddfe09/sessions/2026-11-30T05-16-54-474Z_01a22ae2-7749-72a7-9867-1132af6f010a.jsonl",
+      "bytes": 131605,
+      "sha256": "cd6fbb6e7dbf816ba7d9360915c8ff8addf4129d8576ca2d41440d3f31809627"
+    },
+    {
+      "path": "gates/native-forked/data/projects/fa0737e6-0f49-468a-a817-7ab32af93f76/tasks/e6e1b996-06df-4edb-819d-e5fb6857efa2/sessions/2026-11-30T05-17-06-121Z_01a22ae2-a4c7-701a-a16f-f3ab5529fe75.jsonl",
+      "bytes": 126273,
+      "sha256": "c26f79a0f70cb9ae564b79a09f57d96e9bcd329fa1782fc31a3d3a5e12c419fa"
+    },
+    {
+      "path": "gates/native-forked/data/projects/fa0737e6-0f49-468a-a817-7ab32af93f76/tasks/e6e1b996-06df-4edb-819d-e5fb6857efa2/sessions/2026-11-30T05-17-07-090Z_01a22ae2-a892-701a-a16f-f3ad753f958d.jsonl",
+      "bytes": 124303,
+      "sha256": "4e66a060bcc58a2d88ba5411895a37393d50786da78f1ca84d1521f43b867ec0"
+    },
+    {
+      "path": "gates2/configuration-route-changed/data/projects/91185aa4-8317-435a-ab35-a224a7d85233/tasks/cfc1b415-9263-4a04-9353-313e1de1a064/sessions/2026-11-30T05-17-52-627Z_01a22ae3-5a72-73d1-b336-7aa95db6cda8.jsonl",
+      "bytes": 125771,
+      "sha256": "4f211d14b5f81681f09bdad37aacd090248fa4185ae0d0bd4c299453855f7d71"
+    },
+    {
+      "path": "gates2/facts.json",
+      "bytes": 10297,
+      "sha256": "8bc533b8e5946a43c7e4e75f1232d79d168de62749802d5263b967d7bbef3fbc"
+    },
+    {
+      "path": "gates2/goal-stage-changed/data/projects/93c8ed2f-c08e-47fa-82d7-a23840209b6e/tasks/d1b72542-61a3-4bca-a3f8-e48261eaaea7/sessions/2026-11-30T05-18-07-257Z_01a22ae3-9398-709e-81fc-c73da0695c7c.jsonl",
+      "bytes": 131613,
+      "sha256": "ba5e35f22c2b5f598b9d057c42faeb4ffeca77c7cabbb187ccd43a1aee046f15"
+    },
+    {
+      "path": "gates2/native-forked/data/projects/fdad247c-734c-42f8-9ddd-f2c79dd2fe45/tasks/99c2e199-8739-4375-b9a6-752d09591cb1/sessions/2026-11-30T05-18-22-760Z_01a22ae3-d027-74da-bde1-54b7d4726c53.jsonl",
+      "bytes": 126279,
+      "sha256": "7911484a9f2039a6f4b5458523ac7aeed9938dc2f1fb0ed498c8da11e710f345"
+    },
+    {
+      "path": "gates2/native-forked/data/projects/fdad247c-734c-42f8-9ddd-f2c79dd2fe45/tasks/99c2e199-8739-4375-b9a6-752d09591cb1/sessions/2026-11-30T05-18-23-436Z_01a22ae3-d2cc-74da-bde1-54b86907efad.jsonl",
+      "bytes": 130195,
+      "sha256": "5d238a91b3d14e5da98f834cfdae9c95aa973ce6a74447d71fbce3bae514cded"
+    },
+    {
+      "path": "logs/adjacent-tests.log",
+      "bytes": 9182,
+      "sha256": "785b2aa47a13585846b23f41ae69364761605b2d58144ccb64f0decf4f125bcc"
+    },
+    {
+      "path": "logs/boundary-check.log",
+      "bytes": 103,
+      "sha256": "80e06a6d9f054eaa36ab0f102528467f135f8d3ab21ec85702207d0c69b889b0"
+    },
+    {
+      "path": "logs/continuation-gates-probe.log",
+      "bytes": 6185,
+      "sha256": "ecea3fff74a2c6bdfaadcb2471565c15f6ffa756f228af83d3e85737ca93d32c"
+    },
+    {
+      "path": "logs/continuation-gates2-probe.log",
+      "bytes": 6190,
+      "sha256": "e642f429363f776013baba85bb6ad881ed3976bd31ba6343a4f6fdbdf8a1a0ad"
+    },
+    {
+      "path": "logs/delivery-metadata-budget-probe.log",
+      "bytes": 2404,
+      "sha256": "5210f63af475010dee24f33474e15001df4292151eacf1ae5c25373b4f594279"
+    },
+    {
+      "path": "logs/runhost-probe.log",
+      "bytes": 47776,
+      "sha256": "3c35c582dad3ae9ce3ec625049a11258bac2ceff2045e9e40ebf8e9912ef8dbb"
+    },
+    {
+      "path": "logs/supplement-disclosure-probe.log",
+      "bytes": 914,
+      "sha256": "cab615e06d23788e461392825f1055e995906af9a4ee2e5c0345dbfdcb76ff7f"
+    },
+    {
+      "path": "logs/supplement-source-probe.log",
+      "bytes": 914,
+      "sha256": "6208e187ba22dde925462d59be6c6ac99a4e1629af088f1439ada147bc277574"
+    },
+    {
+      "path": "logs/targeted-tests.log",
+      "bytes": 8035,
+      "sha256": "99c18963824c3b03a69f7404a8380c02e548cc1c3734bcac06773ce6639ed718"
+    },
+    {
+      "path": "matrix.csv",
+      "bytes": 16224,
+      "sha256": "d85be69f2eecc92905e118919ea9e32e2666764299a42e9e326491aa335e6c95"
+    },
+    {
+      "path": "matrix.json",
+      "bytes": 24254,
+      "sha256": "4449697d5d995553d8b8ee670846f061cc96f358347b08c509d62d08d673a79c"
+    },
+    {
+      "path": "probe-host/data/projects/16776fae-38f4-4bef-b36d-f396ec6e2dd2/tasks/31083787-7b3e-48d0-ba4b-7e326dcb9220/sessions/2026-11-30T05-13-57-972Z_01a22adf-c5d2-775d-b970-980aa59e206b.jsonl",
+      "bytes": 179995,
+      "sha256": "33204467812a56a01f2471e7094c739093daf8fc248d2fa5f4f419a220dbde58"
+    },
+    {
+      "path": "probe-host/projects/16776fae-38f4-4bef-b36d-f396ec6e2dd2/060_reports/independent-external-reviewed.md",
+      "bytes": 75,
+      "sha256": "f718d949a632f089501d8d32d473b1069631d322fd4c5dbc4c909990d5df279e"
+    },
+    {
+      "path": "probe-host/projects/16776fae-38f4-4bef-b36d-f396ec6e2dd2/060_reports/independent-internal.md",
+      "bytes": 85,
+      "sha256": "fd1f47d1d1c69c1ad5c133a19f177bba19e0eeafa51cf6b1d2f6ca8ea4d9b346"
+    },
+    {
+      "path": "report.md",
+      "bytes": 11116,
+      "sha256": "330d51b363e174640e7e9bbe92c324b00f4d432db2bd4dfc9e51153531ec6c9b"
+    },
+    {
+      "path": "result.json",
+      "bytes": 987,
+      "sha256": "9c98db51ed37584cda7c51a51a4218de6af352ffbd8b9c578497c0433fc0f3e9"
+    },
+    {
+      "path": "runhost-facts.json",
+      "bytes": 47775,
+      "sha256": "0a9279ce4926a628a0e1bc98094de0ee9aa627c6553fd0d87d5017345873d220"
+    },
+    {
+      "path": "runhost-output.json",
+      "bytes": 133,
+      "sha256": "e46254f681832a248a0b54cb3828fe4f7f05c6fbde60f1aafd5d828a5a33b593"
+    },
+    {
+      "path": "runhost-probe.ts",
+      "bytes": 9114,
+      "sha256": "86e0ca7d1e26d54b7bc3e337159c5ae48daf1a6f78880a2b9622de6a16b1c3f7"
+    },
+    {
+      "path": "runhost-provider-requests.json",
+      "bytes": 3056255,
+      "sha256": "c47092b5bad9c326544bb0b785f11571d1dbf3855bba5463eeae9494b7c7dba6"
+    },
+    {
+      "path": "supplement-disclosure-facts.json",
+      "bytes": 5613,
+      "sha256": "3fa7f9368e7d2c227597f3bdbe9a61594c21cfe24891a0e661fb71db595fbba5"
+    },
+    {
+      "path": "supplement-disclosure-probe.ts",
+      "bytes": 4199,
+      "sha256": "fce630ea586a28ec625c006f89335c4bb8c105286e2e91a5e577166b902a11bf"
+    },
+    {
+      "path": "supplement-source-facts.json",
+      "bytes": 6205,
+      "sha256": "69da9b0037c22bba75eb705eb3295cff2fe15f63d7d440a355c569551ae31b99"
+    },
+    {
+      "path": "supplement-source-probe.ts",
+      "bytes": 5008,
+      "sha256": "0776730f9d41a87571d0a754d52f9dbabb074a646f0b24c930b3f2f22aa40127"
+    },
+    {
+      "path": "write-review-report.py",
+      "bytes": 29706,
+      "sha256": "c83779b7aa3678410eb6eeadaff3b280d4b1fecd206943563ad763416d62326a"
+    }
+  ]
+}

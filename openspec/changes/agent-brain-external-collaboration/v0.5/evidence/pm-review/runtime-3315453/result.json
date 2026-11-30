@@ -1,0 +1,50 @@
+{
+  "candidate": "331545370bd75e8dd5004a3d969a6bba28a19c99",
+  "productSource": "52aea8064da415ed537781471d8ef0b2aec3e878",
+  "uiAndMC01CleanupScope": "PASS",
+  "overallPass": false,
+  "openFinding": {
+    "id": "CNR-P2",
+    "status": "OPEN",
+    "causalProof": "Original publicdomain close barrier exposes ready/perRefbusy vs taskScopedbusy discrepancy; actual efHTTPtail matches; no direct historic occupancy logged"
+  },
+  "actualTests": {
+    "ui": {
+      "tests": 67,
+      "pass": 67,
+      "skip": 0
+    },
+    "MC01Normal": {
+      "tests": 1,
+      "pass": 1,
+      "exit": 0
+    },
+    "MC01FixedFault": {
+      "naturalSeconds": 10.259876633001113,
+      "exit": 1,
+      "expectedStartupFAILPreserved": true
+    },
+    "MC01UnfixedFault": {
+      "failedAtMilliseconds": 10080.107419,
+      "aliveAfter16Seconds": true,
+      "ownProcessGroupSIGTERM": true
+    }
+  },
+  "originalClassifierFAILPreserved": true,
+  "fullcheckEF": {
+    "tests": 4352,
+    "pass": 4150,
+    "fail": 3,
+    "skip": 199,
+    "exit": 1,
+    "rawSHA256Verified": true
+  },
+  "assertions": {
+    "exactRestOfFileUnchanged": true,
+    "countBefore": 131,
+    "countAfter": 131,
+    "deadlinesUnchanged": true
+  },
+  "realAccountsModelsBusinessDevices": false,
+  "matrixRows": 16
+}

@@ -1,0 +1,22 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"type":"run.settled","requestId":"8c232f93-e9a1-42b2-84f0-f16e21d3052c","outcome":"failed","diagnostic":{"code":"request_failed","stage":"native_request","message":"原生模型请求未能完成，具体原因尚未确定。","retryCount":3},"projectId":"4248aa34-b258-4689-9b2e-38c089d02368","taskId":"c042d4df-4b95-4caa-b2b8-7b64adca00e5"}
++ actual - expected
+
++ 'failed'
+- 'completed'
+
+    at turn (file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/normal-graph-probe.ts:21:296)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/normal-graph-probe.ts:32:14 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'failed',
+  expected: 'completed',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v25.9.0

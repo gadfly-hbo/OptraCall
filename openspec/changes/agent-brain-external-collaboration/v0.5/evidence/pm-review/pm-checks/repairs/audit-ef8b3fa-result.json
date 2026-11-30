@@ -1,0 +1,19 @@
+{
+  "candidate": "ef8b3fa7fcefc94948e1b816c579f06b533cf723",
+  "command": [
+    "npm",
+    "audit",
+    "--audit-level=high",
+    "--json"
+  ],
+  "exit": 0,
+  "atUTC": "2026-11-30T10:07:05.302895+00:00",
+  "vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 2,
+    "high": 0,
+    "critical": 0,
+    "total": 2
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "method": "GitHub connector fetch_file base64 actual decoded bytes vs local fixed files",
+  "files": [
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-1544fb1/manifest.json",
+      "bytes": 1895,
+      "sha256": "9c16ce76b57a4294463b4be2ac27b5f9e28c45b6b4bd9fa451fb392113b149e1",
+      "remoteBlob": "a8df076d809e2f037cbc2084d1b439290e536b27",
+      "actualDecodedBytesEqual": true
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-e53ddef/manifest.json",
+      "bytes": 1748,
+      "sha256": "eb3dc577d2a0880b2f257163904489432f20797b5ae2237af4e50b9cdb4ea490",
+      "remoteBlob": "e4df563a062c8ae89418838c49612d1d25a93eff",
+      "actualDecodedBytesEqual": true
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-history/manifest.json",
+      "bytes": 19528,
+      "sha256": "284a5c05e6e252be808ecd6a532638af6d9112acb818ec00df9803fb2c6e2666",
+      "remoteBlob": "526844391e419d22cfea3218017ac7802eabc40a",
+      "actualDecodedBytesEqual": true
+    },
+    {
+      "path": "src/host/ui/ExternalReadDialog.tsx",
+      "bytes": 2119,
+      "sha256": "b4f7e0fbf8269a3e7dfe41dd0bbc07ee850ce89d2dbe0d196262e8dacc72ac56",
+      "remoteBlob": "ac31df6d424cb41b382c209df0c59c545708354c",
+      "actualDecodedBytesEqual": true
+    },
+    {
+      "path": "src/host/ui/external-dispatch.css",
+      "bytes": 26035,
+      "sha256": "bb8364f50fcc50c43511cef73cabbb6b41d7fcd1c54d17277181af0a4f41bc9c",
+      "remoteBlob": "9451682c1e5aaef406b082b3dee8b5c1651de044",
+      "actualDecodedBytesEqual": true
+    }
+  ]
+}

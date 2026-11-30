@@ -1,0 +1,89 @@
+[
+  {
+    "id": "confirmed-auto-false-preview",
+    "ok": true
+  },
+  {
+    "id": "confirmed-skill-version-package-identity",
+    "ok": true
+  },
+  {
+    "id": "confirmed-asset-missing-no-success",
+    "ok": true
+  },
+  {
+    "id": "confirmed-asset-missing-graph-unavailable",
+    "ok": true
+  },
+  {
+    "id": "confirmed-asset-revoked-no-success",
+    "ok": true
+  },
+  {
+    "id": "confirmed-asset-revoked-graph-unavailable",
+    "ok": true
+  },
+  {
+    "id": "prepared-reload-no-replay",
+    "ok": true,
+    "actual": {
+      "status": "unknown",
+      "publishCount": 0,
+      "events": [
+        {
+          "title": "一次授权已保存",
+          "text": "目标、工作片段、禁做、验收及确切外发摘录已固定。",
+          "who": "用户 / 模拟授权",
+          "n": 1
+        },
+        {
+          "title": "重开原型，准备态结果待核",
+          "text": "保持原工作，不自动重发；真实持久恢复仍待产品实现。",
+          "who": "Host · 模拟回执",
+          "n": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "confirmed-manual-paused-preserved",
+    "ok": true
+  },
+  {
+    "id": "confirmed-reject-paused-preserved",
+    "ok": true
+  },
+  {
+    "id": "confirmed-reject-idle-ends-work",
+    "ok": true
+  },
+  {
+    "id": "unpreserved-no-review-or-reject",
+    "ok": true
+  },
+  {
+    "id": "mobile-menu-project-navigation",
+    "ok": true
+  },
+  {
+    "id": "supplement-browser-errors",
+    "ok": true,
+    "actual": []
+  },
+  {
+    "id": "supplement-loopback-only",
+    "ok": true,
+    "actual": [
+      {
+        "url": "http://127.0.0.1:4190/openspec/changes/agent-brain-external-collaboration/v0.4/ui-demo.html",
+        "method": "GET",
+        "allowed": true
+      },
+      {
+        "url": "http://127.0.0.1:4190/openspec/changes/agent-brain-external-collaboration/v0.4/ui-demo.html",
+        "method": "GET",
+        "allowed": true
+      }
+    ]
+  }
+]

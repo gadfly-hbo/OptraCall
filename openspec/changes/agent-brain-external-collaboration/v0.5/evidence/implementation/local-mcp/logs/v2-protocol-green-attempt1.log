@@ -1,0 +1,14 @@
+✔ v2 claim trusts the GitHub envelope id and treats instance/principal text as audit only (0.983792ms)
+✔ v2 only accepts a new comment with exactly one strict machine block (0.305792ms)
+✔ v2 deliver preserves comment text, facts, fixed files and their hashes (1.058125ms)
+✔ v2 file manifest rejects mutable sources, traversal, bad hashes and every byte/count overflow (0.558458ms)
+✔ v2 request hash covers principal and every material field, not only the request id (0.358917ms)
+✔ v2 comment limit is measured in UTF-8 bytes (0.058542ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121.387417

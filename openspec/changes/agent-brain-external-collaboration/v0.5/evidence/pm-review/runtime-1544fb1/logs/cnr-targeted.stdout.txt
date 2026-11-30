@@ -1,0 +1,89 @@
+✔ read and subscribe do not construct resources; refs are restricted to their domain (5.405999ms)
+✔ Host scope busy reads the existing operation through preparation and finalization without opening or blocking other scopes (1.443605ms)
+✔ Host scope busy includes matching resource retirement until actual close completion (12.152813ms)
+✔ accepted preserves busy until completion; newer operation invalidates captured callbacks (1.558503ms)
+✔ three profiles use one implementation with separate owners, events and cancellation (1.407311ms)
+✔ a domain waiting for startup UI does not block unrelated domains (1.920351ms)
+✔ concurrent explicit opens share transport and startup cancellation prevents a prompt (1.16505ms)
+✔ provider close can cancel ownership waiting behind the Host mutation gate (1.157726ms)
+✔ lease fixes configuration across turns, owns the gap and cannot escape its callback (1.725673ms)
+✔ one lease rejects concurrent turns and preserves its first run identity (0.697299ms)
+✔ gap cancellation prevents a second turn without releasing somebody else’s operation (1.118938ms)
+✔ abandoned in-flight lease drains before becoming idle and preserves callback failure (1.415865ms)
+✔ return during native opening closes the opening and never dispatches the abandoned run (1.014035ms)
+✔ closing old provider A keeps replacement B opening and late A callbacks isolated (1.008214ms)
+✔ explicit close permits replacement while its old generation is still draining (0.780547ms)
+✔ closing an accepted run retains busy until its resource has safely closed (0.361952ms)
+✔ failed resource close remains busy and is available to a later explicit close (0.741749ms)
+✔ R2: an MCP loader opening failure releases its owner only after actual cleanup succeeds (2.454224ms)
+▶ R2: failed or unknown cleanup after an MCP loader opening failure quarantines only the original owner
+  ✔ synthetic_cleanup_failed (0.79874ms)
+  ✔ protected_cleanup_unknown (0.265316ms)
+✔ R2: failed or unknown cleanup after an MCP loader opening failure quarantines only the original owner (1.613383ms)
+✔ failed close of idle A preserves an already admitted replacement B and retries only A (0.494352ms)
+✔ UI works during opening, expired answers reject, and commands need declared capabilities (2.257845ms)
+✔ configuration identity includes model and thinking settings even with unchanged credentials (0.396082ms)
+✔ business-only lease preflight can return without creating a worker (0.205711ms)
+✔ explicit open rechecks business admission even when reusing an idle transport (0.262242ms)
+✔ one close failure does not skip other resources and is not reported as success (0.32479ms)
+✔ ER01: owner cancellation overrides stale failure diagnostics while preserving native retry count (0.66783ms)
+✔ V020 exact stop observes the original request atomically; a stale preparation id cannot cancel a newer owned run (0.798183ms)
+✔ V020 automatic receipt uses the original idle lease and cannot append after cancellation (0.99981ms)
+✔ memberPackExecutionScope drains and retires Turn 1 resource so Turn 2 spawns a fresh executor without protected_executor_draining (5.747987ms)
+✔ policyFingerprint change retires cached idle session and spawns a fresh session with updated permissions (R2 Round-6) (1.439778ms)
+﹣ CNR-A4: saved legacy enabled=true stays byte-for-byte historical after default restart and cannot gate ordinary foreground review (234.932155ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+ℹ /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-1544fb1/source/.local/conclusion-recommendation-review/handoff/run-areRTr
+✔ CNR-A4: saved legacy enabled=false stays byte-for-byte historical after default restart and cannot gate ordinary foreground review (5696.67502ms)
+ℹ /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-1544fb1/source/.local/conclusion-recommendation-review/handoff/run-2ygFMq
+✔ CNR-A4: admitted old manual review naturally completes through the original lifecycle before new review admission (5061.760494ms)
+ℹ /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-1544fb1/source/.local/conclusion-recommendation-review/handoff/run-Ymf3cJ
+✔ CNR-A4: admitted old manual review explicitly stops through the original lifecycle before new review admission (4229.24553ms)
+ℹ /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-1544fb1/source/.local/conclusion-recommendation-review/handoff/run-9sCNWQ
+✔ CNR-A4: crashed old manual request stays unproved and read-only across default restart without replay or invented cleanup (5960.461657ms)
+ℹ /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-1544fb1/source/.local/conclusion-recommendation-review/handoff/crash-KJoGK5
+✔ CNR-A4: actual old unknown after its input contract changes blocks new review and is never replayed on restart (1463.280554ms)
+ℹ /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-1544fb1/source/.local/conclusion-recommendation-review/handoff/run-jJiBDC
+﹣ CNR-A4: admitted legacy ordinary changed report waits through cutover without falling into the new contract (70.133242ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+ℹ /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-1544fb1/source/.local/conclusion-recommendation-review/handoff/run-uz0DxB
+﹣ CNR-A4: admitted legacy ordinary unchanged report waits through cutover without falling into the new contract (74.139078ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+ℹ /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-1544fb1/source/.local/conclusion-recommendation-review/handoff/run-Ou8nbg
+﹣ CNR-A4: old automatic cold stop waits for the actual shared parent/child cleanup before cutover and keeps fixed history (76.34691ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+ℹ /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-1544fb1/source/.local/conclusion-recommendation-review/handoff/run-Iilvtf
+✔ CNR-A4: a newly admitted ordinary request keeps the new contract while busy and is not reclassified as old work (1569.1662ms)
+ℹ /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-1544fb1/source/.local/conclusion-recommendation-review/handoff/run-f3IA5k
+✔ CNR-A2: actual independent-verification review sees only the fixed report and bounded basis with no execution tools (1410.547434ms)
+ℹ /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-1544fb1/source/.local/conclusion-recommendation-review/backend/sessions-gO6xfR
+✔ CNR-A5: stop revokes only this review and late result cannot revive it or dispatch on read/replay (1946.942973ms)
+✔ CNR-A1: revoked authorization blocks result delivery and future historical reads (1746.370301ms)
+✔ CNR-A1: explicit governance revalidation cancels a held review through its existing public domain (1134.491382ms)
+✔ CNR-A5: provider close interrupts the bound review without replaying and original fixed report remains readable (1393.24137ms)
+✔ CNR-A2: structurally invalid report identity is failed, with no Host repair or extra model turn (1533.916997ms)
+✔ CNR-A2: Host retains all four Agent verdicts without ranking their business truth (1337.921033ms)
+✔ CNR namespace isolation: old public methods cannot expose or act on a new review after source revocation (1639.232241ms)
+✔ CNR stop: source withdrawal cannot prevent the original owner from cancelling its bound review (1400.146517ms)
+✔ CNR admission: a held review owns the task until safe completion and rejects a second new identity (1165.985329ms)
+✔ CNR admission: simultaneous new intents reserve one original owner before native opening (1362.100429ms)
+✔ CNR namespace isolation retains authorized old history and fixed downloads (31.014609ms)
+✔ CNR evidence location: foreign-quotation cannot be presented as an actually supplied quotation (1185.385971ms)
+✔ CNR evidence location: unprovided-source cannot be presented as an actually supplied quotation (1211.146026ms)
+✔ CNR04 actual delivery: ready prepared bytes alone are not an actual request receipt (24.147799ms)
+✔ CNR04 actual delivery: failed prepared bytes alone are not an actual request receipt (16.872109ms)
+✔ CNR04 actual delivery: unknown prepared bytes alone are not an actual request receipt (20.497871ms)
+✔ CNR04 actual delivery: completed SDK request yields exact native-bound full and partial fragments without claiming understanding (1234.742457ms)
+✔ CNR04 actual delivery: missing-native preserves fixed report and reports unknown delivery (1245.498604ms)
+✔ CNR04 actual delivery: wrong-request preserves fixed report and reports unknown delivery (1412.729924ms)
+✔ CNR04 actual delivery: changed-packet preserves fixed report and reports unknown delivery (1220.818635ms)
+✔ CNR04 actual delivery: foreign-header preserves fixed report and reports unknown delivery (1546.40722ms)
+✔ CNR04 actual delivery: foreign-pointer preserves fixed report and reports unknown delivery (1299.978631ms)
+✔ CNR04 actual delivery: symlink preserves fixed report and reports unknown delivery (1225.464673ms)
+✔ CNR07: default Host retires both old write entries without changing saved settings or dispatching a model (2330.531052ms)
+✔ legacy transition waits for the original public close promise after its idle record is no longer busy (3.116586ms)
+✔ closing resources in another owner or the new review contract do not become legacy occupancy (2.039002ms)
+ℹ tests 69
+ℹ suites 0
+ℹ pass 65
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 58661.41591

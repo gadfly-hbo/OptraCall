@@ -1,0 +1,11 @@
+{
+  "time": "2026-11-29T09:59:09.014493+00:00",
+  "files": {
+    "spec.md": "94735ea7d215957f5b1079605f903b3b825e6182664e158a41c23bc6d37abf06",
+    "tasks.md": "10867947a30580b0199680b851e99cbac62e1f6c3f304acce03de25b328e4085",
+    "demo-guide.md": "66a1c5d5b0a9772e6423c20565c2d9e73cfca896a5edb42605e088f269b433be",
+    "ui-demo.html": "f4c59835d735e6cdb2bbe17e14b0520fbb1ddbfd761826906e5aabb383e3d159"
+  },
+  "tested_input": "frozen-input-identity.json",
+  "conclusion": "Only tasks P03/P04 progress checkbox and fixed equivalent pm-review-2 permalink changed. No runtime/build/config/behavior/UI input change; original UI results remain applicable. Demo bytes unchanged."
+}

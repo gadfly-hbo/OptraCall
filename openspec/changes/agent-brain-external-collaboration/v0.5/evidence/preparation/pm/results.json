@@ -1,0 +1,154 @@
+{
+  "inputSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+  "boundary": "synthetic prototype only, no real cloud or GitHub/Host/MCP/model proof",
+  "pageInputs": [
+    {
+      "scene": "waiting",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "offline-cloud",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "sync-failure",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "waiting",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "claimed",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "on-time-delivery",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "normal",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "workflow-delay",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "helper-offline",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "unknown",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "busy",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "link-only",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "bad-hash",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "expired",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "late",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "supplement",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "waiting",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "scene": "normal",
+      "htmlSha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    }
+  ],
+  "results": [
+    {
+      "case": "manual-cloud-claim-start-delivery-local-review-repeat-b-zero",
+      "status": "PASS"
+    },
+    {
+      "case": "local-closed-cloud-continues-reopen-no-auto-pull",
+      "status": "PASS"
+    },
+    {
+      "case": "pull-failure-preserves-snapshot-manual-retry",
+      "status": "PASS"
+    },
+    {
+      "case": "cancel-sync-and-close-invalidates-old-response",
+      "status": "PASS"
+    },
+    {
+      "case": "control-pending-only-matching-cloud-confirmation-clears",
+      "status": "PASS"
+    },
+    {
+      "case": "on-time-cloud-accept-later-pull-not-late",
+      "status": "PASS"
+    },
+    {
+      "case": "explicit-auto-review-after-pull-no-reclaim-delivered",
+      "status": "PASS"
+    },
+    {
+      "case": "cloud-queue-not-fake-claim-explicit-recovery-pull",
+      "status": "PASS"
+    },
+    {
+      "case": "helper-offline",
+      "status": "PASS"
+    },
+    {
+      "case": "unknown",
+      "status": "PASS"
+    },
+    {
+      "case": "busy",
+      "status": "PASS"
+    },
+    {
+      "case": "link-only",
+      "status": "PASS"
+    },
+    {
+      "case": "bad-hash",
+      "status": "PASS"
+    },
+    {
+      "case": "expired",
+      "status": "PASS"
+    },
+    {
+      "case": "late",
+      "status": "PASS"
+    },
+    {
+      "case": "supplement",
+      "status": "PASS"
+    },
+    {
+      "case": "failure-after-success-keeps-known-time-and-state",
+      "status": "PASS"
+    },
+    {
+      "case": "accepted-vs-preserved-time-and-repeated-sync-stability",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "external": []
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "delivered-cannot-reclaim",
+    "ok": true
+  },
+  {
+    "id": "local-rejected-not-cloud-ack",
+    "ok": true
+  },
+  {
+    "id": "cloud-reject-not-implicit-local-import",
+    "ok": true
+  },
+  {
+    "id": "reject-ack-only-after-explicit-pull",
+    "ok": true
+  }
+]

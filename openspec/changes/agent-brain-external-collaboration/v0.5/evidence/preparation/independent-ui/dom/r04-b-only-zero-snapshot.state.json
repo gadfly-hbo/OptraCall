@@ -1,0 +1,134 @@
+{
+  "theme": "light",
+  "task": "analysis",
+  "scene": "waiting",
+  "github": true,
+  "mcp": true,
+  "assetError": false,
+  "assetIssue": null,
+  "enterpriseAssigned": true,
+  "origin": null,
+  "caseIssue": "quality",
+  "caseTab": "projects",
+  "caseScope": "current",
+  "drafts": {
+    "requirement": "请保留未知身份映射，不要自动合并会员。",
+    "analysis": "请保留未知身份映射，不要自动合并会员。",
+    "plan": "请保留未知身份映射，不要自动合并会员。",
+    "decision": "请保留未知身份映射，不要自动合并会员。",
+    "trial": "请保留未知身份映射，不要自动合并会员。",
+    "review": "请保留未知身份映射，不要自动合并会员。"
+  },
+  "internal": {},
+  "works": {
+    "analysis": {
+      "task": "analysis",
+      "id": "demo-work-47",
+      "issue": 47,
+      "revision": 1,
+      "status": "published",
+      "grant": {
+        "goal": "核对四店合成资料的一致性，交回可追溯的差异表和说明。",
+        "scope": "核对四店字段映射与重复记录",
+        "forbidden": "不改生产；不联系会员；不扩大门店范围；不自动合并未知身份；不发布正式资产。",
+        "criteria": "列出准确差异位置、采用依据及版本、已做/未做/失败/未知事项，并交回可读取的报告正文或固定提交文件。",
+        "repo": "yunshan-demo/private-member-audit",
+        "accounts": [
+          "demo-executor-b"
+        ],
+        "disclosures": [],
+        "hours": 24,
+        "autoResumeAllowed": true
+      },
+      "events": [
+        {
+          "title": "一次授权已保存",
+          "text": "目标、工作片段、禁做、验收及确切外发摘录已固定。",
+          "who": "用户 / 模拟授权",
+          "n": 1,
+          "at": 1795957472998,
+          "id": "L-1"
+        },
+        {
+          "title": "GitHub 发布回执已保存",
+          "text": "云端进展尚未拉取；此后变化由云端继续记录。",
+          "who": "原 Agent / 合成 GitHub",
+          "n": 2,
+          "at": 1795957473452,
+          "id": "L-2"
+        }
+      ],
+      "claim": null,
+      "delivery": null,
+      "previous": [],
+      "paused": false,
+      "reads": false,
+      "publishCount": 1,
+      "localEvents": [
+        {
+          "title": "一次授权已保存",
+          "text": "目标、工作片段、禁做、验收及确切外发摘录已固定。",
+          "who": "用户 / 模拟授权",
+          "n": 1,
+          "at": 1795957472998,
+          "id": "L-1"
+        },
+        {
+          "title": "GitHub 发布回执已保存",
+          "text": "云端进展尚未拉取；此后变化由云端继续记录。",
+          "who": "原 Agent / 合成 GitHub",
+          "n": 2,
+          "at": 1795957473452,
+          "id": "L-2"
+        }
+      ],
+      "cloudStatus": "published"
+    }
+  },
+  "cloudWorks": {
+    "analysis": {
+      "isCloud": true,
+      "task": "analysis",
+      "id": "demo-work-47",
+      "issue": 47,
+      "revision": 1,
+      "status": "waiting",
+      "grant": {
+        "goal": "核对四店合成资料的一致性，交回可追溯的差异表和说明。",
+        "scope": "核对四店字段映射与重复记录",
+        "forbidden": "不改生产；不联系会员；不扩大门店范围；不自动合并未知身份；不发布正式资产。",
+        "criteria": "列出准确差异位置、采用依据及版本、已做/未做/失败/未知事项，并交回可读取的报告正文或固定提交文件。",
+        "repo": "yunshan-demo/private-member-audit",
+        "accounts": [
+          "demo-executor-b"
+        ],
+        "disclosures": [],
+        "hours": 24,
+        "autoResumeAllowed": true
+      },
+      "events": [
+        {
+          "title": "云端登记工作",
+          "text": "受审接单器按已批准策略记账；没有本地常驻轮询。",
+          "who": "GitHub 云端 / 模拟",
+          "n": 1,
+          "at": 1795957473452,
+          "id": "C-1"
+        }
+      ],
+      "cloudSeq": 1,
+      "claim": null,
+      "delivery": null,
+      "previous": []
+    }
+  },
+  "localOpen": true,
+  "cloudHelper": true,
+  "syncFails": false,
+  "reads": [],
+  "assetKind": "全部",
+  "assetQuery": "",
+  "selectedAsset": "semantic",
+  "seq": 47,
+  "notice": "已切换合成场景；原草稿保留。"
+}

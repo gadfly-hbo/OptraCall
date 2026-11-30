@@ -1,0 +1,8 @@
+{
+  "finalized_at_utc": "2026-11-29T13:11:24.192945+00:00",
+  "status": "All independent review writes complete; stop writing after evidence manifest creation.",
+  "report": "report.md",
+  "matrix": "matrix.tsv",
+  "source_ui_sha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+  "conclusion": "Limited static UI preparation PASS; actual Actions and product engineering NOT_RUN."
+}

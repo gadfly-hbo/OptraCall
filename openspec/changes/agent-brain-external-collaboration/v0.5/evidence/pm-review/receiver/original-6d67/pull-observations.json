@@ -1,0 +1,62 @@
+[
+  {
+    "name": "late-pull-original-connector",
+    "actual": {
+      "first": "succeeded",
+      "proof": "verified",
+      "phase": "delivered",
+      "second": "succeeded",
+      "preservation": "preserved",
+      "body": {
+        "commentId": 1003,
+        "text": "UNIQUE_HISTORICAL_COMMENT_BODY https://example.invalid/reference",
+        "sha256": "349dc66eec6a83f48b882f919edaf096ae918c5df16c2c70015cb1ff14bdf4cc"
+      },
+      "cloud": {
+        "stateCommit": "207d86a8e40015d335da213cb8d67a89eca5124a",
+        "seq": 2,
+        "acceptedAt": "2026-11-30T10:00:00.000Z",
+        "commentCreatedAt": "2026-11-30T10:00:00.000Z",
+        "inputCommentId": 1003
+      },
+      "pulledAt": "2026-12-02T10:00:00.000Z",
+      "fixture": "/workspace/OptraCall/.local/issue155-v05-fix/independent-receiver-6d67/tmp/late-pull-original-connector-1796024922418-1",
+      "connection": "Actual ServiceConnectionManager + RemoteServiceBackend + official Pi MCP client for Issue/comments, original credential REST evidence path; permissions/owner and platform facts synthetic"
+    }
+  },
+  {
+    "name": "unknown-create-original-connector",
+    "actual": {
+      "outcome": "succeeded",
+      "publicationStatus": "succeeded",
+      "issueId": "7",
+      "searchRequests": 24,
+      "fixture": "/workspace/OptraCall/.local/issue155-v05-fix/independent-receiver-6d67/tmp/unknown-create-original-connector-1796024924196-2"
+    }
+  },
+  {
+    "name": "unsealed-pull-keeps-watermark",
+    "actual": {
+      "first": "succeeded",
+      "second": "failed",
+      "reason": "cloud_proof_unproven",
+      "oldVerified": "verified",
+      "watermarkKept": true,
+      "fixture": "/workspace/OptraCall/.local/issue155-v05-fix/independent-receiver-6d67/tmp/unsealed-pull-keeps-watermark-1796024925141-3"
+    }
+  },
+  {
+    "name": "global-watermark-cross-work",
+    "actual": {
+      "priorA": "succeeded",
+      "oldKnownTip": "c1985b38d52bda0a41e7a86c5cf635feda4ac93d",
+      "newTip": "cae0ac4308997eca527e8930553c077c4721900b",
+      "newB": "succeeded",
+      "newBProof": "verified",
+      "newA": "failed",
+      "newAReason": "cloud_history_changed",
+      "fixture": "/workspace/OptraCall/.local/issue155-v05-fix/independent-receiver-6d67/tmp/global-watermark-cross-work-1796024926196-4",
+      "meaning": "Same local store already saw old repo tip via A, but B first pull checks no global watermark"
+    }
+  }
+]

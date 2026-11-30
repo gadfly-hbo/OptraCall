@@ -1,0 +1,70 @@
+✔ R-W1: a real Pi task registers the four external tools and their calls publish and review through runtime-provided tool context (1115.79625ms)
+✔ R-W1: restricted profiles never receive the external tools while an ordinary task does (3120.095917ms)
+✔ R-W1/AB03+AB12: the real Host task agent reads the ledger and records a supplement review that promotes the revision (1658.367959ms)
+✔ E04 e2e: the real Pi original Agent reads the frozen template and publishes exactly one Issue through the original connector (668.765875ms)
+✔ E04 e2e: a needs-supplement review appends the revision template along the same Issue through the connector (719.586041ms)
+✔ E04: work-read exposes the frozen publicationTemplate for v2 works and nothing for legacy works (88.651416ms)
+✔ E04: an oversized template is readable in exact chunks through workId + templateOffset (91.877333ms)
+✔ E04: port publish only accepts the byte-identical template; smuggled bodies stay zero-transport (147.743083ms)
+✔ E04: a v2 needs-supplement review appends the rendered revision template along the same Issue (418.228292ms)
+✔ E04: legacy needs-supplement keeps the original append text and legacy publish stays free-form (392.9ms)
+✔ R-W1/AB03: external_work_read returns only the current task works with the grant snapshot, never a foreign task ledger (114.755375ms)
+✔ R-W1/AB03: external_work_publish through the port really produces a succeeded publication, not an authorized stop (123.296625ms)
+✔ R-W1/AB03: publish cross-checks owner, revision, binding, cancellation, grant window, internal choice, profile and write permission before any outbound call (299.096667ms)
+✔ R-W1/AB12: external_delivery_read returns preserved manifest, facts and actual asset refs for own deliveries only (257.414875ms)
+✔ R-W1/AB12: external_delivery_review is the production caller of recordReview with accept/reject and the exact hash (345.905542ms)
+✔ R-W1/AB12: a needs-supplement review promotes the same work revision+1, revokes the old claim, appends the original Issue and widens nothing (391.573208ms)
+✔ R-W1/AB12: the supplement append defers honestly without a verified binding and stays recoverable afterwards (207.945625ms)
+✔ R-W1: the port refuses a revoked tool context and forwards the real Host tool identity (77.08725ms)
+✔ R-W1: unknown actions fail closed without touching the ledger (21.203542ms)
+✔ E04: a v2 publish accepts only the byte-identical frozen template and dispatches exactly once (162.673291ms)
+✔ E04: a smuggled v2 body (extra source / localhost MCP / internal path) is a disclosure conflict with zero transport and zero reservation (99.167084ms)
+✔ E04: an oversized v2 template is refused before publication, and a v2 issue-comment without a supplement review has no template (292.685542ms)
+✔ E04: a needs-supplement promotion publishes the revision template along the same Issue and keeps old facts (447.179958ms)
+✔ E04: a lost v2 response stays UNKNOWN, is never blindly re-sent and only a read-only probe settles it (208.588708ms)
+✔ E04: legacy works without a protocol keep the original free-form body contract (195.545334ms)
+✔ AB04: the same work revision across turns and restarts publishes exactly once and returns the original attempt (144.54775ms)
+✔ AB04/AB05: a different body under the same publication identity is a conflict, never a second dispatch (154.770916ms)
+✔ AB04: a lost response stays UNKNOWN, is never blindly re-sent, and a unique exact read-only match reconciles it (226.566167ms)
+✔ AB04: multiple exact matches are a conflict and no match stays UNKNOWN; both keep the durable attempt (191.988083ms)
+✔ AB04: reconciliation never touches terminal or unsubmitted attempts and never writes (199.688667ms)
+✔ spec §5: revision 2 appends a versioned comment to the same issue and preserves the original issue and old comments (279.294125ms)
+✔ spec §5: a comment cannot be published without a succeeded issue anchor, and creation is refused once the issue exists (234.832208ms)
+✔ AB05: the outbound body hash is fixed at reservation time and shipped verbatim to the transport (83.705625ms)
+✔ AB02: publishing a cancelled work is refused with zero outbound calls (74.991834ms)
+✔ the publish facade stays owner-bound, requires an injected publisher and honors the profile gate (115.128833ms)
+✔ E04: the rendered issue body is deterministic and carries the readable authorization, exact disclosures and the claim rules (11.9805ms)
+✔ E04: the body embeds exactly one register machine block with the full publisher registration and it round-trips (1.764791ms)
+✔ E04: the rendered body never carries localhost MCP entries, internal library addresses, full directories or unconfirmed content (0.422125ms)
+✔ E04: several confirmed disclosures each appear verbatim with their own source and hash (3.509833ms)
+✔ E04: a disclosure containing markdown fences renders safely and stays a single parseable register block (0.5495ms)
+✔ E04: an oversized rendered body is refused before any authorization snapshot can be published (0.81425ms)
+✔ E04: only v2 grants render; a legacy grant or mismatched work/grant pairing is refused (0.119833ms)
+✔ E04: the revision body follows the same work/Issue, quotes the old delivery and never widens the authorization (0.191ms)
+✔ E04: register is publisher-only — the comment parser still rejects it and keeps every executor rule unchanged (0.287458ms)
+✔ E04: the register parser is strict — one block, exact action, bounded fields and recomputed disclosure hashes (1.041167ms)
+✔ E04: issue_read get/get_comments reach the connector with the official arguments and never journal a foreground call (122.163208ms)
+✔ E04: page/perPage hard bounds are enforced before any call (137.558333ms)
+✔ E04: get_file_contents only accepts a full 40-hex commit ref and a safe bounded path (124.021459ms)
+✔ E04: repository scope, service, tool kind and read permission are checked against the binding (198.630833ms)
+✔ E04: cancellation fails closed before and during the call (98.699083ms)
+✔ E04: a disconnected or mid-call changed account refuses the read and discards the late value (149.582125ms)
+✔ E04: read results are scrubbed of credential material (115.787709ms)
+ℹ tests 52
+ℹ suites 0
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7821.15325
+
+> optracall@0.1.0-mvp.4 check:agent-sessions
+> node scripts/check-agent-session-boundary.mjs
+
+Agent session integration boundary and pinned SDK materials: PASS (official archive check is separate)
+
+> optracall@0.1.0-mvp.4 build
+> tsc --noEmit && node scripts/frontend.mjs build && node scripts/stamp-build.mjs
+
+Trial build: 0.1.0-mvp.4 3811fee+local-changes

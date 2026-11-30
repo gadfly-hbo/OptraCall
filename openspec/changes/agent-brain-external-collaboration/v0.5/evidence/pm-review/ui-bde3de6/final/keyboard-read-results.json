@@ -1,0 +1,318 @@
+{
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "checks": [
+    {
+      "kind": "skill",
+      "width": 1440,
+      "mode": "light",
+      "initial": {
+        "top": 0,
+        "height": 3179,
+        "client": 813
+      },
+      "pagedown": 711,
+      "arrowdown": 751,
+      "scrolled": true
+    },
+    {
+      "kind": "skill",
+      "width": 1440,
+      "mode": "dark",
+      "initial": {
+        "top": 0,
+        "height": 3179,
+        "client": 813
+      },
+      "pagedown": 711,
+      "arrowdown": 751,
+      "scrolled": true
+    },
+    {
+      "kind": "skill",
+      "width": 1024,
+      "mode": "light",
+      "initial": {
+        "top": 0,
+        "height": 3179,
+        "client": 713
+      },
+      "pagedown": 623,
+      "arrowdown": 663,
+      "scrolled": true
+    },
+    {
+      "kind": "skill",
+      "width": 1024,
+      "mode": "dark",
+      "initial": {
+        "top": 0,
+        "height": 3179,
+        "client": 713
+      },
+      "pagedown": 623,
+      "arrowdown": 663,
+      "scrolled": true
+    },
+    {
+      "kind": "skill",
+      "width": 390,
+      "mode": "light",
+      "initial": {
+        "top": 0,
+        "height": 4404,
+        "client": 637
+      },
+      "pagedown": 557,
+      "arrowdown": 597,
+      "scrolled": true
+    },
+    {
+      "kind": "skill",
+      "width": 390,
+      "mode": "dark",
+      "initial": {
+        "top": 0,
+        "height": 4404,
+        "client": 637
+      },
+      "pagedown": 557,
+      "arrowdown": 597,
+      "scrolled": true
+    },
+    {
+      "kind": "reference",
+      "width": 1440,
+      "mode": "light",
+      "initial": {
+        "top": 0,
+        "height": 2303,
+        "client": 813
+      },
+      "pagedown": 711,
+      "arrowdown": 751,
+      "scrolled": true
+    },
+    {
+      "kind": "reference",
+      "width": 1440,
+      "mode": "dark",
+      "initial": {
+        "top": 0,
+        "height": 2303,
+        "client": 813
+      },
+      "pagedown": 711,
+      "arrowdown": 751,
+      "scrolled": true
+    },
+    {
+      "kind": "reference",
+      "width": 1024,
+      "mode": "light",
+      "initial": {
+        "top": 0,
+        "height": 2303,
+        "client": 713
+      },
+      "pagedown": 619,
+      "arrowdown": 663,
+      "scrolled": true
+    },
+    {
+      "kind": "reference",
+      "width": 1024,
+      "mode": "dark",
+      "initial": {
+        "top": 0,
+        "height": 2303,
+        "client": 713
+      },
+      "pagedown": 623,
+      "arrowdown": 663,
+      "scrolled": true
+    },
+    {
+      "kind": "reference",
+      "width": 390,
+      "mode": "light",
+      "initial": {
+        "top": 0,
+        "height": 3070,
+        "client": 609
+      },
+      "pagedown": 532,
+      "arrowdown": 572,
+      "scrolled": true
+    },
+    {
+      "kind": "reference",
+      "width": 390,
+      "mode": "dark",
+      "initial": {
+        "top": 0,
+        "height": 3070,
+        "client": 609
+      },
+      "pagedown": 532,
+      "arrowdown": 572,
+      "scrolled": true
+    },
+    {
+      "kind": "file",
+      "width": 1440,
+      "mode": "light",
+      "initial": {
+        "top": 0,
+        "height": 4775,
+        "client": 813
+      },
+      "pagedown": 711,
+      "arrowdown": 751,
+      "scrolled": true
+    },
+    {
+      "kind": "file",
+      "width": 1440,
+      "mode": "dark",
+      "initial": {
+        "top": 0,
+        "height": 4775,
+        "client": 813
+      },
+      "pagedown": 711,
+      "arrowdown": 751,
+      "scrolled": true
+    },
+    {
+      "kind": "file",
+      "width": 1024,
+      "mode": "light",
+      "initial": {
+        "top": 0,
+        "height": 4775,
+        "client": 713
+      },
+      "pagedown": 623,
+      "arrowdown": 663,
+      "scrolled": true
+    },
+    {
+      "kind": "file",
+      "width": 1024,
+      "mode": "dark",
+      "initial": {
+        "top": 0,
+        "height": 4775,
+        "client": 713
+      },
+      "pagedown": 623,
+      "arrowdown": 663,
+      "scrolled": true
+    },
+    {
+      "kind": "file",
+      "width": 390,
+      "mode": "light",
+      "initial": {
+        "top": 0,
+        "height": 9430,
+        "client": 637
+      },
+      "pagedown": 557,
+      "arrowdown": 597,
+      "scrolled": true
+    },
+    {
+      "kind": "file",
+      "width": 390,
+      "mode": "dark",
+      "initial": {
+        "top": 0,
+        "height": 9430,
+        "client": 637
+      },
+      "pagedown": 557,
+      "arrowdown": 597,
+      "scrolled": true
+    },
+    {
+      "kind": "graph",
+      "width": 1440,
+      "mode": "light",
+      "initial": {
+        "top": 0,
+        "height": 6266,
+        "client": 813
+      },
+      "pagedown": 711,
+      "arrowdown": 711,
+      "scrolled": true
+    },
+    {
+      "kind": "graph",
+      "width": 1440,
+      "mode": "dark",
+      "initial": {
+        "top": 0,
+        "height": 6266,
+        "client": 813
+      },
+      "pagedown": 0,
+      "arrowdown": 748,
+      "scrolled": false
+    },
+    {
+      "kind": "graph",
+      "width": 1024,
+      "mode": "light",
+      "initial": {
+        "top": 0,
+        "height": 6266,
+        "client": 713
+      },
+      "pagedown": 623,
+      "arrowdown": 663,
+      "scrolled": true
+    },
+    {
+      "kind": "graph",
+      "width": 1024,
+      "mode": "dark",
+      "initial": {
+        "top": 0,
+        "height": 6266,
+        "client": 713
+      },
+      "pagedown": 623,
+      "arrowdown": 663,
+      "scrolled": true
+    },
+    {
+      "kind": "graph",
+      "width": 390,
+      "mode": "light",
+      "initial": {
+        "top": 0,
+        "height": 7902,
+        "client": 637
+      },
+      "pagedown": 557,
+      "arrowdown": 597,
+      "scrolled": true
+    },
+    {
+      "kind": "graph",
+      "width": 390,
+      "mode": "dark",
+      "initial": {
+        "top": 0,
+        "height": 7902,
+        "client": 637
+      },
+      "pagedown": 557,
+      "arrowdown": 597,
+      "scrolled": true
+    }
+  ],
+  "at": "2026-11-30T11:58:54.740Z"
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "S01",
+    "requirement": "040 product/test/config/dependency/CI vs5ea",
+    "result": "PASS_EXACT",
+    "evidence": "source-applicability.json",
+    "limit": "Zero implementation diff; exact bde UI subtree; no heavy rerun"
+  },
+  {
+    "id": "S02",
+    "requirement": "Frozen four inputs",
+    "result": "PASS_EXACT",
+    "evidence": "source-applicability.json",
+    "limit": "All hashes/bytes equal fixed7cc59ea"
+  },
+  {
+    "id": "E01",
+    "requirement": "Six packages332manifest entries",
+    "result": "PASS_EXACT",
+    "evidence": "archive-summary.json",
+    "limit": "32/13/9/165/28/85 all Gitobject bytes/hash exact; corresponding originals exact"
+  },
+  {
+    "id": "E02",
+    "requirement": "Original own32 package",
+    "result": "PASS_EXACT_UNMODIFIED",
+    "evidence": "archive-summary.json",
+    "limit": "Original966manifest/report/failures unchanged; no retroactive AB20 update"
+  },
+  {
+    "id": "E03",
+    "requirement": "Old failures archives",
+    "result": "PASS_EXACT_UNMODIFIED",
+    "evidence": "old-evidence-immutability.json",
+    "limit": "Original runtime/UI/receiver/history directories zero diff since5ea"
+  },
+  {
+    "id": "E04",
+    "requirement": "UI56permanent citations",
+    "result": "PASS_EXACT",
+    "evidence": "ui-citations-readback.json",
+    "limit": "Actual fixedGit repoPath/bytes/hash all accessible exact"
+  },
+  {
+    "id": "E05",
+    "requirement": "UI171scope/provenance",
+    "result": "PASS_DOCUMENT_SCOPE",
+    "evidence": "ui-matrix-facts.json",
+    "limit": "158scopedP/7NA/6NOTRUN; baseline/id/expected exact; actual browser belongs independent UIpeer"
+  },
+  {
+    "id": "E06",
+    "requirement": "PM24image receipt",
+    "result": "PASS_BYTE_AND_RECORD_SCOPE",
+    "evidence": "root-shown-readback.json",
+    "limit": "All24 original/copy/Git bytes exact; reviewer does not claim witnessed root tool emission or user approval"
+  },
+  {
+    "id": "A01",
+    "requirement": "AB20new continuous engineering trace",
+    "result": "PASS_PEER_ARTIFACT_SCOPE",
+    "evidence": "ab20-artifact-facts.json",
+    "limit": "Read actual script/projection/body/file/report; same delivery/manifest/session,4read1write,56173B exact; no own rerun/raw-native review"
+  },
+  {
+    "id": "A02",
+    "requirement": "AB20real platform/professional adoption",
+    "result": "NOT_RUN",
+    "evidence": "ab20-artifact-facts.json",
+    "limit": "Synthetic metadata; empty unrelated authority collections only; no broad realCase/model/device claim"
+  },
+  {
+    "id": "C01",
+    "requirement": "bde original complete check",
+    "result": "FAIL_RETAINED",
+    "evidence": "fullcheck-readback-facts.json",
+    "limit": "4355=4155P1old320F199SKIP exit1; build did not execute after testfail"
+  },
+  {
+    "id": "C02",
+    "requirement": "Earlier cases current PM log",
+    "result": "PASS_READBACK_ONLY",
+    "evidence": "fullcheck-readback-facts.json",
+    "limit": "Nested11KB/CNRnatural/MC01 recordedPASS; not own execution or erasure of historic failures"
+  },
+  {
+    "id": "C03",
+    "requirement": "Final PRhead/main checks and merge",
+    "result": "NOT_RUN_REQUIRED",
+    "evidence": "document-state-facts.json",
+    "limit": "Final head fullcheck/build/audit and main CI must actually pass; no overall green"
+  },
+  {
+    "id": "D01",
+    "requirement": "Final status/index/PM85limits",
+    "result": "PASS_SCOPED",
+    "evidence": "document-state-facts.json",
+    "limit": "Original fullFAIL/87FAIL/serial and independent build separately explained"
+  },
+  {
+    "id": "D02",
+    "requirement": "Single IN status wording correction",
+    "result": "PASS_EXACT_OBSERVED_WORKTREE",
+    "evidence": "document-state-facts.json",
+    "limit": "Only specified one line; original040 kept in Git; pending final pureevidence commit identity"
+  },
+  {
+    "id": "P01",
+    "requirement": "Safe new archives",
+    "result": "PASS_LIMITED_CONTENT_AUDIT",
+    "evidence": "privacy-scan.json",
+    "limit": "Explicit synthetic whitelist; no credential/privatekey/rawnative/Provider shape flags; PNG privacy/render owned UIpeer"
+  },
+  {
+    "id": "R01",
+    "requirement": "Actual independent remoteGET7",
+    "result": "PASS_EXACT",
+    "evidence": "remote-readback-facts.json",
+    "limit": "base64decode bytes/SHA256/Gitblob agree fixed040 localobjects; no remote write"
+  },
+  {
+    "id": "G01",
+    "requirement": "Candidate-specific user screenshot approval",
+    "result": "NOT_RECEIVED",
+    "evidence": "document-state-facts.json",
+    "limit": "Root display record does not grant approval; cannot openPR/merge on this report"
+  },
+  {
+    "id": "G02",
+    "requirement": "Four principles/IN01\u201307 applicability",
+    "result": "PASS_DELTA_SCOPE",
+    "evidence": "REPORT-040fd5a.md",
+    "limit": "No new runtime/SDK/loop/permission/model/GH behavior; original qualified evidence remains scoped"
+  },
+  {
+    "id": "G03",
+    "requirement": "Real model/platform/business/macOS/device/SQLite",
+    "result": "NOT_RUN_OR_NOT_PROVED",
+    "evidence": "REPORT-040fd5a.md",
+    "limit": "Unchanged explicit prior limits; engineeringLinux/readback does not imply adoption"
+  }
+]

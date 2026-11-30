@@ -1,0 +1,32 @@
+{
+  "candidate": "5e6a1b8fb4b065e1923364b7989469be8a93f758",
+  "baseProduct": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "files": [
+    {
+      "path": "src/agent/task-skill-read.ts",
+      "beforeBytes": 1941,
+      "afterBytes": 1940,
+      "exactlyOneTerminalLFRemoved": true
+    },
+    {
+      "path": "src/host/cloud-work-receiver/protection.ts",
+      "beforeBytes": 1944,
+      "afterBytes": 1943,
+      "exactlyOneTerminalLFRemoved": true
+    },
+    {
+      "path": "tests/external-dispatch-v2.test.ts",
+      "beforeBytes": 31195,
+      "afterBytes": 31194,
+      "exactlyOneTerminalLFRemoved": true
+    },
+    {
+      "path": "tests/service-connection-host-read.test.ts",
+      "beforeBytes": 24358,
+      "afterBytes": 24357,
+      "exactlyOneTerminalLFRemoved": true
+    }
+  ],
+  "onlyTerminalLF": true,
+  "initialOwnAuditInputError": "initial comparison included newly-added docs absent at bde; rerun restricts all product/test/config/dependency/CI paths and records no product failure"
+}

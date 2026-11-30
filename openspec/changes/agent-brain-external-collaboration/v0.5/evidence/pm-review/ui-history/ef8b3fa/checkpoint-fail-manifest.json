@@ -1,0 +1,39 @@
+{
+  "files": [
+    {
+      "path": "checkpoint-findings.json",
+      "bytes": 1082,
+      "sha256": "2c22d9a1fac19b41625cbda7379b3f16dd9353b1e8afa1cba44b200635267230"
+    },
+    {
+      "path": "screenshots/cloud-work-published-never-pulled-1440-light.png",
+      "bytes": 223631,
+      "sha256": "818b407fcc2fd6f86aaf6d9f7727ab74ff62b823a2abe1a2e62e86e1c9a2249e"
+    },
+    {
+      "path": "dom/cloud-work-published-never-pulled-1440-light.json",
+      "bytes": 2849,
+      "sha256": "064de675be2516c428f0747c9783fcbe118888a6df1b2415ee41a1f084ea36f2"
+    },
+    {
+      "path": "prepare-connection-repro.json",
+      "bytes": 7568,
+      "sha256": "8670f58c779561b1afc2b4da42c8ed1f0df88c400e137e4f88ec2b8cf96c7ba9"
+    },
+    {
+      "path": "prepare-connection-repro.mjs",
+      "bytes": 1900,
+      "sha256": "b1c017da041a0e26302d018fe5abb563ed89b526607eac5076425080de545407"
+    },
+    {
+      "path": "screenshots/product-prepare-enabled-before-original-connection-noop-1440-light.png",
+      "bytes": 194968,
+      "sha256": "0921436988f96348df94308f669fbd6eab77f3c8c54fc49fc7167ecd1ff3beae"
+    },
+    {
+      "path": "screenshots/product-prepare-retry-after-original-connection-1440-light.png",
+      "bytes": 222055,
+      "sha256": "130ec385bd6ab42e76f0c294d143ef1e2d1a4fd3ba36e8f6ea6b5a209d569b69"
+    }
+  ]
+}

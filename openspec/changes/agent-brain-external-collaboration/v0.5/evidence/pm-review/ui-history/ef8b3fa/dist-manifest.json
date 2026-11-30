@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "version": "0.1.0-mvp.4",
+  "commit": "ef8b3fa7fcefc94948e1b816c579f06b533cf723",
+  "tree": "e9064ed26f095a18627f206f901e882d6d642400",
+  "builtAt": "2026-11-30T10:08:04.273Z",
+  "dirty": false,
+  "files": [
+    {
+      "path": "assets/favicon-E4MYU2T6.svg",
+      "bytes": 278,
+      "sha256": "95a5a1b4a7f74b683e11655f73fece2a7920dfb0615859cad802513f9acf69c5"
+    },
+    {
+      "path": "assets/main-2ZXNAFDP.js",
+      "bytes": 3704042,
+      "sha256": "27a26b6720a44e7b899a765388e906407238033908c560d4022015eae0985d1c"
+    },
+    {
+      "path": "assets/main-SVERGCHO.css",
+      "bytes": 424666,
+      "sha256": "eed7cf78c51f561bd019c519ba11ca58149d80b22f3901443dfaae8f0e7d448f"
+    },
+    {
+      "path": "index.html",
+      "bytes": 584,
+      "sha256": "b35acdb5ad2a7e51eb44289d217d6e8a8cc83aaff7702e5a2698b55bc26d2220"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "candidate": "32aefd06ad9f898917620fbeb64840ee249a5857",
+  "parentCheckpoint": "1098159e61035c0c80eb6e7c3b313932792c5b58",
+  "result": "FAIL_SCOPED_TERMINAL_GUARD_NOT_FINAL",
+  "NR02": "fixed independently through whole normalpersonalchain",
+  "NR23": "FAIL afteractualnative+receiver+verifiedpull rejected terminal",
+  "typedfacts": "typedfacts.json",
+  "tests": {
+    "pass": 27,
+    "fail": 0
+  },
+  "scope": "same read-only contract; not UI/CI finalacceptance; realinstall NOT_RUN"
+}

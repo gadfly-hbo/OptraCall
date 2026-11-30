@@ -1,0 +1,28 @@
+✖ a native review receipt refreshes the mounted delivery page using only its local read view (363.353053ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 677.00378
+
+✖ failing tests:
+
+test at tests/external-delivery-ui.test.ts:374:1
+✖ a native review receipt refreshes the mounted delivery page using only its local read view (363.353053ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Agent 已接受这一片段/. Input:
+  
+  'DELIVERY & ACCEPTANCE外部交付，核验后接回原任务以下附件均为外部来源；原任务 Agent 接受后沿原保存工具形成任务成果。原任务：四店会员资料一致性核查← 协作进展核查四店会员字段映射与重复记录待验收交付标准：覆盖字段映射并列出未核事项外部来源 · 工作片段交付待验收GitHub Closed ≠ 验收完成Agent 尚未接受云端正式接收：尚无可信接受回执本地保存：尚未拉取到本地本交付没有已保全的评论正文；不宣称已读正文。检查项外部交付声明原任务核验状态4 店映射差异已列出外部声明已完成待核验重复记录 26 条已按口径核对外部声明已完成待核验1 组身份对应无法确定外部声称未知UNKNOWN · 外部声称未知业务系统写入未执行外部声明未执行未验证附件 manifest · 外部来源 / revision 1已保全产物的本机字节保全与摘要核对通过；内容验收另由原任务 Agent 判断。CSV差异明细.csvrevision 1 · 已保存字节 · 2048 B本机保全摘要 sha256：36d46d535e164a6aa6feef0f5381f42ab0344237094a44827cc5452457ca4876查看已保全内容 · 差异明细.csvMD验证说明.mdrevision 1 · 已保存字节 · 512 B本机保全摘要 sha256：4fef9d9d0136f9fd2da09c4204798afc0aa6d2aa4501a30b6197e300b2e54475查看已保全内容 · 验证说明.mdLINK外部清单.pdf仅链接 · 未保全（不冒充字节已验；仅登记，未下载）https://external.example.invalid/list.pdf摘要核对：未核对（尚无本机字节）清单承诺 sha256：33f36cafe8557642fbc6c3fa53a68e22dd829d1b1f5e5ee5ba335b7f6aa2ad8d · 与本机保全字节核对一致Agent 的验收结论原任务判断收到附件不表示专业质量通过。原任务 Agent 会在获准范围内核查内容、准确引用与未知事项；GitHub 的关闭状态不能替代验收。交付声明的实际引用studio-source/member-definitionv2.1 · e31ab643c44f7a0ec824b59d1194d60dac334200d845e61d2d289daa0f087ea4查看资产取用 → 核对来源、版本与读取记录验收范围Host 校验身份、权限、清单与保存回执。原任务 Agent 判断专业内容与适用性；重要业务取舍回到用户及原 Case。'
+  
+      at TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-delivery-ui.test.ts:391:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'DELIVERY & ACCEPTANCE外部交付，核验后接回原任务以下附件均为外部来源；原任务 Agent 接受后沿原保存工具形成任务成果。原任务：四店会员资料一致性核查← 协作进展核查四店会员字段映射与重复记录待验收交付标准：覆盖字段映射并列出未核事项外部来源 · 工作片段交付待验收GitHub Closed ≠ 验收完成Agent 尚未接受云端正式接收：尚无可信接受回执本地保存：尚未拉取到本地本交付没有已保全的评论正文；不宣称已读正文。检查项外部交付声明原任务核验状态4 店映射差异已列出外部声明已完成待核验重复记录 26 条已按口径核对外部声明已完成待核验1 组身份对应无法确定外部声称未知UNKNOWN · 外部声称未知业务系统写入未执行外部声明未执行未验证附件 manifest · 外部来源 / revision 1已保全产物的本机字节保全与摘要核对通过；内容验收另由原任务 Agent 判断。CSV差异明细.csvrevision 1 · 已保存字节 · 2048 B本机保全摘要 sha256：36d46d535e164a6aa6feef0f5381f42ab0344237094a44827cc5452457ca4876查看已保全内容 · 差异明细.csvMD验证说明.mdrevision 1 · 已保存字节 · 512 B本机保全摘要 sha256：4fef9d9d0136f9fd2da09c4204798afc0aa6d2aa4501a30b6197e300b2e54475查看已保全内容 · 验证说明.mdLINK外部清单.pdf仅链接 · 未保全（不冒充字节已验；仅登记，未下载）https://external.example.invalid/list.pdf摘要核对：未核对（尚无本机字节）清单承诺 sha256：33f36cafe8557642fbc6c3fa53a68e22dd829d1b1f5e5ee5ba335b7f6aa2ad8d · 与本机保全字节核对一致Agent 的验收结论原任务判断收到附件不表示专业质量通过。原任务 Agent 会在获准范围内核查内容、准确引用与未知事项；GitHub 的关闭状态不能替代验收。交付声明的实际引用studio-source/member-definitionv2.1 · e31ab643c44f7a0ec824b59d1194d60dac334200d845e61d2d289daa0f087ea4查看资产取用 → 核对来源、版本与读取记录验收范围Host 校验身份、权限、清单与保存回执。原任务 Agent 判断专业内容与适用性；重要业务取舍回到用户及原 Case。',
+    expected: /Agent 已接受这一片段/,
+    operator: 'match',
+    diff: 'simple'
+  }

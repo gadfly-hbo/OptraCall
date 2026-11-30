@@ -1,0 +1,37 @@
+✔ E04: work-read exposes the frozen publicationTemplate for v2 works and nothing for legacy works (89.734708ms)
+✔ E04: an oversized template is readable in exact chunks through workId + templateOffset (79.554209ms)
+✔ E04: port publish only accepts the byte-identical template; smuggled bodies stay zero-transport (154.249625ms)
+✔ E04: a v2 needs-supplement review appends the rendered revision template along the same Issue (340.449667ms)
+✔ E04: legacy needs-supplement keeps the original append text and legacy publish stays free-form (288.532208ms)
+✔ R-W1/AB03: external_work_read returns only the current task works with the grant snapshot, never a foreign task ledger (105.292417ms)
+✔ R-W1/AB03: external_work_publish through the port really produces a succeeded publication, not an authorized stop (146.249416ms)
+✔ R-W1/AB03: publish cross-checks owner, revision, binding, cancellation, grant window, internal choice, profile and write permission before any outbound call (231.255459ms)
+✔ R-W1/AB12: external_delivery_read returns preserved manifest, facts and actual asset refs for own deliveries only (217.672667ms)
+✔ R-W1/AB12: external_delivery_review is the production caller of recordReview with accept/reject and the exact hash (284.110208ms)
+✔ R-W1/AB12: a needs-supplement review promotes the same work revision+1, revokes the old claim, appends the original Issue and widens nothing (352.5505ms)
+✔ R-W1/AB12: the supplement append defers honestly without a verified binding and stays recoverable afterwards (250.721292ms)
+✔ R-W1: the port refuses a revoked tool context and forwards the real Host tool identity (139.744792ms)
+✔ R-W1: unknown actions fail closed without touching the ledger (34.453375ms)
+✔ E06 §6: delivery-read without logicalPath returns metadata plus the real body first chunk (103.512291ms)
+✔ E06 §6: delivery-read reassembles a long body exactly through bodyOffset chunks (72.749417ms)
+✔ E06 §6: delivery-read returns a preserved text file chunk by logicalPath (+fileOffset) (87.972958ms)
+✔ E06 §6: a binary preserved file returns { binary:true, bytes, sha256 } and never its content (92.357167ms)
+✔ E06 §6/§7: neither the delivery-read response nor the resume text leaks a Host-private path (89.122375ms)
+✔ E06 §9: another Task original Agent reading the same deliveryId gets external_delivery_not_found (92.926042ms)
+✔ S4b external resume: busy keeps the delivery pending and dispatches exactly once when idle (275.565792ms)
+✔ S4b external resume: duplicate events and repeated scans never re-run the model (312.7955ms)
+✔ S4b external resume: gate conditions keep unqualified deliveries pending without dispatch (1356.033167ms)
+✔ S4b external resume: after restart an accepted-unknown receipt is read back before anything re-runs (365.904334ms)
+✔ S4b external resume: the composed input carries only the saved delivery reference and original work terms (121.0295ms)
+✔ S4b external resume: pause state, receipt transitions and legacy ledgers stay durable and guarded (231.628625ms)
+✔ S4b external resume: listResumeTargets and scanAll only touch tasks with recorded events (231.310042ms)
+✔ S4b cancelWork: claims are revoked and the external stop request is recorded honestly (309.612292ms)
+✔ S4b external resume: a delivery arriving for a cancelled work never revives the authorization (108.972667ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3467.732417

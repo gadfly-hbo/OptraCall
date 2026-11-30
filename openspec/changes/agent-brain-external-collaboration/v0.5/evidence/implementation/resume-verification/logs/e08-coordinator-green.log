@@ -1,0 +1,25 @@
+✔ S4b external resume: busy keeps the delivery pending and dispatches exactly once when idle (93.470916ms)
+✔ S4b external resume: duplicate events and repeated scans never re-run the model (93.060542ms)
+✔ S4b external resume: gate conditions keep unqualified deliveries pending without dispatch (980.992167ms)
+✔ S4b external resume: after restart an accepted-unknown receipt is read back before anything re-runs (642.812958ms)
+✔ S4b external resume: the composed input carries only the saved delivery reference and original work terms (121.308333ms)
+✔ S4b external resume: pause state, receipt transitions and legacy ledgers stay durable and guarded (154.037666ms)
+✔ S4b external resume: listResumeTargets and scanAll only touch tasks with recorded events (165.663584ms)
+✔ S4b cancelWork: claims are revoked and the external stop request is recorded honestly (234.838041ms)
+✔ S4b external resume: a delivery arriving for a cancelled work never revives the authorization (73.7755ms)
+✔ E08 external resume: autoResumeAllowed=false keeps the delivery pending for auto; the manual single-shot verification dispatches exactly once and never flips the grant (85.563083ms)
+✔ E08 external resume: manual verification of an expired grant runs once (window skipped) while auto stays refused (85.726625ms)
+✔ E08 external resume: manual mode never bypasses busy, paused, configuration, reviewed, late or unpreserved gates (530.201458ms)
+✔ E08 external resume: a recorded stop request blocks both auto and manual resume with reason stopped (188.433167ms)
+✔ E08 external resume: a busy delivery schedules no retry timer and waits for the next explicit trigger (163.5555ms)
+✔ E08: the resume coordinator no longer accepts a schedule/retryDelayMs idle-retry seam (compile-time guard) (0.121291ms)
+✔ E08 external resume: restart over the same ledger — manual mode honors receipts, never re-runs or swaps requestId (167.917375ms)
+✔ E08 external resume: the identity carries the cloud coordinates plus the GitHub anchor; parse stays strict and legacy identities stay valid (144.682292ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4057.00225

@@ -1,0 +1,646 @@
+{
+  "start": "2026-11-29T08:31:57.824Z",
+  "pages": [
+    {
+      "route": "home",
+      "title": "YOUR WORK · OPTRACALL\n今天，先推进一件重要的事\n\n云杉零售 · 合成工作区 / 1 个 Case 正在推进 · 已有待回应 2 项\n\n11 月 28 日 · 星期六\n刷新\nϟ 有什么想推进的？\n先说一句话，不必先填完整计划\n日常工作草稿\n整理与查找\n直接准备新 Case\n输入保留，切换页面不用重填 放弃这段草稿\n新想法与已有进展都可先写下；整理不自动新建 Case。\n全部项目 →\n待处理事项 2\n有明确来源的回应请求\n作取舍 · 核定资料修订范围\n会员资料治理 / 核定资料修订范围 · 第 2 轮 · 策略 v1\n\n记录本轮资料修订范围的取舍\n\n原请求 · 2026-11-27 · 承担人 业务负责人\n去记录取舍\n补原始观察 · 修订后资料观察\n会员资料治理 / 修订后资料观察 · 第 1 轮\n\n补记四店反馈的实际观察与来源\n\n原请求 · 2026-11-26 · 承担人 业务负责人\n去回录观察\n继续工作\n全部 Case\n▱\n会员资料治理\n\n当前事项：资料一致性核查 · 打开 Case 继续原工作\n\n▱\n四店会员资料核查\n\n原共享项目 · 6 个原任务 · 可独立打开\n\n进展关注\n外部等待\n四店会员资料核查\n\n等待门店补充修订后的实际观察资料\n\n来源：原项目工作记录 · 等待反馈\n承担人：业务负责人 · 原记录保存于 2026-11-27 17:30\n查看原项目记录\n基础建设提醒\n按需查看\n战略选择\n年度规划 · 季度或月度回顾\n目标管理\n原目标 v1 已关联 · 实绩尚未核定\n语义资产\n按需建设业务口径\n分析资产\n方法候选沿原核定发布流程\n\n待处理依据原请求的承担人与回应记录汇总。普通建议、外部等待与 Task 外派状态不自动成为“你的待办”。",
+      "skeleton": [
+        {
+          "class": "rail",
+          "display": "flex",
+          "grid": "none",
+          "width": 180,
+          "x": 0,
+          "padding": "24px 13px 12px",
+          "color": "rgb(216, 207, 232)",
+          "background": "rgb(30, 25, 40)"
+        },
+        {
+          "class": "",
+          "display": "block",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "route": "cases",
+      "title": "Case 总览\n全部项目\nDECISION CASE WORKSPACE\nCase 总览\n\n从目标出发继续一件事，也可以切到全部项目寻找具体工作。\n\n＋ 新建 Case\nCASE · 合成原记录\n分析中\n会员资料治理\nG · 目标\n形成可追溯的四店会员资料核查依据 · v1\nS · 策略\n先核对差异与未知，再决定是否修订 · v1\n\n3 件事项 · 1 个共享项目 · 6 个原任务\n\n当前事项 · 资料一致性核查\n\n第 1 轮 · 分析中\n\n继续当前工作 →\n\n外部交付接受只更新原 Task 的工作片段，不改变目标实绩、业务采纳或 Case 轮次。",
+      "skeleton": [
+        {
+          "class": "rail",
+          "display": "flex",
+          "grid": "none",
+          "width": 180,
+          "x": 0,
+          "padding": "24px 13px 12px",
+          "color": "rgb(216, 207, 232)",
+          "background": "rgb(30, 25, 40)"
+        },
+        {
+          "class": "",
+          "display": "block",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "route": "case/current",
+      "title": "Case 总览\n全部项目\n▣ DECISION CASE\n← 返回 Case 总览\n会员资料治理\n分析中\nG\n形成可追溯的核查依据\nv1\nS\n先核对差异与未知\nv1\n实绩未核定 · 业务采纳未更新\n当前工作\n项目与任务1\n成果与依据\n历史\nCase 内事项 3\n列表\n树状图\n资料一致性核查\n第 1 轮 · 分析中\n• 原分析任务进行中\n核定资料修订范围\n第 2 轮 · 等待本轮取舍\n• 本轮尚未作新选择\n修订后资料观察\n第 1 轮 · 等待行动反馈\n• 等待实际观察\n原事项关联与管理\n当前事项 ／ 第 1 轮\n分析中\n资料一致性核查\n\n回到原分析任务核对差异及未确认映射\n\n查看关联原任务 →\n◇ 本轮概览\n按已保存记录呈现 · 可查看来源\n· 已明确\n四店固定合成快照、原报告 v0.3 与准确口径已留存。\n· 正在推进\n继续原分析任务；原 Task 可在必要授权后外派一个工作片段。\n· 接下来\n回到原分析任务核对差异及未确认映射。\n\n事项进展与目标结果分别记录；行动完成不代表目标已达成。 查看本轮原记录\n\nϟ Case Agent\n只围绕「资料一致性核查」继续\n当前事项草稿\n草稿保留在当前事项；具体工作进入关联 Task 继续。\n到原 Task 继续具体工作 →\n已有待回应请求（2）与原始来源",
+      "skeleton": [
+        {
+          "class": "rail",
+          "display": "flex",
+          "grid": "none",
+          "width": 180,
+          "x": 0,
+          "padding": "24px 13px 12px",
+          "color": "rgb(216, 207, 232)",
+          "background": "rgb(30, 25, 40)"
+        },
+        {
+          "class": "",
+          "display": "block",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "class": "daily-case-tabs",
+          "display": "flex",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "0px 32px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "daily-current-layout",
+          "display": "grid",
+          "grid": "240px 1020px",
+          "width": 1260,
+          "x": 180,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "route": "case/projects",
+      "title": "Case 总览\n全部项目\n▣ DECISION CASE\n← 返回 Case 总览\n会员资料治理\n分析中\nG\n形成可追溯的核查依据\nv1\nS\n先核对差异与未知\nv1\n实绩未核定 · 业务采纳未更新\n当前工作\n项目与任务1\n成果与依据\n历史\n项目与任务\n\n在共享项目里做具体工作，保留任务原来的会话与成果。\n\n项目范围\n当前事项：资料一致性核查\n全部当前 Case\n其他事项：核定资料修订范围\n其他事项：修订后资料观察\n只显示所选范围内明确关联的原任务与资料\n▱ 四店会员资料核查 原项目 · 查看全局工作\n2 个原任务\n原任务\t用途\t已保存记录\t继续工作\n明确会员资料核查范围\n原关联：会员资料治理 / 资料一致性核查\n\t需求 R\t已完成\n原会话 / 草稿 / 成果保留\n\t打开原任务 ↗\n四店会员资料一致性核查\n原关联：会员资料治理 / 资料一致性核查\n\t分析 A\t进行中\n原会话 / 草稿 / 成果保留\n\t打开原任务 ↗\n项目共用信息与管理\n六类任务分别用来做什么？",
+      "skeleton": [
+        {
+          "class": "rail",
+          "display": "flex",
+          "grid": "none",
+          "width": 180,
+          "x": 0,
+          "padding": "24px 13px 12px",
+          "color": "rgb(216, 207, 232)",
+          "background": "rgb(30, 25, 40)"
+        },
+        {
+          "class": "",
+          "display": "block",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "class": "daily-case-tabs",
+          "display": "flex",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "0px 32px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "daily-task-table",
+          "display": "table",
+          "grid": "none",
+          "width": 1192,
+          "x": 214,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "route": "case/artifacts",
+      "title": "Case 总览\n全部项目\n▣ DECISION CASE\n← 返回 Case 总览\n会员资料治理\n分析中\nG\n形成可追溯的核查依据\nv1\nS\n先核对差异与未知\nv1\n实绩未核定 · 业务采纳未更新\n当前工作\n项目与任务1\n成果与依据\n历史\n成果与依据\n\n按原 Case 与事项关联阅读；共享项目的其他文件不会自动成为本 Case 依据。\n\n资料范围\n当前事项：资料一致性核查\n全部当前 Case\n其他事项：核定资料修订范围\n其他事项：修订后资料观察\n只显示所选范围内明确关联的原任务与资料\nMD\n原 Task · 四店会员资料一致性核查\n四店会员资料核查初稿\n\nv0.3 · 原报告与 UNKNOWN 保持 · 固定来源可回读\n\n060_reports / member-audit-v0.3.md · 合成引用\n查看原报告 ↗\nMAP\n原来源 · 本任务数据说明\n四店会员字段映射 v0.4\n\n原报告已经引用；不等于向外部执行者授权。\n\n查看原文\n新外部交付在原 Task 核验、保存。被接受不会自动关联为 Case 正式依据或发布资产；需沿原关联与候选核定流程。",
+      "skeleton": [
+        {
+          "class": "rail",
+          "display": "flex",
+          "grid": "none",
+          "width": 180,
+          "x": 0,
+          "padding": "24px 13px 12px",
+          "color": "rgb(216, 207, 232)",
+          "background": "rgb(30, 25, 40)"
+        },
+        {
+          "class": "",
+          "display": "block",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "class": "daily-case-tabs",
+          "display": "flex",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "0px 32px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "route": "case/history",
+      "title": "Case 总览\n全部项目\n▣ DECISION CASE\n← 返回 Case 总览\n会员资料治理\n分析中\nG\n形成可追溯的核查依据\nv1\nS\n先核对差异与未知\nv1\n实绩未核定 · 业务采纳未更新\n当前工作\n项目与任务1\n成果与依据\n历史\n历史与轮次\n\n按事项回看原轮次、取舍和观察；Task 的外部工单历史单独保留。\n\n事项\n资料一致性核查\n核定资料修订范围\n修订后资料观察\n查看历史不覆盖当前事项与轮次。\n原记录 · 资料一致性核查\n第 1 轮 · 分析中\n\n四店固定合成快照、原报告 v0.3 与准确口径已留存。\n\n回看本轮原记录\n资料核查 · 前序工作\n原核查报告 v0.3 已留存\n\n固定四店范围与未确认身份映射保留，没有推断实际经营效果。\n\n查看原成果与依据 →\n外部派单、回传、接受不是新增 Case 轮次，也不自动写人的取舍、目标实绩或实际观察。",
+      "skeleton": [
+        {
+          "class": "rail",
+          "display": "flex",
+          "grid": "none",
+          "width": 180,
+          "x": 0,
+          "padding": "24px 13px 12px",
+          "color": "rgb(216, 207, 232)",
+          "background": "rgb(30, 25, 40)"
+        },
+        {
+          "class": "",
+          "display": "block",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "class": "daily-case-tabs",
+          "display": "flex",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "0px 32px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "route": "projects",
+      "title": "Case 总览\n全部项目\nPROJECTS · SHARED WORKSPACE\n全部项目\n\n保留原项目的工作信息、任务和归属；从这里打开不自动带入 Case 上下文。\n\n返回工作台首页\n项目范围\n全部 1\n独立项目 0\n多 Case 共享 0\n已归档 0\n⌕\n项目 / 关联 Case\n工作状态\n承接与下一步\n任务\n四店会员资料核查\n会员资料治理 →\n待反馈\n业务负责人\n\n等待门店补充修订后的实际观察资料\n\n6\n\n工作状态取原项目工作记录；Task 外派状态另行展示。",
+      "skeleton": [
+        {
+          "class": "rail",
+          "display": "flex",
+          "grid": "none",
+          "width": 180,
+          "x": 0,
+          "padding": "24px 13px 12px",
+          "color": "rgb(216, 207, 232)",
+          "background": "rgb(30, 25, 40)"
+        },
+        {
+          "class": "",
+          "display": "block",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "route": "project",
+      "title": "Case 总览\n全部项目\n← 返回全部项目 · 保留搜索与筛选\nPROJECT · SHARED WORKSPACE\n四店会员资料核查\n待反馈\n\n业务负责人 · 6 个原任务 · 1 个关联 Case\n\n查看关联 Case\n项目共用工作信息\n\n核查四店合成会员资料，保留差异、出处与未确认身份。\n\n项目共用约定：固定四店快照，仅核查，不改生产系统。\n\n已确认项目约定 v1 · 2026-11-27\n当前承接与下一步\n\n业务负责人\n\n等待门店补充修订后的实际观察资料\n\n原项目等待反馈记录 · 独立于本次 Task 外派\n关联 Case\n会员资料治理 →\n项目内任务\n\n六类用途按需要使用，可重复或缺少。查看原任务不会自动带入任何 Case 或事项。\n\n按用途查看\n全部 6\n需求 R · 1\n分析 A · 1\n计划 P · 1\n决策 D · 1\n执行 Do · 1\n反馈 T · 1\n需求 / 分析 / 计划 / 决策 / 执行 / 反馈\n原任务\t用途\t已保存记录\t继续工作\n明确会员资料核查范围\n原关联：会员资料治理 / 资料一致性核查\n\t需求 R\t已完成\n原会话 / 草稿 / 成果保留\n\t打开原任务 ↗\n四店会员资料一致性核查\n原关联：会员资料治理 / 资料一致性核查\n\t分析 A\t进行中\n原会话 / 草稿 / 成果保留\n\t打开原任务 ↗\n安排资料修订与复查计划\n原关联：会员资料治理 / 核定资料修订范围\n\t计划 P\t草稿\n原会话 / 草稿 / 成果保留\n\t打开原任务 ↗\n核定四店会员口径处理方案\n原关联：会员资料治理 / 核定资料修订范围\n\t决策 D\t待资料\n原会话 / 草稿 / 成果保留\n\t打开原任务 ↗\n落实获准的资料修订\n原关联：会员资料治理 / 修订后资料观察\n\t执行 Do\t未开始\n原会话 / 草稿 / 成果保留\n\t打开原任务 ↗\n复盘核查结果与业务反馈\n原关联：会员资料治理 / 修订后资料观察\n\t反馈 T\t未开始\n原会话 / 草稿 / 成果保留\n\t打开原任务 ↗\n六类任务与外派的关系\n继续原分析任务 →",
+      "skeleton": [
+        {
+          "class": "rail",
+          "display": "flex",
+          "grid": "none",
+          "width": 180,
+          "x": 0,
+          "padding": "24px 13px 12px",
+          "color": "rgb(216, 207, 232)",
+          "background": "rgb(30, 25, 40)"
+        },
+        {
+          "class": "",
+          "display": "block",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "daily-task-table",
+          "display": "table",
+          "grid": "none",
+          "width": 1182,
+          "x": 219,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "route": "task/analysis",
+      "title": "TASK / 分析\n四店会员资料一致性核查\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n查看原关联 Case\n原归属：分析 Task项目 · 四店会员资料核查　/　原关联事项 · 资料一致性核查\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\nA\n四店会员资料一致性核查\n合成快照 2026-11-01 · 原任务记录持续保留\n你\n业务目标 · 已有上下文\n\n帮我核对云杉零售四家店的会员资料：字段、状态与跨店重复是否一致。先查清差异，不要修改业务系统，也不要把不确定身份自动合并。\n\nO\nOptraCall Agent\n合成交互\n\n我保留了原报告与数据说明。四店字段名称存在差异，需按已发布口径逐项核对；其中一组跨店身份对应关系仍为 UNKNOWN。\n\n当前边界：只核查合成快照及获准依据；不改生产数据，不联系会员，不发布正式口径。\n\n我建议将「核查四店会员字段映射与重复记录」交给外部执行者。你确认必要范围后，我会自主派单、跟进并验收。\n\n查看原报告 ↗\n查看依据\n原任务草稿\n草稿随页面往返保留。演示发送只保存本地状态。\n发送\n工作方式\n可自主选择\nAGENT 的建议\n核查四店会员字段映射与重复记录\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作无需配置任何外派连接。\n\n本任务保留\n原报告 · 核查初稿\nv0.3 · 包含未确认映射\n打开 ↗\n业务草稿\n跨页保留，不自动发布\n查看\n会员资料治理 Case\n分析中 · 业务决定待后续\n打开",
+      "skeleton": [
+        {
+          "class": "rail",
+          "display": "flex",
+          "grid": "none",
+          "width": 180,
+          "x": 0,
+          "padding": "24px 13px 12px",
+          "color": "rgb(216, 207, 232)",
+          "background": "rgb(30, 25, 40)"
+        },
+        {
+          "class": "",
+          "display": "block",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "28px 32px 40px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "page-head",
+          "display": "flex",
+          "grid": "none",
+          "width": 1196,
+          "x": 212,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "task-entry-context",
+          "display": "flex",
+          "grid": "none",
+          "width": 1196,
+          "x": 212,
+          "padding": "10px 14px",
+          "color": "rgb(129, 117, 142)",
+          "background": "rgb(250, 248, 253)"
+        },
+        {
+          "class": "tabs",
+          "display": "flex",
+          "grid": "none",
+          "width": 1196,
+          "x": 212,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "grid",
+          "display": "grid",
+          "grid": "869px 310px",
+          "width": 1196,
+          "x": 212,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "route": "report",
+      "title": "REPORT / 原报告\n四店会员资料核查初稿\n\nv0.3 · 合成快照 · 原始结论与 UNKNOWN 保持\n\n← 原任务\n查看 Case\n原归属：分析 Task项目 · 四店会员资料核查　/　原关联事项 · 资料一致性核查\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n云杉零售 / SYNTHETIC REPORT\n四店会员资料核查\n\n2026-11-27 · 原报告 v0.3 · 仅供交互演示\n\n1. 核查范围\n\n本次仅检查四店合成会员快照及数据说明，输出资料差异，不修改业务系统。会员身份解释依据固定版本 [1]。\n\n2. 当前发现\n核查项\t合成发现\t结论边界\n字段映射\t4 店采用不同字段名\t按 v0.4 映射核对 [2]\n跨店重复记录\t26 条（合成）\t不等同于重复会员人数\n身份对应关系\t1 组待核实\tUNKNOWN\n3. 下一步\n\n核对差异位置和采用的准确资产版本，保留无法判断的身份映射。后续修订与业务采纳需沿原 Case 处理。\n\n本报告未被外部交付覆盖。已接受的工作片段以新增成果接回原任务；原结论、来源及未验证项继续保留。\n报告依据\n[1] 会员与有效会员定义\nv2.1 · 原引用保留\n查看\n[2] 四店会员字段映射\nv0.4 · 固定快照\n查看\n\n打开不同引用可看到不同原文。关闭后回到原引用；不会改用最新版填补缺失。\n\n继续工作\n\n报告、任务和 Case 可来回阅读，草稿与任务归属保持。\n\n返回原任务 →",
+      "skeleton": [
+        {
+          "class": "rail",
+          "display": "flex",
+          "grid": "none",
+          "width": 180,
+          "x": 0,
+          "padding": "24px 13px 12px",
+          "color": "rgb(216, 207, 232)",
+          "background": "rgb(30, 25, 40)"
+        },
+        {
+          "class": "",
+          "display": "block",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "28px 32px 40px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "page-head",
+          "display": "flex",
+          "grid": "none",
+          "width": 1196,
+          "x": 212,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "task-entry-context",
+          "display": "flex",
+          "grid": "none",
+          "width": 1196,
+          "x": 212,
+          "padding": "10px 14px",
+          "color": "rgb(129, 117, 142)",
+          "background": "rgb(250, 248, 253)"
+        },
+        {
+          "class": "tabs",
+          "display": "flex",
+          "grid": "none",
+          "width": 1196,
+          "x": 212,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "grid",
+          "display": "grid",
+          "grid": "869px 310px",
+          "width": 1196,
+          "x": 212,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "route": "draft",
+      "title": "TASK DRAFT\n保留的任务草稿\n\n草稿留在原任务；发送与业务采纳分别记录。\n\n← 原任务\n查看 Case\n原归属：分析 Task项目 · 四店会员资料核查　/　原关联事项 · 资料一致性核查\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n四店会员资料一致性核查 · 草稿\n未发布\n补充给原任务 Agent 的说明\n保存草稿\n继续原任务 →",
+      "skeleton": [
+        {
+          "class": "rail",
+          "display": "flex",
+          "grid": "none",
+          "width": 180,
+          "x": 0,
+          "padding": "24px 13px 12px",
+          "color": "rgb(216, 207, 232)",
+          "background": "rgb(30, 25, 40)"
+        },
+        {
+          "class": "",
+          "display": "block",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "28px 32px 40px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "page-head",
+          "display": "flex",
+          "grid": "none",
+          "width": 1196,
+          "x": 212,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "task-entry-context",
+          "display": "flex",
+          "grid": "none",
+          "width": 1196,
+          "x": 212,
+          "padding": "10px 14px",
+          "color": "rgb(129, 117, 142)",
+          "background": "rgb(250, 248, 253)"
+        },
+        {
+          "class": "tabs",
+          "display": "flex",
+          "grid": "none",
+          "width": 1196,
+          "x": 212,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "route": "work",
+      "title": "EXTERNAL COLLABORATION\n在原任务中按需外派\n\n外派是执行方式；任务用途和闭环仍由原 Task 承载。\n\n← 原任务\n原项目：云杉零售四店会员资料核查\n原任务：分析 · 四店会员资料一致性核查\n原关联：会员资料治理 / 资料一致性核查\nTask 共 6 · 外派不改归属\n把适合外部能力的片段交出去\n\n核查四店会员字段映射与重复记录\n\nAgent 会准备、发布、跟进并验收。你只需一次确认业务目标与必要权限；逐条读取、评论和回执由 Agent 在范围内处理。\n查看外派建议与授权\n工作方式\n可自主选择\nAGENT 的建议\n核查四店会员字段映射与重复记录\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作无需配置任何外派连接。",
+      "skeleton": [
+        {
+          "class": "rail",
+          "display": "flex",
+          "grid": "none",
+          "width": 180,
+          "x": 0,
+          "padding": "24px 13px 12px",
+          "color": "rgb(216, 207, 232)",
+          "background": "rgb(30, 25, 40)"
+        },
+        {
+          "class": "",
+          "display": "block",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "28px 32px 40px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "page-head",
+          "display": "flex",
+          "grid": "none",
+          "width": 1196,
+          "x": 212,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "grid",
+          "display": "grid",
+          "grid": "869px 310px",
+          "width": 1196,
+          "x": 212,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "route": "assets",
+      "title": "ASSET ACCESS\n外部读取的是获准依据\n\n语义、指标、方法与数据映射留在实际 OptraCall 运行端；经受保护入口只读提供。\n\n← 协作进展\n原任务\n原项目：云杉零售四店会员资料核查\n原任务：分析 · 四店会员资料一致性核查\n原关联：会员资料治理 / 资料一致性核查\nTask 共 6 · 外派不改归属\n当前任务可供授权的资产\n准确版本 · 只读\n外部执行者在本任务范围内按需读取，无需你逐条批准。这里只演示读取与回源，不分发凭据、Skill 包或执行工具。\n语义 · v2.1\n指标 · v1.3\n方法 · v1.2\n数据映射 · v0.4\n资产 / 准确版本\t出处\t范围\n会员与有效会员定义\nv2.1\tSAP · 会员业务语义 / 已发布\t四店会员；仅解释会员身份与有效状态\n跨店重复记录数\nv1.3\tSAP · 会员资料质量 / 已发布\t2026-11-01 四店快照；按规范化 member_key 分组\n资料一致性检查清单\nv1.2\t方法库 · 已发布参考版\t只读检查及报告；不修改业务系统\n四店会员字段映射\nv0.4\t本任务数据说明 · 固定快照\t合成四店；无个人联系值；仅字段说明及脱敏样例\n会员与有效会员定义 · v2.1\n\nSAP · 会员业务语义 / 已发布 · SEM-021 · demo:sha256:834a21…7c91（演示摘要）\n\n会员以本次合成资料 member_key 为核查标识。有效会员仅表示在册状态，不代表活跃、购买或同意营销。不能据此推断经营效果。\n\n原文预览固定在本版本。错误读取不会覆盖这份内容或原报告结果。\n\n模拟外部读取此版本\n演示控制：读取失败反例\n实际引用记录（合成）\n0 条\n\n尚无外部读取回执；资产被列出不等于已经读取或采用。\n\n入口与可用性\n就绪示例\n资产所在\n当前实际运行的 OptraCall 实例\n对外入口\n受保护 HTTPS · 合成地址\nhttps://assets.optracall.invalid/mcp\n运行条件\n实例在线，执行者身份与本任务授权均有效\n开放能力\n资产只读；另有工作领取/续租/交付权限，不开放任意文件或执行\n按需查看首次设置 →\n失败时保留已有依据\n\n错版本、撤回或离线都有具体结果。Agent 不会静默取最新版，也不会用另一项目的资产填补；原报告和历史引用继续保留。",
+      "skeleton": [
+        {
+          "class": "rail",
+          "display": "flex",
+          "grid": "none",
+          "width": 180,
+          "x": 0,
+          "padding": "24px 13px 12px",
+          "color": "rgb(216, 207, 232)",
+          "background": "rgb(30, 25, 40)"
+        },
+        {
+          "class": "",
+          "display": "block",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "28px 32px 40px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "page-head",
+          "display": "flex",
+          "grid": "none",
+          "width": 1196,
+          "x": 212,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "grid",
+          "display": "grid",
+          "grid": "869px 310px",
+          "width": 1196,
+          "x": 212,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "route": "delivery",
+      "title": "DELIVERY & ACCEPTANCE\n外部交付，核验后接回原任务\n\n以下附件均为外部来源；原任务 Agent 接受后沿原保存工具形成任务成果。\n\n← 协作进展\n继续查看原任务 →\n原项目：云杉零售四店会员资料核查\n原任务：分析 · 四店会员资料一致性核查\n原关联：会员资料治理 / 资料一致性核查\nTask 共 6 · 外派不改归属\n外部来源 · 工作片段交付\n待授权\n尚未授权外派。先在原任务确认目标与必要权限。\nAgent 的验收结论\n原任务判断\n\n收到附件不表示专业质量通过。Agent 会在获准范围内核查内容、准确引用和未知；GitHub 的关闭状态不能替代验收。\n\n交付声明的实际引用\n\n等待交付附带准确引用。\n\n核对来源、版本与读取记录 →\n验收范围\n\nHost 校验身份、权限、清单与保存回执。Agent 判断专业内容与适用性；重要业务取舍回到用户及原 Case。",
+      "skeleton": [
+        {
+          "class": "rail",
+          "display": "flex",
+          "grid": "none",
+          "width": 180,
+          "x": 0,
+          "padding": "24px 13px 12px",
+          "color": "rgb(216, 207, 232)",
+          "background": "rgb(30, 25, 40)"
+        },
+        {
+          "class": "",
+          "display": "block",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "28px 32px 40px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "page-head",
+          "display": "flex",
+          "grid": "none",
+          "width": 1196,
+          "x": 212,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "grid",
+          "display": "grid",
+          "grid": "869px 310px",
+          "width": 1196,
+          "x": 212,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    {
+      "route": "setup",
+      "title": "连接与执行方式\n内部工作随时可继续，外派按需接入\n\n全部为合成演示；设置只影响相应执行方式，不代表真实账号或接口已经联通。\n\n← 回原任务\n基础路径 · GitHub Issue＋资产MCP\n核心路径模拟就绪\n\n获准通用Agent自主领取，不需要WorkBuddy账号、在线助手或其Connector。\n\nGitHub\n指定私有仓库已配置（模拟）\n资产与工作MCP\n受保护入口、认证通用Agent接入（模拟）\n资源\n已批准1work/24h策略（模拟）\n通用联合测试\n领取/查读/回交/原Task核验通过（模拟）\n模拟GitHub配置\n模拟资产MCP配置\n模拟批准核心资源策略\n模拟通用闭环验证\n\n真实产品需自己的GitHub/受保护MCP及认证接单者。未配置这些外派条件，不阻断内部任务。\n\n可选适配 · WorkBuddy 在线本机助手\n未验证，禁用\n\n不作为纯GitHub外派的前提。只在用户选用且具体配置真实联合测试通过后，才可尝试远程发送任务。\n\n可跨机器调用，但目标助手须已授权在线，且能访问受保护资产MCP。不承诺唤醒睡眠电脑、启动退出应用或精确选定同账号多台设备；不使用云任务。\n\nAPI/在线\n未验证\nWorkBuddy Connector\n未验证\n联合测试\n未验证，不允许启用\n模拟API单项检查\n模拟Connector单项检查\n模拟该配置联合测试通过\n清除WorkBuddy配置\n\n以上操作仅切换合成配置以点验可选流程；没有注册应用、真实OAuth、发送消息或实号联调。原型不能证明MacBook承接能力。",
+      "skeleton": [
+        {
+          "class": "rail",
+          "display": "flex",
+          "grid": "none",
+          "width": 180,
+          "x": 0,
+          "padding": "24px 13px 12px",
+          "color": "rgb(216, 207, 232)",
+          "background": "rgb(30, 25, 40)"
+        },
+        {
+          "class": "",
+          "display": "block",
+          "grid": "none",
+          "width": 1260,
+          "x": 180,
+          "padding": "28px 32px 40px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "class": "page-head",
+          "display": "flex",
+          "grid": "none",
+          "width": 1196,
+          "x": 212,
+          "padding": "0px",
+          "color": "rgb(41, 38, 54)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    }
+  ],
+  "finished": "2026-11-29T08:32:03.439Z"
+}

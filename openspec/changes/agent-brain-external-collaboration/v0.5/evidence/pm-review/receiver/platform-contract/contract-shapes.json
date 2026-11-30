@@ -1,0 +1,126 @@
+{
+  "note": "以下是从固定公开源码推导的最小合成合同投影，不是任何真实账号/仓库运行响应。",
+  "actionsListJobsRequest": {
+    "name": "actions_list",
+    "arguments": {
+      "method": "list_workflow_jobs",
+      "owner": "synthetic",
+      "repo": "receiver",
+      "resource_id": "123",
+      "workflow_jobs_filter": {
+        "filter": "all"
+      },
+      "page": 1,
+      "perPage": 100
+    }
+  },
+  "modernStructuredJobs": {
+    "method": "list_workflow_jobs",
+    "workflow_jobs": {
+      "total_count": 1,
+      "jobs": [
+        {
+          "id": 456,
+          "run_id": 123,
+          "run_attempt": 2,
+          "name": "Receive work protocol comments",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_sha": "cccccccccccccccccccccccccccccccccccccccc"
+        }
+      ]
+    }
+  },
+  "legacyJobsTextJson": {
+    "jobs": {
+      "total_count": 1,
+      "jobs": [
+        {
+          "id": 456,
+          "run_id": 123,
+          "run_attempt": 2,
+          "name": "Receive work protocol comments",
+          "status": "completed",
+          "head_sha": "cccccccccccccccccccccccccccccccccccccccc"
+        }
+      ]
+    }
+  },
+  "singleJobLogsRequest": {
+    "name": "get_job_logs",
+    "arguments": {
+      "owner": "synthetic",
+      "repo": "receiver",
+      "job_id": 456,
+      "failed_only": false,
+      "return_content": true,
+      "tail_lines": 500
+    }
+  },
+  "jobLogsContentVariant": {
+    "job_id": 456,
+    "logs_content": "<timestamp> <fixed short marker>",
+    "message": "<platform success message>",
+    "original_length": 250
+  },
+  "gitCommitRestProjection": {
+    "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "author": {
+      "name": "<API bot>",
+      "email": "<API bot email>",
+      "date": "<object creation time>"
+    },
+    "committer": {
+      "name": "<API bot>",
+      "email": "<API bot email>",
+      "date": "<object creation time>"
+    },
+    "tree": {
+      "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "parents": [
+      {
+        "sha": "dddddddddddddddddddddddddddddddddddddddd"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "<signature>",
+      "payload": "<signed Git commit payload>",
+      "verified_at": "<verification time>"
+    }
+  },
+  "repositoryCommitRestProjection": {
+    "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "commit": {
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "<signature>",
+        "payload": "<signed payload>",
+        "verified_at": "<verification time>"
+      }
+    },
+    "author": {
+      "id": 900,
+      "login": "<registered bot>",
+      "type": "Bot"
+    },
+    "committer": {
+      "id": 900,
+      "login": "<registered bot>",
+      "type": "Bot"
+    }
+  },
+  "ordinaryGetCommitMcpMissingFields": [
+    "commit.verification",
+    "commit.tree",
+    "parents"
+  ],
+  "ordinaryGetCommitDetailChoices": [
+    "none",
+    "stats",
+    "full_patch"
+  ]
+}

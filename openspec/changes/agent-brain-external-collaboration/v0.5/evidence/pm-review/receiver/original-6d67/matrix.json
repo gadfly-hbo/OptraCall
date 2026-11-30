@@ -1,0 +1,202 @@
+[
+  {
+    "id": "M01",
+    "basis": "冻结三件; AB21",
+    "expectation": "固定完整checkpoint与确认包字节，包含最新main但不借后续WIP",
+    "actual": "HEAD=6d67a7b7f430df291035c332ba260f3430853369 detached；三件与7cc59e逐字一致；3459和7f87均祖先",
+    "entry": "identity.json; git objects",
+    "evidence": "identity.json",
+    "difference": "无差异；不是最终候选",
+    "result": "PASS_IDENTITY"
+  },
+  {
+    "id": "M02",
+    "basis": "§5; AB08/09/20; E12",
+    "expectation": "正常main可读取受信配置，不仅构造器注入",
+    "actual": "正常runHost CLI/0600 JSON registry configured=true；原连接显式检查合成证据后ready=true",
+    "entry": "runHost→loadCloudReceiverConfigurations→createHost→POST receiver-check",
+    "evidence": "runhost-observations.json; raw/runhost.stdout",
+    "difference": "原RC01装配缺口在本检查点实际主入口已改善；平台实装未证",
+    "result": "PASS_ISOLATED_MAIN"
+  },
+  {
+    "id": "M03",
+    "basis": "§6.3; AB10; E05",
+    "expectation": "启动/页面默认零GitHub状态读取",
+    "actual": "startupReads=0；初始settings GET=0；显式check后settings GET仍0",
+    "entry": "normal runHost; GET settings; POST receiver-check",
+    "evidence": "runhost-observations.json",
+    "difference": "读入口是显式操作；UI仍旧不作视觉通过",
+    "result": "PASS_ISOLATED_MAIN"
+  },
+  {
+    "id": "M04",
+    "basis": "§5/6.1; AB09; E12",
+    "expectation": "生产凭据具备实际证明读取权限",
+    "actual": "生产GITHUB_TOKEN缺Administration(read)，首次register官方403形状失败零写",
+    "entry": "runCloudWorkReceiverEntry→REST checkProtection",
+    "evidence": "CF01; raw/official-protection-and-token.json",
+    "difference": "生产权限合同不相容",
+    "result": "FAIL_CF01"
+  },
+  {
+    "id": "M05",
+    "basis": "§6.1; AB09; E12",
+    "expectation": "真实Git单父、force=false、先持久后marker/ACK",
+    "actual": "原入口走claim/start/renew/deliver，phase delivered/claim null；四ACK",
+    "entry": "runCloudWorkReceiverEntry→GitHubRestAdapter→local HTTP→real Git",
+    "evidence": "raw/receiver-probe-checkout-fact.jsonl:normal-rest-real-git",
+    "difference": "平台签名、保护、run为合成事实；非真实安装",
+    "result": "PASS_LOCAL_GIT_ONLY"
+  },
+  {
+    "id": "M06",
+    "basis": "§6.1; AB09/13; E12",
+    "expectation": "两Issue共ref且per-Issue seq独立",
+    "actual": "A/B seq0/1交错，各proof verified；A来源仍原A commit",
+    "entry": "receiver.verifyStateProof; verified-state.findLatestIssueState",
+    "evidence": "raw/receiver-probe-checkout-fact.jsonl:shared-ref-and-historical-ack",
+    "difference": "旧RC02的全ref连续seq问题本地正控已通过",
+    "result": "PASS_LOCAL_GIT_ONLY"
+  },
+  {
+    "id": "M07",
+    "basis": "§6.1; AB09; E12",
+    "expectation": "丢ACK不重分，完整身份定位原收据",
+    "actual": "服务端已创建ACK但丢响应；后续B更新后重扫A仍唯一ACK，stateCommit原A",
+    "entry": "ensureAck→findCommitBySeq→verifyStateProof",
+    "evidence": "raw/receiver-probe-checkout-fact.jsonl:shared-ref-and-historical-ack",
+    "difference": "原seq跨Issue混淆未复现；未作真实GitHub网络丢ACK",
+    "result": "PASS_LOCAL_GIT_ONLY"
+  },
+  {
+    "id": "M08",
+    "basis": "§6.2/6.3/8; AB13; E07",
+    "expectation": "CAS后重核，越期候选无有效接受",
+    "actual": "CAS真实持久后越lease；raw delivered但无marker，proof pending，rescan失败且ref不再变",
+    "entry": "persistCloudState.finalizeBy/finalMillis; readVerifiedCloudStateBase",
+    "evidence": "raw/receiver-probe-checkout-fact.jsonl:post-cas-expiry-freeze",
+    "difference": "原RC03改为明确待核冻结；不能说已知精确server CAS时刻或可自动解冻",
+    "result": "PASS_SAFETY_LOCAL"
+  },
+  {
+    "id": "M09",
+    "basis": "§6.1; AB09/13; E12",
+    "expectation": "无证明父状态不被新正常run洗白",
+    "actual": "无seal候选后的新run在派生前失败，原ref保留；验证顺序每次CAS重试走统一基底",
+    "entry": "readVerifiedCloudStateBase; persistCloudState; readVerifiedCloudCommit",
+    "evidence": "post-cas-expiry-freeze; 76 checkpoint targeted cases; source",
+    "difference": "真实签名/平台来源验证只核官方形状；完整活平台实装NOT_RUN",
+    "result": "PASS_LOCAL_PLUS_SOURCE"
+  },
+  {
+    "id": "M10",
+    "basis": "§6.1; AB09/19; E12",
+    "expectation": "C/W来源、真实签名稳定身份与run/attempt独立核",
+    "actual": "源码及76测试覆盖exact bytes/commit/digest、旧attempt、签名和W/C拒绝；实际入口读git HEAD=C",
+    "entry": "github-state-proof.ts; github-rest.ts:createCommit/readRun; entry",
+    "evidence": "raw/checkpoint-targeted.tap; raw/receiver-probe-checkout-fact.jsonl",
+    "difference": "未用真实App/GITHUB_TOKEN创建已验证签名；不从假verified=true推导平台PASS",
+    "result": "CONDITIONAL_PLATFORM_NOT_RUN"
+  },
+  {
+    "id": "M11",
+    "basis": "§6.3; AB10/13; E05/E07",
+    "expectation": "已按时接受的历史过期后仍能拉取",
+    "actual": "grant过2天，原manager/RemoteBackend/Pi MCP+REST读→verified，纯正文含URL preserved，重复pull succeeds",
+    "entry": "ExternalCloudPull→ServiceConnectionManager.dispatchHostRead→RemoteServiceBackend→preserve",
+    "evidence": "raw/pull-probe.jsonl:late-pull-original-connector",
+    "difference": "原RC05/RC07对应正常路径本次通过；未测试大附件全部边界",
+    "result": "PASS_ORIGINAL_CONNECTOR_LOCAL"
+  },
+  {
+    "id": "M12",
+    "basis": "§6.3; AB08/10; E04/E05",
+    "expectation": "UNKNOWN create无成功锚点可只读核定",
+    "actual": "原search_issues→准确Issue正文hash/账号→publisher.reconcile succeeded/issue7；无重发",
+    "entry": "ExternalCloudPull unknown search→original MCP→ExternalPublisher.reconcile",
+    "evidence": "raw/pull-probe.jsonl:unknown-create-original-connector",
+    "difference": "原RC06不可达问题本次通过",
+    "result": "PASS_ORIGINAL_CONNECTOR_LOCAL"
+  },
+  {
+    "id": "M13",
+    "basis": "§6.3; AB10; E05",
+    "expectation": "未证新tip保留旧snapshot/watermark",
+    "actual": "先verified后unsealed→failed cloud_proof_unproven；lastSuccess逐字相同",
+    "entry": "ExternalCloudPull old proof guard; store.recordCloudPull",
+    "evidence": "raw/pull-probe.jsonl:unsealed-pull-keeps-watermark",
+    "difference": "同work保旧通过",
+    "result": "PASS_ORIGINAL_CONNECTOR_LOCAL"
+  },
+  {
+    "id": "M14",
+    "basis": "§6.3/8; AB10/13; E05/E07",
+    "expectation": "同D/ref共享已见全局head防回退",
+    "actual": "A已见W，B首次pull仍接受W外分叉；A再pull才失败",
+    "entry": "ExternalCloudPull line339→store per-work snapshot",
+    "evidence": "CF04; raw/pull-probe.jsonl:global-watermark-cross-work",
+    "difference": "水位域是work，未覆盖同ref其他work",
+    "result": "FAIL_CF04"
+  },
+  {
+    "id": "M15",
+    "basis": "§6.4/8; AB14/16; E07",
+    "expectation": "取消/补充先本地意图，精确云确认后改状态/修订",
+    "actual": "源码有render control/PublicationAttempt.control/可信pull匹配requestId/hash/principal；33产品控制测试通过",
+    "entry": "ExternalDispatch.cancelWork/control; publisher.control; store.recordCloudPull",
+    "evidence": "raw/control-targeted.tap; source",
+    "difference": "本次未独立跑完整正常Task/native review→原connector出站→云→pull cancel闭环，不冒称完成",
+    "result": "PASS_UNIT_AND_SOURCE_ONLY"
+  },
+  {
+    "id": "M16",
+    "basis": "§7/8; AB16; E07",
+    "expectation": "rejected后不可沿旧grant新外派",
+    "actual": "rejected→生产supplement→r2新claim成功",
+    "entry": "state.ts terminal/supplement; production control renderer→real receiver",
+    "evidence": "CF02; raw/receiver-probe-checkout-fact.jsonl",
+    "difference": "终局被补充例外复活",
+    "result": "FAIL_CF02"
+  },
+  {
+    "id": "M17",
+    "basis": "§5/6.1; AB09/20; E12",
+    "expectation": "当前保护必须仍允许正常受审写",
+    "actual": "lock_branch=true仍ready五项pass；随即合法start无法PATCH",
+    "entry": "protection.ts; assessCloudReceiverReadiness",
+    "evidence": "CF03; raw/official-lock-branch.json",
+    "difference": "忽略只读锁分支字段",
+    "result": "FAIL_CF03"
+  },
+  {
+    "id": "M18",
+    "basis": "§5/6.1; AB09; E12; 当前用户要求个人仓库可用",
+    "expectation": "个人仓库有可证明写者约束与完整actor事实",
+    "actual": "6d67只有经典protection，restrictions按官方仅组织仓库；无ruleset读取",
+    "entry": "github-host-read.ts:protection route; protection.ts",
+    "evidence": "platform-ruleset-conditions.json; official docs",
+    "difference": "个人仓库尚无可落地证据；后续App/ruleset建议不是当前实现",
+    "result": "NOT_PROVED_PLATFORM_SUPPORT"
+  },
+  {
+    "id": "M19",
+    "basis": "§6.3/8; AB10/19; E04/E05",
+    "expectation": "原连接scope/epoch/cancel/字节限额保持",
+    "actual": "新Host-only REST读重用原连接token/epoch；76定向含redirect无OAuth转发/byte/cancel；原MCP客户端实际读Issue",
+    "entry": "service-connection-manager.ts; RemoteServiceBackend.githubRead; readGithubHostEvidence",
+    "evidence": "raw/checkpoint-targeted.tap; raw/pull-probe.jsonl",
+    "difference": "共享消费者full Check由PM；未以此替代全部权限审计",
+    "result": "PASS_SCOPED_PLUS_LIMITS"
+  },
+  {
+    "id": "M20",
+    "basis": "AB18/20/21; E09/E11",
+    "expectation": "最终整体验收需UI/完整Check/真实截图等独立证据",
+    "actual": "固定检查点UI未改，专项109源测试通过但4范围问题存在",
+    "entry": "isolated checkpoint only",
+    "evidence": "identity.json; this report",
+    "difference": "本轮不是最终结案复核；无整体PASS、无PR/CI/合并动作",
+    "result": "NOT_RUN_OUTSIDE_SCOPE"
+  }
+]

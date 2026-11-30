@@ -1,0 +1,17 @@
+{
+  "candidate": "2f6907bd0becb7d72ad52187259f051c2e1875a3",
+  "prior_candidate": "be15a589b8e099d3073bca3ae88094b22ceed135",
+  "latest_main": "418a8f8a2d6c627cd1984a4e87924b1349228bb2",
+  "frozen_design": "2f6013fd759ebac5b37999c82817e3461a245107",
+  "frozen_hashes": {
+    "spec.md": "56522ef4db656ed047864cd9cc897fec0544bb627dd5fcf8bf26af82a27d9375",
+    "tasks.md": "fe12198ab553abc388b74dc3dc94818d09b358b2e27bde527b0b9fed45fbd9bd",
+    "ui-demo.html": "9a5626d5efe69f2d5a4c22ee234919a4abd07e4c190a0fb996a9449cd062fcb4"
+  },
+  "node": "25.9.0",
+  "tracked_status": "",
+  "user_boundary": "二次复核完成后停住；即使有问题也不接手修正，不指派第三次返工，不开PR或合并。",
+  "permission_regression": "11/11 PASS",
+  "additional_receipt_consistency": "same-work changed facts/new revision still return old success receipt; reproduced; harness first schema error kept separately",
+  "independent_authorization_subreview": "not completed: sub-agent tool returned an error; no independent PASS inferred from first review"
+}

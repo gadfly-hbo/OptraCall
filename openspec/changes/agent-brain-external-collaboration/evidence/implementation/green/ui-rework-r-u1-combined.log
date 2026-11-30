@@ -1,0 +1,41 @@
+✔ R-U1 facade: a workbuddy mode is refused unless the joint verification says ready, and zero records persist (19.58975ms)
+✔ R-U1 facade: a joint-verified workbuddy mode persists on the work and names the optional executor (39.522291ms)
+✔ R-U1 facade: qualifiedRefs exposes the real qualification seam for candidate reads (8.795042ms)
+✔ R-U1 host: authorize kicks the original Task Agent turn and its real publish advances the ledger past 准备发布 (997.921084ms)
+✔ R-U1 host: workbuddy mode is refused until the real joint verification marks ready; github mode persists (216.761542ms)
+✔ R-U1 host: asset candidates come from the real qualification seam and are honestly empty without a qualified directory (238.986583ms)
+✔ S6a routes: task external-dispatch summary is read-only GET with zero records and pause state (1064.857ms)
+✔ S6a routes: authorize validates grant input, explicit enterprise and original asset qualification (1046.883833ms)
+✔ S6a routes: authorize persists grant+work, summary reflects it and choose-internal stays blocked until cancel (1004.093208ms)
+✔ S6a routes: cancel keeps every ledger fact, records the stop request as unsupported without an external seam and is idempotent (996.324417ms)
+✔ S6a routes: pause-resume / resume-resume persist the auto-resume pause for this task only (957.061292ms)
+✔ S6a routes: publish requires the task GitHub binding and records nothing without it (943.174542ms)
+✔ S6a routes: external settings view reports real core connection state and the optional workbuddy gate (934.326125ms)
+✔ S6a client: summary/pause reads are GET, actions keep exact owner paths and bodies (2.75525ms)
+✔ S6a client: another owner summary is refused and backend codes map to typed errors (0.42525ms)
+✔ S6a card: no external work renders the agent suggestion with internal primary and dispatch secondary and zero external note (11.202292ms)
+✔ S6a card: an authorized external work switches the card to the status snapshot with the work shortcut (3.980084ms)
+✔ S6a card: backend refusal on choose-internal is shown, never silently retried (3.734167ms)
+✔ S6a drawer: frozen fields render with workbuddy disabled and the exact-content snapshot, and confirm posts the grant (7.137583ms)
+✔ S6a drawer: escape closes and focus restore hooks register (4.034417ms)
+✔ S6a drawer: confirm composes the real grant input (goal/scope/enterprise/repo/assets/expiry) and reports the result (5.726708ms)
+✔ S6a drawer: missing enterprise or repository blocks confirm with visible reasons (4.684333ms)
+✔ S6a panel: dispatched work renders the work card, dual status grid, ledger timeline, three boundaries and receipt (14.187083ms)
+✔ S6a panel: no work yet renders the hand-off CTA into the authorization drawer (4.312084ms)
+✔ S6a panel: cancel flows through the amber confirmation and shows the honest stop-request state (14.143625ms)
+✔ S6a panel: paused auto-resume offers resume and the pause reason stays visible (4.36925ms)
+✔ S6a status view: ledger facts map to the frozen tone system without inventing success (2.534208ms)
+✔ R-U1 drawer: loads real asset candidates from the qualified-directory route and posts the shrunk selection (5.810333ms)
+✔ R-U1 drawer: honest empty candidates never fabricate assets (3.528208ms)
+✔ R-U1 drawer: verified WorkBuddy becomes selectable and the chosen mode is persisted in the grant (5.242667ms)
+✔ R-U1 drawer: unverified WorkBuddy stays disabled and a forced change never leaves github mode (6.123ms)
+✔ R-U1 drawer modal focus: initial focus enters the dialog, background siblings become inert, Tab stays contained, close restores the trigger (3.635917ms)
+✔ R-U1 snapshot drawer modal focus: read-only snapshot also contains keyboard focus and restores the trigger (3.560333ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7166.151667

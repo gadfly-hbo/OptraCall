@@ -1,0 +1,36 @@
+✔ personal repository: an App-only update gate plus independent no-bypass force/deletion rules prove the narrow policy (2.139624ms)
+✔ ruleset proof refuses redacted-actors (0.237037ms)
+✔ ruleset proof refuses admin-bypass (0.183731ms)
+✔ ruleset proof refuses wrong-app (0.135924ms)
+✔ ruleset proof refuses force-bypass (0.128365ms)
+✔ ruleset proof refuses inactive (0.144504ms)
+✔ ruleset proof refuses extra-restriction (0.100185ms)
+✔ ruleset proof refuses fetch-merge (0.116494ms)
+✔ ruleset proof refuses missing-delete (0.132959ms)
+✔ ruleset proof refuses permission-denied (0.347749ms)
+✔ ruleset proof refuses classic-lock (0.121217ms)
+✔ unconfigured or incomplete trust domains stay unready with zero reads and zero writes (6.114275ms)
+✔ empty installed genesis remains unready until the maintainer validates a real comment-triggered synthetic Issue (0.583179ms)
+✔ the exact current sealed state proves setup read-only; generic assertions about a run are insufficient (12.519704ms)
+✔ readiness refuses ref-missing without installing or writing (5.805233ms)
+✔ readiness refuses ref-unreadable without installing or writing (20.37193ms)
+✔ readiness refuses protection without installing or writing (3.207801ms)
+✔ readiness refuses workflow without installing or writing (3.247247ms)
+✔ readiness refuses writer without installing or writing (3.785838ms)
+✔ readiness refuses code without installing or writing (1.996007ms)
+✔ readiness refuses repository-id without installing or writing (2.578132ms)
+✔ readiness refuses genesis without installing or writing (2.015173ms)
+✔ dispatch-only setup does not pretend the normal issue_comment trigger was verified (1.723894ms)
+✔ E06 host (a): one verified pull preserves exact bytes to the Host path and the Agent reads the real body + file chunk (985.70682ms)
+✔ E06 host (b): a delivery whose served bytes do not match the manifest hash fails with no directory on disk (516.474928ms)
+✔ E06 host (c): product-default missing receiver config keeps the snapshot unproven and preservation skipped (409.676137ms)
+✔ normal Host receiver check preserves classic protection 404 through the original connector (700.04455ms)
+✔ normal Host receiver check preserves classic protection 403 through the original connector (203.138551ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5343.295505

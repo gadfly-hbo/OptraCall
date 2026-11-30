@@ -1,0 +1,29 @@
+✔ E09 work top: published receipt + manual pull entry + 尚未拉取 + zero auto-pull on mount (99.589667ms)
+✔ E09 work top: last success shows the local time and 仅代表该次记录，非实时; no bare 实时 claim (16.927875ms)
+✔ E09 work top: syncing disables the pull button, offers cancel, and the POST goes to the exact pull route once (24.387875ms)
+✔ E09 work top: a failed attempt maps the reason enum to Chinese, keeps the old snapshot and time, and 重试 pulls once (12.255083ms)
+✔ E09 work top: a cancelled attempt is honest and distinct from failure (3.885292ms)
+✔ E09 work top: a legacy work is labeled 旧版工作，待核对/迁移安排 and offers no pull button (6.28875ms)
+✔ E09 cloud snapshot: claimed reads 已领取，待开工 — never 执行中 — with principal, revision, lease and commit/seq/acceptedAt (4.543625ms)
+✔ E09 cloud snapshot: running phase flips the main state to 执行中 (3.771459ms)
+✔ E09 cloud snapshot: unproven proof is displayed as 证明不可得，待核 and never as ready (4.627417ms)
+✔ E09 cloud snapshot: invalid proof keeps its reason (3.618333ms)
+✔ E09 local partition: preservation wording, pulledAt vs cloud acceptedAt, late mark and review conclusion (5.265792ms)
+✔ E09 local partition: the body preview is bounded to the first 200 chars and rendered as plain text (9.620541ms)
+✔ E09 local partition: 用原 Agent 核验此交付 posts resume-resume once and shows pending reasons without auto-retry (42.289208ms)
+✔ E09 issue preview: the frozen publicationTemplate renders read-only with the v2 register fields and no HTML injection (11.539875ms)
+✔ E09 issue preview: without a pending template the panel stays honest instead of fabricating a body (3.836041ms)
+✔ E09 work-mode card: unauthorized keeps the internal primary and GitHub secondary buttons (3.095417ms)
+✔ E09 work-mode card: authorized v2 work shows the real cloud state and the last pull time / 尚未拉取 (4.936042ms)
+✔ E09 work-mode card: authorized but never pulled says 尚未拉取 (3.299167ms)
+✔ E09 host routes: summary exposes the additive per-work fields and settings exposes cloudReceiver/localMcp (1417.774833ms)
+✔ E09 css: external-work-grid stays two-column at 1024 and only collapses below 1024 (0.6755ms)
+✔ E09 css: 390 safety (container scrolling, min-width 0) and visible focus for the new controls (0.480333ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1796.092959

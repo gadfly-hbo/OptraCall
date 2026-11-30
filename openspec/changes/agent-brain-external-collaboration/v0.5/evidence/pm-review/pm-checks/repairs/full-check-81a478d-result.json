@@ -1,0 +1,20 @@
+{
+  "candidate": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "command": "npm run check",
+  "exit": 1,
+  "tests": 4349,
+  "pass": 4146,
+  "fail": 4,
+  "skipped": 199,
+  "cancelled": 0,
+  "durationMs": 2165837.82541,
+  "logSHA256": "db48798fc4c7a3014359831ece304a5d88a9f8b70cd433af5d3f1da8627639dd",
+  "observedAtUTC": "2026-11-30T10:05:47.108176+00:00",
+  "buildInCheck": "NOT_RUN_after_test_failure",
+  "failureFacts": [
+    "native nested short did not idle within unchanged six-second observation",
+    "two ten-second Host startup timeouts",
+    "200ms connection timeout returned504 before synthetic provider received a request"
+  ],
+  "cause": "Not yet proven; preserve FAIL and reproduce unchanged tests in isolation."
+}

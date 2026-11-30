@@ -1,0 +1,86 @@
+[
+  {
+    "item": "Originalactiveclosewindow",
+    "expected": "actualhelper waits duringpubliccloseuntilresolve",
+    "evidence": "helper-phases-facts.json",
+    "result": "PASS_PARTIAL_FIX",
+    "limits": "Previous331OPENreportunchanged"
+  },
+  {
+    "item": "Residualpreclosegap",
+    "expected": "completedoldresource liveafterleasebeforeclose should not advertise finishedcleanup",
+    "evidence": "helper-phases-facts.json",
+    "result": "FAIL_P2_STILL_OPEN",
+    "limits": "ready→waiting whenpureoldcleanupstarts"
+  },
+  {
+    "item": "Isolation",
+    "expected": "othertask/project/newcontractclose notlegacyofA",
+    "evidence": "helper-phases-facts.json",
+    "result": "PASS",
+    "limits": "Correctoriginalscope"
+  },
+  {
+    "item": "UNKNOWN",
+    "expected": "storedunknown keepswaitinglegacy_cleanup_unknown",
+    "evidence": "helper-phases-facts.json",
+    "result": "PASS",
+    "limits": "No replay"
+  },
+  {
+    "item": "Noexecution",
+    "expected": "helper/publicstatequeriesmodel/commandcalls0",
+    "evidence": "helper-phases-facts.json",
+    "result": "PASS",
+    "limits": "Syntheticpublicruntime only"
+  },
+  {
+    "item": "ActualnormalCNR",
+    "expected": "unchangedHostSDKpreview200→firstPOST202→completed",
+    "evidence": "actual-cnr-first-post-facts.json",
+    "result": "PASS_SCENARIO",
+    "limits": "One successful schedule does not erase deterministic residual"
+  },
+  {
+    "item": "Regression69",
+    "expected": "5files69=65PASS4existingSKIP0FAIL",
+    "evidence": "logs/cnr-targeted.stdout.txt",
+    "result": "PASS",
+    "limits": "No alteredtestassertions"
+  },
+  {
+    "item": "AuthorREDhistory",
+    "expected": "correctedred2causal;firstfixturewrongsignature/typecheckinvalid kept",
+    "evidence": "REPORT-1544fb1.md",
+    "result": "READ_AND_DISTINGUISHED",
+    "limits": "Not claimedindependentauthorRED"
+  },
+  {
+    "item": "331archive",
+    "expected": "23+manifest exactGitobjects/originals,P2OPENpreserved",
+    "evidence": "archive-331-readback.json",
+    "result": "PASS_PRESERVATION",
+    "limits": "Not retroactivePASS"
+  },
+  {
+    "item": "FourprinciplesIN",
+    "expected": "onlyoriginalStore/publicdomainread;guard/Interface/SDKsame",
+    "evidence": "source-applicability.json",
+    "result": "PASS_IN_DELTA_STRUCTURE",
+    "limits": "Statuscoverage remains incomplete"
+  },
+  {
+    "item": "Priorbackendgraph",
+    "expected": "unchangedoutsideverificationadapter;earlierrangesretainlimits",
+    "evidence": "source-applicability.json",
+    "result": "APPLIES_IN_PRIOR_SCOPES",
+    "limits": "No mechanicallongchainrerun"
+  },
+  {
+    "item": "OverallUI/fullcheck",
+    "expected": "currentreportedUI5FAIL/fullcheckoriginalFAIL retained",
+    "evidence": "REPORT-1544fb1.md",
+    "result": "NOT_PASS",
+    "limits": "No aggregateapproval"
+  }
+]

@@ -1,0 +1,141 @@
+✔ S6a routes: task external-dispatch summary is read-only GET with zero records and pause state (2831.064465ms)
+✔ S6a routes: authorize validates grant input, explicit enterprise and original asset qualification (2269.168984ms)
+✔ S6a routes: authorize persists grant+work, summary reflects it and choose-internal stays blocked until cancel (2262.531042ms)
+✔ S6a routes: cancel keeps every ledger fact, records the stop request as unsupported without an external seam and is idempotent (1983.961391ms)
+✔ S6a routes: pause-resume / resume-resume persist the auto-resume pause for this task only (1946.034206ms)
+✔ S6a routes: publish requires the task GitHub binding and records nothing without it (2065.568386ms)
+✔ S6a routes: external settings view reports real core connection state and the optional workbuddy gate (2066.692281ms)
+✔ S6a client: summary/pause reads are GET, actions keep exact owner paths and bodies (10.281528ms)
+✔ S6a client: another owner summary is refused and backend codes map to typed errors (4.34361ms)
+✔ S6a card: no external work renders the agent suggestion with internal primary and dispatch secondary and zero external note (31.765992ms)
+✔ S6a card: an authorized external work switches the card to the status snapshot with the work shortcut (18.569305ms)
+✔ S6a card: backend refusal on choose-internal is shown, never silently retried (18.489351ms)
+✔ E03 drawer: frozen fields render four editable sections without the WB entry, and confirm posts the v2 grant (26.186584ms)
+✔ S6a drawer: escape closes and focus restore hooks register (12.011232ms)
+✔ E03 drawer: confirm composes the real v2 grant input (four sections/enterprise name/trusted repo+account/exact disclosures/expiry/autoResume) (23.078495ms)
+✔ S6a drawer: missing enterprise or repository blocks confirm with visible reasons (14.335556ms)
+✔ S6a panel: dispatched work renders the frozen v0.5 skeleton (work card, ledger timeline, cloud/local split, receipt) (32.030532ms)
+✔ S6a panel: no work yet renders the hand-off CTA into the authorization drawer (16.601753ms)
+✔ S6a panel: cancel flows through the amber confirmation and shows the honest stop-request state (26.437543ms)
+✔ S6a panel: paused auto-resume offers resume and the pause reason stays visible (15.85518ms)
+✔ S6a status view: ledger facts map to the frozen tone system without inventing success (11.974284ms)
+✔ E03 drawer: loads the exact disclosure candidates from the disclosure-candidates route and posts the shrunk selection (31.42145ms)
+✔ E03 drawer: honest empty candidates never fabricate disclosures (17.516146ms)
+✔ E03 drawer: the WB selection entry is gone even when the legacy settings ledger says verified (18.921038ms)
+✔ R-U1 drawer modal focus: initial focus enters the dialog, background siblings become inert, Tab stays contained, close restores the trigger (16.787039ms)
+✔ R-U1 snapshot drawer modal focus: read-only snapshot also contains keyboard focus and restores the trigger (11.373461ms)
+✔ E03 drawer: no WorkBuddy entry, no enterprise UUID text box; four sections editable; enterprise name select defaults to the original association (108.226738ms)
+✔ E03 drawer: confirm posts exactly one optracall-work/v2 grant with trusted identity, disclosures and zero assetRefs (41.179381ms)
+✔ E03 drawer: shrinking the disclosure selection updates the live preview and the posted grant; zero excerpts is valid (88.264941ms)
+✔ E03 drawer: autoResumeAllowed defaults to true with an explicit label and can be turned off (35.182152ms)
+✔ E03 drawer: candidate read failure shows a locatable error with retry, never a silent empty list (29.255785ms)
+✔ E03 drawer: an honest empty candidate catalog is distinguished from a failure and zero-excerpt confirm stays enabled (25.620258ms)
+✔ E03 drawer: cloud receiver not ready blocks new dispatch honestly while internal completion and cancel stay zero-outbound (26.584281ms)
+✔ E03 drawer: without a trusted GitHub binding confirm is blocked with a visible reason and nothing is posted (25.69955ms)
+✔ E03 drawer: missing goal/scope/forbidden/criteria blocks confirm with visible reasons (30.085569ms)
+✔ E03 snapshot: the read-only drawer shows the complete v2 authorization with exact disclosures and zero form controls (25.165575ms)
+✔ E03 snapshot: a zero-disclosure v2 grant shows the honest empty state and autoResumeAllowed=false (15.569388ms)
+✔ E03 routes: dispatch-options reports the real binding, enterprise directory and the honest default cloud receiver state (2275.545427ms)
+✔ E03 routes: v2 authorize is refused while the cloud receiver is not configured, and the internal path stays open (2245.409135ms)
+✔ E03 routes: disclosure-candidates returns the honest catalog state for a project without enterprise scope (1806.577151ms)
+✔ v2 authorize persists the full protocol grant with zero assetRefs/inputs and zero outbound records (44.249447ms)
+✔ v2 enterprise binding: unassociated projects go through the original associateProject entry; a different association is refused (56.669011ms)
+✔ v2 enterprise: an unknown enterpriseId is refused and the client never submits a display name as identity (23.239443ms)
+✔ v2 authorize is gated by the injectable cloudReceiverReady seam; the default and ready:false both block new dispatch while internal stays open (74.700002ms)
+✔ v2 identity: connection/account/repository must match the trusted task binding; generic-agent and self-declared names are refused (50.061722ms)
+✔ v2 disclosures: the Host recomputes UTF-8 hashes, qualifies sources with the original seam, and accepts zero excerpts (37.112118ms)
+✔ v2 forbids smuggling legacy remote-asset qualification: non-empty assetRefs/inputs or empty forbidden are refused (19.921585ms)
+✔ v2 autoResumeAllowed defaults to true and persists an explicit false without touching quota policy (43.389612ms)
+✔ v2 cancel keeps zero outbound and preserves the ledger facts; confirmation and cancel never publish (51.152834ms)
+✔ local cancellation atomically rejects a prepared publication before submission (38.282955ms)
+✖ a verified accepted work permits internal continuation and a fresh authorized work after its real quota window (48.99151ms)
+✖ a verified rejected work permits internal continuation and a fresh authorized work after its real quota window (41.369181ms)
+✖ a verified expired work permits internal continuation and a fresh authorized work after its real quota window (46.191277ms)
+✖ a verified cancelled work permits internal continuation and a fresh authorized work after its real quota window (42.100301ms)
+✖ unproven or unresolved ended work cannot silently free a new external slot (50.668583ms)
+✔ E07 §11: dispatch.publish refuses a cloud-terminated work with external_work_terminated (80.357767ms)
+✔ E07 §11: a non-terminal cloud phase (delivered) never trips the termination gate (43.749329ms)
+✔ E07 §11: no cloud snapshot yet never fabricates a termination (14.181142ms)
+✔ E07 §11: a cancelled work with an UNKNOWN publication is never deleted and keeps occupying the quota window (64.686392ms)
+✔ E07 §11: a cancelled work with executed history still counts toward resourcePolicy.maxWorks (66.303157ms)
+✔ E07 §8: recordDelivery full-content idempotency reuses the original; a content change conflicts with no leak (22.132241ms)
+✔ authorize persists the grant snapshot and a revision-1 work without any external record (42.72537ms)
+✔ restricted profiles cannot authorize external work, but the internal path stays open (13.046963ms)
+✔ asset refs are granted only inside the original qualification intersection (15.507293ms)
+✔ missing explicit enterprise never falls back to a legacy default (5.099825ms)
+✔ resource policy snapshots honor lower approved policies and refuse anything above the default ceiling (14.569471ms)
+✔ authorize refuses a second dispatch while an earlier work of the same task is in flight (79.608774ms)
+✔ default 1work/24h rate holds until the window passes or the work is cancelled (52.809882ms)
+✔ grant validity must be explicitly confirmed in the future (11.289463ms)
+✔ chooseInternal records intent with zero external side effects (15.299771ms)
+✔ chooseInternal refuses a silent switch-back while external work is active; cancel unblocks (23.967931ms)
+✔ cancel preserves every fact, revokes the active claim and creates no external record (29.771551ms)
+✔ authorize input integrity: executors, repository identity, target executor and validation errors (6.61426ms)
+✔ summarize exposes separately recorded facts, never a merged success flag (32.583731ms)
+ℹ tests 74
+ℹ suites 0
+ℹ pass 69
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15970.864707
+
+✖ failing tests:
+
+test at tests/external-dispatch-v2.test.ts:293:71
+✖ a verified accepted work permits internal continuation and a fresh authorized work after its real quota window (48.99151ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalDispatch.chooseInternal (file:///workspace/OptraCall-issue155-v05-pm/src/host/external-dispatch.ts:289:108)
+      at async TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-dispatch-v2.test.ts:300:13)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_work_active',
+    status: 409
+  }
+
+test at tests/external-dispatch-v2.test.ts:293:71
+✖ a verified rejected work permits internal continuation and a fresh authorized work after its real quota window (41.369181ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalDispatch.chooseInternal (file:///workspace/OptraCall-issue155-v05-pm/src/host/external-dispatch.ts:289:108)
+      at async TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-dispatch-v2.test.ts:300:13)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_work_active',
+    status: 409
+  }
+
+test at tests/external-dispatch-v2.test.ts:293:71
+✖ a verified expired work permits internal continuation and a fresh authorized work after its real quota window (46.191277ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalDispatch.chooseInternal (file:///workspace/OptraCall-issue155-v05-pm/src/host/external-dispatch.ts:289:108)
+      at async TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-dispatch-v2.test.ts:300:13)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_work_active',
+    status: 409
+  }
+
+test at tests/external-dispatch-v2.test.ts:293:71
+✖ a verified cancelled work permits internal continuation and a fresh authorized work after its real quota window (42.100301ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalDispatch.chooseInternal (file:///workspace/OptraCall-issue155-v05-pm/src/host/external-dispatch.ts:289:108)
+      at async TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-dispatch-v2.test.ts:300:13)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_work_active',
+    status: 409
+  }
+
+test at tests/external-dispatch-v2.test.ts:310:1
+✖ unproven or unresolved ended work cannot silently free a new external slot (50.668583ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at file:///workspace/OptraCall-issue155-v05-pm/src/host/external-work-store.ts:965:167
+      at file:///workspace/OptraCall-issue155-v05-pm/src/host/external-work-store.ts:840:27
+      at async #locked (file:///workspace/OptraCall-issue155-v05-pm/src/host/external-work-store.ts:827:126)
+      at async TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-dispatch-v2.test.ts:318:19)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_grant_not_valid',
+    status: 409
+  }

@@ -23,6 +23,7 @@ function target(value: unknown): value is SemanticTarget {
   if (!object(value)) return false;
   switch (value.kind) {
     case 'sap': return strings(value, 'packageId', 'version') && (value.metricName === undefined || typeof value.metricName === 'string') && (value.publishedHash === undefined || value.publishedHash === null || typeof value.publishedHash === 'string');
+    case 'sap-method': return strings(value, 'methodId') && integer(value.version) && value.version >= 1 && (value.publishedHash === undefined || value.publishedHash === null || typeof value.publishedHash === 'string');
     case 'enterprise': return strings(value, 'storeId', 'materialId', 'revisionId') && (value.location === undefined || object(value.location) && integer(value.location.start) && integer(value.location.end) && value.location.end >= value.location.start);
     case 'data-input': return strings(value, 'projectId', 'datasetId', 'inputVersionId');
     case 'data-description': return strings(value, 'projectId', 'datasetId', 'inputVersionId', 'descriptionRevisionId');

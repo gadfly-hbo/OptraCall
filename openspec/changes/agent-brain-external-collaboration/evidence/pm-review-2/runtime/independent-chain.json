@@ -1,0 +1,153 @@
+{
+  "candidate": "2f6907bd0becb7d72ad52187259f051c2e1875a3",
+  "node": "v25.9.0",
+  "runRoot": "/workspace/OptraCall/.local/issue155-review-2/runtime/chain-1795941453674",
+  "boundary": "Real createHost + official Pi + local synthetic provider. GitHub HTTP/MCP connector mapped to loopback synthetic vendor. Standard MCP client uses actual TLS/OAuth and original EnterpriseMaterialsStore. No real account/external network. Constructor configuration is deliberately injected here; separate CLI check records missing product setup.",
+  "kickoff": {
+    "publication": {
+      "operationId": "be4c4b5d-82d0-429d-861d-fd390c7a6899",
+      "workId": "d1c2e68a-beb6-4e36-9d2a-725ceeb027ad",
+      "revision": 1,
+      "action": "issue-create",
+      "bodyHash": "a76900b1d6790e605f17ee70b6ccf6eea66109f9b8cee032f97226114d8e9535",
+      "status": "succeeded",
+      "createdAt": "2026-11-29T08:37:38.961Z",
+      "updatedAt": "2026-11-29T08:37:39.028Z",
+      "repositoryId": "synthetic-owner/independent-r2",
+      "issueId": "911",
+      "submissionProcess": "27921:e97de537-c47a-4921-b425-03cb60d847b6"
+    },
+    "outbound": [
+      {
+        "tool": "issue_write",
+        "bodyContainsWorkId": true
+      }
+    ],
+    "exactlyOneIssueCreate": true,
+    "originalSessionFile": "/workspace/OptraCall/.local/issue155-review-2/runtime/chain-1795941453674/host/projects/0c86f08a-fe03-4a34-82af-20d16fa038d6/tasks/b45db395-85c3-4184-b67c-4aeeb97bd15a/sessions/2026-11-29T08-37-35-784Z_01a22673-d7a8-75b9-b427-eb6831c694af.jsonl"
+  },
+  "originalAsset": {
+    "exactBodyMatched": true,
+    "sha256": "dd9ad080f0f5ae6dad078437fcbb5d3704a71be5b626b362c4abd31e9c796c7d",
+    "source": "企业资料库 ed1a0360-8e34-423f-9b98-8f3598d45386 · 原实例修订"
+  },
+  "delivery": {
+    "bytes": 680030,
+    "chunkCount": 2,
+    "preservation": "preserved",
+    "inboxRecorded": true,
+    "storageReference": "d/f81c0303-cc39-421a-ad1e-6c8aa2c7c5dd/synthetic-large-report.md",
+    "physicalBytesMatch": true
+  },
+  "explicitResumeAfterSettlement": {
+    "dispatched": 0,
+    "skipped": 1,
+    "pending": []
+  },
+  "liveResume": {
+    "sameNativeFile": true,
+    "context": {
+      "kind": "external-delivery",
+      "workId": "d1c2e68a-beb6-4e36-9d2a-725ceeb027ad",
+      "revision": 1,
+      "deliveryId": "d15a4330-fed7-4efc-939b-988f3702493d",
+      "deliveryHash": "4271eecd0a4217502c1ce1ab13de45041890e7a9f4641f5388516316b449c0b7",
+      "grantId": "b8c7ef4c-183d-47d0-865b-9cd2f27b6121",
+      "grantVersion": 1
+    },
+    "userQuoteEligible": false,
+    "receipts": [
+      {
+        "requestId": "48eb7033-8a9b-8a79-b301-eb957343bc20",
+        "projectId": "0c86f08a-fe03-4a34-82af-20d16fa038d6",
+        "taskId": "b45db395-85c3-4184-b67c-4aeeb97bd15a",
+        "workId": "d1c2e68a-beb6-4e36-9d2a-725ceeb027ad",
+        "revision": 1,
+        "deliveryId": "d15a4330-fed7-4efc-939b-988f3702493d",
+        "status": "settled",
+        "createdAt": "2026-11-29T08:37:39.611Z",
+        "updatedAt": "2026-11-29T08:37:40.699Z"
+      }
+    ],
+    "reviews": [
+      {
+        "reviewId": "ce722f71-2756-42ca-a9c5-5a6a51027fa5",
+        "workId": "d1c2e68a-beb6-4e36-9d2a-725ceeb027ad",
+        "deliveryId": "d15a4330-fed7-4efc-939b-988f3702493d",
+        "decision": "needs-supplement",
+        "reason": "Independent synthetic reviewer: provided delivery tool returned metadata only and the supplied preserved-file reference is not readable by the original Task file tool; cannot verify report content.",
+        "deliveryHash": "4271eecd0a4217502c1ce1ab13de45041890e7a9f4641f5388516316b449c0b7",
+        "createdAt": "2026-11-29T08:37:40.106Z"
+      }
+    ],
+    "workRevision": 2
+  },
+  "deliveryToolEvidence": {
+    "allFourToolsAvailable": true,
+    "actualFileBodyInProviderMessages": false,
+    "readResult": {
+      "toolCallId": "call_6_0",
+      "text": "ENOENT: no such file or directory, access '/workspace/OptraCall/.local/issue155-review-2/runtime/chain-1795941453674/projects/0c86f08a-fe03-4a34-82af-20d16fa038d6/020_clean/d/f81c0303-cc39-421a-ad1e-6c8aa2c7c5dd/synthetic-large-report.md'"
+    },
+    "reviewSource": "actual Pi external_delivery_review needs-supplement, not store.recordReview",
+    "savedReportNative": true
+  },
+  "crossOwnerCancel": {
+    "status": 404,
+    "body": {
+      "code": "external_work_not_found",
+      "message": "外派工作不存在或不属于当前任务。"
+    },
+    "workStatus": "authorized"
+  },
+  "outbound": [
+    {
+      "tool": "issue_write",
+      "owner": "synthetic-owner",
+      "repo": "independent-r2",
+      "body": "work d1c2e68a-beb6-4e36-9d2a-725ceeb027ad; original goal synthetic; scope read allowed definition; forbidden no business action; accept exact text and limits; MCP https://127.0.0.1:44133/mcp; grant reference in original ledger."
+    },
+    {
+      "tool": "add_issue_comment",
+      "owner": "synthetic-owner",
+      "repo": "independent-r2",
+      "issueNumber": 911,
+      "body": "[OptraCall 补充要求] work d1c2e68a-beb6-4e36-9d2a-725ceeb027ad 修订 1→2\n引用旧交付 d15a4330-fed7-4efc-939b-988f3702493d manifest 4271eecd0a4217502c1ce1ab13de45041890e7a9f4641f5388516316b449c0b7\n补充要求：Independent synthetic reviewer: provided delivery tool returned metadata only and the supplied preserved-file reference is not readable by the original Task file tool; cannot verify report content.\n旧交付保留可回看；旧领取已失去有效资格，新的有效领取按新修订执行；补充不扩大目标、执行者、资产与授权范围。"
+    }
+  ],
+  "close": {
+    "mcpNoLongerAcceptsConnections": true
+  },
+  "actualCliSettings": {
+    "core": {
+      "github": {
+        "status": "disconnected",
+        "verified": false
+      },
+      "protectedMcp": {
+        "available": false,
+        "reason": "protected_mcp_endpoint_not_mounted"
+      },
+      "executorClosedLoop": {
+        "verified": false,
+        "reason": "executor_closed_loop_not_exercised"
+      }
+    },
+    "optional": {
+      "optional": true,
+      "defaultState": "integration_unverified",
+      "connection": "local-workbuddy",
+      "ready": false,
+      "verification": {
+        "apiOnline": "unverified",
+        "connector": "unverified",
+        "joint": "unverified"
+      },
+      "quota": {
+        "limit": 3
+      }
+    }
+  },
+  "actualCliMcpStatus": 404,
+  "outcome": "Partial constructor-injected chain works: authorization -> Pi publication -> standard OAuth/TLS MCP original asset read -> chunked actual bytes -> live automatic-resume -> Pi needs-supplement/revision/comment/report + settled. Report bytes are inaccessible through the provided Task delivery-read/reference, CLI setup remains absent, and official MCP instance method is overwritten."
+}

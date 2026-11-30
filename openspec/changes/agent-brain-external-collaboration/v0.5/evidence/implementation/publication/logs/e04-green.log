@@ -1,0 +1,41 @@
+✔ R-W1: a real Pi task registers the four external tools and their calls publish and review through runtime-provided tool context (799.156833ms)
+✔ R-W1: restricted profiles never receive the external tools while an ordinary task does (2818.033083ms)
+✔ R-W1/AB03+AB12: the real Host task agent reads the ledger and records a supplement review that promotes the revision (1676.239375ms)
+✔ E04 e2e: the real Pi original Agent reads the frozen template and publishes exactly one Issue through the original connector (629.767667ms)
+✔ E04 e2e: a needs-supplement review appends the revision template along the same Issue through the connector (689.237708ms)
+✔ E04: work-read exposes the frozen publicationTemplate for v2 works and nothing for legacy works (66.50925ms)
+✔ E04: an oversized template is readable in exact chunks through workId + templateOffset (59.411375ms)
+✔ E04: port publish only accepts the byte-identical template; smuggled bodies stay zero-transport (81.054667ms)
+✔ E04: a v2 needs-supplement review appends the rendered revision template along the same Issue (184.315917ms)
+✔ E04: legacy needs-supplement keeps the original append text and legacy publish stays free-form (181.397041ms)
+✔ E04: a v2 publish accepts only the byte-identical frozen template and dispatches exactly once (99.251292ms)
+✔ E04: a smuggled v2 body (extra source / localhost MCP / internal path) is a disclosure conflict with zero transport and zero reservation (38.368292ms)
+✔ E04: an oversized v2 template is refused before publication, and a v2 issue-comment without a supplement review has no template (137.08375ms)
+✔ E04: a needs-supplement promotion publishes the revision template along the same Issue and keeps old facts (200.494083ms)
+✔ E04: a lost v2 response stays UNKNOWN, is never blindly re-sent and only a read-only probe settles it (102.696416ms)
+✔ E04: legacy works without a protocol keep the original free-form body contract (90.474916ms)
+✔ E04: the rendered issue body is deterministic and carries the readable authorization, exact disclosures and the claim rules (3.429083ms)
+✔ E04: the body embeds exactly one register machine block with the full publisher registration and it round-trips (1.753584ms)
+✔ E04: the rendered body never carries localhost MCP entries, internal library addresses, full directories or unconfirmed content (0.725834ms)
+✔ E04: several confirmed disclosures each appear verbatim with their own source and hash (0.211542ms)
+✔ E04: a disclosure containing markdown fences renders safely and stays a single parseable register block (0.399416ms)
+✔ E04: an oversized rendered body is refused before any authorization snapshot can be published (1.384083ms)
+✔ E04: only v2 grants render; a legacy grant or mismatched work/grant pairing is refused (0.184458ms)
+✔ E04: the revision body follows the same work/Issue, quotes the old delivery and never widens the authorization (0.254041ms)
+✔ E04: register is publisher-only — the comment parser still rejects it and keeps every executor rule unchanged (1.232041ms)
+✔ E04: the register parser is strict — one block, exact action, bounded fields and recomputed disclosure hashes (0.600875ms)
+✔ E04: issue_read get/get_comments reach the connector with the official arguments and never journal a foreground call (74.253416ms)
+✔ E04: page/perPage hard bounds are enforced before any call (53.291291ms)
+✔ E04: get_file_contents only accepts a full 40-hex commit ref and a safe bounded path (37.06825ms)
+✔ E04: repository scope, service, tool kind and read permission are checked against the binding (54.60325ms)
+✔ E04: cancellation fails closed before and during the call (28.958875ms)
+✔ E04: a disconnected or mid-call changed account refuses the read and discards the late value (41.460333ms)
+✔ E04: read results are scrubbed of credential material (26.169709ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7397.805708

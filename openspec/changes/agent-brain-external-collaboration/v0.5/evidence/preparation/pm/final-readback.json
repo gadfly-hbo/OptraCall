@@ -1,0 +1,9 @@
+{
+  "main_remote": "418a8f8a2d6c627cd1984a4e87924b1349228bb2",
+  "candidate_remote": "2f6907bd0becb7d72ad52187259f051c2e1875a3",
+  "issue": 155,
+  "state": "open",
+  "updated_at": "2026-11-29T08:51:08Z",
+  "url": "https://github.com/gadfly-hbo/OptraCall/issues/155",
+  "scope": "Read-only final metadata check. No issue/comment/ref/workflow writes in this preparation. No real accounts/models/business data tested."
+}

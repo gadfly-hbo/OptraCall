@@ -1,0 +1,19 @@
+{
+  "candidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "command": [
+    "npm",
+    "run",
+    "check"
+  ],
+  "node": "v25.9.0",
+  "npm": "11.9.0",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "sourceWorktree": "/workspace/OptraCall-issue155-check-32aefd",
+  "startedAtUTC": "2026-11-30T11:42:07.013054+00:00",
+  "state": "FINISHED",
+  "sourceAndAssertionsUnchanged": true,
+  "exit": 1,
+  "endedAtUTC": "2026-11-30T12:15:25.072538+00:00",
+  "logSHA256": "4138cfbe9cc609192aa81e90a2015cb3c85d7eb4073c84b5bf2ab360afe5718b",
+  "actualEndCandidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3"
+}

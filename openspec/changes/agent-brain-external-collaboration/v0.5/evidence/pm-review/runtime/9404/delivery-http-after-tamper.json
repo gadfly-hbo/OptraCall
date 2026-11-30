@@ -1,0 +1,4 @@
+{
+  "status": 409,
+  "body": "{\"code\":\"external_delivery_preserved_bytes_mismatch\",\"message\":\"外派操作未完成；原任务与输入保留，请核对外派台账后重试。\"}"
+}

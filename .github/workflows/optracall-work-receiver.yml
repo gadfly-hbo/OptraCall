@@ -1,0 +1,58 @@
+# OptraCall 云端接单器（Issue #155 v0.5 E12b，受审版本）。
+# 依据：cloud-receiver-design-2026-11-30 §1/§2、cloud-receiver-research、冻结 spec §6.1。
+# - 只响应准确 Issue 的评论事件并明确排除 PR；workflow_dispatch 仅作维护者显式补扫，
+#   本地“拉取”绝不 dispatch。
+# - 权限最小化：contents:write（状态 ref CAS 提交）、issues:write（确认评论）、actions:read（run 证明）。
+# - 同 Issue 串行队列只是辅助排队；正确性由持久 CAS/去重（E12a 核心）保证。
+# - 未信任输入只经环境变量传给固定入口脚本，不内联进 shell；第三方 action 固定完整官方 SHA
+#   （与 check.yml 相同版本，不升级）；checkout 不持久化凭据；令牌只经 env 注入。
+# - 真实安装/权限/状态 ref 创建/分支保护属于维护者一次性接入，未证明就绪前不投入使用。
+name: OptraCall Work Receiver
+
+on:
+  issue_comment:
+    types: [created, edited, deleted]
+  workflow_dispatch:
+    inputs:
+      issueNumber:
+        description: '维护者显式补扫的 Issue 编号（本地拉取不得触发 dispatch）'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+  actions: read
+
+concurrency:
+  group: optracall-work-${{ github.repository_id }}-${{ github.event.issue.number || inputs.issueNumber }}
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  receive:
+    name: Receive work protocol comments
+    if: ${{ vars.OPTRACALL_RECEIVER_CODE_SHA != '' && vars.OPTRACALL_RECEIVER_CONFIG_JSON != '' && (github.event_name == 'workflow_dispatch' || !github.event.issue.pull_request) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ vars.OPTRACALL_RECEIVER_CODE_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '25.9.0'
+      - name: Run trusted cloud work receiver
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # GITHUB_TOKEN cannot inspect branch protection. This separate credential
+          # is only used for GETs; effective ruleset bypass actors must be visible.
+          # Do not assume Administration:read alone exposes those actors.
+          OPTRACALL_RECEIVER_READ_TOKEN: ${{ secrets.OPTRACALL_RECEIVER_READ_TOKEN }}
+          OPTRACALL_RECEIVER_APP_ID: ${{ vars.OPTRACALL_RECEIVER_APP_ID }}
+          OPTRACALL_RECEIVER_INSTALLATION_ID: ${{ vars.OPTRACALL_RECEIVER_INSTALLATION_ID }}
+          OPTRACALL_RECEIVER_APP_PRIVATE_KEY: ${{ secrets.OPTRACALL_RECEIVER_APP_PRIVATE_KEY }}
+          OPTRACALL_RECEIVER_CODE_SHA: ${{ vars.OPTRACALL_RECEIVER_CODE_SHA }}
+          OPTRACALL_RECEIVER_CONFIG_JSON: ${{ vars.OPTRACALL_RECEIVER_CONFIG_JSON }}
+        run: node scripts/cloud-work-receiver/main.ts

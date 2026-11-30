@@ -1,0 +1,84 @@
+{
+  "candidate": "2f6907bd0becb7d72ad52187259f051c2e1875a3",
+  "scope": "actual store API, synthetic valid same-owner context, no HTTP/network",
+  "first": {
+    "delivery": {
+      "deliveryId": "85e1d778-0b76-4a15-9b08-e1de0dbdc04c",
+      "workId": "w",
+      "revision": 1,
+      "claimId": "6066c85a-ef5e-43df-ad21-7b51f4b23ba4",
+      "idempotencyKey": "stable-request",
+      "manifestHash": "067103397a16022f544237fb1d781b3de6d8f23c87f2e9718d04de519d4e140e",
+      "preservation": "pending",
+      "assetsUsed": [],
+      "facts": {
+        "done": [
+          "revision-one-result"
+        ],
+        "notDone": [],
+        "failed": [],
+        "unknown": []
+      },
+      "late": false,
+      "createdAt": "2026-11-29T12:00:00.000Z"
+    },
+    "idempotent": false
+  },
+  "changedFacts": {
+    "delivery": {
+      "deliveryId": "85e1d778-0b76-4a15-9b08-e1de0dbdc04c",
+      "workId": "w",
+      "revision": 1,
+      "claimId": "6066c85a-ef5e-43df-ad21-7b51f4b23ba4",
+      "idempotencyKey": "stable-request",
+      "manifestHash": "067103397a16022f544237fb1d781b3de6d8f23c87f2e9718d04de519d4e140e",
+      "preservation": "pending",
+      "assetsUsed": [],
+      "facts": {
+        "done": [
+          "revision-one-result"
+        ],
+        "notDone": [],
+        "failed": [],
+        "unknown": []
+      },
+      "late": false,
+      "createdAt": "2026-11-29T12:00:00.000Z"
+    },
+    "idempotent": true
+  },
+  "newRevision": {
+    "delivery": {
+      "deliveryId": "85e1d778-0b76-4a15-9b08-e1de0dbdc04c",
+      "workId": "w",
+      "revision": 1,
+      "claimId": "6066c85a-ef5e-43df-ad21-7b51f4b23ba4",
+      "idempotencyKey": "stable-request",
+      "manifestHash": "067103397a16022f544237fb1d781b3de6d8f23c87f2e9718d04de519d4e140e",
+      "preservation": "pending",
+      "assetsUsed": [],
+      "facts": {
+        "done": [
+          "revision-one-result"
+        ],
+        "notDone": [],
+        "failed": [],
+        "unknown": []
+      },
+      "late": false,
+      "createdAt": "2026-11-29T12:00:00.000Z"
+    },
+    "idempotent": true
+  },
+  "acceptedReadAuthorization": {
+    "acceptedReview": true,
+    "newReadAuthorized": true,
+    "claimStatus": "active",
+    "ref": {
+      "authority": "sap-metric",
+      "id": "synthetic-metric",
+      "version": "v1",
+      "hash": "9a83753ec0ff122d63dcce338e10077e7298495104cf069ad24134df8ebcbb6c"
+    }
+  }
+}

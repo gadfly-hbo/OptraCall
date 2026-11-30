@@ -78,7 +78,10 @@ test('SU10/22: confirmed incorrect methods are not current Agent evidence or dir
   const f = await fixture(t), method = f.methods[0]!;
   await f.methodLibrary.markIssue(method.method.id, { requestId: randomUUID(), version: 1, expectedRevision: 0, status: 'confirmed', note: 'Synthetic known defect' });
   const next = await f.service.query(f.project.id, f.task.id, { action: 'read', target: { kind: 'sap-method', methodId: method.method.id, version: 1 } }, { audience: 'agent' });
-  assert.equal(next.items[0]?.state, 'disabled'); assert.equal(next.items[0]?.body, null); assert.equal(next.items[0]?.title, null);
+  // Issue #155 E01/E02: a confirmed known error is `excluded` (not current evidence) carrying the published-SAP-method governance record;
+  // the read stays refused exactly as before (body/title null) and the method never becomes a directory recommendation.
+  assert.equal(next.items[0]?.state, 'excluded'); assert.equal(next.items[0]?.body, null); assert.equal(next.items[0]?.title, null);
+  assert.equal(next.items[0]?.governance?.authority, 'published-SAP-method'); assert.ok(next.items[0]?.gaps.includes('known-error-not-current-evidence'));
   const catalog = await f.service.query(f.project.id, f.task.id, { action: 'find', kinds: ['sap-method'] }, { audience: 'agent' });
   assert.ok(!catalog.items.some(item => item.target.kind === 'sap-method' && item.target.methodId === method.method.id));
 });

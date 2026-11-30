@@ -1,0 +1,129 @@
+{
+  "candidate": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "node": "25.9.0",
+  "python": "3.12.14",
+  "environment": {
+    "TMPDIR": "graph-verify/tmp",
+    "HOME": "graph-verify/home for explicit Python prep",
+    "REVIEW_SOURCE_ROOT": "source-81a478 for actual normal graph script",
+    "OPTRACALL_S4_PYTHON": "graph-verify/venv/bin/python",
+    "OPTRACALL_S4_FIXTURE": "fixture initially;fixture-s3-corrected for final pass"
+  },
+  "workingDirectories": "own graph-verify root or fixed source-81a478 for unchanged test command; paths expanded to actual absolute evidence root in original execution",
+  "commands": [
+    {
+      "id": "venv",
+      "command": "python3 -m venv --copies graph-verify/venv",
+      "exit": 0,
+      "stdout": "logs/venv.stdout.txt"
+    },
+    {
+      "id": "download",
+      "command": "venv/bin/python -m pip --isolated --disable-pip-version-check --cache-dir pip-cache download --no-deps --only-binary=:all: --index-url https://pypi.org/simple -r exact-versions.txt -d wheelhouse",
+      "exit": 0,
+      "stdout": "logs/download.stdout.txt"
+    },
+    {
+      "id": "verify",
+      "command": "venv/bin/python verify-wheels.py",
+      "exit": 0,
+      "stdout": "logs/wheel-integrity.stdout.txt"
+    },
+    {
+      "id": "install",
+      "command": "venv/bin/python -m pip --isolated --disable-pip-version-check --cache-dir pip-cache install --no-index --require-hashes --only-binary=:all: --find-links=wheelhouse -r requirements-semantic-py312-linux-x86_64.private.lock",
+      "exit": 0,
+      "stdout": "logs/install.stdout.txt"
+    },
+    {
+      "id": "pipcheck",
+      "command": "venv/bin/python -m pip --isolated --disable-pip-version-check check",
+      "exit": 0,
+      "stdout": "logs/pip-check.stdout.txt"
+    },
+    {
+      "id": "initial-adoption-stores",
+      "command": "node prepare-stores.ts",
+      "exit": 0,
+      "stdout": "logs/prepare-stores.stdout.txt"
+    },
+    {
+      "id": "initial-adoption-graph",
+      "command": "venv/bin/python prepare-graph.py",
+      "exit": 0,
+      "stdout": "logs/prepare-graph.stdout.txt"
+    },
+    {
+      "id": "initial-graph-tests",
+      "command": "node --test --test-concurrency=1 tests/local-asset-mcp-graph-host.test.ts (fixture=adoption v0.2)",
+      "exit": 1,
+      "stdout": "logs/graph-host-tests.stdout.txt"
+    },
+    {
+      "id": "initial-normal-graph",
+      "command": "node normal-graph-probe.ts",
+      "exit": 1,
+      "stdout": "logs/normal-graph.stdout.txt"
+    },
+    {
+      "id": "initial-s3-store",
+      "command": "node prepare-stores-s3.ts",
+      "exit": 1,
+      "stdout": "logs/prepare-stores-s3.stdout.txt"
+    },
+    {
+      "id": "corrected-s3-store",
+      "command": "node prepare-stores-s3-corrected.ts",
+      "exit": 0,
+      "stdout": "logs/prepare-stores-s3-corrected.stdout.txt"
+    },
+    {
+      "id": "corrected-s3-graph",
+      "command": "venv/bin/python prepare-graph-s3-corrected.py",
+      "exit": 0,
+      "stdout": "logs/prepare-graph-s3-corrected.stdout.txt"
+    },
+    {
+      "id": "corrected-graph-tests",
+      "command": "node --test --test-concurrency=1 tests/local-asset-mcp-graph-host.test.ts (fixture=S3-corrected)",
+      "exit": 0,
+      "stdout": "logs/graph-host-tests-corrected.stdout.txt"
+    },
+    {
+      "id": "normal-own-assertion",
+      "command": "node normal-graph-final-probe.ts",
+      "exit": 1,
+      "stdout": "logs/normal-graph-final.stdout.txt"
+    },
+    {
+      "id": "normal-fixture-timeout",
+      "command": "node normal-graph-final2-probe.ts",
+      "exit": 1,
+      "stdout": "logs/normal-graph-final2.stdout.txt"
+    },
+    {
+      "id": "normal-same-script-pass",
+      "command": "node normal-graph-final2-probe.ts (fresh isolated copy)",
+      "exit": 0,
+      "stdout": "logs/normal-graph-final3.stdout.txt"
+    },
+    {
+      "id": "rollback-own-parser",
+      "command": "node rollback-probe.ts",
+      "exit": 1,
+      "stdout": "logs/rollback.stdout.txt"
+    },
+    {
+      "id": "rollback-text-corrected",
+      "command": "node rollback-corrected-probe.ts",
+      "exit": 0,
+      "stdout": "logs/rollback-corrected.stdout.txt"
+    },
+    {
+      "id": "rollback-unknown-modes",
+      "command": "node rollback-unknown-probe.ts",
+      "exit": 0,
+      "stdout": "logs/rollback-unknown.stdout.txt"
+    }
+  ]
+}
