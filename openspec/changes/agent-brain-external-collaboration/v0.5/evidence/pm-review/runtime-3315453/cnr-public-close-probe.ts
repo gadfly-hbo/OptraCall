@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';import {writeFile} from 'node:fs/promises';
+import {createAgentSessionDomain} from './source/src/host/agent-sessions.ts';
+import {createAnalysisReviewTransition} from './source/src/host/analysis-review-transition.ts';
+const owner={projectId:'synthetic-project',taskId:'synthetic-task',verificationId:'synthetic-legacy',mode:'legacy'};const configuration={id:'synthetic',revision:1,provider:'openai-compatible',model:'synthetic',baseUrl:'http://127.0.0.1:1'} as any;
+let release!:()=>void,entered!:()=>void;const barrier=new Promise<void>(r=>release=r),closingEntered=new Promise<void>(r=>entered=r);let alive=true;
+const snapshot={sessionId:'synthetic-session',messages:[],tools:[],status:'idle',sdkVersion:'fixture'} as any;
+const runtime={get alive(){return alive},busy:false,pendingUI:[],open:async()=>snapshot,snapshot:async()=>snapshot,subscribe:()=>()=>{},stop:async()=>{},close:async()=>{entered();await barrier;alive=false},drain:async()=>{},start:()=>{throw Error('no model use in public-domain close probe')},respondUI:async()=>{},setEditorState:()=>{}} as any;
+const domain=createAgentSessionDomain({name:'independent-verification-close-probe',profile:{key:(o:typeof owner)=>o.verificationId,projectId:(o:typeof owner)=>o.projectId,configuration:()=>configuration,agentOptions:async()=>({})},configurationSnapshot:()=>configuration,mutate:async fn=>await fn(),isClosing:()=>false,createAgent:()=>runtime} as any);
+const ref=domain.ref(owner);await domain.open(ref);
+const transition=createAnalysisReviewTransition({initial:'conclusion',legacyState:async()=>({busy:domain.busy(ref),unknown:false})});
+const close=domain.close(ref);await closingEntered;
+const during={recordState:'completed',publicRecordBusy:domain.busy(ref),publicTaskBusy:domain.busyInScope({projectId:owner.projectId},(o:typeof owner)=>o.taskId===owner.taskId),transition:await transition.status(owner)};
+assert.equal(during.publicRecordBusy,false);assert.equal(during.publicTaskBusy,true);assert.equal(during.transition.state,'ready');
+release();await close;
+const after={publicRecordBusy:domain.busy(ref),publicTaskBusy:domain.busyInScope({projectId:owner.projectId},(o:typeof owner)=>o.taskId===owner.taskId),transition:await transition.status(owner)};assert.equal(after.publicTaskBusy,false);
+const facts={candidate:'331545370bd75e8dd5004a3d969a6bba28a19c99',scope:'Deterministic original public domain + explicit synthetic runtime close barrier; no SDK/product override, not a claim to have reproduced the historic exact Host HTTP409',sourceMapping:{legacyState:'verification-sessions.ts record state completed + domain.busy(ref)',legacyFinally:'verification-sessions.ts initial finally domain.close(ref)',newAdmissionGuard:'verification-sessions.ts prepareReview domain.busyInScope task scope'},during,after,conclusion:'A legacy transition based only on per-record busy can report ready while new task-wide admission is still busy closing. Need actualHost cause correlation before choosing fixture-only fix.'};await writeFile(new URL('./cnr-public-close-facts.json',import.meta.url),JSON.stringify(facts,null,2)+'\n');console.log(JSON.stringify(facts,null,2));

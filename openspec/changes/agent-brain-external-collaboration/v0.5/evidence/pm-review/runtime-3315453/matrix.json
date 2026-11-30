@@ -1,0 +1,114 @@
+[
+  {
+    "item": "Product source52=331",
+    "expected": "no product code change after52",
+    "evidence": "source-and-assertions.json",
+    "result": "PASS",
+    "limits": "MC01testcleanup+progress only"
+  },
+  {
+    "item": "Unpulled v2 label",
+    "expected": "published receipt no cloud snapshot never infers cloud claim",
+    "evidence": "REPORT-3315453.md + ui-targeted.stdout",
+    "result": "PASS_IN_SCOPE",
+    "limits": "FrozenDemo exactlabel"
+  },
+  {
+    "item": "prepare readiness",
+    "expected": "only modeldependentprepare waits originalconnected;localchoicesunchanged",
+    "evidence": "REPORT-3315453.md + ui-targeted.stdout",
+    "result": "PASS_IN_SCOPE",
+    "limits": "ActualbrowserUI separate"
+  },
+  {
+    "item": "Business prompt",
+    "expected": "originalsend/tools unchanged;no internaltoolname in generatedrequest",
+    "evidence": "REPORT-3315453.md + sourcereview",
+    "result": "STATIC_PASS",
+    "limits": "Modelqualitynotclaimed"
+  },
+  {
+    "item": "CSS",
+    "expected": "returnbuttonnowrap/noshrink,data-tone existingcoloraliases",
+    "evidence": "REPORT-3315453.md",
+    "result": "STATIC_PASS",
+    "limits": "Actualresponsive/contrast UIreviewer"
+  },
+  {
+    "item": "UI67",
+    "expected": "3actualfiles67PASS0skip",
+    "evidence": "logs/ui-targeted.stdout.txt",
+    "result": "PASS",
+    "limits": "No authorRED inherited"
+  },
+  {
+    "item": "MC01 assertions",
+    "expected": "exactsetup-onlyreplacement,131asserts,sametimeouts",
+    "evidence": "source-and-assertions.json",
+    "result": "PASS",
+    "limits": "Nothing disabled or redefined"
+  },
+  {
+    "item": "MC01 exception cleanup",
+    "expected": "old FAIL10.08s→stillalive16s;fixednatural10.26sexit1",
+    "evidence": "cleanup-analysis.json + rawdiagnosticlogs",
+    "result": "PASS_CLEANUP_ONLY",
+    "limits": "Deliberate startupFAIL kept;not startupfix"
+  },
+  {
+    "item": "MC01 normal",
+    "expected": "actual unchanged SDK/data/native/reopen process",
+    "evidence": "logs/mc01-normal.stdout.txt",
+    "result": "PASS",
+    "limits": "1test8.26s,no fault"
+  },
+  {
+    "item": "Own diagnostic classification",
+    "expected": "initialliteralerrorcheckfailed dueunfinishedworker output",
+    "evidence": "cleanup-probe.py + logs/cleanup-probe.stdout.txt + analyze-cleanup-probe.py",
+    "result": "FAIL_PRESERVED_OWN_ASSERTION",
+    "limits": "Originalfacts/stdout unchanged"
+  },
+  {
+    "item": "CNR publicclosewindow",
+    "expected": "recordbusyfalse/taskscopebusytrue/transitionready duringclose",
+    "evidence": "cnr-public-close-facts.json",
+    "result": "FAIL_P2_OPEN",
+    "limits": "Syntheticpublicdomainbarrier;not fullhistoricHostoccupancycapture"
+  },
+  {
+    "item": "CNR actualhistoricHTTP",
+    "expected": "oldcompleted→ready200→preview200→POST409",
+    "evidence": "cnr-historic-receipt-summary.json",
+    "result": "FAIL_HISTORY_CONFIRMED",
+    "limits": "Not a timeout;unique cause not overclaimed"
+  },
+  {
+    "item": "Fullcheckef",
+    "expected": "4352/4150P3F199SKIPexit1 rawSHAverified",
+    "evidence": "ef-fullcheck-reviewed.json",
+    "result": "FAIL_RETAINED",
+    "limits": "MC01worker explicit diagnosticcleanup,not ordinaryPASS"
+  },
+  {
+    "item": "Priorbackendgraphs",
+    "expected": "ef→331 backend/runtime/graph/Skill/SDK/inputsunchanged",
+    "evidence": "source-and-assertions.json",
+    "result": "APPLIES_IN_PRIOR_SCOPES",
+    "limits": "No mechanicalrerun"
+  },
+  {
+    "item": "FourprinciplesIN",
+    "expected": "UIstatus/readinessenvironment;Agent/Piunchanged;no permissions/loop",
+    "evidence": "REPORT-3315453.md",
+    "result": "PASS_IN_UI_CLEANUP_SCOPE",
+    "limits": "CNRreadinessgate gap separately open"
+  },
+  {
+    "item": "RealUI/171/fullnewchecks",
+    "expected": "separate executor/versioned finalreports",
+    "evidence": "REPORT-3315453.md",
+    "result": "PENDING_SEPARATE_SCOPE",
+    "limits": "No overallPASS"
+  }
+]

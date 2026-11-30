@@ -155,3 +155,11 @@ MC01 清理修正的正常原流程在 3315453 单跑 13.14 秒通过，原断�
 ### 共同 Task 边界的全断点一致值
 
 UI 非作者进一步核对原 DOM 后补充：桌面/1024 的原共同 chrome 左界210、工作区213，仍有3px轻微差；不能把“无手机14px问题”写成“完全相等”。按同边界合同统一清零：共同 chrome 的缺省 gutter 取既有 scroll 的33px，既有1023断点给shell25px，620断点仍16px；普通analysis-chat已有24/14变量保持原值，原工作区尺寸和布局不动。仅共同标题/来源条/页签对齐其既有工作区。最后固定构建须逐页三宽用实际DOM核，不通过文字归因为截图误差。
+
+### CNR 旧资源实际关闭前不得提前宣称就绪
+
+非作者读取 ef 原 HTTP 回执后，将 CNR 的409与两种时限故障分开；公开 SessionDomain 的受控 close 屏障稳定证明：旧 record 已 completed、busy(ref) 已 false，但原 domain 的 scoped occupancy 仍 true，原 transition 却 ready。原报告 [runtime-3315453](evidence/pm-review/runtime-3315453/README.md) 保留 P2 OPEN，不将该小反例冒称历史409的唯一已证原因。
+
+修正仅将原 legacyState 的读取抽为同源小函数，并额外读取原公共 domain.busyInScope 的同 project/task、非 conclusion-review 的实际资源占用；原记录 preparing/running/authorRevision/unknown 和 startReview 准入 guard 保留。无新队列、重试POST、Runtime、SDK修改或业务判断。另任务/项目与新合同审查不被重分类为旧工作。
+
+永久回归使用原公共域及 synthetic close barrier，先以原算法重现两个准确RED，再确认关闭真正完成才 ready，并验证 owner/mode 过滤和零模型/命令。初版测试 callback 签名及 synthetic adapter 类型不完整是夹具错误，原 RED/green/typecheck 输出与修正说明保留，不当产品反例。修正后的 red-2 才是完整因果反例；最终五文件 69 项、65 PASS/4 既有平台 SKIP/0 FAIL，类型检查通过，原真实 CNR 首次 POST202、UNKNOWN/stop/new-mode 保全等回归均未改断言。新完整候选仍须独立复核及全量 Check，不能凭本组代替。

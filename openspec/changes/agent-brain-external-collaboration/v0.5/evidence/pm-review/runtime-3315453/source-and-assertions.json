@@ -1,0 +1,68 @@
+{
+  "candidate": "331545370bd75e8dd5004a3d969a6bba28a19c99",
+  "productSourceCandidate": "52aea8064da415ed537781471d8ef0b2aec3e878",
+  "previous": "ef8b3fa7fcefc94948e1b816c579f06b533cf723",
+  "productDiff": [
+    "M\tsrc/host/ui/App.tsx",
+    "M\tsrc/host/ui/ExternalWorkPanel.tsx",
+    "M\tsrc/host/ui/TaskWorkModeCard.tsx",
+    "M\tsrc/host/ui/external-dispatch.css",
+    "M\ttests/external-work-panel-v2-ui.test.ts",
+    "M\ttests/project-data-context-host.test.ts"
+  ],
+  "product52To331Changes": [],
+  "criticalPaths": [
+    "AGENTS.md",
+    "docs/engineering-workflow.md",
+    "docs/agent-session-integration.md",
+    "openspec/changes/agent-brain-external-collaboration/v0.5/spec.md",
+    "openspec/changes/agent-brain-external-collaboration/v0.5/tasks.md",
+    "openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html",
+    "openspec/changes/agent-brain-external-collaboration/v0.5/demo-guide.md",
+    "src/agent",
+    "extensions",
+    "src/host/server.ts",
+    "src/host/agent-sessions.ts",
+    "src/host/external-agent-port.ts",
+    "src/host/external-resume.ts",
+    "src/host/external-work-store.ts",
+    "src/host/semantic-graph-service.ts",
+    "src/host/semantic-graph-process.ts",
+    "src/host/semantic-graph-config.ts",
+    "src/host/external-delivery-file.ts",
+    "src/host/skill-catalog.ts",
+    "src/host/task-skill-read.ts",
+    "package.json",
+    "package-lock.json"
+  ],
+  "criticalDiff": [],
+  "testCleanupExactOnlyReplacement": true,
+  "allOtherBytesInMC01FileExact": true,
+  "assertTokenCountsBeforeAfter": [
+    131,
+    131
+  ],
+  "timeoutsBeforeAfter": [
+    [
+      "timeout: 30_000",
+      "timeout: 30_000",
+      "timeout: 90_000",
+      "timeout: 40_000",
+      "timeout: 40_000",
+      "timeout: 40_000",
+      "timeout: 60_000"
+    ],
+    [
+      "timeout: 30_000",
+      "timeout: 30_000",
+      "timeout: 90_000",
+      "timeout: 40_000",
+      "timeout: 40_000",
+      "timeout: 40_000",
+      "timeout: 60_000"
+    ]
+  ],
+  "mc01OriginalFileSHA256": "df2aae1efeca83d14fbf1cb699b045bbd48f8f545ec6e88ea757cd64f03ad82a",
+  "mc01FixedFileSHA256": "b80ebfe09b7e66a88591ffc81bdba33b7130cf88a514e25e5133fdf3c0f399f6",
+  "sourceStatus": "?? node_modules\n"
+}

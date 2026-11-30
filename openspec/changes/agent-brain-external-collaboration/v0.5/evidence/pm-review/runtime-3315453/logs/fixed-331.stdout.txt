@@ -1,0 +1,18 @@
+✖ MC01/04/05/06/07 SDK: append fixed data and exact sources to the original task, execute native tools, record distinct draft provenance and reopen (10017.996273ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10214.492418
+
+✖ failing tests:
+
+test at tests/project-data-context-host.test.ts:110:1
+✖ MC01/04/05/06/07 SDK: append fixed data and exact sources to the original task, execute native tools, record distinct draft provenance and reopen (10017.996273ms)
+  Error: Test Host startup timed out.
+      at Timeout._onTimeout (file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-3315453/source/tests/fixtures/host-process.ts:24:68)
+      at listOnTimeout (node:internal/timers:605:17)
+      at process.processTimers (node:internal/timers:541:7)

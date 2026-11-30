@@ -1,0 +1,25 @@
+{
+  "candidate": "331545370bd75e8dd5004a3d969a6bba28a19c99",
+  "scope": "Deterministic original public domain + explicit synthetic runtime close barrier; no SDK/product override, not a claim to have reproduced the historic exact Host HTTP409",
+  "sourceMapping": {
+    "legacyState": "verification-sessions.ts record state completed + domain.busy(ref)",
+    "legacyFinally": "verification-sessions.ts initial finally domain.close(ref)",
+    "newAdmissionGuard": "verification-sessions.ts prepareReview domain.busyInScope task scope"
+  },
+  "during": {
+    "recordState": "completed",
+    "publicRecordBusy": false,
+    "publicTaskBusy": true,
+    "transition": {
+      "state": "ready"
+    }
+  },
+  "after": {
+    "publicRecordBusy": false,
+    "publicTaskBusy": false,
+    "transition": {
+      "state": "ready"
+    }
+  },
+  "conclusion": "A legacy transition based only on per-record busy can report ready while new task-wide admission is still busy closing. Need actualHost cause correlation before choosing fixture-only fix."
+}
