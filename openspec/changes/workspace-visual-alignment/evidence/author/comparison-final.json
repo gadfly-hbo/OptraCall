@@ -1,0 +1,54 @@
+{
+  "source": "fabf342955e1b1e259a56677224259e848ad88a6",
+  "pairs": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "tokensEqual": true,
+      "topbarEqual": true,
+      "sidebarEqualWhenOpen": true,
+      "noPageOverflow": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "tokensEqual": true,
+      "topbarEqual": true,
+      "sidebarEqualWhenOpen": true,
+      "noPageOverflow": true
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "tokensEqual": true,
+      "topbarEqual": true,
+      "sidebarEqualWhenOpen": true,
+      "noPageOverflow": true
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "tokensEqual": true,
+      "topbarEqual": true,
+      "sidebarEqualWhenOpen": true,
+      "noPageOverflow": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "tokensEqual": true,
+      "topbarEqual": true,
+      "sidebarEqualWhenOpen": "drawer independently reviewed",
+      "noPageOverflow": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "tokensEqual": true,
+      "topbarEqual": true,
+      "sidebarEqualWhenOpen": "drawer independently reviewed",
+      "noPageOverflow": true
+    }
+  ],
+  "draftHydrationChecked": true
+}

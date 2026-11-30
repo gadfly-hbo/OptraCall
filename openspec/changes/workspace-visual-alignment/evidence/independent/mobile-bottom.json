@@ -1,0 +1,18 @@
+[
+  {
+    "theme": "light",
+    "overflow": false,
+    "foundationButton": true
+  },
+  {
+    "theme": "dark",
+    "overflow": false,
+    "foundationButton": true
+  },
+  {
+    "mobileFoundationEntry": "基础建设总览"
+  },
+  {
+    "drawerNavigationCloses": true
+  }
+]

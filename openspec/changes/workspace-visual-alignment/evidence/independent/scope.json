@@ -1,0 +1,450 @@
+[
+  {
+    "phase": "before",
+    "view": "home",
+    "theme": "light",
+    "title": "工作台首页",
+    "homeScope": 0,
+    "daily": "true",
+    ".sidebar": {
+      "color": "rgb(182, 173, 202)",
+      "background": "rgb(30, 25, 40)",
+      "padding": "24px 13px 12px",
+      "width": 180,
+      "height": 1000,
+      "fontSize": "13px"
+    },
+    ".topbar": {
+      "color": "rgb(41, 38, 54)",
+      "background": "rgb(255, 255, 255)",
+      "padding": "8px 30px",
+      "width": 1260,
+      "height": 58,
+      "fontSize": "13px"
+    },
+    ".desk-home": {
+      "color": "rgb(102, 81, 115)",
+      "background": "rgba(0, 0, 0, 0)",
+      "padding": "28px 38px 42px",
+      "width": 1260,
+      "height": 1049.28125,
+      "fontSize": "13px"
+    }
+  },
+  {
+    "phase": "before",
+    "view": "strategy",
+    "theme": "light",
+    "title": "战略选择",
+    "homeScope": 0,
+    "daily": null,
+    ".sidebar": {
+      "color": "rgb(251, 248, 255)",
+      "background": "rgb(25, 22, 33)",
+      "padding": "18px 12px 12px",
+      "width": 252,
+      "height": 1000,
+      "fontSize": "14px"
+    },
+    ".topbar": {
+      "color": "rgb(31, 30, 40)",
+      "background": "rgb(255, 255, 255)",
+      "padding": "8px 20px",
+      "width": 1188,
+      "height": 55.140625,
+      "fontSize": "14px"
+    }
+  },
+  {
+    "phase": "before",
+    "view": "foundation",
+    "theme": "light",
+    "title": "基础建设总览",
+    "homeScope": 0,
+    "daily": null,
+    ".sidebar": {
+      "color": "rgb(251, 248, 255)",
+      "background": "rgb(25, 22, 33)",
+      "padding": "18px 12px 12px",
+      "width": 252,
+      "height": 1000,
+      "fontSize": "14px"
+    },
+    ".topbar": {
+      "color": "rgb(31, 30, 40)",
+      "background": "rgb(255, 255, 255)",
+      "padding": "8px 20px",
+      "width": 1188,
+      "height": 55.140625,
+      "fontSize": "14px"
+    },
+    ".desk-home": {
+      "color": "rgb(102, 81, 115)",
+      "background": "rgba(0, 0, 0, 0)",
+      "padding": "28px 38px 42px",
+      "width": 1188,
+      "height": 837.984375,
+      "fontSize": "14px"
+    }
+  },
+  {
+    "phase": "before",
+    "view": "cases",
+    "theme": "light",
+    "title": "Decision Case · Case 总览",
+    "homeScope": 0,
+    "daily": "true",
+    ".sidebar": {
+      "color": "rgb(182, 173, 202)",
+      "background": "rgb(30, 25, 40)",
+      "padding": "24px 13px 12px",
+      "width": 180,
+      "height": 1000,
+      "fontSize": "13px"
+    },
+    ".topbar": {
+      "color": "rgb(41, 38, 54)",
+      "background": "rgb(255, 255, 255)",
+      "padding": "8px 30px",
+      "width": 1260,
+      "height": 58,
+      "fontSize": "13px"
+    }
+  },
+  {
+    "phase": "before",
+    "view": "home",
+    "theme": "dark",
+    "title": "工作台首页",
+    "homeScope": 0,
+    "daily": "true",
+    ".sidebar": {
+      "color": "rgb(182, 173, 202)",
+      "background": "rgb(30, 25, 40)",
+      "padding": "24px 13px 12px",
+      "width": 180,
+      "height": 1000,
+      "fontSize": "13px"
+    },
+    ".topbar": {
+      "color": "rgb(242, 237, 248)",
+      "background": "rgb(40, 34, 50)",
+      "padding": "8px 30px",
+      "width": 1260,
+      "height": 58,
+      "fontSize": "13px"
+    },
+    ".desk-home": {
+      "color": "rgb(196, 181, 211)",
+      "background": "rgba(0, 0, 0, 0)",
+      "padding": "28px 38px 42px",
+      "width": 1260,
+      "height": 1049.28125,
+      "fontSize": "13px"
+    }
+  },
+  {
+    "phase": "before",
+    "view": "strategy",
+    "theme": "dark",
+    "title": "战略选择",
+    "homeScope": 0,
+    "daily": null,
+    ".sidebar": {
+      "color": "rgb(251, 248, 255)",
+      "background": "rgb(16, 15, 21)",
+      "padding": "18px 12px 12px",
+      "width": 252,
+      "height": 1000,
+      "fontSize": "14px"
+    },
+    ".topbar": {
+      "color": "rgb(239, 239, 245)",
+      "background": "rgb(32, 31, 42)",
+      "padding": "8px 20px",
+      "width": 1188,
+      "height": 55.140625,
+      "fontSize": "14px"
+    }
+  },
+  {
+    "phase": "before",
+    "view": "foundation",
+    "theme": "dark",
+    "title": "基础建设总览",
+    "homeScope": 0,
+    "daily": null,
+    ".sidebar": {
+      "color": "rgb(251, 248, 255)",
+      "background": "rgb(16, 15, 21)",
+      "padding": "18px 12px 12px",
+      "width": 252,
+      "height": 1000,
+      "fontSize": "14px"
+    },
+    ".topbar": {
+      "color": "rgb(239, 239, 245)",
+      "background": "rgb(32, 31, 42)",
+      "padding": "8px 20px",
+      "width": 1188,
+      "height": 55.140625,
+      "fontSize": "14px"
+    },
+    ".desk-home": {
+      "color": "rgb(102, 81, 115)",
+      "background": "rgba(0, 0, 0, 0)",
+      "padding": "28px 38px 42px",
+      "width": 1188,
+      "height": 837.984375,
+      "fontSize": "14px"
+    }
+  },
+  {
+    "phase": "before",
+    "view": "cases",
+    "theme": "dark",
+    "title": "Decision Case · Case 总览",
+    "homeScope": 0,
+    "daily": "true",
+    ".sidebar": {
+      "color": "rgb(182, 173, 202)",
+      "background": "rgb(30, 25, 40)",
+      "padding": "24px 13px 12px",
+      "width": 180,
+      "height": 1000,
+      "fontSize": "13px"
+    },
+    ".topbar": {
+      "color": "rgb(242, 237, 248)",
+      "background": "rgb(40, 34, 50)",
+      "padding": "8px 30px",
+      "width": 1260,
+      "height": 58,
+      "fontSize": "13px"
+    }
+  },
+  {
+    "phase": "final",
+    "view": "home",
+    "theme": "light",
+    "title": "工作台首页",
+    "homeScope": 1,
+    "daily": null,
+    ".sidebar": {
+      "color": "rgb(251, 248, 255)",
+      "background": "rgb(25, 22, 33)",
+      "padding": "18px 12px 12px",
+      "width": 252,
+      "height": 1000,
+      "fontSize": "14px"
+    },
+    ".topbar": {
+      "color": "rgb(31, 30, 40)",
+      "background": "rgb(255, 255, 255)",
+      "padding": "8px 20px",
+      "width": 1188,
+      "height": 55.140625,
+      "fontSize": "14px"
+    },
+    ".desk-home": {
+      "color": "rgb(31, 30, 40)",
+      "background": "rgba(0, 0, 0, 0)",
+      "padding": "28px 38px 42px",
+      "width": 1188,
+      "height": 1049.28125,
+      "fontSize": "14px"
+    }
+  },
+  {
+    "phase": "final",
+    "view": "strategy",
+    "theme": "light",
+    "title": "战略选择",
+    "homeScope": 0,
+    "daily": null,
+    ".sidebar": {
+      "color": "rgb(251, 248, 255)",
+      "background": "rgb(25, 22, 33)",
+      "padding": "18px 12px 12px",
+      "width": 252,
+      "height": 1000,
+      "fontSize": "14px"
+    },
+    ".topbar": {
+      "color": "rgb(31, 30, 40)",
+      "background": "rgb(255, 255, 255)",
+      "padding": "8px 20px",
+      "width": 1188,
+      "height": 55.140625,
+      "fontSize": "14px"
+    }
+  },
+  {
+    "phase": "final",
+    "view": "foundation",
+    "theme": "light",
+    "title": "基础建设总览",
+    "homeScope": 0,
+    "daily": null,
+    ".sidebar": {
+      "color": "rgb(251, 248, 255)",
+      "background": "rgb(25, 22, 33)",
+      "padding": "18px 12px 12px",
+      "width": 252,
+      "height": 1000,
+      "fontSize": "14px"
+    },
+    ".topbar": {
+      "color": "rgb(31, 30, 40)",
+      "background": "rgb(255, 255, 255)",
+      "padding": "8px 20px",
+      "width": 1188,
+      "height": 55.140625,
+      "fontSize": "14px"
+    },
+    ".desk-home": {
+      "color": "rgb(102, 81, 115)",
+      "background": "rgba(0, 0, 0, 0)",
+      "padding": "28px 38px 42px",
+      "width": 1188,
+      "height": 837.984375,
+      "fontSize": "14px"
+    }
+  },
+  {
+    "phase": "final",
+    "view": "cases",
+    "theme": "light",
+    "title": "Decision Case · Case 总览",
+    "homeScope": 0,
+    "daily": "true",
+    ".sidebar": {
+      "color": "rgb(182, 173, 202)",
+      "background": "rgb(30, 25, 40)",
+      "padding": "24px 13px 12px",
+      "width": 180,
+      "height": 1000,
+      "fontSize": "13px"
+    },
+    ".topbar": {
+      "color": "rgb(41, 38, 54)",
+      "background": "rgb(255, 255, 255)",
+      "padding": "8px 30px",
+      "width": 1260,
+      "height": 58,
+      "fontSize": "13px"
+    }
+  },
+  {
+    "phase": "final",
+    "view": "home",
+    "theme": "dark",
+    "title": "工作台首页",
+    "homeScope": 1,
+    "daily": null,
+    ".sidebar": {
+      "color": "rgb(251, 248, 255)",
+      "background": "rgb(16, 15, 21)",
+      "padding": "18px 12px 12px",
+      "width": 252,
+      "height": 1000,
+      "fontSize": "14px"
+    },
+    ".topbar": {
+      "color": "rgb(239, 239, 245)",
+      "background": "rgb(32, 31, 42)",
+      "padding": "8px 20px",
+      "width": 1188,
+      "height": 55.140625,
+      "fontSize": "14px"
+    },
+    ".desk-home": {
+      "color": "rgb(239, 239, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "padding": "28px 38px 42px",
+      "width": 1188,
+      "height": 1049.28125,
+      "fontSize": "14px"
+    }
+  },
+  {
+    "phase": "final",
+    "view": "strategy",
+    "theme": "dark",
+    "title": "战略选择",
+    "homeScope": 0,
+    "daily": null,
+    ".sidebar": {
+      "color": "rgb(251, 248, 255)",
+      "background": "rgb(16, 15, 21)",
+      "padding": "18px 12px 12px",
+      "width": 252,
+      "height": 1000,
+      "fontSize": "14px"
+    },
+    ".topbar": {
+      "color": "rgb(239, 239, 245)",
+      "background": "rgb(32, 31, 42)",
+      "padding": "8px 20px",
+      "width": 1188,
+      "height": 55.140625,
+      "fontSize": "14px"
+    }
+  },
+  {
+    "phase": "final",
+    "view": "foundation",
+    "theme": "dark",
+    "title": "基础建设总览",
+    "homeScope": 0,
+    "daily": null,
+    ".sidebar": {
+      "color": "rgb(251, 248, 255)",
+      "background": "rgb(16, 15, 21)",
+      "padding": "18px 12px 12px",
+      "width": 252,
+      "height": 1000,
+      "fontSize": "14px"
+    },
+    ".topbar": {
+      "color": "rgb(239, 239, 245)",
+      "background": "rgb(32, 31, 42)",
+      "padding": "8px 20px",
+      "width": 1188,
+      "height": 55.140625,
+      "fontSize": "14px"
+    },
+    ".desk-home": {
+      "color": "rgb(102, 81, 115)",
+      "background": "rgba(0, 0, 0, 0)",
+      "padding": "28px 38px 42px",
+      "width": 1188,
+      "height": 837.984375,
+      "fontSize": "14px"
+    }
+  },
+  {
+    "phase": "final",
+    "view": "cases",
+    "theme": "dark",
+    "title": "Decision Case · Case 总览",
+    "homeScope": 0,
+    "daily": "true",
+    ".sidebar": {
+      "color": "rgb(182, 173, 202)",
+      "background": "rgb(30, 25, 40)",
+      "padding": "24px 13px 12px",
+      "width": 180,
+      "height": 1000,
+      "fontSize": "13px"
+    },
+    ".topbar": {
+      "color": "rgb(242, 237, 248)",
+      "background": "rgb(40, 34, 50)",
+      "padding": "8px 30px",
+      "width": 1260,
+      "height": 58,
+      "fontSize": "13px"
+    }
+  }
+]

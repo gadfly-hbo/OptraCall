@@ -1,0 +1,20 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ ''
+- '合成视觉核对：保留用户草稿'
+
+    at file:///workspace/OptraCall-visual-alignment/.local/visual-alignment/browser.mjs:23:97 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: '合成视觉核对：保留用户草稿',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v25.9.0

@@ -1,0 +1,33 @@
+✔ DW02: overview current round includes only the exact open choice request that follows the latest saved choice (186.541152ms)
+✔ DW04: a restored selected issue beyond the directory first 20 is read by exact ID, never replaced by the first issue (7.912764ms)
+✔ DW16: an unreadable restored issue is not silently replaced by the first readable issue (10.416718ms)
+✔ DW03: tree mode survives tab unmount/remount and remains isolated by Case identity (10.673335ms)
+✔ DW02: other owners, answered requests and nonmatching previous choices never create a pending round on the overview (17.334608ms)
+✔ DW16: unreadable request projection remains unknown instead of claiming the latest saved round is the current round (7.771395ms)
+✔ DW02/D18: history uses the exact issue choice chain and pending request, never strategy revision as round number (125.013393ms)
+✔ DW02/D12: returning from a historical round only navigates; it never accesses composer or draft endpoints (7.489086ms)
+✔ DW16: switching to denied history clears old issue contents and an open source before another read completes (11.112278ms)
+✔ DW16: a late response from a previous issue cannot overwrite the selected issue history (5.533712ms)
+✔ D14: historical observation date and source stay distinct from recording time; legacy dates remain unknown (8.003355ms)
+✔ DW10/11: first explicit workspace create opts in through original storage initialization; GET never does (2713.807987ms)
+✔ DW16/18: first-create convenience never initializes over an unmarked existing database (4575.6105ms)
+✔ incomplete action sources leave the total unknown while retaining verified records (5.855893ms)
+✔ project actions keep their own scope and independent Case references survive shared projects (12.753629ms)
+✔ unknown project states and inaccessible Case records do not become confirmed work (6.454932ms)
+✔ home and Studio share an explicit, project-bound or unselected enterprise (0.335536ms)
+✔ a Case description or judgement cannot substitute for an unreadable or missing G/S binding (0.443754ms)
+✔ W01: resolveInitialWorkspaceView defaults plain launch to home while preserving deep links (1.407922ms)
+✔ W01: buildWorkspaceHomeModel distinguishes empty, forbidden, and unavailable states cleanly (2.22169ms)
+✔ W01/W02: buildWorkspaceHomeModel pins exact goal version, separates Case vs Project action status, and wires report source (12.653246ms)
+✔ W03: summarizeProjectTaskTypes counts all 6 types plus unassigned without inferring missing types (0.41634ms)
+✔ W09: filterWorkspaceSearchItems searches across modules, foundation overview, settings, projects, tasks, and cases read-only (1.050236ms)
+✔ R2 Finding 2: studio foundation aggregation scopes by selected enterprise, counts only formal-current as published, and surfaces 403/500 (1.546498ms)
+✔ R2 Finding 2 & 3: forbidden/unavailable Case states avoid empty-Case copy; multi-project completed/cancelled, report owner, and Decision Board actions stay accurate (2.966669ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7577.749999

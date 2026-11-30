@@ -1,0 +1,16 @@
+[
+  {
+    "phase": "before",
+    "system": "dark",
+    "initial": "dark",
+    "expected": "light",
+    "matchesRequestedDefault": false
+  },
+  {
+    "phase": "after",
+    "system": "dark",
+    "initial": "light",
+    "expected": "light",
+    "matchesRequestedDefault": true
+  }
+]
