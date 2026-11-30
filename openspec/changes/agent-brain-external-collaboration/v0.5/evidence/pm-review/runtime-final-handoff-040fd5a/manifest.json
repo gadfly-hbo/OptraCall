@@ -1,0 +1,84 @@
+{
+  "reviewer": "/root/v05_3459_runtime_review",
+  "candidate": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+  "overallPass": false,
+  "prior32Unchanged": true,
+  "scope": "Final docs/archive/source applicability read-only audit plus actual necessary remote receipts; no heavy tests or product changes",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1903,
+      "sha256": "740016cd70df03fbe5ffebc8e4116edc9b5ce763962bb72bcd928eb56647c990"
+    },
+    {
+      "path": "REPORT-040fd5a.md",
+      "bytes": 8137,
+      "sha256": "5945fe1190301d755bfdf35c27ec2d18d2f3ab394f392e32d4ca582db7250bc0"
+    },
+    {
+      "path": "ab20-artifact-facts.json",
+      "bytes": 2339,
+      "sha256": "7cf8289c41d18abed841ff1b7647d556cf2b7fe327c1b81a9b300bc4009f8e56"
+    },
+    {
+      "path": "archive-summary.json",
+      "bytes": 1978,
+      "sha256": "4167d7d8b0e8fa3eed11c49ea5abc7c819c81cc25ffa8457d28c0316162d2fc8"
+    },
+    {
+      "path": "document-state-facts.json",
+      "bytes": 1066,
+      "sha256": "e3f40dd002083d226839cfb3020a36f18602ff892dcd549eb3b0be2426e3ebfd"
+    },
+    {
+      "path": "fullcheck-readback-facts.json",
+      "bytes": 1174,
+      "sha256": "a29f17b9529b9c37d663dec4fa6904c071d84d0025b440ab2a0ece2250d0fa20"
+    },
+    {
+      "path": "matrix.json",
+      "bytes": 5133,
+      "sha256": "3260d1f384e91254f94c322b840363c3a383d0e669d2da89adf2de497ee22123"
+    },
+    {
+      "path": "old-evidence-immutability.json",
+      "bytes": 474,
+      "sha256": "d4362d19ffe70d02a8cdb6d603e5847a431e3d3f053d8d8806387265a6c1c1f0"
+    },
+    {
+      "path": "privacy-scan.json",
+      "bytes": 2232,
+      "sha256": "3d940d48b8769b26ed56cc4e60d52e99560dfc54bee0e02bc4e9a35d3b9927ab"
+    },
+    {
+      "path": "remote-readback-facts.json",
+      "bytes": 4702,
+      "sha256": "a9ac85726282de27573a3a30a1440c5e7c4fb6fa638bcd75ddd0de5e458ef2b9"
+    },
+    {
+      "path": "result.json",
+      "bytes": 1102,
+      "sha256": "7e0d5fa3f4901e59eb44ce3991e76835f1b469041a999a728832ef85c85ba97c"
+    },
+    {
+      "path": "root-shown-readback.json",
+      "bytes": 10108,
+      "sha256": "c072678a1db0de34a62a8863c6d918b0c0e692e4d8a94d6a7978b5f60d860476"
+    },
+    {
+      "path": "source-applicability.json",
+      "bytes": 1023,
+      "sha256": "d191cc95a507115480a4603bd81a288fea5f0efb126c7679d17ba76c9d848e98"
+    },
+    {
+      "path": "ui-citations-readback.json",
+      "bytes": 9812,
+      "sha256": "a5d12fda4a07cb427a22989a34bda154d84b047b656d5909efec73c8a65e2b70"
+    },
+    {
+      "path": "ui-matrix-facts.json",
+      "bytes": 410,
+      "sha256": "8078ae8aca42741b064c645d0c34f3bbb9a1dca69716aa86391427af382ce810"
+    }
+  ]
+}

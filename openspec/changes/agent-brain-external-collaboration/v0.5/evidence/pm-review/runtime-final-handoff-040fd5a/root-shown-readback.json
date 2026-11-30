@@ -1,0 +1,226 @@
+{
+  "images": [
+    {
+      "file": "product-modal-skill-1440-light.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-modal-skill-1440-light.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-modal-reference-390-dark.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-modal-reference-390-dark.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-modal-asset-1024-dark.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-modal-asset-1024-dark.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-modal-graph-source-1440-light.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-modal-graph-source-1440-light.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-modal-graph-relations-390-dark.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-modal-graph-relations-390-dark.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-modal-file-390-dark.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-modal-file-390-dark.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-canonical-task-1440-light.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-canonical-task-1440-light.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-report-final-1440-light.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-report-final-1440-light.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-final-work-1440-light.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-final-work-1440-light.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-final-delivery-1440-light.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-final-delivery-1440-light.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-final-assets-1440-light.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-final-assets-1440-light.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-final-delivery-390-dark.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-final-delivery-390-dark.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-canonical-drawer-1440-light.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-canonical-drawer-1440-light.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-settings-four-sections-390-dark.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-settings-four-sections-390-dark.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-settings-four-sections-1440-light.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-settings-four-sections-1440-light.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-canonical-draft-1024-dark.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": null,
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-case-return-focus-1440-light.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-case-return-focus-1440-light.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-report-source-drawer-390-dark.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-report-source-drawer-390-dark.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-modal-file-read-failure-1440-light.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-modal-file-read-failure-1440-light.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-modal-file-recovered-1440-light.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": null,
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-current-bad-hash-delivery-1440-light.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-current-bad-hash-delivery-1440-light.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-current-bad-hash-work-1440-light.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": null,
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-current-bad-hash-delivery-390-dark.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-current-bad-hash-delivery-390-dark.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    },
+    {
+      "file": "product-current-claimed-waiting-start-1440-light.png",
+      "exact": true,
+      "alsoInUIMinimalPackage": "final/screenshots/product-current-claimed-waiting-start-1440-light.png",
+      "sameOriginalBytes": true,
+      "samePreservedCopy": true,
+      "declaredViewedAndEmittedBy": "/root functions.view_image followed by image()",
+      "thisReviewerIndependentlyObservedRootToolEmission": false
+    }
+  ],
+  "count": 24,
+  "allExact": true,
+  "samePNGAlsoInUI165": 21,
+  "userCandidateSpecificApprovalObserved": false,
+  "scope": "Git/original readback confirms exact24images and recorded provenance; does not claim this reviewer saw root tool emission or user approval. Root additional minimal images need not also exist in UI165 subset.",
+  "initialOwnAuditAssumptionError": "Initial audit wrongly assumed every root-shownPNG must exist at UI165/final/screenshots; one missing there stopped that audit. Actual root-shown manifest/original sources are authoritative; no product/archive failure inferred."
+}

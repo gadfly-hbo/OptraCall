@@ -1,0 +1,22 @@
+{
+  "reviewer": "/root/v05_3459_runtime_review",
+  "candidate": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+  "conclusion": "NO_NEW_BLOCKER_ONLY_IN_FINAL_DOC_ARCHIVE_SOURCE_APPLICABILITY_SCOPE",
+  "overallProductFullcheckCIUserAcceptancePass": false,
+  "implementationDeltaFromReviewed5ea": [],
+  "newHeavyTestsRun": false,
+  "archiveEntries": 332,
+  "allArchiveHashesExact": true,
+  "all56UICitationsExact": true,
+  "remoteFilesActuallyReceivedByThisReviewer": 7,
+  "remoteAllBytesAndGitBlobsExact": true,
+  "AB20": "NEW_PEER_SINGLE_TRACE_ARTIFACT_SCRIPT_AUDIT_SCOPED_PASS_NOT_REEXECUTION",
+  "UIActualBrowser": "PEER158_SCOPED_PASS_7NA_6NOT_RUN_NOT_THIS_REVIEWER_RERUN",
+  "fullBdeCheck": "FAIL_RETAINED_4355_4155P_1F_199SKIP_EXIT1_BUILD_NOT_EXECUTED",
+  "priorOwn87FailsAnd16SerialPass": "ORIGINAL32UNCHANGED",
+  "oneLineWordingCorrection": "OBSERVED_EXACT_WORKTREE_NOT_IN_REMOTE040",
+  "userCandidateSpecificApproval": "NOT_RECEIVED",
+  "PRHeadMainCIMerge": "NOT_RUN_AND_REQUIRED",
+  "priorPublic32Manifest": "96673554a0d61c101a0751bc1279947bde65b9b103065209b32ea43d30849b76",
+  "matrixRows": 20
+}

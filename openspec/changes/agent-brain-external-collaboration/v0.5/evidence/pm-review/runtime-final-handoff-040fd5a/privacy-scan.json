@@ -1,0 +1,73 @@
+[
+  {
+    "folder": "runtime-bde3de6",
+    "entries": 32,
+    "extensions": {
+      ".json": 17,
+      ".md": 2,
+      ".log": 10,
+      ".mjs": 3
+    },
+    "credentialPrivateKeyRawNativeProviderShapeFlags": [],
+    "limitation": "Explicit synthetic package whitelist and textual shape scan; pixel/native professional/source reality not inferable from automated scan"
+  },
+  {
+    "folder": "receiver-bde3de6-report-chain",
+    "entries": 13,
+    "extensions": {
+      ".md": 2,
+      ".json": 5,
+      ".csv": 1,
+      ".ts": 3,
+      ".txt": 2
+    },
+    "credentialPrivateKeyRawNativeProviderShapeFlags": [],
+    "limitation": "Explicit synthetic package whitelist and textual shape scan; pixel/native professional/source reality not inferable from automated scan"
+  },
+  {
+    "folder": "receiver-final-delta-81a942",
+    "entries": 9,
+    "extensions": {
+      ".md": 4,
+      ".json": 4,
+      ".csv": 1
+    },
+    "credentialPrivateKeyRawNativeProviderShapeFlags": [],
+    "limitation": "Explicit synthetic package whitelist and textual shape scan; pixel/native professional/source reality not inferable from automated scan"
+  },
+  {
+    "folder": "ui-bde3de6",
+    "entries": 165,
+    "extensions": {
+      ".json": 91,
+      ".md": 5,
+      ".csv": 1,
+      ".png": 47,
+      ".mjs": 21
+    },
+    "credentialPrivateKeyRawNativeProviderShapeFlags": [],
+    "limitation": "Explicit synthetic package whitelist and textual shape scan; pixel/native professional/source reality not inferable from automated scan"
+  },
+  {
+    "folder": "root-shown-bde3de6",
+    "entries": 28,
+    "extensions": {
+      ".md": 1,
+      ".json": 3,
+      ".png": 24
+    },
+    "credentialPrivateKeyRawNativeProviderShapeFlags": [],
+    "limitation": "Explicit synthetic package whitelist and textual shape scan; pixel/native professional/source reality not inferable from automated scan"
+  },
+  {
+    "folder": "pm-checks",
+    "entries": 85,
+    "extensions": {
+      ".log": 58,
+      ".json": 26,
+      ".mjs": 1
+    },
+    "credentialPrivateKeyRawNativeProviderShapeFlags": [],
+    "limitation": "Explicit synthetic package whitelist and textual shape scan; pixel/native professional/source reality not inferable from automated scan"
+  }
+]

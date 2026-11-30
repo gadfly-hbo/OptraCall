@@ -23,6 +23,8 @@
 | 最终UI | [独立报告](ui-bde3de6/final/report.md)、[171矩阵](ui-bde3de6/final/matrix.json)、[165件manifest](ui-bde3de6/manifest.json) | 158限定通过／7N/A／6NOT_RUN，0未关闭确定UI差异；三宽亮暗及关键失败重拍，限定源适用明确 |
 | 实际展示／后续交付 | [PM实际展示原图](root-shown-bde3de6/README.md)、[24图事实](root-shown-bde3de6/VIEWED.json) | PM已实际view并输出24原图；尚无用户候选特定确认、实际PR head Check／main push Check，当前不得据展示自行开PR或结案 |
 
+最终固定候选接收补件：[非作者332条内容审阅／7必要远端GET](runtime-final-handoff-040fd5a/README.md)、[receiver原包与3必要远端GET](receiver-final-handoff-040fd5a/README.md)、[PM五件实际远端读回](pm-final-handoff-040fd5a/README.md)。这些只追加接收事实，不将原FAIL、用户确认或CI改为通过。
+
 `.gitattributes` 禁止归档证据换行转换，保留 CSV 等原字节摘要。原始清单与本次复制清单分别保存，已发生的 FAIL／中间错误不会因后续修复被改为 PASS。全量命令、退出结果和必要诊断输出将在完成后补入 PM 检查目录。
 
 本次全部实际模型／GitHub 接单平台事实均为明确的隔离合成设施。真实 GitHub App 安装、真实仓库权限／保护／运行 ref、真实账号／模型／业务数据及两台设备更新均 NOT_RUN；不属于本目录工程证据所证明的结果。WorkBuddy 自动触发和第三方资产 MCP 继续延期。

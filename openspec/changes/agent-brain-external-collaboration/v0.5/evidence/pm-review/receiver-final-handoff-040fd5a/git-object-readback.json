@@ -1,0 +1,194 @@
+{
+  "candidate": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+  "originalProductBase": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "reviewer": "/root/v05_3459_receiver_review non-author readonly",
+  "result": "PASS_SCOPED_GIT_OBJECT_HANDOFF_AND_STATUS_AUDIT",
+  "packages": [
+    {
+      "package": "receiver-bde3de6-report-chain",
+      "fileCountIncludingManifest": 14,
+      "allExact": true,
+      "files": [
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/README.md",
+          "bytes": 1429,
+          "sha256": "c4b5cbff6c163ec325a005c9ea9a723f1ed5c27212811d5501aebb498e7cc92c",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/report.json",
+          "bytes": 7097,
+          "sha256": "1485fc9bcf6d1bdbca6b496d0310c99ccc4dc9eba93ae89c52f5fa91f8315a31",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/typedfacts.json",
+          "bytes": 4937,
+          "sha256": "2f804940181ace136566199d449711ae2408bee33009ece2946d2f8262fff554",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/matrix.csv",
+          "bytes": 2215,
+          "sha256": "d465cfecc46c5a53389aa1a721e524e4256239a1d4e34ce622a3128da9c1e807",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/identity.json",
+          "bytes": 330,
+          "sha256": "10f438a6793e3d5972866bc9f8a7a4f3839874928d0af496029ffadfdc6af997",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/fixture.ts",
+          "bytes": 18350,
+          "sha256": "298dc839e0ae2e0a6cd3b469aeafe5d4f7e358f6d595b8158c663e73a168bc0f",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/runhost-entry.ts",
+          "bytes": 816,
+          "sha256": "52ef60771a1ac98b43af62781278a786cee9b0452baa975d7f2b6227d23e97ff",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/normal-host-report-chain.ts",
+          "bytes": 17672,
+          "sha256": "15a9e2757d338c7d04a66b1250ffcd852e4faf5547f9d6b02c3a0129d735bd0f",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/synthetic-external-body.txt",
+          "bytes": 55045,
+          "sha256": "54a7fabacf80caa3231dab3ac56230df41af6025e80effddfe6e842cbc420bf1",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/synthetic-fixed-file.txt",
+          "bytes": 33,
+          "sha256": "14cad5cb41a90de207a51850838d1d60709db346c08fcfa30f78b8949bea225b",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/synthetic-original-report.md",
+          "bytes": 56173,
+          "sha256": "d14761c33f8c14bd97413835156e3903a471413d1a0697d91b201bb847be488b",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/raw/native-tool-facts.json",
+          "bytes": 5013,
+          "sha256": "fef1d4bf39a23541c59996d0a60cd66ec73404c1ac342121a594b90c58c97067",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/raw/http-flow-facts.json",
+          "bytes": 5838,
+          "sha256": "9f4855d4f9815fca156fe6c2987dec53795523acaa39ce657f2d4db4a4a6832a",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/manifest.json",
+          "bytes": 2837,
+          "sha256": "3a048c4ed9d86e386156c91c6df04851dcf8283bce3ce05bacbb6accf6736833",
+          "exactOriginalBytes": true
+        }
+      ]
+    },
+    {
+      "package": "receiver-final-delta-81a942",
+      "fileCountIncludingManifest": 10,
+      "allExact": true,
+      "files": [
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-final-delta-81a942/README.md",
+          "bytes": 794,
+          "sha256": "083c4dbfb2a6f7c362609f20188a93fdc3cf4f363de6df166f39b77a0c0f3f8c",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-final-delta-81a942/report.json",
+          "bytes": 5887,
+          "sha256": "3d9615e31585d9b2218063ace1c0fdfa5130b14ab4e10580eb13e6b40c512352",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-final-delta-81a942/matrix.csv",
+          "bytes": 2454,
+          "sha256": "47cbac0b0f52e73147167972848dd4d0a1c6afc47d690c44db38c1b5564fb97c",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-final-delta-81a942/source-equivalence.json",
+          "bytes": 29817,
+          "sha256": "4000a4f3c6ccdfb67ff472bc8e274e715c4562c232824cf8ca8d06713100398d",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-final-delta-81a942/delta-summary.json",
+          "bytes": 1441,
+          "sha256": "594540d10df5e2c352e78ff26109b37b0e82388330144b274879fac0abde1044",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-final-delta-81a942/old-reports-integrity.json",
+          "bytes": 564,
+          "sha256": "09bedd7631773f6f85bbfe18e1ce6ecb5ea758097cad2233115ffa2e8cbd9d79",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-final-delta-81a942/raw/status-at-81a942.md",
+          "bytes": 10058,
+          "sha256": "6319b5d46c11a88026d8c34c7113987e50d4212642241a1fcacd390280b608fb",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-final-delta-81a942/raw/status-at-observed-head.md",
+          "bytes": 10741,
+          "sha256": "0c415811882c0bee0646836a1793e23c750374eaf495ee033bdc707ba869d8e7",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-final-delta-81a942/raw/peer-CNR-report.md",
+          "bytes": 4729,
+          "sha256": "ea7a89b94bf9bec3cd8cbb19fae00acb32d16594618466db86a91e4a93b5455c",
+          "exactOriginalBytes": true
+        },
+        {
+          "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-final-delta-81a942/manifest.json",
+          "bytes": 2291,
+          "sha256": "b5a7fc740adcdfddfedc4914700f86ef14e2e6128d95e0094ff1b1f1d150d865",
+          "exactOriginalBytes": true
+        }
+      ]
+    }
+  ],
+  "allArtifactsIncludingManifests": 24,
+  "allOriginalBytes": true,
+  "sourceApplicability": {
+    "changedProductionPaths": [
+      "src/agent/task-skill-read.ts",
+      "src/host/cloud-work-receiver/protection.ts"
+    ],
+    "onlyExtraTerminalLFRemoved": true,
+    "newRuntimeTests": false,
+    "unchangedLongChainRepeated": false
+  },
+  "statusAudit": {
+    "statusSha256": "e093876c6897c7cc3d912e304519b43a327042bd757345c6d8e4bccbce61b2fe",
+    "AB20CurrentRow": "Accurately attributes new same receiver delivery/native/read/review/write_report/persistent byte trace and separately preserves oldadjacent slices. NoStoreseed and realplatform/model/device limits explicit.",
+    "AB20Supplement": "Actual4deliveryreads/56173B/reportsha/13artifacts manifest/9artifacts sourceaudit manifest all match ownsealed packages. Cloudacceptance onlyafterreceiver/manualpull and unassociatedTask authority snapshot limit explicit.",
+    "historicalCorrection": "Older resultnotyetavailable paragraph is preservedchronological history; subsequent新增同交付单链补证 explicitlysupplies actual result. It doesnotretroactively rewrite81/9404 evidence.",
+    "currentTable": "Scopedsynthetic engineering claims remain qualified; AB21 andfullCheck/userGate/CI/PR/mainmerge pending are explicit.",
+    "numbers": "4155+1+199=4355;158+7+6=171. FullbdeFAIL is retained; targeted310fix not falsely calledwholecheckPASS. Thesecounts are PM/UI/runtimeattributed, not ownrerun.",
+    "outsideOwnScope": "DidnotindependentlyreproduceUI171/root24screenshots/full4355 run. Currentdocclearlydistinguishes theseproviders and pendinguserconfirmation."
+  },
+  "remoteReadback": "NOT_YET_PERFORMED for040fd5a bythisreviewer; thisislocal Gitobjectreadback only. Root will supplypushlocator.",
+  "notRun": [
+    "ActualGitHubinstallation/accounts/permissions/ref/platformeffects/realmodel/business/device",
+    "WholeUI/fullCheck/headCI/mainCI/PR/merge/userconfirmation",
+    "Unchangedlongchain/heavystress rerun"
+  ],
+  "oldPublicPackages": "Sourcepublic packages/report/manifests read-only; no rewriting",
+  "checkedAt": "2026-11-30T12:19:54.704761+00:00"
+}

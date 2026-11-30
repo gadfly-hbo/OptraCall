@@ -1,0 +1,77 @@
+{
+  "ref": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+  "actualGitHubFetchFileCalls": 7,
+  "allExact": true,
+  "files": [
+    {
+      "ref": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/pm-delivery-status-2026-11-30.md",
+      "bytes": 16418,
+      "sha256": "e093876c6897c7cc3d912e304519b43a327042bd757345c6d8e4bccbce61b2fe",
+      "remoteBlobSHA": "4b0f11708a81dfacb7abb31473675ed02ae732f9",
+      "exactWithGitObject": true,
+      "computedGitBlobSHAExact": true,
+      "display_url": "https://github.com/gadfly-hbo/OptraCall/blob/040fd5a9210e003b2d0fceac9cdc6e0a08897d04/openspec/changes/agent-brain-external-collaboration/v0.5/pm-delivery-status-2026-11-30.md"
+    },
+    {
+      "ref": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-bde3de6/manifest.json",
+      "bytes": 5452,
+      "sha256": "96673554a0d61c101a0751bc1279947bde65b9b103065209b32ea43d30849b76",
+      "remoteBlobSHA": "78c41a2b365547d4afa96fe2c9de012ae8dcc000",
+      "exactWithGitObject": true,
+      "computedGitBlobSHAExact": true,
+      "display_url": "https://github.com/gadfly-hbo/OptraCall/blob/040fd5a9210e003b2d0fceac9cdc6e0a08897d04/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-bde3de6/manifest.json"
+    },
+    {
+      "ref": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/report.json",
+      "bytes": 7097,
+      "sha256": "1485fc9bcf6d1bdbca6b496d0310c99ccc4dc9eba93ae89c52f5fa91f8315a31",
+      "remoteBlobSHA": "78b86e841a20e23daa6bba61f950c3bc6949951c",
+      "exactWithGitObject": true,
+      "computedGitBlobSHAExact": true,
+      "display_url": "https://github.com/gadfly-hbo/OptraCall/blob/040fd5a9210e003b2d0fceac9cdc6e0a08897d04/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/report.json"
+    },
+    {
+      "ref": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/typedfacts.json",
+      "bytes": 4937,
+      "sha256": "2f804940181ace136566199d449711ae2408bee33009ece2946d2f8262fff554",
+      "remoteBlobSHA": "e076784fb8a871e4f1bf65c0f797c40abacd8ad8",
+      "exactWithGitObject": true,
+      "computedGitBlobSHAExact": true,
+      "display_url": "https://github.com/gadfly-hbo/OptraCall/blob/040fd5a9210e003b2d0fceac9cdc6e0a08897d04/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/typedfacts.json"
+    },
+    {
+      "ref": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/manifest.json",
+      "bytes": 29847,
+      "sha256": "f670ebece922f81033fce4e3b125877b03cd013c2e39539ac1461717decc9af5",
+      "remoteBlobSHA": "f3581686a74457bd37c29c9b13aced518358a635",
+      "exactWithGitObject": true,
+      "computedGitBlobSHAExact": true,
+      "display_url": "https://github.com/gadfly-hbo/OptraCall/blob/040fd5a9210e003b2d0fceac9cdc6e0a08897d04/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/manifest.json"
+    },
+    {
+      "ref": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/report.md",
+      "bytes": 9630,
+      "sha256": "c8e450f3886e779590e163ca1994ff7e4f7f5158cd60719ed6bd230401b79e77",
+      "remoteBlobSHA": "afec8ba492f65f25e4cd18ac7fcb0e4a4c61df46",
+      "exactWithGitObject": true,
+      "computedGitBlobSHAExact": true,
+      "display_url": "https://github.com/gadfly-hbo/OptraCall/blob/040fd5a9210e003b2d0fceac9cdc6e0a08897d04/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/report.md"
+    },
+    {
+      "ref": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/pm-checks/COPY-INDEX.json",
+      "bytes": 23632,
+      "sha256": "92a004c26c6690df592dab4c617f5ced20a8f09f8e50c9c85120f8dcf0dc0219",
+      "remoteBlobSHA": "221c1cc0f9aaecff490183c6f766dc04c0a80f1e",
+      "exactWithGitObject": true,
+      "computedGitBlobSHAExact": true,
+      "display_url": "https://github.com/gadfly-hbo/OptraCall/blob/040fd5a9210e003b2d0fceac9cdc6e0a08897d04/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/pm-checks/COPY-INDEX.json"
+    }
+  ]
+}

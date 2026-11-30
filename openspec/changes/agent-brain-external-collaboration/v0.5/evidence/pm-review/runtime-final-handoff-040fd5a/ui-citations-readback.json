@@ -1,0 +1,230 @@
+{
+  "count": 56,
+  "allExact": true,
+  "citations": [
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/PUBLIC-PACKAGE.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/busy-escape-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/dist-manifest.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/file-identity-facts.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/file-modal-finish-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/graph-modal-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/inputs.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/keyboard-read-followup-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/keyboard-read-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/layout-facts.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/matrix.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/modal-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/normal-suite-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/pre-expectations.md",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/report-interactions-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/report.md",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/screenshots/product-settings-four-sections-1440-light.png",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/shared-layout-facts.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/source-equivalence.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/state-delta-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/final/viewed-originals.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-history/COPY-INDEX.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-81a478/matrix.csv",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-81a478/report.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-81a478/typedfacts.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-9b4f719/report.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/report.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-bde3de6-report-chain/typedfacts.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-c506/REPORT.md",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-c506/gate-facts.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-e53ddef/REPORT-e53ddef.md",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/REPORT-81a478.md",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/matrix-81a478.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/normal-graph-final2-facts.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/rollback-unknown/rollback-facts.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime/9404/runhost-typed-facts.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime/9404/skill-http-facts.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime/9404/skill-http-revoke-facts.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime/REPORT-9404.md",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime/matrix-9404.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-52aea80/asset-current-revoke-observe.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-52aea80/cloud-affected-clean-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-52aea80/nopull-status-recheck.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-52aea80/normal-functional-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-52aea80/prepare-recheck.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-52aea80/review-refresh-repro.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-81a478d/cloud-cancel-pause-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-81a478d/cloud-state-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-81a478d/pull-cancel-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-9b4f719/graph-identity-ui-facts.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-9b4f719/graph-ui-facts.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-ef8b3fa/asset-filter-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-ef8b3fa/cloud-extra-states-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-ef8b3fa/demo-coverage-complete.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-ef8b3fa/normal-functional-results.json",
+      "exact": true
+    },
+    {
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/ui-bde3de6/typed-ui-ef8b3fa/normal-navigation-results.json",
+      "exact": true
+    }
+  ]
+}

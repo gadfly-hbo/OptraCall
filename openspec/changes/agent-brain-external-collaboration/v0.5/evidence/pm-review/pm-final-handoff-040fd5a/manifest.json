@@ -1,0 +1,17 @@
+{
+  "candidate": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+  "custodian": "PM /root",
+  "scope": "actual decoded remote bytes; no user confirmation inferred",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 914,
+      "sha256": "38fb82cc019011dbba6e998bc801039c61ba300154e56d0fe9af33684a2fb65a"
+    },
+    {
+      "path": "root-remote-readback.json",
+      "bytes": 1960,
+      "sha256": "99885e963bdd5e22eb50b9a1d6cb0e840efb5eba494a3ee07c31f040b680ecd3"
+    }
+  ]
+}

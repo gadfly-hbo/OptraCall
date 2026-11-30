@@ -1,0 +1,27 @@
+{
+  "candidate": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+  "executedCandidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "exit": 1,
+  "logSHA256": "4138cfbe9cc609192aa81e90a2015cb3c85d7eb4073c84b5bf2ab360afe5718b",
+  "logHashExact": true,
+  "state": "FINISHED",
+  "counts": {
+    "tests": 4355,
+    "pass": 4155,
+    "fail": 1,
+    "skipped": 199,
+    "cancelled": 0
+  },
+  "failureNames": [
+    "E09 css: external-work-grid stays two-column at 1024 and only collapses below 1024"
+  ],
+  "buildAfterTestFailureExecuted": false,
+  "sourceAndAssertionsUnchanged": true,
+  "noOverallPASS": true,
+  "serialAndFixedTargetPassDoNotEraseFullFail": true,
+  "previouslyFailedSpecificCasesNowRecordedPass": [
+    "\u2714 actual Pi nested 11KB declaration retains the exact original receipt and dispatches one original IR follow-up (8739.223334ms)",
+    "\u2714 CNR-A4: admitted old manual review naturally completes through the original lifecycle before new review admission (5726.960772ms)",
+    "\u2714 MC01/04/05/06/07 SDK: append fixed data and exact sources to the original task, execute native tools, record distinct draft provenance and reopen (15441.063323ms)"
+  ]
+}

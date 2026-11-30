@@ -1,0 +1,56 @@
+{
+  "candidate": "040fd5a9210e003b2d0fceac9cdc6e0a08897d04",
+  "runtimeCandidate": "bde3de6cdcf4da38476a91068ae42921dff7d6b3",
+  "crosscheckKind": "Independent artifact/script audit of peer actual run, not a second execution or raw-native audit",
+  "bodySHAExact": true,
+  "fileSHAExact": true,
+  "reportSHAExact": true,
+  "reportBytes": 56173,
+  "reportByteCountExact": true,
+  "reportIncludesExactActualBodyAndFile": true,
+  "sameNativeProjectionHash": true,
+  "sameNativeSessionIdentity": true,
+  "sameTaskAndOwnerBoundReport": true,
+  "sameManifestDeliveryAcrossActualReadEntries": true,
+  "sameCapturedDeliveryCloudState": true,
+  "actualProjectedReadCount": 4,
+  "actualProjectedWriteCount": 1,
+  "allProjectedToolResultsNonError": true,
+  "bodyChunkOffsets": [
+    0,
+    8000,
+    16000
+  ],
+  "bodyChunksUTF16Complete": true,
+  "completeRunRecorded": true,
+  "providerErrors": [],
+  "normalConfiguration": {
+    "defaultPrivateRegistry": true,
+    "registryMode": "0600",
+    "constructorReadyOrConfigInjection": false,
+    "officialIssueWriteMethodCreate": true,
+    "checkReads": 24,
+    "runtimePlatform": "SYNTHETIC signature/author/protection/rulesets/run/job/log/token responses; actual local original receiver/Pi/MCP/Host and Git byte/CAS paths"
+  },
+  "manualPullModelCalls": 0,
+  "directStoreGrantDeliveryInboxSeeding": false,
+  "businessAuthorityScope": {
+    "before": {},
+    "after": {},
+    "changed": false,
+    "scope": "Unassociated synthetic Task; no Case/goal/formalasset created or modified in this fixture"
+  },
+  "acceptedAfterExplicitCloudConfirmation": "accepted",
+  "noImplicitAfterReport": {
+    "name": "zero-implicit-after-report",
+    "additionalPlatformCalls": 0,
+    "providerErrors": []
+  },
+  "scopeLimits": [
+    "Actual peer originalHost/Pi/MCP/receiver/Git/file operations in local synthetic platform",
+    "No new real model/platform/business/device verification",
+    "Minimal native projection, fullnative/Provider/privateconfig/keys excluded",
+    "UnassociatedTask empty authoritative collections only; no broad existingCase/goal compatibility claim"
+  ],
+  "initialOwnAuditSchemaError": "Initial audit incorrectly expected manifestHash inside cloud snapshot delivery. Actual read result projection owns manifestHash; corrected check joins real existing read fields and cloud identity."
+}
