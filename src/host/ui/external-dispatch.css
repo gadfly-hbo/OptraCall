@@ -53,7 +53,7 @@
 .external-work-heading > .text-button { flex-shrink: 0; white-space: nowrap; }
 .external-work-heading h1 { margin: 4px 0 6px; font-size: 26px; line-height: 1.4; }
 .external-work-heading p { margin: 0; color: var(--muted); font-size: 13px; }
-.external-work-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.external-work-grid { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 17px; align-items: start; }
 .ed-stack { display: grid; gap: 18px; min-width: 0; }
 .ed-status-heading { display: flex; gap: 14px; align-items: flex-start; }
 .ed-status-symbol { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
@@ -183,7 +183,7 @@ body:has(.ed-drawer-backdrop) { overflow: hidden; }
 /* 首审返工 B3：任务页冻结双栏布局（Demo grid: minmax(0,1fr) 310px，右栏顶部工作方式卡）。
    studio 复用同一 chatContent，无右栏时保持单列。 */
 .task-workspace-layout { display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0; flex: 1 0 auto; }
-.analysis-chat-page .task-workspace-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 20px; align-items: start; padding: 0 var(--task-gutter); }
+.analysis-chat-page .task-workspace-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 17px; align-items: start; padding: 0 var(--task-gutter); }
 .analysis-chat-page .task-workspace-layout.is-single { grid-template-columns: minmax(0, 1fr); }
 .task-workspace-main { display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0; }
 .task-workspace-rail { display: grid; gap: 16px; align-content: start; min-width: 0; }
@@ -277,7 +277,7 @@ dialog.external-read-dialog::backdrop { background: #18121f78; backdrop-filter: 
 .pv-task-view.has-task-chrome .pv-analysis-desk { flex: 0 0 auto; overflow: visible; background: transparent; border: 0; }
 .pv-task-view.has-task-chrome .pv-work-tabs { padding: 0 0 12px; border: 0; flex-wrap: wrap; align-items: center; gap: 10px; }
 .pv-task-view.has-task-chrome .pv-work-tabs > div { flex: 1 1 280px; min-width: 0; }
-.pv-task-view.has-task-chrome .pv-workspace { grid-template-columns: minmax(0, 1fr) 310px; gap: 18px; overflow: visible; }
+.pv-task-view.has-task-chrome .pv-workspace { grid-template-columns: minmax(0, 1fr) 310px; gap: 17px; overflow: visible; }
 .pv-task-view.has-task-chrome .pv-reading-pane { min-height: 250px; align-self: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .pv-task-view.has-task-chrome .pv-reader-desktop { display: block; background: transparent; border: 0; padding: 0; overflow: visible; }
 .pv-task-view.has-task-chrome .pv-existing-evidence { margin-top: 18px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }

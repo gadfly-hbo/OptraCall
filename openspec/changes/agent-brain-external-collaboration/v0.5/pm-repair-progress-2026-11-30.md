@@ -179,3 +179,9 @@ UI 非作者进一步核对原 DOM 后补充：桌面/1024 的原共同 chrome �
 三文件 67 项全部通过、无跳过，类型检查及产品构建通过；这只证明本次组件回归，真实产品的焦点、Escape／遮罩关闭、长正文滚动、取消／失败恢复、三视口与明暗主题尚待固定提交后独立浏览器复核。不能将旧内联 FAIL 或最终 UI 门禁改写为已通过。
 
 独立 CNR 1544fb1 残余 FAIL 原包11件和 e53ddef 最终限定 PASS 原包10件、原 UI 历史公开最小包111件及引用更正，均按各自 manifest 逐项字节与 SHA256 校验复制。e53 复核真实旧域存活／关闭中／关闭后分别 waiting／waiting／ready，并验证原首次 review POST202；仅 CNR P2 范围关闭，不代替 UI 或完整检查。UI 旧矩阵引用9404/revoke-facts.json的更正单独附录指向 skill-http-revoke-facts.json，旧矩阵不修改。最终候选的 Git 对象／远端副本仍待读回。
+
+### 最终边界门禁及三页栏宽
+
+固定 d53f71b 的 npm run check 在原 check:agent-sessions 门禁退出1，尚未进入 tests/build：新回归文件不在已有公共 domain 注册属主中。未放宽 checker／CI 或增加白名单；将 e53 关闭生命周期回归的完整 fixture 与两个 test 块原样迁入既有 tests/agent-sessions.test.ts（独立 lexical scope），只合并 import，原断言和屏障原字节保持。边界门禁通过；原四文件共69项仍65 PASS／4原平台SKIP／0FAIL，类型检查通过。原 d53 失败输出另存，不冒称该完整检查通过。
+
+UI 复读冻结 CSS 进一步指出协作／交付／资产 aside 原320px，而确认版统一310px；同一 grid gap 原17px，生产三个 Task 工作区为20／18px。已将本功能共同三页栏宽统一310px，并将相同聊天／报告／外协工作区 gap统一17px，保留原宽度断点和其它页面布局。新固定构建必须重新核全部受影响页真实截图与 DOM，不能引用旧 c419 的栏宽为通过。
