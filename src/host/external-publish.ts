@@ -2,13 +2,14 @@ import { createHash } from 'node:crypto';
 import { ExternalWorkError, externalText } from './external-work-types.ts';
 import type { ExternalPublicationAction, PublicationAttempt } from './external-work-types.ts';
 import type { ExternalWorkStore } from './external-work-store.ts';
-import { deriveExternalWorkSupplement, renderExternalWorkIssue } from './external-work-issue.ts';
+import { renderExternalWorkIssue } from './external-work-issue.ts';
+import { renderExternalWorkControl } from './external-work-control.ts';
 
 /**
  * Host-owned publication orchestration for external GitHub work (Issue #155 S2/E02).
  *
  * Every publication reserves one durable `PublicationAttempt` per
- * (workId, revision, action) before any outbound call; the attempt identity
+ * (workId, revision, action[, control.requestId]) before any outbound call; the attempt identity
  * survives tool-call numbering, turns and restarts, so a repeated request
  * returns the original attempt instead of regenerating an equivalent dispatch.
  * A lost response stays UNKNOWN and is never blindly re-sent; only an explicit
@@ -86,6 +87,24 @@ export class ExternalPublisher {
   }
 
   async publish(input: { workId: string; revision: number; action: PublishAction; body: string }): Promise<PublishResult> {
+    return this.#publish(input);
+  }
+
+  /** Host-owned control rendering; caller cannot supply a body or disclosure. */
+  async control(input: { workId: string; reviewId?: string }): Promise<PublishResult> {
+    const work = await this.#store.getWork(input.workId);
+    const grant = work ? await this.#store.getGrant(work.grantId) : null;
+    if (!work || !grant || work.grantVersion !== grant.grantVersion) throw new ExternalWorkError('external_work_not_found', 404);
+    const review = input.reviewId === undefined ? undefined : (await this.#store.listReviews(work.workId)).find(item => item.reviewId === input.reviewId);
+    if (input.reviewId !== undefined) {
+      const delivery = review ? await this.#store.getDelivery(review.deliveryId) : null;
+      if (!review || !delivery || delivery.workId !== work.workId || delivery.revision !== work.revision || delivery.manifestHash !== review.deliveryHash) throw new ExternalWorkError('external_review_hash_conflict', 409);
+    }
+    const rendered = renderExternalWorkControl(grant, work, review);
+    return this.#publish({ workId: work.workId, revision: work.revision, action: 'issue-comment', body: rendered.body }, rendered.control);
+  }
+
+  async #publish(input: { workId: string; revision: number; action: PublishAction; body: string }, control?: PublicationAttempt['control']): Promise<PublishResult> {
     if (input.action !== 'issue-create' && input.action !== 'issue-comment') throw new ExternalWorkError('external_publication_invalid', 400);
     const workId = externalText(input.workId, 100);
     const revision = revisionNumber(input.revision);
@@ -103,12 +122,12 @@ export class ExternalPublisher {
     // refused before any identity is reserved and before any outbound, so transport stays at zero.
     // An oversized template surfaces as external_publication_invalid from the renderer. Legacy works
     // (no protocol) keep the original free-form body contract untouched.
-    if (grant.protocol === 'optracall-work/v2') {
+    if (grant.protocol === 'optracall-work/v2' && !control) {
       let expected: string;
       if (input.action === 'issue-comment') {
-        const supplement = await deriveExternalWorkSupplement(this.#store, workId, revision);
-        if (!supplement) throw new ExternalWorkError('external_publication_disclosure_conflict', 409);
-        expected = renderExternalWorkIssue(grant, work, revision, 'issue-comment', supplement);
+        // Raw local review text is not an approved disclosure. All v2 comments
+        // must use the stored, safely rendered publisher control path.
+        throw new ExternalWorkError('external_publication_disclosure_conflict', 409);
       } else {
         expected = renderExternalWorkIssue(grant, work, revision, 'issue-create');
       }
@@ -118,15 +137,15 @@ export class ExternalPublisher {
     // An already-reserved identity returns its original attempt — repeats and
     // restarts never re-run the anchor guards and never re-dispatch. Terminal
     // receipts stay readable even after the authorization window (rework S06).
-    const existing = (await this.#store.listPublications(workId)).find(item => item.revision === revision && item.action === input.action);
+    const existing = (await this.#store.listPublications(workId)).find(item => item.revision === revision && item.action === input.action && item.control?.requestId === control?.requestId);
     if (existing && existing.status !== 'prepared') {
-      if (existing.bodyHash !== bodyHash) await this.#store.recordPublication({ workId, revision, action: input.action, bodyHash });
+      if (existing.bodyHash !== bodyHash) await this.#store.recordPublication({ workId, revision, action: input.action, bodyHash, control });
       return { attempt: existing, dispatched: false };
     }
 
     // Structural refusals happen before the identity is reserved, so the ledger keeps no dead rows.
     const anchor = await this.#anchor(workId, input.action);
-    const attempt = existing ?? await this.#store.recordPublication({ workId, revision, action: input.action, bodyHash });
+    const attempt = existing ?? await this.#store.recordPublication({ workId, revision, action: input.action, bodyHash, control });
     if (attempt.status !== 'prepared') return { attempt, dispatched: false };
 
     let submitted: PublicationAttempt;

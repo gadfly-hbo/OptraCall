@@ -209,10 +209,19 @@ test('supplement 是同 Issue 新 revision；旧失败/claim/交付保留；canc
   assert.equal(missingDecisionReport.processed[0]!.outcome, 'trace');
   assert.equal(missingDecisionReport.processed[0]!.reason, 'protocol-invalid');
 
-  // review（publisher）针对既有交付，终止后续资格。
+  // A revision-2 review may not accept revision-1 bytes or end its new claim.
   const review = cloud.addComment({ body: v2CommentBody('review', { requestId: 's-review', revision: 2, deliveryId: 'delivery-1', decision: 'accepted' }), userId: PUBLISHER_ID });
   const reviewReport = await fire(review.id);
-  assert.equal(reviewReport.processed[0]!.outcome, 'accepted');
+  assert.equal(reviewReport.processed[0]!.outcome, 'rejected');
+  assert.equal(reviewReport.processed[0]!.reason, 'delivery-unknown');
+  assert.equal(cloud.stateAt(null, cloud.issue.number)!.phase, 'awaiting-claim');
+  const nextClaim = cloud.addComment({ body: v2CommentBody('claim', { requestId: 's-r2-claim', revision: 2 }), userId: WORKER_A });
+  await fire(nextClaim.id);
+  const active = cloud.stateAt(null, cloud.issue.number)!.claim!;
+  const nextDelivery = cloud.addComment({ body: `修订二交付正文\n${v2CommentBody('deliver', { requestId: 's-r2-deliver', revision: 2, claimId: active.claimId, epoch: active.epoch, deliveryId: 'delivery-2' })}`, userId: WORKER_A });
+  await fire(nextDelivery.id);
+  const currentReview = cloud.addComment({ body: v2CommentBody('review', { requestId: 's-r2-review', revision: 2, deliveryId: 'delivery-2', decision: 'accepted' }), userId: PUBLISHER_ID });
+  assert.equal((await fire(currentReview.id)).processed[0]!.outcome, 'accepted');
   state = cloud.stateAt(null, cloud.issue.number)!;
   assert.equal(state.phase, 'accepted');
   assert.equal(state.controls.find(control => control.kind === 'review')!.decision, 'accepted');

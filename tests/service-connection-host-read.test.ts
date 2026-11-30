@@ -36,13 +36,15 @@ const getWorkflowRunSchema = { type: 'object', properties: { owner: { type: 'str
 const listBranches: ServiceTool = { name: 'list_branches', semanticName: 'list_branches', scope: 'read', action: 'read', write: false, requiresConfirmation: false, inputSchema: listBranchesSchema };
 const getCommit: ServiceTool = { name: 'get_commit', semanticName: 'get_commit', scope: 'read', action: 'read', write: false, requiresConfirmation: false, inputSchema: getCommitSchema };
 const getWorkflowRun: ServiceTool = { name: 'get_workflow_run', semanticName: 'get_workflow_run', scope: 'read', action: 'read', write: false, requiresConfirmation: false, inputSchema: getWorkflowRunSchema };
-const ALL_TOOLS = [issueWrite, addIssueComment, issueRead, getFileContents, listBranches, getCommit, getWorkflowRun];
+const searchIssues: ServiceTool = { ...issueRead, name: 'search_issues', semanticName: 'search_issues', inputSchema: { type: 'object', properties: { query: { type: 'string' }, page: { type: 'integer' }, perPage: { type: 'integer' } }, required: ['query'], additionalProperties: false } };
+const ALL_TOOLS = [issueWrite, addIssueComment, issueRead, getFileContents, listBranches, getCommit, getWorkflowRun, searchIssues];
 
-async function fixture(t: { after(fn: () => Promise<void>): void }, options: { scopes?: string[] } = {}) {
+async function fixture(t: { after(fn: () => Promise<void>): void }, options: { scopes?: string[]; githubRead?: import('../src/host/service-connection-mcp.ts').RemoteServiceBackend['githubRead'] } = {}) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'optracall-host-read-'));
   const calls: RemoteServiceInvoke[] = [];
   let reply: (input: RemoteServiceInvoke) => Promise<unknown> = async () => ({ structuredContent: { number: 101 }, content: [{ type: 'text', text: 'synthetic issue body' }] });
   const backend = {
+    ...(options.githubRead ? { githubRead: options.githubRead } : {}),
     verify: async (connection: import('../src/host/service-connection-types.ts').ServiceConnection) => ({ accountId: '42', accountLabel: 'fixture-account', scopes: connection.scopes, tools: ALL_TOOLS.filter(tool => connection.scopes.includes(tool.scope)), repositories: connection.repositories }),
     invoke: async (input: RemoteServiceInvoke) => { calls.push(input); return reply(input); },
     close: async () => {},
@@ -56,6 +58,31 @@ async function fixture(t: { after(fn: () => Promise<void>): void }, options: { s
   const binding = await manager.binding('github', { expectedConnectionRevision: verified.connection.revision, scopes, repositories: ['owner/one'] });
   return { manager, binding, calls, setReply(fn: typeof reply) { reply = fn; } };
 }
+
+test('PM: scoped UNKNOWN search fixes the repository query and rejects caller search syntax', async t => {
+  const { manager, binding, calls } = await fixture(t);
+  const result = await manager.dispatchHostRead(binding, { repositoryId: 'owner/one', tool: 'search_issues', searchText: 'work-1', page: 1, perPage: 20 });
+  assert.equal(result.outcome, 'succeeded');
+  assert.deepEqual(calls[0]!.arguments, { query: 'repo:owner/one is:issue in:body "work-1"', page: 1, perPage: 20 });
+  assert.equal((await manager.dispatchHostRead(binding, { repositoryId: 'owner/one', tool: 'search_issues', searchText: 'work-1 repo:other/private' })).outcome, 'rejected');
+  assert.equal(calls.length, 1);
+});
+
+test('PM: full evidence reads retain the original scope, epoch, cancel and zero-journal boundary', async t => {
+  const requests: import('../src/host/github-host-read.ts').GithubHostRead[] = [];
+  let current = true;
+  const f = await fixture(t, { githubRead: async input => { requests.push(input.request); input.signal?.throwIfAborted(); if (!current) await f.manager.disconnect('github', f.binding.revision); return { structuredContent: { sha: COMMIT } }; } });
+  const read = (extra = {}) => f.manager.dispatchHostRead(f.binding, { repositoryId: 'owner/one', tool: 'github_evidence', method: 'commit', sha: COMMIT, ...extra });
+  assert.equal((await read()).outcome, 'succeeded');
+  assert.equal((await read({ repositoryId: 'owner/two' })).code, 'service_repository_outside_scope');
+  assert.equal((await read({ sha: 'main' })).code, 'invalid_service_operation');
+  const abort = new AbortController(); abort.abort();
+  assert.equal((await read({ hostContext: { signal: abort.signal } })).outcome, 'rejected');
+  assert.equal(requests.length, 1);
+  current = false;
+  assert.equal((await read()).code, 'service_binding_changed');
+  assert.equal((await f.manager.store.listOperations({ projectId: 'p', taskId: 't' })).total, 0);
+});
 
 test('E04: issue_read get/get_comments reach the connector with the official arguments and never journal a foreground call', async t => {
   const { manager, binding, calls } = await fixture(t);

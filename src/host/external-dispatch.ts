@@ -436,6 +436,20 @@ export class ExternalDispatch {
       const work = await this.#store.getWork(target);
       if (!work || work.projectId !== scoped.projectId || work.taskId !== scoped.taskId) throw new ExternalWorkError('external_work_not_found', 404);
     }
+    const current = await this.#store.getWork(target);
+    const grant = current ? await this.#store.getGrant(current.grantId) : null;
+    if (current && grant?.protocol === 'optracall-work/v2') {
+      // Local intent pauses automatic handling immediately; it is not a cloud ACK.
+      await this.#store.pauseResume({ projectId: current.projectId, taskId: current.taskId, reason: why });
+      const stopRequestId = externalStopRequestId(target);
+      let stopRequest = await this.#store.getStopRequest(stopRequestId);
+      stopRequest ??= await this.#store.recordStopRequest({ stopRequestId, workId: target, status: 'requested' });
+      if (stopRequest.status === 'confirmed') return { work: current, stopRequest };
+      const result = await this.control(current.projectId, current.taskId, { workId: target });
+      const status = result.attempt.status === 'succeeded' ? 'requested' : result.attempt.status === 'rejected' ? 'failed' : 'unknown';
+      if (stopRequest.status !== status) stopRequest = await this.#store.transitionStopRequest(stopRequestId, status);
+      return { work: current, stopRequest };
+    }
     const work = await this.#store.cancelWork(target, why);
     const stopRequestId = externalStopRequestId(work.workId);
     const existing = await this.#store.getStopRequest(stopRequestId);
@@ -474,8 +488,17 @@ export class ExternalDispatch {
     // 判定只依据本地已拉取保存的可信云端快照 phase；尚未拉取（无快照）不臆断终止。
     const cloudPull = await this.#store.getCloudPull(workId);
     const cloudPhase = cloudPull?.lastSuccess?.phase;
-    if (cloudPhase !== undefined && (TERMINAL_CLOUD_WORK_PHASES as readonly string[]).includes(cloudPhase)) throw new ExternalWorkError('external_work_terminated', 409);
+    if (cloudPull?.lastSuccess?.proofStatus === 'verified' && cloudPhase !== undefined && (TERMINAL_CLOUD_WORK_PHASES as readonly string[]).includes(cloudPhase)) throw new ExternalWorkError('external_work_terminated', 409);
     return this.#publisher.publish({ workId: work.workId, revision: input.revision, action: input.action, body: input.body });
+  }
+
+  async control(projectId: string, taskId: string, input: { workId: string; reviewId?: string }): Promise<PublishResult> {
+    if (!this.#publisher) throw new ExternalWorkError('external_publisher_unconfigured', 503);
+    const owner = this.#owner(projectId, taskId);
+    if (this.#profiles(owner.projectId, owner.taskId)?.externalDispatchAllowed !== true) throw new ExternalWorkError('external_profile_forbidden', 403);
+    const work = await this.#store.getWork(input.workId);
+    if (!work || work.projectId !== owner.projectId || work.taskId !== owner.taskId) throw new ExternalWorkError('external_work_not_found', 404);
+    return this.#publisher.control(input);
   }
 
   /**

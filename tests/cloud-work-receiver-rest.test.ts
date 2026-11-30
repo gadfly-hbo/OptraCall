@@ -10,7 +10,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  createGitHubRestAdapter, GitHubRestError, GITHUB_API_VERSION,
+  createGitHubRestAdapter, GitHubRestError, GITHUB_API_VERSION, githubProtectionEvidence,
 } from '../src/host/cloud-work-receiver/github-rest.ts';
 import { CloudRefConflictError } from '../src/host/cloud-work-receiver/types.ts';
 import type { CloudRunIdentity } from '../src/host/cloud-work-receiver/types.ts';
@@ -24,6 +24,18 @@ import type { MemoryCloud } from './cloud-work-receiver-helpers.ts';
 
 const TOKEN = 'ghs_secret_do_not_log_123';
 const BASE = 'https://api.github.com';
+
+test('PM: real protection shapes prove exact users/apps and enabled flags; team or admin bypass fails closed', () => {
+  const protectedBranch = { enforce_admins: { enabled: true }, allow_deletions: { enabled: false }, allow_force_pushes: { enabled: false }, restrictions: { users: [{ id: 77 }], teams: [], apps: [] } };
+  assert.deepEqual(githubProtectionEvidence(protectedBranch, ['77']), { enforced: true, allowsForcePushes: false, restrictsPushToTrustedWriters: true });
+  assert.equal(githubProtectionEvidence({ ...protectedBranch, allow_force_pushes: { enabled: true } }, ['77']).allowsForcePushes, true);
+  assert.equal(githubProtectionEvidence({ ...protectedBranch, enforce_admins: { enabled: false } }, ['77']).enforced, false);
+  assert.equal(githubProtectionEvidence({ ...protectedBranch, restrictions: { users: [{ id: 999 }], teams: [], apps: [] } }, ['77']).restrictsPushToTrustedWriters, false);
+  assert.equal(githubProtectionEvidence({ ...protectedBranch, restrictions: { users: [], teams: [], apps: [{ id: 123 }] } }, ['77']).restrictsPushToTrustedWriters, false);
+  assert.equal(githubProtectionEvidence({ ...protectedBranch, restrictions: { users: [], teams: [], apps: [{ id: 123 }] } }, ['77'], ['123']).restrictsPushToTrustedWriters, true);
+  assert.equal(githubProtectionEvidence({ ...protectedBranch, restrictions: { users: [{ id: 77 }], teams: [{ id: 88 }], apps: [] } }, ['77']).restrictsPushToTrustedWriters, false);
+  assert.equal(githubProtectionEvidence({ restrictions: {} }, ['77']).restrictsPushToTrustedWriters, false);
+});
 
 type FetchCall = { method: string; url: string; headers: Record<string, string>; body?: any; signal?: AbortSignal };
 
@@ -111,8 +123,12 @@ test('updateRef：force=true 直接拒绝且零请求；PATCH 恒 force:false；
   }
 });
 
-test('updateRef：PATCH 404 → POST 初始化创建 ref；创建冲突同样映射 CloudRefConflictError', async () => {
-  const created = makeAdapter({}, (call) => {
+test('updateRef：runtime refuses a missing ref; only explicit installation may initialize it', async () => {
+  const runtime = makeAdapter({}, () => jsonResponse(404, {}));
+  await assert.rejects(runtime.adapter.updateRef('refs/heads/optracall-work-state', 'a'.repeat(40), false));
+  assert.equal(runtime.calls.length, 1);
+  assert.equal(runtime.calls[0]!.method, 'PATCH');
+  const created = makeAdapter({ allowInitializeStateRef: true }, (call) => {
     if (call.method === 'PATCH') return jsonResponse(404, { message: 'Not Found' });
     if (call.method === 'POST') return jsonResponse(201, { ref: call.body.ref, object: { type: 'commit', sha: call.body.sha } });
     return jsonResponse(404, { message: 'Not Found' });
@@ -123,7 +139,7 @@ test('updateRef：PATCH 404 → POST 初始化创建 ref；创建冲突同样映
   assert.deepEqual(post.body, { ref: 'refs/heads/optracall-work-state', sha: 'a'.repeat(40) });
   assert.ok(!('force' in post.body), '创建 ref 不得携带 force');
 
-  const conflict = makeAdapter({}, (call) => (call.method === 'PATCH' ? jsonResponse(404, {}) : jsonResponse(422, { message: 'Reference already exists' })));
+  const conflict = makeAdapter({ allowInitializeStateRef: true }, (call) => (call.method === 'PATCH' ? jsonResponse(404, {}) : jsonResponse(422, { message: 'Reference already exists' })));
   await assert.rejects(conflict.adapter.updateRef('refs/heads/optracall-work-state', 'a'.repeat(40), false), CloudRefConflictError);
 });
 
@@ -140,6 +156,7 @@ test('git 数据面映射：readRef 404→null、readCommit/readTree/readBlob �
       return jsonResponse(200, { sha, tree: { sha: 't'.repeat(40) }, parents: [{ sha: 'p'.repeat(40) }], message: 'optracall-work work-1 seq=3 request=req-1' });
     }
     if (path.endsWith(`/git/trees/${'t'.repeat(40)}`)) {
+      assert.equal(new URL(call.url).searchParams.get('recursive'), '1', 'nested state files require a recursive tree read');
       return jsonResponse(200, {
         sha: 't'.repeat(40),
         truncated: false,
@@ -460,7 +477,7 @@ test('集成：register+claim 经 REST 桥完成，先持久后 ACK，force 恒 
   const cloud = createMemoryCloud({ runs: [makeRun(RUN_ID, RUN)] });
   cloud.hooks.failUpdateRefTimes = 1; // 首次状态写入遭遇 422
   const rest = makeFakeGitHubRest(cloud);
-  const adapter = createGitHubRestAdapter({ token: TOKEN, repository: REPOSITORY, fetchImpl: rest.fetchImpl, writerId: WRITER_ID });
+  const adapter = createGitHubRestAdapter({ token: TOKEN, repository: REPOSITORY, fetchImpl: rest.fetchImpl, writerId: WRITER_ID, allowInitializeStateRef: true });
   const receiver = new CloudWorkReceiver(receiverConfig({ now: () => Date.parse('2026-11-30T10:00:00.000Z') }), adapter);
 
   const claim = cloud.addComment({ body: v2CommentBody('claim', { agentInstance: 'inst-a' }), userId: WORKER_A });
@@ -487,7 +504,7 @@ test('集成：register+claim 经 REST 桥完成，先持久后 ACK，force 恒 
 test('集成：run 不可读或写者不受信时失败关闭，零状态写入、零评论', async () => {
   const cloud = createMemoryCloud({ runs: [] }); // run 900 不存在
   const rest = makeFakeGitHubRest(cloud);
-  const adapter = createGitHubRestAdapter({ token: TOKEN, repository: REPOSITORY, fetchImpl: rest.fetchImpl, writerId: WRITER_ID });
+  const adapter = createGitHubRestAdapter({ token: TOKEN, repository: REPOSITORY, fetchImpl: rest.fetchImpl, writerId: WRITER_ID, allowInitializeStateRef: true });
   const receiver = new CloudWorkReceiver(receiverConfig(), adapter);
   cloud.addComment({ body: v2CommentBody('claim'), userId: WORKER_A });
 
@@ -500,7 +517,7 @@ test('集成：run 不可读或写者不受信时失败关闭，零状态写入�
   // 令牌身份不在安装时登记的受信写者集合：写者证明失败，同样失败关闭。
   const untrusted = createMemoryCloud({ runs: [makeRun(RUN_ID, RUN)] });
   const rest2 = makeFakeGitHubRest(untrusted);
-  const adapter2 = createGitHubRestAdapter({ token: TOKEN, repository: REPOSITORY, fetchImpl: rest2.fetchImpl, writerId: '7777' });
+  const adapter2 = createGitHubRestAdapter({ token: TOKEN, repository: REPOSITORY, fetchImpl: rest2.fetchImpl, writerId: '7777', allowInitializeStateRef: true });
   const receiver2 = new CloudWorkReceiver(receiverConfig(), adapter2);
   const report2 = await receiver2.handleIssueCommentEvent({ issueNumber: untrusted.issue.number, commentId: 1000, envelope: 'created', runId: RUN_ID });
   assert.equal(report2.skippedReason, 'run-identity-invalid', '机器人显示名/未登记写者 ID 不是身份');

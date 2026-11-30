@@ -76,6 +76,11 @@ function extractLinks(text: string): string[] {
   const found = [...text.matchAll(/https?:\/\/[^\s<>"')\]]+/g)].map(match => match[0]);
   return [...new Set(found)].slice(0, 20);
 }
+function containsOnlyLinks(text: string): boolean {
+  const rest = text.replace(/\[[^\]]*\]\(https?:\/\/[^\s)]+\)/g, '')
+    .replace(/https?:\/\/[^\s<>"')\]]+/g, '').replace(/[\s<>()[\].,;:!?，。；：！、]/g, '');
+  return rest.length === 0;
+}
 function linkLogicalPath(url: string, index: number): string {
   try {
     const parsed = new URL(url);
@@ -134,8 +139,8 @@ export class ExternalCloudPreserve {
   /** 云端 phase 终局或 claim 非 active → 本地 active 领取失效为 revoked（cloud_claim_ended）。 */
   async #revokeTerminatedClaims(cloudState: CloudWorkState, workId: string): Promise<void> {
     const phaseTerminated = (TERMINAL_CLOUD_WORK_PHASES as readonly string[]).includes(cloudState.phase);
-    const claimEnded = cloudState.claim !== null && cloudState.claim.status !== 'active';
-    if (phaseTerminated || claimEnded) await this.#store.revokeActiveClaimsForCloudEnd(workId, 'cloud_claim_ended');
+    const retain = !phaseTerminated && cloudState.claim?.status === 'active' ? cloudState.claim : undefined;
+    await this.#store.revokeActiveClaimsForCloudEnd(workId, 'cloud_claim_ended', retain);
   }
 
   async #preserveOne(input: CloudPreserveInput, snap: CloudPullSnapshotDelivery, owner: { projectId: string; taskId: string }, repositoryId: string | null, workId: string, report: PreserveReport): Promise<void> {
@@ -176,10 +181,21 @@ export class ExternalCloudPreserve {
       return;
     }
 
-    // 3) 文件清单为空：评论含 URL → link-only（仅登记，绝不下载）；否则 failed(missing_pieces)。
+    // A comment is itself a supported delivery. URLs inside a report are never
+    // fetched and do not turn its readable body into an attachment-only receipt.
     const manifest = snap.files;
     if (manifest.length === 0) {
       const urls = extractLinks(parsed.commentText);
+      const onlyLinks = urls.length > 0 && containsOnlyLinks(parsed.commentText);
+      const hasBody = parsed.commentText.trim().length > 0 || Object.values(facts).some(items => items.some(item => item.trim().length > 0));
+      if (!onlyLinks && hasBody) {
+        await this.#store.recordDelivery({
+          deliveryId, workId, revision: trusted.revision, claimId: trusted.claimId, idempotencyKey: trusted.requestId, manifestHash: trusted.requestHash,
+          preservation: 'preserved', storage: [], facts, assetsUsed: [], late: snap.late, createdAt: snap.acceptedAt, pulledAt: new Date(this.#now()).toISOString(), body, cloud,
+        });
+        report.processed.push({ deliveryId, preservation: 'preserved', files: 0, bytes: 0 });
+        return;
+      }
       if (urls.length === 0) { report.processed.push({ deliveryId, preservation: 'failed', reason: 'missing_pieces', files: 0, bytes: 0 }); return; }
       const links = urls.map((url, index) => ({ logicalPath: linkLogicalPath(url, index), url }));
       await this.#store.recordDelivery({

@@ -5,7 +5,8 @@
  * GITHUB_TOKEN／保护分支」。
  *
  * 安全合同：
- * - updateRef 的 force 恒为 false：传入 true 直接拒绝且零请求；PATCH 404→POST 初始化创建；
+ * - updateRef 的 force 恒为 false：传入 true 直接拒绝且零请求；运行缺 ref 即失败；
+ *   只有显式安装接缝可在 PATCH 404 后初始化，正常入口不会启用；
  *   422/409（非快进/ref 已存在）映射 CloudRefConflictError，由 CAS 核心重读重算，绝不 force。
  * - 每个请求有超时（AbortSignal.timeout）并可叠加外部 AbortSignal；响应读取有字节上限，
  *   超限立即取消并失败关闭；分页有界（readComments 最多 maxCommentPages 页）。
@@ -62,12 +63,16 @@ export type GitHubRestOptions = {
   signal?: AbortSignal;
   /** 安装时登记的受信写者稳定 ID（数值字符串）；缺省经 GET /user 以当前令牌解析并缓存，解析失败 readRun 返回 null。 */
   writerId?: string;
+  /** Explicit installation only; the production receiver never recreates a missing protected ref. */
+  allowInitializeStateRef?: boolean;
 };
 
 export type GitHubReadinessProbeOptions = GitHubRestOptions & {
   workflowPath: string;
   reviewedCodeSha: string;
   stateRef: string;
+  trustedWriterIds?: readonly string[];
+  trustedAppIds?: readonly string[];
 };
 
 type RestResponse = { status: number; payload: any; linkHeader: string | null };
@@ -231,7 +236,7 @@ export function createGitHubRestAdapter(options: GitHubRestOptions): CloudWorkRe
     },
 
     async readTree(treeSha: string): Promise<CloudTreeEntry[]> {
-      const res = await request('git.tree.read', 'GET', `${repo}/git/trees/${encodeSegment(treeSha)}`);
+      const res = await request('git.tree.read', 'GET', `${repo}/git/trees/${encodeSegment(treeSha)}?recursive=1`);
       // 刚读到的提交其 tree 必须存在；404 视为状态损坏，失败关闭而不是当作空树。
       if (res.status !== 200) throw res.status === 404 ? payloadInvalid('git.tree.read') : new GitHubRestError('git.tree.read', res.status);
       const payload = res.payload;
@@ -288,6 +293,7 @@ export function createGitHubRestAdapter(options: GitHubRestOptions): CloudWorkRe
       const short = ref.startsWith('refs/') ? ref.slice('refs/'.length) : ref;
       const res = await request('git.ref.update', 'PATCH', `${repo}/git/refs/${encodeRefPath(short)}`, { sha: commitSha, force: false });
       if (res.status === 404) {
+        if (options.allowInitializeStateRef !== true) throw new GitHubRestError('git.ref.update', 404);
         // 404 → 初始化创建（0-parent 提交由 CAS 核心构造）；创建竞争（422/409）同样是 CAS 冲突。
         const created = await request('git.ref.create', 'POST', `${repo}/git/refs`, { ref, sha: commitSha });
         if (created.status === 422 || created.status === 409) throw new CloudRefConflictError(`ref create rejected (${created.status})`);
@@ -376,6 +382,25 @@ function extractNextPageQuery(linkHeader: string | null): string | null {
   return `?per_page=${COMMENTS_PER_PAGE}&page=${match[1]}`;
 }
 
+/** Real REST fields contain {enabled}; object truthiness is not a protection proof.
+ * Team expansion and App installation→bot identity mapping need separate evidence:
+ * without it, only exact numeric user restrictions can prove this narrow policy. */
+export function githubProtectionEvidence(payload: unknown, trustedWriterIds: readonly string[], trustedAppIds: readonly string[] = []): CloudReceiverProtectionEvidence {
+  if (!isRecord(payload)) return { enforced: false, allowsForcePushes: true, restrictsPushToTrustedWriters: false };
+  const enabled = (value: unknown): boolean | null => typeof value === 'boolean' ? value : isRecord(value) && typeof value.enabled === 'boolean' ? value.enabled : null;
+  const restrictions = isRecord(payload.restrictions) ? payload.restrictions : null;
+  const users = restrictions && Array.isArray(restrictions.users) ? restrictions.users : null;
+  const empty = (value: unknown): boolean => Array.isArray(value) && value.length === 0;
+  const apps = restrictions && Array.isArray(restrictions.apps) ? restrictions.apps : null;
+  const exactUsers = !!users && users.every(user => isRecord(user) && Number.isSafeInteger(user.id) && trustedWriterIds.includes(String(user.id)));
+  const exactApps = !!apps && apps.every(app => isRecord(app) && Number.isSafeInteger(app.id) && trustedAppIds.includes(String(app.id)));
+  return {
+    enforced: enabled(payload.enforce_admins) === true && enabled(payload.allow_deletions) === false,
+    allowsForcePushes: enabled(payload.allow_force_pushes) !== false,
+    restrictsPushToTrustedWriters: exactUsers && exactApps && !!((users?.length ?? 0) + (apps?.length ?? 0)) && empty(restrictions?.teams),
+  };
+}
+
 export function createGitHubReadinessProbe(options: GitHubReadinessProbeOptions): CloudReceiverReadinessProbe {
   if (!options.token || !options.repository) throw new ExternalWorkError('cloud_receiver_rest_config_invalid', 400);
   const { request } = createRestClient(options);
@@ -429,12 +454,7 @@ export function createGitHubReadinessProbe(options: GitHubReadinessProbeOptions)
       if (res.status !== 200) throw new GitHubRestError('branch.protection.read', res.status);
       const payload = res.payload;
       if (!isRecord(payload)) throw payloadInvalid('branch.protection.read');
-      const restrictions = payload.restrictions;
-      return {
-        enforced: true,
-        allowsForcePushes: payload.allow_force_pushes === true,
-        restrictsPushToTrustedWriters: isRecord(restrictions),
-      };
+      return githubProtectionEvidence(payload, options.trustedWriterIds ?? [], options.trustedAppIds ?? []);
     },
 
     async readReceiverRun(): Promise<CloudRunIdentity | null> {

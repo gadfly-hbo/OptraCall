@@ -66,7 +66,7 @@ async function fixture(t: { after(fn: () => Promise<void>): void }) {
 }
 
 /** Seed a cloud-preserved delivery carrying a real body, a text file and a binary file. */
-async function seedDelivery(f: Awaited<ReturnType<typeof fixture>>, opts: { bodyText: string; textFile: { logicalPath: string; content: string }; binaryFile?: { logicalPath: string; bytes: Buffer } } ) {
+async function seedDelivery(f: Awaited<ReturnType<typeof fixture>>, opts: { bodyText: string; textFile: { logicalPath: string; content: string }; binaryFile?: { logicalPath: string; bytes: Buffer }; facts?: ExternalDeliveryRef['facts'] } ) {
   const grant = v2Grant(); const work = v2Work(grant);
   await f.store.createGrantWithWork(grant, work);
   const bodySha = sha256(opts.bodyText);
@@ -81,7 +81,7 @@ async function seedDelivery(f: Awaited<ReturnType<typeof fixture>>, opts: { body
   }
   const { delivery } = await f.store.recordDelivery({
     workId: work.workId, revision: 1, claimId: 'cloud-claim-1', idempotencyKey: `rq-${randomUUID()}`, manifestHash: sha256('manifest'),
-    preservation: 'preserved', storage, facts: { done: ['整理完成'], notDone: [], failed: [], unknown: [] }, assetsUsed: [], late: false,
+    preservation: 'preserved', storage, facts: opts.facts ?? { done: ['整理完成'], notDone: [], failed: [], unknown: [] }, assetsUsed: [], late: false,
     createdAt: iso(T0), body: { commentId: 200, text: opts.bodyText, sha256: bodySha },
     cloud: { stateCommit: 'a'.repeat(40), seq: 3, acceptedAt: iso(T0), commentCreatedAt: iso(T0), inputCommentId: 200 },
   });
@@ -178,4 +178,47 @@ test('E06 §9: another Task original Agent reading the same deliveryId gets exte
   try { await f.foreignPort('delivery-read', { deliveryId: delivery.deliveryId, logicalPath: 'report.md' }, f.context()); }
   catch (error) { caughtFile = error; }
   assert.equal((caughtFile as ExternalWorkError).code, 'external_delivery_not_found');
+});
+
+test('PM AB11/12: changed preserved bytes are refused before any model-visible file content', async t => {
+  const f = await fixture(t);
+  const { delivery } = await seedDelivery(f, { bodyText: 'original report', textFile: { logicalPath: 'report.md', content: 'ORIGINAL' } });
+  const ref = delivery.storage![0]!;
+  f.files.set(ref.relativePath, Buffer.from('DIFFERENT_CONTENT_WITH_OLD_RECEIPT'));
+  await assert.rejects(f.port('delivery-read', { deliveryId: delivery.deliveryId, logicalPath: 'report.md' }, f.context()), error => error instanceof ExternalWorkError && error.code === 'external_delivery_preserved_bytes_mismatch');
+});
+
+test('PM AB12: legal large facts never hide the body, files, or metadata continuation', async t => {
+  const f = await fixture(t);
+  const facts = { done: Array.from({ length: 48 }, (_, index) => `${index}:` + 'a'.repeat(700)), notDone: [], failed: [], unknown: [] };
+  const { delivery } = await seedDelivery(f, { bodyText: 'BODY_ONLY_19C4', textFile: { logicalPath: 'report.md', content: 'FILE_ONLY_8A12' }, facts });
+  const body = f.payload(await f.port('delivery-read', { deliveryId: delivery.deliveryId }, f.context()));
+  assert.equal(body.body?.text, 'BODY_ONLY_19C4');
+  const file = f.payload(await f.port('delivery-read', { deliveryId: delivery.deliveryId, logicalPath: 'report.md' }, f.context()));
+  assert.equal(file.file?.text, 'FILE_ONLY_8A12');
+  let meta = body.metadata?.text ?? '', next = body.metadata?.nextOffset;
+  assert.ok(body.metadata, 'oversized metadata has its own bounded, resumable stream');
+  for (let reads = 0; next !== null && reads < 20; reads++) {
+    assert.ok(Number.isSafeInteger(next));
+    const part = f.payload(await f.port('delivery-read', { deliveryId: delivery.deliveryId, metadataOffset: next }, f.context()));
+    meta += part.metadata.text;
+    next = part.metadata.nextOffset;
+  }
+  assert.equal(next, null);
+  assert.deepEqual(JSON.parse(meta).facts, facts);
+});
+
+test('PM AB12: multibyte file chunks reassemble exactly using the returned byte offsets', async t => {
+  const f = await fixture(t);
+  const text = '甲'.repeat(4000) + '🟣终';
+  const { delivery } = await seedDelivery(f, { bodyText: 'utf8', textFile: { logicalPath: 'utf8.md', content: text } });
+  let offset = 0, result = '';
+  for (let reads = 0; reads < 20; reads++) {
+    const view = f.payload(await f.port('delivery-read', { deliveryId: delivery.deliveryId, logicalPath: 'utf8.md', fileOffset: offset }, f.context()));
+    result += view.file.text;
+    if (view.file.nextFileOffset === null) break;
+    assert.ok(view.file.nextFileOffset > offset);
+    offset = view.file.nextFileOffset;
+  }
+  assert.equal(result, text);
 });

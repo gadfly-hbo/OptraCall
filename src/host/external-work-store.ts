@@ -201,10 +201,16 @@ function parseWork(input: unknown, corrupt = 'external_record_invalid'): Externa
     return work;
   } catch (error) { if (error instanceof ExternalWorkError && error.code !== 'external_record_invalid') throw error; throw new ExternalWorkError(corrupt, corrupt === 'external_store_corrupt' ? 503 : 400); }
 }
+function parsePublicationControl(input: unknown): NonNullable<PublicationAttempt['control']> {
+  if (!externalRecord(input)) throw new ExternalWorkError('external_record_invalid', 400);
+  externalKeys(input, ['kind', 'requestId', 'requestHash']);
+  if (!['review', 'supplement', 'cancel'].includes(String(input.kind))) throw new ExternalWorkError('external_record_invalid', 400);
+  return { kind: input.kind as 'review' | 'supplement' | 'cancel', requestId: externalText(input.requestId, 200), requestHash: externalHash(input.requestHash) };
+}
 function parsePublication(input: unknown, corrupt = 'external_record_invalid'): PublicationAttempt {
   try {
     if (!externalRecord(input)) throw new Error();
-    externalKeys(clean(input), ['operationId', 'workId', 'revision', 'action', 'bodyHash', 'serviceRef', 'repositoryId', 'issueId', 'submissionProcess', 'status', 'createdAt', 'updatedAt']);
+    externalKeys(clean(input), ['operationId', 'workId', 'revision', 'action', 'bodyHash', 'control', 'serviceRef', 'repositoryId', 'issueId', 'submissionProcess', 'status', 'createdAt', 'updatedAt']);
     const attempt: PublicationAttempt = {
       operationId: externalId(input.operationId), workId: externalId(input.workId), revision: externalRevision(input.revision),
       action: input.action as ExternalPublicationAction, bodyHash: externalHash(input.bodyHash),
@@ -212,6 +218,10 @@ function parsePublication(input: unknown, corrupt = 'external_record_invalid'): 
       createdAt: externalDate(input.createdAt), updatedAt: externalDate(input.updatedAt),
     };
     if (!PUBLICATION_ACTIONS.includes(attempt.action) || !PUBLICATION_STATUSES.includes(attempt.status)) throw new Error();
+    if (input.control !== undefined) {
+      if (attempt.action !== 'issue-comment') throw new Error();
+      attempt.control = parsePublicationControl(input.control);
+    }
     if (input.serviceRef !== undefined) attempt.serviceRef = externalText(input.serviceRef, 300);
     if (input.repositoryId !== undefined) attempt.repositoryId = externalText(input.repositoryId, 300);
     if (input.issueId !== undefined) attempt.issueId = externalText(input.issueId, 200);
@@ -280,6 +290,10 @@ function parseDeliveryCloud(value: unknown): ExternalDeliveryRef['cloud'] {
   if (!Number.isSafeInteger(value.inputCommentId) || Number(value.inputCommentId) < 1) throw new Error();
   return { stateCommit: stateCommit.toLowerCase(), seq: Number(value.seq), acceptedAt: externalDate(value.acceptedAt), commentCreatedAt: externalDate(value.commentCreatedAt), inputCommentId: Number(value.inputCommentId) };
 }
+function hasPreservedCommentBody(body: ExternalDeliveryRef['body']): boolean {
+  return Boolean(body && body.text.trim().length > 0 && createHash('sha256').update(body.text, 'utf8').digest('hex') === body.sha256);
+}
+
 function parseDelivery(input: unknown, corrupt = 'external_record_invalid'): ExternalDeliveryRef {
   try {
     if (!externalRecord(input)) throw new Error();
@@ -301,8 +315,10 @@ function parseDelivery(input: unknown, corrupt = 'external_record_invalid'): Ext
     if (input.pulledAt !== undefined) delivery.pulledAt = externalDate(input.pulledAt);
     if (input.body !== undefined) delivery.body = parseDeliveryBody(input.body);
     if (input.cloud !== undefined) delivery.cloud = parseDeliveryCloud(input.cloud);
-    // preserved 意味着本机已验字节；没有 storage 条目的 preserved 记录视为损坏。
-    if (delivery.preservation === 'preserved' && !(delivery.storage?.length)) throw new Error();
+    // Cloud comments are exact preserved UTF-8 bytes in the durable ledger too.
+    // Legacy uploads keep their file requirement; empty metadata never counts.
+    if (delivery.preservation === 'preserved' && !delivery.storage?.length
+      && !(delivery.cloud && hasPreservedCommentBody(delivery.body))) throw new Error();
     return delivery;
   } catch (error) { if (error instanceof ExternalWorkError && error.code !== 'external_record_invalid') throw error; throw new ExternalWorkError(corrupt, corrupt === 'external_store_corrupt' ? 503 : 400); }
 }
@@ -458,7 +474,7 @@ function parseCloudPullAttempt(input: unknown, corrupt = 'external_record_invali
 function parseCloudPullSnapshot(input: unknown, corrupt = 'external_record_invalid'): CloudPullSnapshot {
   try {
     if (!externalRecord(input)) throw new Error();
-    externalKeys(clean(input), ['workId', 'roundId', 'startedAt', 'finishedAt', 'pulledAt', 'cloudStateCommit', 'cloudSeq', 'cloudAcceptedAt', 'phase', 'revision', 'claim', 'proofStatus', 'proofReason', 'deliveries', 'counts']);
+    externalKeys(clean(input), ['workId', 'roundId', 'startedAt', 'finishedAt', 'pulledAt', 'cloudStateCommit', 'cloudSeq', 'cloudAcceptedAt', 'phase', 'revision', 'claim', 'proofStatus', 'proofReason', 'deliveries', 'controlReceipts', 'counts']);
     const snapshot: CloudPullSnapshot = {
       workId: externalId(input.workId), roundId: externalId(input.roundId),
       startedAt: externalDate(input.startedAt), finishedAt: externalDate(input.finishedAt), pulledAt: externalDate(input.pulledAt),
@@ -472,6 +488,15 @@ function parseCloudPullSnapshot(input: unknown, corrupt = 'external_record_inval
       counts: parseCloudPullCounts(input.counts),
     };
     if (!CLOUD_PULL_PROOF_STATUSES.includes(snapshot.proofStatus)) throw new Error();
+    if (input.controlReceipts !== undefined) {
+      if (!Array.isArray(input.controlReceipts) || input.controlReceipts.length > 5000) throw new Error();
+      snapshot.controlReceipts = input.controlReceipts.map(item => {
+        if (!externalRecord(item)) throw new Error();
+        externalKeys(clean(item), ['requestId', 'requestHash', 'principal', 'outcome', 'revision', 'reason']);
+        if (!['accepted', 'rejected', 'late'].includes(String(item.outcome))) throw new Error();
+        return { requestId: externalText(item.requestId, 200), requestHash: externalHash(item.requestHash), principal: externalText(item.principal, 300), outcome: item.outcome as 'accepted' | 'rejected' | 'late', ...(item.revision === undefined ? {} : { revision: externalRevision(item.revision) }), ...(item.reason === undefined ? {} : { reason: externalText(item.reason, 200) }) };
+      });
+    }
     if (input.proofReason !== undefined) snapshot.proofReason = externalText(input.proofReason, 200);
     return snapshot;
   } catch (error) { if (error instanceof ExternalWorkError && error.code !== 'external_record_invalid') throw error; throw new ExternalWorkError(corrupt, corrupt === 'external_store_corrupt' ? 503 : 400); }
@@ -886,15 +911,16 @@ export class ExternalWorkStore {
     });
   }
   /** Reserve the unique per-(work, revision, action) publication identity. Same body returns the original attempt. */
-  async recordPublication(input: { workId: string; revision: number; action: ExternalPublicationAction; bodyHash: string }): Promise<PublicationAttempt> {
-    const request = { workId: externalId(input.workId), revision: externalRevision(input.revision), action: input.action as ExternalPublicationAction, bodyHash: externalHash(input.bodyHash) };
+  async recordPublication(input: { workId: string; revision: number; action: ExternalPublicationAction; bodyHash: string; control?: PublicationAttempt['control'] }): Promise<PublicationAttempt> {
+    const request = { workId: externalId(input.workId), revision: externalRevision(input.revision), action: input.action as ExternalPublicationAction, bodyHash: externalHash(input.bodyHash), ...(input.control === undefined ? {} : { control: parsePublicationControl(input.control) }) };
+    if (request.control && request.action !== 'issue-comment') throw new ExternalWorkError('external_publication_invalid', 400);
     if (!PUBLICATION_ACTIONS.includes(request.action)) throw new ExternalWorkError('external_publication_invalid', 400);
     return this.#change(state => {
       const work = state.works.find(item => item.workId === request.workId);
       if (!work) throw new ExternalWorkError('external_work_not_found', 404);
       if (work.status === 'cancelled') throw new ExternalWorkError('external_work_cancelled', 409);
       if (request.revision > work.revision) throw new ExternalWorkError('external_publication_invalid', 400);
-      const existing = state.publications.find(item => item.workId === request.workId && item.revision === request.revision && item.action === request.action);
+      const existing = state.publications.find(item => item.workId === request.workId && item.revision === request.revision && item.action === request.action && item.control?.requestId === request.control?.requestId);
       if (existing) {
         if (existing.bodyHash !== request.bodyHash) throw new ExternalWorkError('external_publication_conflict', 409);
         return structuredClone(existing);
@@ -902,7 +928,7 @@ export class ExternalWorkStore {
       // 返工 S06：新的发布预留是外部写入的前置账，须在当前有效授权窗口内（终态收据回看不受影响）。
       const grant = state.grants.find(item => item.grantId === work.grantId && item.grantVersion === work.grantVersion);
       const now = this.#now();
-      if (!grant || !(Date.parse(grant.validFrom) <= now && now < Date.parse(grant.validUntil))) throw new ExternalWorkError('external_grant_not_valid', 409);
+      if (!grant || (!request.control || request.control.kind === 'supplement') && !(Date.parse(grant.validFrom) <= now && now < Date.parse(grant.validUntil))) throw new ExternalWorkError('external_grant_not_valid', 409);
       this.#capacity(state);
       const attempt: PublicationAttempt = { operationId: randomUUID(), ...request, status: 'prepared', createdAt: this.#stamp(), updatedAt: this.#stamp() };
       state.publications.push(attempt);
@@ -924,7 +950,7 @@ export class ExternalWorkStore {
         const work = state.works.find(item => item.workId === attempt.workId);
         const grant = work ? state.grants.find(item => item.grantId === work.grantId && item.grantVersion === work.grantVersion) : undefined;
         const moment = this.#now();
-        if (!work || !grant || !(Date.parse(grant.validFrom) <= moment && moment < Date.parse(grant.validUntil))) throw new ExternalWorkError('external_grant_not_valid', 409);
+        if (!work || !grant || (!attempt.control || attempt.control.kind === 'supplement') && !(Date.parse(grant.validFrom) <= moment && moment < Date.parse(grant.validUntil))) throw new ExternalWorkError('external_grant_not_valid', 409);
         attempt.submissionProcess = this.#instance;
       }
       if (status === 'succeeded') {
@@ -1026,13 +1052,15 @@ export class ExternalWorkStore {
    * （reason cloud_claim_ended）。只把 active→revoked，保留原 epoch/lease/主体事实，绝不删除历史领取，
    * 也绝不触碰内部 Task 自身的本地资产权限（那只与外派 claim 独立）。返回被失效的领取数。
    */
-  async revokeActiveClaimsForCloudEnd(workId: string, reason: string): Promise<number> {
+  async revokeActiveClaimsForCloudEnd(workId: string, reason: string, retain?: Pick<Claim, 'claimId' | 'revision' | 'epoch' | 'principal'>): Promise<number> {
     const target = externalId(workId);
     const why = externalText(reason, 500);
     return this.#change(state => {
       let revoked = 0;
       for (const claim of state.claims) {
-        if (claim.workId === target && claim.status === 'active') { claim.status = 'revoked'; claim.reason = why; claim.updatedAt = this.#stamp(); revoked += 1; }
+        const sameCloudClaim = retain && claim.claimId === retain.claimId && claim.revision === retain.revision
+          && claim.epoch === retain.epoch && claim.principal === retain.principal;
+        if (claim.workId === target && claim.status === 'active' && !sameCloudClaim) { claim.status = 'revoked'; claim.reason = why; claim.updatedAt = this.#stamp(); revoked += 1; }
       }
       return revoked;
     });
@@ -1100,7 +1128,7 @@ export class ExternalWorkStore {
     const late = input.late === true;
     const body = input.body === undefined ? undefined : parseDeliveryBody(input.body);
     const cloud = parseDeliveryCloud(input.cloud);
-    if (preservation === 'preserved' && !storage?.length) throw new ExternalWorkError('external_delivery_invalid', 400);
+    if (preservation === 'preserved' && !storage?.length && !hasPreservedCommentBody(body)) throw new ExternalWorkError('external_delivery_invalid', 400);
     const createdAt = input.createdAt === undefined ? this.#stamp() : externalDate(input.createdAt);
     const pulledAt = input.pulledAt === undefined ? this.#stamp() : externalDate(input.pulledAt);
     const factsKey = JSON.stringify(facts);
@@ -1142,6 +1170,8 @@ export class ExternalWorkStore {
       const delivery = state.deliveries.find(item => item.deliveryId === request.deliveryId);
       if (!delivery || delivery.workId !== request.workId) throw new ExternalWorkError('external_delivery_not_found', 404);
       if (delivery.manifestHash !== request.deliveryHash) throw new ExternalWorkError('external_review_hash_conflict', 409);
+      const existing = state.reviews.find(item => item.workId === request.workId && item.deliveryId === request.deliveryId && item.deliveryHash === request.deliveryHash && item.decision === request.decision && item.reason === request.reason);
+      if (existing) return structuredClone(existing);
       this.#capacity(state);
       const review: ReviewDecision = { reviewId: randomUUID(), ...request, createdAt: this.#stamp() };
       state.reviews.push(review);
@@ -1188,7 +1218,25 @@ export class ExternalWorkStore {
     // 成功必须携带该轮成功投影；带 snapshot 的 attempt 只能是 succeeded，反之 succeeded 必须有 snapshot。
     if ((attempt.status === 'succeeded') !== (snapshot !== undefined)) throw new ExternalWorkError('external_record_invalid', 400);
     return this.#change(state => {
-      if (!state.works.some(item => item.workId === workId)) throw new ExternalWorkError('external_work_not_found', 404);
+      const work = state.works.find(item => item.workId === workId);
+      if (!work) throw new ExternalWorkError('external_work_not_found', 404);
+      if (snapshot?.proofStatus === 'verified') {
+        const grant = state.grants.find(item => item.grantId === work.grantId && item.grantVersion === work.grantVersion);
+        for (const publication of state.publications.filter(item => item.workId === workId && item.control)) {
+          const control = publication.control!;
+          const receipt = snapshot.controlReceipts?.find(item => item.requestId === control.requestId && item.requestHash === control.requestHash && item.principal === grant?.connection?.accountId);
+          if (receipt?.outcome !== 'accepted') continue;
+          if (control.kind === 'supplement' && receipt.revision === publication.revision + 1 && snapshot.revision >= receipt.revision && work.revision === publication.revision) {
+            work.revision = receipt.revision; work.updatedAt = this.#stamp();
+            for (const claim of state.claims) if (claim.workId === workId && claim.revision < work.revision && claim.status === 'active') { claim.status = 'revoked'; claim.reason = 'cloud_supplement_confirmed'; claim.updatedAt = this.#stamp(); }
+          }
+          if (control.kind === 'cancel') {
+            work.status = 'cancelled'; work.updatedAt = this.#stamp();
+            for (const claim of state.claims) if (claim.workId === workId && claim.status === 'active') { claim.status = 'revoked'; claim.reason = 'cloud_cancel_confirmed'; claim.updatedAt = this.#stamp(); }
+            for (const stop of state.stopRequests) if (stop.workId === workId) { stop.status = 'confirmed'; stop.updatedAt = this.#stamp(); }
+          }
+        }
+      }
       let record = state.cloudPulls.find(item => item.workId === workId);
       if (!record) {
         this.#capacity(state);

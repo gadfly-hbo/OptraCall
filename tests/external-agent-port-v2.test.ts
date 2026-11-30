@@ -22,6 +22,7 @@ import type { ExternalAgentToolContext, ExternalAgentToolResult } from '../src/h
 import { ExternalWorkError } from '../src/host/external-work-types.ts';
 import type { ExternalWork, WorkGrant } from '../src/host/external-work-types.ts';
 import { renderExternalWorkIssue } from '../src/host/external-work-issue.ts';
+import { parseOptraCallWorkV2Comment } from '../src/host/external-work-v2.ts';
 
 const sha256 = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
 const T0 = Date.parse('2026-12-01T08:00:00.000Z');
@@ -99,6 +100,51 @@ async function fixture(t: { after(fn: () => Promise<void>): void }) {
   return { store, dispatch, port, context, payload, calls, state };
 }
 
+async function publishedDelivery(t: { after(fn: () => Promise<void>): void }) {
+  const f = await fixture(t);
+  const grant = v2Grant({ disclosures: [] }), work = v2Work(grant);
+  await f.store.createGrantWithWork(grant, work);
+  await f.port('publish', { workId: work.workId, revision: 1, action: 'issue-create', body: renderExternalWorkIssue(grant, work, 1, 'issue-create') }, f.context());
+  const { claim } = await f.store.recordClaim({ workId: work.workId, revision: 1, principal: '90210', leaseDeadline: iso(clock + HOUR) });
+  const manifestHash = sha256('report-bytes');
+  const { delivery } = await f.store.recordPreservedDelivery({ workId: work.workId, revision: 1, claimId: claim.claimId, epoch: claim.epoch, idempotencyKey: randomUUID(), manifestHash, preservation: 'preserved', storage: [{ logicalPath: 'r.md', relativePath: 'd/r.md', sha256: sha256('x'), bytes: 1 }], facts: { done: ['完成'], notDone: [], failed: [], unknown: [] } });
+  return { ...f, grant, work, delivery };
+}
+
+for (const decision of ['accepted', 'rejected'] as const) test(`PM: ${decision} sends a real publisher control, not merely a local review`, async t => {
+  const f = await publishedDelivery(t);
+  await f.port('review', { workId: f.work.workId, deliveryId: f.delivery.deliveryId, decision, reason: '仅在本地保留的业务理由', deliveryHash: f.delivery.manifestHash }, f.context());
+  assert.equal(f.calls.length, 2);
+  const control = parseOptraCallWorkV2Comment({ envelope: 'created', authorId: '90210', body: f.calls[1]!.body });
+  assert.equal(control.action, 'review');
+  assert.equal(control.decision, decision);
+  assert.equal(control.deliveryId, f.delivery.deliveryId);
+  assert.ok(!f.calls[1]!.body.includes('仅在本地保留的业务理由'));
+});
+
+test('PM: supplement cannot export undisclosed original material or advance revision before cloud confirmation', async t => {
+  const f = await publishedDelivery(t);
+  const secret = '未获准披露的企业原始资料 PRIVATE-SOURCE-717';
+  await f.port('review', { workId: f.work.workId, deliveryId: f.delivery.deliveryId, decision: 'needs-supplement', reason: secret, deliveryHash: f.delivery.manifestHash }, f.context());
+  assert.equal(f.calls.length, 2);
+  assert.ok(!f.calls[1]!.body.includes(secret));
+  const control = parseOptraCallWorkV2Comment({ envelope: 'created', authorId: '90210', body: f.calls[1]!.body });
+  assert.equal(control.action, 'supplement');
+  assert.equal(control.revision, 1);
+  assert.equal((await f.store.getWork(f.work.workId))!.revision, 1);
+  assert.equal((await f.store.listReviews(f.work.workId))[0]!.reason, secret);
+});
+
+test('PM: cancel publishes a v2 control and remains pullable pending cloud confirmation', async t => {
+  const f = await publishedDelivery(t);
+  const result = await f.dispatch.cancelWork(f.work.workId, '本地取消原因，不可自动披露', { projectId: 'project-1', taskId: 'task-1' });
+  assert.equal(f.calls.length, 2);
+  assert.equal(parseOptraCallWorkV2Comment({ envelope: 'created', authorId: '90210', body: f.calls[1]!.body }).action, 'cancel');
+  assert.equal(result.work.status, 'authorized');
+  assert.equal(result.stopRequest.status, 'requested');
+  assert.ok(!f.calls[1]!.body.includes('本地取消原因'));
+});
+
 test('E04: work-read exposes the frozen publicationTemplate for v2 works and nothing for legacy works', async t => {
   const { store, port, context, payload } = await fixture(t);
   const grant = v2Grant(), work = v2Work(grant);
@@ -169,7 +215,7 @@ test('E04: port publish only accepts the byte-identical template; smuggled bodie
   assert.equal(calls[0]!.body, template);
 });
 
-test('E04: a v2 needs-supplement review appends the rendered revision template along the same Issue', async t => {
+test('E04: a v2 needs-supplement review appends a consumable control to the same Issue and waits for cloud confirmation', async t => {
   const { store, port, context, payload, calls, state } = await fixture(t);
   const grant = v2Grant(), work = v2Work(grant);
   await store.createGrantWithWork(grant, work);
@@ -180,12 +226,16 @@ test('E04: a v2 needs-supplement review appends the rendered revision template a
   const manifestHash = sha256('report-bytes');
   const { delivery } = await store.recordPreservedDelivery({ workId: work.workId, revision: 1, claimId: claim.claimId, epoch: claim.epoch, idempotencyKey: `k-${randomUUID()}`, manifestHash, preservation: 'preserved', storage: [{ logicalPath: 'r.md', relativePath: 'd/r.md', sha256: sha256('x'), bytes: 1 }], facts: { done: ['整理完成'], notDone: [], failed: [], unknown: ['华南未核'] } });
   const review = payload(await port('review', { workId: work.workId, deliveryId: delivery.deliveryId, decision: 'needs-supplement', reason: '华南区口径未核，需要补充。', deliveryHash: manifestHash }, context()));
-  assert.equal(review.promotion.promoted, true);
-  assert.equal(review.promotion.revision, 2);
+  assert.equal(review.promotion.promoted, false);
+  assert.equal(review.promotion.revision, 1);
   assert.equal(review.promotion.append, 'published:succeeded');
   const work2 = (await store.getWork(work.workId))!;
-  const expected = renderExternalWorkIssue(grant, work2, 2, 'issue-comment', { fromRevision: 1, deliveryId: delivery.deliveryId, deliveryHash: manifestHash, reason: '华南区口径未核，需要补充。' });
-  assert.deepEqual(state.issues.get(issueNumber)!.comments, [expected], 'the revision comment is exactly the frozen template');
+  assert.equal(work2.revision, 1);
+  const comment = state.issues.get(issueNumber)!.comments[0]!;
+  const control = parseOptraCallWorkV2Comment({ envelope: 'created', authorId: '90210', body: comment });
+  assert.equal(control.action, 'supplement');
+  assert.equal(control.deliveryId, delivery.deliveryId);
+  assert.equal(control.revision, 1);
   assert.equal(calls.length, 2);
   assert.equal(calls[1]!.action, 'issue-comment');
   assert.equal(calls[1]!.issueNumber, issueNumber, 'the revision follows the same Issue');
@@ -193,6 +243,27 @@ test('E04: a v2 needs-supplement review appends the rendered revision template a
   const after = payload(await port('work-read', {}, context()));
   const entry = after.works.find((item: { workId: string }) => item.workId === work.workId);
   assert.equal(entry.publicationTemplate ?? null, null);
+});
+
+test('PM: only an exact verified cloud receipt advances a supplement, retaining the original Issue and delivery', async t => {
+  const f = await publishedDelivery(t);
+  await f.port('review', { workId: f.work.workId, deliveryId: f.delivery.deliveryId, decision: 'needs-supplement', reason: '请补齐已授权标准', deliveryHash: f.delivery.manifestHash }, f.context());
+  const publication = (await f.store.listPublications(f.work.workId)).find(item => item.control)!;
+  const receipt = { requestId: publication.control!.requestId, requestHash: publication.control!.requestHash, principal: '90210', outcome: 'accepted' as const, revision: 2 };
+  const snapshot = { workId: f.work.workId, roundId: 'pull-1', startedAt: iso(T0), finishedAt: iso(T0), pulledAt: iso(T0), cloudStateCommit: 'a'.repeat(40), cloudSeq: 5, cloudAcceptedAt: iso(T0), phase: 'awaiting-claim', revision: 2, claim: null, proofStatus: 'verified' as const, deliveries: [], controlReceipts: [receipt], counts: { requests: 1, comments: 1, events: 1, saved: 1, duplicates: 0 } };
+  const record = (value: typeof snapshot | (Omit<typeof snapshot, 'proofStatus'> & { proofStatus: 'unproven' })) => f.store.recordCloudPull({ workId: f.work.workId, attempt: { roundId: 'pull-1', status: 'succeeded', startedAt: iso(T0), finishedAt: iso(T0), requests: 1 }, snapshot: value });
+  await record({ ...snapshot, proofStatus: 'unproven' });
+  assert.equal((await f.store.getWork(f.work.workId))!.revision, 1);
+  await record({ ...snapshot, controlReceipts: [{ ...receipt, requestHash: sha256('forged') }] });
+  assert.equal((await f.store.getWork(f.work.workId))!.revision, 1);
+  await record({ ...snapshot, controlReceipts: [{ ...receipt, principal: 'another-account' }] });
+  assert.equal((await f.store.getWork(f.work.workId))!.revision, 1);
+  await record(snapshot);
+  assert.equal((await f.store.getWork(f.work.workId))!.revision, 2);
+  await record(snapshot);
+  assert.equal((await f.store.getWork(f.work.workId))!.revision, 2, 're-reading the same receipt cannot advance twice');
+  assert.equal((await f.store.listDeliveries(f.work.workId)).length, 1);
+  assert.equal(f.state.issues.size, 1);
 });
 
 test('E04: legacy needs-supplement keeps the original append text and legacy publish stays free-form', async t => {

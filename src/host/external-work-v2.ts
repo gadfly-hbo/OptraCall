@@ -109,7 +109,7 @@ export function parseOptraCallWorkV2Comment(input: { envelope: 'created' | 'edit
   if (action === 'claim' && (raw.claimId !== undefined || raw.epoch !== undefined || raw.deliveryId !== undefined || raw.decision !== undefined || raw.facts !== undefined || raw.files !== undefined)) throw invalid();
   if (action === 'deliver' || action === 'review') {
     if (!request.deliveryId) throw invalid();
-  } else if (raw.deliveryId !== undefined) throw invalid();
+  } else if (action !== 'supplement' && raw.deliveryId !== undefined) throw invalid();
   if (action === 'review' && !request.decision) throw invalid();
   if (action === 'deliver') {
     if (raw.facts !== undefined) request.facts = facts(raw.facts);

@@ -218,10 +218,7 @@ export async function externalWorkPublicationTemplate(store: TemplateStore, gran
     const body = renderExternalWorkIssue(grant, work, work.revision, 'issue-create');
     return { action: 'issue-create', revision: work.revision, body, bodySha256: sha256(body) };
   }
-  const publishedRevision = publications.some(item => item.action === 'issue-comment' && item.revision === work.revision && item.status === 'succeeded');
-  if (publishedRevision || work.revision <= 1) return null;
-  const supplement = await deriveExternalWorkSupplement(store, work.workId, work.revision);
-  if (!supplement) return null;
-  const body = renderExternalWorkIssue(grant, work, work.revision, 'issue-comment', supplement);
-  return { action: 'issue-comment', revision: work.revision, body, bodySha256: sha256(body) };
+  // Subsequent revisions are cloud-confirmed controls on this same Issue;
+  // there is no second register and no freely rendered review-reason append.
+  return null;
 }

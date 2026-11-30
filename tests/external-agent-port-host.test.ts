@@ -17,6 +17,7 @@ import { ServiceConnectionManager } from '../src/host/service-connection-manager
 import type { ServiceTool, ServiceConnection } from '../src/host/service-connection-types.ts';
 import type { RemoteServiceInvoke } from '../src/host/service-connection-mcp.ts';
 import { renderExternalWorkIssue } from '../src/host/external-work-issue.ts';
+import { parseOptraCallWorkV2Comment } from '../src/host/external-work-v2.ts';
 import type { ExternalWork, WorkGrant } from '../src/host/external-work-types.ts';
 
 const sha = (value: string) => createHash('sha256').update(value).digest('hex');
@@ -128,11 +129,20 @@ test('R-W1: restricted profiles never receive the external tools while an ordina
   await mkdir(memberRoot, { recursive: true });
   const memberPack = f.create({ externalWork: f.port, memberPackWorkspaceRoot: memberRoot, memberPackExecutionScope: { id: 'mp-1', cwd: memberRoot, writableRoot: memberRoot, readRoots: [], profile: 'ordinary' } });
   const memberSnapshot = await memberPack.open();
-  for (const name of EXTERNAL_TOOLS) assert.ok(!memberSnapshot.tools.includes(name), `member-pack scope must not expose ${name}`);
+  for (const name of EXTERNAL_TOOLS) assert.ok(!memberSnapshot.tools.includes(name), `member-pack ordinary scope must not expose ${name}`);
   const protectedScope = { id: 'pe-1', profile: 'protected' as const, cwd: f.projectDirectory, writableRoot: f.projectDirectory, readRoots: [] };
   const protectedAgent = f.create({ externalWork: f.port, protectedExecution: protectedScope });
-  const protectedSnapshot = await protectedAgent.open();
-  for (const name of EXTERNAL_TOOLS) assert.ok(!protectedSnapshot.tools.includes(name), `protected execution must not expose ${name}`);
+  for (const [label, restricted] of [['protected execution', protectedAgent]] as const) {
+    if (process.platform === 'darwin') {
+      const snapshot = await restricted.open();
+      for (const name of EXTERNAL_TOOLS) assert.ok(!snapshot.tools.includes(name), `${label} must not expose ${name}`);
+    } else {
+      // Linux has no approved sandbox-exec implementation. Exercise its actual
+      // fail-closed path instead of bypassing protection or skipping the guard.
+      await assert.rejects(restricted.open(), (error: unknown) => error instanceof Error && error.message === 'sdk_operation_failed' && (error.cause as { message?: string } | undefined)?.message === 'unsupported_protection');
+      assert.equal((await f.store.listWorks(f.owner)).length, 0);
+    }
+  }
 });
 
 test('R-W1/AB03+AB12: the real Host task agent reads the ledger and records a supplement review that promotes the revision', { timeout: 90_000 }, async t => {
@@ -353,7 +363,7 @@ test('E04 e2e: the real Pi original Agent reads the frozen template and publishe
   assert.equal(publications[0]!.action, 'issue-create');
 });
 
-test('E04 e2e: a needs-supplement review appends the revision template along the same Issue through the connector', { timeout: 90_000 }, async t => {
+test('E04 e2e: a needs-supplement review sends a safe consumable control through the same Issue connector and waits for cloud confirmation', { timeout: 90_000 }, async t => {
   const projectId = `e2e-project-${randomUUID()}`, taskId = 'e2e-task';
   const grant = e2eV2Grant(projectId, taskId);
   const work: ExternalWork = { workId: randomUUID(), projectId, taskId, revision: 1, summary: '合成外派工单标题', deliveryCriteria: '按验收条件核对并列出未核', inputs: [], grantId: grant.grantId, grantVersion: 1, status: 'authorized', createdAt: E2E_VALID_FROM, updatedAt: E2E_VALID_FROM };
@@ -385,12 +395,17 @@ test('E04 e2e: a needs-supplement review appends the revision template along the
   assert.equal(comments.length, 1, 'the revision is one comment, not a second Issue');
   assert.equal(f.issues.size, 1, 'still exactly one Issue for the work');
   const work2 = (await f.store.getWork(work.workId))!;
-  assert.equal(work2.revision, 2, 'the supplement promoted the revision');
-  const expectedComment = renderExternalWorkIssue(grant, work2, 2, 'issue-comment', { fromRevision: 1, deliveryId, deliveryHash: manifestHash, reason: '华南区口径未核，需要补充。' });
-  assert.equal((comments[0]!.arguments as { body: string }).body, expectedComment, 'the connector receives the byte-exact revision template');
+  assert.equal(work2.revision, 1, 'posting intent cannot advance the revision before the cloud accepts it');
+  const actualBody = (comments[0]!.arguments as { body: string }).body;
+  const control = parseOptraCallWorkV2Comment({ envelope: 'created', authorId: '90210', body: actualBody });
+  assert.equal(control.action, 'supplement');
+  assert.equal(control.revision, 1);
+  assert.equal(control.deliveryId, deliveryId);
+  assert.ok(!actualBody.includes('华南区口径未核，需要补充。'), 'a local reason is not disclosure consent');
+  assert.ok(actualBody.includes(work.deliveryCriteria));
   assert.equal((comments[0]!.arguments as { issueNumber: number }).issueNumber, 101, 'the revision follows the same Issue');
   assert.equal(f.issues.get(101)!.body, template, 'the original Issue body is untouched');
-  assert.deepEqual(f.issues.get(101)!.comments, [expectedComment]);
+  assert.deepEqual(f.issues.get(101)!.comments, [actualBody]);
   // old facts stay readable
   assert.equal((await f.store.listDeliveries(work.workId)).length, 1);
   assert.equal((await f.store.listReviews(work.workId)).length, 1);

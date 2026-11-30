@@ -11,7 +11,8 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdtemp, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { ExternalCloudPull } from '../src/host/external-cloud-pull.ts';
+import { ExternalCloudPull, unwrapToolResult } from '../src/host/external-cloud-pull.ts';
+import { ExternalPublisher } from '../src/host/external-publish.ts';
 import type { CloudPullBinding } from '../src/host/external-cloud-pull.ts';
 import { ExternalWorkStore } from '../src/host/external-work-store.ts';
 import { ExternalWorkError } from '../src/host/external-work-types.ts';
@@ -149,6 +150,33 @@ async function seed(store: ExternalWorkStore, workId: string, body: string, opti
 const defaultBinding: CloudPullBinding = { connectionId: 'connection-1', accountId: PUBLISHER_ID, repositories: [REPO] };
 const nullConfig = async (): Promise<CloudWorkReceiverConfig | null> => null;
 
+test('PM: standard embedded-resource MCP content is decoded; an isError result never becomes evidence', () => {
+  const value = { sha: 'a'.repeat(40), content: 'exact bytes' };
+  assert.deepEqual(unwrapToolResult({ content: [{ type: 'resource', resource: { uri: 'github://pinned', mimeType: 'application/json', text: JSON.stringify(value) } }] }), value);
+  assert.throws(() => unwrapToolResult({ isError: true, structuredContent: value }));
+});
+
+for (const matches of [0, 1, 2]) test(`PM: UNKNOWN initial create resolves only one exact bounded read match (${matches} matches), with zero resend`, async t => {
+  const { store } = await fixture(t);
+  const workId = `lost-create-${matches}`, s = stateFor(makeRegister(workId));
+  await store.createGrantWithWork(makeGrant(workId), makeWork(workId));
+  const attempt = await store.recordPublication({ workId, revision: 1, action: 'issue-create', bodyHash: sha256(s.body) });
+  await store.transitionPublication(attempt.operationId, 'submitted');
+  await store.transitionPublication(attempt.operationId, 'unknown');
+  const requests: HostReadRequest[] = [];
+  const read = fakeRead({ body: s.body, stateJson: s.stateJson });
+  const pull = makePull(store, async (owner, request) => {
+    requests.push(request);
+    if (request.tool === 'search_issues') return { outcome: 'succeeded', repositoryId: REPO, value: { structuredContent: { items: Array.from({ length: matches }, (_, index) => ({ number: ISSUE_NUMBER + index })) } } };
+    return read(owner, request);
+  }, { reconcilePublication: async input => new ExternalPublisher({ store, transport: { dispatch: async () => { assert.fail('read reconciliation must not dispatch'); } }, probe: input.probe }).reconcile(input) });
+  const result = await pull.pull('project-1', 'task-1', workId);
+  assert.equal((await store.getPublication(attempt.operationId))!.status, matches === 1 ? 'succeeded' : 'unknown');
+  assert.equal(result.status, matches === 1 ? 'succeeded' : 'failed');
+  assert.ok(requests.some(request => request.tool === 'search_issues' && request.repositoryId === REPO && request.searchText === workId));
+  assert.ok(requests.length < 12);
+});
+
 function makePull(store: ExternalWorkStore, read: (owner: Owner, r: HostReadRequest) => Promise<HostReadResult>, options: {
   binding?: CloudPullBinding | ((call: number) => CloudPullBinding | undefined);
   receiverConfig?: () => Promise<CloudWorkReceiverConfig | null>;
@@ -275,32 +303,18 @@ test('E05 item5: preflight refusals reject with zero connector reads', async t =
   void body;
 });
 
-test('E05 item5: cancelled work and expired grant refuse with zero reads', async t => {
+test('PM: cancel intent and expired external grant do not revoke historical Task read permission', async t => {
   const { store } = await fixture(t);
-  const reg = makeRegister('w-cancel');
-  const s = stateFor(reg);
-  await seed(store, 'w-cancel', s.body);
-  await store.cancelWork('w-cancel', 'owner cancelled');
-  {
+  for (const workId of ['w-cancel', 'w-expired']) {
+    const reg = makeRegister(workId), s = stateFor(reg);
+    await seed(store, workId, s.body);
+    if (workId === 'w-cancel') await store.cancelWork(workId, 'owner cancelled');
     const log: ReadLog[] = [];
-    const pull = makePull(store, fakeRead({ body: s.body, stateJson: s.stateJson, log }));
-    const out = await pull.pull('project-1', 'task-1', 'w-cancel');
-    assert.equal((out as { reason?: string }).reason, 'work_cancelled');
-    assert.equal(log.length, 0);
-  }
-  // expired grant
-  const expId = 'w-expired';
-  const expGrant = makeGrant(expId, { validUntil: iso(T0 - HOUR) });
-  await store.createGrantWithWork(expGrant, makeWork(expId));
-  const expAnchor = await store.recordPublication({ workId: expId, revision: 1, action: 'issue-create', bodyHash: sha256(s.body) }).catch(() => null);
-  void expAnchor; // recordPublication refuses outside the window; seed the anchor via a valid-window grant instead
-  {
-    const log: ReadLog[] = [];
-    const pull = makePull(store, fakeRead({ body: s.body, stateJson: s.stateJson, log }));
-    // no anchor + expired grant: grant expiry is checked before publication, so grant_expired wins
-    const out = await pull.pull('project-1', 'task-1', expId);
-    assert.equal((out as { reason?: string }).reason, 'grant_expired');
-    assert.equal(log.length, 0);
+    const pull = makePull(store, fakeRead({ body: s.body, stateJson: s.stateJson, log }), { now: () => T0 + 101 * HOUR });
+    const out = await pull.pull('project-1', 'task-1', workId);
+    assert.equal(out.status, 'succeeded');
+    assert.ok(log.length > 0);
+    assert.ok(log.every(item => !['create_issue', 'add_issue_comment'].includes(item.request.tool)));
   }
 });
 

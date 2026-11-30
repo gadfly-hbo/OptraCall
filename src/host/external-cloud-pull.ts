@@ -81,13 +81,16 @@ type Deps = {
 /** MCP CallToolResult 稳健解包：structuredContent → data → result → content[] 文本 JSON；形状不符失败关闭。 */
 export function unwrapToolResult(value: unknown): unknown {
   if (isRecord(value)) {
+    if (value.isError === true) throw new ExternalWorkError('cloud_read_shape_invalid', 502);
     if (value.structuredContent !== undefined && value.structuredContent !== null) return value.structuredContent;
     if (value.data !== undefined && value.data !== null) return value.data;
     if (value.result !== undefined && value.result !== null) return value.result;
     if (Array.isArray(value.content)) {
       for (const part of value.content) {
-        if (isRecord(part) && part.type === 'text' && typeof part.text === 'string') {
-          try { return JSON.parse(part.text); } catch { /* 非 JSON 文本：继续尝试其他部分 */ }
+        if (isRecord(part)) {
+          const text = part.type === 'text' ? part.text : part.type === 'resource' && isRecord(part.resource) ? part.resource.text : undefined;
+          if (typeof text !== 'string') continue;
+          try { return JSON.parse(text); } catch { /* Protocol prose is not evidence. */ }
         }
       }
     }
@@ -227,19 +230,15 @@ export class ExternalCloudPull {
       // —— 前置核对（任一不符即拒绝，零读取；item 5/10）——
       const work = await store.getWork(workId);
       if (!work || work.projectId !== owner.projectId || work.taskId !== owner.taskId) throw new ExternalWorkError('external_work_not_found', 404);
-      if (work.status === 'cancelled') return await fail('work_cancelled');
-      if (work.status !== 'authorized') return await fail('work-not-pullable');
+      if (work.status !== 'authorized' && work.status !== 'cancelled') return await fail('work-not-pullable');
       const grant = await store.getGrant(work.grantId);
       if (!grant || grant.grantVersion !== work.grantVersion) return await fail('work-not-pullable');
       if (grant.protocol !== 'optracall-work/v2') return await fail('work-not-pullable'); // legacy 工作不可拉取
-      const moment = this.#now();
-      if (Date.parse(grant.validUntil) <= moment) return await fail('grant_expired');
+      // The external execution window does not expire this Task's permission
+      // to read its own historical receipts and on-time preserved delivery.
 
       const publications = await store.listPublications(workId);
-      const anchor = publications.find(item => item.status === 'succeeded' && item.action === 'issue-create' && /^\d+$/.test(item.issueId ?? ''));
-      if (!anchor || anchor.issueId === undefined) return await fail('not-published');
-      const issueNumber = Number(anchor.issueId);
-      if (!Number.isSafeInteger(issueNumber) || issueNumber < 1) return await fail('not-published');
+      let anchor = publications.find(item => item.status === 'succeeded' && item.action === 'issue-create' && /^\d+$/.test(item.issueId ?? ''));
       const repositoryId = grant.repository.stableId;
 
       const binding = await this.#resolveBinding(owner.projectId, owner.taskId);
@@ -249,6 +248,43 @@ export class ExternalCloudPull {
       if (grant.connection && binding.accountId !== grant.connection.accountId) return await fail('account_changed');
 
       { const cp = await checkpoint(); if (cp) return cp; }
+
+      // A lost create response has no Issue anchor yet. This explicit pull may
+      // recover it through bounded, repo-scoped reads; it never retries create.
+      if (!anchor && this.#reconcilePublication) {
+        const uncertain = publications.filter(item => item.action === 'issue-create' && (item.status === 'unknown' || item.status === 'submitted'));
+        if (uncertain.length) {
+          const found: { repositoryId: string; bodyHash: string; author: string; issueId: string }[] = [];
+          const seen = new Set<number>();
+          for (let page = 1; page <= MAX_COMMENT_PAGES; page += 1) {
+            const search = await doRead({ repositoryId, tool: 'search_issues', searchText: workId, page, perPage: 20 });
+            const items = Array.isArray(search) ? search : isRecord(search) && Array.isArray(search.items) ? search.items : isRecord(search) && Array.isArray(search.issues) ? search.issues : null;
+            if (!items) return await fail('cloud_read_shape_invalid');
+            if (items.length > 20) return await fail('budget_exceeded');
+            for (const item of items) {
+              if (!isRecord(item) || !Number.isSafeInteger(item.number) || Number(item.number) < 1) continue;
+              const number = Number(item.number);
+              if (seen.has(number)) continue;
+              seen.add(number);
+              const candidate = mapIssue(await doRead({ repositoryId, tool: 'issue_read', issueNumber: number, method: 'get' }));
+              if (candidate.isPullRequest || String(candidate.user.id) !== grant.connection?.accountId) continue;
+              found.push({ repositoryId, bodyHash: sha256(candidate.body), author: String(candidate.user.id), issueId: String(number) });
+              { const cp = await checkpoint(); if (cp) return cp; }
+            }
+            if (items.length < 20) break;
+            // Reaching the bound cannot prove uniqueness: do not settle UNKNOWN.
+            if (page === MAX_COMMENT_PAGES) return await fail('budget_exceeded');
+          }
+          const fresh = await this.#resolveBinding(owner.projectId, owner.taskId);
+          if (!fresh || fresh.connectionId !== binding.connectionId || fresh.accountId !== binding.accountId) return await fail('account_changed');
+          { const cp = await checkpoint(); if (cp) return cp; }
+          for (const attempt of uncertain) await this.#reconcilePublication({ operationId: attempt.operationId, author: grant.connection!.accountId, probe: { search: async () => found } });
+          anchor = (await store.listPublications(workId)).find(item => item.status === 'succeeded' && item.action === 'issue-create' && /^\d+$/.test(item.issueId ?? ''));
+        }
+      }
+      if (!anchor?.issueId) return await fail('not-published');
+      const issueNumber = Number(anchor.issueId);
+      if (!Number.isSafeInteger(issueNumber) || issueNumber < 1) return await fail('not-published');
 
       // —— Issue 读取（1 次）+ 正文/身份核对（item 5）——
       const issuePayload = await doRead({ repositoryId, tool: 'issue_read', issueNumber, method: 'get' });
@@ -323,6 +359,7 @@ export class ExternalCloudPull {
           : null,
         proofStatus, ...(proofReason === undefined ? {} : { proofReason }),
         deliveries,
+        controlReceipts: cloudState.receipts.filter(item => ['review', 'cancel', 'supplement'].includes(item.action)).map(item => ({ requestId: item.requestId, requestHash: item.requestHash, principal: item.principal, outcome: item.outcome, ...(item.revision === undefined ? {} : { revision: item.revision }), ...(item.reason === undefined ? {} : { reason: item.reason }) })),
         counts: { requests: state.requests, comments: state.comments, events: state.events, saved: state.saved, duplicates: state.duplicates },
       };
 

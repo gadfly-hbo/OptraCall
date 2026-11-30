@@ -62,6 +62,12 @@ export type ExternalWork = {
 
 export type ExternalPublicationAction = 'issue-create' | 'issue-comment' | 'external-trigger';
 export type ExternalPublicationStatus = 'prepared' | 'submitted' | 'succeeded' | 'rejected' | 'unknown';
+/** Publisher intent and its cloud receipt are distinct from the local business review. */
+export type ExternalControl = {
+  kind: 'review' | 'supplement' | 'cancel';
+  requestId: string;
+  requestHash: string;
+};
 export type PublicationAttempt = {
   operationId: string;
   workId: string;
@@ -69,6 +75,7 @@ export type PublicationAttempt = {
   action: ExternalPublicationAction;
   /** SHA-256 of the exact outbound body; a different body under the same operation identity is a conflict. */
   bodyHash: string;
+  control?: ExternalControl;
   serviceRef?: string;
   repositoryId?: string;
   issueId?: string;
@@ -209,6 +216,8 @@ export type CloudPullSnapshot = {
   proofStatus: 'verified' | 'unproven' | 'invalid';
   proofReason?: string;
   deliveries: CloudPullSnapshotDelivery[];
+  /** Exact request identity, copied only from the state verified for this pull. */
+  controlReceipts?: { requestId: string; requestHash: string; principal: string; outcome: 'accepted' | 'rejected' | 'late'; revision?: number; reason?: string }[];
   counts: CloudPullCounts;
 };
 /** 每 workId 一条：上次成功投影与上次尝试分开保存。 */

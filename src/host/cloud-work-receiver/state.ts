@@ -175,7 +175,7 @@ export function applyCloudWorkRequest(state: CloudWorkState, request: ParsedClou
   }
 
   // 5) grant 窗口（执行者动作）：未生效拒绝；已过有效期进入到期终局，不复活。
-  if (!isPublisherAction) {
+  if (!isPublisherAction || request.action === 'supplement') {
     if (context.nowMillis < Date.parse(next.grant.validFrom)) return reject(m, request, context, 'not-yet-valid');
     if (context.nowMillis > Date.parse(next.grant.validUntil)) {
       if (!TERMINAL_CLOUD_WORK_PHASES.includes(next.phase)) {
@@ -289,12 +289,14 @@ export function applyCloudWorkRequest(state: CloudWorkState, request: ParsedClou
       return accept(m, request, context, {});
     }
     case 'supplement': {
+      if (request.deliveryId && !next.deliveries.some(delivery => delivery.deliveryId === request.deliveryId && delivery.revision === next.revision)) return reject(m, request, context, 'delivery-unknown');
       const fromRevision = next.revision;
       closeActiveClaim(m, context, 'superseded', 'superseded-claim');
       history(m, context, 'revision-superseded', { revision: fromRevision, requestId: request.requestId });
       next.controls.push({
         kind: 'supplement', revision: fromRevision, principal: request.principal,
         requestId: request.requestId, requestHash: request.requestHash,
+        ...(request.deliveryId ? { deliveryId: request.deliveryId } : {}),
         commentTextSha256: request.commentTextSha256, acceptedAt: context.acceptedAt, inputCommentId: request.commentId,
       });
       next.revision = fromRevision + 1;
@@ -303,7 +305,7 @@ export function applyCloudWorkRequest(state: CloudWorkState, request: ParsedClou
     }
     case 'review': {
       if (!request.decision) return reject(m, request, context, 'decision-required');
-      if (!request.deliveryId || !next.deliveries.some(delivery => delivery.deliveryId === request.deliveryId)) {
+      if (!request.deliveryId || !next.deliveries.some(delivery => delivery.deliveryId === request.deliveryId && delivery.revision === next.revision)) {
         return reject(m, request, context, 'delivery-unknown');
       }
       closeActiveClaim(m, context, 'superseded', 'closed-claim');

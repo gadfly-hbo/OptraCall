@@ -12,6 +12,7 @@
  * and the supplement promotion is one atomic `mutate` on the same ledger.
  */
 import { ExternalWorkError, externalHash, externalText } from './external-work-types.ts';
+import { createHash } from 'node:crypto';
 import type { ExternalReviewDecisionKind, ReviewDecision, WorkGrant } from './external-work-types.ts';
 import type { ExternalDispatch } from './external-dispatch.ts';
 import type { ExternalWorkStore } from './external-work-store.ts';
@@ -26,6 +27,22 @@ const PUBLISH_ACTIONS = ['issue-create', 'issue-comment'] as const;
 const MAX_TEXT_CHARS = 30_000;
 /** A publicationTemplate body is handed back in bounded chunks; each stays inside one envelope. */
 const TEMPLATE_CHUNK_CHARS = 8_000;
+
+/** Account for JSON escaping as well as raw characters in a native tool envelope. */
+function contentChunk(text: string, offset: number, encodedBudget: number): { text: string; nextOffset: number | null } {
+  let length = Math.min(TEMPLATE_CHUNK_CHARS, Math.max(0, text.length - offset));
+  if (JSON.stringify(text.slice(offset, offset + length)).length > encodedBudget) {
+    let low = 0, high = length;
+    while (low < high) {
+      const mid = Math.ceil((low + high) / 2);
+      if (JSON.stringify(text.slice(offset, offset + mid)).length <= encodedBudget) low = mid;
+      else high = mid - 1;
+    }
+    length = low;
+  }
+  const end = offset + length;
+  return { text: text.slice(offset, end), nextOffset: end < text.length ? end : null };
+}
 
 /** Real tool context only; the runtime supplies identity, cancellation and currentness. */
 export type ExternalAgentToolContext = { signal: AbortSignal; requestId: string; sessionId: string; toolCallId: string; assertCurrent: () => void };
@@ -236,6 +253,29 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
     const fallback = { deliveryId: delivery.deliveryId, workId: delivery.workId, revision: delivery.revision, manifestHash: delivery.manifestHash, preservation: delivery.preservation, truncated: true };
     const details = { type: 'optracall.external-delivery-read', deliveryId: delivery.deliveryId, preservation: delivery.preservation };
 
+    // A legal facts/manifest record may fill the whole 64KiB input budget. Keep its
+    // own resumable stream separate from body/file content rather than replacing
+    // every read with an unrecoverable `truncated` receipt.
+    const metadataText = JSON.stringify(meta);
+    const metadataOnly = input.metadataOffset !== undefined;
+    const metadataOffset = metadataOnly ? Number(input.metadataOffset) : 0;
+    if (!Number.isSafeInteger(metadataOffset) || metadataOffset < 0
+      || metadataOnly && (input.logicalPath !== undefined || input.bodyOffset !== undefined || input.fileOffset !== undefined)) throw inputInvalid();
+    const metadataChunk = contentChunk(metadataText, metadataOffset, TEMPLATE_CHUNK_CHARS);
+    const responseMeta = metadataOnly || metadataText.length > 12_000
+      ? { deliveryId: delivery.deliveryId, workId: delivery.workId, revision: delivery.revision,
+        manifestHash: delivery.manifestHash, preservation: delivery.preservation,
+        metadata: { text: metadataChunk.text, offset: metadataOffset, nextOffset: metadataChunk.nextOffset,
+          textChars: metadataText.length, sha256: createHash('sha256').update(metadataText).digest('hex') } }
+      : meta;
+    if (metadataOnly) return {
+      content: [{ type: 'text', text: boundedText(responseMeta, fallback) }],
+      details: { ...details, metadataOffset, ...(metadataChunk.nextOffset === null ? {} : { nextMetadataOffset: metadataChunk.nextOffset }) },
+    };
+    if (delivery.body && createHash('sha256').update(delivery.body.text, 'utf8').digest('hex') !== delivery.body.sha256) {
+      throw new ExternalWorkError('external_delivery_preserved_bytes_mismatch', 409);
+    }
+
     // v0.5 E06：保全文件字节分块读取（传 logicalPath [+fileOffset]）。text/* 或无 mediaType 按 utf-8 文本块；
     // 二进制只回 { binary:true, bytes, sha256 }，绝不把内容当文本交给 Agent。块大小沿用 TEMPLATE_CHUNK_CHARS。
     if (input.logicalPath !== undefined) {
@@ -246,19 +286,22 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
       if (!Number.isSafeInteger(fileOffset) || fileOffset < 0) throw inputInvalid();
       const bytes = options.readPreservedFile ? await options.readPreservedFile({ relativePath: entry.relativePath }) : null;
       if (bytes === null) {
-        const payload = { ...meta, file: { logicalPath, sha256: entry.sha256, bytes: entry.bytes, available: false } };
+        const payload = { ...responseMeta, file: { logicalPath, sha256: entry.sha256, bytes: entry.bytes, available: false } };
         return { content: [{ type: 'text', text: boundedText(payload, fallback) }], details: { ...details, logicalPath, available: false } };
+      }
+      if (bytes.length !== entry.bytes || createHash('sha256').update(bytes).digest('hex') !== entry.sha256) {
+        throw new ExternalWorkError('external_delivery_preserved_bytes_mismatch', 409);
       }
       const isText = entry.mediaType === undefined || entry.mediaType.startsWith('text/');
       if (!isText) {
-        const payload = { ...meta, file: { logicalPath, sha256: entry.sha256, bytes: entry.bytes, binary: true } };
+        const payload = { ...responseMeta, file: { logicalPath, sha256: entry.sha256, bytes: entry.bytes, binary: true } };
         return { content: [{ type: 'text', text: boundedText(payload, fallback) }], details: { ...details, logicalPath, binary: true } };
       }
       const text = bytes.toString('utf8');
       const textChars = text.length;
-      const chunk = text.slice(fileOffset, fileOffset + TEMPLATE_CHUNK_CHARS);
-      const nextFileOffset = fileOffset + chunk.length < textChars ? fileOffset + chunk.length : null;
-      const payload = { ...meta, file: { logicalPath, sha256: entry.sha256, bytes: entry.bytes, textChars, text: chunk, fileOffset, nextFileOffset } };
+      const part = contentChunk(text, fileOffset, 16_000);
+      const nextFileOffset = part.nextOffset;
+      const payload = { ...responseMeta, file: { logicalPath, sha256: entry.sha256, bytes: entry.bytes, textChars, text: part.text, fileOffset, nextFileOffset } };
       return { content: [{ type: 'text', text: boundedText(payload, fallback) }], details: { ...details, logicalPath, offset: fileOffset, ...(nextFileOffset === null ? {} : { nextFileOffset }) } };
     }
 
@@ -269,11 +312,10 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
     let body: Record<string, unknown> | null = null;
     if (delivery.body) {
       const textChars = delivery.body.text.length;
-      const chunk = delivery.body.text.slice(bodyOffset, bodyOffset + TEMPLATE_CHUNK_CHARS);
-      const nextBodyOffset = bodyOffset + chunk.length < textChars ? bodyOffset + chunk.length : null;
-      body = { commentId: delivery.body.commentId, sha256: delivery.body.sha256, textChars, text: chunk, bodyOffset, nextBodyOffset };
+      const part = contentChunk(delivery.body.text, bodyOffset, 16_000);
+      body = { commentId: delivery.body.commentId, sha256: delivery.body.sha256, textChars, text: part.text, bodyOffset, nextBodyOffset: part.nextOffset };
     }
-    const payload = { ...meta, body };
+    const payload = { ...responseMeta, body };
     return { content: [{ type: 'text', text: boundedText(payload, fallback) }], details: { ...details, ...(body === null ? {} : { bodyOffset, ...(body.nextBodyOffset === null ? {} : { nextBodyOffset: body.nextBodyOffset }) }) } };
   }
 
@@ -292,6 +334,22 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
     // The review itself is a durable business fact of this owner; hash binding
     // and delivery/work association are re-checked inside the store atomically.
     const review = await store.recordReview({ workId, deliveryId, decision: decision as ExternalReviewDecisionKind, reason, deliveryHash });
+    const currentGrant = await store.getGrant(work.grantId);
+    if (currentGrant?.protocol === 'optracall-work/v2') {
+      let publication: { status: string; operationId?: string; reason?: string };
+      if (!await options.publicationBindingAvailable()) publication = { status: 'deferred', reason: 'external_publish_binding_missing' };
+      else {
+        context.assertCurrent();
+        try {
+          const result = await dispatch.control(projectId, taskId, { workId, reviewId: review.reviewId });
+          publication = { status: result.attempt.status, operationId: result.attempt.operationId };
+        } catch (error) { publication = { status: 'failed', reason: error instanceof ExternalWorkError ? error.code : 'external_publish_failed' }; }
+      }
+      const receipt = { reviewId: review.reviewId, decision: review.decision, workId, deliveryId,
+        publication, cloudConfirmation: 'pending-manual-pull',
+        promotion: decision === 'needs-supplement' ? { promoted: false, revision: work.revision, append: `published:${publication.status}` } : null };
+      return { content: [{ type: 'text', text: JSON.stringify(receipt) }], details: { type: 'optracall.external-delivery-review', ...receipt } };
+    }
     let promotion: { promoted: boolean; revision: number; append?: string } | undefined;
     if (decision === 'needs-supplement') {
       promotion = await promoteSupplement(workId, review);

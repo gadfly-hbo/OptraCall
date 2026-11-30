@@ -313,11 +313,11 @@ test('E06 §4: a two-file delivery where the second file is missing cleans up th
   assert.equal(await dirExists(deliveryDir(dataRoot, workId, 'dl-1')), false, 'verify-all-before-write leaves zero partial bytes');
 });
 
-test('E06 §4: an empty file manifest with a URL in the comment is link-only (registered, never downloaded)', async t => {
+test('E06 §4: an only-link comment is link-only (registered, never downloaded)', async t => {
   const { dataRoot, store } = await fixture(t);
   const workId = 'w-link'; await seedWork(store, workId);
   const log: HostReadRequest[] = [];
-  const f = deliverFixture({ workId, deliveryId: 'dl-1', requestId: 'rq-1', claimId: 'cl-1', epoch: 1, revision: 1, commentText: '结果见 https://example.invalid/report.md 链接', files: [], inputCommentId: 200, acceptedAt: iso(T0), commentCreatedAt: iso(T0) });
+  const f = deliverFixture({ workId, deliveryId: 'dl-1', requestId: 'rq-1', claimId: 'cl-1', epoch: 1, revision: 1, commentText: '[结果](https://example.invalid/report.md)', files: [], inputCommentId: 200, acceptedAt: iso(T0), commentCreatedAt: iso(T0) });
   const report = await makePreserve(store, dataRoot).preserve(baseInput({
     workId, snapshot: makeSnapshot([f.snapDelivery]), comments: [f.comment],
     cloudState: makeCloudState(makeRegister(workId), { deliveries: [f.record] }), read: fakeRead({}, { log }),
@@ -330,16 +330,10 @@ test('E06 §4: an empty file manifest with a URL in the comment is link-only (re
   assert.equal(delivery!.body?.text.includes('https://example.invalid/report.md'), true);
 });
 
-test('E06 §4: an empty manifest with no URL is failed(missing_pieces), not a fake link-only', async t => {
+test('E06 §4: an empty body and manifest are refused before any fake preservation', async t => {
   const { dataRoot, store } = await fixture(t);
   const workId = 'w-nourl'; await seedWork(store, workId);
-  const f = deliverFixture({ workId, deliveryId: 'dl-1', requestId: 'rq-1', claimId: 'cl-1', epoch: 1, revision: 1, commentText: '没有任何文件的纯文本交付', files: [], inputCommentId: 200, acceptedAt: iso(T0), commentCreatedAt: iso(T0) });
-  const report = await makePreserve(store, dataRoot).preserve(baseInput({
-    workId, snapshot: makeSnapshot([f.snapDelivery]), comments: [f.comment],
-    cloudState: makeCloudState(makeRegister(workId), { deliveries: [f.record] }), read: fakeRead({}),
-  }));
-  assert.equal(report.processed[0]!.preservation, 'failed');
-  assert.equal(report.processed[0]!.reason, 'missing_pieces');
+  assert.throws(() => deliverFixture({ workId, deliveryId: 'dl-1', requestId: 'rq-1', claimId: 'cl-1', epoch: 1, revision: 1, commentText: '', files: [], inputCommentId: 200, acceptedAt: iso(T0), commentCreatedAt: iso(T0) }), error => error instanceof ExternalWorkError && error.code === 'external_v2_protocol_invalid');
   assert.equal((await store.listDeliveries(workId)).length, 0);
 });
 
@@ -451,11 +445,45 @@ test('E07 §11: a non-terminal cloud phase with an active claim leaves the local
   const { dataRoot, store } = await fixture(t);
   const workId = 'w-keepclaim'; await seedWork(store, workId);
   const { claim } = await store.recordClaim({ workId, revision: 1, principal: PUBLISHER_ID, leaseDeadline: iso(T0 + HOUR) });
+  const cloudState = makeCloudState(makeRegister(workId), { phase: 'running', claimStatus: 'active' });
+  Object.assign(cloudState.claim!, { claimId: claim.claimId, epoch: claim.epoch, principal: claim.principal, revision: claim.revision });
   await makePreserve(store, dataRoot).preserve(baseInput({
     workId, snapshot: makeSnapshot([], { phase: 'running' }), comments: [],
-    cloudState: makeCloudState(makeRegister(workId), { phase: 'running', claimStatus: 'active' }), read: fakeRead({}),
+    cloudState, read: fakeRead({}),
   }));
   // an empty verified snapshot still runs the revocation gate; running+active must not revoke
   const after = await store.getClaim(claim.claimId);
   assert.equal(after!.status, 'active', 'a running cloud claim never revokes the local active claim');
+});
+
+test('PM AB11: a verified comment report without attachments is preserved as exact readable text', async t => {
+  const { dataRoot, store } = await fixture(t);
+  const workId = 'pm-comment'; await seedWork(store, workId);
+  const f = deliverFixture({ workId, deliveryId: 'dl-1', requestId: 'rq-1', claimId: 'cl-1', epoch: 1, revision: 1, commentText: '已逐店核对：四店字段一致，缺失项为会员来源。\n这是实际正文。', files: [], inputCommentId: 200, acceptedAt: iso(T0), commentCreatedAt: iso(T0) });
+  const reads: HostReadRequest[] = [];
+  const report = await makePreserve(store, dataRoot).preserve(baseInput({ workId, snapshot: makeSnapshot([f.snapDelivery]), comments: [f.comment], cloudState: makeCloudState(makeRegister(workId), { deliveries: [f.record] }), read: fakeRead({}, { log: reads }) }));
+  assert.equal(report.processed[0]?.preservation, 'preserved');
+  const [saved] = await store.listDeliveries(workId);
+  assert.equal(saved?.body?.text, parseOptraCallWorkV2Comment({ envelope: 'created', authorId: EXECUTOR_ID, body: f.comment.body }).commentText);
+  assert.equal(saved?.body?.sha256, sha256(saved!.body!.text));
+  assert.equal(saved?.storage?.length, 0);
+  assert.equal(reads.length, 0, 'a comment report needs no file or arbitrary URL download');
+});
+
+test('PM AB11: a substantive comment containing a reference URL is still a report', async t => {
+  const { dataRoot, store } = await fixture(t);
+  const workId = 'pm-comment-url'; await seedWork(store, workId);
+  const f = deliverFixture({ workId, deliveryId: 'dl-1', requestId: 'rq-1', claimId: 'cl-1', epoch: 1, revision: 1, commentText: '# 核验结果\n四店口径已一致，原表缺两行，待补录。参考 https://example.invalid/reference 。', files: [], inputCommentId: 200, acceptedAt: iso(T0), commentCreatedAt: iso(T0) });
+  const report = await makePreserve(store, dataRoot).preserve(baseInput({ workId, snapshot: makeSnapshot([f.snapDelivery]), comments: [f.comment], cloudState: makeCloudState(makeRegister(workId), { deliveries: [f.record] }), read: fakeRead({}) }));
+  assert.equal(report.processed[0]?.preservation, 'preserved');
+});
+
+test('PM AB16: the receiver delivered/null state revokes old active external eligibility', async t => {
+  const { dataRoot, store } = await fixture(t);
+  const workId = 'pm-delivered-null'; await seedWork(store, workId);
+  const { claim } = await store.recordClaim({ workId, revision: 1, principal: PUBLISHER_ID, leaseDeadline: iso(T0 + HOUR) });
+  const cloudState = makeCloudState(makeRegister(workId), { phase: 'delivered' });
+  assert.equal(cloudState.claim, null, 'the real receiver ends its execution claim on deliver');
+  await makePreserve(store, dataRoot).preserve(baseInput({ workId, snapshot: makeSnapshot([], { phase: 'delivered' }), comments: [], cloudState, read: fakeRead({}) }));
+  assert.equal((await store.getClaim(claim.claimId))?.status, 'revoked');
 });

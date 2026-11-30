@@ -158,39 +158,31 @@ test('E04: an oversized v2 template is refused before publication, and a v2 issu
   assert.equal(callsAfter, 1, 'only the legitimate create was dispatched');
 });
 
-test('E04: a needs-supplement promotion publishes the revision template along the same Issue and keeps old facts', async t => {
+test('PM: publisher controls reuse the same Issue; a local revision template cannot export a private review reason', async t => {
   const { store, grant, work, github, publisher } = await fixture(t);
   const template = renderExternalWorkIssue(grant, work, 1, 'issue-create');
   const created = await publisher.publish({ workId: work.workId, revision: 1, action: 'issue-create', body: template });
   const issueNumber = Number(created.attempt.issueId);
-  // claim + delivery + needs-supplement review on revision 1
   const { claim } = await store.recordClaim({ workId: work.workId, revision: 1, principal: '90210', leaseDeadline: iso(clock + HOUR) });
   const manifestHash = sha256('report-bytes');
   const { delivery } = await store.recordPreservedDelivery({ workId: work.workId, revision: 1, claimId: claim.claimId, epoch: claim.epoch, idempotencyKey: `k-${randomUUID()}`, manifestHash, preservation: 'preserved', storage: [{ logicalPath: 'r.md', relativePath: 'd/r.md', sha256: sha256('x'), bytes: 1 }], facts: { done: ['整理完成'], notDone: [], failed: [], unknown: ['华南未核'] } });
-  const review = await store.recordReview({ workId: work.workId, deliveryId: delivery.deliveryId, decision: 'needs-supplement', reason: '华南区口径未核，需要补充。', deliveryHash: manifestHash });
-  // the supplement derivation and the template come from the ledger alone
-  const supplementContext = await deriveExternalWorkSupplement(store, work.workId, 2);
-  assert.deepEqual(supplementContext, { fromRevision: 1, deliveryId: delivery.deliveryId, deliveryHash: manifestHash, reason: review.reason });
-  await store.mutate(state => { const current = state.works.find(item => item.workId === work.workId)!; current.revision = 2; current.updatedAt = iso(clock); });
-  const work2 = (await store.getWork(work.workId))!;
-  const revisionTemplate = renderExternalWorkIssue(grant, work2, 2, 'issue-comment', supplementContext!);
-  const pending = await externalWorkPublicationTemplate(store, grant, work2);
-  assert.equal(pending?.action, 'issue-comment');
-  assert.equal(pending?.revision, 2);
-  assert.equal(pending?.body, revisionTemplate, 'the ledger-derived template equals the direct render');
-  const revised = await publisher.publish({ workId: work.workId, revision: 2, action: 'issue-comment', body: revisionTemplate });
-  assert.equal(revised.attempt.status, 'succeeded');
-  assert.equal(revised.attempt.issueId, String(issueNumber), 'the revision follows the same Issue');
-  assert.deepEqual(github.state.issues.get(issueNumber)!.comments, [revisionTemplate]);
-  assert.deepEqual(github.state.issues.get(issueNumber)!.body, template, 'the original Issue body is untouched');
-  assert.equal(github.state.nextIssue, 102, 'still exactly one Issue for the work');
-  // old facts stay readable
+  const review = await store.recordReview({ workId: work.workId, deliveryId: delivery.deliveryId, decision: 'needs-supplement', reason: '未获披露的原资料 PRIVATE-001', deliveryHash: manifestHash });
+  const context = await deriveExternalWorkSupplement(store, work.workId, 2);
+  const unsafe = renderExternalWorkIssue(grant, { ...work, revision: 2 }, 2, 'issue-comment', context!);
+  await assert.rejects(publisher.publish({ workId: work.workId, revision: 1, action: 'issue-comment', body: unsafe }), expectCode('external_publication_disclosure_conflict'));
+  const result = await publisher.control({ workId: work.workId, reviewId: review.reviewId });
+  assert.equal(result.attempt.status, 'succeeded');
+  assert.equal(result.attempt.issueId, String(issueNumber));
+  assert.ok(!github.state.issues.get(issueNumber)!.comments[0]!.includes(review.reason));
+  assert.equal(github.state.issues.get(issueNumber)!.body, template);
+  assert.equal(github.state.nextIssue, 102);
+  assert.equal((await store.getWork(work.workId))!.revision, 1);
   assert.equal((await store.listReviews(work.workId)).length, 1);
   assert.equal((await store.listDeliveries(work.workId)).length, 1);
-  // nothing pending anymore on the published revision
-  assert.equal(await externalWorkPublicationTemplate(store, grant, work2), null);
-  // a free-form follow-up comment on the same revision is still refused
-  await assert.rejects(publisher.publish({ workId: work.workId, revision: 2, action: 'issue-comment', body: '再补一句' }), expectCode('external_publication_disclosure_conflict'));
+  assert.equal(await externalWorkPublicationTemplate(store, grant, work), null);
+  const replay = await publisher.control({ workId: work.workId, reviewId: review.reviewId });
+  assert.equal(replay.dispatched, false);
+  assert.equal(github.state.issues.get(issueNumber)!.comments.length, 1);
 });
 
 test('E04: a lost v2 response stays UNKNOWN, is never blindly re-sent and only a read-only probe settles it', async t => {
