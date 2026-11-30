@@ -145,3 +145,9 @@ PM 本人查看 ef 的真实 390 暗色交付页，发现“←协作进展”�
 受验 ef8b3fa 完整检查的 MC01 首次 Host 启动超过原 10 秒时限后，该测试文件其余用例已报告结束，但文件 worker 仍存活超过 12 分钟。PM 只读 /proc 确认它仍持有 loopback 监听 socket、没有活 Host 子进程；源码中 provider 关闭 hook 注册在 await startTestHost 之后。已记录 PID/parent/candidate/socket facts，仅向这个失败文件 worker 发 SIGTERM 释放遗留服务，其余完整检查进程继续；该轮须标为带明确失败 worker 清理的诊断 FAIL，不能称正常完整通过。
 
 在独立故障探针中，仅将测试自己启动的 Host child 延迟启动，未加载/改写产品或官方 SDK：原 3459 相同 hook 在原 10 秒启动失败后持续不退出，16 秒由探针结束，RED 保留。修正仅让该 MC01 测试先登记 try/finally 关闭 Host/provider，再等待 Host 启动；host 重新打开时仍关当前 host，原测试断言/时限一个未改。同一延迟探针修后 10.62 秒自然 exit1，原启动失败仍准确报告，证明清理有效而非测试通过；未伪造绿结果。正常 MC01 原流程与类型检查待执行；产品源码/构建输入相对 52aea806 完全不变，UI 继续按该固定产品构建核验。
+
+### 手机共同 Task 边界对齐
+
+PM 看 52 实际手机原图发现，共同标题/来源条/四页签左界 30px，而工作/交付/资产页面主标题和首卡 16px。UI 非作者独立 DOM 与同视口冻结 Demo 核实：三个实际页面共同 chrome 为 x30..360，工作区 x16..374；Demo 同页各区同界。该 14px 实质差异与旧原图另记 FAIL，未按“已渲染”判断通过。现仅在既有 620px 手机断点给 task-external-shell 设置原工作区相同的 16px gutter，桌面/中屏不动；三页手机边界、标签与无横向溢出须由新固定构建实测。旧包及 52 FAIL 保留。
+
+MC01 清理修正的正常原流程在 3315453 单跑 13.14 秒通过，原断言/时限不变。受验 ef8b3fa 全量已结束 4352 项、4150 PASS/3 FAIL/199 SKIP（含已说明的失败 worker 清理）；三项分别为 nested11KB 原 6 秒观察窗口仍 running、CNR 新 review 收到 session_busy 而测试期望202、MC01原10秒启动失败。CNR不是超时，不能笼统归为时限；原源/原断言的串行复验与独立原因判断继续，不改写任何原 FAIL。

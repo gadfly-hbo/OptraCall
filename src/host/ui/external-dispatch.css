@@ -135,6 +135,7 @@ body:has(.ed-drawer-backdrop) { overflow: hidden; }
   .external-work-scroll { padding: 24px 25px 36px; }
 }
 @media (max-width: 620px) {
+  .task-external-shell { --task-gutter: 16px; }
   .external-work-scroll { padding: 20px 16px 30px; }
   .ed-drawer { width: 100vw; border-radius: 0; }
   .ed-two-stat { grid-template-columns: minmax(0, 1fr); }
