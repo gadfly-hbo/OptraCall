@@ -1,0 +1,149 @@
+[
+  {
+    "item": "Semantica official source",
+    "expected": "same70 versions official Linux wheel hashes, semantica fixed hash",
+    "evidence": "wheel-integrity.json + privateLinuxlock",
+    "result": "PASS",
+    "limits": "Linux private env, not macOS reproduction"
+  },
+  {
+    "item": "Actual installed environment",
+    "expected": "70versions exact,pipcheck,491officialpayloads exact before+after",
+    "evidence": "installed-integrity.json + installed-integrity-after-use.json + logs/pip-check.stdout.txt",
+    "result": "PASS",
+    "limits": "RECORD installer-generated excluded"
+  },
+  {
+    "item": "AB03 graph version/source",
+    "expected": "actual snapshot definition+source body accurate; no fake reader",
+    "evidence": "normal-graph-final2-facts.json",
+    "result": "PASS_IN_SCOPE",
+    "limits": "Other original Skill/semantic clauses prior9404/c506"
+  },
+  {
+    "item": "AB03 graph pagination/impact",
+    "expected": "pages advance,budget24KiB,edges/path source+direction",
+    "evidence": "normal-graph-final2-facts.json + graph-host-tests-corrected.stdout.txt",
+    "result": "PASS",
+    "limits": "Synthetic graph, not business correctness"
+  },
+  {
+    "item": "AB04 originalrun owner",
+    "expected": "oldrun and crossowner handles refused; source body not leaked",
+    "evidence": "normal-graph-final2-facts.json",
+    "result": "PASS",
+    "limits": "Cross-project/profile other previous coverage unchanged"
+  },
+  {
+    "item": "AB04 same run withdrawal",
+    "expected": "actual original enterprise disable invalidates prepared source then0nodes",
+    "evidence": "normal-graph-final2-facts.json",
+    "result": "PASS",
+    "limits": "No new read/execute authority"
+  },
+  {
+    "item": "AB20 local complete graph path",
+    "expected": "actual host-entry/runHost→Store→Semantica→MCP5+5→SDK/native5+5→write_report",
+    "evidence": "normal-graph-final2-facts.json + normal-graph-final3.stdout.txt",
+    "result": "PASS",
+    "limits": "Cloud receiver/manualpull path separate reviewer"
+  },
+  {
+    "item": "Original2 graph tests",
+    "expected": "unchanged tests,exactfixture/env,2PASS0skip",
+    "evidence": "logs/graph-host-tests-corrected.stdout.txt",
+    "result": "PASS",
+    "limits": "Earlier incompatible v2 fixture1FAIL1PASS preserved"
+  },
+  {
+    "item": "AB17 old binary startup/read",
+    "expected": "old7f87 normalentry passiveGET originaltask/native/draft/report",
+    "evidence": "rollback-unknown/rollback-facts.json",
+    "result": "PASS",
+    "limits": "Only this old binary/new fixture combination"
+  },
+  {
+    "item": "AB17 unsupported new feature",
+    "expected": "new market/Skill routes404;no migration/re-dispatch",
+    "evidence": "rollback-unknown/rollback-facts.json",
+    "result": "PASS",
+    "limits": "Old binary does not understand new market"
+  },
+  {
+    "item": "AB17 UNKNOWN/modes",
+    "expected": "synthetic UNKNOWN,auto=false,internalchoice+ledger bytes retained",
+    "evidence": "rollback-unknown/rollback-facts.json",
+    "result": "PASS",
+    "limits": "Ledger fixture only, no actual outboundUNKNOWN"
+  },
+  {
+    "item": "AB17 bytes/remap",
+    "expected": "11originalcopiedfiles unchanged after explicit2pathremaps;originalfixtureexact",
+    "evidence": "rollback-unknown/rollback-facts.json + rollback-scope.json",
+    "result": "PASS",
+    "limits": "New native cwd/pointer mapped, not original-byte claim across mapping"
+  },
+  {
+    "item": "AB17 database",
+    "expected": "no original database supplied",
+    "evidence": "rollback-scope.json",
+    "result": "NOT_RUN",
+    "limits": "No database rollback claim"
+  },
+  {
+    "item": "Original failed fixture",
+    "expected": "v2paid vs testgross absent→SDKschema refused,fourgraphreadssucceeded",
+    "evidence": "logs/graph-host-tests.stdout.txt + failure-facts.json",
+    "result": "FAIL_PRESERVED_FIXTURE_SCOPE",
+    "limits": "No product/test assertion changes"
+  },
+  {
+    "item": "Own failed probes",
+    "expected": "missingfieldpointer,escapedbodyassertion,rawtextJSON parse",
+    "evidence": "failure-facts.json + originalscripts/stdout",
+    "result": "FAIL_PRESERVED_PROBE_SCOPE",
+    "limits": "New script versions, no altered product RED"
+  },
+  {
+    "item": "Own startup timeout",
+    "expected": "10second host-fixture startup timeout",
+    "evidence": "logs/normal-graph-final2.stdout.txt",
+    "result": "NOT_PROVED_CAUSE",
+    "limits": "Same script/freshcopy later passes;originaltimeout retained"
+  },
+  {
+    "item": "Four principles",
+    "expected": "Host environment;Agent chooses;original Pi;no added product confirmations",
+    "evidence": "REPORT-81a478.md + normalgraphfacts",
+    "result": "PASS_IN_SCOPE",
+    "limits": "Fixture prep engineering only"
+  },
+  {
+    "item": "IN01-IN07",
+    "expected": "sameInterfaces/consumers,no SDKoverride,new graph/recovery checks",
+    "evidence": "REPORT-81a478.md + source-identity.json",
+    "result": "PASS_IN_INCREMENTAL_SCOPE",
+    "limits": "All consumers not rerun this supplement"
+  },
+  {
+    "item": "81Store bounded reopen",
+    "expected": "nlink0 single-read bounded reopen;hardlink/malformed stillreject",
+    "evidence": "source-identity.json + actualsource",
+    "result": "STATIC_PASS",
+    "limits": "Quantified race evidence belongs independent receiver"
+  },
+  {
+    "item": "macOS execution protection",
+    "expected": "ordinary managed OS protection",
+    "evidence": "REPORT-81a478.md",
+    "result": "NOT_RUN",
+    "limits": "Linux does not stand in for macOS"
+  },
+  {
+    "item": "Real model/business/cloud/devices/UI/CI",
+    "expected": "professional/adoption/platform acceptance separate",
+    "evidence": "REPORT-81a478.md",
+    "result": "OUTSIDE_REVIEW_SCOPE",
+    "limits": "No real credentials/model/business/devices/deploy"
+  }
+]

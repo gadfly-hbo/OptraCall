@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ExternalAssetRef, ExternalDeliveryRef, ReviewDecision } from '../external-work-types.ts';
-import { externalDispatchErrorText, localTime, readTaskExternalDeliveries, type ExternalDeliveryWorkEntry } from './external-dispatch-client.ts';
+import { externalDispatchErrorText, localTime, preservationFailureReason, unpreservedCloudDeliveries, readTaskExternalDeliveries, type ExternalDeliveryWorkEntry } from './external-dispatch-client.ts';
 import { externalWorkStatusView, type WorkStatusTone } from './ExternalWorkPanel.tsx';
 import './external-dispatch.css';
 
@@ -199,8 +199,10 @@ export function ExternalDeliveryPanel({ projectId, taskId, taskName, onSwitchPan
             const status = externalWorkStatusView({
               workId: work.workId, revision: work.revision, status: work.status, summary: work.summary, grantId: work.grant?.grantId ?? '', grantVersion: work.grant?.grantVersion ?? 1, createdAt: work.createdAt,
               publications: work.publications, claim: work.claim, deliveryCount: work.deliveries.length, reviewCount: work.reviews.length,
+              protocol: work.grant?.protocol, cloudPull: work.cloudPull, stopRequests: work.stopRequests,
               latestReview: work.reviews.length ? { decision: work.reviews.at(-1)!.decision, reason: work.reviews.at(-1)!.reason } : null,
             });
+            const unpreserved = unpreservedCloudDeliveries(work.cloudPull);
             const sorted = [...work.deliveries].sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
             const primary = [...sorted].reverse().find(delivery => !delivery.late) ?? sorted.at(-1);
             const older = sorted.filter(delivery => delivery !== primary && !delivery.late);
@@ -210,6 +212,11 @@ export function ExternalDeliveryPanel({ projectId, taskId, taskName, onSwitchPan
                 <div className="ed-card-body">
                   <div className="ed-row-wrap"><h2 style={{ margin: 0, fontSize: 16 }}>{work.summary}</h2><span className="ed-pill" data-tone={status.tone}>{status.label}</span></div>
                   <p className="ed-muted">交付标准：{work.deliveryCriteria}</p>
+                  {work.cloudPull?.lastSuccess && <p className="ed-muted">上次手动拉取：{localTime(work.cloudPull.lastSuccess.pulledAt)}；仅代表该次云端记录，本地不默认轮询。</p>}
+                  {unpreserved.map(entry => <div className="ed-callout section-space" data-tone={entry.preservation === 'failed' ? 'red' : 'amber'} role="status" key={entry.deliveryId}>
+                    <strong>交付未保全，不能验收</strong>
+                    <p>交付 {shortId(entry.deliveryId)} · {preservationFailureReason(entry.reason)}。未登记成功交付，未交原 Agent 核验；既有交付与核验记录保留。</p>
+                  </div>)}
                 </div>
               </section>
               {primary && <DeliveryCard projectId={projectId} taskId={taskId} work={work} delivery={primary} />}

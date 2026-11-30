@@ -302,6 +302,24 @@ const preservationEntry = (overrides: Record<string, unknown> = {}) => ({
   ...overrides,
 });
 
+test('a failed pull preservation remains visible without a local DeliveryRef and never offers business review', async () => {
+  const state = { posts: [] as string[], view: viewPayload([v2Work({
+    cloudPull: { lastSuccess: lastSuccessOf({ phase: 'delivered' }), lastAttempt: attemptOf({ status: 'succeeded', reason: undefined }), preserve: { processed: [{ deliveryId: 'failed-byte-delivery', preservation: 'failed', reason: 'content_hash_mismatch', files: 0, bytes: 0 }] } },
+  })]) };
+  const h = await harness(panelFetcher(state));
+  const ui = h.mount(h.ExternalWorkPanel, panelProps());
+  try {
+    await ui.settle();
+    assert.match(ui.text(), /已交付，待拉取或核验/);
+    assert.match(ui.text(), /交付未保全，不能验收/);
+    assert.match(ui.text(), /文件内容与交付清单不一致/);
+    assert.match(ui.text(), /failed-byte-delive/);
+    assert.doesNotMatch(ui.text(), /尚未拉取到交付/);
+    assert.equal(findAll(ui.tree(), node => node.type === 'button' && text(node).includes('用原 Agent 核验此交付')).length, 0);
+    assert.deepEqual(state.posts, [], 'displaying the failure does not pull GitHub or run the Agent');
+  } finally { ui.close(); }
+});
+
 test('E09 local partition: preservation wording, pulledAt vs cloud acceptedAt, late mark and review conclusion', async t => {
   const state = { posts: [] as string[], view: viewPayload([v2Work({
     deliveryCount: 1,

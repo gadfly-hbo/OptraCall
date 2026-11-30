@@ -1,0 +1,43 @@
+{
+  "allAssertionsPassed": true,
+  "facts": [
+    {
+      "probe": "normal runHost→original Store authority→actual Semantica Python→local standard MCP→original Pi/native→original report",
+      "status": "PASS",
+      "snapshotId": "ab8b1d9e-7286-4121-a97d-b1f736df76bd",
+      "mcpCalls": 5,
+      "handlerCalls": 5,
+      "nativeGraphReceipts": 5,
+      "nativeSourceDeliveries": 5,
+      "definitionNode": "MetricVersion:c5b9bf90119e3d133947f7e4b06f04ea8eb6d5bc387005cb499bad9cf706a5ca",
+      "pageAdvanced": true,
+      "sourceBodySHA256": "4214ec154179c59903619a34976cb4f8064518a77ff35d1d56c528a5c1321b5a",
+      "impactEdges": 2,
+      "impactPaths": 1,
+      "reportSaved": true,
+      "reportSHA256": "62eda39192367739562d08414c52dc891675c4be0ec5f7fae0cbf5b310e78635"
+    },
+    {
+      "probe": "new run old source handle",
+      "status": "PASS",
+      "error": "semantic_graph_invalid_continuation",
+      "noSourceLeak": true,
+      "sameOriginalNative": true
+    },
+    {
+      "probe": "cross owner handle",
+      "status": "PASS",
+      "error": "semantic_graph_invalid_continuation",
+      "noSourceLeak": true
+    },
+    {
+      "probe": "same run original enterprise Store withdrawal",
+      "status": "PASS",
+      "beforeNodes": 1,
+      "error": "semantic_graph_source_handle_unavailable",
+      "afterNodes": 0,
+      "sameOriginalNative": true,
+      "mcpCalls": 9
+    }
+  ]
+}

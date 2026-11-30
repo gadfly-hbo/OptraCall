@@ -309,6 +309,14 @@ test('E06 host (b): a delivery whose served bytes do not match the manifest hash
   assert.equal(out.pull.report.preserve.processed[0].preservation, 'failed');
   assert.equal(out.pull.report.preserve.processed[0].reason, 'content_hash_mismatch');
   assert.equal((await f.ledger.listDeliveries(workId)).length, 0, 'a failed delivery never fakes a ledger success');
+  const summary = await (await f.request(`${f.route}/external-dispatch`)).json();
+  const details = await (await f.request(`${f.route}/external-dispatch/deliveries`)).json();
+  const local = details.works.find((item: { workId: string }) => item.workId === workId);
+  assert.equal(local.grant.protocol, 'optracall-work/v2');
+  assert.equal(local.cloudPull.lastSuccess.phase, 'delivered', 'the delivery page retains the actual trusted cloud phase despite having no local delivery');
+  assert.deepEqual(local.cloudPull.preserve, summary.summary.works.find((item: { workId: string }) => item.workId === workId).cloudPull.preserve);
+  assert.equal(local.cloudPull.preserve.processed[0].reason, 'content_hash_mismatch');
+  assert.deepEqual(local.deliveries, [], 'failure reporting does not invent a DeliveryRef');
   // no half-written delivery directory survives
   const dirs = await readdir(path.join(f.dataRoot, 'external-delivery', workId)).catch(() => [] as string[]);
   assert.equal(dirs.length, 0, 'zero partial bytes remain for the failed delivery');

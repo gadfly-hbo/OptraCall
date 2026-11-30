@@ -1,0 +1,13 @@
+{
+  "fixture": "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/fixture",
+  "projectId": "4248aa34-b258-4689-9b2e-38c089d02368",
+  "metricRefs": 3,
+  "method": {
+    "kind": "sap-method",
+    "methodId": "7c928b89-4b8a-4e7e-9960-45dc870fccd7",
+    "version": 1,
+    "publishedHash": "b0d078a2442f117b2d56d601a3e7fc04016793becbc4c0ea0db53030e85dcda1"
+  },
+  "sourceCandidate": "c506f9fe1dab3b521c86e78ebd2e5fb181dc8d0c",
+  "providerRequests": 0
+}

@@ -1,0 +1,14 @@
+{
+  "verifiedOfficialWheels": 70,
+  "semantica": {
+    "name": "semantica",
+    "version": "0.7.0",
+    "file": "semantica-0.7.0-py3-none-any.whl",
+    "bytes": 2691390,
+    "sha256": "faf27d6259ae813ddb44c5213e2f8867592f27e6e3d6b47cea10f1844513799f",
+    "officialMetadataURL": "https://pypi.org/pypi/semantica/0.7.0/json",
+    "officialWheelURL": "https://files.pythonhosted.org/packages/fd/39/16fec781a0fa0c9cf931d1fa27bedff12e5ca55996c0a7cefe2821b2c10e/semantica-0.7.0-py3-none-any.whl",
+    "officialSHA256Matches": true,
+    "officialBytesMatch": true
+  }
+}

@@ -349,6 +349,26 @@ const unverifiedSettings = {
   optional: { optional: true as const, defaultState: 'integration_unverified' as const, connection: 'workbuddy-local', ready: false, verification: { apiOnline: 'unverified' as const, connector: 'unverified' as const, joint: 'unverified' as const }, quota: { limit: 3 } },
 };
 
+test('delivery page separates trusted cloud phase from failed local preservation with zero local deliveries', async () => {
+  let phase = 'delivered';
+  const h = await harness(async () => Response.json({ projectId: 'project-a', taskId: 'task-a', works: [{
+    ...seededDeliveryWork, grant: { ...grantView, protocol: 'optracall-work/v2' }, claim: null, deliveries: [], reviews: [],
+    cloudPull: { lastSuccess: { phase, proofStatus: 'verified', revision: 1 }, lastAttempt: { status: 'succeeded' }, preserve: { processed: [{ deliveryId: 'failed-byte-delivery', preservation: 'failed', reason: 'content_hash_mismatch', files: 0, bytes: 0 }] } },
+  }] }));
+  const ui = h.mount(h.ExternalDeliveryPanel, { projectId: 'project-a', taskId: 'task-a', taskName: '四店会员资料一致性核查', onSwitchPanel() {} });
+  try {
+    await ui.settle();
+    assert.match(ui.text(), /已交付，待拉取或核验/);
+    assert.match(ui.text(), /交付未保全，不能验收/);
+    assert.match(ui.text(), /文件内容与交付清单不一致/);
+    assert.doesNotMatch(ui.text(), /待领取|与本机保全字节核对一致/);
+  } finally { ui.close(); }
+  phase = 'claimed';
+  const claimed = h.mount(h.ExternalDeliveryPanel, { projectId: 'project-a', taskId: 'task-a', taskName: '四店会员资料一致性核查', onSwitchPanel() {} });
+  try { await claimed.settle(); assert.match(claimed.text(), /已领取，待开工/); assert.doesNotMatch(claimed.text(), /待领取/); }
+  finally { claimed.close(); }
+});
+
 const panelSwitch = (counts: Record<string, number>) => (panel: string) => { counts[panel] = (counts[panel] ?? 0) + 1; };
 
 test('S6b delivery panel: verification table, manifest preservation facts, references and the agent conclusion render from ledger facts', async t => {

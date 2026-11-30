@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(JSON.stringify(provider.requests.map((r    )=>r.body.messages)).includes(results[3].sources[0].body))
+
+    at file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/normal-graph-final-probe.ts:40:216 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v25.9.0

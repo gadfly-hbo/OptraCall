@@ -105,3 +105,11 @@ UI 非作者通过原 SAP／企业目录建立跨页合成来源，实证旧界�
 运行时非作者另外准备同版本 CPython 3.12.14 私有验证环境，70 个精确 Linux wheel 逐件匹配官方 PyPI 元数据，Semantica `0.7.0` wheel 及已装 payload 一致，pip check 通过；没有升级仓库或系统依赖。正常 host-entry／runHost → 原 Store 权限 → 原语义图服务／官方引擎 → 标准本地 MCP → 原 Pi/native → 原 write_report 的真实图正控及撤权／旧句柄／跨 owner 负控通过。原 2 项 graph Host tests 2 PASS／0 SKIP；首轮 fixture 字段假设及自有探针断言错误保留。旧 main `7f87aa8` 在独立合成副本正常启动并只读，原任务／native／草稿／报告可读，新入口 404 明确不支持，新增台账保留；合法副本重定位的两件路径修改及原件字节保全分别记录。公开矩阵／来源／安装与回退证据待归档，不把它说成真实业务采用或设备运行。
 
 UI 非作者在 `81a478` 确认新问题：原 Pi 已完成发布、Host 本地 publication 已 succeeded，但自动打开的协作页停在旧本地快照，需切页才使拉取按钮可用。现复用原 Task 的 native 结束／run.settled／完整 snapshot 和明确恢复 readback 事件，通知界面重读**本机已保存台账**；不调用 GitHub pull、不引入计时器或新模型会话，嵌套工具也可在 run 结束后刷新。此为原源回执展示接线，云端仍只在显式拉取时更新。构建通过；相关 71 项初跑 70 通过、1 项既有测试 Host 超过 10 秒启动界限而失败，同一项无改动单跑 3.98 秒通过，原输出保留。发布回执因果图及修后实际浏览器复验尚待完成，不能将原 UI FAIL 改成通过。
+
+### 交付保全失败的两页展示修正
+
+UI 非作者在 81a478 以真实云端交付和错误文件摘要复现：云端已 delivered、拉取成功、保全报告 failed/content_hash_mismatch、实际 Delivery 台账零条，但工作页显示“尚未拉取到交付”，交付页误显示“待领取”。旧原图与失败记录保留。现交付只读 DTO 复用原 owner 范围的 CloudPull/停止请求，页面用同一可信状态函数；两页独立显示未保全原因与云端状态，不制造成功 DeliveryRef、不提供该失败材料的 Agent 核验入口、无新 GitHub 读取或模型调用。原保全与核验历史继续显示。3 个因果回归先按预期全部 RED，修后整组 42 PASS；最新构建及真实浏览器独立重验待完成。
+
+运行时补充公开包已逐件按原 manifest 校验复制至 [runtime-graph-rollback-81a478](evidence/pm-review/runtime-graph-rollback-81a478/README.md)：48 项原字节，manifest SHA256 `b0db05336612b53617416a60f148245598db838e6114d05ca5bf9bc94776c877`。原失败、10 秒启动超时原因未知及无 SQLite 回退证明等范围限制未改写。待固定提交后的独立 Git 对象和远端接收核验。
+
+固定 81a478 的完整 npm check 仍在执行，已观察到三项失败，尚待结束后诊断，不能报告全量通过；实际最终候选 PR/main Check 和用户截图确认尚未执行。

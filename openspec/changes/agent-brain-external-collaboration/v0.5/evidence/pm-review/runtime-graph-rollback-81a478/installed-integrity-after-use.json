@@ -1,0 +1,9 @@
+{
+  "semanticaVersion": "0.7.0",
+  "wheelSHA256": "faf27d6259ae813ddb44c5213e2f8867592f27e6e3d6b47cea10f1844513799f",
+  "payloadFilesCompared": 491,
+  "missing": [],
+  "mismatch": [],
+  "officialPayloadExactAfterGraphUse": true,
+  "baseSystemSemanticaStillAbsent": true
+}

@@ -1,0 +1,61 @@
+{
+  "unknownPublicationPreserved": true,
+  "autoResumeFalsePreserved": true,
+  "internalChoicePreserved": true,
+  "syntheticUnknownOnly": "Ledger fixture only; no actual outbound occurred",
+  "productCandidate": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "rollbackBinary": "7f87aa8c1454a36e811c3a62929ac14050507ee6",
+  "scope": "Actual normal old host-entry/runHost against explicit quiescent isolated copy of new-candidate synthetic data; passive GET only in old binary",
+  "allAssertionsPassed": true,
+  "projectId": "afd7e715-db48-4670-9e87-a8a64b94a274",
+  "taskId": "ca35d65d-c744-4305-86a2-dd32c55adacb",
+  "workId": "72910556-d234-4878-9206-48b42e0f8720",
+  "grantId": "fa4ec889-5659-4441-b89c-73c07f75de14",
+  "oldSDKVersion": "1.4.0",
+  "oldProjectRead": true,
+  "oldTaskRead": true,
+  "draftPreserved": true,
+  "nativeRetained": true,
+  "originalReportRead": true,
+  "newMarketUnsupported": [
+    {
+      "pathSuffix": "/external-dispatch",
+      "status": 404,
+      "body": "{\"code\":\"not_found\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}"
+    },
+    {
+      "pathSuffix": "/external-dispatch/works/72910556-d234-4878-9206-48b42e0f8720/pull",
+      "status": 404,
+      "body": "{\"code\":\"not_found\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}"
+    },
+    {
+      "pathSuffix": "/local-assets/skill",
+      "status": 404,
+      "body": "{\"code\":\"not_found\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}"
+    }
+  ],
+  "newMarketLedgerRetained": true,
+  "copyFilesChecked": 11,
+  "preexistingRegularFilesUnchangedExceptSQLite": true,
+  "originalFixtureFilesExact": true,
+  "providerRequestsDuringOldReads": 0,
+  "absoluteMappings": [
+    {
+      "relativePath": "data/projects/afd7e715-db48-4670-9e87-a8a64b94a274/project.json",
+      "oldPrefix": "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/rollback-unknown/candidate-original",
+      "newPrefix": "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/rollback-unknown/old-isolated-copy",
+      "beforeSHA256": "c42ed0d9c97d28ba64a403664c19501c01020b816766c59fb880a4cd28122b24",
+      "afterSHA256": "0cc5df4908be332ed010d480582f1174baed76ca47b8c7f7b69d9e697459433b",
+      "scope": "Explicit isolated-copy absolute pointer/cwd remapping only; original file retained unchanged"
+    },
+    {
+      "relativePath": "data/projects/afd7e715-db48-4670-9e87-a8a64b94a274/tasks/ca35d65d-c744-4305-86a2-dd32c55adacb/sessions/2026-11-30T09-43-02-835Z_01a22bd6-1fb2-7296-9aba-778feea09ad3.jsonl",
+      "oldPrefix": "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/rollback-unknown/candidate-original",
+      "newPrefix": "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/rollback-unknown/old-isolated-copy",
+      "beforeSHA256": "55a0675f00900ffcfb1adf287a1622a2fe645b36078515c037ce7e1e0f72a784",
+      "afterSHA256": "3fea3c774d5d1248c82ae9b0fcf95bdb52d19ad55f7e83edf37ba2b1bf2fbd02",
+      "scope": "Explicit isolated-copy absolute pointer/cwd remapping only; original file retained unchanged"
+    }
+  ],
+  "sqliteLimit": "SQLite file/sidecars excluded from byte comparison because normal Host opens it; no business rows were created in this fixture. Native/project/draft/report/external ledger all included."
+}

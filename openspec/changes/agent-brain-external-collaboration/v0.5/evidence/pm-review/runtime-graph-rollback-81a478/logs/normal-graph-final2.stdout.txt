@@ -1,0 +1,10 @@
+file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/source-81a478/tests/fixtures/host-process.ts:24
+    const timer = setTimeout(() => { child.kill('SIGTERM'); reject(new Error('Test Host startup timed out.')); }, 10_000);
+                                                                   ^
+
+Error: Test Host startup timed out.
+    at Timeout.<anonymous> (file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/source-81a478/tests/fixtures/host-process.ts:24:68)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+
+Node.js v25.9.0

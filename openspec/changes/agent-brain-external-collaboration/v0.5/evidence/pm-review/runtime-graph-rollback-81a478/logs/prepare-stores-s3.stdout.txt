@@ -1,0 +1,11 @@
+file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/source-81a478/src/host/semantic-trial-assets.ts:103
+  for (const statement of value.statements) if (!object(statement) || !['row-meaning', 'business-time', 'field', 'source-and-limitations'].includes(String(statement.scope)) || typeof statement.text !== 'string' || !statement.text.trim() || statement.pointer !== undefined && typeof statement.pointer !== 'string' || statement.scope === 'field' && statement.pointer === undefined) throw new Error('S5 invalid explicit statement.');
+                                                                                                                                                                                                                                                                                                                                                                                                  ^
+
+Error: S5 invalid explicit statement.
+    at semanticsInput (file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/source-81a478/src/host/semantic-trial-assets.ts:103:387)
+    at prepareSemanticAssetStores (file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/source-81a478/src/host/semantic-trial-assets.ts:135:21)
+    at async prepareSemanticAdoptionAssets (file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/source-81a478/src/host/semantic-adoption-assets.ts:18:18)
+    at async file:///workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/prepare-stores-s3.ts:19:14
+
+Node.js v25.9.0

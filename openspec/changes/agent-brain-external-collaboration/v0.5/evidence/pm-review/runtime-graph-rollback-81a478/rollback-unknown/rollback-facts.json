@@ -1,0 +1,153 @@
+{
+  "unknownPublicationPreserved": true,
+  "autoResumeFalsePreserved": true,
+  "internalChoicePreserved": true,
+  "syntheticUnknownOnly": "Ledger fixture only; no actual outbound occurred",
+  "productCandidate": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "rollbackBinary": "7f87aa8c1454a36e811c3a62929ac14050507ee6",
+  "scope": "Actual normal old host-entry/runHost against explicit quiescent isolated copy of new-candidate synthetic data; passive GET only in old binary",
+  "allAssertionsPassed": true,
+  "projectId": "afd7e715-db48-4670-9e87-a8a64b94a274",
+  "taskId": "ca35d65d-c744-4305-86a2-dd32c55adacb",
+  "workId": "72910556-d234-4878-9206-48b42e0f8720",
+  "grantId": "fa4ec889-5659-4441-b89c-73c07f75de14",
+  "oldSDKVersion": "1.4.0",
+  "oldProjectRead": true,
+  "oldTaskRead": true,
+  "draftPreserved": true,
+  "nativeRetained": true,
+  "originalReportRead": true,
+  "newMarketUnsupported": [
+    {
+      "pathSuffix": "/external-dispatch",
+      "status": 404,
+      "body": "{\"code\":\"not_found\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}"
+    },
+    {
+      "pathSuffix": "/external-dispatch/works/72910556-d234-4878-9206-48b42e0f8720/pull",
+      "status": 404,
+      "body": "{\"code\":\"not_found\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}"
+    },
+    {
+      "pathSuffix": "/local-assets/skill",
+      "status": 404,
+      "body": "{\"code\":\"not_found\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}"
+    }
+  ],
+  "newMarketLedgerRetained": true,
+  "copyFilesChecked": 11,
+  "preexistingRegularFilesUnchangedExceptSQLite": true,
+  "originalFixtureFilesExact": true,
+  "providerRequestsDuringOldReads": 0,
+  "absoluteMappings": [
+    {
+      "relativePath": "data/projects/afd7e715-db48-4670-9e87-a8a64b94a274/project.json",
+      "oldPrefix": "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/rollback-unknown/candidate-original",
+      "newPrefix": "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/rollback-unknown/old-isolated-copy",
+      "beforeSHA256": "c42ed0d9c97d28ba64a403664c19501c01020b816766c59fb880a4cd28122b24",
+      "afterSHA256": "0cc5df4908be332ed010d480582f1174baed76ca47b8c7f7b69d9e697459433b",
+      "scope": "Explicit isolated-copy absolute pointer/cwd remapping only; original file retained unchanged"
+    },
+    {
+      "relativePath": "data/projects/afd7e715-db48-4670-9e87-a8a64b94a274/tasks/ca35d65d-c744-4305-86a2-dd32c55adacb/sessions/2026-11-30T09-43-02-835Z_01a22bd6-1fb2-7296-9aba-778feea09ad3.jsonl",
+      "oldPrefix": "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/rollback-unknown/candidate-original",
+      "newPrefix": "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/rollback-unknown/old-isolated-copy",
+      "beforeSHA256": "55a0675f00900ffcfb1adf287a1622a2fe645b36078515c037ce7e1e0f72a784",
+      "afterSHA256": "3fea3c774d5d1248c82ae9b0fcf95bdb52d19ad55f7e83edf37ba2b1bf2fbd02",
+      "scope": "Explicit isolated-copy absolute pointer/cwd remapping only; original file retained unchanged"
+    }
+  ],
+  "beforeCopyFiles": {
+    "data/auth.json": {
+      "bytes": 142,
+      "sha256": "7b6b6c79da15027003ab02ba5162da0f0931de8c9fe823ab0b37be4d17f01834"
+    },
+    "data/db-link/connections.json": {
+      "bytes": 165,
+      "sha256": "69927b8f3b9deeeefc71b50195cfcb0a6d8fe54dcf37894e7cdec63573454061"
+    },
+    "data/decision-board/decision-board.sqlite3": {
+      "bytes": 122880,
+      "sha256": "f8a2353a6c6d4e69ef7f5f5246d72ac8013fc9bb3f48b6a1a052303d560e01e6"
+    },
+    "data/enterprise-business-materials/catalog.json": {
+      "bytes": 268,
+      "sha256": "6d9f6fd8b22dc8c8378f02c0650310dd7fbf2942fa468e9f43bf226703be23f1"
+    },
+    "data/enterprise-business-materials/index.json": {
+      "bytes": 97,
+      "sha256": "85fba21f7597f460fc767b3f3d162f872c44454782aa21a08433c76b03e3929f"
+    },
+    "data/external-work/ledger.json": {
+      "bytes": 2063,
+      "sha256": "a90e8c33ed72713d6ffd7858cf803e0790f858ae27b0f592176119f92a4ba7d6"
+    },
+    "data/projects/afd7e715-db48-4670-9e87-a8a64b94a274/project.json": {
+      "bytes": 2066,
+      "sha256": "0cc5df4908be332ed010d480582f1174baed76ca47b8c7f7b69d9e697459433b"
+    },
+    "data/projects/afd7e715-db48-4670-9e87-a8a64b94a274/tasks/ca35d65d-c744-4305-86a2-dd32c55adacb/sessions/2026-11-30T09-43-02-835Z_01a22bd6-1fb2-7296-9aba-778feea09ad3.jsonl": {
+      "bytes": 127882,
+      "sha256": "3fea3c774d5d1248c82ae9b0fcf95bdb52d19ad55f7e83edf37ba2b1bf2fbd02"
+    },
+    "data/service-connections/connections.json": {
+      "bytes": 58,
+      "sha256": "bac2052906df1443a2b457c8c76fb4991940115e5bfa000f202f4ec79abef206"
+    },
+    "data/settings.json": {
+      "bytes": 1169,
+      "sha256": "1cdf68361ed4b8d6fe58797c0f66b21180e53d2c0f0f5744d316bc3ec4bfcaed"
+    },
+    "projects/afd7e715-db48-4670-9e87-a8a64b94a274/060_reports/ab17-retained.md": {
+      "bytes": 26,
+      "sha256": "6d4e173499bbd0dd909f6fd574cfc5ad2d96aef9dc2c023ac1e2d027555d12fb"
+    }
+  },
+  "afterCopyFiles": {
+    "data/auth.json": {
+      "bytes": 142,
+      "sha256": "7b6b6c79da15027003ab02ba5162da0f0931de8c9fe823ab0b37be4d17f01834"
+    },
+    "data/db-link/connections.json": {
+      "bytes": 165,
+      "sha256": "69927b8f3b9deeeefc71b50195cfcb0a6d8fe54dcf37894e7cdec63573454061"
+    },
+    "data/decision-board/decision-board.sqlite3": {
+      "bytes": 122880,
+      "sha256": "f8a2353a6c6d4e69ef7f5f5246d72ac8013fc9bb3f48b6a1a052303d560e01e6"
+    },
+    "data/enterprise-business-materials/catalog.json": {
+      "bytes": 268,
+      "sha256": "6d9f6fd8b22dc8c8378f02c0650310dd7fbf2942fa468e9f43bf226703be23f1"
+    },
+    "data/enterprise-business-materials/index.json": {
+      "bytes": 97,
+      "sha256": "85fba21f7597f460fc767b3f3d162f872c44454782aa21a08433c76b03e3929f"
+    },
+    "data/external-work/ledger.json": {
+      "bytes": 2063,
+      "sha256": "a90e8c33ed72713d6ffd7858cf803e0790f858ae27b0f592176119f92a4ba7d6"
+    },
+    "data/projects/afd7e715-db48-4670-9e87-a8a64b94a274/project.json": {
+      "bytes": 2066,
+      "sha256": "0cc5df4908be332ed010d480582f1174baed76ca47b8c7f7b69d9e697459433b"
+    },
+    "data/projects/afd7e715-db48-4670-9e87-a8a64b94a274/tasks/ca35d65d-c744-4305-86a2-dd32c55adacb/sessions/2026-11-30T09-43-02-835Z_01a22bd6-1fb2-7296-9aba-778feea09ad3.jsonl": {
+      "bytes": 127882,
+      "sha256": "3fea3c774d5d1248c82ae9b0fcf95bdb52d19ad55f7e83edf37ba2b1bf2fbd02"
+    },
+    "data/service-connections/connections.json": {
+      "bytes": 58,
+      "sha256": "bac2052906df1443a2b457c8c76fb4991940115e5bfa000f202f4ec79abef206"
+    },
+    "data/settings.json": {
+      "bytes": 1169,
+      "sha256": "1cdf68361ed4b8d6fe58797c0f66b21180e53d2c0f0f5744d316bc3ec4bfcaed"
+    },
+    "projects/afd7e715-db48-4670-9e87-a8a64b94a274/060_reports/ab17-retained.md": {
+      "bytes": 26,
+      "sha256": "6d4e173499bbd0dd909f6fd574cfc5ad2d96aef9dc2c023ac1e2d027555d12fb"
+    }
+  },
+  "sqliteLimit": "SQLite file/sidecars excluded from byte comparison because normal Host opens it; no business rows were created in this fixture. Native/project/draft/report/external ledger all included."
+}

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ExternalWorkSummaryEntry } from '../external-work-types.ts';
 import {
   cancelExternalWork, cloudPhaseView, cloudPullFailureLabel, externalDispatchErrorText, localTime,
-  pauseExternalResume, preservationLabel, pullExternalWork, readTaskExternalDispatch,
+  pauseExternalResume, preservationLabel, preservationFailureReason, unpreservedCloudDeliveries, pullExternalWork, readTaskExternalDispatch,
   resumeExternalResume, resumePendingLabel, type ExternalDispatchView, type ExternalResumeOutcome,
   type ExternalWorkSummaryV2Entry,
 } from './external-dispatch-client.ts';
@@ -210,6 +210,7 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
             const executor = snapshot?.proofStatus === 'verified' ? snapshot.claim?.principal ?? null : v2 ? null : work.claim?.principal ?? null;
             const template = work.publicationTemplate ?? work.issuePreview ?? null;
             const deliveries = work.deliveryPreservation ?? [];
+            const unpreserved = unpreservedCloudDeliveries(pull);
             return <div className="ed-stack" key={work.workId}>
               {v2 && <section className="ed-card ed-sync-card" aria-label="GitHub 进展快照">
                 <div className="ed-card-body">
@@ -254,7 +255,7 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
                   </div>
                   <dl className="ed-meta section-space">
                     <div><dt>工单</dt><dd>{work.publications.find(item => item.action === 'issue-create')?.issueId ? `GitHub Issue #${work.publications.find(item => item.action === 'issue-create')!.issueId} · 本地修订 r${work.revision}` : '尚未确认发布'}</dd></div>
-                    <div><dt>本地保全</dt><dd>{deliveries.length ? `${deliveries.filter(entry => entry.preservation === 'preserved').length}/${deliveries.length} 件已保全${deliveries.some(entry => entry.bodyPreview) ? '，正文可读' : ''}` : snapshot ? '尚未拉取到交付' : '尚未拉取到交付'}</dd></div>
+                    <div><dt>本地保全</dt><dd>{unpreserved.length > 0 && '交付未保全，不能验收。'}{deliveries.length ? `${deliveries.filter(entry => entry.preservation === 'preserved').length}/${deliveries.length} 件已保全${deliveries.some(entry => entry.bodyPreview) ? '，正文可读' : ''}` : unpreserved.length ? '尚无可核验的本地交付。' : '尚未拉取到交付'}</dd></div>
                     <div><dt>原任务核验</dt><dd>{work.latestReview ? `${reviewLabel(work.latestReview).label.replace('核验结论：', '')} · ${work.latestReview.reason}` : work.deliveryCount > 0 ? '交付已到，尚未核验' : '尚未核验'}</dd></div>
                   </dl>
                   <div className="ed-actions section-space">
@@ -293,6 +294,10 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
               {v2 && <section className="ed-card" aria-label="本地保全与原任务核验">
                 <div className="ed-card-head"><h2>本地保全与原任务核验</h2><span className="ed-pill" data-tone="gray">与云端接收分开</span></div>
                 <div className="ed-card-body">
+                  {unpreserved.map(entry => <div className="ed-callout section-space" data-tone={entry.preservation === 'failed' ? 'red' : 'amber'} role="status" key={entry.deliveryId}>
+                    <strong>交付未保全，不能验收</strong>
+                    <p>交付 {shortId(entry.deliveryId)} · {preservationFailureReason(entry.reason)}。未登记成功交付，未交原 Agent 核验；既有交付与核验记录保留。</p>
+                  </div>)}
                   {deliveries.length ? deliveries.map(entry => {
                     const review = reviewLabel(entry.review);
                     return <div className="ed-delivery-row" key={entry.deliveryId}>
@@ -314,7 +319,7 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
                         <span className="ed-muted">单次手动核验；busy/暂停时保留待处理，不自动重试。</span>
                       </div>}
                     </div>;
-                  }) : <p className="ed-muted">尚未拉取到交付；云端交付经拉取保全后在此逐件显示。</p>}
+                  }) : !unpreserved.length && <p className="ed-muted">尚未拉取到交付；云端交付经拉取保全后在此逐件显示。</p>}
                   {resumeOutcome && <div className="ed-callout section-space" data-tone={resumeOutcome.pending.length ? 'amber' : 'green'} role="status">
                     {resumeOutcome.dispatched > 0 && <span>已请原 Agent 核验：本次派发 {resumeOutcome.dispatched} 条。</span>}
                     {resumeOutcome.skipped > 0 && <span> 已跳过 {resumeOutcome.skipped} 条（已有结论或已处理）。</span>}

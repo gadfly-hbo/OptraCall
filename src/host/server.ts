@@ -4438,6 +4438,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
             // S6b additive read-only views: delivery details and the asset allowlist/references.
             if (request.method === 'GET' && (externalDispatchRoute[1] === 'deliveries' || externalDispatchRoute[1] === 'assets')) {
               const works = await externalWorkStore.listWorks({ projectId, taskId });
+              const pulls = externalDispatchRoute[1] === 'deliveries' ? await externalWorkStore.listCloudPulls({ projectId, taskId }) : [];
+              const pullByWork = new Map(pulls.map(pull => [pull.workId, pull]));
               const entries = [];
               for (const work of works) {
                 const grant = await externalWorkStore.getGrant(work.grantId);
@@ -4462,12 +4464,15 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                     externalWorkStore.listReviews(work.workId),
                   ]);
                   const activeClaim = claims.find(claim => claim.status === 'active' && claim.revision === work.revision);
+                  const pull = pullByWork.get(work.workId);
                   entries.push({
                     workId: work.workId, revision: work.revision, status: work.status, summary: work.summary, deliveryCriteria: work.deliveryCriteria, createdAt: work.createdAt,
                     targetExecutor: work.targetExecutor ?? null,
                     publications: publications.map(publication => ({ operationId: publication.operationId, action: publication.action, status: publication.status, ...(publication.issueId === undefined ? {} : { issueId: publication.issueId }) })),
                     claim: activeClaim ? { claimId: activeClaim.claimId, principal: activeClaim.principal, epoch: activeClaim.epoch, leaseDeadline: activeClaim.leaseDeadline, status: activeClaim.status } : null,
                     grant: grantView, deliveries, reviews,
+                    cloudPull: pull ? { lastSuccess: pull.lastSuccess ?? null, lastAttempt: pull.lastAttempt, preserve: pull.preserve ?? null } : null,
+                    stopRequests: await externalWorkStore.listStopRequests(work.workId),
                   });
                 } else {
                   const deliveries = await externalWorkStore.listDeliveries(work.workId);

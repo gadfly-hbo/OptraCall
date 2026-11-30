@@ -1,0 +1,121 @@
+{
+  "candidate": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "snapshotId": "ab8b1d9e-7286-4121-a97d-b1f736df76bd",
+  "counts": {
+    "nodes": 154,
+    "edges": 155
+  },
+  "actualSHACLConstraints": {
+    "conforms": true,
+    "violations": [],
+    "target_hits": {
+      "https://example.invalid/optracall/s3/constraints/EvidenceShape": 309,
+      "https://example.invalid/optracall/s3/constraints/NodeShape": 154,
+      "https://example.invalid/optracall/s3/constraints/EdgeShape": 155,
+      "https://example.invalid/optracall/s3/constraints/BuildSourceShape": 310,
+      "https://example.invalid/optracall/s3/constraints/MetricRefShape": 0,
+      "https://example.invalid/optracall/s3/constraints/MethodRefShape": 0,
+      "https://example.invalid/optracall/s3/constraints/MetricVersionShape": 3,
+      "https://example.invalid/optracall/s3/constraints/MethodVersionShape": 1,
+      "https://example.invalid/optracall/s3/constraints/ConditionShape": 10,
+      "https://example.invalid/optracall/s3/constraints/CoreProjectionShape": 1,
+      "https://example.invalid/optracall/s3/constraints/MethodDependencyShape": 1,
+      "https://example.invalid/optracall/s3/constraints/NetDependencyShape": 3
+    },
+    "projection_counts": {
+      "input_nodes": 154,
+      "input_edges": 155,
+      "projected_nodes": 154,
+      "projected_edges": 155,
+      "source_refs": 811,
+      "build_sources": 310,
+      "condition_states": 10,
+      "rdf_triples": 10422,
+      "shape_triples": 213
+    },
+    "execution": "OntologyEngine.validate_graph -> pyshacl; inference=none",
+    "scope": "Structural source/dependency completeness only; not authority, business truth or OWL reasoning"
+  },
+  "sourceRefs": {
+    "metrics": [
+      {
+        "kind": "sap",
+        "packageId": "optracall-sc01s-retail",
+        "version": "0.2.0",
+        "metricName": "terminal_sales_amount",
+        "publishedHash": "1801976642acd615b9dc9d37865e2c285e2bf3b297db0531f0f77379d91ff3ef"
+      },
+      {
+        "kind": "sap",
+        "packageId": "optracall-sc01s-retail",
+        "version": "0.2.0",
+        "metricName": "retail_refund_amount",
+        "publishedHash": "1801976642acd615b9dc9d37865e2c285e2bf3b297db0531f0f77379d91ff3ef"
+      },
+      {
+        "kind": "sap",
+        "packageId": "optracall-sc01s-retail",
+        "version": "0.2.0",
+        "metricName": "net_retail_sales",
+        "publishedHash": "1801976642acd615b9dc9d37865e2c285e2bf3b297db0531f0f77379d91ff3ef"
+      }
+    ],
+    "method": {
+      "kind": "sap-method",
+      "methodId": "fd13e186-e284-46fd-ba55-ec67995da976",
+      "version": 1,
+      "publishedHash": "b0d078a2442f117b2d56d601a3e7fc04016793becbc4c0ea0db53030e85dcda1"
+    },
+    "enterprise": {
+      "kind": "enterprise",
+      "storeId": "deeccf62-5047-4659-b5b3-7e23deaae622",
+      "materialId": "023cbcaf-23b6-4790-b32a-9346f79eca4e",
+      "revisionId": "755715c2-efb9-4b05-9208-5694b3857695"
+    },
+    "input": {
+      "kind": "data-input",
+      "projectId": "e49fbf71-89eb-4d0a-8541-1050cb3d140c",
+      "datasetId": "0200780c-1016-47e7-bfab-543dbba93854",
+      "inputVersionId": "f530b6a2-09c8-469a-a5c8-288bea18e92c"
+    },
+    "description": {
+      "kind": "data-description",
+      "projectId": "e49fbf71-89eb-4d0a-8541-1050cb3d140c",
+      "datasetId": "0200780c-1016-47e7-bfab-543dbba93854",
+      "inputVersionId": "f530b6a2-09c8-469a-a5c8-288bea18e92c",
+      "descriptionRevisionId": "938cf975-1c53-421b-8dc9-c0ce03a24357"
+    }
+  },
+  "accurateImpactField": "field-orders.gross_amount_yuan",
+  "accurateImpactNode": "FieldRole:a77c4cfd53ea09d368c4bc2ca796b91b824fd7569e13e3578f4aa699d70b4582",
+  "methodNode": "MethodVersion:a22a44ffde31099742a1a1077037483d9a46b4d5592a9bd5e828764ab1945a39",
+  "fixtureProviderCallsDuringPreparation": 0,
+  "publicFixedSourceFiles": {
+    "analysisInput": {
+      "path": "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/fixture-s3-corrected/inputs/approved-public-analysisInput.json",
+      "sha256": "ec996f92bed8c18b5a9809760827a59ddde85d115ad905df96a3dfac7f63372d",
+      "bytes": 13405
+    },
+    "sapPackage": {
+      "path": "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/fixture-s3-corrected/inputs/approved-public-sapPackage.json",
+      "sha256": "e0d83babb8c0675e423586b24564aeacaecbe6623bf51e5ce6834c6f04b8eca1",
+      "bytes": 6468
+    },
+    "method": {
+      "path": "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/fixture-s3-corrected/inputs/approved-public-method.json",
+      "sha256": "6c3f3445321227e9297c1f013c22208741bc6e0e1aa826fec12381d4b6fe6235",
+      "bytes": 6371
+    },
+    "metricExcerpt": {
+      "path": "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/fixture-s3-corrected/inputs/approved-public-metricExcerpt.json",
+      "sha256": "f5e5665c9d4fa9d9dc9dfebf077322e4ab503f5c6813933cf3ee0305c5d88275",
+      "bytes": 10480
+    },
+    "semantics": {
+      "path": "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/graph-verify/fixture-s3-corrected/inputs/approved-public-semantics.json",
+      "sha256": "cba6d083433797acc9ae9ca7874c30803015fd0abe18472187965d9d01d4eb4f",
+      "bytes": 2575
+    }
+  },
+  "fixtureNote": "Original public S3 synthetic input uses gross field; explicit own M2 mapping, not key alias. OriginalStore pipeline strips control fields into a new analysis view. No raw corporate/private/native copied."
+}

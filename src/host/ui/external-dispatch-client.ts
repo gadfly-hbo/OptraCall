@@ -152,6 +152,14 @@ export const preservationLabel = (preservation: string, reason?: string): string
   : preservation === 'unknown' ? '待核'
   : preservation === 'failed' ? `失败（${reason ?? '原因未记录'}）`
   : '未保全';
+/** A pull can preserve its cloud snapshot while failing to create any local DeliveryRef. */
+export const unpreservedCloudDeliveries = (pull: ExternalWorkSummaryV2Entry['cloudPull']) =>
+  pull?.preserve?.processed.filter(entry => entry.preservation === 'failed' || entry.preservation === 'unknown') ?? [];
+export const preservationFailureReason = (reason?: string): string => ({
+  content_hash_mismatch: '文件内容与交付清单不一致', comment_hash_mismatch: '交付评论与云端记录不一致',
+  comment_missing: '交付评论缺失，尚无法核对', missing_pieces: '交付材料缺失或不可读取',
+  file_too_large: '交付文件超过本次保全额度', save_failed: '本机保存失败',
+}[reason ?? ''] ?? '保全原因待核');
 /** 冻结 Demo 的本地时间格式（zh-CN、24 小时制）；无效时间如实返回原值。 */
 export const localTime = (iso: string | undefined | null): string => {
   if (!iso) return '';
@@ -340,6 +348,8 @@ export type ExternalDeliveryWorkEntry = {
   grant: ExternalDeliveryGrantView | null;
   deliveries: ExternalDeliveryRef[];
   reviews: ReviewDecision[];
+  cloudPull?: ExternalWorkSummaryV2Entry['cloudPull'];
+  stopRequests?: ExternalWorkSummaryV2Entry['stopRequests'];
 };
 export type ExternalDeliveriesView = { projectId: string; taskId: string; works: ExternalDeliveryWorkEntry[] };
 /** S6b read-only asset view: the exact allowlist plus delivery-declared references. */
