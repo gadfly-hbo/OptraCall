@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { readSemanticContext, SemanticContextRequestError, type SemanticItem, type SemanticQueryResult, type SemanticGraphResult } from './semantic-context-client.ts';
+import { readSemanticContext, SemanticContextRequestError, type SemanticItem, type SemanticQueryInput, type SemanticQueryResult, type SemanticGraphResult } from './semantic-context-client.ts';
 import { SemanticGraphEvidence } from './SemanticContextPanel.tsx';
 import { externalDispatchErrorText, readExternalDispatchSettings, type ExternalDispatchSettings } from './external-dispatch-client.ts';
 import './external-dispatch.css';
@@ -20,6 +20,7 @@ async function readSkill(projectId: string, taskId: string, file = 'SKILL.md', s
 const title = (item: SemanticItem) => item.title ?? `${item.target.kind} · 准确来源`;
 const version = (item: SemanticItem) => 'version' in item.target ? String(item.target.version) : 'revisionId' in item.target ? item.target.revisionId : '原准确引用';
 const assetError = (fault: unknown) => fault instanceof SemanticContextRequestError ? fault.message : '本次资产读取未完成，原依据和输入保留。';
+const kindsFor = (filter: string): SemanticQueryInput['kinds'] => filter === 'analysis' ? ['sap-method'] : filter === 'semantic' ? ['sap', 'enterprise', 'data-input', 'data-description', 'data-citation', 'data-evidence', 'case-decision', 'case-choice', 'source', 'personal'] : undefined;
 
 /** Human preview reuses original qualified Stores and the pinned Skill reader.
  * The Agent's real MCP calls remain in its original runtime, not this view. */
@@ -33,9 +34,9 @@ export function ExternalAssetAccessPanel({ projectId, taskId, taskName, graphs =
   const [nonce, setNonce] = useState(0), [busy, setBusy] = useState(false), [showGraph, setShowGraph] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
-    setError(''); setBusy(true);
+    setError(''); setBusy(true); setCatalog(undefined);
     Promise.allSettled([
-      readSemanticContext(projectId, taskId, { action: 'find', query: catalogQuery, pageSize: 10 }, controller.signal),
+      readSemanticContext(projectId, taskId, { action: 'find', query: catalogQuery, kinds: kindsFor(filter), pageSize: 10 }, controller.signal),
       readSkill(projectId, taskId, 'SKILL.md', controller.signal),
       readExternalDispatchSettings(controller.signal),
     ]).then(([assets, skillResult, status]) => {
@@ -49,7 +50,7 @@ export function ExternalAssetAccessPanel({ projectId, taskId, taskName, graphs =
     });
     return () => controller.abort();
     // Query is submitted explicitly; typing never reloads or invokes a model.
-  }, [projectId, taskId, nonce, catalogQuery]);
+  }, [projectId, taskId, nonce, catalogQuery, filter]);
   const load = async (item: SemanticItem, continuation?: string | null) => {
     setBusy(true); setError('');
     try { setSelection(await readSemanticContext(projectId, taskId, { action: 'read', target: item.target, ...(continuation ? { continuation } : {}) })); }
@@ -65,11 +66,11 @@ export function ExternalAssetAccessPanel({ projectId, taskId, taskName, graphs =
   const nextPage = async () => {
     if (!catalog?.coverage.continuation || busy) return;
     setBusy(true); setError('');
-    try { setCatalog(await readSemanticContext(projectId, taskId, { action: 'find', query: catalogQuery, pageSize: 10, continuation: catalog.coverage.continuation })); }
+    try { setCatalog(await readSemanticContext(projectId, taskId, { action: 'find', query: catalogQuery, kinds: kindsFor(filter), pageSize: 10, continuation: catalog.coverage.continuation })); }
     catch (fault) { setError(assetError(fault)); }
     finally { setBusy(false); }
   };
-  const items = catalog ? [...catalog.items, ...catalog.unknownTime].filter(item => filter === 'all' || (filter === 'analysis' ? item.target.kind === 'sap-method' : item.target.kind !== 'sap-method')) : [];
+  const items = catalog ? [...catalog.items, ...catalog.unknownTime] : [];
   const observation = settings?.localMcp?.projectId === projectId && settings.localMcp.taskId === taskId ? settings.localMcp : null;
   const skillText = skillRead?.content?.filter(part => part.type === 'text').map(part => part.text ?? '').join('\n') ?? '';
   const references = [...skillText.matchAll(/\]\(([^)]+)\)/g)].map(match => match[1]!).filter(file => /^(references|templates|scripts)\/[a-zA-Z0-9_./-]+$/.test(file) && !file.split('/').includes('..'));
@@ -78,7 +79,7 @@ export function ExternalAssetAccessPanel({ projectId, taskId, taskName, graphs =
     {error && <div className="ed-notice" role="alert">{error}<button type="button" className="text-button" onClick={() => setNonce(value => value + 1)}>重试读取</button></div>}
     <div className="external-work-grid"><div className="ed-stack"><section className="ed-card" aria-label="当前项目可查用的资产">
       <div className="ed-card-head"><h2>当前项目可查用的资产</h2><span className="ed-pill" data-tone={observation?.failure ? 'amber' : 'gray'}>{observation ? observation.failure ? '本地 MCP 需重试' : '本地 MCP 已有会话记录' : '本地 MCP 随原任务按需启动'}</span></div>
-      <div className="ed-card-body"><form className="ed-actions" onSubmit={event => { event.preventDefault(); setCatalogQuery(query.trim()); setNonce(value => value + 1); }}><label>类型 <select value={filter} onChange={event => setFilter(event.target.value)}><option value="all">全部</option><option value="semantic">语义</option><option value="analysis">分析</option></select></label><label>查找 <input value={query} onChange={event => setQuery(event.target.value)} placeholder="名称或关键词" /></label><button type="submit" className="secondary-button" disabled={busy}>查找</button></form>
+      <div className="ed-card-body"><form className="ed-actions ed-asset-filters" onSubmit={event => { event.preventDefault(); setCatalogQuery(query.trim()); setNonce(value => value + 1); }}><label>类型 <select value={filter} disabled={busy} onChange={event => setFilter(event.target.value)}><option value="all">全部</option><option value="semantic">语义</option><option value="analysis">分析</option></select></label><label>查找 <input value={query} onChange={event => setQuery(event.target.value)} placeholder="名称或关键词" /></label><button type="submit" className="secondary-button" disabled={busy}>查找</button></form>
         {busy && <p role="status">正在读取原依据…</p>}
         {items.map(item => <div className="ed-list-row" key={JSON.stringify(item.target)}><div><strong>{title(item)}</strong><small>{item.target.kind} · {version(item)} · {item.state}</small></div><button type="button" className="secondary-button" disabled={busy} onClick={() => void load(item)}>读取准确版本</button></div>)}
         {catalog?.coverage.continuation && <button type="button" className="text-button" disabled={busy} onClick={() => void nextPage()}>下一页原来源</button>}

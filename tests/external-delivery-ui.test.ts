@@ -460,6 +460,29 @@ test('v0.5 assets: no work and no saved graph never invent asset usage or a remo
   } finally { ui.close(); }
 });
 
+test('asset type filtering queries the original full scope from its first page rather than filtering an unrelated current page', async () => {
+  const source = { target: { kind: 'enterprise', storeId: 'original', materialId: 'material', revisionId: 'fixed-1' }, title: '原范围既有语义来源', state: 'available', sha256: memberRef.hash, body: null, range: null, recordedAt: null, businessTime: [], governance: null, declaration: null, relations: [], gaps: [] };
+  const requests: Record<string, any>[] = [];
+  const h = await harness(async (url: string, init: any) => {
+    if (String(url).endsWith('/semantic-context')) {
+      const input = JSON.parse(init.body); requests.push(input);
+      const semantic = input.kinds?.includes('enterprise');
+      return Response.json({ schemaVersion: 1, type: 'optracall.semantic-context-result', action: 'find', state: 'available', items: semantic ? [source] : Array.from({ length: 10 }, (_, index) => ({ ...source, target: { kind: 'sap-method', methodId: `method-${index}`, version: 1 }, title: `其他类型方法-${index}` })), unknownTime: [], indexRevision: null, coverage: { complete: Boolean(semantic), continuation: semantic ? null : 'unfiltered-second-page', gaps: [] } });
+    }
+    return Response.json(String(url).includes('/local-assets/skill') ? { available: false, reason: 'task_skill_not_enabled' } : unverifiedSettings);
+  });
+  const ui = h.mount(h.ExternalAssetAccessPanel, { projectId: 'project-a', taskId: 'task-a', taskName: '原任务', onSwitchPanel: () => {} });
+  try {
+    await ui.settle(); assert.match(ui.text(), /其他类型方法-9/);
+    const select = findAll(ui.tree(), node => node.type === 'select').at(-1)!;
+    select.props.onChange({ target: { value: 'semantic' } });
+    await ui.settle();
+    assert.equal(requests.length, 2); assert.ok(requests[1]!.kinds.includes('enterprise')); assert.ok(!requests[1]!.kinds.includes('sap-method'));
+    assert.equal(requests[1]!.continuation, undefined);
+    assert.match(ui.text(), /原范围既有语义来源/); assert.ok(!ui.text().includes('当前范围尚无匹配来源'));
+  } finally { ui.close(); }
+});
+
 test('S6b settings partition: E09 four frozen sections (GitHub / cloud receiver / local MCP / postponed scope), no simulation buttons', async t => {
   const h = await harness(async (url: string) => String(url).endsWith('/settings') ? Response.json(unverifiedSettings) : Response.json({}));
   const ui = h.mount(h.ExternalDispatchSettings, {});
