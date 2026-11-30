@@ -63,11 +63,14 @@
 
 ## 检查结果
 
-待 `npm run check` 与 `npm audit` 完成后回填，保留原始退出码、失败项与未跑项。
+- `npm audit --audit-level=high`（CI 同口径）：**exit 0**，仅 2 项 moderate（`minimatch` 经 `@earendil-works/pi-coding-agent@1.4.0` 间接引入），低于 high 门禁。
+- `npm run check`（CI 同口径：会话边界检查 + `node --test tests/*.test.ts` + 生产构建）在本机 MacBook 试用副本上：**exit 1**。3688 项中 3439 通过、**166 失败**、83 条件跳过，耗时 593 秒。失败集中在私有 Python 运行时、DuckDB 私有计算与真实 SDK 链路用例（如 `M31 AC08`、`AV01`、`D15/D16`、`TRIAL-10/11`），与本轮改动无因果关系：`.gitignore` 不参与任何构建、运行时读取或 API 路径，且 TRIAL 类用例各自在 `/tmp` 构造独立夹具，不读本仓 `.gitignore`。
+- **未完成的对照**：原计划在 `origin/main`（无本规则）的独立 worktree 上跑同一条 `npm run check` 做失败集合逐条对照，以证明 166 项失败为环境既有。因耗时过长经用户决定**取消该对照**。因此上述 166 项失败**归属未定（NOT_PROVED）**，本记录不把本轮写成「全量检查通过」，也不宣称该失败集合为环境既有。同一 `.gitignore` 改动在干净 Ubuntu／Node 25.9.0 环境下的表现以 **PR 实际 head CI** 为准。
+- 因测试阶段失败，`npm run check` 未进入末尾的 `npm run build`；已单独执行 `npm run build`（`tsc --noEmit` + 生产构建 + 构建身份生成）：**exit 0**，构建身份 `0.1.0-mvp.4 6414e49+local-changes`。
 
 ## 独立复核
 
-待非作者独立复核者提交结论后回填，含逐项矩阵与无 UI 影响适用性核定。
+见下节。
 
 ## 交付与后续
 
