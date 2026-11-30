@@ -479,10 +479,17 @@ test('v0.5 assets: original local sources and pinned Skill are readable without 
     click([reads[0]], () => true); await ui.settle();
     assert.match(ui.text(), /ORIGINAL_METHOD_BODY/);
     assert.match(ui.text(), new RegExp(metricRef.hash));
+    const assetDialog = findAll(ui.tree(), node => node.type === 'dialog').at(-1);
+    assert.ok(assetDialog, 'accurate source text opens in the frozen modal reading surface');
+    click([assetDialog], node => node.type === 'button' && text(node) === '关闭'); await ui.settle();
+    assert.equal(findAll(ui.tree(), node => node.type === 'dialog').length, 0);
     const skillButton = findAll(ui.tree(), node => node.type === 'button' && text(node) === '读取准确版本').at(-1)!;
     click([skillButton], () => true); await ui.settle();
     assert.match(ui.text(), /PINNED_SKILL/);
     assert.match(ui.text(), /读取参考 · references\/method.md/);
+    const skillDialog = findAll(ui.tree(), node => node.type === 'dialog').at(-1);
+    assert.ok(skillDialog, 'the pinned Skill and its references use the same modal contract');
+    click([skillDialog], node => node.type === 'button' && text(node) === '关闭'); await ui.settle();
     assert.ok(calls.every(url => !url.endsWith('/external-dispatch/assets')), 'local reading never depends on work/grant/claim snapshots');
     click(ui.tree(), node => node.type === 'button' && text(node) === '← 原任务');
     assert.deepEqual(counts, { chat: 1 });

@@ -169,3 +169,13 @@ UI 非作者进一步核对原 DOM 后补充：桌面/1024 的原共同 chrome �
 非作者在 1544fb1 使用实际新 helper 再测出一个残余阶段：旧 lease 已结束、record completed、runtime 仍 live 但 close 尚未开始时，busy(ref)/scoped busy 均 false，状态会先 ready，close 开始后又 waiting。该旧阶段 FAIL 保留，不能用69项绿色替代。补充读取原公共 domain.live(ref)，与同 owner 的 scoped closing 共同覆盖从存活、关闭中到真正关闭的全过程；其它任务/项目及新合同 mode 不被并入旧工作，原 unknown 和准入 guard 保留。
 
 永久回归扩充同一公开域测试，在 withSession 结束后、close 调用前先验证 live idle 仍占旧资格；1544 算法准确 RED，修后五文件仍69项、65 PASS/4原平台SKIP/0FAIL、类型检查通过。未增加公共 Interface、Runtime/队列、POST重放或官方SDK修改。独立复核和最后完整候选 Check 仍待完成。
+
+### 恢复确认版正文阅读弹窗
+
+独立 UI 在 c419ed0 按冻结 Demo 比对后，将资产、固定 Skill／同包参考、已有图及保全文件的内联阅读判为实质差异；最终该轮 171 条为 153 限定通过、5 FAIL、7 有据不适用、6 待执行，早期草稿 158 通过结论仍保留而不沿用。PM 实际浏览冻结 702fcc05 的语义、Skill、参考、图及交付文件弹窗，核实桌面570px／390视口356px和关闭入口。原确认版 spec、任务清单、Demo 字节未改。
+
+修正复用产品原生 dialog 模式与现有准确读取端口：人类浏览资产、Skill、同包参考、已有图和保全文件的正文均进入独立阅读弹窗；图只展示原任务已保存结果，文件仍核原 owner／逻辑路径／偏移与保全摘要。没有新增 Runtime、资产副本或自动模型／MCP／GitHub 拉取。原报告来源 drawer 合同不变。关闭与 owner 切换中止未完成请求，迟回包不重新打开；续页／参考沿同一弹窗保留原触发点，关闭返回触发入口，长正文提供可键盘滚动的独立区域。文件读取失败仍明确标注上次成功预览，不把变化字节冒充新验证结果。
+
+三文件 67 项全部通过、无跳过，类型检查及产品构建通过；这只证明本次组件回归，真实产品的焦点、Escape／遮罩关闭、长正文滚动、取消／失败恢复、三视口与明暗主题尚待固定提交后独立浏览器复核。不能将旧内联 FAIL 或最终 UI 门禁改写为已通过。
+
+独立 CNR 1544fb1 残余 FAIL 原包11件和 e53ddef 最终限定 PASS 原包10件、原 UI 历史公开最小包111件及引用更正，均按各自 manifest 逐项字节与 SHA256 校验复制。e53 复核真实旧域存活／关闭中／关闭后分别 waiting／waiting／ready，并验证原首次 review POST202；仅 CNR P2 范围关闭，不代替 UI 或完整检查。UI 旧矩阵引用9404/revoke-facts.json的更正单独附录指向 skill-http-revoke-facts.json，旧矩阵不修改。最终候选的 Git 对象／远端副本仍待读回。

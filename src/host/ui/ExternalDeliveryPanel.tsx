@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ExternalReadDialog } from './ExternalReadDialog.tsx';
 import type { ExternalAssetRef, ExternalDeliveryRef, ReviewDecision } from '../external-work-types.ts';
 import { externalDispatchErrorText, localTime, preservationFailureReason, unpreservedCloudDeliveries, readTaskExternalDeliveries, type ExternalDeliveryWorkEntry } from './external-dispatch-client.ts';
 import { externalWorkStatusView, type WorkStatusTone } from './ExternalWorkPanel.tsx';
@@ -52,22 +53,30 @@ function verificationRows(delivery: ExternalDeliveryRef, review: ReviewDecision 
 
 function PreservedFilePreview({ projectId, taskId, deliveryId, logicalPath }: { projectId: string; taskId: string; deliveryId: string; logicalPath: string }) {
   const [value, setValue] = useState<{ text: string | null; binary: boolean; sha256: string; bytes: number; offset: number; nextOffset: number | null }>();
-  const [error, setError] = useState(''), [busy, setBusy] = useState(false);
-  const read = async (offset = 0) => {
-    setBusy(true); setError('');
+  const [error, setError] = useState(''), [busy, setBusy] = useState(false), [open, setOpen] = useState(false);
+  const controllerRef = useRef<AbortController | null>(null), trigger = useRef<HTMLElement | null>(null);
+  useEffect(() => () => { controllerRef.current?.abort(); controllerRef.current = null; }, []);
+  const close = () => { controllerRef.current?.abort(); controllerRef.current = null; setBusy(false); setOpen(false); };
+  const read = async (offset = 0, button?: HTMLElement) => {
+    if (!open) trigger.current = button ?? (document.activeElement as HTMLElement | null);
+    controllerRef.current?.abort(); const controller = new AbortController(); controllerRef.current = controller;
+    setOpen(true); setBusy(true); setError('');
     try {
-      const response = await fetch(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}/external-dispatch/deliveries/${encodeURIComponent(deliveryId)}/file?logicalPath=${encodeURIComponent(logicalPath)}&offset=${offset}`, { cache: 'no-store', credentials: 'same-origin', mode: 'same-origin', headers: { 'x-optracall-client': '1' } });
+      const response = await fetch(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}/external-dispatch/deliveries/${encodeURIComponent(deliveryId)}/file?logicalPath=${encodeURIComponent(logicalPath)}&offset=${offset}`, { signal: controller.signal, cache: 'no-store', credentials: 'same-origin', mode: 'same-origin', headers: { 'x-optracall-client': '1' } });
       const result = await response.json();
       if (!response.ok) throw new Error(result.code === 'external_delivery_preserved_bytes_mismatch' ? '保全文件字节已变化，未展示新内容；原记录与上次预览保持。' : result.message ?? '保全文件暂不可读取，原记录保持。');
       if (result.deliveryId !== deliveryId || result.logicalPath !== logicalPath || result.offset !== offset) throw new Error('文件回包归属不匹配，原预览保持。');
-      setValue(result);
-    } catch (fault) { setError(fault instanceof Error ? fault.message : '保全文件读取失败'); }
-    finally { setBusy(false); }
+      if (!controller.signal.aborted) setValue(result);
+    } catch (fault) { if (!controller.signal.aborted) setError(fault instanceof Error ? fault.message : '保全文件读取失败'); }
+    finally { if (controllerRef.current === controller) { controllerRef.current = null; setBusy(false); } }
   };
   return <div className="section-space">
-    <button type="button" className="secondary-button" disabled={busy} onClick={() => void read()}>查看已保全内容 · {logicalPath}</button>
-    {error && <p role="alert" className="ed-notice">{error}</p>}
-    {value && <div><p className="ed-muted">上次成功读取已复核字节和 sha256；{value.bytes} B · 字符偏移 {value.offset}</p>{value.binary ? <p>二进制附件，当前不提供文本预览；保全字节及摘要已核对。</p> : <pre className="ed-file-body">{value.text}</pre>}{value.nextOffset !== null && <button type="button" className="text-button" disabled={busy} onClick={() => void read(value.nextOffset!)}>继续读取原文件</button>}<button type="button" className="text-button" onClick={() => setValue(undefined)}>收起预览</button></div>}
+    <button type="button" className="secondary-button" disabled={busy} onClick={event => void read(0, event.currentTarget)}>查看已保全内容 · {logicalPath}</button>
+    {open && <ExternalReadDialog title={logicalPath} description="已保全产物的本机读取；原 Agent 的业务核验另行记录。" returnFocusTo={trigger.current} resetKey={value?.offset ?? -1} onClose={close}>
+      {busy && <p role="status">正在核对并读取保全字节…</p>}
+      {error && <p role="alert" className="ed-notice" data-tone="error">{error}</p>}
+      {value && <div><p className="ed-muted">上次成功读取已复核字节和 sha256；{value.bytes} B · 字符偏移 {value.offset}</p><p className="ed-mono">sha256：{value.sha256}</p>{value.binary ? <p>二进制附件，当前不提供文本预览；保全字节及摘要已核对。</p> : <pre className="ed-file-body">{value.text}</pre>}{value.nextOffset !== null && <button type="button" className="text-button" disabled={busy} onClick={() => void read(value.nextOffset!)}>继续读取原文件</button>}</div>}
+    </ExternalReadDialog>}
   </div>;
 }
 
@@ -88,7 +97,7 @@ function ManifestSection({ projectId, taskId, delivery, review }: { projectId: s
           <p>revision {delivery.revision} · 已保存字节 · {bytesLabel(entry.bytes)}</p>
           <p className="ed-mono">本机保全摘要 sha256：{entry.sha256}</p>
           {review && <p>核验状态：{reviewedState(review).label}</p>}
-          <PreservedFilePreview projectId={projectId} taskId={taskId} deliveryId={delivery.deliveryId} logicalPath={entry.logicalPath} />
+          <PreservedFilePreview key={JSON.stringify([projectId, taskId, delivery.deliveryId, entry.logicalPath])} projectId={projectId} taskId={taskId} deliveryId={delivery.deliveryId} logicalPath={entry.logicalPath} />
         </div>
       </div>)}
       {(delivery.links ?? []).map(entry => <div className="ed-manifest-item" key={entry.logicalPath}>

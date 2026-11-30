@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ExternalReadDialog } from './ExternalReadDialog.tsx';
 import { readSemanticContext, SemanticContextRequestError, type SemanticItem, type SemanticQueryInput, type SemanticQueryResult, type SemanticGraphResult } from './semantic-context-client.ts';
 import { SemanticGraphEvidence } from './SemanticContextPanel.tsx';
 import { externalDispatchErrorText, readExternalDispatchSettings, type ExternalDispatchSettings } from './external-dispatch-client.ts';
@@ -31,7 +32,14 @@ export function ExternalAssetAccessPanel({ projectId, taskId, taskName, graphs =
   const [skillRead, setSkillRead] = useState<SkillView>();
   const [settings, setSettings] = useState<ExternalDispatchSettings>();
   const [error, setError] = useState(''), [query, setQuery] = useState(''), [catalogQuery, setCatalogQuery] = useState(''), [filter, setFilter] = useState('all');
-  const [nonce, setNonce] = useState(0), [busy, setBusy] = useState(false), [showGraph, setShowGraph] = useState(false);
+  const [nonce, setNonce] = useState(0), [busy, setBusy] = useState(false);
+  const [preview, setPreview] = useState<'asset' | 'skill' | 'graph' | null>(null);
+  const [readBusy, setReadBusy] = useState(false), [readError, setReadError] = useState(''), [readSequence, setReadSequence] = useState(0);
+  const readController = useRef<AbortController | null>(null), trigger = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    setPreview(null); setSelection(undefined); setSkillRead(undefined); setReadError(''); setReadBusy(false);
+    return () => { readController.current?.abort(); readController.current = null; };
+  }, [projectId, taskId]);
   useEffect(() => {
     const controller = new AbortController();
     setError(''); setBusy(true); setCatalog(undefined);
@@ -51,17 +59,34 @@ export function ExternalAssetAccessPanel({ projectId, taskId, taskName, graphs =
     return () => controller.abort();
     // Query is submitted explicitly; typing never reloads or invokes a model.
   }, [projectId, taskId, nonce, catalogQuery, filter]);
-  const load = async (item: SemanticItem, continuation?: string | null) => {
-    setBusy(true); setError('');
-    try { setSelection(await readSemanticContext(projectId, taskId, { action: 'read', target: item.target, ...(continuation ? { continuation } : {}) })); }
-    catch (fault) { setError(assetError(fault)); }
-    finally { setBusy(false); }
+  const closePreview = () => {
+    readController.current?.abort(); readController.current = null;
+    setReadBusy(false); setPreview(null);
   };
-  const loadSkill = async (file = 'SKILL.md') => {
-    setBusy(true); setError('');
-    try { setSkillRead(await readSkill(projectId, taskId, file)); }
-    catch (fault) { setError(fault instanceof Error ? fault.message : '固定包读取失败，未换用最新版。'); }
-    finally { setBusy(false); }
+  const beginRead = (kind: 'asset' | 'skill', button?: HTMLElement) => {
+    if (!preview) trigger.current = button ?? (document.activeElement as HTMLElement | null);
+    readController.current?.abort();
+    const controller = new AbortController(); readController.current = controller;
+    setPreview(kind); setReadBusy(true); setReadError('');
+    return controller;
+  };
+  const load = async (item: SemanticItem, continuation?: string | null, button?: HTMLElement) => {
+    if (!continuation) setSelection(undefined);
+    const controller = beginRead('asset', button);
+    try {
+      const result = await readSemanticContext(projectId, taskId, { action: 'read', target: item.target, ...(continuation ? { continuation } : {}) }, controller.signal);
+      if (!controller.signal.aborted) { setSelection(result); setReadSequence(value => value + 1); }
+    } catch (fault) { if (!controller.signal.aborted) setReadError(assetError(fault)); }
+    finally { if (readController.current === controller) { readController.current = null; setReadBusy(false); } }
+  };
+  const loadSkill = async (file = 'SKILL.md', button?: HTMLElement) => {
+    setSkillRead(undefined);
+    const controller = beginRead('skill', button);
+    try {
+      const result = await readSkill(projectId, taskId, file, controller.signal);
+      if (!controller.signal.aborted) { setSkillRead(result); setReadSequence(value => value + 1); }
+    } catch (fault) { if (!controller.signal.aborted) setReadError(fault instanceof Error ? fault.message : '固定包读取失败，未换用最新版。'); }
+    finally { if (readController.current === controller) { readController.current = null; setReadBusy(false); } }
   };
   const nextPage = async () => {
     if (!catalog?.coverage.continuation || busy) return;
@@ -81,16 +106,38 @@ export function ExternalAssetAccessPanel({ projectId, taskId, taskName, graphs =
       <div className="ed-card-head"><h2>当前项目可查用的资产</h2><span className="ed-pill" data-tone={observation?.failure ? 'amber' : 'gray'}>{observation ? observation.failure ? '本地 MCP 需重试' : '本地 MCP 已有会话记录' : '本地 MCP 随原任务按需启动'}</span></div>
       <div className="ed-card-body"><form className="ed-actions ed-asset-filters" onSubmit={event => { event.preventDefault(); setCatalogQuery(query.trim()); setNonce(value => value + 1); }}><label>类型 <select value={filter} disabled={busy} onChange={event => setFilter(event.target.value)}><option value="all">全部</option><option value="semantic">语义</option><option value="analysis">分析</option></select></label><label>查找 <input value={query} onChange={event => setQuery(event.target.value)} placeholder="名称或关键词" /></label><button type="submit" className="secondary-button" disabled={busy}>查找</button></form>
         {busy && <p role="status">正在读取原依据…</p>}
-        {items.map(item => <div className="ed-list-row" key={JSON.stringify(item.target)}><div><strong>{title(item)}</strong><small>{item.target.kind} · {version(item)} · {item.state}</small></div><button type="button" className="secondary-button" disabled={busy} onClick={() => void load(item)}>读取准确版本</button></div>)}
+        {items.map(item => <div className="ed-list-row" key={JSON.stringify(item.target)}><div><strong>{title(item)}</strong><small>{item.target.kind} · {version(item)} · {item.state}</small></div><button type="button" className="secondary-button" disabled={busy || readBusy} onClick={event => void load(item, undefined, event.currentTarget)}>读取准确版本</button></div>)}
         {catalog?.coverage.continuation && <button type="button" className="text-button" disabled={busy} onClick={() => void nextPage()}>下一页原来源</button>}
         {catalog && !items.length && <p className="ed-muted">当前范围尚无匹配来源；未改用其他项目或未授权资料。</p>}
-        {filter !== 'semantic' && <div className="ed-list-row"><div><strong>{skill?.skill?.id ?? '本任务固定 Skill 与参考'}</strong><small>{skill?.available ? `${skill.skill?.version} · 原启用包` : skill?.reason ?? '状态尚待读取'}</small></div>{skill?.available && <button type="button" className="secondary-button" disabled={busy} onClick={() => void loadSkill()}>读取准确版本</button>}</div>}
-        <button type="button" className="secondary-button section-space" onClick={() => setShowGraph(value => !value)}>查看已有语义图及来源</button>
+        {filter !== 'semantic' && <div className="ed-list-row"><div><strong>{skill?.skill?.id ?? '本任务固定 Skill 与参考'}</strong><small>{skill?.available ? `${skill.skill?.version} · 原启用包` : skill?.reason ?? '状态尚待读取'}</small></div>{skill?.available && <button type="button" className="secondary-button" disabled={busy || readBusy} onClick={event => void loadSkill('SKILL.md', event.currentTarget)}>读取准确版本</button>}</div>}
+        <button type="button" className="secondary-button section-space" onClick={event => { trigger.current = event.currentTarget; setPreview('graph'); setReadError(''); }}>查看已有语义图及来源</button>
         <p className="ed-muted section-space">Agent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。</p>
       </div></section>
-      {selection && <section className="ed-card" aria-label="准确来源正文"><div className="ed-card-head"><h2>准确来源正文</h2><button type="button" className="text-button" onClick={() => setSelection(undefined)}>收起正文</button></div><div className="ed-card-body">{selection.items.map(item => <article key={JSON.stringify(item.target)}><h3>{title(item)}</h3><p className="ed-muted">{version(item)} · {item.state}</p><pre className="ed-file-body">{item.body ?? item.code ?? '本次未取得正文；原引用与版本保持。'}</pre><details><summary>准确来源、摘要与范围</summary><pre className="ed-file-body">{JSON.stringify({ target: item.target, sha256: item.sha256, range: item.range, gaps: item.gaps }, null, 2)}</pre></details>{selection.coverage.continuation && <button type="button" className="text-button" disabled={busy} onClick={() => void load(item, selection.coverage.continuation)}>继续读取原版本</button>}</article>)}</div></section>}
-      {skillRead && <section className="ed-card" aria-label="固定 Skill 正文与参考"><div className="ed-card-head"><h2>{skillRead.skill?.id} · {skillRead.file}</h2><button type="button" className="text-button" onClick={() => setSkillRead(undefined)}>收起 Skill</button></div><div className="ed-card-body"><p>{skillRead.skill?.version} · 固定原包</p><pre className="ed-file-body">{skillText}</pre><p className="ed-mono">包 sha256：{skillRead.skill?.sha256}</p>{[...new Set(references)].map(file => <button type="button" className="text-button" disabled={busy} key={file} onClick={() => void loadSkill(file)}>读取参考 · {file}</button>)}<p className="ed-muted">脚本仅作为原包文字查看；不在此执行。</p></div></section>}
-      {showGraph && <section className="ed-card" aria-label="已有语义图及准确来源"><div className="ed-card-head"><h2>已有语义图及准确来源</h2></div><div className="ed-card-body">{graphs.length ? graphs.map((result, index) => <SemanticGraphEvidence key={index} result={result} />) : <p className="ed-muted">本任务尚无已保存的语义图读取记录。原 Agent 可按需查询当前合格快照；本页不新建图，也不把普通正文当作图查询成功。</p>}</div></section>}
     </div><aside className="ed-stack"><section className="ed-card"><div className="ed-card-body"><h3>读取与外发分开</h3><p>这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。</p><p className="ed-muted">同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。</p>{onOpenSettings && <button type="button" className="text-button" onClick={onOpenSettings}>连接状态</button>}</div></section><section className="ed-card"><div className="ed-card-body"><h3>失败时保留依据</h3><p className="ed-muted">缺件、错版本或资格变化有明确结果，不静默改读最新版；{taskName} 的草稿、原报告和历史引用保持。</p></div></section></aside></div>
-  </div></div>;
+  </div>{preview && <ExternalReadDialog
+    title={preview === 'asset' ? selection?.items.length === 1 ? title(selection.items[0]) + ' · ' + version(selection.items[0]) : '准确来源正文'
+      : preview === 'skill' ? skillRead?.available ? (skillRead.skill?.id ?? '固定 Skill') + ' / ' + (skillRead.file ?? 'SKILL.md') : '本任务固定 Skill 与参考'
+      : '已有语义图及准确来源'}
+    description="当前任务原权限内的准确版本；查看不等于 Agent 已采用，也不会自动外发。"
+    returnFocusTo={trigger.current} resetKey={readSequence} onClose={closePreview}>
+    {readBusy && <p role="status">正在读取准确版本…</p>}
+    {readError && <p role="alert" className="ed-notice" data-tone="error">{readError}</p>}
+    {preview === 'asset' && selection && <>
+      {!selection.items.length && <p className="ed-muted">本次未取得可展示的准确正文；原引用与版本保持，不改用最新版。</p>}
+      {selection.items.map(item => <article key={JSON.stringify(item.target)}><h3>{title(item)}</h3><p className="ed-muted">{version(item)} · {item.state}</p>
+        <pre className="ed-file-body">{item.body ?? item.code ?? '本次未取得正文；原引用与版本保持。'}</pre>
+        <details><summary>准确来源、摘要与范围</summary><pre className="ed-file-body">{JSON.stringify({ target: item.target, sha256: item.sha256, range: item.range, gaps: item.gaps }, null, 2)}</pre></details>
+        {selection.coverage.continuation && <button type="button" className="text-button" disabled={readBusy} onClick={() => void load(item, selection.coverage.continuation)}>继续读取原版本</button>}
+      </article>)}
+    </>}
+    {preview === 'skill' && skillRead && <>
+      {!skillRead.available ? <p role="alert">{skillRead.reason ?? '当前未取得固定 Skill；原版本保持。'}</p> : <>
+        <p>{skillRead.skill?.id} · {skillRead.skill?.version} · 固定原包 · {skillRead.file ?? 'SKILL.md'}</p><pre className="ed-file-body">{skillText}</pre>
+        <p className="ed-mono">包 sha256：{skillRead.skill?.sha256}</p>
+        {[...new Set(references)].map(file => <button type="button" className="text-button" disabled={readBusy} key={file} onClick={() => void loadSkill(file)}>读取参考 · {file}</button>)}
+      </>}
+      <p className="ed-muted">脚本仅作为原包文字查看；不在此执行。</p>
+    </>}
+    {preview === 'graph' && (graphs.length ? graphs.map((result, index) => <SemanticGraphEvidence key={index} result={result} />) : <p className="ed-muted">本任务尚无已保存的语义图读取记录。原 Agent 可按需查询当前合格快照；本页不新建图，也不把普通正文当作图查询成功。</p>)}
+  </ExternalReadDialog>}</div>;
 }

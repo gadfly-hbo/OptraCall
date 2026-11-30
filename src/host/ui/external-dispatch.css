@@ -257,6 +257,18 @@ body:has(.ed-drawer-backdrop) { overflow: hidden; }
 .task-external-shell > .task-view-head { margin-top: 26px; margin-bottom: 18px; }
 .task-external-shell .external-work-scroll { padding-top: 12px; }
 .ed-file-body { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 560px; overflow: auto; font: 13px/1.7 var(--font-family, sans-serif); }
+dialog.external-read-dialog { width: min(570px, calc(100vw - 34px)); max-width: none; max-height: calc(100dvh - 34px); margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-md); overflow: hidden; }
+dialog.external-read-dialog[open] { display: flex; flex-direction: column; }
+dialog.external-read-dialog::backdrop { background: #18121f78; backdrop-filter: blur(3px); }
+.external-read-dialog-head { flex: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 22px 16px; border-bottom: 1px solid var(--line); }
+.external-read-dialog-head > div { min-width: 0; }
+.external-read-dialog-head h2 { margin: 0 0 6px; font-size: 20px; line-height: 1.4; overflow-wrap: anywhere; }
+.external-read-dialog-head p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.external-read-dialog-head > button { flex-shrink: 0; }
+.external-read-dialog-body { flex: 1 1 auto; min-height: 0; padding: 18px 22px; overflow: auto; overscroll-behavior: contain; font-size: 13px; line-height: 1.7; }
+.external-read-dialog-body:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.external-read-dialog-body .ed-file-body { max-height: none; overflow: visible; }
+.external-read-dialog-foot { flex: 0 0 auto; display: flex; justify-content: flex-end; padding: 12px 22px; border-top: 1px solid var(--line); background: var(--surface); }
 .task-workspace-main > .workspace-conversation-task,
 .task-workspace-main > .task-workflow-disclosure { width: 100%; max-width: none; }
 .task-view-head { align-items: flex-start; }
