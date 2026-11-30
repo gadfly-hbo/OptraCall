@@ -1,2 +1,4 @@
 * -text
 *.csv whitespace=cr-at-eol
+# Immutable test stdout retains assertion indentation and terminal blank lines.
+*.log -whitespace
