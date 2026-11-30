@@ -17,7 +17,7 @@
 - [x] 05 记录无 UI 影响分析与截图不适用理由，由非作者独立复核核定。
 - [x] 06 完成职责边界与复用检查结论。
 - [x] 07 非作者独立复核完成：结论 PASS、无阻断项；无 UI 影响核定成立，Demo 与截图门禁核定为「有依据的不适用」。
-- [ ] 08 PR 实际 head CI 通过并获授权 squash 合并、`main` push CI 通过、本地 `main` 安全快进（待执行后回填）。
+- [x] 08 PR 实际 head CI 通过并获授权 squash 合并、`main` push CI 通过、本地 `main` 安全快进：已完成，实际身份见「合并交付与原位归档」节。
 
 ## 复现与修正
 
@@ -114,8 +114,28 @@ PR #160 首次 CI（attempt 1，head `fd25a9e`，Ubuntu／Node 25.9.0）：3688 
 
 **本轮范围外**：不切换 Mac mini 运行服务、不操作设备安装、不调用真实模型、不做用户产品验收、不改依赖与锁文件、不改 Pi SDK 或 Semantica 版本、不触碰 Host／Agent 职责边界。用户侧最终产品验收单独记录。
 
-**待执行（合并获准后）**：squash 合并 `main` → 核对 `main` push CI → 本地 `main` 安全快进 → 清理本轮临时 worktree → 按实际执行回填本节与清单 08，并按本仓既有惯例在本目录原位补「合并交付与原位归档」节，不移动路径、不回写既有失败记录。
+**交付收尾（均已完成）**：squash 合并 `main` → 核对 `main` push CI → 本地 `main` 安全快进 → 清理本轮临时 worktree → 回填本节与清单 08 → 按本仓既有惯例在本目录原位补「合并交付与原位归档」节，不移动路径、不回写既有失败记录。实际身份见下节。
 
 **回退方式与数据影响**：本轮只新增一条 `.gitignore` 匹配规则，不改产品代码、不改数据结构、不改持久化格式、不迁移或删除任何用户数据。回退只需从 `.gitignore` 移除该行，不影响 `~/.optracall/`、`~/OptraCallProjects/` 及任何已产生的项目、会话与报告；已按该规则忽略的本地 `.qoder/` 目录内容不受回退影响。
 
 **已知限制**：本机 `npm run check` 的 166 项失败与被取消的基线对照（归属 NOT_PROVED）、PR CI attempt 1 的 CNR-A4 失败（既有时序竞态）均如实保留，未改写为通过；干净环境的权威结论以 PR 实际 head CI 为准。
+
+## 合并交付与原位归档
+
+用户在会话中先选择「开 PR 合入 main（推荐）」，并在中断后明确「继续完成吧，不撤回了」，据此执行 PR→CI→合并→本地快进。
+
+| 对象 | 实际身份与结果 |
+| --- | --- |
+| 唯一功能 PR | [#160](https://github.com/gadfly-hbo/OptraCall/pull/160)，实际 head `fb5fad3da02e8f3b8aa5708ebd60579d58bfdcf8`，base `418a8f8a2d6c627cd1984a4e87924b1349228bb2`；分支 `work/qoder/ignore-qoder-dir`，4 个提交（`6414e49` 规则、`fd25a9e`／`b316994`／`fb5fad3` 结果记录），无 UI 影响故未提 UI Demo |
+| 实际 head CI | [Check #46346122787](https://github.com/gadfly-hbo/OptraCall/actions/runs/46346122787)，attempt 1，event pull_request，实际 checkout 为上述完整 head，**success**；Ubuntu／Node 25.9.0，3688 项／3491 PASS／0 FAIL／197 条件 SKIP，会话边界检查、类型检查、生产构建与高危依赖审计通过 |
+| 首次 CI 失败记录（保留） | [Check #46343100801](https://github.com/gadfly-hbo/OptraCall/actions/runs/46343100801) attempt 1（head `fd25a9e`）**exit 1**：3688 项中 3490 PASS／**1 FAIL**／197 条件 SKIP，唯一失败为 `tests/conclusion-review-handoff.test.ts:157` 的 `CNR-A4`（`session_busy` 409 而非 202）。原失败记录保留，不改写为通过 |
+| 同一 head 重跑结案 | 同一 run `46343100801` **attempt 2**（同一 tree `fd25a9e`）**success**：3688 项／3491 PASS／0 FAIL／197 条件 SKIP。候选与未修改基线 `418a8f8` 单独运行该用例各 3/3 通过，基线自身 `main` push CI（run `46162749047`）亦已通过该用例；该失败确认为既有时序竞态，非本轮引入。按规范不把无关 flaky 用例修复塞进本轮改动 |
+| squash 与完整树 | `2908ac083fcdac1758b93acdf757aa946705c280`，唯一父提交 `418a8f8`；与受检 head 完整树同为 `10d225f206eec6653c9dee0649aee3bdc72af177`，**没有合并引入的未验源码变化** |
+| 本地 main 快进 | 本机 MacBook 试用副本 `/Users/huangbo/Dev/OptraCall` 干净，从 `418a8f8` 经 `merge --ff-only origin/main` 到 `2908ac0`；临时基线 worktree（`/tmp/optracall-baseline-ignore-qoder-dir`）已用 `git worktree remove` 并删除残留目录（575M，含复制的 `node_modules`），本地任务分支 `work/qoder/ignore-qoder-dir` 已删除；无 reset、stash、clean 或强切，未切换运行服务 |
+| 构建身份 | 合并后在干净工作树执行 `npm run build`（exit 0），构建身份 `commit 2908ac0…`、tree `10d225f2…`、`dirty=false`、version `0.1.0-mvp.4`，与 HEAD 一致，启动入口不再触发 `build_checkout_mismatch` |
+| 合并 main CI | [Check #46348547110](https://github.com/gadfly-hbo/OptraCall/actions/runs/46348547110)，实际 head `2908ac083fcdac1758b93acdf757aa946705c280`、event push、attempt 1，**success**；Ubuntu／Node 25.9.0，3688 项／3491 PASS／0 FAIL／197 条件 SKIP，会话边界检查、类型检查、生产构建与高危依赖审计通过。与 PR head 证据分别核对，原告警与条件 SKIP 保留 |
+| 更新流程前置复核 | 合并并快进后本地「更新并启动」六项前置全部满足：分支为 `main`、toplevel 与 realpath 一致、origin 为官方 URL、工作树含未跟踪文件亦为空、本地不超前／不分叉（`0 0`）、`.git` 为真实目录；`.qoder/` 经 `git check-ignore -v` 命中 `.gitignore:30:/.qoder/`，`git status` 中零条目 |
+
+沿用本仓 weather-mcp、trade-area-mcp 等 OpenSpec 惯例，本目录**原位**保留规格、结果、独立复核报告、候选清单与本地证据位置，不移动路径、不回写既有清单。本机 166 项失败、被用户取消的基线对照（归属 NOT_PROVED）、PR CI attempt 1 的 CNR-A4 失败与独立复核者的未验证项**继续保留**，不因合并而改写为通过。
+
+本归档只更新本目录的结果记录，不改产品源码、测试、依赖、锁文件、构建产物或真实数据；其自身提交的身份、推送、实际 `main` push CI 与最终本地 `main` 快进以 Git／Actions 与实际执行记录核定，不为自引用无限追加提交。用户侧设备运行采用与最终产品验收单独记录，本归档不提升为产品验收。
