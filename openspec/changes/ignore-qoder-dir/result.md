@@ -16,7 +16,7 @@
 - [x] 04 跑 CI 同口径适用检查（`npm run check`），记录完整退出码与失败／跳过项。
 - [x] 05 记录无 UI 影响分析与截图不适用理由，由非作者独立复核核定。
 - [x] 06 完成职责边界与复用检查结论。
-- [ ] 07 非作者独立复核完成（待独立复核者提交结论后回填）。
+- [x] 07 非作者独立复核完成：结论 PASS、无阻断项；无 UI 影响核定成立，Demo 与截图门禁核定为「有依据的不适用」。
 - [ ] 08 PR 实际 head CI 通过并获授权 squash 合并、`main` push CI 通过、本地 `main` 安全快进（待执行后回填）。
 
 ## 复现与修正
@@ -35,7 +35,7 @@
 **修正后的实测（本机 `/Users/huangbo/Dev/OptraCall`，分支 `work/qoder/ignore-qoder-dir`）**
 
 - `git check-ignore -v .qoder/ .qoder/settings.json` → 均命中 `.gitignore:30:/.qoder/`。
-- `git status --porcelain=v1 --untracked-files=all` → 仅显示本轮 ` M .gitignore`，不出现任何 `.qoder/` 条目。
+- `git status --porcelain=v1 --untracked-files=all` → 不出现任何 `.qoder/` 条目。（测量时点：提交前的 `6414e49` 工作树，输出含本轮自身的 ` M .gitignore`；提交后该命令输出为空。）
 - 对照实验见 `.local/ignore-qoder-dir/repro.sh` 与 `repro.log`：在临时仓库分别以「有规则」「无规则」两种 `.gitignore` 跑同一组断言，6/6 通过。
 
 ## 关于「clone 更新不覆盖」的准确结论
@@ -43,13 +43,13 @@
 需要如实区分两项机制，避免把 git 既有语义记成本次新增能力：
 
 - **快进合并不覆盖未跟踪文件**：`git merge --ff-only` 不触碰未跟踪／被忽略的目录。这在加规则前后都成立，对照实验两组均通过。因此「更新不覆盖 `.qoder/` 内容」本身不是本次改动带来的能力。
-- **本次改动真正解决的是另外两条**：一是把 `.qoder/` 从更新流程的脏树判定中排除，使「更新并启动」不会被 `trial_checkout_dirty` 整体阻断；二是确保 `.qoder/` 不被 `git add -A` 暂存提交，不会被推送到公开远端。
+- **本次改动真正解决的是另外三条**：一是把 `.qoder/` 从更新流程的脏树判定中排除，使「更新并启动」不会被 `trial_checkout_dirty` 整体阻断；二是把它从构建身份的 `dirty` 判定中排除，使已构建版本不会被 `build_checkout_mismatch` 拒绝启动；三是确保 `.qoder/` 不被 `git add -A` 暂存提交，不会被推送到公开远端。
 
 **「clone 更新不覆盖」的实际含义**：全新 clone 不会包含 `.qoder/`（仓库中不存在该目录），首次运行由本地工具自行创建；后续「更新并启动」按上段实测保留该目录内容。用户若要求旧 clone 继续保留本地 `.qoder/`，依赖的正是上述忽略规则生效。
 
 ## 适用性分析
 
-**无 UI 影响**：本轮唯一改动是 `.gitignore` 中一行匹配规则。`.gitignore` 不参与任何构建产物（`dist/`、`index.html`、`scripts/stamp-build.mjs` 的构建身份）、不进入任何 Host 运行时读取路径、不改变任何页面布局／导航／交互／状态、不改变任何 API 契约。依据工程规范第 4 节「无 UI 影响与其他验收分别记录」，不按目录名或「只改后端」推定，而是逐项核对：无新增／修改组件、无样式变更、无构建输入变更、无运行时配置变更、无用户可见文案变更。
+**无 UI 影响**：本轮唯一改动是 `.gitignore` 中一行匹配规则。`.gitignore` 不进入构建资产与 `dist/` 产物（`scripts/stamp-build.mjs` 的 `collect()` 显式跳过点文件，永不将其纳入被哈希的资产清单），不进入任何 Host 运行时读取路径，不改变任何页面布局／导航／交互／状态，不改变任何 API 契约。需精确表述的一点：`.gitignore` 作为提交内容会改变 `HEAD^{tree}`，故构建身份的 `tree`／`commit` 两个 SHA 字段随之变化并经 `/api/health` 的 `runtime` 暴露——这是**任何提交的固有行为**，非本改动特有；`dist/` 的资产字节与页面渲染内容不受影响。依据工程规范第 4 节「无 UI 影响与其他验收分别记录」，不按目录名或「只改后端」推定，而是逐项核对：无新增／修改组件、无样式变更、无构建输入变更、无运行时配置变更、无用户可见文案变更。
 
 **Demo 与截图门禁不适用**：冻结 UI Demo、spec、任务清单中均无与 `.gitignore` 相关的条目；本轮不涉及任何用户界面，故无「冻结页面／状态」可映射，无真实产品截图可展示。依工程规范第 4 节第 6 款，该不适用结论由非作者独立复核核定，不以作者自述代替。
 
@@ -87,8 +87,35 @@ PR #160 首次 CI（attempt 1，head `fd25a9e`，Ubuntu／Node 25.9.0）：3688 
 
 ## 独立复核
 
-见下节。
+非作者独立复核（第二轮，独立上下文，候选 `b316994`）结论：**PASS，无阻断项，可进入合并阶段**。报告：`/tmp/optracall-review2-ignore-qoder-dir/REVIEW.md`（本地证据，不入库）。
+
+| 复核项 | 结论 |
+| --- | --- |
+| 忽略规则命中（`.qoder/`、深层文件） | 通过 |
+| 无已跟踪文件落在 `.qoder/` 之下（3111 跟踪文件零命中） | 通过 |
+| `git status --porcelain=v1 --untracked-files=all` 不出现 `.qoder/` 条目 | 通过 |
+| 根锚定 `/.qoder/` 恰当：同段风格一致，遮蔽面最小（`src/.qoder/`、`.qoder2/`、`.qoderbackup/` 均 NOT IGNORED） | 通过 |
+| 前一轮变异测试有效性：复刻 `trial-update.mjs:29`、`stamp-build.mjs:22` 与 `trial-launcher.mjs:185–186` 的判定；被测 `.gitignore` 与候选逐字节一致；15 条断言无假通过 | 通过（2 处轻微） |
+| **无 UI 影响核定** | **成立** |
+| **Demo 与真实产品截图门禁** | **有依据的不适用**，理由充分 |
+| result.md 事实性（行号／文案／SHA／状态词） | 通过（2 处轻微） |
+
+复核者的独立取证（非作者自述）：`grep -rn "gitignore" scripts/ src/` 与 `grep -rn "qoder" src/ scripts/` **均零命中**；`scripts/stamp-build.mjs` 的 `collect()` 以 `entry.name.startsWith('.')` 跳过点文件，故 `.gitignore` 永不进入被哈希的资产清单；`src/host/static-ui.ts` 读取 `optracall-build.json` 仅用于身份与完整性校验，不向 HTML 注入 version／commit；全库唯一暴露点是 `src/host/server.ts:3165` 的 `/api/health` 返回 `runtime.{version,commit,tree,builtAt,dirty}`。
+
+复核者另指出：复核时仓库根**不存在** `.qoder/` 目录，故上文「复现」为临时仓库的对照实验而非现场观测故障；本规则属前瞻防护。本记录原文即以条件式表述并明示为对照实验，未夸大为现场观测，此点经复核确认。
+
+复核者提出的 4 条非阻断建议中，涉及入库文件的两条已在本轮采纳并修正：构建身份表述改为精确版（`tree`／`commit` SHA 会随任何提交变化，`dist/` 资产与页面渲染不受影响），并补注 status 测量的时点与 commit。另两条针对 `/tmp` 下不入库的变异测试脚本注释，不属交付内容。
+
+复核者明确保留的未验证项：本轮未跑 `npm run check`／`npm test`／`npm audit`（避免 CPU 争用产生假失败），故上文检查数值未经其独立复算，干净环境的权威结论仍以 PR 实际 head CI 为准；本轮 PR 前截图门禁「有依据的不适用」**不替代**实际 head CI 与设备运行采用。
 
 ## 交付与后续
 
-见下节，按实际执行回填。
+**交付对象**：PR [#160](https://github.com/gadfly-hbo/OptraCall/pull/160)，分支 `work/qoder/ignore-qoder-dir`，基线 `418a8f8`。实际 head 与 CI 身份以合并后的「合并交付与原位归档」节为准。
+
+**本轮范围外**：不切换 Mac mini 运行服务、不操作设备安装、不调用真实模型、不做用户产品验收、不改依赖与锁文件、不改 Pi SDK 或 Semantica 版本、不触碰 Host／Agent 职责边界。用户侧最终产品验收单独记录。
+
+**待执行（合并获准后）**：squash 合并 `main` → 核对 `main` push CI → 本地 `main` 安全快进 → 清理本轮临时 worktree → 按实际执行回填本节与清单 08，并按本仓既有惯例在本目录原位补「合并交付与原位归档」节，不移动路径、不回写既有失败记录。
+
+**回退方式与数据影响**：本轮只新增一条 `.gitignore` 匹配规则，不改产品代码、不改数据结构、不改持久化格式、不迁移或删除任何用户数据。回退只需从 `.gitignore` 移除该行，不影响 `~/.optracall/`、`~/OptraCallProjects/` 及任何已产生的项目、会话与报告；已按该规则忽略的本地 `.qoder/` 目录内容不受回退影响。
+
+**已知限制**：本机 `npm run check` 的 166 项失败与被取消的基线对照（归属 NOT_PROVED）、PR CI attempt 1 的 CNR-A4 失败（既有时序竞态）均如实保留，未改写为通过；干净环境的权威结论以 PR 实际 head CI 为准。
