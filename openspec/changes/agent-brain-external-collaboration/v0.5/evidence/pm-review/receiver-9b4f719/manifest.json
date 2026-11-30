@@ -1,0 +1,50 @@
+{
+  "candidate": "9b4f719344d21c8316f12c0a7726b8bea3fbd93e",
+  "result": "PASS_SCOPED_INCREMENTAL",
+  "artifacts": {
+    "README.md": {
+      "bytes": 720,
+      "sha256": "b5a2adba16beff3c659acf0985b72b8501740fb7725830e71e07a8e99200eabc"
+    },
+    "deliveries-readonly-facts.json": {
+      "bytes": 1624,
+      "sha256": "24c41d70d9879df2c07c32ce99c25d8205182d09b813583249407b84a81996a0"
+    },
+    "deliveries-readonly.ts": {
+      "bytes": 8367,
+      "sha256": "0daa28fa9dc3876cbfb7633f3fca06176aec383a74543e63537261609f438039"
+    },
+    "identity-and-handoff.json": {
+      "bytes": 3093,
+      "sha256": "51cf9b586dc812aeb5ab9eb1dfb794c52b3378e5fdd81c2c9f35204ea796cd2f"
+    },
+    "matrix.csv": {
+      "bytes": 3181,
+      "sha256": "67b77a3ab034d171296e3e9e97d8d0cb82aebbefd666dcb7f9986bb6665d20a6"
+    },
+    "matrix.json": {
+      "bytes": 4370,
+      "sha256": "abc53bb1abec8c4bdccabdd6dbee780227c2e8b123ccf97bd5ce85612731e7ee"
+    },
+    "raw/deliveries-readonly.jsonl": {
+      "bytes": 1241,
+      "sha256": "4e950ca532f0f0a272003f585c2b2c7f31153f06415f3ae60dff7f2d9c47c10b"
+    },
+    "raw/deliveries-readonly.stderr": {
+      "bytes": 319,
+      "sha256": "92664adf4f51e59007ab3ecdf95b29464d9ea296a6e1b104ac0e052e1eb37157"
+    },
+    "raw/targeted.tap": {
+      "bytes": 6846,
+      "sha256": "e0bfd1afeb5f9032d2b23eb3bfb8a9ce78be23d4b7b5d753f84082475ab52423"
+    },
+    "report.json": {
+      "bytes": 5015,
+      "sha256": "97725ba543f5452ebf2996af93af16c68179bad84a807fa7b858c2e7b0f14de3"
+    },
+    "runhost-entry.ts": {
+      "bytes": 816,
+      "sha256": "52ef60771a1ac98b43af62781278a786cee9b0452baa975d7f2b6227d23e97ff"
+    }
+  }
+}

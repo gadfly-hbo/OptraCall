@@ -1,0 +1,48 @@
+{
+  "candidate": "9b4f719344d21c8316f12c0a7726b8bea3fbd93e",
+  "scope": "Only local projection DTO fixture; synthetic stored cloud metadata is not a receiver-proof/platform run. Actual normalrunHost/originalStore/publicGET, no ready/config injection.",
+  "facts": {
+    "ownerA": {
+      "workId": "0533eec7-73e3-46ce-9f13-102e6c7fd138",
+      "phase": "delivered",
+      "proofStatus": "verified",
+      "preserve": {
+        "processed": [
+          {
+            "deliveryId": "synthetic-failed-OWNER_A",
+            "preservation": "failed",
+            "reason": "content_hash_mismatch",
+            "files": 0,
+            "bytes": 0
+          }
+        ]
+      },
+      "stopRequests": [
+        {
+          "stopRequestId": "0c828415-593a-4e70-898f-3248fd4b90a2",
+          "workId": "0533eec7-73e3-46ce-9f13-102e6c7fd138",
+          "status": "requested",
+          "createdAt": "2026-11-30T09:57:30.941Z",
+          "updatedAt": "2026-11-30T09:57:30.941Z",
+          "kind": "cloud-control"
+        }
+      ],
+      "deliveries": []
+    },
+    "ownerB": {
+      "workId": "c57aef48-1ba6-4330-ae6f-83598ca1f195",
+      "phase": "claimed"
+    },
+    "foreignOwnerStatus": 404,
+    "noCrossOwnerMetadata": true,
+    "summaryAndDeliveryProjectionIdentical": true,
+    "ledgerSha256Before": "ed5002f069e0de998a9500af0cecacdf9e624bb732a70a650a7635de69d1c8c2",
+    "ledgerSha256After": "ed5002f069e0de998a9500af0cecacdf9e624bb732a70a650a7635de69d1c8c2",
+    "versionBefore": 13,
+    "versionAfter": 13,
+    "nativeBefore": 0,
+    "nativeAfter": 0,
+    "additionalGitHubOrExternalRequests": 0,
+    "readOnlyGets": 8
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "candidate": "9b4f719344d21c8316f12c0a7726b8bea3fbd93e",
+  "previousScopedPass": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "reviewer": "/root/v05_3459_receiver_review non-author, product/source/tests/spec read-only, no delegation",
+  "result": "PASS_SCOPED_INCREMENTAL",
+  "scope": "81→9b localledger refresh andowner-scoped GETdeliveries metadata; cloudprotocol/authority delta assessment + archived81 receipt handoff. ActualUI browser separate.",
+  "findingsInScope": [],
+  "conclusion": "The delta reads existing private owner-scoped localreceipts; it neither fetchesGitHubstate norlaunchesAgent. 81independentfullcloud/native/RW01 evidence remainsapplicable tounchangedimplementation; thisdoesnotrelax fixedC/W/source/marker/platforminstallation requirements.",
+  "verification": {
+    "actualAPI": "deliveries-readonly.ts usesactualnormalrunHost/sourceStore/publicHTTP, syntheticlocalprojectionseed only (not areceiverproof, notactualplatformready). Deliveredcloud+failedpreserve+zeroDeliveryRef accurately exposed, stopRequests owner-scoped;Bclaimed separate;foreignowner404.",
+    "readOnly": {
+      "ownerA": {
+        "workId": "0533eec7-73e3-46ce-9f13-102e6c7fd138",
+        "phase": "delivered",
+        "proofStatus": "verified",
+        "preserve": {
+          "processed": [
+            {
+              "deliveryId": "synthetic-failed-OWNER_A",
+              "preservation": "failed",
+              "reason": "content_hash_mismatch",
+              "files": 0,
+              "bytes": 0
+            }
+          ]
+        },
+        "stopRequests": [
+          {
+            "stopRequestId": "0c828415-593a-4e70-898f-3248fd4b90a2",
+            "workId": "0533eec7-73e3-46ce-9f13-102e6c7fd138",
+            "status": "requested",
+            "createdAt": "2026-11-30T09:57:30.941Z",
+            "updatedAt": "2026-11-30T09:57:30.941Z",
+            "kind": "cloud-control"
+          }
+        ],
+        "deliveries": []
+      },
+      "ownerB": {
+        "workId": "c57aef48-1ba6-4330-ae6f-83598ca1f195",
+        "phase": "claimed"
+      },
+      "foreignOwnerStatus": 404,
+      "noCrossOwnerMetadata": true,
+      "summaryAndDeliveryProjectionIdentical": true,
+      "ledgerSha256Before": "ed5002f069e0de998a9500af0cecacdf9e624bb732a70a650a7635de69d1c8c2",
+      "ledgerSha256After": "ed5002f069e0de998a9500af0cecacdf9e624bb732a70a650a7635de69d1c8c2",
+      "versionBefore": 13,
+      "versionAfter": 13,
+      "nativeBefore": 0,
+      "nativeAfter": 0,
+      "additionalGitHubOrExternalRequests": 0,
+      "readOnlyGets": 8
+    },
+    "targetedTests": {
+      "pass": 56,
+      "fail": 0,
+      "raw": "raw/targeted.tap",
+      "scope": "externalcloudpreserveHost,delivery/work UIharness,dispatchv2UI; notfullbrowsernorfullCheck"
+    },
+    "source": "Appnonce onlylocalprojectionGETrefresh;server5lines reuse existingStorelistCloudPulls/stopRequests under pairedowner; allreceiver/proof/preserve/CAS/Store/control/connector functions unchanged vs81.",
+    "archive": "identity-and-handoff.json:15manifestartifacts+manifest from9bGitobjects exact; actualpublicremote4files manifest/report/typedfacts/RW01facts byteidentical tooriginal81publicpackage"
+  },
+  "fourPrinciples": {
+    "HostEnvironment": "Hostonlyprojects cachedcloud/localpreservation/stopfacts, maintains owner/currentexistingauthorization andcontrolseparation. No proof/signer/CAS/claim gates changed.",
+    "AgentAutonomy": "No newmodelturn,professionaldecision oranalysisworkflow; nativecompletion merelyrefreshes alreadyrecordedlocalreceipts.",
+    "ReusePi": "ExistingSDKeventstream, commonTasknative, originalStore/CloudPull/stopRequests reused; no secondRuntime ornewledger.",
+    "ReduceHumanWork": "Localpublication/review facts canrefresh withouttabnavigation; failures visiblewithoutfakeDeliveryRef. GitHubpull stays explicit, no backgroundpolling added."
+  },
+  "evidenceLimits": [
+    "SeededDTOcloudproofStatus is explicitlysynthetic trustedlocalprojectioninput, not a new81/9breceiverproof claim. Original81 fullnormalreceiver chain evidence is separately preserved.",
+    "No new actualGitHubinstall/App signing/permissions/rulesetentitlement/realmodel/realbusinessdata actions.",
+    "Currenttrustedconfiguration must still bind exactreviewedC/W; unchangedsource doesnotautomaticallytrustanother versionmarker orgrant qualification.",
+    "RealUIbrowser behavior including mountedpanels,screenlayout,focus andstatefreshness is separate reviewer scope; UIharnessnotsubstitute."
+  ],
+  "notRun": [
+    "Mechanicalfullunchangedreceiver chain rerun intentionallyomitted percurrenttask",
+    "ActualGitHubinstallation/account/protection/refwrites/App signingcreation/Actionsqueue/quotas",
+    "Actualmodel/businessdata/professionaladoption/devicechanges",
+    "RealbrowserUI/userconfirmation/fullCheck/headCI/mainCI/PR/merge/Issuewrites bythisreviewer"
+  ],
+  "oldReports": "All3459/6d67/109/32/c506FAIL and81scopedPASS byte-preserved; no retroactiveupdates",
+  "generatedAt": "2026-11-30T09:59:39.635436+00:00"
+}

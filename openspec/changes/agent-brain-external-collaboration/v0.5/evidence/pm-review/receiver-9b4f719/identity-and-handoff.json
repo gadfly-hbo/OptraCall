@@ -1,0 +1,64 @@
+{
+  "candidate": "9b4f719344d21c8316f12c0a7726b8bea3fbd93e",
+  "baseline": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "frozen": {
+    "spec.md": {
+      "sha256": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c",
+      "sameFrozen": true
+    },
+    "tasks.md": {
+      "sha256": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703",
+      "sameFrozen": true
+    },
+    "ui-demo.html": {
+      "sha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+      "sameFrozen": true
+    }
+  },
+  "cloudSourceDifferences": [
+    "src/host/server.ts"
+  ],
+  "serverDelta": "5 additive lines read owner-scoped existing Store cloudPull/stopRequests into GET deliveries DTO; no call to GitHub/Agent/control dispatch",
+  "archived81": {
+    "gitObjectFullFiles": 15,
+    "mismatches": [],
+    "manifestSameOriginal": true,
+    "manifestSha256": "ff04d49e4521c15f2bf0019304e45b9249963e8fbc23eada4ee6ddbeb7b61e41"
+  },
+  "actualRemoteHandoff": {
+    "commit": "9b4f719344d21c8316f12c0a7726b8bea3fbd93e",
+    "method": "publicGitHubconnector GET exactbloburls; no writes/accountsettings",
+    "readBack": [
+      {
+        "file": "manifest.json",
+        "url": "https://github.com/gadfly-hbo/OptraCall/blob/9b4f719344d21c8316f12c0a7726b8bea3fbd93e/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-81a478/manifest.json",
+        "bytes": 2189,
+        "sha256": "ff04d49e4521c15f2bf0019304e45b9249963e8fbc23eada4ee6ddbeb7b61e41",
+        "sameOriginal": true
+      },
+      {
+        "file": "report.json",
+        "url": "https://github.com/gadfly-hbo/OptraCall/blob/9b4f719344d21c8316f12c0a7726b8bea3fbd93e/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-81a478/report.json",
+        "bytes": 6417,
+        "sha256": "affe579807afd27f5727baa2cc45f26310a19d4534a43762cbdfe480fddc2abb",
+        "sameOriginal": true
+      },
+      {
+        "file": "typedfacts.json",
+        "url": "https://github.com/gadfly-hbo/OptraCall/blob/9b4f719344d21c8316f12c0a7726b8bea3fbd93e/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-81a478/typedfacts.json",
+        "bytes": 14003,
+        "sha256": "00a4e6485f90f7bd2a8739abbd98fde9137947412acd4dc864f056007ac41d69",
+        "sameOriginal": true
+      },
+      {
+        "file": "store-read-race-observations.json",
+        "url": "https://github.com/gadfly-hbo/OptraCall/blob/9b4f719344d21c8316f12c0a7726b8bea3fbd93e/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-81a478/store-read-race-observations.json",
+        "bytes": 3841,
+        "sha256": "424287018078e518b96584850fc01fbbbef8a177ad7cf6f89c14ea3161c00b08",
+        "sameOriginal": true
+      }
+    ],
+    "checkedAt": "2026-11-30T09:58:10.780298+00:00"
+  },
+  "previousEvidenceValidity": "81 actual complete normalchain/RW01 strict proof applies to unchanged cloud/runtime/controlStore functions; currentC source/W and actual installation still pinned per config, not silently trusting old-version marker."
+}

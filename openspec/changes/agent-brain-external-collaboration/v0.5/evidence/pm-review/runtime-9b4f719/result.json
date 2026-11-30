@@ -1,0 +1,18 @@
+{
+  "candidate": "9b4f719344d21c8316f12c0a7726b8bea3fbd93e",
+  "conclusion": "PASS_IN_INCREMENTAL_RUNTIME_AND_ARCHIVE_REVIEW_SCOPE",
+  "localArchiveFiles": 48,
+  "remoteFetchedFiles": 9,
+  "manifestSHA256": "b0db05336612b53617416a60f148245598db838e6114d05ca5bf9bc94776c877",
+  "independentNormalRunHostDTO": "PASS",
+  "affectedTests": {
+    "tests": 42,
+    "pass": 42,
+    "skip": 0,
+    "exit": 0
+  },
+  "originalReportsUnchanged": true,
+  "matrixRows": 14,
+  "browserVisualAndLiveEventProof": "Separate independentUI scope",
+  "realAccountsModelsBusinessDevices": false
+}

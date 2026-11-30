@@ -113,3 +113,9 @@ UI 非作者在 81a478 以真实云端交付和错误文件摘要复现：云端
 运行时补充公开包已逐件按原 manifest 校验复制至 [runtime-graph-rollback-81a478](evidence/pm-review/runtime-graph-rollback-81a478/README.md)：48 项原字节，manifest SHA256 `b0db05336612b53617416a60f148245598db838e6114d05ca5bf9bc94776c877`。原失败、10 秒启动超时原因未知及无 SQLite 回退证明等范围限制未改写。待固定提交后的独立 Git 对象和远端接收核验。
 
 固定 81a478 的完整 npm check 仍在执行，已观察到三项失败，尚待结束后诊断，不能报告全量通过；实际最终候选 PR/main Check 和用户截图确认尚未执行。
+
+### 原 Agent 核验后的交付页刷新
+
+9b4f719 的真实发布页已无需切页即可取得本机 succeeded 回执并启用拉取，但非作者另用延迟 3.5 秒的真实原 Pi 核验复现：用户在核验完成前进入交付页并停留，Host 已 accepted，当前页却仍显示未接受；切页后才刷新。9b 两张原图、实际 DTO/DOM 与失败事实保留。现交付页接收同一原 Task dispatchNonce，effect 只重新 GET 本机 deliveries；无定时、GitHub pull 或模型调用。新回归先 RED，修后两文件 38 PASS、构建通过；真实浏览器复验待完成。
+
+9b 增量两份限定独立报告与安全包已按原 manifest 原字节复制为 [receiver-9b4f719](evidence/pm-review/receiver-9b4f719/README.md)（11 件）和 [runtime-9b4f719](evidence/pm-review/runtime-9b4f719/README.md)（13 件）。原 81 包本地全部对象核对及必要远端文件实际读回一致；新 9b 包当前复制后尚待固定 Git 对象核验。这两份只读后端 PASS 不替代上述新 UI FAIL、最终全量或用户截图确认。

@@ -1,0 +1,38 @@
+[
+  {
+    "path": "rollback-unknown/rollback-facts.json",
+    "encoding": "base64",
+    "gitBlobSHA": "5bee72821090571d43d159d3fc013f462aaf06a5",
+    "url": "https://github.com/gadfly-hbo/OptraCall/blob/9b4f719344d21c8316f12c0a7726b8bea3fbd93e/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/rollback-unknown/rollback-facts.json",
+    "bytes": 7283,
+    "sha256": "bbcc78de3c263e8e5d4787357c196e6c2febc532e1ce8b77811fec89c2feba9d",
+    "gitBlobMatches": true
+  },
+  {
+    "path": "graph-fixture-typed-facts.json",
+    "encoding": "base64",
+    "gitBlobSHA": "fe202482da0c35d70245e93fb5dfa4f3977be8c8",
+    "url": "https://github.com/gadfly-hbo/OptraCall/blob/9b4f719344d21c8316f12c0a7726b8bea3fbd93e/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/graph-fixture-typed-facts.json",
+    "bytes": 5519,
+    "sha256": "24ff71d94604ce342f0686d13eeb8995eb09071b1d599855c8d52ec4d7988f87",
+    "gitBlobMatches": true
+  },
+  {
+    "path": "wheel-integrity.json",
+    "encoding": "base64",
+    "gitBlobSHA": "46f370010ddd534b5de54c424dc45cbdc6e0e4ae",
+    "url": "https://github.com/gadfly-hbo/OptraCall/blob/9b4f719344d21c8316f12c0a7726b8bea3fbd93e/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/wheel-integrity.json",
+    "bytes": 39194,
+    "sha256": "801fc526fa3c54ef2cd4c36e7911e39c7dc1604df6c82417d8cd7e0538e214ac",
+    "gitBlobMatches": true
+  },
+  {
+    "path": "installed-integrity-after-use.json",
+    "encoding": "base64",
+    "gitBlobSHA": "6e968e03234b401a593ef8900fc527cd36d7ca6d",
+    "url": "https://github.com/gadfly-hbo/OptraCall/blob/9b4f719344d21c8316f12c0a7726b8bea3fbd93e/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/installed-integrity-after-use.json",
+    "bytes": 272,
+    "sha256": "408c4aa5d19530589ad0691322479b8322d6ed208e9f04c86ee1ea2d06065205",
+    "gitBlobMatches": true
+  }
+]

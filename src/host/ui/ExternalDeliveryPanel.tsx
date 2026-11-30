@@ -18,6 +18,8 @@ export type ExternalDeliveryPanelProps = {
   projectId: string;
   taskId: string;
   taskName: string;
+  /** Original Task receipts invalidate the local view; this never pulls GitHub. */
+  refreshToken?: number;
   onSwitchPanel(panel: 'chat' | 'report' | 'external' | 'delivery' | 'assets'): void;
 };
 
@@ -158,7 +160,7 @@ function ConclusionCard({ work, onBackToTask }: { work: ExternalDeliveryWorkEntr
   </section>;
 }
 
-export function ExternalDeliveryPanel({ projectId, taskId, taskName, onSwitchPanel }: ExternalDeliveryPanelProps) {
+export function ExternalDeliveryPanel({ projectId, taskId, taskName, refreshToken = 0, onSwitchPanel }: ExternalDeliveryPanelProps) {
   const [view, setView] = useState<{ works: ExternalDeliveryWorkEntry[] }>();
   const [error, setError] = useState('');
   const [nonce, setNonce] = useState(0);
@@ -169,7 +171,7 @@ export function ExternalDeliveryPanel({ projectId, taskId, taskName, onSwitchPan
       .then(value => { if (!controller.signal.aborted) { setView(value); setError(''); } })
       .catch(fault => { if (!controller.signal.aborted && (fault as Error).name !== 'AbortError') setError(externalDispatchErrorText(fault)); });
     return () => controller.abort();
-  }, [projectId, taskId, nonce]);
+  }, [projectId, taskId, nonce, refreshToken]);
   const works = view?.works ?? [];
   const references: ExternalAssetRef[] = [];
   for (const work of works) for (const delivery of work.deliveries) for (const ref of delivery.assetsUsed) {

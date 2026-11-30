@@ -371,6 +371,29 @@ test('delivery page separates trusted cloud phase from failed local preservation
 
 const panelSwitch = (counts: Record<string, number>) => (panel: string) => { counts[panel] = (counts[panel] ?? 0) + 1; };
 
+test('a native review receipt refreshes the mounted delivery page using only its local read view', async () => {
+  let reviewed = false;
+  const requests: string[] = [];
+  const h = await harness(async (url: string) => {
+    requests.push(String(url));
+    return Response.json({ projectId: 'project-a', taskId: 'task-a', works: [{ ...seededDeliveryWork, deliveries: [deliveryNew], reviews: reviewed ? [seededDeliveryWork.reviews[1]] : [] }] });
+  });
+  const props = { projectId: 'project-a', taskId: 'task-a', taskName: '四店会员资料一致性核查', refreshToken: 0, onSwitchPanel() {} };
+  const ui = h.mount(h.ExternalDeliveryPanel, props);
+  try {
+    await ui.settle();
+    assert.match(ui.text(), /Agent 尚未接受/);
+    reviewed = true;
+    await ui.settle();
+    assert.equal(requests.length, 1, 'ordinary renders never poll');
+    props.refreshToken++;
+    ui.render(); await ui.settle();
+    assert.match(ui.text(), /Agent 已接受这一片段/);
+    assert.equal(requests.length, 2, 'the original receipt triggers exactly one local GET');
+    assert.ok(requests.every(url => url.endsWith('/external-dispatch/deliveries')), 'no pull, model or alternate ledger');
+  } finally { ui.close(); }
+});
+
 test('S6b delivery panel: verification table, manifest preservation facts, references and the agent conclusion render from ledger facts', async t => {
   const h = await harness(async (url: string) => String(url).endsWith('/deliveries')
     ? Response.json({ projectId: 'project-a', taskId: 'task-a', works: [seededDeliveryWork] })

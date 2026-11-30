@@ -1,0 +1,11 @@
+# Independent runtime delta and archive receipt at9b4f719
+
+Candidate9b4f719344d21c8316f12c0a7726b8bea3fbd93e. Read REPORT-9b4f719.md and matrix.json for exact scope, prior report applicability and NOT_RUN. No original report was modified.
+
+This white-listed directory has reports, typed synthetic facts, the actual normal-runHost owner DTO probe, test stdout and Git-object/remote readback receipts. No raw native JSONL, Provider request bodies, credentials, real business/device data, configuration/runtime roots, dependency installs or wheel archives are included. Remote receipt URLs identify the fixed GitHub commit read with the connector; they are not external product runtime adoption.
+
+Every included file except this README/manifest and the renamed portable verifier is copied byte-for-byte from the same relative name in /workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-9b4f719/. The verifier is the earlier reviewer's same read-only script, renamed. It takes REPO SHA ARCHIVE_PREFIX [ORIGINAL_EXPORT_DIR]; pass prefix openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478 to verify all48 archived Git objects. The remote original report/facts are already permanently in that directory at9b; remote-canonical temporary duplicates are not the only available copy.
+
+For the independent DTO probe, place a read-only candidate checkout plus official installed Node dependencies at ./source/ beside owner-dto-probe.ts; use Node25.9.0, fresh TMPDIR and fresh isolated output directory. It runs actual host-entry/runHost and only GETs at the seeded local fixture, without provider/connector setup. It proves owner-filtered DTO reads and no ledger mutation, not verified GitHub cloud trust. Three unaffected-source test files were actually run unchanged: tests/external-cloud-preserve-host.test.ts tests/external-delivery-ui.test.ts tests/external-work-panel-v2-ui.test.ts,42PASS0skip.
+
+App live browser event handling/visual acceptance belongs to the independent UI reviewer; this report records source causality and affected regressions. Original9404/c506/81 runtime/graph/rollback conclusions retain their limits. macOS, real model/account/business/device adoption, database rollback, CI/deployment/user acceptance are not covered here. Manifest excludes itself.

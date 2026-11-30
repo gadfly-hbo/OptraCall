@@ -1,0 +1,100 @@
+[
+  {
+    "item": "archive local48",
+    "expected": "all actual Git blobs match original public package and manifest",
+    "evidence": "archive-readback.json",
+    "result": "PASS",
+    "limits": "No original report changed"
+  },
+  {
+    "item": "archive remote9",
+    "expected": "actual fixedSHA GitHub fetch_file decoded bytes/blobSHA match",
+    "evidence": "archive-readback.json + remote-facts-part1/2.json",
+    "result": "PASS",
+    "limits": "Necessary9remote;all48localobjects"
+  },
+  {
+    "item": "archive scope/safety",
+    "expected": "real report/matrix/facts read,only approved synthetic material",
+    "evidence": "archive-readback.json",
+    "result": "PASS",
+    "limits": "Original FAIL/NOT_RUN kept"
+  },
+  {
+    "item": "deliveryDTO owner",
+    "expected": "actual normal runHost A/B own works/pulls/stop only;emptyowner=[];missing404",
+    "evidence": "owner-dto-facts.json",
+    "result": "PASS",
+    "limits": "Synthetic ledger-seeded snapshots,not cloud verification proof"
+  },
+  {
+    "item": "deliveryDTO truth",
+    "expected": "trusted cloud phase and failedlocalpreserve separate;noFakeDelivery/Review",
+    "evidence": "owner-dto-facts.json",
+    "result": "PASS",
+    "limits": "No new read/file/Agent authority"
+  },
+  {
+    "item": "deliveryDTO readonly",
+    "expected": "ledger exact before/after reads;no configured provider/externalconnector",
+    "evidence": "owner-dto-facts.json",
+    "result": "PASS",
+    "limits": "Client loopback only"
+  },
+  {
+    "item": "affected42",
+    "expected": "3files42PASS0skip actualrun",
+    "evidence": "delta-tests.stdout.txt",
+    "result": "PASS",
+    "limits": "AuthorRED history not independently rerun as RED"
+  },
+  {
+    "item": "App98refresh",
+    "expected": "snapshot/native end/runsettled/observe incrementsnonce→localGET",
+    "evidence": "REPORT-9b4f719.md + pinnedsource",
+    "result": "STATIC_PASS",
+    "limits": "Actual browser live event refresh UIreviewerowns"
+  },
+  {
+    "item": "noautoGH/model",
+    "expected": "nonceconsumers passive summaryGET;onlyexplicitpull button calls POST",
+    "evidence": "REPORT-9b4f719.md + pinnedsource",
+    "result": "PASS_IN_REVIEW_SCOPE",
+    "limits": "Browser networkeffects separateUIevidence"
+  },
+  {
+    "item": "fourprinciples",
+    "expected": "environmenttruth shown;Agent review unchanged;Pi reused;lessnavigation",
+    "evidence": "REPORT-9b4f719.md",
+    "result": "PASS_IN_DELTA_SCOPE",
+    "limits": "No blanketwholeproductclaim"
+  },
+  {
+    "item": "IN01-07",
+    "expected": "inputsread;Hostowner/lifecycle/profile/interfaces unchanged;affectedchecksrun",
+    "evidence": "source-applicability.json + DTO +42tests",
+    "result": "PASS_IN_DELTA_SCOPE",
+    "limits": "Priorconsumerlimitsretained"
+  },
+  {
+    "item": "prior9404/c506",
+    "expected": "actual runtimepaths unchanged except additive ownerviewDTO",
+    "evidence": "source-applicability.json",
+    "result": "APPLIES_IN_PRIOR_SCOPE",
+    "limits": "Not wholly rerun at9b"
+  },
+  {
+    "item": "prior81graphrollback",
+    "expected": "graph/runtime/Store/native/package unchanged",
+    "evidence": "source-applicability.json",
+    "result": "APPLIES_IN_PRIOR_SCOPE",
+    "limits": "No mechanicalrepeat"
+  },
+  {
+    "item": "macOS/realmodel/cloud/UI/CI/deploy",
+    "expected": "existing perexecutor/NOT_RUN boundaries retained",
+    "evidence": "REPORT-9b4f719.md",
+    "result": "OUTSIDE_THIS_REVIEW_SCOPE",
+    "limits": "Remoteproofread only;no remote writes"
+  }
+]

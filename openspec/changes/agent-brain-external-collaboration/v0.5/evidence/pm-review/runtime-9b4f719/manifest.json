@@ -1,0 +1,72 @@
+{
+  "reviewer": "/root/v05_3459_runtime_review",
+  "candidate": "9b4f719344d21c8316f12c0a7726b8bea3fbd93e",
+  "result": "PASS_IN_INCREMENTAL_RUNTIME_AND_ARCHIVE_SCOPE",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2353,
+      "sha256": "64269981ec2f557e1921bc0cc1d847a9becd59795c6c6ef0daaf8caf6e6c82bc"
+    },
+    {
+      "path": "REPORT-9b4f719.md",
+      "bytes": 5945,
+      "sha256": "8d6a15518b1413f5d5c1d7f2eb375d8af78b3dd86084135586e6dadb7ffd6c2e"
+    },
+    {
+      "path": "archive-readback.json",
+      "bytes": 19293,
+      "sha256": "646504648f954d3545dd219974a44ba4510e6ba8f1fc21a0e54806e73d16ec02"
+    },
+    {
+      "path": "delta-tests.stdout.txt",
+      "bytes": 5038,
+      "sha256": "7edb8243ab11f60dc9992d8caf5bbc5ad31c2ff861fad192c618f86aca0ab48d"
+    },
+    {
+      "path": "matrix.json",
+      "bytes": 3492,
+      "sha256": "c55adf5e16361db805b86d1b5074cc831dbacd83186a94ee3581e5da0258c55f"
+    },
+    {
+      "path": "owner-dto-facts.json",
+      "bytes": 678,
+      "sha256": "67472b9ce086ba1e7633153699f99213d7f0944317b166798762a5a30ec6729c"
+    },
+    {
+      "path": "owner-dto-probe.ts",
+      "bytes": 5254,
+      "sha256": "1724d738a104d77f70ebab31556aef3d0422152bc96439191c983739cef8ce2f"
+    },
+    {
+      "path": "owner-dto.stdout.txt",
+      "bytes": 58,
+      "sha256": "f78076f7f9c975ef9a8ebea2b2d893bffb072b6eda9a281bfffda1f3192bb879"
+    },
+    {
+      "path": "remote-facts-part1.json",
+      "bytes": 2432,
+      "sha256": "fd1c4c4314266e9e722cf8ba50d40856a25a1d06e0eaa8378ac43e6319ac3c60"
+    },
+    {
+      "path": "remote-facts-part2.json",
+      "bytes": 2035,
+      "sha256": "e4bf8df04d7541c4eccb1d18d747a04b9dae7494c1d3d40ffc009d9dda844322"
+    },
+    {
+      "path": "result.json",
+      "bytes": 575,
+      "sha256": "f94103847a9e457c9de5301085fa410015c78dd34864141452d7a308ae6acf8e"
+    },
+    {
+      "path": "source-applicability.json",
+      "bytes": 1731,
+      "sha256": "9883cd0414005c0c4482b497a39d7e1bc3074515dec3c2eb73f81d6b5a6ad4b3"
+    },
+    {
+      "path": "verify-git-archive.py",
+      "bytes": 1465,
+      "sha256": "06ce71b3954cdc3511b89787cdcbdea4794cad608cbdff15961bd72ab0243e33"
+    }
+  ]
+}

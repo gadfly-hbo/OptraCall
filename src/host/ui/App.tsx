@@ -1161,6 +1161,7 @@ export function App() {
       projectId={active.id}
       taskId={activeTask.id}
       taskName={activeTask.name}
+      refreshToken={dispatchNonce}
       onSwitchPanel={switchTaskPanel}
     /></TaskExternalFrame>
   ) : view === 'chat' && currentTaskPanel === 'assets' ? (

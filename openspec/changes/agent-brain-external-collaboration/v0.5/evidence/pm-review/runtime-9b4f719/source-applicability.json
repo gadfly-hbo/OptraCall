@@ -1,0 +1,45 @@
+{
+  "base": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "candidate": "9b4f719344d21c8316f12c0a7726b8bea3fbd93e",
+  "unchangedRuntimeInputs": [
+    "AGENTS.md",
+    "docs/engineering-workflow.md",
+    "docs/agent-session-integration.md",
+    "openspec/changes/agent-brain-external-collaboration/v0.5/spec.md",
+    "openspec/changes/agent-brain-external-collaboration/v0.5/tasks.md",
+    "openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html",
+    "openspec/changes/agent-brain-external-collaboration/v0.5/demo-guide.md",
+    "src/agent",
+    "extensions",
+    "src/host/agent-sessions.ts",
+    "src/host/external-agent-port.ts",
+    "src/host/external-resume.ts",
+    "src/host/external-work-store.ts",
+    "src/host/semantic-graph-service.ts",
+    "src/host/semantic-graph-process.ts",
+    "src/host/semantic-graph-config.ts",
+    "src/host/external-delivery-file.ts",
+    "src/host/skill-catalog.ts",
+    "src/host/task-skill-read.ts",
+    "package.json",
+    "package-lock.json"
+  ],
+  "criticalDiffNames": [],
+  "productChanges": [
+    "M\tsrc/host/server.ts",
+    "M\tsrc/host/ui/App.tsx",
+    "M\tsrc/host/ui/ExternalDeliveryPanel.tsx",
+    "M\tsrc/host/ui/ExternalWorkPanel.tsx",
+    "M\tsrc/host/ui/external-dispatch-client.ts",
+    "M\ttests/external-cloud-preserve-host.test.ts",
+    "M\ttests/external-delivery-ui.test.ts",
+    "M\ttests/external-work-panel-v2-ui.test.ts"
+  ],
+  "actualSourceStatus": "?? node_modules\n",
+  "priorConclusionsApplicableOnlyInOriginalScopes": [
+    "9404 runtime41-row matrix",
+    "c506 incremental gate and connector",
+    "81a478 graph engineering and isolated old binary rollback"
+  ],
+  "noReexecutionClaim": "No unchanged long graph/runtime chain repeated at9b"
+}

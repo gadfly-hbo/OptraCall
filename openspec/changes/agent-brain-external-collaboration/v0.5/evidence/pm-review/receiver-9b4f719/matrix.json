@@ -1,0 +1,92 @@
+[
+  {
+    "id": "D01",
+    "basis": "AB09/13/16/19/20;E04/E07/E12",
+    "expected": "same receiver/proof/CAS/control authority asreviewed81",
+    "entry": "gitobjectsourceequivalence",
+    "actual": "allcloudreceiver/scripts/workflow/Store/dispatch/pull/preserve/connector/agentport/main unchanged;server only5 additive localGET lines",
+    "evidence": "identity-and-handoff.json",
+    "result": "PASS_SCOPED"
+  },
+  {
+    "id": "D02",
+    "basis": "AB10/15;E05/E08",
+    "expected": "nativecompletion refresh already-persistedlocalfacts, no GHpull or newAgent",
+    "entry": "App.tsx snapshot/tool_execution_end/run.settled/explicitobserve→setDispatchNonce",
+    "actual": "onlylocalnonce increments; WorkPanel/WorkMode GETread functions, noPOSTpull orsessionlaunch added; cancellation/abort/owner effect unchanged",
+    "evidence": "source diff;raw/targeted.tap",
+    "result": "PASS_SCOPED"
+  },
+  {
+    "id": "D03",
+    "basis": "AB10/11/14/16;E05/E06",
+    "expected": "GETdeliveries sameowner cloudprojection andstopfacts",
+    "entry": "normalrunHost publicGETdeliveries→originalStore",
+    "actual": "actualAPI ownerA delivered+failedpreserve+stoprequested;0localDelivery; projection identical summary/sourceStore",
+    "evidence": "deliveries-readonly-facts.json",
+    "result": "PASS_SCOPED"
+  },
+  {
+    "id": "D04",
+    "basis": "AB10/13/16/19;E05/E07",
+    "expected": "no otherowner facts returned",
+    "entry": "pairowner→listWorks({projectId,taskId})→listCloudPulls ownerfilter→stopRequests(workId)",
+    "actual": "ownerB remainsindependentclaimed; AJSON excludesBwork/stop/sentinel; wrongproject+TaskA404",
+    "evidence": "deliveries-readonly-facts.json",
+    "result": "PASS_SCOPED"
+  },
+  {
+    "id": "D05",
+    "basis": "AB10/15;E05/E08",
+    "expected": "GET no persistence/GHrequest/modelnative sideeffect",
+    "entry": "actualnormalrunHost+Store/publicroutes",
+    "actual": "8GET;ledgerSHA identical/version13→13;nativefiles0→0;additionalGitHub/externalcalls0",
+    "evidence": "deliveries-readonly-facts.json;raw/deliveries-readonly-http.json",
+    "result": "PASS_SCOPED"
+  },
+  {
+    "id": "D06",
+    "basis": "AB11/14/18;E06/E09",
+    "expected": "failedpreserve withnoDeliveryRef visible independentlyfromcloudphase",
+    "entry": "new preservefailure helpers;Work/Deliverypanels",
+    "actual": "actualHTTP exposes fixedreason with0deliveries;56targetedsource testsinclUIharness prove failure/claim wording; realbrowserownedbyseparate reviewer",
+    "evidence": "raw/targeted.tap;deliveries-readonly-facts.json",
+    "result": "PASS_SCOPED"
+  },
+  {
+    "id": "D07",
+    "basis": "AB19/20/21;E10/E11",
+    "expected": "old81 scopedchain remainsqualifiedandoriginalFAILs unchanged",
+    "entry": "fixedsourcehashes+frozen3bytes",
+    "actual": "81fullnormalchain/RW01repair remains evidencefor unchangedpaths; currentGETdelta verifiedseparately. Notpretending9b rannewreceiver/Appsigning/install; C/W config remainsfixedversionperinstallation",
+    "evidence": "identity-and-handoff.json;prior81report",
+    "result": "PASS_SCOPED"
+  },
+  {
+    "id": "D08",
+    "basis": "E11 evidencehandoff",
+    "expected": "published81package actuallyaccessible andbyteidentical",
+    "entry": "local9bGitobjects;publicGitHubconnector exact9bblob GETs",
+    "actual": "15artifacts+manifest fullGitobject check;remote manifest/report/normalflowtypedfacts/RW01facts4file exactbytes/hash",
+    "evidence": "identity-and-handoff.json;raw/archive-remote-fetch.json",
+    "result": "PASS_SCOPED"
+  },
+  {
+    "id": "D09",
+    "basis": "AB19 fourprinciples",
+    "expected": "Hostgovernance;Agentautonomy;reusePi;reducehumanrefreshwork",
+    "entry": "localreceiptrefresh andoriginalreadDTO",
+    "actual": "no newRuntime/Agent loop/modelsession/parallelreceiptledger; existingStore/source reused; refreshlocalfacts avoidsmanualnavigation andretains explicitGHpull confirmation boundary",
+    "evidence": "report.json:fourPrinciples",
+    "result": "PASS_SCOPED"
+  },
+  {
+    "id": "D10",
+    "basis": "AB18/21;E09/E11",
+    "expected": "visualUX and CI acceptance separate",
+    "entry": "separateUIreview/rootCI",
+    "actual": "realbrowsermountedview/navigation/focus/theming/currentstate acceptance andfullCheck/PRCI/mainCI notperformedbythis reviewer",
+    "evidence": "report.json:notRun",
+    "result": "NOT_RUN_BY_THIS_REVIEWER"
+  }
+]

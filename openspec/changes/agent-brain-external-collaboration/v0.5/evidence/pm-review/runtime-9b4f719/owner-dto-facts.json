@@ -1,0 +1,19 @@
+{
+  "candidate": "9b4f719344d21c8316f12c0a7726b8bea3fbd93e",
+  "actualEntry": "scripts/host-entry.mjs→runHost",
+  "allAssertionsPassed": true,
+  "ownerAOnly": true,
+  "ownerBOnly": true,
+  "emptyOwnerNoWorks": true,
+  "missingOwnerStatus": 404,
+  "foreignWorkStopRequestAndMarkerAbsent": true,
+  "cloudPullMatchesOriginalSummary": true,
+  "cloudPhase": "delivered",
+  "localPreservation": "failed",
+  "preservationReason": "content_hash_mismatch",
+  "noFakeDeliveries": true,
+  "noFakeReviews": true,
+  "originalLedgerBytesExact": true,
+  "ledgerSHA256": "03ebae1ca8ca72f9de98936de9c8354aa9debc35b4f4205937ca19c3d09a2641",
+  "noExternalConnectionOrProviderConfigured": true
+}
