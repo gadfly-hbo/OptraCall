@@ -29,7 +29,12 @@ import type {
   CloudTreeEntry,
   CloudWorkReceiverAdapter,
 } from './types.ts';
-import type { CloudReceiverProtectionEvidence, CloudReceiverReadinessProbe } from './readiness.ts';
+import { githubProtectionEvidence } from './protection.ts';
+export { githubProtectionEvidence } from './protection.ts';
+import { readGithubHostEvidence, type GithubHostRead } from '../github-host-read.ts';
+import { cloudReceiverTrustDomain, FINALIZATION_PREFIX, type CloudFinalization } from './finalization.ts';
+import { readGithubStateFinalization } from './github-state-proof.ts';
+import type { CloudWorkReceiverConfig } from './types.ts';
 
 export const GITHUB_API_VERSION = '2026-03-10';
 export const DEFAULT_REST_TIMEOUT_MILLIS = 15_000;
@@ -65,14 +70,10 @@ export type GitHubRestOptions = {
   writerId?: string;
   /** Explicit installation only; the production receiver never recreates a missing protected ref. */
   allowInitializeStateRef?: boolean;
-};
-
-export type GitHubReadinessProbeOptions = GitHubRestOptions & {
-  workflowPath: string;
-  reviewedCodeSha: string;
-  stateRef: string;
-  trustedWriterIds?: readonly string[];
-  trustedAppIds?: readonly string[];
+  /** Full trusted production domain, distinct from an unauthenticated API field mapper. */
+  receiverConfig?: CloudWorkReceiverConfig;
+  /** Must synchronously persist the short proof line; production entry uses writeSync. */
+  emitFinalization?: (line: string) => void;
 };
 
 type RestResponse = { status: number; payload: any; linkHeader: string | null };
@@ -170,7 +171,7 @@ function encodeRefPath(shortRef: string): string {
   return shortRef.split('/').map(encodeURIComponent).join('/');
 }
 
-function mapRunPayload(payload: unknown, writerId: string): CloudRunIdentity {
+function mapRunPayload(payload: unknown, writerId: string, checkedCodeSha?: string): CloudRunIdentity {
   if (!isRecord(payload)) throw payloadInvalid('actions.run.read');
   const repository = isRecord(payload.repository) && typeof payload.repository.full_name === 'string' ? payload.repository.full_name : null;
   const runId = typeof payload.id === 'number' ? payload.id : null;
@@ -186,7 +187,7 @@ function mapRunPayload(payload: unknown, writerId: string): CloudRunIdentity {
     runId: String(runId),
     eventId: `${event}:${attempt}`,
     workflowPath,
-    reviewedCodeSha: headSha,
+    reviewedCodeSha: checkedCodeSha ?? headSha,
     writerId,
   };
 }
@@ -196,6 +197,25 @@ export function createGitHubRestAdapter(options: GitHubRestOptions): CloudWorkRe
   const { request } = createRestClient(options);
   const repo = `/repos/${options.repository}`;
   const maxCommentPages = options.maxCommentPages ?? DEFAULT_MAX_COMMENT_PAGES;
+  const config = options.receiverConfig;
+  if (config && (config.repository !== options.repository || !config.repositoryId || !/^\d+$/.test(config.repositoryId) || !config.genesisCommit || !/^[a-f0-9]{40}$/.test(config.genesisCommit))) throw new ExternalWorkError('cloud_receiver_rest_config_invalid', 400);
+  const ownFinalizations = new Map<string, CloudFinalization>();
+  const createdWriters = new Map<string, { writerId: string; parentCommit: string | null }>();
+  const immutableReads = new Map<string, Promise<unknown>>();
+  const readEvidence = async (input: GithubHostRead): Promise<unknown> => {
+    const immutable = ['commit', 'tree', 'blob', 'file', 'job-logs'].includes(input.method ?? '');
+    const key = JSON.stringify(input);
+    if (immutable && immutableReads.has(key)) return immutableReads.get(key)!;
+    const value = readGithubHostEvidence({ token: options.token, request: input, signal: options.signal, fetchImpl: options.fetchImpl, maxResponseBytes: options.maxResponseBytes });
+    if (immutable && immutableReads.size < 1000) immutableReads.set(key, value);
+    return value;
+  };
+  const checkProtection = async (domain: CloudWorkReceiverConfig): Promise<boolean> => {
+    try {
+      const evidence = githubProtectionEvidence(await readEvidence({ repositoryId: domain.repository, method: 'protection', ref: domain.stateRef }), domain.trustedWriterIds, domain.trustedAppIds);
+      return evidence.enforced && !evidence.allowsForcePushes && evidence.restrictsPushToTrustedWriters;
+    } catch { return false; }
+  };
 
   let cachedWriterId: string | null = options.writerId ?? null;
   const writerResolved = options.writerId !== undefined;
@@ -210,10 +230,23 @@ export function createGitHubRestAdapter(options: GitHubRestOptions): CloudWorkRe
   }
 
   return {
+    checkProtection,
+    async readFinalization(input) {
+      const own = ownFinalizations.get(input.commit.sha);
+      if (own && own.configSha256 === cloudReceiverTrustDomain(input.config)) return structuredClone(own);
+      return readGithubStateFinalization({ ...input, read: readEvidence });
+    },
+    ...(config && options.emitFinalization ? { publishFinalization(marker: CloudFinalization): void {
+      const created = createdWriters.get(marker.stateCommit);
+      if (!created || created.writerId !== marker.writerId || created.parentCommit !== marker.parentCommit || marker.configSha256 !== cloudReceiverTrustDomain(config)) throw new ExternalWorkError('cloud_receiver_finalization_unproven', 503);
+      const output = options.emitFinalization!(`${FINALIZATION_PREFIX}${JSON.stringify(marker)}`) as unknown;
+      if (output && typeof output === 'object' && 'then' in output) throw new ExternalWorkError('cloud_receiver_finalization_not_synchronous', 503);
+      ownFinalizations.set(marker.stateCommit, structuredClone(marker));
+    } } : {}),
     async readRef(ref: string): Promise<CloudRefValue | null> {
       const short = ref.startsWith('refs/') ? ref.slice('refs/'.length) : ref;
       const res = await request('git.ref.read', 'GET', `${repo}/git/ref/${encodeRefPath(short)}`);
-      if (res.status === 404) return null; // 未初始化：由 CAS 走 0-parent 创建
+      if (res.status === 404) return null; // 缺 ref：运行必须停止，由维护者处理安装/撤销
       if (res.status !== 200) throw new GitHubRestError('git.ref.read', res.status);
       const object = isRecord(res.payload) ? res.payload.object : null;
       if (!isRecord(object) || object.type !== 'commit' || typeof object.sha !== 'string') throw payloadInvalid('git.ref.read');
@@ -284,6 +317,15 @@ export function createGitHubRestAdapter(options: GitHubRestOptions): CloudWorkRe
       });
       if (res.status !== 201) throw new GitHubRestError('git.commit.create', res.status);
       if (!isRecord(res.payload) || typeof res.payload.sha !== 'string') throw payloadInvalid('git.commit.create');
+      if (config) {
+        const actual = await readEvidence({ repositoryId: options.repository, method: 'commit', sha: res.payload.sha });
+        const expected = options.writerId ?? config.trustedWriterIds[0];
+        if (!isRecord(actual) || actual.sha !== res.payload.sha || !isRecord(actual.commit) || !isRecord(actual.commit.verification) || actual.commit.verification.verified !== true || actual.commit.verification.reason !== 'valid'
+          || !isRecord(actual.committer) || !Number.isSafeInteger(actual.committer.id) || Number(actual.committer.id) < 1 || String(actual.committer.id) !== expected || !config.trustedWriterIds.includes(String(actual.committer.id))
+          || !isRecord(actual.commit.tree) || actual.commit.tree.sha !== input.treeSha || actual.commit.message !== input.message || !Array.isArray(actual.parents)
+          || actual.parents.length !== input.parents.length || actual.parents.some((parent: unknown, index: number) => !isRecord(parent) || parent.sha !== input.parents[index])) throw new ExternalWorkError('cloud_receiver_created_commit_unproven', 503);
+        createdWriters.set(res.payload.sha, { writerId: String(actual.committer.id), parentCommit: input.parents[0] ?? null });
+      }
       return res.payload.sha;
     },
 
@@ -367,6 +409,20 @@ export function createGitHubRestAdapter(options: GitHubRestOptions): CloudWorkRe
       const res = await request('actions.run.read', 'GET', `${repo}/actions/runs/${encodeSegment(runId)}`);
       if (res.status === 404) return null; // run 不可读：证明不可得，由 receiver 失败关闭
       if (res.status !== 200) throw new GitHubRestError('actions.run.read', res.status);
+      if (config) {
+        const payload = res.payload;
+        if (!isRecord(payload) || !isRecord(payload.repository) || String(payload.repository.id) !== config.repositoryId || typeof payload.repository.full_name !== 'string' || payload.repository.full_name.toLowerCase() !== config.repository.toLowerCase() || payload.path !== config.workflowPath || typeof payload.head_sha !== 'string' || !/^[a-f0-9]{40}$/.test(payload.head_sha)) return null;
+        const source = await readEvidence({ repositoryId: config.repository, method: 'file', sha: payload.head_sha, path: config.workflowPath });
+        const reviewed = await readEvidence({ repositoryId: config.repository, method: 'file', sha: config.reviewedCodeSha, path: config.workflowPath });
+        if (!isRecord(source) || !isRecord(reviewed) || source.encoding !== 'base64' || reviewed.encoding !== 'base64' || typeof source.content !== 'string' || typeof reviewed.content !== 'string') return null;
+        const sourceBytes = Buffer.from(source.content, 'base64'), reviewedBytes = Buffer.from(reviewed.content, 'base64');
+        if (sourceBytes.length === 0 || sourceBytes.length > 256 * 1024 || !sourceBytes.equals(reviewedBytes)) return null;
+        const expected = options.writerId ?? config.trustedWriterIds[0];
+        if (!expected || !config.trustedWriterIds.includes(expected)) return null;
+        // Installation tokens need not support /user. This is an expected writer;
+        // its actual signed numeric identity is checked before each ref PATCH.
+        return mapRunPayload(payload, expected, config.reviewedCodeSha);
+      }
       const writerId = await resolveWriterId();
       if (writerId === null) return null; // 写者稳定 ID 不可证明：不以机器人显示名代替
       return mapRunPayload(res.payload, writerId);
@@ -380,92 +436,4 @@ function extractNextPageQuery(linkHeader: string | null): string | null {
   const match = linkHeader.match(/<[^>]*[?&]page=(\d+)[^>]*>;\s*rel="next"/);
   if (!match) return null;
   return `?per_page=${COMMENTS_PER_PAGE}&page=${match[1]}`;
-}
-
-/** Real REST fields contain {enabled}; object truthiness is not a protection proof.
- * Team expansion and App installation→bot identity mapping need separate evidence:
- * without it, only exact numeric user restrictions can prove this narrow policy. */
-export function githubProtectionEvidence(payload: unknown, trustedWriterIds: readonly string[], trustedAppIds: readonly string[] = []): CloudReceiverProtectionEvidence {
-  if (!isRecord(payload)) return { enforced: false, allowsForcePushes: true, restrictsPushToTrustedWriters: false };
-  const enabled = (value: unknown): boolean | null => typeof value === 'boolean' ? value : isRecord(value) && typeof value.enabled === 'boolean' ? value.enabled : null;
-  const restrictions = isRecord(payload.restrictions) ? payload.restrictions : null;
-  const users = restrictions && Array.isArray(restrictions.users) ? restrictions.users : null;
-  const empty = (value: unknown): boolean => Array.isArray(value) && value.length === 0;
-  const apps = restrictions && Array.isArray(restrictions.apps) ? restrictions.apps : null;
-  const exactUsers = !!users && users.every(user => isRecord(user) && Number.isSafeInteger(user.id) && trustedWriterIds.includes(String(user.id)));
-  const exactApps = !!apps && apps.every(app => isRecord(app) && Number.isSafeInteger(app.id) && trustedAppIds.includes(String(app.id)));
-  return {
-    enforced: enabled(payload.enforce_admins) === true && enabled(payload.allow_deletions) === false,
-    allowsForcePushes: enabled(payload.allow_force_pushes) !== false,
-    restrictsPushToTrustedWriters: exactUsers && exactApps && !!((users?.length ?? 0) + (apps?.length ?? 0)) && empty(restrictions?.teams),
-  };
-}
-
-export function createGitHubReadinessProbe(options: GitHubReadinessProbeOptions): CloudReceiverReadinessProbe {
-  if (!options.token || !options.repository) throw new ExternalWorkError('cloud_receiver_rest_config_invalid', 400);
-  const { request } = createRestClient(options);
-  const repo = `/repos/${options.repository}`;
-  const stateRef = options.stateRef;
-
-  let cachedWriterId: string | null = options.writerId ?? null;
-  const writerResolved = options.writerId !== undefined;
-  async function resolveWriterId(): Promise<string | null> {
-    if (writerResolved) return cachedWriterId;
-    if (cachedWriterId !== null) return cachedWriterId;
-    const res = await request('user.read', 'GET', '/user');
-    if (res.status === 200 && isRecord(res.payload) && typeof res.payload.id === 'number') {
-      cachedWriterId = String(res.payload.id);
-    }
-    return cachedWriterId;
-  }
-
-  return {
-    async readWorkflowFileAtReviewedCommit(): Promise<{ exists: boolean } | null> {
-      const commitRes = await request('git.commit.read', 'GET', `${repo}/git/commits/${encodeSegment(options.reviewedCodeSha)}`);
-      if (commitRes.status === 404) return null; // 受审代码版本不可得
-      if (commitRes.status !== 200) throw new GitHubRestError('git.commit.read', commitRes.status);
-      const tree = isRecord(commitRes.payload) ? commitRes.payload.tree : null;
-      if (!isRecord(tree) || typeof tree.sha !== 'string') throw payloadInvalid('git.commit.read');
-      const treeRes = await request('git.tree.read', 'GET', `${repo}/git/trees/${encodeSegment(tree.sha)}?recursive=1`);
-      if (treeRes.status !== 200) throw new GitHubRestError('git.tree.read', treeRes.status);
-      if (!isRecord(treeRes.payload) || !Array.isArray(treeRes.payload.tree)) throw payloadInvalid('git.tree.read');
-      if (treeRes.payload.truncated === true) return null; // 证明不可得，不猜
-      const exists = treeRes.payload.tree.some((item: unknown) => isRecord(item) && item.type === 'blob' && item.path === options.workflowPath);
-      return { exists };
-    },
-
-    async readStateRef(): Promise<{ commitSha: string } | null> {
-      if (!stateRef.startsWith('refs/')) return null;
-      const short = stateRef.slice('refs/'.length);
-      const res = await request('git.ref.read', 'GET', `${repo}/git/ref/${encodeRefPath(short)}`);
-      if (res.status === 404) return null;
-      if (res.status !== 200) throw new GitHubRestError('git.ref.read', res.status);
-      const object = isRecord(res.payload) ? res.payload.object : null;
-      if (!isRecord(object) || object.type !== 'commit' || typeof object.sha !== 'string') throw payloadInvalid('git.ref.read');
-      return { commitSha: object.sha };
-    },
-
-    async readStateRefProtection(): Promise<CloudReceiverProtectionEvidence | null> {
-      if (!stateRef.startsWith('refs/heads/')) return null; // 非分支 ref：保护无法经该端点证明
-      const branch = stateRef.slice('refs/heads/'.length);
-      const res = await request('branch.protection.read', 'GET', `${repo}/branches/${encodeSegment(branch)}/protection`);
-      if (res.status === 404) return { enforced: false, allowsForcePushes: true, restrictsPushToTrustedWriters: false }; // 未保护=撤销
-      if (res.status === 403) return null; // 权限不足：证明不可得
-      if (res.status !== 200) throw new GitHubRestError('branch.protection.read', res.status);
-      const payload = res.payload;
-      if (!isRecord(payload)) throw payloadInvalid('branch.protection.read');
-      return githubProtectionEvidence(payload, options.trustedWriterIds ?? [], options.trustedAppIds ?? []);
-    },
-
-    async readReceiverRun(): Promise<CloudRunIdentity | null> {
-      const res = await request('actions.workflow.runs.read', 'GET', `${repo}/actions/workflows/${encodeSegment(options.workflowPath)}/runs?per_page=1`);
-      if (res.status !== 200) throw new GitHubRestError('actions.workflow.runs.read', res.status);
-      if (!isRecord(res.payload) || !Array.isArray(res.payload.workflow_runs)) throw payloadInvalid('actions.workflow.runs.read');
-      const latest = res.payload.workflow_runs[0];
-      if (latest === undefined) return null; // 固定 workflow 无可读 run：关系不可证明
-      const writerId = await resolveWriterId();
-      if (writerId === null) return null;
-      return mapRunPayload(latest, writerId);
-    },
-  };
 }

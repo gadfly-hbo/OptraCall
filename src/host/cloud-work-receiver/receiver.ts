@@ -12,7 +12,9 @@ import { ExternalWorkError } from '../external-work-types.ts';
 import { externalWorkV2RequestHash, parseOptraCallWorkV2Comment, parseOptraCallWorkV2Register, serializeExternalWorkV2Register } from '../external-work-v2.ts';
 import type { ExternalWorkV2Register } from '../external-work-v2.ts';
 import { applyCloudWorkRequest, initialCloudWorkState } from './state.ts';
-import { cloudStatePath, findCommitBySeq, parseCommitSeq, persistCloudState, readCloudStateBase } from './cas.ts';
+import { findCommitBySeq, persistCloudState, readVerifiedCloudStateBase } from './cas.ts';
+import { cloudAncestorOrSelf, findLatestIssueState, readVerifiedCloudCommit } from './verified-state.ts';
+import { cloudReceiverTrustDomain } from './finalization.ts';
 import type {
   CloudApplyResult,
   CloudIssueComment,
@@ -37,8 +39,6 @@ export type CloudIssueCommentEventInput = {
 
 const sha256 = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
 const V2_FENCE = '```optracall-work/v2';
-const ACK_FENCE_RE = /```optracall-work\/v2-ack\n([\s\S]*?)\n```/;
-const MAX_ACK_HISTORY_WALK = 1000;
 
 type AckPayload = {
   protocol: 'optracall-work/v2-ack';
@@ -93,11 +93,17 @@ export class CloudWorkReceiver {
     if (!config.repository || !config.workflowPath || !/^[a-f0-9]{40}$/.test(config.reviewedCodeSha)) {
       throw new ExternalWorkError('cloud_receiver_config_invalid', 400);
     }
-    this.#config = config;
     this.#adapter = adapter;
     this.#stateRef = config.stateRef ?? CLOUD_WORK_STATE_REF;
     this.#leaseMinutes = config.leaseMinutes ?? DEFAULT_CLOUD_LEASE_MINUTES;
-    this.#now = config.now ?? (() => Date.now());
+    const clock = config.now ?? (() => Date.now());
+    let lastClock = Number.NEGATIVE_INFINITY;
+    this.#now = () => {
+      const moment = clock();
+      if (!Number.isFinite(moment) || moment < lastClock) throw new ExternalWorkError('cloud_receiver_clock_unproven', 503);
+      lastClock = moment; return moment;
+    };
+    this.#config = { ...config, repository: config.repository.toLowerCase(), now: this.#now };
   }
 
   /** issue_comment 事件入口：处理该 Issue 的全部未处理合法评论，不只触发那一条。 */
@@ -116,16 +122,17 @@ export class CloudWorkReceiver {
 
   /** 只读当前状态（本地拉取投影用）；不写入、不发确认、不重新分配任何资格。 */
   async readState(issueNumber: number): Promise<{ state: CloudWorkState | null; stateCommit: string | null }> {
-    const base = await readCloudStateBase(this.#adapter, this.#stateRef, issueNumber);
+    const base = await readVerifiedCloudStateBase(this.#adapter, this.#config, issueNumber);
     return { state: base.state, stateCommit: base.tipCommit };
   }
 
   async #verifyRun(runId: string): Promise<CloudRunIdentity | null> {
     const run = await this.#adapter.readRun(runId);
     if (!run) return null;
-    if (run.repository !== this.#config.repository) return null;
+    if (run.repository.toLowerCase() !== this.#config.repository.toLowerCase()) return null;
     if (run.workflowPath !== this.#config.workflowPath) return null;
     if (run.reviewedCodeSha !== this.#config.reviewedCodeSha) return null;
+    if (!/^(issue_comment|workflow_dispatch):[1-9]\d*$/.test(run.eventId)) return null;
     // 机器人显示名不是身份：只认安装时登记的受信写者稳定 ID。
     if (!this.#config.trustedWriterIds.includes(run.writerId)) return null;
     return run;
@@ -142,7 +149,7 @@ export class CloudWorkReceiver {
     // issue_comment 对 PR 也触发：必须明确排除。
     if (issue.isPullRequest) return { issueNumber, run, registered: false, skippedReason: 'pull-request', processed: [], stateCommit: null, seq: null };
 
-    let base = await readCloudStateBase(adapter, this.#stateRef, issueNumber);
+    let base = await readVerifiedCloudStateBase(adapter, this.#config, issueNumber);
     let register: ExternalWorkV2Register | null = null;
     if (!base.state) {
       // 初始授权只来自冻结 Issue 正文的 register 块；issue.user.id 必须是已登记发布者。
@@ -157,7 +164,7 @@ export class CloudWorkReceiver {
       const registerSha = sha256(serializeExternalWorkV2Register(frozen));
       const persisted = await persistCloudState(
         adapter,
-        { stateRef: this.#stateRef, issueNumber, maxCasAttempts: this.#config.maxCasAttempts },
+        { config: this.#config, issueNumber },
         (fresh) => {
           if (fresh.state) return null; // 并发运行已登记：采用其状态，不重复初始化。
           const nowMillis = this.#now();
@@ -170,7 +177,7 @@ export class CloudWorkReceiver {
         },
         { run },
       );
-      base = await readCloudStateBase(adapter, this.#stateRef, issueNumber);
+      base = await readVerifiedCloudStateBase(adapter, this.#config, issueNumber);
       if (!base.state) throw new ExternalWorkError('cloud_receiver_register_failed', 503);
       void persisted;
     }
@@ -182,6 +189,9 @@ export class CloudWorkReceiver {
 
     const sorted = [...comments].sort((a, b) => a.id - b.id);
     for (const comment of sorted) {
+      // Keep each job's exact seals inside a small bounded log window. A later
+      // event or explicit maintenance rescan continues the remaining inputs.
+      if (report.processed.length >= 64) break;
       // 接单器自己发布的确认评论不是协议输入。
       if (String(comment.user.id) === run.writerId) continue;
       const status = this.#effectiveStatus(comment, trigger);
@@ -217,21 +227,28 @@ export class CloudWorkReceiver {
       let applyResult: CloudApplyResult | null = null;
       const persisted = await persistCloudState(
         adapter,
-        { stateRef: this.#stateRef, issueNumber, maxCasAttempts: this.#config.maxCasAttempts },
+        { config: this.#config, issueNumber },
         (fresh) => {
           const current = fresh.state ?? base.state!;
           const nowMillis = this.#now();
           const context: CloudRequestContext = { acceptedAt: new Date(nowMillis).toISOString(), nowMillis, leaseMinutes: this.#leaseMinutes, run };
           applyResult = applyCloudWorkRequest(current, parsedRequest, context);
           if (!applyResult.nextState) return null;
-          return { state: applyResult.nextState, requestId: parsedRequest.requestId, workId: current.work.workId, acceptedAt: context.acceptedAt };
+          let finalizeBy: number | undefined;
+          if (applyResult.outcome === 'accepted' && !['review', 'cancel'].includes(parsedRequest.action)) {
+            finalizeBy = Date.parse(current.grant.validUntil);
+            if (['start', 'progress', 'renew', 'release', 'deliver'].includes(parsedRequest.action) && current.claim?.status === 'active') finalizeBy = Math.min(finalizeBy, Date.parse(current.claim.leaseDeadline));
+            if (parsedRequest.action === 'claim' && applyResult.nextState.claim) finalizeBy = Math.min(finalizeBy, Date.parse(applyResult.nextState.claim.leaseDeadline));
+          }
+          return { state: applyResult.nextState, requestId: parsedRequest.requestId, workId: current.work.workId, acceptedAt: context.acceptedAt, ...(finalizeBy === undefined ? {} : { finalizeBy }) };
         },
         { run },
       );
       processedKeys.add(`${comment.id}:created`);
-      const currentState = persisted ? persisted.state : (await readCloudStateBase(adapter, this.#stateRef, issueNumber)).state!;
+      const currentState = persisted ? persisted.state : (await readVerifiedCloudStateBase(adapter, this.#config, issueNumber)).state!;
       if (persisted) { report.stateCommit = persisted.stateCommit; report.seq = persisted.state.seq; }
       const result = applyResult!;
+      if (persisted && result.receipt && result.outcome !== 'duplicate') result.receipt = persisted.state.receipts.find(item => item.seq === result.receipt!.seq && item.requestId === result.receipt!.requestId && item.requestHash === result.receipt!.requestHash) ?? result.receipt;
       if (result.outcome === 'conflict' || !result.receipt) {
         const stateCommit = persisted?.stateCommit ?? report.stateCommit!;
         const ack = await this.#ensureAck(issueNumber, conflictAckPayload(parsedRequest.requestId, result.event.seq, currentState.work.workId, currentState.revision, stateCommit));
@@ -241,8 +258,8 @@ export class CloudWorkReceiver {
         // duplicate 回放的原回执属于历史提交：按 seq 定位原提交，不把新提交冒充原收据位置。
         const stateCommit = persisted && result.outcome !== 'duplicate'
           ? persisted.stateCommit
-          : (await findCommitBySeq(adapter, report.stateCommit!, receipt.seq))?.sha ?? report.stateCommit!;
-        const ack = await this.#ensureAck(issueNumber, receiptAckPayload(receipt, currentState.work.workId, receipt.revision ?? currentState.revision, stateCommit));
+          : (await findCommitBySeq(adapter, report.stateCommit!, receipt.seq, { repository: this.#config.repository, issue: issueNumber, workId: currentState.work.workId, requestId: receipt.requestId, requestHash: receipt.requestHash, receipt }))?.sha;
+        const ack = stateCommit ? await this.#ensureAck(issueNumber, receiptAckPayload(receipt, currentState.work.workId, receipt.revision ?? currentState.revision, stateCommit)) : undefined;
         report.processed.push({
           commentId: comment.id,
           outcome: result.outcome === 'duplicate' ? 'duplicate' : result.outcome,
@@ -273,7 +290,7 @@ export class CloudWorkReceiver {
   async #persistTrace(state: CloudWorkState, run: CloudRunIdentity, comment: CloudIssueComment, status: 'created' | 'edited' | 'deleted', reason?: string) {
     return persistCloudState(
       this.#adapter,
-      { stateRef: this.#stateRef, issueNumber: state.issue, maxCasAttempts: this.#config.maxCasAttempts },
+      { config: this.#config, issueNumber: state.issue },
       (fresh) => {
         const current = fresh.state ?? state;
         if (current.events.some(event => event.commentId === comment.id && event.commentStatus === status)) return null;
@@ -299,8 +316,15 @@ export class CloudWorkReceiver {
 
   /** 读回全部评论核定既有确认；缺失才补同一通知，绝不重新分配资格。 */
   async #ensureAck(issueNumber: number, payload: AckPayload): Promise<{ stateCommit: string; commentId: number; reposted: boolean } | undefined> {
+    const proof = await this.verifyStateProof({ issueNumber, commitSha: payload.stateCommit, repository: this.#config.repository });
+    if (proof.outcome !== 'verified' || proof.stateCommit !== payload.stateCommit || !proof.state || proof.state.work.workId !== payload.workId) return undefined;
+    const receipt = proof.state.receipts.find(item => item.seq === payload.seq && item.requestId === payload.requestId);
+    const conflict = proof.state.events.find(item => item.seq === payload.seq && item.requestId === payload.requestId && item.outcome === 'conflict');
+    const expected = receipt ? receiptAckPayload(receipt, payload.workId, receipt.revision ?? proof.state.revision, payload.stateCommit)
+      : conflict ? conflictAckPayload(payload.requestId, payload.seq, payload.workId, proof.state.revision, payload.stateCommit) : null;
+    if (!expected || ackBody(payload) !== ackBody(expected)) return undefined;
     const comments = await this.#adapter.readComments(issueNumber);
-    const existing = findAckComment(comments, payload.requestId, payload.seq);
+    const existing = findAckComment(comments, payload, this.#config.trustedWriterIds);
     if (existing) return { stateCommit: payload.stateCommit, commentId: existing.id, reposted: false };
     try {
       const created = await this.#adapter.createComment(issueNumber, ackBody(payload));
@@ -312,16 +336,14 @@ export class CloudWorkReceiver {
   }
 
   async #recoverMissingAcks(issueNumber: number): Promise<void> {
-    const base = await readCloudStateBase(this.#adapter, this.#stateRef, issueNumber);
+    const base = await readVerifiedCloudStateBase(this.#adapter, this.#config, issueNumber);
     if (!base.state || !base.tipCommit) return;
-    const comments = await this.#adapter.readComments(issueNumber);
     for (const receipt of base.state.receipts) {
-      if (findAckComment(comments, receipt.requestId, receipt.seq)) continue;
-      const commit = await findCommitBySeq(this.#adapter, base.tipCommit, receipt.seq);
+      const commit = await findCommitBySeq(this.#adapter, base.tipCommit, receipt.seq, { repository: this.#config.repository, issue: issueNumber, workId: base.state.work.workId, requestId: receipt.requestId, requestHash: receipt.requestHash, receipt });
       if (!commit) continue; // 定位不到原提交：保持待核，不猜测、不重新分配资格。
       const payload = receiptAckPayload(receipt, base.state.work.workId, receipt.revision ?? base.state.revision, commit.sha);
       try {
-        await this.#adapter.createComment(issueNumber, ackBody(payload));
+        await this.#ensureAck(issueNumber, payload);
       } catch {
         return; // 响应仍不明：留给下一次恢复，不重试风暴。
       }
@@ -329,12 +351,12 @@ export class CloudWorkReceiver {
     // 冲突也是已持久化的确认事实：ACK 丢失时按 conflict event 的 seq 定位原提交，
     // 只补同一冲突通知，不新增 receipt、claim 或任何新资格。
     for (const event of base.state.events) {
-      if (event.outcome !== 'conflict' || !event.requestId || findAckComment(comments, event.requestId, event.seq)) continue;
-      const commit = await findCommitBySeq(this.#adapter, base.tipCommit, event.seq);
+      if (event.outcome !== 'conflict' || !event.requestId || !event.requestHash) continue;
+      const commit = await findCommitBySeq(this.#adapter, base.tipCommit, event.seq, { repository: this.#config.repository, issue: issueNumber, workId: base.state.work.workId, requestId: event.requestId, requestHash: event.requestHash });
       if (!commit) continue;
       const payload = conflictAckPayload(event.requestId, event.seq, base.state.work.workId, base.state.revision, commit.sha);
       try {
-        await this.#adapter.createComment(issueNumber, ackBody(payload));
+        await this.#ensureAck(issueNumber, payload);
       } catch {
         return; // 响应仍不明：留给下一次恢复，不重试风暴。
       }
@@ -349,94 +371,34 @@ export class CloudWorkReceiver {
   async verifyStateProof(input: { issueNumber: number; commitSha: string; repository: string }): Promise<CloudStateProofResult> {
     const pending = (reason: string): CloudStateProofResult => ({ outcome: 'pending', reason, ready: false });
     const invalid = (reason: string): CloudStateProofResult => ({ outcome: 'invalid', reason, ready: false });
-    if (input.repository !== this.#config.repository) return invalid('repository-mismatch');
+    if (input.repository.toLowerCase() !== this.#config.repository.toLowerCase()) return invalid('repository-mismatch');
     const ref = await this.#adapter.readRef(this.#stateRef);
     if (!ref) return pending('state-ref-missing');
-    const commit = await this.#adapter.readCommit(input.commitSha);
-    if (!commit) return pending('commit-missing');
-    if (!(await isAncestorOrSelf(this.#adapter, ref.commitSha, input.commitSha))) return invalid('not-in-history');
-
-    const entries = await this.#adapter.readTree(commit.treeSha);
-    const entry = entries.find(item => item.path === cloudStatePath(input.issueNumber));
-    if (!entry) return pending('state-unavailable');
-    const content = await this.#adapter.readBlob(entry.blobSha);
-    if (content === null) return pending('state-unavailable');
-    let state: CloudWorkState;
-    try {
-      const parsed = JSON.parse(content) as CloudWorkState;
-      if (parsed.schema !== 'optracall-cloud-work/v1') return invalid('state-corrupt');
-      state = parsed;
-    } catch { return invalid('state-corrupt'); }
-    if (state.repository !== input.repository) return invalid('repository-mismatch');
-    if (state.issue !== input.issueNumber) return invalid('issue-mismatch');
-    const writer = state.lastWriter;
-    if (!writer) return pending('writer-proof-missing');
-    if (writer.workflowPath !== this.#config.workflowPath) return invalid('workflow-mismatch');
-    if (writer.reviewedCodeSha !== this.#config.reviewedCodeSha) return invalid('code-version-mismatch');
-    if (!this.#config.trustedWriterIds.includes(writer.writerId)) return invalid('writer-not-trusted');
-    if (!Number.isFinite(Date.parse(writer.acceptedAt))) return invalid('accepted-at-invalid');
-
-    // run/event 关系：登记的 run 必须真实可读且与状态字段一致；不可读保持待核。
-    const run = await this.#adapter.readRun(writer.runId);
-    if (!run) return pending('run-unverifiable');
-    if (run.repository !== state.repository || run.workflowPath !== writer.workflowPath || run.reviewedCodeSha !== writer.reviewedCodeSha
-      || run.writerId !== writer.writerId || run.eventId !== writer.eventId) return invalid('run-mismatch');
-
-    // 提交消息 seq 与状态 seq 一致，且整条历史单父、seq 连续到 0。
-    const messageSeq = parseCommitSeq(commit.message);
-    if (messageSeq === null || messageSeq !== state.seq) return invalid('seq-chain-broken');
-    let current = commit;
-    let currentSeq = messageSeq;
-    for (let step = 0; step < MAX_ACK_HISTORY_WALK; step += 1) {
-      if (current.parents.length > 1) return invalid('merge-commit-in-history');
-      const parentSha = current.parents[0];
-      if (parentSha === undefined) {
-        if (currentSeq !== 0) return invalid('seq-chain-broken');
-        break;
-      }
-      const parent = await this.#adapter.readCommit(parentSha);
-      if (!parent) return pending('history-unavailable');
-      const parentSeq = parseCommitSeq(parent.message);
-      if (parentSeq === null || parentSeq + 1 !== currentSeq) return invalid('seq-chain-broken');
-      current = parent;
-      currentSeq = parentSeq;
-    }
+    const global = await readVerifiedCloudCommit(this.#adapter, this.#config, ref.commitSha);
+    if (!global) return pending('global-tip-unproven');
+    if (!await cloudAncestorOrSelf(this.#adapter, ref.commitSha, input.commitSha)) return invalid('not-in-history');
+    const captured = ref.commitSha === input.commitSha ? global : await readVerifiedCloudCommit(this.#adapter, this.#config, input.commitSha);
+    if (!captured) return pending('captured-tip-unproven');
+    const source = await findLatestIssueState(this.#adapter, input.commitSha, input.issueNumber);
+    if (!source) return pending('state-unavailable');
+    const own = captured.commit.sha === source.commit.sha ? captured : await readVerifiedCloudCommit(this.#adapter, this.#config, source.commit.sha);
+    if (!own?.state || own.state.issue !== input.issueNumber || !own.marker) return pending('state-finalization-unproven');
+    const state = own.state, writer = state.lastWriter!;
     return {
-      outcome: 'verified',
-      ready: true,
-      repository: state.repository,
-      issueNumber: state.issue,
-      seq: state.seq,
-      stateCommit: input.commitSha,
-      acceptedAt: writer.acceptedAt,
-      workflowPath: writer.workflowPath,
-      reviewedCodeSha: writer.reviewedCodeSha,
-      writerId: writer.writerId,
-      runId: writer.runId,
-      eventId: writer.eventId,
+      outcome: 'verified', ready: true, repository: state.repository, issueNumber: state.issue,
+      seq: state.seq, stateCommit: own.commit.sha, globalTipCommit: input.commitSha,
+      acceptedAt: own.marker.finalizedAt, workflowPath: writer.workflowPath,
+      reviewedCodeSha: writer.reviewedCodeSha, writerId: writer.writerId,
+      runId: writer.runId, eventId: writer.eventId,
+      state, trustDomain: cloudReceiverTrustDomain(this.#config),
     };
   }
+
 }
 
-function findAckComment(comments: CloudIssueComment[], requestId: string, seq: number): CloudIssueComment | undefined {
+function findAckComment(comments: CloudIssueComment[], expected: AckPayload, trustedWriterIds: readonly string[]): CloudIssueComment | undefined {
   for (const comment of comments) {
-    const match = comment.body.match(ACK_FENCE_RE);
-    if (!match) continue;
-    try {
-      const payload = JSON.parse(match[1]!) as AckPayload;
-      if (payload.protocol === 'optracall-work/v2-ack' && payload.requestId === requestId && payload.seq === seq) return comment;
-    } catch { /* 非本协议确认评论：忽略 */ }
+    if (trustedWriterIds.includes(String(comment.user.id)) && comment.status === 'created' && comment.body === ackBody(expected)) return comment;
   }
   return undefined;
-}
-
-async function isAncestorOrSelf(adapter: CloudWorkReceiverAdapter, tip: string, target: string): Promise<boolean> {
-  let current: string | undefined = tip;
-  for (let step = 0; step < MAX_ACK_HISTORY_WALK && current; step += 1) {
-    if (current === target) return true;
-    const commit = await adapter.readCommit(current);
-    if (!commit) return false;
-    current = commit.parents[0];
-  }
-  return false;
 }

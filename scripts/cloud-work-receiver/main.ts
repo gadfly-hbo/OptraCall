@@ -14,11 +14,13 @@
  * - 不执行评论内容（协议段由 E12a 核心作严格 JSON 解析）；不读取 OptraCall 数据根/资产库/Pi；
  *   不引入本地 service；本地拉取不 dispatch，workflow_dispatch 仅作维护者显式补扫。
  */
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync, writeSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { CloudWorkReceiver } from '../../src/host/cloud-work-receiver/receiver.ts';
 import { createGitHubRestAdapter } from '../../src/host/cloud-work-receiver/github-rest.ts';
+import { parseCloudReceiverConfigurationJson } from '../../src/host/cloud-work-receiver/config.ts';
 import type {
   CloudProcessReport,
   CloudWorkReceiverAdapter,
@@ -89,45 +91,22 @@ export function loadCloudReceiverConfig(configPath: string): CloudWorkReceiverCo
     throw new ReceiverEntryError('config-missing');
   }
   if (size > MAX_CONFIG_FILE_BYTES) throw new ReceiverEntryError('config-invalid');
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(readFileSync(configPath, 'utf8'));
-  } catch {
-    throw new ReceiverEntryError('config-invalid');
-  }
-  if (!isRecord(parsed)) throw new ReceiverEntryError('config-invalid');
-  const { repository, workflowPath, reviewedCodeSha, trustedWriterIds, stateRef, leaseMinutes } = parsed;
-  if (typeof repository !== 'string' || repository.length === 0) throw new ReceiverEntryError('config-invalid');
-  if (typeof workflowPath !== 'string' || workflowPath.length === 0) throw new ReceiverEntryError('config-invalid');
-  if (typeof reviewedCodeSha !== 'string' || !/^[a-f0-9]{40}$/.test(reviewedCodeSha)) throw new ReceiverEntryError('config-invalid');
-  if (!Array.isArray(trustedWriterIds) || trustedWriterIds.length === 0
-    || !trustedWriterIds.every((id): id is string => typeof id === 'string' && /^\d+$/.test(id))) {
-    // 受信写者必须是安装时登记的稳定数值 ID；显示名（如 name[bot]）一律失败关闭。
-    throw new ReceiverEntryError('config-invalid');
-  }
-  if (stateRef !== undefined && (typeof stateRef !== 'string' || !stateRef.startsWith('refs/'))) throw new ReceiverEntryError('config-invalid');
-  if (leaseMinutes !== undefined && (typeof leaseMinutes !== 'number' || !Number.isFinite(leaseMinutes) || leaseMinutes <= 0)) throw new ReceiverEntryError('config-invalid');
-  return {
-    repository,
-    workflowPath,
-    reviewedCodeSha,
-    trustedWriterIds: trustedWriterIds as string[],
-    ...(stateRef === undefined ? {} : { stateRef }),
-    ...(leaseMinutes === undefined ? {} : { leaseMinutes }),
-  };
+  try { return parseCloudReceiverConfigurationJson(readFileSync(configPath, 'utf8')); }
+  catch { throw new ReceiverEntryError('config-invalid'); }
+
 }
 
 /** 运行环境核对：只运行固定 repository/workflow 路径/受审代码版本；令牌只进内存。 */
-export function assertReceiverRunEnvironment(env: ReceiverEntryEnv, config: CloudWorkReceiverConfig): string {
+export function assertReceiverRunEnvironment(env: ReceiverEntryEnv, config: CloudWorkReceiverConfig, checkoutSha: string): string {
   const token = env.GH_TOKEN ?? env.GITHUB_TOKEN;
   if (!token) throw new ReceiverEntryError('token-missing');
-  if (env.GITHUB_REPOSITORY !== config.repository) throw new ReceiverEntryError('repository-mismatch');
+  if (env.GITHUB_REPOSITORY !== config.repository || env.GITHUB_REPOSITORY_ID !== config.repositoryId) throw new ReceiverEntryError('repository-mismatch');
   const workflowRef = env.GITHUB_WORKFLOW_REF;
   // 官方形状：<owner>/<repo>/<workflow path>@<ref>（docs: GITHUB_WORKFLOW_REF）。裸路径或错仓库前缀都不是本仓库的受审 workflow。
   if (typeof workflowRef !== 'string' || !workflowRef.startsWith(`${config.repository}/${config.workflowPath}@`)) {
     throw new ReceiverEntryError('workflow-ref-mismatch');
   }
-  if (env.GITHUB_SHA !== config.reviewedCodeSha) throw new ReceiverEntryError('code-version-mismatch');
+  if (checkoutSha !== config.reviewedCodeSha || env.OPTRACALL_RECEIVER_CODE_SHA !== undefined && env.OPTRACALL_RECEIVER_CODE_SHA !== config.reviewedCodeSha || !/^[a-f0-9]{40}$/.test(env.GITHUB_SHA ?? '')) throw new ReceiverEntryError('code-version-mismatch');
   return token;
 }
 
@@ -203,13 +182,22 @@ export async function runCloudWorkReceiverEntry(options: {
   fetchImpl?: typeof globalThis.fetch;
   /** 测试注入点；生产缺省为真实时钟（期限/有效期判定不信任事件或评论自报时间）。 */
   now?: () => number;
+  /** Isolated test seam for the actual checkout fact; production reads git HEAD. */
+  checkoutSha?: () => string;
 }): Promise<CloudReceiverEntryOutcome> {
-  const emit = options.log ?? ((line: string) => process.stdout.write(`${line}\n`));
+  const emit = options.log ?? ((line: string) => { writeSync(1, `${line}\n`); });
   try {
     const env = options.env;
     const configPath = env.OPTRACALL_CONFIG_PATH || path.join(env.GITHUB_WORKSPACE || '.', DEFAULT_CONFIG_PATH);
-    const config = loadCloudReceiverConfig(configPath);
-    const token = assertReceiverRunEnvironment(env, config);
+    let config: CloudWorkReceiverConfig;
+    if (env.OPTRACALL_RECEIVER_CONFIG_JSON !== undefined) {
+      try { config = parseCloudReceiverConfigurationJson(env.OPTRACALL_RECEIVER_CONFIG_JSON); }
+      catch { throw new ReceiverEntryError('config-invalid'); }
+    } else config = loadCloudReceiverConfig(configPath);
+    let checkoutSha: string;
+    try { checkoutSha = options.checkoutSha ? options.checkoutSha() : execFileSync('git', ['rev-parse', '--verify', 'HEAD'], { cwd: env.GITHUB_WORKSPACE || process.cwd(), encoding: 'utf8', maxBuffer: 256 }).trim(); }
+    catch { throw new ReceiverEntryError('code-version-mismatch'); }
+    const token = assertReceiverRunEnvironment(env, config, checkoutSha);
     const runId = env.GITHUB_RUN_ID;
     if (!runId) throw new ReceiverEntryError('event-invalid');
 
@@ -231,7 +219,7 @@ export async function runCloudWorkReceiverEntry(options: {
 
     const adapter = options.createAdapter
       ? options.createAdapter({ config, token })
-      : createGitHubRestAdapter({ token, repository: config.repository, ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}) });
+      : createGitHubRestAdapter({ token, repository: config.repository, receiverConfig: config, writerId: config.trustedWriterIds[0], emitFinalization: emit, ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}) });
     const receiver = new CloudWorkReceiver(options.now ? { ...config, now: options.now } : config, adapter);
     const report = task.kind === 'comment'
       ? await receiver.handleIssueCommentEvent({ issueNumber: task.issueNumber, commentId: task.commentId, envelope: task.envelope, runId })

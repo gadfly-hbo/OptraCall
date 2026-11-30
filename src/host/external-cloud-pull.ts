@@ -25,21 +25,21 @@ import type {
 import type { ExternalWorkStore } from './external-work-store.ts';
 import type { HostReadRequest, HostReadResult } from './service-connection-manager.ts';
 import { CloudWorkReceiver } from './cloud-work-receiver/receiver.ts';
-import { readCloudStateBase, cloudStatePath } from './cloud-work-receiver/cas.ts';
+import { readCloudStateBase, findCommitBySeq } from './cloud-work-receiver/cas.ts';
 import type {
-  CloudCommitValue, CloudIssueComment, CloudIssueView, CloudRefValue, CloudRunIdentity,
-  CloudTreeEntry, CloudWorkReceiverAdapter, CloudWorkReceiverConfig, CloudWorkState,
+  CloudIssueComment, CloudIssueView, CloudReceiverContext, CloudWorkReceiverConfig, CloudWorkState,
 } from './cloud-work-receiver/types.ts';
 import { CLOUD_WORK_STATE_REF } from './cloud-work-receiver/types.ts';
 import { parseOptraCallWorkV2Register } from './external-work-v2.ts';
 import type { PublicationProbe } from './external-publish.ts';
 import type { CloudPreserveFn, PreserveReport } from './external-cloud-preserve.ts';
+import { createGithubCloudReadAdapter } from './cloud-work-receiver/connector-read.ts';
+import { cloudAncestorOrSelf } from './cloud-work-receiver/verified-state.ts';
 
 /** 每类读取的硬上限（spec §6.3：请求有界、可分页；不是持续循环）。 */
 export const MAX_COMMENT_PAGES = 5;
-export const MAX_BRANCH_PAGES = 5;
 export const PER_PAGE = 100;
-/** 总请求次数硬上限；历史行走沿 verifyStateProof 内部的 MAX_ACK_HISTORY_WALK，本模块不另造循环。 */
+/** Total state/proof read budget; each single-parent history walk also has its own hard bound. */
 export const MAX_TOTAL_REQUESTS = 4000;
 
 const sha256 = (value: string): string => createHash('sha256').update(value, 'utf8').digest('hex');
@@ -61,7 +61,7 @@ type Deps = {
   read: CloudPullRead;
   resolveBinding: CloudPullResolveBinding;
   /** 维护者一次性接入的可信 receiver 配置；产品默认 null（proofStatus 记为 unproven）。 */
-  receiverConfig: () => Promise<CloudWorkReceiverConfig | null>;
+  receiverConfig: (context?: CloudReceiverContext) => Promise<CloudWorkReceiverConfig | null>;
   /**
    * UNKNOWN 发布的只读核定（server 侧接到现有 externalPublisher.reconcile）；probe 由本模块
    * 用本轮实际读到的 Issue/评论数据构造，找不到准确匹配保持 unknown，绝不重发。
@@ -119,7 +119,7 @@ export class ExternalCloudPull {
   readonly #store: ExternalWorkStore;
   readonly #read: CloudPullRead;
   readonly #resolveBinding: CloudPullResolveBinding;
-  readonly #receiverConfig: () => Promise<CloudWorkReceiverConfig | null>;
+  readonly #receiverConfig: (context?: CloudReceiverContext) => Promise<CloudWorkReceiverConfig | null>;
   readonly #reconcilePublication?: Deps['reconcilePublication'];
   readonly #onDeliveryPulled?: Deps['onDeliveryPulled'];
   readonly #preserve?: Deps['preserve'];
@@ -308,27 +308,51 @@ export class ExternalCloudPull {
       state.comments = comments.length;
 
       // —— 云端可信状态读取与证明（item 4）——
-      // 写者身份只能来自本轮回执评论（optracall-work/v2-ack）的 API 作者 ID：run.actor 是触发评论的人，
-      // 不是运行 workflow 的 App 写者；没有唯一回执作者时 run 身份不可证明（pending，绝不猜）。
-      const ackWriterIds = new Set(comments.filter(comment => comment.body.includes('```optracall-work/v2-ack')).map(comment => String(comment.user.id)));
-      const adapter = this.#createAdapter(repositoryId, issueNumber, doRead, ackWriterIds);
-      const base = await readCloudStateBase(adapter, CLOUD_WORK_STATE_REF, issueNumber);
+      // Full immutable Git and job/signature facts come from the same original
+      // connection's narrow Host-only REST capability; ACK authors are not proof.
+      const config = await this.#receiverConfig({ ...owner, repositoryId });
+      const adapter = createGithubCloudReadAdapter(repositoryId, doRead);
+      const base = await readCloudStateBase(adapter, config?.stateRef ?? CLOUD_WORK_STATE_REF, issueNumber);
       { const cp = await checkpoint(); if (cp) return cp; }
       if (!base.state || !base.tipCommit) return await fail('cloud_state_missing');
-      const cloudState: CloudWorkState = base.state;
-      const cloudStateCommit = base.tipCommit;
+      let cloudState: CloudWorkState = base.state;
+      const cloudTipCommit = base.tipCommit;
+      let cloudStateCommit = base.tipCommit;
       // 状态里的 work 身份必须与本地一致；否则不是本工单的可信台账。
       if (cloudState.work.workId !== workId) return await fail('work-not-pullable');
 
-      const config = await this.#receiverConfig();
       let proofStatus: CloudPullSnapshot['proofStatus'] = 'unproven';
       let proofReason: string | undefined = 'receiver-config-missing';
+      let trustDomain: string | undefined;
+      let receiver: CloudWorkReceiver | undefined;
       if (config) {
-        const receiver = new CloudWorkReceiver(config, adapter);
+        receiver = new CloudWorkReceiver(config, adapter);
         const proof = await receiver.verifyStateProof({ issueNumber, commitSha: cloudStateCommit, repository: repositoryId });
         { const cp = await checkpoint(); if (cp) return cp; }
         proofStatus = proof.outcome === 'verified' ? 'verified' : proof.outcome === 'invalid' ? 'invalid' : 'unproven';
         proofReason = proof.reason;
+        if (proof.outcome === 'verified' && proof.state && proof.stateCommit) {
+          cloudState = proof.state; cloudStateCommit = proof.stateCommit; trustDomain = proof.trustDomain;
+        }
+      }
+
+      const old = (await store.getCloudPull(workId))?.lastSuccess;
+      if (old?.proofStatus === 'verified') {
+        if (proofStatus !== 'verified') return await fail('cloud_proof_unproven');
+        if (!old.trustDomain || old.trustDomain !== trustDomain) return await fail('cloud_trust_changed');
+        if (!await cloudAncestorOrSelf(adapter, cloudTipCommit, old.cloudTipCommit ?? old.cloudStateCommit)) return await fail('cloud_history_changed');
+      }
+      const deliveries = projectDeliveries(cloudState, cloudStateCommit);
+      if (proofStatus === 'verified' && receiver) for (const delivery of deliveries) {
+        const receipt = cloudState.receipts.find(item => item.action === 'deliver' && item.deliveryId === delivery.deliveryId && item.seq === delivery.seq);
+        if (!receipt) return await fail('cloud_proof_unproven');
+        const original = await findCommitBySeq(adapter, cloudTipCommit, receipt.seq, { repository: cloudState.repository, issue: issueNumber, workId, requestId: receipt.requestId, requestHash: receipt.requestHash, receipt });
+        if (!original) return await fail('cloud_proof_unproven');
+        const proof = await receiver.verifyStateProof({ issueNumber, commitSha: original.sha, repository: repositoryId });
+        const originalReceipt = proof.state?.receipts.find(item => item.seq === receipt.seq && item.requestId === receipt.requestId && item.requestHash === receipt.requestHash);
+        if (proof.outcome !== 'verified' || proof.stateCommit !== original.sha || !originalReceipt || originalReceipt.outcome !== (delivery.late ? 'late' : 'accepted')) return await fail('cloud_proof_unproven');
+        delivery.stateCommit = original.sha; delivery.acceptedAt = originalReceipt.acceptedAt;
+        { const cp = await checkpoint(); if (cp) return cp; }
       }
 
       // —— 任何本地写入之前再次解析绑定并比对 accountId/connectionId（item 10）：
@@ -338,7 +362,7 @@ export class ExternalCloudPull {
       { const cp = await checkpoint(); if (cp) return cp; }
 
       // —— 去重保存云端事件（item 6）+ UNKNOWN 只读核定（item 11）——
-      const eventsSaved = await this.#saveCloudEvents(owner, workId, roundId, cloudState);
+      const eventsSaved = proofStatus === 'verified' ? await this.#saveCloudEvents(owner, workId, roundId, cloudState) : { saved: 0, duplicates: 0 };
       state.events = cloudState.events.length;
       state.saved = eventsSaved.saved;
       state.duplicates = eventsSaved.duplicates;
@@ -348,10 +372,9 @@ export class ExternalCloudPull {
 
       // —— 构造快照投影（item 6/9）——
       const finishedAt = new Date(this.#now()).toISOString();
-      const deliveries = projectDeliveries(cloudState, cloudStateCommit);
       const snapshot: CloudPullSnapshot = {
         workId, roundId, startedAt, finishedAt, pulledAt: finishedAt,
-        cloudStateCommit, cloudSeq: cloudState.seq,
+        cloudStateCommit, cloudTipCommit, ...(trustDomain ? { trustDomain } : {}), cloudSeq: cloudState.seq,
         cloudAcceptedAt: cloudState.lastWriter?.acceptedAt ?? null,
         phase: cloudState.phase, revision: cloudState.revision,
         claim: cloudState.claim && cloudState.claim.status === 'active'
@@ -383,7 +406,7 @@ export class ExternalCloudPull {
 
       // v0.5 E08（spec §7 L135）：拉取本身不创建模型会话；对新保全且按时（preserved && !late）的交付
       // 触发 onDeliveryPulled（server 侧登记收件事实，并仅在 autoResumeAllowed=true 时通知原 owner）。
-      if (outcome.status === 'succeeded' && this.#onDeliveryPulled) {
+      if (outcome.status === 'succeeded' && proofStatus === 'verified' && this.#onDeliveryPulled) {
         for (const deliveryId of await this.#preservedOnTimeDeliveryIds(workId, deliveries)) {
           await this.#onDeliveryPulled({ workId, deliveryId });
         }
@@ -466,77 +489,12 @@ export class ExternalCloudPull {
   }
 
   /** 构造只读 CloudWorkReceiverAdapter：读经 connector，全部写方法失败关闭。 */
-  #createAdapter(repositoryId: string, issueNumber: number, doRead: (request: Omit<HostReadRequest, 'hostContext'>) => Promise<unknown>, ackWriterIds: ReadonlySet<string>): CloudWorkReceiverAdapter {
-    const treeToCommit = new Map<string, string>();
-    const blobToContent = new Map<string, string>();
-    const forbidden = (): never => { throw new ExternalWorkError('cloud_receiver_write_forbidden', 403); };
 
-    return {
-      async readRef(ref: string): Promise<CloudRefValue | null> {
-        // ref 形如 refs/heads/optracall-work-state：用 list_branches 找分支 tip（≤5 页×100）。
-        const branchName = ref.startsWith('refs/heads/') ? ref.slice('refs/heads/'.length) : ref;
-        for (let page = 1; page <= MAX_BRANCH_PAGES; page += 1) {
-          const payload = await doRead({ repositoryId, tool: 'list_branches', page, perPage: PER_PAGE });
-          const branches = mapBranches(payload);
-          const found = branches.find(item => item.name === branchName);
-          if (found) return { commitSha: found.commitSha };
-          if (branches.length < PER_PAGE) break;
-        }
-        return null;
-      },
-      async readCommit(commitSha: string): Promise<CloudCommitValue | null> {
-        const payload = await doRead({ repositoryId, tool: 'get_commit', sha: commitSha });
-        const commit = mapCommit(payload);
-        if (!commit) return null;
-        treeToCommit.set(commit.treeSha, commit.sha);
-        return commit;
-      },
-      async readTree(treeSha: string): Promise<CloudTreeEntry[]> {
-        // 无 git tree 白名单：用固定 commit 下的 get_file_contents 读取状态文件条目（单条目即够）。
-        const commitSha = treeToCommit.get(treeSha);
-        if (!commitSha) throw new ExternalWorkError('cloud_read_shape_invalid', 502);
-        const path = cloudStatePath(issueNumber);
-        const payload = await doRead({ repositoryId, tool: 'get_file_contents', path, ref: commitSha });
-        const file = mapFileContent(payload);
-        if (!file) return [];
-        blobToContent.set(file.blobSha, file.content);
-        return [{ path, blobSha: file.blobSha }];
-      },
-      async readBlob(blobSha: string): Promise<string | null> {
-        const cached = blobToContent.get(blobSha);
-        return cached === undefined ? null : cached;
-      },
-      async readRun(runId: string): Promise<CloudRunIdentity | null> {
-        const numeric = Number(runId);
-        if (!Number.isSafeInteger(numeric) || numeric < 1) return null;
-        // 写者 ID 只来自本轮唯一回执作者（API 信封身份）；run.actor/triggering_actor 是触发者，不是写者。
-        // 没有回执、或回执作者不唯一（如写者轮换）→ 身份不可证明 → null → verifyStateProof 记 pending。
-        if (ackWriterIds.size !== 1) return null;
-        const payload = await doRead({ repositoryId, tool: 'get_workflow_run', runId: numeric });
-        return mapRun(payload, repositoryId, [...ackWriterIds][0]!);
-      },
-      // 只读投影：绝不写云端状态、绝不发确认、绝不 force。
-      createBlob: forbidden, createTree: forbidden, createCommit: forbidden, updateRef: forbidden, createComment: forbidden,
-      async readIssue(n: number): Promise<CloudIssueView | null> {
-        const payload = await doRead({ repositoryId, tool: 'issue_read', issueNumber: n, method: 'get' });
-        return mapIssueOrNull(payload);
-      },
-      async readComments(n: number): Promise<CloudIssueComment[]> {
-        const all: CloudIssueComment[] = [];
-        for (let page = 1; page <= MAX_COMMENT_PAGES; page += 1) {
-          const payload = await doRead({ repositoryId, tool: 'issue_read', issueNumber: n, method: 'get_comments', page, perPage: PER_PAGE });
-          const batch = mapComments(payload);
-          all.push(...batch);
-          if (batch.length < PER_PAGE) break;
-        }
-        return all;
-      },
-    };
-  }
 }
 
 /** 拒绝码 → 固定失败原因枚举。 */
 function mapRejection(code: string, signal?: AbortSignal): ExternalWorkError {
+  if (code === 'service_evidence_missing') return new ExternalWorkError('cloud_evidence_missing', 404);
   if (code === 'service_binding_changed') return new ExternalWorkError('binding_changed', 409);
   if (code === 'service_dispatch_context_invalid') return new ExternalWorkError(signal?.aborted ? 'cancelled' : 'host_closing', signal?.aborted ? 409 : 503);
   if (code === 'service_host_closing') return new ExternalWorkError('host_closing', 503);
@@ -544,7 +502,10 @@ function mapRejection(code: string, signal?: AbortSignal): ExternalWorkError {
   return new ExternalWorkError('connector_failed', 502);
 }
 function toFailureReason(code: string, signal?: AbortSignal): CloudPullFailureReason {
-  const known: CloudPullFailureReason[] = ['account_changed', 'binding_changed', 'connector_failed', 'rate_limited', 'cloud_state_missing', 'cloud_read_shape_invalid', 'issue_body_changed', 'not-published', 'work-not-pullable', 'sync_in_progress', 'cancelled', 'host_closing', 'grant_expired', 'work_cancelled', 'budget_exceeded'];
+  if (code === 'external_cloud_snapshot_unproven') return 'cloud_proof_unproven';
+  if (code === 'external_cloud_trust_changed') return 'cloud_trust_changed';
+  if (code === 'external_cloud_history_changed') return 'cloud_history_changed';
+  const known: CloudPullFailureReason[] = ['account_changed', 'binding_changed', 'connector_failed', 'rate_limited', 'cloud_state_missing', 'cloud_read_shape_invalid', 'issue_body_changed', 'not-published', 'work-not-pullable', 'sync_in_progress', 'cancelled', 'host_closing', 'grant_expired', 'work_cancelled', 'budget_exceeded', 'cloud_proof_unproven', 'cloud_history_changed', 'cloud_trust_changed'];
   if ((known as string[]).includes(code)) return code as CloudPullFailureReason;
   // E12a 核心的状态损坏/非法 Issue：读到的云端状态形状不可信 → 失败关闭为 shape invalid。
   if (code === 'cloud_receiver_state_corrupt' || code === 'cloud_receiver_invalid_issue' || code === 'cloud_receiver_rest_payload_invalid') return 'cloud_read_shape_invalid';
@@ -593,61 +554,11 @@ function mapComments(payload: unknown): CloudIssueComment[] {
     };
   }).sort((a, b) => a.id - b.id);
 }
-function mapBranches(payload: unknown): { name: string; commitSha: string }[] {
-  const array = Array.isArray(payload) ? payload : isRecord(payload) && Array.isArray(payload.branches) ? payload.branches : null;
-  if (!array) throw new ExternalWorkError('cloud_read_shape_invalid', 502);
-  const result: { name: string; commitSha: string }[] = [];
-  for (const item of array) {
-    if (!isRecord(item)) continue;
-    const name = asText(item.name);
-    const commit = isRecord(item.commit) ? asCommitSha(item.commit.sha) : null;
-    if (name && commit) result.push({ name, commitSha: commit });
-  }
-  return result;
-}
-function mapCommit(payload: unknown): CloudCommitValue | null {
-  if (!isRecord(payload)) return null;
-  const sha = asCommitSha(payload.sha);
-  if (!sha) return null;
-  // get_commit 形状：{ sha, commit:{ message, tree:{ sha } }, parents:[{ sha }] }（官方 REST 语义）。
-  const inner = isRecord(payload.commit) ? payload.commit : payload;
-  const tree = isRecord(inner.tree) ? inner.tree : isRecord(payload.tree) ? payload.tree : null;
-  const treeSha = tree ? asCommitSha(tree.sha) : null;
-  const message = asText(inner.message) ?? asText(payload.message) ?? '';
-  if (!treeSha) return null;
-  const rawParents = Array.isArray(payload.parents) ? payload.parents : [];
-  const parents = rawParents.map((item): string | null => typeof item === 'string' ? asCommitSha(item) : isRecord(item) ? asCommitSha(item.sha) : null).filter((v): v is string => v !== null);
-  return { sha, treeSha, parents, message };
-}
-function mapFileContent(payload: unknown): { blobSha: string; content: string } | null {
-  if (!isRecord(payload)) return null;
-  const blobSha = asCommitSha(payload.sha);
-  const encoding = asText(payload.encoding);
-  const raw = asText(payload.content);
-  if (!blobSha || raw === null) return null;
-  const content = encoding === 'base64' ? Buffer.from(raw, 'base64').toString('utf8') : raw;
-  return { blobSha, content };
-}
-function mapRun(payload: unknown, repository: string, writerId: string): CloudRunIdentity | null {
-  if (!isRecord(payload)) return null;
-  const runId = asNumber(payload.id) ?? (asText(payload.id) !== null ? Number(payload.id) : null);
-  const event = asText(payload.event);
-  const attempt = asNumber(payload.run_attempt) ?? 1;
-  const workflowPath = asText(payload.path) ?? asText(payload.workflowPath);
-  const headSha = asCommitSha(payload.head_sha);
-  // actor/triggering_actor（触发评论的人）刻意不读：写者身份由调用方从回执作者提供。
-  if (runId === null || !event || !workflowPath || !headSha) return null;
-  return { repository, runId: String(runId), eventId: `${event}:${attempt}`, workflowPath, reviewedCodeSha: headSha, writerId };
-}
 
-/**
- * 把云端 state 投影为快照交付列表：state.deliveries 都是按时接受（late=false）；
- * history 里的 late-delivery 条目 late=true（直接复制云端，晚拉取绝不改判）。
- */
 function projectDeliveries(cloudState: CloudWorkState, stateCommit: string): CloudPullSnapshotDelivery[] {
   const result: CloudPullSnapshotDelivery[] = [];
   const receiptSeq = (deliveryId: string): number => {
-    const receipt = cloudState.receipts.find(item => item.deliveryId === deliveryId);
+    const receipt = cloudState.receipts.find(item => item.action === 'deliver' && item.deliveryId === deliveryId);
     return receipt ? receipt.seq : cloudState.seq;
   };
   for (const delivery of cloudState.deliveries) {

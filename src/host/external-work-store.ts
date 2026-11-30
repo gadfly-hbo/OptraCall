@@ -76,7 +76,7 @@ export type ExecutorAttempt = {
 export type ResumePauseRecord = { projectId: string; taskId: string; reason: string; pausedAt: string };
 export type ExternalStopRequestStatus = 'requested' | 'confirmed' | 'unknown' | 'failed' | 'unsupported';
 /** Durable record of one outbound external-stop request for a cancelled work (pending verification until confirmed). */
-export type ExternalStopRequestRecord = { stopRequestId: string; workId: string; status: ExternalStopRequestStatus; createdAt: string; updatedAt: string };
+export type ExternalStopRequestRecord = { stopRequestId: string; workId: string; kind?: 'local-only' | 'cloud-control' | 'executor-stop'; status: ExternalStopRequestStatus; createdAt: string; updatedAt: string };
 
 const MAX_FILE_BYTES = 64 * 1024 * 1024;
 const MAX_RECORDS = 10000;
@@ -93,7 +93,7 @@ const STOP_REQUEST_STATUSES: readonly ExternalStopRequestStatus[] = ['requested'
 const WORKBUDDY_TEST_STATUSES: readonly WorkBuddyTestStatus[] = ['unverified', 'passed', 'failed'];
 const EXECUTOR_ATTEMPT_STATUSES: readonly ExecutorAttemptStatus[] = ['prepared', 'submitted', 'unknown', 'succeeded', 'rejected'];
 const CLOUD_PULL_ATTEMPT_STATUSES: readonly CloudPullAttemptStatus[] = ['succeeded', 'failed', 'cancelled'];
-const CLOUD_PULL_FAILURE_REASONS: readonly CloudPullFailureReason[] = ['account_changed', 'binding_changed', 'connector_failed', 'rate_limited', 'cloud_state_missing', 'cloud_read_shape_invalid', 'issue_body_changed', 'not-published', 'work-not-pullable', 'sync_in_progress', 'cancelled', 'host_closing', 'grant_expired', 'work_cancelled', 'budget_exceeded'];
+const CLOUD_PULL_FAILURE_REASONS: readonly CloudPullFailureReason[] = ['account_changed', 'binding_changed', 'connector_failed', 'rate_limited', 'cloud_state_missing', 'cloud_read_shape_invalid', 'issue_body_changed', 'not-published', 'work-not-pullable', 'sync_in_progress', 'cancelled', 'host_closing', 'grant_expired', 'work_cancelled', 'budget_exceeded', 'cloud_proof_unproven', 'cloud_history_changed', 'cloud_trust_changed'];
 const CLOUD_PULL_PROOF_STATUSES: readonly CloudPullSnapshot['proofStatus'][] = ['verified', 'unproven', 'invalid'];
 const emptyState = (): StoredExternalState => ({ schema: 1, version: 0, grants: [], works: [], claims: [], publications: [], deliveries: [], reviews: [], inboxEvents: [], resumeReceipts: [], internalChoices: [], resumePauses: [], stopRequests: [], workbuddyConfigs: [], executorAttempts: [], cloudPulls: [], cloudEvents: [] });
 
@@ -203,9 +203,9 @@ function parseWork(input: unknown, corrupt = 'external_record_invalid'): Externa
 }
 function parsePublicationControl(input: unknown): NonNullable<PublicationAttempt['control']> {
   if (!externalRecord(input)) throw new ExternalWorkError('external_record_invalid', 400);
-  externalKeys(input, ['kind', 'requestId', 'requestHash']);
+  externalKeys(input, ['kind', 'requestId', 'requestHash', 'intentId', 'retryOf']);
   if (!['review', 'supplement', 'cancel'].includes(String(input.kind))) throw new ExternalWorkError('external_record_invalid', 400);
-  return { kind: input.kind as 'review' | 'supplement' | 'cancel', requestId: externalText(input.requestId, 200), requestHash: externalHash(input.requestHash) };
+  return { kind: input.kind as 'review' | 'supplement' | 'cancel', requestId: externalText(input.requestId, 200), requestHash: externalHash(input.requestHash), ...(input.intentId === undefined ? {} : { intentId: externalText(input.intentId, 200) }), ...(input.retryOf === undefined ? {} : { retryOf: externalId(input.retryOf) }) };
 }
 function parsePublication(input: unknown, corrupt = 'external_record_invalid'): PublicationAttempt {
   try {
@@ -381,12 +381,16 @@ function parseResumePause(input: unknown, corrupt = 'external_record_invalid'): 
 function parseStopRequest(input: unknown, corrupt = 'external_record_invalid'): ExternalStopRequestRecord {
   try {
     if (!externalRecord(input)) throw new Error();
-    externalKeys(clean(input), ['stopRequestId', 'workId', 'status', 'createdAt', 'updatedAt']);
+    externalKeys(clean(input), ['stopRequestId', 'workId', 'kind', 'status', 'createdAt', 'updatedAt']);
     const record: ExternalStopRequestRecord = {
       stopRequestId: externalId(input.stopRequestId), workId: externalId(input.workId),
       status: input.status as ExternalStopRequestStatus,
       createdAt: externalDate(input.createdAt), updatedAt: externalDate(input.updatedAt),
     };
+    if (input.kind !== undefined) {
+      if (!['local-only', 'cloud-control', 'executor-stop'].includes(String(input.kind))) throw new Error();
+      record.kind = input.kind as ExternalStopRequestRecord['kind'];
+    }
     if (!STOP_REQUEST_STATUSES.includes(record.status)) throw new Error();
     return record;
   } catch (error) { if (error instanceof ExternalWorkError && error.code !== 'external_record_invalid') throw error; throw new ExternalWorkError(corrupt, corrupt === 'external_store_corrupt' ? 503 : 400); }
@@ -474,7 +478,7 @@ function parseCloudPullAttempt(input: unknown, corrupt = 'external_record_invali
 function parseCloudPullSnapshot(input: unknown, corrupt = 'external_record_invalid'): CloudPullSnapshot {
   try {
     if (!externalRecord(input)) throw new Error();
-    externalKeys(clean(input), ['workId', 'roundId', 'startedAt', 'finishedAt', 'pulledAt', 'cloudStateCommit', 'cloudSeq', 'cloudAcceptedAt', 'phase', 'revision', 'claim', 'proofStatus', 'proofReason', 'deliveries', 'controlReceipts', 'counts']);
+    externalKeys(clean(input), ['workId', 'roundId', 'startedAt', 'finishedAt', 'pulledAt', 'cloudStateCommit', 'cloudTipCommit', 'trustDomain', 'cloudSeq', 'cloudAcceptedAt', 'phase', 'revision', 'claim', 'proofStatus', 'proofReason', 'deliveries', 'controlReceipts', 'counts']);
     const snapshot: CloudPullSnapshot = {
       workId: externalId(input.workId), roundId: externalId(input.roundId),
       startedAt: externalDate(input.startedAt), finishedAt: externalDate(input.finishedAt), pulledAt: externalDate(input.pulledAt),
@@ -488,6 +492,11 @@ function parseCloudPullSnapshot(input: unknown, corrupt = 'external_record_inval
       counts: parseCloudPullCounts(input.counts),
     };
     if (!CLOUD_PULL_PROOF_STATUSES.includes(snapshot.proofStatus)) throw new Error();
+    if (input.cloudTipCommit !== undefined) {
+      if (typeof input.cloudTipCommit !== 'string' || !/^[a-f0-9]{40}$/.test(input.cloudTipCommit)) throw new Error();
+      snapshot.cloudTipCommit = input.cloudTipCommit;
+    }
+    if (input.trustDomain !== undefined) snapshot.trustDomain = externalHash(input.trustDomain);
     if (input.controlReceipts !== undefined) {
       if (!Array.isArray(input.controlReceipts) || input.controlReceipts.length > 5000) throw new Error();
       snapshot.controlReceipts = input.controlReceipts.map(item => {
@@ -910,7 +919,23 @@ export class ExternalWorkStore {
       return structuredClone(work);
     });
   }
-  /** Reserve the unique per-(work, revision, action) publication identity. Same body returns the original attempt. */
+  /** Cancel a never-submitted authorization in the same transaction as the
+   * publication guard. A concurrent publisher either owns submitted or loses. */
+  async cancelUnpublishedV2(workId: string, reason: string): Promise<ExternalWork | null> {
+    const target = externalId(workId), why = externalText(reason, 500);
+    return this.#change(state => {
+      const work = state.works.find(item => item.workId === target);
+      const grant = work ? state.grants.find(item => item.grantId === work.grantId && item.grantVersion === work.grantVersion) : undefined;
+      if (!work || grant?.protocol !== 'optracall-work/v2') throw new ExternalWorkError('external_work_not_found', 404);
+      const publications = state.publications.filter(item => item.workId === target);
+      if (publications.some(item => ['submitted', 'unknown', 'succeeded'].includes(item.status))) return null;
+      for (const item of publications) if (item.status === 'prepared') { item.status = 'rejected'; item.updatedAt = this.#stamp(); }
+      work.status = 'cancelled'; work.updatedAt = this.#stamp();
+      for (const claim of state.claims) if (claim.workId === target && claim.status === 'active') { claim.status = 'revoked'; claim.reason = why; claim.updatedAt = this.#stamp(); }
+      return structuredClone(work);
+    });
+  }
+  /** Reserve the unique per-(work, revision, action, control request) identity. */
   async recordPublication(input: { workId: string; revision: number; action: ExternalPublicationAction; bodyHash: string; control?: PublicationAttempt['control'] }): Promise<PublicationAttempt> {
     const request = { workId: externalId(input.workId), revision: externalRevision(input.revision), action: input.action as ExternalPublicationAction, bodyHash: externalHash(input.bodyHash), ...(input.control === undefined ? {} : { control: parsePublicationControl(input.control) }) };
     if (request.control && request.action !== 'issue-comment') throw new ExternalWorkError('external_publication_invalid', 400);
@@ -948,6 +973,7 @@ export class ExternalWorkStore {
         // 返工 S06（AB05/AB14, spec §7）：submitted 是出站调用的原子前置——新外部写入必须
         // 处于当前有效授权窗口（服务端注入时钟）；终态收据与 UNKNOWN 核定回看不受影响。
         const work = state.works.find(item => item.workId === attempt.workId);
+        if (work?.status === 'cancelled') throw new ExternalWorkError('external_work_cancelled', 409);
         const grant = work ? state.grants.find(item => item.grantId === work.grantId && item.grantVersion === work.grantVersion) : undefined;
         const moment = this.#now();
         if (!work || !grant || (!attempt.control || attempt.control.kind === 'supplement') && !(Date.parse(grant.validFrom) <= moment && moment < Date.parse(grant.validUntil))) throw new ExternalWorkError('external_grant_not_valid', 409);
@@ -1220,6 +1246,13 @@ export class ExternalWorkStore {
     return this.#change(state => {
       const work = state.works.find(item => item.workId === workId);
       if (!work) throw new ExternalWorkError('external_work_not_found', 404);
+      let record = state.cloudPulls.find(item => item.workId === workId);
+      const known = record?.lastSuccess;
+      if (snapshot && known?.proofStatus === 'verified') {
+        if (snapshot.proofStatus !== 'verified') throw new ExternalWorkError('external_cloud_snapshot_unproven', 409);
+        if (known.trustDomain !== snapshot.trustDomain) throw new ExternalWorkError('external_cloud_trust_changed', 409);
+        if (snapshot.cloudSeq < known.cloudSeq || snapshot.cloudSeq === known.cloudSeq && snapshot.cloudStateCommit !== known.cloudStateCommit) throw new ExternalWorkError('external_cloud_history_changed', 409);
+      }
       if (snapshot?.proofStatus === 'verified') {
         const grant = state.grants.find(item => item.grantId === work.grantId && item.grantVersion === work.grantVersion);
         for (const publication of state.publications.filter(item => item.workId === workId && item.control)) {
@@ -1233,11 +1266,10 @@ export class ExternalWorkStore {
           if (control.kind === 'cancel') {
             work.status = 'cancelled'; work.updatedAt = this.#stamp();
             for (const claim of state.claims) if (claim.workId === workId && claim.status === 'active') { claim.status = 'revoked'; claim.reason = 'cloud_cancel_confirmed'; claim.updatedAt = this.#stamp(); }
-            for (const stop of state.stopRequests) if (stop.workId === workId) { stop.status = 'confirmed'; stop.updatedAt = this.#stamp(); }
+            for (const stop of state.stopRequests) if (stop.workId === workId && stop.kind === 'cloud-control') { stop.status = 'confirmed'; stop.updatedAt = this.#stamp(); }
           }
         }
       }
-      let record = state.cloudPulls.find(item => item.workId === workId);
       if (!record) {
         this.#capacity(state);
         record = { workId, lastAttempt: attempt };
@@ -1350,8 +1382,8 @@ export class ExternalWorkStore {
   }
 
   /** Durable outbound stop-request fact; the stable per-work identity keeps repeats idempotent. */
-  async recordStopRequest(input: { stopRequestId: string; workId: string; status: ExternalStopRequestStatus }): Promise<ExternalStopRequestRecord> {
-    const record: ExternalStopRequestRecord = { stopRequestId: externalId(input.stopRequestId), workId: externalId(input.workId), status: input.status as ExternalStopRequestStatus, createdAt: this.#stamp(), updatedAt: this.#stamp() };
+  async recordStopRequest(input: { stopRequestId: string; workId: string; kind?: ExternalStopRequestRecord['kind']; status: ExternalStopRequestStatus }): Promise<ExternalStopRequestRecord> {
+    const record = parseStopRequest({ ...input, createdAt: this.#stamp(), updatedAt: this.#stamp() });
     if (!STOP_REQUEST_STATUSES.includes(record.status)) throw new ExternalWorkError('external_stop_request_invalid', 400);
     return this.#change(state => {
       const existing = state.stopRequests.find(item => item.stopRequestId === record.stopRequestId);
@@ -1371,7 +1403,8 @@ export class ExternalWorkStore {
       if (!record) throw new ExternalWorkError('external_stop_request_not_found', 404);
       if (record.status !== status) {
         const allowed: Record<ExternalStopRequestStatus, ExternalStopRequestStatus[]> = { requested: ['confirmed', 'unknown', 'failed', 'unsupported'], confirmed: [], unknown: ['confirmed', 'failed'], failed: [], unsupported: [] };
-        if (!allowed[record.status].includes(status)) throw new ExternalWorkError('external_stop_request_transition_forbidden', 409);
+        const retryCloudControl = record.kind === 'cloud-control' && record.status !== 'confirmed';
+        if (!retryCloudControl && !allowed[record.status].includes(status)) throw new ExternalWorkError('external_stop_request_transition_forbidden', 409);
         record.status = status; record.updatedAt = this.#stamp();
       }
       return structuredClone(record);

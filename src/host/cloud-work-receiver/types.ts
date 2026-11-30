@@ -7,6 +7,7 @@
  * 也不做真实 GitHub REST——所有 IO 只经下面显式声明的只读/写入适配器接口。
  */
 import type { ExternalWorkV2Action, ExternalWorkV2File } from '../external-work-v2.ts';
+import type { CloudFinalization } from './finalization.ts';
 
 export const CLOUD_WORK_STATE_SCHEMA = 'optracall-cloud-work/v1';
 export const CLOUD_WORK_STATE_REF = 'refs/heads/optracall-work-state';
@@ -75,19 +76,33 @@ export type CloudWorkReceiverAdapter = {
   readComments(issueNumber: number): Promise<CloudIssueComment[]>;
   createComment(issueNumber: number, body: string): Promise<{ id: number; createdAt: string }>;
   readRun(runId: string): Promise<CloudRunIdentity | null>;
+  /** Platform-authenticated marker or exact proof freshly produced by this same
+   * reviewed invocation. A missing capability never falls back to JSON claims. */
+  readFinalization?(input: { commit: CloudCommitValue; state: CloudWorkState; stateBytes: string; config: CloudWorkReceiverConfig }): Promise<CloudFinalization | null>;
+  /** Synchronous durable log output after CAS and final clock check, before ACK. */
+  publishFinalization?(marker: CloudFinalization): void;
+  checkProtection?(config: CloudWorkReceiverConfig): Promise<boolean>;
 };
 
 export type CloudWorkReceiverConfig = {
   repository: string;
+  /** GitHub numeric repository identity; names may be renamed or reused. */
+  repositoryId?: string;
   stateRef?: string;
   workflowPath: string;
   reviewedCodeSha: string;
   /** 安装时登记的受信写者稳定 ID 集合；空集合表示未就绪，任何写入都被拒绝。 */
   trustedWriterIds: string[];
+  /** Independently approved App IDs in the protected ref allowlist, not bot display names. */
+  trustedAppIds?: string[];
+  /** Maintainer-installed immutable root of the protected runtime ref. */
+  genesisCommit?: string;
   leaseMinutes?: number;
   now?: () => number;
   maxCasAttempts?: number;
 };
+
+export type CloudReceiverContext = { projectId?: string; taskId?: string; repositoryId?: string; check?: boolean };
 
 export type CloudGrantSnapshot = {
   publisherAccountId: string;
@@ -251,6 +266,9 @@ export type CloudStateProofResult = {
   issueNumber?: number;
   seq?: number;
   stateCommit?: string;
+  globalTipCommit?: string;
+  trustDomain?: string;
+  state?: CloudWorkState;
   acceptedAt?: string;
   workflowPath?: string;
   reviewedCodeSha?: string;

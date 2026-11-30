@@ -185,6 +185,27 @@ test('PM: publisher controls reuse the same Issue; a local revision template can
   assert.equal(github.state.issues.get(issueNumber)!.comments.length, 1);
 });
 
+test('PM: a known rejected control can retry once per explicit request; UNKNOWN and successful controls never resend', async t => {
+  const { store, grant, work, publisher } = await fixture(t);
+  await publisher.publish({ workId: work.workId, revision: 1, action: 'issue-create', body: renderExternalWorkIssue(grant, work, 1, 'issue-create') });
+  let calls = 0;
+  const retrying = new ExternalPublisher({ store, transport: { dispatch: async request => {
+    calls++;
+    return calls === 1 ? { outcome: 'rejected' } : { outcome: 'unknown', repositoryId: request.repositoryId };
+  } } });
+  const first = await retrying.control({ workId: work.workId });
+  assert.equal(first.attempt.status, 'rejected');
+  const second = await retrying.control({ workId: work.workId });
+  assert.equal(second.attempt.status, 'unknown');
+  assert.equal(second.attempt.control!.retryOf, first.attempt.operationId);
+  assert.notEqual(second.attempt.control!.requestId, first.attempt.control!.requestId);
+  assert.equal(second.attempt.control!.intentId, first.attempt.control!.intentId);
+  const repeated = await Promise.all([retrying.control({ workId: work.workId }), retrying.control({ workId: work.workId })]);
+  assert.ok(repeated.every(result => !result.dispatched && result.attempt.operationId === second.attempt.operationId));
+  assert.equal(calls, 2);
+  assert.equal((await store.listPublications(work.workId)).filter(item => item.control).length, 2);
+});
+
 test('E04: a lost v2 response stays UNKNOWN, is never blindly re-sent and only a read-only probe settles it', async t => {
   clock = T0;
   const root = await mkdtemp(path.join(os.tmpdir(), 'optracall-publish-v2-unknown-'));

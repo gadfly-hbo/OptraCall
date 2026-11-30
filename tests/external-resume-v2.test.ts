@@ -35,6 +35,7 @@ import { ExternalWorkStore } from '../src/host/external-work-store.ts';
 import { resumeRequestId } from '../src/host/external-resume.ts';
 import { externalWorkV2RequestHash, parseOptraCallWorkV2Comment, serializeExternalWorkV2Register } from '../src/host/external-work-v2.ts';
 import type { ExternalWorkV2File, ExternalWorkV2Register } from '../src/host/external-work-v2.ts';
+import { platformFromState, platformConfig, PLATFORM_WRITER } from './fixtures/cloud-platform.ts';
 import { initialCloudWorkState } from '../src/host/cloud-work-receiver/state.ts';
 import { cloudStatePath } from '../src/host/cloud-work-receiver/cas.ts';
 import { startToolProvider, providerMessageText } from './fixtures/tool-provider.ts';
@@ -106,6 +107,13 @@ async function startCloudHost(t: TestContext, label: string): Promise<CloudHostF
       const endpoint = String(request.headers['x-original-url']);
       const json = (value: unknown) => response.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(value));
       const result = (value: unknown) => response.writeHead(200, { 'content-type': 'application/json', 'mcp-session-id': 'synthetic-e08-session' }).end(JSON.stringify({ jsonrpc: '2.0', id: rpc.id, result: value }));
+      if (endpoint.startsWith(`https://api.github.com/repos/${REPO}/`)) {
+        state.reads++;
+        const platform = platformFromState({ stateJson: state.stateJson, tip: state.tip, files: 'deliveryFiles' in state ? state.deliveryFiles : {} });
+        const fact = platform.response(endpoint);
+        if (fact) { if (fact.format === 'json') json(fact.value); else response.writeHead(200, { 'content-type': 'text/plain' }).end(fact.value); return; }
+        response.writeHead(404).end('synthetic evidence missing'); return;
+      }
       if (endpoint === 'https://api.github.com/user') { json({ id: PUBLISHER_ID, login: PUBLISHER_LOGIN }); return; }
       if (endpoint === `https://api.github.com/repos/${OWNER}/${REPO_NAME}`) { json({ full_name: REPO }); return; }
       if (request.method === 'DELETE') { response.writeHead(204).end(); return; }
@@ -144,7 +152,7 @@ async function startCloudHost(t: TestContext, label: string): Promise<CloudHostF
   const mapper = t.mock.method(globalThis, 'fetch', async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
     const url = new URL(input instanceof Request ? input.url : String(input));
     if (['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)) return originalFetch(input, init);
-    if (allowed.has(url.href)) {
+    if (allowed.has(url.href) || url.origin === 'https://api.github.com' && url.pathname.startsWith(`/repos/${REPO}/`)) {
       const headers = new Headers(init?.headers); headers.set('x-original-url', url.href);
       return originalFetch(`http://127.0.0.1:${upstream.port}/upstream`, { ...init, headers });
     }
@@ -154,7 +162,7 @@ async function startCloudHost(t: TestContext, label: string): Promise<CloudHostF
 
   const host = createHost({
     cwd: process.cwd(), uiPorts: [UI_PORT], transportVersion: 'synthetic-e08', dataRoot, projectsRoot,
-    externalCloudReceiverConfig: async () => ({ repository: REPO, workflowPath: WF_PATH, reviewedCodeSha: RUN_SHA, trustedWriterIds: [String(PUBLISHER_ID)] }),
+    externalCloudReceiverConfig: async () => platformConfig(REPO),
   });
   t.after(async () => {
     try { await host.close(); } finally {
@@ -221,7 +229,7 @@ async function seedDeliveredWork(f: CloudHostFixture, opts: { workId: string; fi
   const deliver = makeDeliverComment({ workId, deliveryId: 'dl-1', commentId: 300, commentText: opts.commentText, files: [file], acceptedAt });
   const cloudState = initialCloudWorkState(register, ISSUE, REPO, sha(JSON.stringify(register)));
   cloudState.seq = 1; cloudState.phase = 'delivered';
-  cloudState.lastWriter = { runId: '55', eventId: 'issue_comment:1', workflowPath: WF_PATH, reviewedCodeSha: RUN_SHA, writerId: String(PUBLISHER_ID), parentCommit: INIT_COMMIT, acceptedAt };
+  cloudState.lastWriter = { runId: '55', eventId: 'issue_comment:1', workflowPath: WF_PATH, reviewedCodeSha: RUN_SHA, writerId: PLATFORM_WRITER, parentCommit: INIT_COMMIT, acceptedAt };
   cloudState.deliveries.push({ deliveryId: 'dl-1', revision: 1, claimId: 'cl-1', epoch: 1, principal: String(EXECUTOR_ID), requestId: 'rq-dl-1', requestHash: deliver.requestHash, facts: { done: ['整理完成'], notDone: [], failed: [], unknown: [] }, files: [file], commentTextSha256: deliver.commentTextSha256, acceptedAt, commentCreatedAt: acceptedAt, inputCommentId: 300 });
   cloudState.receipts.push({ requestId: 'rq-dl-1', requestHash: deliver.requestHash, action: 'deliver', principal: String(EXECUTOR_ID), outcome: 'accepted', seq: 1, deliveryId: 'dl-1', acceptedAt, commentCreatedAt: acceptedAt, inputCommentId: 300 });
   f.state.issueBody = body;
@@ -593,7 +601,7 @@ test('E08 host (4): the original Agent supplements and rejects through the origi
   const second = await seedReviewable(f, { validUntil: Date.now() + 1_500 });      // 授权即将到期
   const before = await authoritySnapshot(f);
 
-  // —— needs-supplement：读正文后判定需补充，原工具保存；同 work 修订 +1，旧交付保留。
+  // —— needs-supplement：原工具保存本地判断；未收到云端确认前不晋升修订，旧交付保留。
   f.provider.setResponder(({ recentToolResults }) => {
     if (recentToolResults.length === 0) return { calls: [{ name: 'external_delivery_read', arguments: { deliveryId: first.deliveryId } }] };
     if (recentToolResults.length === 1) {
@@ -615,7 +623,7 @@ test('E08 host (4): the original Agent supplements and rejects through the origi
   assert.equal(supplementReviews.length, 1);
   assert.equal(supplementReviews[0]!.decision, 'needs-supplement');
   assert.equal(supplementReviews[0]!.deliveryHash, first.manifestHash);
-  assert.equal((await f.ledger.getWork(first.workId))!.revision, 2, 'the supplement promotes the same work revision');
+  assert.equal((await f.ledger.getWork(first.workId))!.revision, 1, 'a local review alone never promotes the cloud revision');
   assert.equal((await f.ledger.listDeliveries(first.workId)).length, 1, 'the old delivery is preserved');
   assert.equal((await f.ledger.listPublications(first.workId)).length, 1, 'without a GitHub binding the append defers honestly — no new publication attempt');
   assert.equal((await f.ledger.listResumeReceipts(f.projectId, f.taskId)).find(receipt => receipt.deliveryId === first.deliveryId)!.status, 'settled');

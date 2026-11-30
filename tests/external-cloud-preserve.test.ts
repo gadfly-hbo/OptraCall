@@ -121,11 +121,11 @@ function makeCloudState(register: ExternalWorkV2Register, opts: { deliveries?: C
   return state;
 }
 
-/** Fake connector read: serves get_file_contents from a path→content map; anything else is rejected. */
+/** Synthetic original-connector pinned raw byte reader; no arbitrary network URL. */
 function fakeRead(files: Record<string, Buffer>, opts: { rejectPaths?: string[]; log?: HostReadRequest[] } = {}): (owner: { projectId: string; taskId: string }, request: HostReadRequest) => Promise<HostReadResult> {
   return async (_owner, request) => {
     opts.log?.push(request);
-    if (request.tool !== 'get_file_contents') return { outcome: 'rejected', code: 'invalid_service_operation', repositoryId: request.repositoryId };
+    if (request.tool !== 'github_evidence' || request.method !== 'file' || !/^[a-f0-9]{40}$/.test(request.sha ?? '')) return { outcome: 'rejected', code: 'invalid_service_operation', repositoryId: request.repositoryId };
     if (opts.rejectPaths?.includes(request.path!)) return { outcome: 'rejected', code: 'service_request_failed', repositoryId: request.repositoryId };
     const content = files[request.path!];
     if (content === undefined) return { outcome: 'rejected', code: 'service_request_failed', repositoryId: request.repositoryId };

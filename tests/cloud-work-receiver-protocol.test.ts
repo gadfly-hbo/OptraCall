@@ -4,6 +4,7 @@
  * supplement/review/cancel 终局、grant 窗口、旧 revision、编辑/删除留痕、离线零本地通信。
  */
 import test from 'node:test';
+import { GENESIS_COMMIT } from './cloud-work-receiver-helpers.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -51,7 +52,7 @@ test('assignee、关单、机器人显示名、正文自报 principal 都不授�
   const r1 = await impostor.fire(c1.id);
   assert.equal(r1.registered, false);
   assert.equal(r1.skippedReason, 'publisher-identity-mismatch');
-  assert.equal(impostor.cloud.tip(), null, '身份不符时不得写入任何状态');
+  assert.equal(impostor.cloud.tip(), GENESIS_COMMIT, '身份不符时不得写入任何状态');
 
   // 正文自报 principal 是允许账户也没用：envelope 作者不在 allowedGitHubAccounts 即拒绝。
   const { cloud, fire } = setup();
@@ -323,14 +324,14 @@ test('非法协议评论留痕且无回执；PR 事件与非工单 Issue 被排�
   const prComment = pr.cloud.addComment({ body: v2CommentBody('claim'), userId: WORKER_A });
   const prReport = await pr.fire(prComment.id);
   assert.equal(prReport.skippedReason, 'pull-request');
-  assert.equal(pr.cloud.tip(), null);
+  assert.equal(pr.cloud.tip(), GENESIS_COMMIT);
 
   const notWork = setup({ register: null });
   const plainComment = notWork.cloud.addComment({ body: v2CommentBody('claim'), userId: WORKER_A });
   const plainReport = await notWork.fire(plainComment.id);
   assert.equal(plainReport.registered, false);
   assert.equal(plainReport.skippedReason, 'register-invalid');
-  assert.equal(notWork.cloud.tip(), null);
+  assert.equal(notWork.cloud.tip(), GENESIS_COMMIT);
 });
 
 test('错误 workflow/受审代码版本/写者身份的运行被整体拒绝，零写入', async () => {
@@ -338,7 +339,7 @@ test('错误 workflow/受审代码版本/写者身份的运行被整体拒绝，
   let comment = badWorkflow.cloud.addComment({ body: v2CommentBody('claim'), userId: WORKER_A });
   let report = await badWorkflow.fire(comment.id);
   assert.equal(report.skippedReason, 'run-identity-invalid');
-  assert.equal(badWorkflow.cloud.tip(), null);
+  assert.equal(badWorkflow.cloud.tip(), GENESIS_COMMIT);
 
   const badSha = setup({ runs: [makeRun('run-1', { reviewedCodeSha: 'f'.repeat(40) })] });
   comment = badSha.cloud.addComment({ body: v2CommentBody('claim'), userId: WORKER_A });
@@ -354,7 +355,7 @@ test('错误 workflow/受审代码版本/写者身份的运行被整体拒绝，
   comment = unknownRun.cloud.addComment({ body: v2CommentBody('claim'), userId: WORKER_A });
   report = await unknownRun.fire(comment.id, 'created', 'run-missing');
   assert.equal(report.skippedReason, 'run-identity-invalid');
-  assert.equal(unknownRun.cloud.tip(), null);
+  assert.equal(unknownRun.cloud.tip(), GENESIS_COMMIT);
 });
 
 test('离线零本地通信：仅内存适配器即可完成领取/开工/交付全链，模块不引入本地 service', async () => {
@@ -376,14 +377,14 @@ test('离线零本地通信：仅内存适配器即可完成领取/开工/交付
 
   // 静态边界：模块只允许依赖外派协议/类型文件与 node:crypto，绝不引入本地 service/store/fs/网络/子进程。
   const moduleDir = new URL('../src/host/cloud-work-receiver/', import.meta.url);
-  for (const file of ['types.ts', 'state.ts', 'cas.ts', 'receiver.ts']) {
+  for (const file of ['types.ts', 'state.ts', 'cas.ts', 'receiver.ts', 'finalization.ts', 'verified-state.ts', 'state-path.ts']) {
     const source = readFileSync(fileURLToPath(new URL(file, moduleDir)), 'utf8');
     const imports = [...source.matchAll(/from\s+'([^']+)'/g)].map(match => match[1]!);
     for (const specifier of imports) {
       const allowed = specifier === 'node:crypto'
         || specifier === '../external-work-v2.ts'
         || specifier === '../external-work-types.ts'
-        || specifier === './types.ts' || specifier === './state.ts' || specifier === './cas.ts' || specifier === './receiver.ts';
+        || ['./types.ts', './state.ts', './cas.ts', './receiver.ts', './finalization.ts', './verified-state.ts', './state-path.ts'].includes(specifier);
       assert.ok(allowed, `cloud-work-receiver/${file} 越界依赖 ${specifier}`);
     }
     for (const forbidden of ['child_process', 'node:fs', 'node:http', 'node:https', 'node:net', 'fetch(', 'XMLHttpRequest']) {

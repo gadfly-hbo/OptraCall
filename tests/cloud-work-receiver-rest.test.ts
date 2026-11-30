@@ -8,6 +8,7 @@
  * 与 E12a 核心集成：经 REST 桥完成 register+claim，422 冲突重读重算，不可读 run 失败关闭零写入。
  */
 import test from 'node:test';
+import { GENESIS_COMMIT } from './cloud-work-receiver-helpers.ts';
 import assert from 'node:assert/strict';
 import {
   createGitHubRestAdapter, GitHubRestError, GITHUB_API_VERSION, githubProtectionEvidence,
@@ -364,6 +365,7 @@ const RUN: CloudRunIdentity = {
 
 function makeFakeGitHubRest(cloud: MemoryCloud) {
   const calls: FetchCall[] = [];
+  const proofLogLines: string[] = [];
   const json = (status: number, payload: unknown, headers: Record<string, string> = {}) => jsonResponse(status, payload, headers);
   const fetchImpl = async (input: any, init?: RequestInit): Promise<Response> => {
     const url = new URL(String(input));
@@ -373,7 +375,22 @@ function makeFakeGitHubRest(cloud: MemoryCloud) {
     const p = url.pathname;
     const repoPrefix = `/repos/${REPOSITORY}`;
 
-    if (p === '/user') return json(200, { id: Number(WRITER_ID), login: 'optracall-receiver[bot]' });
+    if (p === '/user') return json(403, { message: 'Resource not accessible by installation' });
+    if (p === `${repoPrefix}/branches/optracall-work-state/protection`) return json(200, {
+      enforce_admins: { enabled: true }, allow_deletions: { enabled: false }, allow_force_pushes: { enabled: false }, restrictions: { users: [{ id: Number(WRITER_ID) }], teams: [], apps: [] },
+    });
+    if (p === `${repoPrefix}/contents/${WORKFLOW_PATH}`) return new Response('fixed reviewed receiver workflow bytes', { status: 200 });
+    const fullCommit = p.match(new RegExp(`^${repoPrefix}/commits/([a-f0-9]{40})$`));
+    if (fullCommit && method === 'GET') {
+      const commit = cloud.commits.get(fullCommit[1]!);
+      return commit ? json(200, { sha: commit.sha, commit: { message: commit.message, tree: { sha: commit.treeSha }, verification: { verified: true, reason: 'valid' } }, committer: { id: Number(WRITER_ID) }, parents: commit.parents.map(sha => ({ sha })) }) : json(404, {});
+    }
+    const jobs = p.match(new RegExp(`^${repoPrefix}/actions/runs/(\\d+)/attempts/(\\d+)/jobs$`));
+    if (jobs && method === 'GET') {
+      const run = cloud.runs.get(jobs[1]!);
+      return run ? json(200, { total_count: 1, jobs: [{ id: 901, run_id: Number(jobs[1]), run_attempt: Number(jobs[2]), head_sha: run.reviewedCodeSha, name: 'Receive work protocol comments', status: 'completed', conclusion: 'failure', started_at: '2026-11-30T09:59:00.000Z', completed_at: '2026-11-30T10:10:00.000Z' }] }) : json(404, {});
+    }
+    if (p === `${repoPrefix}/actions/jobs/901/logs`) return new Response(proofLogLines.join('\n'), { status: 200 });
 
     let match = p.match(new RegExp(`^${repoPrefix}/git/ref/(.+)$`));
     if (match && method === 'GET') {
@@ -400,7 +417,7 @@ function makeFakeGitHubRest(cloud: MemoryCloud) {
       cloud.refs.set(ref, body.sha);
       return json(200, { ref, object: { type: 'commit', sha: body.sha } });
     }
-    // 内存夹具的 commit/tree/blob 是 64 位 sha256（真实 GitHub 为 40 位）：假 REST 两者都接受。
+    // Opaque test object identities use the real 40-hex width. Actual Git CAS is separately exercised.
     match = p.match(new RegExp(`^${repoPrefix}/git/commits(?:/([a-f0-9]{40,64}))?$`));
     if (match && method === 'GET') {
       const commit = cloud.commits.get(match[1]);
@@ -457,7 +474,7 @@ function makeFakeGitHubRest(cloud: MemoryCloud) {
       if (cloud.hooks.createCommentMode === 'create-then-throw') return json(500, { message: 'Server Error' });
       return json(201, { id, created_at: now });
     }
-    match = p.match(new RegExp(`^${repoPrefix}/actions/runs/(\\d+)$`));
+    match = p.match(new RegExp(`^${repoPrefix}/actions/runs/(\\d+)(?:/attempts/\\d+)?$`));
     if (match && method === 'GET') {
       const run = cloud.runs.get(match[1]);
       if (!run) return json(404, { message: 'Not Found' });
@@ -465,19 +482,19 @@ function makeFakeGitHubRest(cloud: MemoryCloud) {
       return json(200, {
         id: Number(run.runId), event, run_attempt: Number(attempt),
         path: run.workflowPath, head_sha: run.reviewedCodeSha,
-        repository: { full_name: run.repository },
+        repository: { full_name: run.repository, id: 123 },
       });
     }
     return json(404, { message: 'Not Found' });
   };
-  return { fetchImpl: fetchImpl as unknown as typeof globalThis.fetch, calls };
+  return { fetchImpl: fetchImpl as unknown as typeof globalThis.fetch, calls, proofLogLines };
 }
 
 test('集成：register+claim 经 REST 桥完成，先持久后 ACK，force 恒 false，422 冲突重读重算', async () => {
   const cloud = createMemoryCloud({ runs: [makeRun(RUN_ID, RUN)] });
   cloud.hooks.failUpdateRefTimes = 1; // 首次状态写入遭遇 422
   const rest = makeFakeGitHubRest(cloud);
-  const adapter = createGitHubRestAdapter({ token: TOKEN, repository: REPOSITORY, fetchImpl: rest.fetchImpl, writerId: WRITER_ID, allowInitializeStateRef: true });
+  const adapter = createGitHubRestAdapter({ token: TOKEN, repository: REPOSITORY, fetchImpl: rest.fetchImpl, writerId: WRITER_ID, receiverConfig: receiverConfig(), emitFinalization: line => { rest.proofLogLines.push(line); } });
   const receiver = new CloudWorkReceiver(receiverConfig({ now: () => Date.parse('2026-11-30T10:00:00.000Z') }), adapter);
 
   const claim = cloud.addComment({ body: v2CommentBody('claim', { agentInstance: 'inst-a' }), userId: WORKER_A });
@@ -499,27 +516,51 @@ test('集成：register+claim 经 REST 桥完成，先持久后 ACK，force 恒 
   assert.equal(state.lastWriter?.reviewedCodeSha, REVIEWED_CODE_SHA);
   // 全程不得出现 force 更新或未知端点导致的静默失败
   assert.ok(rest.calls.every(c => !(c.body && 'force' in c.body && c.body.force !== false)));
+  assert.equal(rest.calls.some(call => new URL(call.url).pathname === '/user'), false, 'production installation-token path never depends on /user');
+  assert.ok(rest.calls.some(call => new URL(call.url).pathname.includes('/commits/') && !new URL(call.url).pathname.includes('/git/commits/')), 'created commit has an actual full API signer check');
+});
+
+test('production REST restart proves old exact job markers and recovers only the lost ACK after the lease expires', async () => {
+  const cloud = createMemoryCloud({ runs: [makeRun(RUN_ID, RUN), makeRun('902', { ...RUN, runId: '902', eventId: 'workflow_dispatch:1' })] });
+  const rest = makeFakeGitHubRest(cloud);
+  const factory = () => createGitHubRestAdapter({ token: TOKEN, repository: REPOSITORY, fetchImpl: rest.fetchImpl, receiverConfig: receiverConfig(), writerId: WRITER_ID, emitFinalization: line => { rest.proofLogLines.push(line); } });
+  const initial = new CloudWorkReceiver(receiverConfig({ now: () => Date.parse('2026-11-30T10:00:00.000Z') }), factory());
+  cloud.hooks.createCommentMode = 'throw';
+  const claim = cloud.addComment({ body: v2CommentBody('claim', { requestId: 'rest-lost-ack' }), userId: WORKER_A });
+  await initial.handleIssueCommentEvent({ issueNumber: cloud.issue.number, commentId: claim.id, envelope: 'created', runId: RUN_ID });
+  const stateCommit = cloud.tip()!, writes = cloud.updateRefCalls.length;
+  assert.equal(cloud.ackComments().length, 0);
+  cloud.hooks.createCommentMode = 'ok';
+  const resumed = new CloudWorkReceiver(receiverConfig({ now: () => Date.parse('2026-11-30T12:00:00.000Z') }), factory());
+  await resumed.rescanIssue({ issueNumber: cloud.issue.number, runId: '902' });
+  assert.equal(cloud.tip(), stateCommit);
+  assert.equal(cloud.updateRefCalls.length, writes);
+  assert.equal(cloud.ackComments().length, 1);
+  assert.equal(cloud.ackComments()[0]!.payload.stateCommit, stateCommit);
+  assert.equal(cloud.ackComments()[0]!.payload.requestId, 'rest-lost-ack');
+  assert.ok(rest.calls.some(call => new URL(call.url).pathname.endsWith('/actions/jobs/901/logs')), 'fresh adapter must read actual old-job log evidence');
+  assert.equal(rest.calls.some(call => new URL(call.url).pathname === '/user'), false);
 });
 
 test('集成：run 不可读或写者不受信时失败关闭，零状态写入、零评论', async () => {
   const cloud = createMemoryCloud({ runs: [] }); // run 900 不存在
   const rest = makeFakeGitHubRest(cloud);
-  const adapter = createGitHubRestAdapter({ token: TOKEN, repository: REPOSITORY, fetchImpl: rest.fetchImpl, writerId: WRITER_ID, allowInitializeStateRef: true });
+  const adapter = createGitHubRestAdapter({ token: TOKEN, repository: REPOSITORY, fetchImpl: rest.fetchImpl, writerId: WRITER_ID, receiverConfig: receiverConfig(), emitFinalization: line => { rest.proofLogLines.push(line); } });
   const receiver = new CloudWorkReceiver(receiverConfig(), adapter);
   cloud.addComment({ body: v2CommentBody('claim'), userId: WORKER_A });
 
   const report = await receiver.handleIssueCommentEvent({ issueNumber: cloud.issue.number, commentId: 1000, envelope: 'created', runId: RUN_ID });
   assert.equal(report.registered, false);
   assert.equal(report.skippedReason, 'run-identity-invalid');
-  assert.equal(cloud.tip(), null);
+  assert.equal(cloud.tip(), GENESIS_COMMIT);
   assert.equal(cloud.comments.length, 1, '只有执行者评论，接单器零输出');
 
   // 令牌身份不在安装时登记的受信写者集合：写者证明失败，同样失败关闭。
   const untrusted = createMemoryCloud({ runs: [makeRun(RUN_ID, RUN)] });
   const rest2 = makeFakeGitHubRest(untrusted);
-  const adapter2 = createGitHubRestAdapter({ token: TOKEN, repository: REPOSITORY, fetchImpl: rest2.fetchImpl, writerId: '7777', allowInitializeStateRef: true });
+  const adapter2 = createGitHubRestAdapter({ token: TOKEN, repository: REPOSITORY, fetchImpl: rest2.fetchImpl, writerId: '7777', receiverConfig: receiverConfig(), emitFinalization: line => { rest2.proofLogLines.push(line); } });
   const receiver2 = new CloudWorkReceiver(receiverConfig(), adapter2);
   const report2 = await receiver2.handleIssueCommentEvent({ issueNumber: untrusted.issue.number, commentId: 1000, envelope: 'created', runId: RUN_ID });
   assert.equal(report2.skippedReason, 'run-identity-invalid', '机器人显示名/未登记写者 ID 不是身份');
-  assert.equal(untrusted.tip(), null);
+  assert.equal(untrusted.tip(), GENESIS_COMMIT);
 });

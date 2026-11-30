@@ -9,6 +9,7 @@ import type {
 } from './external-work-types.ts';
 import type { ExternalStopRequestRecord, ExternalStopRequestStatus, ExecutorAttempt, ExternalWorkStore } from './external-work-store.ts';
 import type { ExternalPublisher, PublishAction, PublishResult } from './external-publish.ts';
+import type { CloudReceiverContext } from './cloud-work-receiver/types.ts';
 import { TERMINAL_CLOUD_WORK_PHASES } from './cloud-work-receiver/types.ts';
 
 /** Optional WorkBuddy trigger port (S5); the Host injects the ready adapter, dispatch adds the mode gate. */
@@ -19,6 +20,7 @@ export const externalStopRequestId = (workId: string): string => {
   const hash = createHash('sha256').update(JSON.stringify(['optracall-external-stop-v1', externalText(workId, 100)])).digest('hex');
   return `${hash.slice(0,8)}-${hash.slice(8,12)}-8${hash.slice(13,16)}-${((parseInt(hash[16]!,16)&3)|8).toString(16)}${hash.slice(17,20)}-${hash.slice(20,32)}`;
 };
+export const externalCloudCancelRequestId = (workId: string): string => externalStopRequestId(`cloud-cancel-v2:${workId}`);
 
 /** Host-supplied profile view; the derived server.ts admission rules stay the single source. */
 export type ExternalTaskProfile = { externalDispatchAllowed: boolean; reason?: string };
@@ -31,7 +33,7 @@ export type ExternalAssetQualification = (projectId: string, refs: ExternalAsset
  * through it; the honest default (no seam) is not-configured, which blocks new
  * external dispatch while the internal path and the local MCP stay open.
  */
-export type CloudReceiverReadiness = { ready: boolean; reason?: string };
+export type CloudReceiverReadiness = { ready: boolean; reason?: string; configured?: boolean; checkedAt?: string };
 /** The task's trusted GitHub binding, projected from `dispatchOwner.task.serviceConnections.github`; never a self-declared identity. */
 export type ExternalTrustedGithubBinding = { connectionId: string; accountId: string; accountLabel?: string; repositories: readonly string[] };
 /** Original enterprise directory seam (EnterpriseScopeStore): the name is back-filled by the Host, association goes through the original entry. */
@@ -111,11 +113,11 @@ export class ExternalDispatch {
   readonly #requestExternalStop?: (input: { workId: string; reason: string }) => Promise<{ outcome: 'confirmed' | 'unknown' | 'failed' | 'unsupported'; detail?: string }>;
   readonly #workbuddy?: WorkBuddyTriggerPort;
   readonly #workbuddyReady?: () => Promise<boolean>;
-  readonly #cloudReceiverReady?: () => Promise<CloudReceiverReadiness> | CloudReceiverReadiness;
+  readonly #cloudReceiverReady?: (context?: CloudReceiverContext) => Promise<CloudReceiverReadiness> | CloudReceiverReadiness;
   readonly #trustedGithubBinding?: (projectId: string, taskId: string) => Promise<ExternalTrustedGithubBinding | undefined>;
   readonly #enterpriseDirectory?: ExternalEnterpriseDirectory;
   readonly #now: () => number;
-  constructor(options: { store: ExternalWorkStore; profiles: ExternalProfileLookup; qualifyAssets: ExternalAssetQualification; now?: () => number; publisher?: ExternalPublisher; requestExternalStop?: (input: { workId: string; reason: string }) => Promise<{ outcome: 'confirmed' | 'unknown' | 'failed' | 'unsupported'; detail?: string }>; workbuddy?: WorkBuddyTriggerPort; workbuddyReady?: () => Promise<boolean>; cloudReceiverReady?: () => Promise<CloudReceiverReadiness> | CloudReceiverReadiness; trustedGithubBinding?: (projectId: string, taskId: string) => Promise<ExternalTrustedGithubBinding | undefined>; enterpriseDirectory?: ExternalEnterpriseDirectory }) {
+  constructor(options: { store: ExternalWorkStore; profiles: ExternalProfileLookup; qualifyAssets: ExternalAssetQualification; now?: () => number; publisher?: ExternalPublisher; requestExternalStop?: (input: { workId: string; reason: string }) => Promise<{ outcome: 'confirmed' | 'unknown' | 'failed' | 'unsupported'; detail?: string }>; workbuddy?: WorkBuddyTriggerPort; workbuddyReady?: () => Promise<boolean>; cloudReceiverReady?: (context?: CloudReceiverContext) => Promise<CloudReceiverReadiness> | CloudReceiverReadiness; trustedGithubBinding?: (projectId: string, taskId: string) => Promise<ExternalTrustedGithubBinding | undefined>; enterpriseDirectory?: ExternalEnterpriseDirectory }) {
     this.#store = options.store;
     this.#profiles = options.profiles;
     this.#qualifyAssets = options.qualifyAssets;
@@ -290,14 +292,8 @@ export class ExternalDispatch {
       const ready = this.#workbuddyReady ? await this.#workbuddyReady() : false;
       if (ready !== true) throw new ExternalWorkError('external_workbuddy_not_ready', 403);
     }
-    // v0.5 E03 (spec §5): a v2 authorize must pass the injectable cloud-receiver readiness seam.
-    // The honest default (no adapter) is cloud_receiver_not_configured: new external dispatch is
-    // blocked, while the internal path, the legacy works and the local MCP stay open.
-    if (grantInput && typeof grantInput === 'object' && grantInput.protocol !== undefined) {
-      const readiness = this.#cloudReceiverReady ? await this.#cloudReceiverReady() : { ready: false, reason: 'cloud_receiver_not_configured' };
-      if (!readiness || readiness.ready !== true) throw new ExternalWorkError('external_cloud_receiver_not_ready', 409);
-    }
     const normalized = this.#normalizeGrantInput(grantInput);
+    if (normalized.protocol === 'optracall-work/v2' && !this.#cloudReceiverReady) throw new ExternalWorkError('external_cloud_receiver_not_ready', 409);
     // v0.5 E03: the trusted-identity checks run against Host seams only — the enterprise name comes
     // from the original directory (association through the original entry, a different existing
     // association is refused), and connection/account/repository must match the task's verified
@@ -310,10 +306,6 @@ export class ExternalDispatch {
       // project goes through the original associateProject entry.
       const associated = this.#enterpriseDirectory.enterpriseIdForProject(owner.projectId);
       if (associated !== undefined && associated !== normalized.enterpriseId) throw new ExternalWorkError('external_enterprise_mismatch', 409);
-      if (associated === undefined) {
-        try { await this.#enterpriseDirectory.associateProject(owner.projectId, normalized.enterpriseId!); }
-        catch { throw new ExternalWorkError('external_enterprise_mismatch', 409); }
-      }
       normalized.enterprise = enterprise.name;
       if (!this.#trustedGithubBinding) throw new ExternalWorkError('external_connection_unavailable', 409);
       const binding = await this.#trustedGithubBinding(owner.projectId, owner.taskId);
@@ -324,6 +316,14 @@ export class ExternalDispatch {
       for (const account of normalized.allowedGitHubAccounts!) {
         if (account !== binding.accountId) throw new ExternalWorkError('external_account_not_trusted', 403);
       }
+      const readiness = this.#cloudReceiverReady ? await this.#cloudReceiverReady({ ...owner, repositoryId: normalized.repository.stableId, check: true }) : { ready: false, reason: 'cloud_receiver_not_configured' };
+      if (!readiness?.ready) throw new ExternalWorkError('external_cloud_receiver_not_ready', 409);
+      if (this.#profiles(owner.projectId, owner.taskId)?.externalDispatchAllowed !== true) throw new ExternalWorkError('external_profile_forbidden', 403);
+      if (associated === undefined) {
+        try { await this.#enterpriseDirectory.associateProject(owner.projectId, normalized.enterpriseId!); }
+        catch { throw new ExternalWorkError('external_enterprise_mismatch', 409); }
+      }
+
     }
     const combined = [...normalized.assetRefs, ...normalized.inputs, ...(normalized.disclosures?.map(disclosure => disclosure.source) ?? [])];
     if (combined.length) {
@@ -441,12 +441,29 @@ export class ExternalDispatch {
     if (current && grant?.protocol === 'optracall-work/v2') {
       // Local intent pauses automatic handling immediately; it is not a cloud ACK.
       await this.#store.pauseResume({ projectId: current.projectId, taskId: current.taskId, reason: why });
-      const stopRequestId = externalStopRequestId(target);
+      const stopRequestId = externalCloudCancelRequestId(target);
+      const local = await this.#store.cancelUnpublishedV2(target, why);
+      if (local) return { work: local, stopRequest: await this.#store.recordStopRequest({ stopRequestId, workId: target, kind: 'local-only', status: 'confirmed' }) };
       let stopRequest = await this.#store.getStopRequest(stopRequestId);
-      stopRequest ??= await this.#store.recordStopRequest({ stopRequestId, workId: target, status: 'requested' });
+      stopRequest ??= await this.#store.recordStopRequest({ stopRequestId, workId: target, kind: 'cloud-control', status: 'requested' });
       if (stopRequest.status === 'confirmed') return { work: current, stopRequest };
-      const result = await this.control(current.projectId, current.taskId, { workId: target });
-      const status = result.attempt.status === 'succeeded' ? 'requested' : result.attempt.status === 'rejected' ? 'failed' : 'unknown';
+      const publications = await this.#store.listPublications(target);
+      let status: ExternalStopRequestStatus = 'unknown';
+      const anchor = publications.some(item => item.action === 'issue-create' && item.status === 'succeeded' && item.issueId);
+      if (anchor) {
+        if (!this.#publisher) status = 'unsupported';
+        else {
+          try {
+            const result = await this.control(current.projectId, current.taskId, { workId: target });
+            status = result.attempt.status === 'succeeded' ? 'requested' : result.attempt.status === 'rejected' ? 'failed' : 'unknown';
+          } catch (error) {
+            // Structural checks precede submission. An unanchored UNKNOWN is
+            // reconciled by a later explicit pull; cancellation never resends it.
+            if (!(error instanceof ExternalWorkError)) throw error;
+            status = 'failed';
+          }
+        }
+      }
       if (stopRequest.status !== status) stopRequest = await this.#store.transitionStopRequest(stopRequestId, status);
       return { work: current, stopRequest };
     }

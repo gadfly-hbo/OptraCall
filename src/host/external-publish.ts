@@ -100,7 +100,11 @@ export class ExternalPublisher {
       const delivery = review ? await this.#store.getDelivery(review.deliveryId) : null;
       if (!review || !delivery || delivery.workId !== work.workId || delivery.revision !== work.revision || delivery.manifestHash !== review.deliveryHash) throw new ExternalWorkError('external_review_hash_conflict', 409);
     }
-    const rendered = renderExternalWorkControl(grant, work, review);
+    const initial = renderExternalWorkControl(grant, work, review);
+    const previous = (await this.#store.listPublications(work.workId)).filter(item => item.revision === work.revision && item.control && (item.control.intentId ?? item.control.requestId) === initial.control.intentId).at(-1);
+    // Unknown/submitted/succeeded attempts retain their exact identity. Only an
+    // explicit new call after a known no-effect rejection may reserve a retry.
+    const rendered = renderExternalWorkControl(grant, work, review, previous?.status === 'rejected' ? previous.operationId : previous?.control?.retryOf);
     return this.#publish({ workId: work.workId, revision: work.revision, action: 'issue-comment', body: rendered.body }, rendered.control);
   }
 

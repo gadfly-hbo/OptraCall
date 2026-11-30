@@ -67,6 +67,9 @@ export type ExternalControl = {
   kind: 'review' | 'supplement' | 'cancel';
   requestId: string;
   requestHash: string;
+  /** Stable business intent; a retry is permitted only after a known rejection. */
+  intentId?: string;
+  retryOf?: string;
 };
 export type PublicationAttempt = {
   operationId: string;
@@ -174,7 +177,8 @@ export type CloudPullFailureReason =
   | 'account_changed' | 'binding_changed' | 'connector_failed' | 'rate_limited'
   | 'cloud_state_missing' | 'cloud_read_shape_invalid' | 'issue_body_changed'
   | 'not-published' | 'work-not-pullable' | 'sync_in_progress' | 'cancelled'
-  | 'host_closing' | 'grant_expired' | 'work_cancelled' | 'budget_exceeded';
+  | 'host_closing' | 'grant_expired' | 'work_cancelled' | 'budget_exceeded'
+  | 'cloud_proof_unproven' | 'cloud_history_changed' | 'cloud_trust_changed';
 export type CloudPullAttemptStatus = 'succeeded' | 'failed' | 'cancelled';
 /** 单次拉取尝试的可回看事实；失败/取消只更新它，绝不覆盖 lastSuccess。 */
 export type CloudPullAttempt = {
@@ -207,6 +211,9 @@ export type CloudPullSnapshot = {
   finishedAt: string;
   pulledAt: string;
   cloudStateCommit: string;
+  /** Captured global ref watermark, distinct from this Issue's latest source commit. */
+  cloudTipCommit?: string;
+  trustDomain?: string;
   cloudSeq: number;
   /** state.lastWriter.acceptedAt；缺失时为 null（不猜测、不冒名）。 */
   cloudAcceptedAt: string | null;

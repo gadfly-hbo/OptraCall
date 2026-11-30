@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { serializeExternalWorkV2Register } from '../src/host/external-work-v2.ts';
 import type { ExternalWorkV2Register } from '../src/host/external-work-v2.ts';
 import { CloudRefConflictError } from '../src/host/cloud-work-receiver/types.ts';
+import type { CloudFinalization } from '../src/host/cloud-work-receiver/finalization.ts';
 import type {
   CloudIssueComment,
   CloudIssueView,
@@ -17,8 +18,11 @@ import type {
 } from '../src/host/cloud-work-receiver/types.ts';
 
 const sha256 = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
+const objectSha = (value: string) => createHash('sha1').update(value, 'utf8').digest('hex');
 
 export const REPOSITORY = 'acme/synthetic';
+export const REPOSITORY_ID = '123';
+export const GENESIS_COMMIT = '1'.repeat(40);
 export const WORKFLOW_PATH = '.github/workflows/optracall-work-receiver.yml';
 export const REVIEWED_CODE_SHA = 'c'.repeat(40);
 export const WRITER_ID = '9001';
@@ -32,6 +36,7 @@ export type MemoryHooks = {
   failUpdateRefTimes: number;
   /** ok：正常；throw：不发评论直接失败（提交成功丢 ACK）；create-then-throw：评论已创建但响应丢失。 */
   createCommentMode: 'ok' | 'throw' | 'create-then-throw';
+  failFinalization: boolean;
 };
 
 export type MemoryCloud = {
@@ -46,6 +51,7 @@ export type MemoryCloud = {
   runs: Map<string, CloudRunIdentity>;
   updateRefCalls: Array<{ ref: string; sha: string; force: boolean }>;
   createCommentCalls: string[];
+  finalizations: Map<string, CloudFinalization>;
   tip(): string | null;
   addComment(input: { body: string; userId?: number; createdAt?: string; status?: CloudIssueComment['status'] }): CloudIssueComment;
   editComment(id: number, body: string): void;
@@ -83,7 +89,7 @@ export function makeIssueBody(register: ExternalWorkV2Register): string {
 }
 
 export function makeRun(runId: string, overrides: Partial<CloudRunIdentity> = {}): CloudRunIdentity {
-  return { repository: REPOSITORY, runId, eventId: `event-${runId}`, workflowPath: WORKFLOW_PATH, reviewedCodeSha: REVIEWED_CODE_SHA, writerId: WRITER_ID, ...overrides };
+  return { repository: REPOSITORY, runId, eventId: 'issue_comment:1', workflowPath: WORKFLOW_PATH, reviewedCodeSha: REVIEWED_CODE_SHA, writerId: WRITER_ID, ...overrides };
 }
 
 const machine = (value: unknown) => `\`\`\`optracall-work/v2\n${JSON.stringify(value)}\n\`\`\``;
@@ -107,7 +113,8 @@ export function createMemoryCloud(options: {
   const comments: CloudIssueComment[] = [];
   const runs = new Map<string, CloudRunIdentity>();
   for (const run of options.runs ?? [makeRun('run-1')]) runs.set(run.runId, run);
-  const hooks: MemoryHooks = { failUpdateRefTimes: 0, createCommentMode: 'ok' };
+  const hooks: MemoryHooks = { failUpdateRefTimes: 0, createCommentMode: 'ok', failFinalization: false };
+  const finalizations = new Map<string, CloudFinalization>();
   let nextCommentId = 1000;
   let clock = Date.parse('2026-11-30T10:00:00.000Z');
 
@@ -122,20 +129,30 @@ export function createMemoryCloud(options: {
   };
 
   const stateRef = options.stateRef ?? 'refs/heads/optracall-work-state';
+  const emptyTree = objectSha('tree:empty');
+  trees.set(emptyTree, []);
+  commits.set(GENESIS_COMMIT, { sha: GENESIS_COMMIT, treeSha: emptyTree, parents: [], message: 'maintainer-installed empty runtime root' });
+  refs.set(stateRef, GENESIS_COMMIT);
 
   const createBlob = async (content: string) => {
-    const sha = sha256(`blob:${content}`);
+    const sha = objectSha(`blob:${content}`);
     blobs.set(sha, content);
     return sha;
   };
   const createTree = async (entries: CloudTreeEntry[]) => {
     const canonical = entries.map(entry => `${entry.path}:${entry.blobSha}`).sort().join('\n');
-    const sha = sha256(`tree:${canonical}`);
+    const sha = objectSha(`tree:${canonical}`);
     trees.set(sha, entries.map(entry => ({ ...entry })));
     return sha;
   };
 
   const adapter: CloudWorkReceiverAdapter = {
+    checkProtection: async () => true,
+    async readFinalization(input) { return finalizations.get(input.commit.sha) ?? null; },
+    publishFinalization(marker) {
+      if (hooks.failFinalization) throw new Error('synthetic finalization output failure');
+      finalizations.set(marker.stateCommit, structuredClone(marker));
+    },
     async readRef(ref) {
       const sha = refs.get(ref);
       return sha === undefined ? null : { commitSha: sha };
@@ -155,7 +172,7 @@ export function createMemoryCloud(options: {
     createBlob,
     createTree,
     async createCommit(input) {
-      const sha = sha256(`commit:${input.message}:${input.treeSha}:${input.parents.join(',')}`);
+      const sha = objectSha(`commit:${input.message}:${input.treeSha}:${input.parents.join(',')}`);
       commits.set(sha, { sha, treeSha: input.treeSha, parents: [...input.parents], message: input.message });
       return sha;
     },
@@ -213,6 +230,7 @@ export function createMemoryCloud(options: {
     runs,
     updateRefCalls: [],
     createCommentCalls: [],
+    finalizations,
     tip() { return refs.get(stateRef) ?? null; },
     addComment(input) {
       clock += 1000;
@@ -268,6 +286,8 @@ export function createMemoryCloud(options: {
 export function receiverConfig(overrides: Partial<CloudWorkReceiverConfig> = {}): CloudWorkReceiverConfig {
   return {
     repository: REPOSITORY,
+    repositoryId: REPOSITORY_ID,
+    genesisCommit: GENESIS_COMMIT,
     workflowPath: WORKFLOW_PATH,
     reviewedCodeSha: REVIEWED_CODE_SHA,
     trustedWriterIds: [WRITER_ID],

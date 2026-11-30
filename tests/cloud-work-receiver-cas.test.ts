@@ -4,12 +4,13 @@
  * 并发唯一 claim、seq/提交消息/证明字段、先持久后 ACK。
  */
 import test from 'node:test';
+import { GENESIS_COMMIT } from './cloud-work-receiver-helpers.ts';
 import assert from 'node:assert/strict';
 import { CloudWorkReceiver } from '../src/host/cloud-work-receiver/receiver.ts';
 import { CLOUD_WORK_STATE_REF } from '../src/host/cloud-work-receiver/types.ts';
 import { findCommitBySeq, cloudStatePath, cloudStateCommitMessage } from '../src/host/cloud-work-receiver/cas.ts';
 import {
-  createMemoryCloud, makeRegister, receiverConfig, v2CommentBody,
+  createMemoryCloud, makeRegister, makeIssueBody, receiverConfig, v2CommentBody,
   WORKER_A, WORKER_B, PUBLISHER_ID, REPOSITORY, WORKFLOW_PATH, REVIEWED_CODE_SHA, WRITER_ID,
 } from './cloud-work-receiver-helpers.ts';
 
@@ -24,9 +25,9 @@ function setup(register = makeRegister()) {
   return { cloud, receiver, fire };
 }
 
-test('状态 ref 404 时以 0 parent 初始化；其后每次提交都是单父快进', async () => {
+test('从维护者预装的空 genesis 开始；每次运行提交都是单父快进', async () => {
   const { cloud, fire } = setup();
-  assert.equal(cloud.refs.get(CLOUD_WORK_STATE_REF), undefined);
+  assert.equal(cloud.refs.get(CLOUD_WORK_STATE_REF), GENESIS_COMMIT);
   const claim = cloud.addComment({ body: v2CommentBody('claim', { requestId: 'cas-claim' }), userId: WORKER_A });
   await fire(claim.id);
 
@@ -43,7 +44,7 @@ test('状态 ref 404 时以 0 parent 初始化；其后每次提交都是单父�
   assert.ok(chain.length >= 2, 'register 初始化提交 + claim 提交');
   const root = cloud.commits.get(chain[chain.length - 1]!)!;
   assert.equal(root.parents.length, 0);
-  assert.ok(root.message.includes('seq=0'), `初始化提交消息含 seq：${root.message}`);
+  assert.equal(root.sha, GENESIS_COMMIT, '运行不会创建或替换安装锚点');
   assert.equal(cloud.updateRefCalls.every(call => call.force === false), true, '任何 updateRef 都不得 force');
   assert.equal(cloud.updateRefCalls.every(call => call.ref === CLOUD_WORK_STATE_REF), true);
 });
@@ -61,7 +62,7 @@ test('提交消息含 workId/seq/requestId；状态含 runId/eventId/workflowPat
 
   const state = cloud.stateAt(tip, cloud.issue.number)!;
   assert.equal(state.lastWriter!.runId, 'run-1');
-  assert.equal(state.lastWriter!.eventId, 'event-run-1');
+  assert.equal(state.lastWriter!.eventId, 'issue_comment:1');
   assert.equal(state.lastWriter!.workflowPath, WORKFLOW_PATH);
   assert.equal(state.lastWriter!.reviewedCodeSha, REVIEWED_CODE_SHA);
   assert.equal(state.lastWriter!.writerId, WRITER_ID);
@@ -129,6 +130,7 @@ test('seq 沿单父历史严格递增且与提交一一对应；findCommitBySeq 
   let sha = cloud.tip()!;
   for (;;) {
     const commit = cloud.commits.get(sha)!;
+    if (commit.sha === GENESIS_COMMIT) break;
     const match = commit.message.match(/seq=(\d+)/)!;
     seqs.push(Number(match[1]));
     if (!commit.parents.length) break;
@@ -137,7 +139,8 @@ test('seq 沿单父历史严格递增且与提交一一对应；findCommitBySeq 
   for (let i = 0; i < seqs.length - 1; i += 1) assert.equal(seqs[i], seqs[i + 1]! + 1, 'seq 每次提交 +1，无跳号');
 
   const target = seqs[seqs.length - 2]!;
-  const found = await findCommitBySeq(cloud.adapter, cloud.tip()!, target);
+  const receipt = cloud.stateAt(null, cloud.issue.number)!.receipts.find(item => item.seq === target)!;
+  const found = await findCommitBySeq(cloud.adapter, cloud.tip()!, target, { repository: REPOSITORY, issue: cloud.issue.number, workId: 'work-1', requestId: receipt.requestId, requestHash: receipt.requestHash, receipt });
   assert.ok(found);
   assert.ok(found!.message.includes(`seq=${target}`));
 });
@@ -147,14 +150,14 @@ test('状态文件按 Issue 分路径共存：其他工单的 tree 条目在提�
   const receiver = new CloudWorkReceiver(receiverConfig({ now: () => clock.t }), cloud.adapter);
   const claim = cloud.addComment({ body: v2CommentBody('claim', { requestId: 'tree-claim' }), userId: WORKER_A });
   await receiver.handleIssueCommentEvent({ issueNumber: cloud.issue.number, commentId: claim.id, envelope: 'created', runId: 'run-1' });
-  // 手工在 ref 上放另一个工单的状态文件，模拟共享 ref。
-  const otherBlob = await cloud.adapter.createBlob(JSON.stringify({ schema: 'optracall-cloud-work/v1', issue: 99 }));
-  const tip = cloud.tip()!;
-  const tipCommit = cloud.commits.get(tip)!;
-  const baseEntries = await cloud.adapter.readTree(tipCommit.treeSha);
-  const otherTree = await cloud.adapter.createTree([...baseEntries, { path: cloudStatePath(99), blobSha: otherBlob }]);
-  const otherCommit = await cloud.adapter.createCommit({ message: cloudStateCommitMessage('work-99', 0, 'seed'), treeSha: otherTree, parents: [tip] });
-  await cloud.adapter.updateRef(CLOUD_WORK_STATE_REF, otherCommit, false);
+  // A second real registered Issue writes and seals its own seq=0 on the shared ref.
+  const otherRegister = makeRegister({ workId: 'work-99' });
+  const second = new CloudWorkReceiver(receiverConfig({ now: () => clock.t }), {
+    ...cloud.adapter,
+    readIssue: async number => number === 99 ? { ...cloud.issue, number: 99, body: makeIssueBody(otherRegister) } : cloud.adapter.readIssue(number),
+    readComments: async number => number === 99 ? [] : cloud.adapter.readComments(number),
+  });
+  await second.rescanIssue({ issueNumber: 99, runId: 'run-1' });
 
   // 本工单的下一个提交必须保留 issue-99 文件。
   const start = cloud.addComment({ body: v2CommentBody('start', { requestId: 'tree-start', claimId: 'claim-work-1-r1-e1', epoch: 1 }), userId: WORKER_A });
@@ -187,4 +190,65 @@ test('先持久后 ACK：确认评论只在其状态提交成功后出现，且�
   // ACK 评论不是 v2 请求块，后续扫描不会把它当输入。
   const state = cloud.stateAt(null, cloud.issue.number)!;
   assert.equal(state.events.some(event => event.kind === 'request' && event.principal === String(WRITER_ID)), false);
+});
+
+for (const action of ['deliver', 'renew', 'start'] as const) test(`post-CAS ${action} crossing the OLD lease stays unsealed/pending; later rescan cannot launder it`, async () => {
+  const { cloud, fire } = setup();
+  const claimComment = cloud.addComment({ body: v2CommentBody('claim', { requestId: `late-${action}-claim` }), userId: WORKER_A });
+  await fire(claimComment.id);
+  const claim = cloud.stateAt(null, cloud.issue.number)!.claim!;
+  const requestId = `late-${action}`;
+  const comment = cloud.addComment({ body: `${action === 'deliver' ? '完整交付正文\n' : ''}${v2CommentBody(action, { requestId, claimId: claim.claimId, epoch: claim.epoch, ...(action === 'deliver' ? { deliveryId: 'late-after-cas' } : {}) })}`, userId: WORKER_A });
+  const patch = cloud.adapter.updateRef;
+  cloud.adapter.updateRef = async (...args) => { await patch(...args); clock.t = Date.parse(claim.leaseDeadline) + 1; };
+  await assert.rejects(fire(comment.id), (error: unknown) => (error as { code?: string }).code === 'cloud_receiver_finalization_unproven');
+  const candidate = cloud.tip()!;
+  assert.equal(cloud.finalizations.has(candidate), false, 'a pre-CAS timestamp cannot seal this candidate');
+  assert.equal(cloud.ackComments().some(ack => ack.payload.requestId === requestId), false);
+  const writes = cloud.updateRefCalls.length;
+  await assert.rejects(fire(comment.id), (error: unknown) => (error as { code?: string }).code === 'cloud_receiver_parent_unproven');
+  assert.equal(cloud.updateRefCalls.length, writes, 'a missing marker blocks all subsequent derivation');
+  assert.equal(cloud.finalizations.has(candidate), false);
+  assert.equal(cloud.ackComments().some(ack => ack.payload.requestId === requestId), false, 'rescan cannot backfill an accepted ACK');
+});
+
+test('pre-CAS crossing may safely rebuild as late, because the unsealed orphan never updated the ref', async () => {
+  const { cloud, fire } = setup();
+  const comment = cloud.addComment({ body: v2CommentBody('claim', { requestId: 'pre-cas-claim' }), userId: WORKER_A });
+  await fire(comment.id);
+  const claim = cloud.stateAt(null, cloud.issue.number)!.claim!;
+  const deliver = cloud.addComment({ body: `交付正文\n${v2CommentBody('deliver', { requestId: 'pre-cas-deliver', claimId: claim.claimId, epoch: claim.epoch, deliveryId: 'pre-cas-delivery' })}`, userId: WORKER_A });
+  const create = cloud.adapter.createCommit;
+  cloud.adapter.createCommit = async input => { const sha = await create(input); clock.t = Date.parse(claim.leaseDeadline) + 1; return sha; };
+  const before = cloud.updateRefCalls.length;
+  const report = await fire(deliver.id);
+  assert.equal(report.processed[0]!.outcome, 'late');
+  assert.equal(cloud.updateRefCalls.length, before + 1, 'only the re-evaluated late transaction reaches the ref');
+  assert.equal(cloud.stateAt(null, cloud.issue.number)!.deliveries.length, 0);
+  assert.ok(cloud.finalizations.has(cloud.tip()!));
+  assert.equal(cloud.ackComments().find(ack => ack.payload.requestId === 'pre-cas-deliver')!.payload.outcome, 'late');
+});
+
+test('marker output failure after durable CAS remains pending and never emits or recovers a success ACK', async () => {
+  const { cloud, fire } = setup();
+  const claim = cloud.addComment({ body: v2CommentBody('claim', { requestId: 'marker-claim' }), userId: WORKER_A });
+  cloud.hooks.failFinalization = true;
+  await assert.rejects(fire(claim.id));
+  const tip = cloud.tip()!, writes = cloud.updateRefCalls.length;
+  assert.equal(cloud.finalizations.has(tip), false);
+  assert.equal(cloud.ackComments().length, 0);
+  cloud.hooks.failFinalization = false;
+  await assert.rejects(fire(claim.id), (error: unknown) => (error as { code?: string }).code === 'cloud_receiver_parent_unproven');
+  assert.equal(cloud.updateRefCalls.length, writes);
+  assert.equal(cloud.finalizations.has(tip), false, 'later availability cannot fabricate the lost proof');
+  assert.equal(cloud.ackComments().length, 0);
+});
+
+test('a deleted runtime ref cannot be silently reinstalled by an ordinary comment', async () => {
+  const { cloud, fire } = setup();
+  cloud.refs.clear();
+  const claim = cloud.addComment({ body: v2CommentBody('claim'), userId: WORKER_A });
+  await assert.rejects(fire(claim.id), (error: unknown) => (error as { code?: string }).code === 'cloud_receiver_state_ref_missing');
+  assert.equal(cloud.updateRefCalls.length, 0);
+  assert.equal(cloud.ackComments().length, 0);
 });

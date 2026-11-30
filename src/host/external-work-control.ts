@@ -6,10 +6,11 @@ import { externalWorkV2RequestHash, parseOptraCallWorkV2Comment } from './extern
 /** Only already approved material crosses this boundary. A local review reason
  * can contain freshly read private sources; recording it is not disclosure consent.
  * New requirements outside these criteria require a new explicit scope decision. */
-export function renderExternalWorkControl(grant: WorkGrant, work: ExternalWork, review?: ReviewDecision): { body: string; control: ExternalControl } {
+export function renderExternalWorkControl(grant: WorkGrant, work: ExternalWork, review?: ReviewDecision, retryOf?: string): { body: string; control: ExternalControl } {
   if (grant.protocol !== 'optracall-work/v2' || !grant.connection) throw new ExternalWorkError('external_control_invalid', 400);
   const kind = review ? review.decision === 'needs-supplement' ? 'supplement' : 'review' : 'cancel';
-  const requestId = `pm-${createHash('sha256').update(JSON.stringify([work.workId, work.revision, kind, review?.reviewId ?? 'cancel'])).digest('hex')}`;
+  const intentId = `pm-${createHash('sha256').update(JSON.stringify([work.workId, work.revision, kind, review?.reviewId ?? 'cancel'])).digest('hex')}`;
+  const requestId = retryOf === undefined ? intentId : `pm-${createHash('sha256').update(JSON.stringify([intentId, retryOf])).digest('hex')}`;
   const request = {
     protocol: 'optracall-work/v2', action: kind, workId: work.workId, revision: work.revision,
     requestId, principal: grant.connection.accountId,
@@ -21,5 +22,5 @@ export function renderExternalWorkControl(grant: WorkGrant, work: ExternalWork, 
       : `请按原授权验收标准补充：\n${work.deliveryCriteria}\n目标、范围、执行者和披露权限沿用原工单，不增加资料披露。`;
   const body = `${label}\n\n\`\`\`optracall-work/v2\n${JSON.stringify(request)}\n\`\`\``;
   const parsed = parseOptraCallWorkV2Comment({ envelope: 'created', authorId: grant.connection.accountId, body });
-  return { body, control: { kind, requestId, requestHash: externalWorkV2RequestHash(parsed) } };
+  return { body, control: { kind, intentId, requestId, requestHash: externalWorkV2RequestHash(parsed), ...(retryOf === undefined ? {} : { retryOf }) } };
 }

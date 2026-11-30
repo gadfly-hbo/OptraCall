@@ -20,6 +20,7 @@ import type { WorkGrant, ExternalWork } from '../src/host/external-work-types.ts
 import type { HostReadRequest, HostReadResult } from '../src/host/service-connection-manager.ts';
 import { serializeExternalWorkV2Register } from '../src/host/external-work-v2.ts';
 import type { ExternalWorkV2Register } from '../src/host/external-work-v2.ts';
+import { platformFromState, platformConfig, PLATFORM_WRITER } from './fixtures/cloud-platform.ts';
 import { initialCloudWorkState } from '../src/host/cloud-work-receiver/state.ts';
 import { cloudStatePath } from '../src/host/cloud-work-receiver/cas.ts';
 import type { CloudWorkState, CloudWorkReceiverConfig } from '../src/host/cloud-work-receiver/types.ts';
@@ -77,6 +78,7 @@ function stateFor(register: ExternalWorkV2Register, mutate?: (state: CloudWorkSt
   const body = serializeExternalWorkV2Register(register);
   const state = initialCloudWorkState(register, ISSUE_NUMBER, REPO, sha256(JSON.stringify(register)));
   mutate?.(state);
+  for (const delivery of state.deliveries) if (!state.receipts.some(item => item.deliveryId === delivery.deliveryId)) state.receipts.push({ requestId: delivery.requestId, requestHash: delivery.requestHash, action: 'deliver', principal: delivery.principal, outcome: 'accepted', seq: state.seq, deliveryId: delivery.deliveryId, acceptedAt: delivery.acceptedAt, commentCreatedAt: delivery.commentCreatedAt, inputCommentId: delivery.inputCommentId });
   return { body, stateJson: JSON.stringify(state) };
 }
 
@@ -86,7 +88,7 @@ type Owner = { projectId: string; taskId: string };
 function fakeRead(options: {
   body: string; stateJson: string; comments?: unknown[]; issueOverride?: Record<string, unknown>;
   rejectWith?: { tool?: string; code: string }; branches?: unknown; failCommit?: boolean; missingState?: boolean;
-  log?: ReadLog[]; onRead?: (request: HostReadRequest) => void; run?: Record<string, unknown>;
+  log?: ReadLog[]; onRead?: (request: HostReadRequest) => void; run?: Record<string, unknown>; omitSeal?: boolean;
 }): (owner: Owner, request: HostReadRequest) => Promise<HostReadResult> {
   const comments = options.comments ?? [];
   return async (_owner: Owner, request: HostReadRequest): Promise<HostReadResult> => {
@@ -96,6 +98,11 @@ function fakeRead(options: {
       return { outcome: 'rejected', code: options.rejectWith.code, repositoryId: request.repositoryId };
     }
     const ok = (value: unknown): HostReadResult => ({ outcome: 'succeeded', repositoryId: request.repositoryId, value: { structuredContent: value } });
+    if (request.tool === 'github_evidence') {
+      if (options.failCommit && request.method === 'commit') return { outcome: 'rejected', code: 'service_request_failed', repositoryId: request.repositoryId };
+      if (options.branches && request.method === 'state-ref' || options.missingState && request.method === 'blob') return { outcome: 'rejected', code: 'service_evidence_missing', repositoryId: request.repositoryId };
+      return ok(platformFromState({ stateJson: options.stateJson, omitSeal: options.omitSeal, runOverride: options.run }).read(request));
+    }
     if (request.tool === 'issue_read' && request.method === 'get') {
       const issue = { number: ISSUE_NUMBER, body: options.body, user: { id: Number(PUBLISHER_ID), login: PUBLISHER_LOGIN }, state: 'open', ...(options.issueOverride ?? {}) };
       return ok(issue);
@@ -174,7 +181,7 @@ for (const matches of [0, 1, 2]) test(`PM: UNKNOWN initial create resolves only 
   assert.equal((await store.getPublication(attempt.operationId))!.status, matches === 1 ? 'succeeded' : 'unknown');
   assert.equal(result.status, matches === 1 ? 'succeeded' : 'failed');
   assert.ok(requests.some(request => request.tool === 'search_issues' && request.repositoryId === REPO && request.searchText === workId));
-  assert.ok(requests.length < 12);
+  assert.ok(requests.length < 60);
 });
 
 function makePull(store: ExternalWorkStore, read: (owner: Owner, r: HostReadRequest) => Promise<HostReadResult>, options: {
@@ -195,7 +202,7 @@ function makePull(store: ExternalWorkStore, read: (owner: Owner, r: HostReadRequ
   };
   return new ExternalCloudPull({
     store, read, resolveBinding,
-    receiverConfig: options.receiverConfig ?? nullConfig,
+    receiverConfig: options.receiverConfig ?? (async () => platformConfig(REPO)),
     ...(options.reconcilePublication ? { reconcilePublication: options.reconcilePublication } : {}),
     ...(options.onDeliveryPulled ? { onDeliveryPulled: options.onDeliveryPulled } : {}),
     ...(options.preserve ? { preserve: options.preserve } : {}),
@@ -362,7 +369,7 @@ test('E05 item4: default null receiver config yields an unproven snapshot (recei
   const reg = makeRegister(workId);
   const s = stateFor(reg);
   await seed(store, workId, s.body);
-  const pull = makePull(store, fakeRead({ body: s.body, stateJson: s.stateJson }));
+  const pull = makePull(store, fakeRead({ body: s.body, stateJson: s.stateJson }), { receiverConfig: nullConfig });
   const out = await pull.pull('project-1', 'task-1', workId);
   assert.equal(out.status, 'succeeded');
   const snap = (out as { snapshot: import('../src/host/external-work-types.ts').CloudPullSnapshot }).snapshot;
@@ -377,10 +384,10 @@ test('E05 item4: a fully proven state verifies with a matching config and run re
   const workId = 'w-verified';
   const reg = makeRegister(workId);
   const s = stateFor(reg, state => {
-    state.lastWriter = { runId: '55', eventId: 'issue_comment:1', workflowPath: '.github/workflows/optracall-work-receiver.yml', reviewedCodeSha: RUN_SHA, writerId: PUBLISHER_ID, parentCommit: null, acceptedAt: iso(T0) };
+    state.lastWriter = { runId: '55', eventId: 'issue_comment:1', workflowPath: '.github/workflows/optracall-work-receiver.yml', reviewedCodeSha: RUN_SHA, writerId: PLATFORM_WRITER, parentCommit: null, acceptedAt: iso(T0) };
   });
   await seed(store, workId, s.body);
-  const config: CloudWorkReceiverConfig = { repository: REPO, workflowPath: '.github/workflows/optracall-work-receiver.yml', reviewedCodeSha: RUN_SHA, trustedWriterIds: [PUBLISHER_ID] };
+  const config = platformConfig(REPO);
   // The writer identity is proven by the ACK comment's API author id (state claims writer 5001,
   // the ACK was authored by 5001); run.actor (4242, the commenter) is never used as the writer.
   const ackComments = [ackComment(7001, PUBLISHER_ID, { protocol: 'optracall-work/v2-ack', requestId: 'req-register', seq: 0, stateCommit: TIP, outcome: 'accepted', workId, revision: 1 })];
@@ -392,38 +399,38 @@ test('E05 item4: a fully proven state verifies with a matching config and run re
   assert.equal(snap.cloudAcceptedAt, iso(T0));
 });
 
-test('E05 item4: without an ACK comment from the claimed writer the proof stays unproven (run.actor is not a writer identity)', async t => {
+test('E05 item4: missing receiver job seal stays unproven even with a real run (actor is not the writer)', async t => {
   const { store } = await fixture(t);
   const workId = 'w-no-ack';
   const reg = makeRegister(workId);
   const s = stateFor(reg, state => {
-    state.lastWriter = { runId: '55', eventId: 'issue_comment:1', workflowPath: '.github/workflows/optracall-work-receiver.yml', reviewedCodeSha: RUN_SHA, writerId: PUBLISHER_ID, parentCommit: null, acceptedAt: iso(T0) };
+    state.lastWriter = { runId: '55', eventId: 'issue_comment:1', workflowPath: '.github/workflows/optracall-work-receiver.yml', reviewedCodeSha: RUN_SHA, writerId: PLATFORM_WRITER, parentCommit: null, acceptedAt: iso(T0) };
   });
   await seed(store, workId, s.body);
-  const config: CloudWorkReceiverConfig = { repository: REPO, workflowPath: '.github/workflows/optracall-work-receiver.yml', reviewedCodeSha: RUN_SHA, trustedWriterIds: [PUBLISHER_ID] };
-  const pull = makePull(store, fakeRead({ body: s.body, stateJson: s.stateJson, comments: [] }), { receiverConfig: async () => config });
+  const config = platformConfig(REPO);
+  const pull = makePull(store, fakeRead({ body: s.body, stateJson: s.stateJson, comments: [], omitSeal: true }), { receiverConfig: async () => config });
   const out = await pull.pull('project-1', 'task-1', workId);
   assert.equal(out.status, 'succeeded');
   const snap = (out as { snapshot: import('../src/host/external-work-types.ts').CloudPullSnapshot }).snapshot;
-  assert.equal(snap.proofStatus, 'unproven', 'no ACK author → run identity unprovable → never verified');
-  assert.equal(snap.proofReason, 'run-unverifiable');
+  assert.notEqual(snap.proofStatus, 'verified', 'the post-CAS job seal is mandatory');
+  assert.ok(snap.proofReason);
 });
 
-test('E05 item4: an ACK authored by an account other than the claimed writer never verifies', async t => {
+test('E05 item4: an unrelated ACK cannot invalidate or impersonate independently signed platform evidence', async t => {
   const { store } = await fixture(t);
   const workId = 'w-ack-other';
   const reg = makeRegister(workId);
   const s = stateFor(reg, state => {
-    state.lastWriter = { runId: '55', eventId: 'issue_comment:1', workflowPath: '.github/workflows/optracall-work-receiver.yml', reviewedCodeSha: RUN_SHA, writerId: PUBLISHER_ID, parentCommit: null, acceptedAt: iso(T0) };
+    state.lastWriter = { runId: '55', eventId: 'issue_comment:1', workflowPath: '.github/workflows/optracall-work-receiver.yml', reviewedCodeSha: RUN_SHA, writerId: PLATFORM_WRITER, parentCommit: null, acceptedAt: iso(T0) };
   });
   await seed(store, workId, s.body);
-  const config: CloudWorkReceiverConfig = { repository: REPO, workflowPath: '.github/workflows/optracall-work-receiver.yml', reviewedCodeSha: RUN_SHA, trustedWriterIds: [PUBLISHER_ID] };
+  const config = platformConfig(REPO);
   const ackComments = [ackComment(7002, 7777, { protocol: 'optracall-work/v2-ack', requestId: 'req-register', seq: 0, stateCommit: TIP, outcome: 'accepted', workId, revision: 1 })];
   const pull = makePull(store, fakeRead({ body: s.body, stateJson: s.stateJson, comments: ackComments }), { receiverConfig: async () => config });
   const out = await pull.pull('project-1', 'task-1', workId);
   assert.equal(out.status, 'succeeded');
   const snap = (out as { snapshot: import('../src/host/external-work-types.ts').CloudPullSnapshot }).snapshot;
-  assert.notEqual(snap.proofStatus, 'verified', 'an ACK from another account is not the claimed writer');
+  assert.equal(snap.proofStatus, 'verified', 'ACK author is neither the writer proof nor a veto');
 });
 
 test('E05 item4: untrusted writer keeps the snapshot unproven (never verified)', async t => {
@@ -434,7 +441,7 @@ test('E05 item4: untrusted writer keeps the snapshot unproven (never verified)',
     state.lastWriter = { runId: '55', eventId: 'issue_comment:1', workflowPath: '.github/workflows/optracall-work-receiver.yml', reviewedCodeSha: RUN_SHA, writerId: '666', parentCommit: null, acceptedAt: iso(T0) };
   });
   await seed(store, workId, s.body);
-  const config: CloudWorkReceiverConfig = { repository: REPO, workflowPath: '.github/workflows/optracall-work-receiver.yml', reviewedCodeSha: RUN_SHA, trustedWriterIds: [PUBLISHER_ID] };
+  const config = platformConfig(REPO);
   // An ACK authored by the trusted 5001 cannot make a state that claims writer 666 verify.
   const ackComments = [ackComment(7003, PUBLISHER_ID, { protocol: 'optracall-work/v2-ack', requestId: 'req-register', seq: 0, stateCommit: TIP, outcome: 'accepted', workId, revision: 1 })];
   const pull = makePull(store, fakeRead({ body: s.body, stateJson: s.stateJson, comments: ackComments }), { receiverConfig: async () => config });
@@ -626,6 +633,7 @@ test('E05 item9: a cloud late-delivery stays late=true in the projection', async
   const s = stateFor(reg, state => {
     state.seq = 1; state.phase = 'expired';
     state.history.push({ seq: 1, acceptedAt: iso(T0), kind: 'late-delivery', detail: { deliveryId: 'dl-late', commentCreatedAt: iso(T0 - HOUR), files: [{ repo: REPO, commit: TIP, path: 'late.md', bytes: 4, sha256: '3'.repeat(64), mediaType: 'text/markdown' }] } });
+    state.receipts.push({ requestId: 'late-rq', requestHash: 'f'.repeat(64), action: 'deliver', principal: PUBLISHER_ID, outcome: 'late', seq: 1, deliveryId: 'dl-late', acceptedAt: iso(T0), commentCreatedAt: iso(T0 - HOUR), inputCommentId: 200 });
   });
   await seed(store, workId, s.body);
   const pull = makePull(store, fakeRead({ body: s.body, stateJson: s.stateJson }));
@@ -731,7 +739,7 @@ test('E05 item11: unknown publications are reconciled read-only from this round 
   assert.equal(reconcileCalls.length, 1, 'the unknown publication is reconciled exactly once');
   assert.equal(reconcileCalls[0]!.operationId, stuck.operationId);
   assert.equal(writeTools.length, 0, 'the pull performs zero outbound writes');
-  for (const entry of log) assert.ok(['issue_read', 'list_branches', 'get_commit', 'get_file_contents', 'get_workflow_run'].includes(entry.request.tool), `only read tools are used, saw ${entry.request.tool}`);
+  for (const entry of log) assert.ok(['issue_read', 'github_evidence'].includes(entry.request.tool), `only read tools are used, saw ${entry.request.tool}`);
 });
 
 // —— item 12：拉取不调模型、不通知 ——

@@ -32,12 +32,13 @@ concurrency:
 jobs:
   receive:
     name: Receive work protocol comments
-    if: ${{ github.event_name == 'workflow_dispatch' || !github.event.issue.pull_request }}
+    if: ${{ vars.OPTRACALL_RECEIVER_CODE_SHA != '' && vars.OPTRACALL_RECEIVER_CONFIG_JSON != '' && (github.event_name == 'workflow_dispatch' || !github.event.issue.pull_request) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ vars.OPTRACALL_RECEIVER_CODE_SHA }}
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -45,4 +46,6 @@ jobs:
       - name: Run trusted cloud work receiver
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPTRACALL_RECEIVER_CODE_SHA: ${{ vars.OPTRACALL_RECEIVER_CODE_SHA }}
+          OPTRACALL_RECEIVER_CONFIG_JSON: ${{ vars.OPTRACALL_RECEIVER_CONFIG_JSON }}
         run: node scripts/cloud-work-receiver/main.ts

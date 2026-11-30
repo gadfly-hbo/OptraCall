@@ -4,6 +4,7 @@
  * 迟到交付隔离、verifyProof 全矩阵（错误 workflow/写者/代码版本、单父历史、保护撤销保持待核）。
  */
 import test from 'node:test';
+import { GENESIS_COMMIT } from './cloud-work-receiver-helpers.ts';
 import assert from 'node:assert/strict';
 import { CloudWorkReceiver } from '../src/host/cloud-work-receiver/receiver.ts';
 import {
@@ -196,18 +197,21 @@ test('verifyProof：完整证明链通过；错误 workflow/写者/代码版本/
   };
   const badWorkflowCommit = await forge(state => { (state.lastWriter as Record<string, unknown>).workflowPath = '.github/workflows/evil.yml'; });
   const badWorkflow = await receiver.verifyStateProof({ issueNumber: cloud.issue.number, commitSha: badWorkflowCommit, repository: REPOSITORY });
-  assert.equal(badWorkflow.outcome, 'invalid');
-  assert.equal(badWorkflow.reason, 'workflow-mismatch');
+  assert.equal(badWorkflow.outcome, 'pending');
+  assert.equal(badWorkflow.reason, 'global-tip-unproven');
+  assert.equal(badWorkflow.ready, false);
 
   const badWriterCommit = await forge(state => { (state.lastWriter as Record<string, unknown>).writerId = '7777'; });
   const badWriter = await receiver.verifyStateProof({ issueNumber: cloud.issue.number, commitSha: badWriterCommit, repository: REPOSITORY });
-  assert.equal(badWriter.outcome, 'invalid');
-  assert.equal(badWriter.reason, 'writer-not-trusted');
+  assert.equal(badWriter.outcome, 'pending');
+  assert.equal(badWriter.reason, 'global-tip-unproven');
+  assert.equal(badWriter.ready, false);
 
   const badShaCommit = await forge(state => { (state.lastWriter as Record<string, unknown>).reviewedCodeSha = 'f'.repeat(40); });
   const badSha = await receiver.verifyStateProof({ issueNumber: cloud.issue.number, commitSha: badShaCommit, repository: REPOSITORY });
-  assert.equal(badSha.outcome, 'invalid');
-  assert.equal(badSha.reason, 'code-version-mismatch');
+  assert.equal(badSha.outcome, 'pending');
+  assert.equal(badSha.reason, 'global-tip-unproven');
+  assert.equal(badSha.ready, false);
 
   // 正文自报 commit / 机器人显示名不够证明：不存在的 commit 保持待核。
   const selfReported = await receiver.verifyStateProof({ issueNumber: cloud.issue.number, commitSha: 'd'.repeat(40), repository: REPOSITORY });
@@ -215,9 +219,10 @@ test('verifyProof：完整证明链通过；错误 workflow/写者/代码版本/
   assert.equal(selfReported.ready, false);
 });
 
-test('verifyProof：保护撤销/状态缺失保持待核；合并提交与 seq 断链是无效证明', async () => {
+test('verifyProof：保护撤销/状态缺失、合并及断链均不给可信状态', async () => {
   // 状态 ref 不存在（保护撤销/未初始化）。
   const empty = setup();
+  empty.cloud.refs.clear();
   const missing = await empty.receiver.verifyStateProof({ issueNumber: empty.cloud.issue.number, commitSha: 'a1'.padEnd(40, '0'), repository: REPOSITORY });
   assert.equal(missing.outcome, 'pending');
   assert.equal(missing.reason, 'state-ref-missing');
@@ -235,15 +240,17 @@ test('verifyProof：保护撤销/状态缺失保持待核；合并提交与 seq 
   const merge = await cloud.adapter.createCommit({ message: cloud.commits.get(tip)!.message, treeSha: tree, parents: [tip, side] });
   await cloud.adapter.updateRef('refs/heads/optracall-work-state', merge, false);
   const mergeResult = await receiver.verifyStateProof({ issueNumber: cloud.issue.number, commitSha: merge, repository: REPOSITORY });
-  assert.equal(mergeResult.outcome, 'invalid');
-  assert.equal(mergeResult.reason, 'merge-commit-in-history');
+  assert.equal(mergeResult.outcome, 'pending');
+  assert.equal(mergeResult.reason, 'global-tip-unproven');
+  assert.equal(mergeResult.ready, false);
 
   // seq 断链：提交消息 seq 与父链不连续 → invalid。
   const gapCommit = await cloud.adapter.createCommit({ message: 'optracall-work work-1 seq=42 request=gap', treeSha: tree, parents: [merge] });
   await cloud.adapter.updateRef('refs/heads/optracall-work-state', gapCommit, false);
   const gap = await receiver.verifyStateProof({ issueNumber: cloud.issue.number, commitSha: gapCommit, repository: REPOSITORY });
-  assert.equal(gap.outcome, 'invalid');
-  assert.equal(gap.reason, 'seq-chain-broken');
+  assert.equal(gap.outcome, 'pending');
+  assert.equal(gap.reason, 'global-tip-unproven');
+  assert.equal(gap.ready, false);
 });
 
 test('run 身份不可读（Actions 元数据缺失）时拒绝处理，零写入', async () => {
@@ -252,14 +259,14 @@ test('run 身份不可读（Actions 元数据缺失）时拒绝处理，零写�
   const claim = cloud.addComment({ body: v2CommentBody('claim', { requestId: 'norun' }), userId: WORKER_A });
   const report = await receiver.handleIssueCommentEvent({ issueNumber: cloud.issue.number, commentId: claim.id, envelope: 'created', runId: 'run-1' });
   assert.equal(report.skippedReason, 'run-identity-invalid');
-  assert.equal(cloud.tip(), null);
+  assert.equal(cloud.tip(), GENESIS_COMMIT);
   // 受信写者集合为空 = 未安装就绪：即使 run 存在也拒绝。
   const cloud2 = createMemoryCloud({ register: makeRegister() });
   const receiver2 = new CloudWorkReceiver(receiverConfig({ now: () => clock.t, trustedWriterIds: [] }), cloud2.adapter);
   const claim2 = cloud2.addComment({ body: v2CommentBody('claim', { requestId: 'norun2' }), userId: WORKER_A });
   const report2 = await receiver2.handleIssueCommentEvent({ issueNumber: cloud2.issue.number, commentId: claim2.id, envelope: 'created', runId: 'run-1' });
   assert.equal(report2.skippedReason, 'run-identity-invalid');
-  assert.equal(cloud2.tip(), null);
+  assert.equal(cloud2.tip(), GENESIS_COMMIT);
   void makeRun;
   void PUBLISHER_ID;
 });

@@ -3,7 +3,7 @@ import { McpClient, StreamableHttpTransport, type AuthProvider, type PiMcpTool, 
 import { SERVICE_URLS, ServiceConnectionError, parseServiceJson, serviceRecord, type ServiceConnection, type ServiceConnectionCredentials, type ServiceConnectionVerification, type ServiceScope, type ServiceTool, type JsonValue } from './service-connection-types.ts';
 import { ServiceOAuthManager } from './service-connection-oauth.ts';
 import { GoogleMcpTransportError, createGoogleMcpTransport, type GoogleElicitationRequest, type GoogleElicitationResponse, validateServiceElicitationSchema, validateServiceElicitationResponse } from './service-connection-google-transport.ts';
-import { githubHostReadRoute, type GithubHostRead } from './github-host-read.ts';
+import { githubHostReadRoute, readGithubHostEvidence, type GithubHostRead } from './github-host-read.ts';
 
 export type RemoteServiceContext = { signal?: AbortSignal; isCurrent?: () => boolean; registerCleanup?: (cleanup: (options: { retryFailed?: boolean }) => Promise<void>) => void };
 export type RemoteServiceInvoke = RemoteServiceContext & {
@@ -144,7 +144,7 @@ export class RemoteServiceBackend {
   async githubRead(input: RemoteServiceContext & { connection: ServiceConnection; credentials: ServiceConnectionCredentials; request: GithubHostRead }): Promise<unknown> {
     const { connection, credentials, request } = input;
     if (connection.service !== 'github' || !connection.scopes.includes('read') || !connection.repositories?.some(repo => repo.toLowerCase() === request.repositoryId.toLowerCase())) throw new ServiceConnectionError('service_repository_outside_scope', 403);
-    const route = githubHostReadRoute(request);
+    githubHostReadRoute(request);
     const local = new AbortController();
     const retire = async (): Promise<void> => { local.abort(); const set = this.active.get(connection.connectionId); set?.delete(retire); if (!set?.size) this.active.delete(connection.connectionId); };
     const active = this.active.get(connection.connectionId) ?? new Set<(options?: { retryFailed?: boolean }) => Promise<void>>();
@@ -155,35 +155,7 @@ export class RemoteServiceBackend {
       current(input);
       const signal = AbortSignal.any([local.signal, ...(input.signal ? [input.signal] : []), AbortSignal.timeout(this.options.timeoutMs ?? 30_000)]);
       signal.throwIfAborted();
-      const response = await (this.options.fetch ?? fetch)(`https://api.github.com${route.path}`, { method: 'GET', headers: { Authorization: `Bearer ${token}`, Accept: route.format === 'file' ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'OptraCall' }, redirect: 'manual', signal });
-      let body = response;
-      if (route.format === 'text' && response.status === 302) {
-        const location = response.headers.get('location');
-        await response.body?.cancel();
-        if (!location) throw new ServiceRemoteError('service_request_failed');
-        const url = new URL(location);
-        if (url.protocol !== 'https:' || url.username || url.password || url.port || !(url.hostname.endsWith('.blob.core.windows.net') || url.hostname.endsWith('.actions.githubusercontent.com') || url.hostname === 'github.com')) throw new ServiceRemoteError('service_request_failed');
-        current(input);
-        // The short-lived GitHub URL carries its own read authority. Never forward OAuth.
-        body = await (this.options.fetch ?? fetch)(url, { method: 'GET', redirect: 'error', signal });
-      }
-      if (!body.ok) { await body.body?.cancel(); throw new ServiceRemoteError(body.status === 403 ? 'service_scope_missing' : body.status === 401 ? 'service_oauth_expired' : body.status === 404 ? 'service_evidence_missing' : 'service_request_failed'); }
-      const reader = body.body?.getReader(), chunks: Uint8Array[] = [];
-      let bytes = 0;
-      const limit = route.format === 'file' ? 20 * 1024 * 1024 : this.options.maxResponseBytes ?? 4 * 1024 * 1024;
-      try {
-        while (reader) {
-          current(input); const part = await reader.read(); if (part.done) break;
-          bytes += part.value.byteLength;
-          if (bytes > limit) throw new ServiceRemoteError('service_response_too_large');
-          chunks.push(part.value);
-        }
-      } catch (error) { await reader?.cancel().catch(() => {}); throw error; }
-      current(input);
-      const content = Buffer.concat(chunks);
-      if (route.format === 'file') return { structuredContent: { encoding: 'base64', content: content.toString('base64'), size: content.length } };
-      if (route.format === 'text') return { structuredContent: { text: content.toString('utf8') } };
-      try { return { structuredContent: JSON.parse(content.toString('utf8')) }; } catch { throw new ServiceRemoteError('service_evidence_invalid'); }
+      return { structuredContent: await readGithubHostEvidence({ token, request, signal, fetchImpl: this.options.fetch, maxResponseBytes: this.options.maxResponseBytes, assertCurrent: () => current(input) }) };
     } catch (error) {
       if (error instanceof ServiceConnectionError) throw error;
       throw new ServiceRemoteError('service_request_failed');

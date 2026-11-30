@@ -6,12 +6,13 @@
  * run 身份证明不可得失败关闭；令牌与事件正文不进日志；任意错误消息不回显。
  */
 import test from 'node:test';
+import { GENESIS_COMMIT } from './cloud-work-receiver-helpers.ts';
 import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import {
-  loadCloudReceiverConfig, readIssueCommentEventFile, runCloudWorkReceiverEntry,
+  loadCloudReceiverConfig, readIssueCommentEventFile, runCloudWorkReceiverEntry as actualRunCloudWorkReceiverEntry,
   MAX_EVENT_FILE_BYTES, RECEIVER_WORKFLOW_PATH,
 } from '../scripts/cloud-work-receiver/main.ts';
 import type { ReceiverEntryEnv } from '../scripts/cloud-work-receiver/main.ts';
@@ -19,6 +20,10 @@ import {
   createMemoryCloud, makeRun, v2CommentBody,
   PUBLISHER_ID, REPOSITORY, REVIEWED_CODE_SHA, WORKER_A, WORKFLOW_PATH, WRITER_ID,
 } from './cloud-work-receiver-helpers.ts';
+
+// Real checkout identity is tested separately; other event fixtures use a pinned
+// synthetic checkout rather than the unrelated engineering worktree's HEAD.
+const runCloudWorkReceiverEntry = (options: Parameters<typeof actualRunCloudWorkReceiverEntry>[0]) => actualRunCloudWorkReceiverEntry({ checkoutSha: () => REVIEWED_CODE_SHA, ...options });
 
 const TOKEN = 'ghs_entry_token_do_not_log';
 const RUN_ID = '900';
@@ -37,6 +42,8 @@ function writeConfig(dir: string, config: Record<string, unknown>): string {
 function validConfig(): Record<string, unknown> {
   return {
     repository: REPOSITORY,
+    repositoryId: '123',
+    genesisCommit: GENESIS_COMMIT,
     workflowPath: WORKFLOW_PATH,
     reviewedCodeSha: REVIEWED_CODE_SHA,
     trustedWriterIds: [WRITER_ID],
@@ -80,6 +87,7 @@ function baseEnv(dir: string, overrides: ReceiverEntryEnv = {}): ReceiverEntryEn
     GITHUB_EVENT_NAME: 'issue_comment',
     GITHUB_EVENT_PATH: path.join(dir, 'event.json'),
     GITHUB_REPOSITORY: REPOSITORY,
+    GITHUB_REPOSITORY_ID: '123',
     // 官方文档形状：GITHUB_WORKFLOW_REF = <owner>/<repo>/<workflow path>@<ref>
     // （https://docs.github.com/en/actions/reference/workflows-and-actions/variables）。
     GITHUB_WORKFLOW_REF: `${REPOSITORY}/${RECEIVER_WORKFLOW_PATH}@refs/heads/main`,
@@ -169,7 +177,7 @@ test('运行环境核对：错仓库/错 workflow ref/错代码版本/缺令牌�
     [{ GITHUB_WORKFLOW_REF: `evil/other/${RECEIVER_WORKFLOW_PATH}@refs/heads/main` }, 'workflow-ref-mismatch'],
     [{ GITHUB_WORKFLOW_REF: `${RECEIVER_WORKFLOW_PATH}@refs/heads/main` }, 'workflow-ref-mismatch'],
     [{ GITHUB_WORKFLOW_REF: undefined }, 'workflow-ref-mismatch'],
-    [{ GITHUB_SHA: 'f'.repeat(40) }, 'code-version-mismatch'],
+    [{ OPTRACALL_RECEIVER_CODE_SHA: 'f'.repeat(40) }, 'code-version-mismatch'],
     [{ GH_TOKEN: undefined, GITHUB_TOKEN: undefined }, 'token-missing'],
   ];
   for (const [overrides, reason] of cases) {
@@ -206,7 +214,7 @@ test('PR 评论防御性跳过：零写入零确认（workflow 层已排除，�
   assert.equal(outcome.status, 'skipped');
   assert.equal(outcome.exitCode, 0);
   assert.equal(outcome.reason, 'pull-request');
-  assert.equal(c.tip(), null);
+  assert.equal(c.tip(), GENESIS_COMMIT);
   assert.equal(c.ackComments().length, 0);
   assert.ok(adapterCreated <= 1);
 });
@@ -243,7 +251,7 @@ test('run 身份证明不可得：失败关闭（非零退出），零写入', a
   assert.equal(outcome.status, 'failed');
   assert.equal(outcome.exitCode, 1);
   assert.equal(outcome.reason, 'run-identity-invalid');
-  assert.equal(cloud.tip(), null);
+  assert.equal(cloud.tip(), GENESIS_COMMIT);
   assert.equal(cloud.ackComments().length, 0);
 });
 
@@ -254,7 +262,7 @@ test('普通非工单 Issue：register 无效按 skipped 退出 0（不使每次
   assert.equal(outcome.status, 'skipped');
   assert.equal(outcome.exitCode, 0);
   assert.equal(outcome.reason, 'register-invalid');
-  assert.equal(cloud.tip(), null);
+  assert.equal(cloud.tip(), GENESIS_COMMIT);
 });
 
 test('任意异常只记录受控 reason：错误消息中的敏感文本不进日志', async () => {
@@ -284,10 +292,13 @@ test('loadCloudReceiverConfig/readIssueCommentEventFile 直接合同', () => {
   const config = loadCloudReceiverConfig(configFile);
   assert.deepEqual(config, {
     repository: REPOSITORY,
+    repositoryId: '123',
+    genesisCommit: GENESIS_COMMIT,
     workflowPath: WORKFLOW_PATH,
     reviewedCodeSha: REVIEWED_CODE_SHA,
     trustedWriterIds: [WRITER_ID],
     stateRef: 'refs/heads/optracall-work-state',
+    trustedAppIds: [], leaseMinutes: 30, maxCasAttempts: 8,
   });
   assert.throws(() => loadCloudReceiverConfig(path.join(dir, 'absent.json')), /config-missing|ReceiverEntryError/);
 
@@ -302,4 +313,24 @@ test('loadCloudReceiverConfig/readIssueCommentEventFile 直接合同', () => {
   const badFile = path.join(dir, 'bad.json');
   writeFileSync(badFile, JSON.stringify({ action: 'created', issue: { number: 9 } }), 'utf8');
   assert.throws(() => readIssueCommentEventFile(badFile), /event-invalid|ReceiverEntryError/, '缺 comment.id 必须失败关闭');
+});
+
+test('external Actions JSON config and checked-out C work when main workflow source W has advanced', async () => {
+  const cloud = createMemoryCloud({ runs: [RUN] });
+  const claim = cloud.addComment({ body: v2CommentBody('claim'), userId: WORKER_A });
+  const result = await runEntry({ OPTRACALL_RECEIVER_CONFIG_JSON: JSON.stringify(validConfig()), GITHUB_SHA: 'd'.repeat(40) }, { config: null, cloud, event: { commentId: claim.id } });
+  assert.equal(result.outcome.status, 'processed');
+  assert.equal(result.adapterCreated, 1);
+  assert.equal(result.cloud.stateAt(null, 7)!.phase, 'claimed');
+  // This fixture proves environment/config handling; production REST tests
+  // separately prove that W's workflow bytes still equal the reviewed C.
+});
+
+test('the actual checkout fact and numeric repository identity are checked before any adapter effect', async () => {
+  const dir = tempDir();
+  writeConfig(dir, validConfig()); writeIssueCommentEvent(dir, {});
+  let adapters = 0;
+  const result = await actualRunCloudWorkReceiverEntry({ env: baseEnv(dir), checkoutSha: () => 'f'.repeat(40), createAdapter: () => { adapters++; return createMemoryCloud().adapter; }, log: () => {} });
+  assert.equal(result.status, 'failed'); assert.equal(result.reason, 'code-version-mismatch'); assert.equal(adapters, 0);
+  assert.equal((await runEntry({ GITHUB_REPOSITORY_ID: '999' })).outcome.reason, 'repository-mismatch');
 });

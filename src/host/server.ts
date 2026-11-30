@@ -87,14 +87,18 @@ import { isTaskCapability } from './task-capabilities.ts';
 import { ServiceConnectionManager } from './service-connection-manager.ts';
 import { ExternalWorkStore } from './external-work-store.ts';
 import { createExternalResumeCoordinator, parseExternalResumeIdentity } from './external-resume.ts';
-import { ExternalDispatch, type ExternalGrantInput, type ExternalTaskProfile } from './external-dispatch.ts';
+import { ExternalDispatch, type ExternalGrantInput, type ExternalTaskProfile, type CloudReceiverReadiness } from './external-dispatch.ts';
 import { createDisclosureCandidateReader } from './external-disclosures.ts';
 import { ExternalPublisher, type PublicationProbe } from './external-publish.ts';
 import { createExternalAgentPort } from './external-agent-port.ts';
 import { createExternalMcpBootstrap, createResumeTimerRegistry, type ExternalMcpHostConfig } from './external-mcp/bootstrap.ts';
 import { ExternalCloudPull, type CloudPullBinding } from './external-cloud-pull.ts';
 import { ExternalCloudPreserve } from './external-cloud-preserve.ts';
-import type { CloudWorkReceiverConfig } from './cloud-work-receiver/types.ts';
+import { assessCloudReceiverReadiness } from './cloud-work-receiver/readiness.ts';
+import { createGithubCloudReadAdapter } from './cloud-work-receiver/connector-read.ts';
+import { cloudReceiverTrustDomain } from './cloud-work-receiver/finalization.ts';
+import { unwrapToolResult } from './external-cloud-pull.ts';
+import type { CloudReceiverContext, CloudWorkReceiverConfig } from './cloud-work-receiver/types.ts';
 import { ExternalDeliveryPreservation } from './external-delivery.ts';
 import { WorkBuddyAdapter } from './workbuddy-adapter.ts';
 import { ExternalWorkError, externalAssetRefText } from './external-work-types.ts';
@@ -227,7 +231,7 @@ function heartbeat(response: ServerResponse, intervalMs: number) {
   response.once('close', clear); response.once('finish', clear);
 }
 
-export function createHost(options: { cwd: string; uiPorts: number[]; transportVersion: string; connectionTimeoutMs?: number; dataRoot?: string; projectsRoot?: string; staticUiRoot?: string; webSearchFetch?: typeof fetch; instanceId?: string; heartbeatIntervalMs?: number; caseDecisionsEnabled?: boolean; caseRelationsEnabled?: boolean; experienceLearningEnabled?: boolean; sapMethodsEnabled?: boolean; memberPackEnabled?: boolean; goalDecompositionEnabled?: boolean; goalDecompositionPreCommitFault?: (goalId: string, operationId: string) => void; memberPackPublishHook?: import('./member-pack-host.ts').MemberPackHostOptions['publishAuthorityDependency']; resolveOperator?: (request: IncomingMessage) => import('./member-pack-host.ts').TrustedHostOperator; studioPython?: string; reviewAdmission?: ReviewAdmissionContract; externalMcp?: ExternalMcpHostConfig; externalCloudReceiverConfig?: () => Promise<CloudWorkReceiverConfig | null>; externalPublicationProbe?: PublicationProbe; externalMaintenance?: { stagingCleanupIntervalMs?: number }; externalCloudReceiverReady?: () => Promise<{ ready: boolean; reason?: string }> | { ready: boolean; reason?: string }; semanticGraph?: { bindingFor: (projectId: string, taskId: string) => SemanticGraphBinding | undefined; configuration?: { enabled: boolean; configurationSha256: string; assets: readonly { projectId: string; snapshotId: string }[] } } }) {
+export function createHost(options: { cwd: string; uiPorts: number[]; transportVersion: string; connectionTimeoutMs?: number; dataRoot?: string; projectsRoot?: string; staticUiRoot?: string; webSearchFetch?: typeof fetch; instanceId?: string; heartbeatIntervalMs?: number; caseDecisionsEnabled?: boolean; caseRelationsEnabled?: boolean; experienceLearningEnabled?: boolean; sapMethodsEnabled?: boolean; memberPackEnabled?: boolean; goalDecompositionEnabled?: boolean; goalDecompositionPreCommitFault?: (goalId: string, operationId: string) => void; memberPackPublishHook?: import('./member-pack-host.ts').MemberPackHostOptions['publishAuthorityDependency']; resolveOperator?: (request: IncomingMessage) => import('./member-pack-host.ts').TrustedHostOperator; studioPython?: string; reviewAdmission?: ReviewAdmissionContract; externalMcp?: ExternalMcpHostConfig; externalCloudReceiverConfig?: (context?: CloudReceiverContext) => Promise<CloudWorkReceiverConfig | null>; externalCloudReceiverConfigured?: boolean; externalCloudReceiverConfigurationIssue?: string; externalPublicationProbe?: PublicationProbe; externalMaintenance?: { stagingCleanupIntervalMs?: number }; externalCloudReceiverReady?: (context?: CloudReceiverContext) => Promise<CloudReceiverReadiness> | CloudReceiverReadiness; semanticGraph?: { bindingFor: (projectId: string, taskId: string) => SemanticGraphBinding | undefined; configuration?: { enabled: boolean; configurationSha256: string; assets: readonly { projectId: string; snapshotId: string }[] } } }) {
   const dataRoot = options.dataRoot ?? path.join(os.homedir(), '.optracall'), projectsRoot = options.projectsRoot ?? path.join(os.homedir(), 'OptraCallProjects');
   // v0.5 E06（spec §7、AB12、R2-02）：Host-only 保全文件读取接缝。只在 dataRoot/external-delivery 之下按
   // 台账内部 relativePath 读取精确字节（O_NOFOLLOW、路径穿越防护）；relativePath/dataRoot 绝不跨越 agent port。
@@ -2264,6 +2268,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
         const owner = await pair(work.projectId, work.taskId);
         const binding = owner.task.serviceConnections?.github;
         if (!binding) return { outcome: 'rejected' };
+        const grant = await externalWorkStore.getGrant(work.grantId);
+        if (grant?.protocol === 'optracall-work/v2' && (!grant.connection || grant.connection.stableId !== binding.connectionId || grant.connection.accountId !== binding.accountId || grant.repository.stableId.toLowerCase() !== request.repositoryId.toLowerCase() || !binding.repositories?.some(repository => repository.toLowerCase() === request.repositoryId.toLowerCase()))) return { outcome: 'rejected' };
         const result = await serviceConnections.dispatchHostOperation(binding, {
           projectId: work.projectId, taskId: work.taskId, workId: request.workId, revision: request.revision,
           action: request.action, repositoryId: request.repositoryId,
@@ -2279,7 +2285,70 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
   // v0.5 E03 (spec §5): the cloud receiver readiness seam. The honest product default is
   // not-configured until the E12 receiver is really installed and proven; isolated engineering
   // tests may inject a synthetic ready adapter, which never claims a real repository is ready.
-  const externalCloudReceiverReadiness = options.externalCloudReceiverReady ?? (() => ({ ready: false, reason: 'cloud_receiver_not_configured' }));
+  const externalCloudReceiverConfig = options.externalCloudReceiverConfig ?? (async () => null);
+  const receiverDiagnosticViews = new Map<string, CloudReceiverReadiness>();
+  const rememberReceiverDiagnostic = (key: string, view: CloudReceiverReadiness): void => {
+    if (!receiverDiagnosticViews.has(key) && receiverDiagnosticViews.size >= 50) receiverDiagnosticViews.delete(receiverDiagnosticViews.keys().next().value!);
+    receiverDiagnosticViews.set(key, view);
+  };
+  const externalCloudReceiverReadiness = options.externalCloudReceiverReady ?? (async (context: CloudReceiverContext = {}): Promise<CloudReceiverReadiness> => {
+    const config = await externalCloudReceiverConfig(context).catch(() => null);
+    const configured = !!config || !context.repositoryId && options.externalCloudReceiverConfigured === true;
+    if (!config) return { ready: false, configured, reason: options.externalCloudReceiverConfigurationIssue ?? (configured ? 'cloud_receiver_not_checked' : 'cloud_receiver_not_configured') };
+    const repositoryId = config.repository;
+    const pendingView = { ready: false, configured: true, reason: 'cloud_receiver_not_checked' };
+    if (!context.check) {
+      if (context.projectId && context.taskId) {
+        const current = await pair(context.projectId, context.taskId);
+        if (!current.task.serviceConnections?.github || !(await serviceConnections.store.validateBinding(current.task.serviceConnections.github)).available) return { ...pendingView, reason: 'cloud_receiver_check_unavailable' };
+      }
+      const connection = (await serviceConnections.list()).find(item => item.service === 'github');
+      if (!connection?.accountId) return pendingView;
+      const key = `${cloudReceiverTrustDomain(config)}:${connection.connectionId}:${connection.accountId}:${connection.revision}`;
+      return receiverDiagnosticViews.get(key) ?? pendingView; // local view only
+    }
+    let diagnosticKey: string | undefined;
+    try {
+      let binding: import('./service-connection-types.ts').TaskServiceBinding;
+      if (context.projectId && context.taskId) {
+        await pair(context.projectId, context.taskId, true);
+        if (!(await externalDispatchProfile(context.projectId, context.taskId)).externalDispatchAllowed) throw new Error('owner-unavailable');
+        const current = await pair(context.projectId, context.taskId);
+        const own = current.task.serviceConnections?.github;
+        if (!own) throw new Error('binding-unavailable');
+        binding = own;
+      } else {
+        // Explicit Host settings diagnostic, using the original verified
+        // connection's real read scope; no foreground Task identity is invented.
+        const connection = (await serviceConnections.list()).find(item => item.service === 'github');
+        if (!connection) throw new Error('binding-unavailable');
+        binding = await serviceConnections.binding('github', { expectedConnectionRevision: connection.revision, scopes: ['read'], repositories: [repositoryId] });
+      }
+      if (!binding.repositories?.some(repo => repo.toLowerCase() === repositoryId.toLowerCase()) || !(await serviceConnections.store.validateBinding(binding)).available) throw new Error('binding-unavailable');
+      diagnosticKey = `${cloudReceiverTrustDomain(config)}:${binding.connectionId}:${binding.accountId}:${binding.revision}`;
+      let requests = 0;
+      const adapter = createGithubCloudReadAdapter(repositoryId, async request => {
+        if (closing || ++requests > 4000) throw new Error('check-interrupted');
+        const result = await serviceConnections.dispatchHostRead(binding, { ...request, hostContext: { assertCurrent: () => { if (closing) throw new Error('host-closing'); } } });
+        if (result.outcome !== 'succeeded') throw new Error('check-unavailable');
+        return unwrapToolResult(result.value);
+      });
+      const result = await assessCloudReceiverReadiness(config, adapter);
+      if (!(await serviceConnections.store.validateBinding(binding)).available) throw new Error('binding-changed');
+      if (context.projectId && context.taskId) {
+        const fresh = await pair(context.projectId, context.taskId, true);
+        if (JSON.stringify(fresh.task.serviceConnections?.github) !== JSON.stringify(binding) || !(await externalDispatchProfile(context.projectId, context.taskId)).externalDispatchAllowed) throw new Error('owner-changed');
+      }
+      const view = { ...result, configured: true, repositoryId, checkedAt: new Date().toISOString() };
+      const key = diagnosticKey;
+      rememberReceiverDiagnostic(key, view);
+      return view;
+    } catch {
+      const view = { ready: false, configured: true, repositoryId, reason: 'cloud_receiver_check_unavailable', checkedAt: new Date().toISOString() };
+      if (diagnosticKey) rememberReceiverDiagnostic(diagnosticKey, view);
+      return view;
+    }
+  });
   const externalDispatch = new ExternalDispatch({
     store: externalWorkStore,
     profiles: (projectId, taskId) => externalProfileByTask.get(`${projectId}/${taskId}`)
@@ -2322,7 +2391,6 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
   // 可信 receiver 配置由维护者一次性接入（产品默认 null → 快照 proofStatus='unproven'）。UNKNOWN 发布只读核定
   // 复用 externalPublisher.reconcile，probe 由本轮读到的 Issue/评论数据构造。拉取本身不调用模型；v0.5 E08 起
   // 新保全的交付经 onDeliveryPulled 登记收件事实，仅在原授权 autoResumeAllowed=true 时才通知原 owner 自动核验。
-  const externalCloudReceiverConfig = options.externalCloudReceiverConfig ?? (async () => null);
   // v0.5 E06/E07：云端可信交付的本地字节保全器（写入 dataRoot/external-delivery 之下，台账记 relativePath）。
   const externalCloudPreserve = new ExternalCloudPreserve({ store: externalWorkStore, dataRoot });
   const externalCloudPull = new ExternalCloudPull({
@@ -3523,6 +3591,12 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
         json(response, 200, { projectId: summariesProjectId, tasks });
         return;
       }
+      if (url.pathname === '/api/external-dispatch/receiver-check' && request.method === 'POST') {
+        const input = await body(request);
+        if (typeof input.repositoryId !== 'string' || !/^[a-z0-9][a-z0-9_.-]*\/[a-z0-9_.-]+$/i.test(input.repositoryId)) throw new RequestFault(400, 'invalid_service_operation');
+        json(response, 200, { cloudReceiver: await externalCloudReceiverReadiness({ repositoryId: input.repositoryId, check: true }) });
+        return;
+      }
       if (url.pathname === '/api/external-dispatch/settings' && request.method === 'GET') {
         // S6a: real facts only — the GitHub core row comes from the actual connection;
         // the protected MCP endpoint and the generic executor closed loop are not
@@ -3534,7 +3608,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
         const receiverConfig = receiver.ready ? await externalCloudReceiverConfig().catch(() => null) : null;
         const cloudReceiver = receiver.ready
           ? { ready: true, ...(receiverConfig ? { workflow: { path: receiverConfig.workflowPath, ...(receiverConfig.stateRef ? { stateRef: receiverConfig.stateRef } : {}), reviewedCodeSha: receiverConfig.reviewedCodeSha } } : {}) }
-          : { ready: false, ...(receiver.reason ? { reason: receiver.reason } : {}) };
+          : { ready: false, configured: receiver.configured ?? false, ...(receiver.checkedAt ? { checkedAt: receiver.checkedAt } : {}), ...(receiver.reason ? { reason: receiver.reason } : {}) };
         json(response, 200, {
           core: {
             github: { status: github?.status ?? 'disconnected', verified: github?.status === 'verified', ...(github?.accountLabel ? { accountLabel: github.accountLabel } : {}) },
@@ -4298,7 +4372,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                 github: binding ? { connectionId: binding.connectionId, accountId: binding.accountId, accountLabel: binding.accountLabel, repositories: [...(binding.repositories ?? [])] } : null,
                 enterprises,
                 associatedEnterpriseId,
-                cloudReceiver: await externalCloudReceiverReadiness(),
+                cloudReceiver: await externalCloudReceiverReadiness({ projectId, taskId, repositoryId: url.searchParams.get('repositoryId') ?? binding?.repositories?.[0] }),
               });
               return;
             }

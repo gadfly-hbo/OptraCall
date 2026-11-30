@@ -91,6 +91,7 @@ function makeReceipt(m: Mutable, request: ParsedCloudRequest, context: CloudRequ
     principal: request.principal,
     outcome,
     seq: m.seq,
+    revision: request.revision,
     acceptedAt: context.acceptedAt,
     commentCreatedAt: request.commentCreatedAt,
     inputCommentId: request.commentId,

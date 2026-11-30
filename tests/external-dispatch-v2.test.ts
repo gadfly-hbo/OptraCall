@@ -246,10 +246,23 @@ test('v2 cancel keeps zero outbound and preserves the ledger facts; confirmation
   const { work } = await dispatch.authorize('project-1', 'task-1', v2Input());
   const cancelled = await dispatch.cancelWork(work.workId, '用户取消', { projectId: 'project-1', taskId: 'task-1' });
   assert.equal(cancelled.work.status, 'cancelled');
-  assert.equal(cancelled.stopRequest.status, 'unsupported');
+  assert.equal(cancelled.stopRequest.status, 'confirmed');
+  assert.equal(cancelled.stopRequest.kind, 'local-only');
   assert.deepEqual(await store.listPublications(work.workId), [], 'authorize+cancel produce zero external publications');
   assert.deepEqual(await store.listClaims(work.workId), []);
   assert.deepEqual(await store.listDeliveries(work.workId), []);
+});
+
+test('local cancellation atomically rejects a prepared publication before submission', async t => {
+  const { store, dispatch } = await fixture(t, { cloudReceiverReady: READY });
+  const { work } = await dispatch.authorize('project-1', 'task-1', v2Input());
+  const prepared = await store.recordPublication({ workId: work.workId, revision: 1, action: 'issue-create', bodyHash: sha256('prepared-only') });
+  const result = await dispatch.cancelWork(work.workId, 'cancel unpublished');
+  assert.equal(result.work.status, 'cancelled');
+  assert.equal(result.stopRequest.kind, 'local-only');
+  assert.equal((await store.getPublication(prepared.operationId))!.status, 'rejected');
+  await assert.rejects(store.transitionPublication(prepared.operationId, 'submitted'), expectCode('external_publication_transition_forbidden'));
+  assert.deepEqual(await store.listClaims(work.workId), []);
 });
 
 // —— v0.5 E07（spec §8/AB13/AB16、R2-04/05）：终止旧资格、完整内容幂等、额度不被抹除 ——
@@ -318,10 +331,16 @@ test('E07 §11: a cancelled work with an UNKNOWN publication is never deleted an
   const attempt = await store.recordPublication({ workId: work.workId, revision: 1, action: 'issue-create', bodyHash: sha256('outbound') });
   await store.transitionPublication(attempt.operationId, 'submitted');
   await store.transitionPublication(attempt.operationId, 'unknown', { expectedStatus: 'submitted' });
-  await dispatch.cancelWork(work.workId, '用户取消', { projectId: 'project-1', taskId: 'task-1' });
+  const pending = await dispatch.cancelWork(work.workId, '用户取消', { projectId: 'project-1', taskId: 'task-1' });
+  assert.equal(pending.work.status, 'authorized');
+  assert.equal(pending.stopRequest.status, 'unknown');
+  assert.equal(pending.stopRequest.kind, 'cloud-control');
   const pubs = await store.listPublications(work.workId);
   assert.equal(pubs.some(p => p.status === 'unknown'), true, 'the UNKNOWN outbound fact survives cancellation — never deleted');
   // the unverified outbound keeps blocking re-dispatch (it still occupies the slot; quota is not silently freed)
+  await assert.rejects(dispatch.authorize('project-1', 'task-1', v2Input()), expectCode('external_work_active'));
+  // Even the lower-level cancelled-state guard keeps UNKNOWN occupying its slot.
+  await store.cancelWork(work.workId, 'synthetic confirmed cancellation');
   await assert.rejects(dispatch.authorize('project-1', 'task-1', v2Input()), expectCode('external_work_pending_verification'));
 });
 
@@ -331,7 +350,11 @@ test('E07 §11: a cancelled work with executed history still counts toward resou
   const attempt = await store.recordPublication({ workId: work.workId, revision: 1, action: 'issue-create', bodyHash: sha256('outbound') });
   await store.transitionPublication(attempt.operationId, 'submitted');
   await store.transitionPublication(attempt.operationId, 'succeeded', { resultRef: { repositoryId: REPOSITORY, issueId: '500' } });
-  await dispatch.cancelWork(work.workId, '用户取消', { projectId: 'project-1', taskId: 'task-1' });
+  const pending = await dispatch.cancelWork(work.workId, '用户取消', { projectId: 'project-1', taskId: 'task-1' });
+  assert.equal(pending.work.status, 'authorized');
+  assert.equal(pending.stopRequest.status, 'unsupported');
+  await store.cancelWork(work.workId, 'synthetic confirmed cancellation');
+  for (const stop of await store.listStopRequests(work.workId)) await store.transitionStopRequest(stop.stopRequestId, 'confirmed');
   // the executed (succeeded) outbound is retained and occupies the window → a second authorize is rate-limited
   await assert.rejects(dispatch.authorize('project-1', 'task-1', v2Input()), expectCode('external_policy_rate_limited'));
 });

@@ -275,7 +275,7 @@ export class ExternalCloudPreserve {
     const repo = trustedFiles.find(item => item.path === file.logicalPath)?.repo;
     if (repo && repo.toLowerCase() !== repositoryId.toLowerCase()) return null;
     const hostContext = { ...(input.context.signal ? { signal: input.context.signal } : {}), ...(input.context.hostContext?.assertCurrent ? { assertCurrent: input.context.hostContext.assertCurrent } : {}) };
-    const request: HostReadRequest = { repositoryId, tool: 'get_file_contents', path: file.logicalPath, ref: file.commit.toLowerCase(), hostContext };
+    const request: HostReadRequest = { repositoryId, tool: 'github_evidence', method: 'file', path: file.logicalPath, sha: file.commit.toLowerCase(), hostContext };
     let result: HostReadResult;
     try { result = await input.read(owner, request); }
     catch { return null; }
@@ -285,8 +285,8 @@ export class ExternalCloudPreserve {
     if (!isRecord(payload)) return null;
     const encoding = typeof payload.encoding === 'string' ? payload.encoding : undefined;
     const raw = typeof payload.content === 'string' ? payload.content : null;
-    if (raw === null) return null;
-    const data = encoding === 'base64' ? Buffer.from(raw, 'base64') : Buffer.from(raw, 'utf8');
+    if (raw === null || encoding !== 'base64') return null;
+    const data = Buffer.from(raw, 'base64');
     if (data.length > CLOUD_PRESERVE_LIMITS.maxSingleFileBytes) return null;
     return data;
   }
