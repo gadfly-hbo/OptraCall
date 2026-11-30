@@ -257,6 +257,7 @@ body:has(.ed-drawer-backdrop) { overflow: hidden; }
 .task-workspace-main > .task-workflow-disclosure { width: 100%; max-width: none; }
 .task-view-head { align-items: flex-start; }
 .pv-task-view.has-task-chrome { max-width: none; gap: 18px; padding-top: 24px; overflow-y: auto; }
+.pv-task-view.has-task-chrome > :is(.task-view-head, .task-entry-context, .task-view-tabs) { width: 100%; max-width: none; margin: 0; }
 .pv-task-view.has-task-chrome .pv-analysis-desk { flex: 0 0 auto; overflow: visible; background: transparent; border: 0; }
 .pv-task-view.has-task-chrome .pv-work-tabs { padding: 0 0 12px; border: 0; }
 .pv-task-view.has-task-chrome .pv-workspace { grid-template-columns: minmax(0, 1fr) 310px; gap: 18px; overflow: visible; }
