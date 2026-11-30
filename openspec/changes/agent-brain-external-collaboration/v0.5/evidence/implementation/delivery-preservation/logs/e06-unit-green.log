@@ -1,0 +1,24 @@
+✔ E06 §2: an unproven snapshot is skipped with zero reads and zero writes (51.146542ms)
+✔ E06 §2: an invalid-proof snapshot is skipped exactly like unproven (40.942292ms)
+✔ E06 §2: a verified snapshot with no deliveries reports skipped:no-deliveries (38.252458ms)
+✔ E06 §3: a missing delivery comment yields unknown(comment_missing), never a fake success (38.854292ms)
+✔ E06 §3: an edited comment (recomputed requestHash ≠ cloud record) yields unknown(comment_hash_mismatch) (39.931583ms)
+✔ E06 §4/§5: a verified delivery preserves exact bytes to the Host path and records body/cloud/storage (51.689959ms)
+✔ E06 §4: a file whose bytes do not match the manifest sha256 fails with zero half-written pieces (40.334625ms)
+✔ E06 §4: a two-file delivery where the second file is missing cleans up the first (no partial delivery) (40.768209ms)
+✔ E06 §4: an empty file manifest with a URL in the comment is link-only (registered, never downloaded) (44.714542ms)
+✔ E06 §4: an empty manifest with no URL is failed(missing_pieces), not a fake link-only (43.762542ms)
+✔ E06 §8: repeated preservation of the same delivery is idempotent (one ledger row, no duplicate disk write) (56.94125ms)
+✔ E07 §8: recordDelivery with the same idempotency key but different content conflicts and leaks no original field (54.3865ms)
+✔ E06 §10: a cloud on-time delivery pulled 5h later keeps late=false with a separate pulledAt (52.797208ms)
+✔ E06 §10: a cloud late delivery is preserved as history with late=true verbatim (62.563084ms)
+✔ E07 §11: a terminal cloud phase revokes the local active claim (cloud_claim_ended) (69.331459ms)
+✔ E07 §11: a non-terminal cloud phase with an active claim leaves the local claim untouched (49.062167ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 909.457542

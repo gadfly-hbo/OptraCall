@@ -1,0 +1,218 @@
+✖ E06 §2: an unproven snapshot is skipped with zero reads and zero writes (51.679542ms)
+✖ E06 §2: an invalid-proof snapshot is skipped exactly like unproven (43.428291ms)
+✖ E06 §2: a verified snapshot with no deliveries reports skipped:no-deliveries (41.955833ms)
+✖ E06 §3: a missing delivery comment yields unknown(comment_missing), never a fake success (46.252166ms)
+✖ E06 §3: an edited comment (recomputed requestHash ≠ cloud record) yields unknown(comment_hash_mismatch) (45.1145ms)
+✖ E06 §4/§5: a verified delivery preserves exact bytes to the Host path and records body/cloud/storage (51.829833ms)
+✖ E06 §4: a file whose bytes do not match the manifest sha256 fails with zero half-written pieces (55.492583ms)
+✖ E06 §4: a two-file delivery where the second file is missing cleans up the first (no partial delivery) (69.259417ms)
+✖ E06 §4: an empty file manifest with a URL in the comment is link-only (registered, never downloaded) (64.905708ms)
+✖ E06 §4: an empty manifest with no URL is failed(missing_pieces), not a fake link-only (44.340833ms)
+✖ E06 §8: repeated preservation of the same delivery is idempotent (one ledger row, no duplicate disk write) (42.159416ms)
+✖ E07 §8: recordDelivery with the same idempotency key but different content conflicts and leaks no original field (50.526042ms)
+✖ E06 §10: a cloud on-time delivery pulled 5h later keeps late=false with a separate pulledAt (38.810041ms)
+✖ E06 §10: a cloud late delivery is preserved as history with late=true verbatim (43.122042ms)
+✖ E07 §11: a terminal cloud phase revokes the local active claim (cloud_claim_ended) (49.065958ms)
+✖ E07 §11: a non-terminal cloud phase with an active claim leaves the local claim untouched (49.095083ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 0
+ℹ fail 16
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 920.058291
+
+✖ failing tests:
+
+test at tests/external-cloud-preserve.test.ts:161:1
+✖ E06 §2: an unproven snapshot is skipped with zero reads and zero writes (51.679542ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at cloudPreserveNotImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:307:9)
+      at ExternalCloudPreserve.preserve (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:106:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:167:33)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    code: 'cloud_preserve_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-preserve.test.ts:179:1
+✖ E06 §2: an invalid-proof snapshot is skipped exactly like unproven (43.428291ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at cloudPreserveNotImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:307:9)
+      at ExternalCloudPreserve.preserve (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:106:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:183:54)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_preserve_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-preserve.test.ts:191:1
+✖ E06 §2: a verified snapshot with no deliveries reports skipped:no-deliveries (41.955833ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at cloudPreserveNotImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:307:9)
+      at ExternalCloudPreserve.preserve (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:106:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:194:54)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_preserve_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-preserve.test.ts:202:1
+✖ E06 §3: a missing delivery comment yields unknown(comment_missing), never a fake success (46.252166ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at cloudPreserveNotImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:307:9)
+      at ExternalCloudPreserve.preserve (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:106:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:207:54)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_preserve_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-preserve.test.ts:216:1
+✖ E06 §3: an edited comment (recomputed requestHash ≠ cloud record) yields unknown(comment_hash_mismatch) (45.1145ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at cloudPreserveNotImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:307:9)
+      at ExternalCloudPreserve.preserve (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:106:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:223:54)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_preserve_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-preserve.test.ts:234:1
+✖ E06 §4/§5: a verified delivery preserves exact bytes to the Host path and records body/cloud/storage (51.829833ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at cloudPreserveNotImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:307:9)
+      at ExternalCloudPreserve.preserve (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:106:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:239:54)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_preserve_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-preserve.test.ts:265:1
+✖ E06 §4: a file whose bytes do not match the manifest sha256 fails with zero half-written pieces (55.492583ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at cloudPreserveNotImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:307:9)
+      at ExternalCloudPreserve.preserve (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:106:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:271:54)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_preserve_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-preserve.test.ts:281:1
+✖ E06 §4: a two-file delivery where the second file is missing cleans up the first (no partial delivery) (69.259417ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at cloudPreserveNotImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:307:9)
+      at ExternalCloudPreserve.preserve (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:106:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:287:54)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_preserve_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-preserve.test.ts:296:1
+✖ E06 §4: an empty file manifest with a URL in the comment is link-only (registered, never downloaded) (64.905708ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at cloudPreserveNotImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:307:9)
+      at ExternalCloudPreserve.preserve (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:106:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:301:54)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_preserve_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-preserve.test.ts:313:1
+✖ E06 §4: an empty manifest with no URL is failed(missing_pieces), not a fake link-only (44.340833ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at cloudPreserveNotImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:307:9)
+      at ExternalCloudPreserve.preserve (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:106:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:317:54)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_preserve_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-preserve.test.ts:328:1
+✖ E06 §8: repeated preservation of the same delivery is idempotent (one ledger row, no duplicate disk write) (42.159416ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at cloudPreserveNotImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:307:9)
+      at ExternalCloudPreserve.preserve (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:106:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:335:32)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_preserve_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-preserve.test.ts:344:1
+✖ E07 §8: recordDelivery with the same idempotency key but different content conflicts and leaks no original field (50.526042ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at #recordCloudDelivery (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-store.ts:1069:11)
+      at ExternalWorkStore.recordDelivery (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-work-store.ts:1035:68)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:349:29)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_preserve_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-preserve.test.ts:371:1
+✖ E06 §10: a cloud on-time delivery pulled 5h later keeps late=false with a separate pulledAt (38.810041ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at cloudPreserveNotImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:307:9)
+      at ExternalCloudPreserve.preserve (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:106:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:378:33)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_preserve_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-preserve.test.ts:389:1
+✖ E06 §10: a cloud late delivery is preserved as history with late=true verbatim (43.122042ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at cloudPreserveNotImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:307:9)
+      at ExternalCloudPreserve.preserve (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:106:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:403:54)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_preserve_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-preserve.test.ts:414:1
+✖ E07 §11: a terminal cloud phase revokes the local active claim (cloud_claim_ended) (49.065958ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at cloudPreserveNotImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:307:9)
+      at ExternalCloudPreserve.preserve (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:106:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:421:39)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_preserve_not_implemented',
+    status: 501
+  }
+
+test at tests/external-cloud-preserve.test.ts:430:1
+✖ E07 §11: a non-terminal cloud phase with an active claim leaves the local claim untouched (49.095083ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at cloudPreserveNotImplemented (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:307:9)
+      at ExternalCloudPreserve.preserve (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/src/host/external-cloud-preserve.ts:106:5)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve.test.ts:434:39)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_preserve_not_implemented',
+    status: 501
+  }

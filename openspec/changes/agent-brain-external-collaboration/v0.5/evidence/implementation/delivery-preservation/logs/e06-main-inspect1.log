@@ -1,0 +1,183 @@
+✔ R-W1: a real Pi task registers the four external tools and their calls publish and review through runtime-provided tool context (1528.456959ms)
+✔ R-W1: restricted profiles never receive the external tools while an ordinary task does (3894.513334ms)
+✔ R-W1/AB03+AB12: the real Host task agent reads the ledger and records a supplement review that promotes the revision (2273.537958ms)
+✔ E04 e2e: the real Pi original Agent reads the frozen template and publishes exactly one Issue through the original connector (852.674667ms)
+✔ E04 e2e: a needs-supplement review appends the revision template along the same Issue through the connector (927.312833ms)
+✔ E04: work-read exposes the frozen publicationTemplate for v2 works and nothing for legacy works (134.23ms)
+✔ E04: an oversized template is readable in exact chunks through workId + templateOffset (158.280292ms)
+✔ E04: port publish only accepts the byte-identical template; smuggled bodies stay zero-transport (223.295584ms)
+✔ E04: a v2 needs-supplement review appends the rendered revision template along the same Issue (573.532791ms)
+✔ E04: legacy needs-supplement keeps the original append text and legacy publish stays free-form (592.687292ms)
+✖ E06 host (a): one verified pull preserves exact bytes to the Host path and the Agent reads the real body + file chunk (1277.971208ms)
+✖ E06 host (b): a delivery whose served bytes do not match the manifest hash fails with no directory on disk (1051.860458ms)
+✖ E06 host (c): product-default missing receiver config keeps the snapshot unproven and preservation skipped (889.667917ms)
+✔ E06 §2: an unproven snapshot is skipped with zero reads and zero writes (245.891583ms)
+✔ E06 §2: an invalid-proof snapshot is skipped exactly like unproven (244.646291ms)
+✔ E06 §2: a verified snapshot with no deliveries reports skipped:no-deliveries (233.290333ms)
+✔ E06 §3: a missing delivery comment yields unknown(comment_missing), never a fake success (263.472334ms)
+✔ E06 §3: an edited comment (recomputed requestHash ≠ cloud record) yields unknown(comment_hash_mismatch) (240.119167ms)
+✔ E06 §4/§5: a verified delivery preserves exact bytes to the Host path and records body/cloud/storage (355.574166ms)
+✔ E06 §4: a file whose bytes do not match the manifest sha256 fails with zero half-written pieces (233.653833ms)
+✔ E06 §4: a two-file delivery where the second file is missing cleans up the first (no partial delivery) (266.048667ms)
+✔ E06 §4: an empty file manifest with a URL in the comment is link-only (registered, never downloaded) (326.886708ms)
+✔ E06 §4: an empty manifest with no URL is failed(missing_pieces), not a fake link-only (267.410584ms)
+✔ E06 §8: repeated preservation of the same delivery is idempotent (one ledger row, no duplicate disk write) (357.057208ms)
+✔ E07 §8: recordDelivery with the same idempotency key but different content conflicts and leaks no original field (348.466333ms)
+✔ E06 §10: a cloud on-time delivery pulled 5h later keeps late=false with a separate pulledAt (259.712291ms)
+✔ E06 §10: a cloud late delivery is preserved as history with late=true verbatim (277.85075ms)
+✔ E07 §11: a terminal cloud phase revokes the local active claim (cloud_claim_ended) (404.117375ms)
+✔ E07 §11: a non-terminal cloud phase with an active claim leaves the local claim untouched (260.1445ms)
+✔ E05 host (a): zero connector reads after ready/page-open/timer — the old default polling is gone (4700.283042ms)
+✔ E05 host (b): a successful POST pull persists the cloud snapshot projection (724.598ms)
+✔ E05 host (c): a second pull while one is in flight is refused 409 sync_in_progress (568.592542ms)
+✔ E05 host (d): an account change (grant account ≠ binding account) is refused with zero connector reads (590.377709ms)
+✔ E05 host (e): cancelling an in-flight pull keeps the previous lastSuccess and records lastAttempt=cancelled (1167.964208ms)
+✔ E05 host (f): a superseded (late) round never overwrites the newer round snapshot (658.386083ms)
+✔ E05 item5: preflight refusals reject with zero connector reads (685.210167ms)
+✔ E05 item5: cancelled work and expired grant refuse with zero reads (439.894417ms)
+✔ E05 item5: edited issue body (hash mismatch) fails closed as issue_body_changed (274.485042ms)
+✔ E05 item5: pull request is refused as work-not-pullable (308.59425ms)
+✔ E05 item5: issue author not the registered publisher fails closed as account_changed (312.0775ms)
+✔ E05 item4: default null receiver config yields an unproven snapshot (receiver-config-missing) (345.500625ms)
+✔ E05 item4: a fully proven state verifies with a matching config and run relationship (322.020208ms)
+✔ E05 item4: without an ACK comment from the claimed writer the proof stays unproven (run.actor is not a writer identity) (278.684291ms)
+✔ E05 item4: an ACK authored by an account other than the claimed writer never verifies (280.516458ms)
+✔ E05 item4: untrusted writer keeps the snapshot unproven (never verified) (281.339417ms)
+✔ E05 item4: missing cloud state fails as cloud_state_missing without a snapshot (211.700833ms)
+✔ E05 item4: an invalid cloud read shape fails closed (no guessing) (236.305917ms)
+✔ E05 item6: repeated pull dedupes cloud events and never re-registers inbox facts (443.081875ms)
+✔ E05 item7: a later failure keeps the old lastSuccess and only updates lastAttempt (254.823042ms)
+✔ E05 item8: concurrent pull of the same work is refused sync_in_progress (409) (177.091ms)
+✔ E05 item8: a cancelled round that is superseded never overwrites the new round (late response discarded) (187.389834ms)
+✔ E05 item8: cancelling an in-flight (current) round records lastAttempt=cancelled without a snapshot (163.159125ms)
+✔ E05 item9: a cloud-accepted on-time delivery pulled 5h later stays late=false with a separate pulledAt (169.984167ms)
+✔ E05 item9: a cloud late-delivery stays late=true in the projection (178.842ms)
+✔ E05 item10: an epoch/binding change mid-read fails as binding_changed with zero partial writes (177.2295ms)
+✔ E05 item10: an account change detected before persistence refuses with account_changed (186.129084ms)
+✔ E05 item10: an account change at the pre-persistence check leaves zero partial writes (no inbox facts, UNKNOWN stays unknown) (250.886042ms)
+✔ E05 item11: unknown publications are reconciled read-only from this round data with zero writes (317.582375ms)
+✔ E05 item12: onDeliveryPulled is never called in E05 (deliveries stay pending, never preserved) (169.299083ms)
+✔ E05 item2: comment pagination is bounded at 5 pages of 100 (167.902667ms)
+✔ E06 §6: delivery-read without logicalPath returns metadata plus the real body first chunk (147.451625ms)
+✔ E06 §6: delivery-read reassembles a long body exactly through bodyOffset chunks (166.449542ms)
+✔ E06 §6: delivery-read returns a preserved text file chunk by logicalPath (+fileOffset) (139.076791ms)
+✔ E06 §6: a binary preserved file returns { binary:true, bytes, sha256 } and never its content (148.88425ms)
+✔ E06 §6/§7: neither the delivery-read response nor the resume text leaks a Host-private path (153.728625ms)
+✔ E06 §9: another Task original Agent reading the same deliveryId gets external_delivery_not_found (129.615334ms)
+✔ chunked upload happy path preserves bytes atomically as an independent external delivery (463.803459ms)
+✔ idempotent receipts: same key+content replays, chunk and commit content conflicts are denied (411.022458ms)
+✔ limits: chunk, single-file, file-count, cumulative and manifest ceilings are enforced (446.328625ms)
+✔ path safety: traversal, absolute paths, backslashes and drive letters are rejected (322.506667ms)
+✔ arbitrary URLs are never fetched; declared links are recorded link-only (478.6665ms)
+✔ missing pieces and byte-hash mismatch are recorded failed, never preserved, zero bytes on disk (562.206166ms)
+✔ released or revoked claims cannot complete: commit becomes isolated late evidence without byte preservation (725.994667ms)
+✔ expired lease at commit refuses completion; expired grant blocks chunk writes and commit (560.363958ms)
+✔ atomic save failure rolls back every link of the attempt: zero half files, delivery recorded failed (452.328125ms)
+✔ exact GitHub blob bytes are read via the injected seam and preserved; out-of-scope or non-exact refs are refused (739.959916ms)
+✔ 24h cleanup removes expired staging, keeps audit records and confirmed deliveries (308.541333ms)
+✔ store: preservation state machine, storage fields and atomic claim/epoch/grant recheck (333.329125ms)
+✔ store: recordLateDelivery keeps ledger invariants; old ledgers without new fields parse unchanged (367.331667ms)
+✔ external delivery receipts never masquerade as native report receipts (341.566375ms)
+✔ v2 authorize persists the full protocol grant with zero assetRefs/inputs and zero outbound records (105.030083ms)
+✔ v2 enterprise binding: unassociated projects go through the original associateProject entry; a different association is refused (225.711125ms)
+✔ v2 enterprise: an unknown enterpriseId is refused and the client never submits a display name as identity (62.503958ms)
+✔ v2 authorize is gated by the injectable cloudReceiverReady seam; the default and ready:false both block new dispatch while internal stays open (295.033458ms)
+✔ v2 identity: connection/account/repository must match the trusted task binding; generic-agent and self-declared names are refused (126.310459ms)
+✔ v2 disclosures: the Host recomputes UTF-8 hashes, qualifies sources with the original seam, and accepts zero excerpts (156.410459ms)
+✔ v2 forbids smuggling legacy remote-asset qualification: non-empty assetRefs/inputs or empty forbidden are refused (90.16825ms)
+✔ v2 autoResumeAllowed defaults to true and persists an explicit false without touching quota policy (239.38825ms)
+✔ v2 cancel keeps zero outbound and preserves the ledger facts; confirmation and cancel never publish (217.898167ms)
+✔ E07 §11: dispatch.publish refuses a cloud-terminated work with external_work_terminated (289.959708ms)
+✔ E07 §11: a non-terminal cloud phase (delivered) never trips the termination gate (174.236375ms)
+✔ E07 §11: no cloud snapshot yet never fabricates a termination (126.54625ms)
+✔ E07 §11: a cancelled work with an UNKNOWN publication is never deleted and keeps occupying the quota window (382.00475ms)
+✔ E07 §11: a cancelled work with executed history still counts toward resourcePolicy.maxWorks (389.775833ms)
+✔ E07 §8: recordDelivery full-content idempotency reuses the original; a content change conflicts with no leak (194.368417ms)
+✔ R-W3 AB13: delivery.commit records a delivery-bound InboxEvent, resumes the live original task without restart, the Agent reviews through the original tool and markSettled settles the receipt (restart never re-resumes) (6683.127792ms)
+✔ R-W3 AB14: a preserved delivery stays pending while paused; the resume-resume route triggers resumeDue and resumes on the idle task (3609.851292ms)
+✔ E05 spec §6.3/AB10: the dispatch summary reports manual pull with zero polling and no inbox diagnostics; the pull routes are wired (2778.371041ms)
+✔ E05: createHost no longer exposes an externalInbox polling option (compile-time guard) (0.201083ms)
+✔ R-W3: the 24h staging cleanup runs from the product lifecycle and only removes expired incomplete sessions (1125.602375ms)
+✔ R-W3 spec §5: the reconcile product entry settles a submitted publication only through the read-only probe, keeps UNKNOWN otherwise and never crosses the owner (350.44025ms)
+✔ S4b external resume: busy keeps the delivery pending and dispatches exactly once when idle (558.864084ms)
+✔ S4b external resume: duplicate events and repeated scans never re-run the model (595.624375ms)
+✔ S4b external resume: gate conditions keep unqualified deliveries pending without dispatch (2485.921042ms)
+✔ S4b external resume: after restart an accepted-unknown receipt is read back before anything re-runs (1109.857459ms)
+✔ S4b external resume: the composed input carries only the saved delivery reference and original work terms (289.8535ms)
+✔ S4b external resume: pause state, receipt transitions and legacy ledgers stay durable and guarded (412.697042ms)
+✔ S4b external resume: listResumeTargets and scanAll only touch tasks with recorded events (510.029ms)
+✔ S4b cancelWork: claims are revoked and the external stop request is recorded honestly (527.086375ms)
+✔ S4b external resume: a delivery arriving for a cancelled work never revives the authorization (225.962833ms)
+✔ schema 1 stays legacy until the first v2 grant, then schema 2 preserves every old fact (217.536959ms)
+✔ schema 2 reader accepts v2 grants and rejects disclosure or principal inconsistencies (221.369083ms)
+✔ unversioned grant extensions are rejected instead of silently changing legacy meaning (35.727209ms)
+ℹ tests 113
+ℹ suites 0
+ℹ pass 110
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18801.671542
+
+✖ failing tests:
+
+test at tests/external-cloud-preserve-host.test.ts:224:1
+✖ E06 host (a): one verified pull preserves exact bytes to the Host path and the Agent reads the real body + file chunk (1277.971208ms)
+  AssertionError [ERR_ASSERTION]: {"status":"failed","reason":"connector_failed","record":{"workId":"270a66e9-e51c-4087-9db7-bfd648e80e5f","lastAttempt":{"roundId":"58c5feee-c855-4f0d-a65d-bef949286fab","status":"failed","startedAt":"2026-11-30T02:03:44.143Z","finishedAt":"2026-11-30T02:03:44.188Z","reason":"connector_failed","requests":9}},"requests":9}
+  + actual - expected
+  
+  + 'failed'
+  - 'succeeded'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve-host.test.ts:231:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-cloud-preserve-host.test.ts:261:1
+✖ E06 host (b): a delivery whose served bytes do not match the manifest hash fails with no directory on disk (1051.860458ms)
+  AssertionError [ERR_ASSERTION]: a preservation failure never fails the pull snapshot
+  + actual - expected
+  
+  + 'failed'
+  - 'succeeded'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve-host.test.ts:269:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-cloud-preserve-host.test.ts:278:1
+✖ E06 host (c): product-default missing receiver config keeps the snapshot unproven and preservation skipped (889.667917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'failed'
+  - 'succeeded'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-155-task-market-v05/tests/external-cloud-preserve-host.test.ts:284:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'succeeded',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
