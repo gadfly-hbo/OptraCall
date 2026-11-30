@@ -1,0 +1,46 @@
+✔ S6b routes: deliveries view is a read-only GET composed from real ledger facts (3743.653639ms)
+✔ S6b routes: assets view returns the exact allowlist and delivery-declared references (3820.220504ms)
+✔ S6b routes: project summaries expose per-task works for Case rows without mutating records (4140.491997ms)
+✔ S6b routes: settings view keeps real core facts and the unverified optional gate (2899.436332ms)
+✔ S6b client: delivery/asset/summary reads are GET with exact owner paths and owner checks (27.507959ms)
+✔ delivery page separates trusted cloud phase from failed local preservation with zero local deliveries (187.512742ms)
+✔ a native review receipt refreshes the mounted delivery page using only its local read view (51.833994ms)
+✔ S6b delivery panel: verification table, manifest preservation facts, references and the agent conclusion render from ledger facts (83.075997ms)
+✔ S6b delivery panel: late delivery shows the quarantine callout and no-work task shows the honest empty state (88.719091ms)
+✔ v0.5 assets: original local sources and pinned Skill are readable without any external grant or claim (55.424973ms)
+✔ v0.5 assets: no work and no saved graph never invent asset usage or a remote MCP entrance (65.770616ms)
+✔ asset type filtering queries the original full scope from its first page rather than filtering an unrelated current page (53.116854ms)
+✔ S6b settings partition: E09 four frozen sections (GitHub / cloud receiver / local MCP / postponed scope), no simulation buttons (68.845717ms)
+✔ S6b settings partition: a verified GitHub connection surfaces green while the receiver stays honest (47.491869ms)
+✔ S6b case rows: the dispatch summary inset appears only on the truly bound task row (168.724365ms)
+✔ S6b case rows: without external works no inset renders and reads never break the table (43.393172ms)
+✔ E09 work top: published receipt + manual pull entry + 尚未拉取 + zero auto-pull on mount (155.545689ms)
+✔ E09 work top: last success shows the local time and 仅代表该次记录，非实时; no bare 实时 claim (51.361011ms)
+✔ E09 work top: syncing disables the pull button, offers cancel, and the POST goes to the exact pull route once (216.230641ms)
+✔ E09 work top: a failed attempt maps the reason enum to Chinese, keeps the old snapshot and time, and 重试 pulls once (470.959256ms)
+✔ E09 work top: a cancelled attempt is honest and distinct from failure (30.939765ms)
+✔ E09 work top: a legacy work is labeled 旧版工作，待核对/迁移安排 and offers no pull button (36.794942ms)
+✔ E09 cloud snapshot: claimed reads 已领取，待开工 — never 执行中 — with principal, revision, lease and commit/seq/acceptedAt (76.780699ms)
+✔ E09 cloud snapshot: running phase flips the main state to 执行中 (27.268926ms)
+✔ E09 cloud snapshot: unproven proof is displayed as 证明不可得，待核 and never as ready (30.48777ms)
+✔ E09 cloud snapshot: invalid proof keeps its reason (11.446914ms)
+✔ a failed pull preservation remains visible without a local DeliveryRef and never offers business review (73.931447ms)
+✔ E09 local partition: preservation wording, pulledAt vs cloud acceptedAt, late mark and review conclusion (29.853115ms)
+✔ E09 local partition: the body preview is bounded to the first 200 chars and rendered as plain text (94.280326ms)
+✔ E09 local partition: 用原 Agent 核验此交付 posts resume-resume once and shows pending reasons without auto-retry (126.270245ms)
+✔ E09 issue preview: the frozen publicationTemplate renders read-only with the v2 register fields and no HTML injection (26.348872ms)
+✔ E09 issue preview: without a pending template the panel stays honest instead of fabricating a body (17.275811ms)
+✔ E09 work-mode card: unauthorized keeps the internal primary and GitHub secondary buttons (21.276475ms)
+✔ E09 work-mode card: authorized v2 work shows the real cloud state and the last pull time / 尚未拉取 (12.647226ms)
+✔ E09 work-mode card: authorized but never pulled says 尚未拉取 (17.550832ms)
+✔ E09 host routes: summary exposes the additive per-work fields and settings exposes cloudReceiver/localMcp (3415.010335ms)
+✔ E09 css: external-work-grid stays two-column at 1024 and only collapses below 1024 (2.429011ms)
+✔ E09 css: 390 safety (container scrolling, min-width 0) and visible focus for the new controls (6.429251ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21026.330633

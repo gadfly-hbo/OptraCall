@@ -1,0 +1,28 @@
+{
+  "candidate": "ef8b3fa7fcefc94948e1b816c579f06b533cf723",
+  "conclusion": "PASS_ONLY_FOR_SMALL_DELTA_AND_ARCHIVE_RECEIPTS",
+  "overallProductOrFullcheckPass": false,
+  "originalReportsUnchanged": true,
+  "runtimeArchive": 13,
+  "receiverArchive": 11,
+  "remoteManifestReportsRead": 4,
+  "targetedTests": {
+    "tests": 38,
+    "pass": 38,
+    "skip": 0,
+    "exit": 0
+  },
+  "fullcheckObservations": {
+    "source": "PMexplicitmessage;rawwhitelistnotyetfixed/reviewed",
+    "81": {
+      "tests": 4349,
+      "pass": 4146,
+      "fail": 4,
+      "skip": 199
+    },
+    "ef": "different-time-window FAIL reported;fullrunpending;causeNOT_PROVED",
+    "serialSameAssertionsPass": "does not overwrite original full FAIL"
+  },
+  "browserDelayedNativeReview": "independentUIreviewpending/separate",
+  "matrixRows": 12
+}

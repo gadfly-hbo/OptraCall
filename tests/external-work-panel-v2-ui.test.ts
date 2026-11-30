@@ -147,6 +147,8 @@ test('E09 work top: published receipt + manual pull entry + 尚未拉取 + zero 
     assert.match(ui.text(), /已发布回执：Issue #42 · 修订 r1/, 'the frozen published receipt line');
     assert.ok(findAll(ui.tree(), node => node.type === 'button' && text(node).includes('拉取 GitHub 最新进展')).length, 'the one-click pull button exists');
     assert.match(ui.text(), /尚未拉取；目前只保存发布回执。/, 'honest never-pulled state');
+    assert.match(ui.text(), /已发布，尚未拉取/, 'the frozen published state does not infer any cloud claim state');
+    assert.doesNotMatch(ui.text(), /待领取|等待领取/, 'without a snapshot the Host cannot assert that the cloud is still awaiting a claim');
     assert.match(ui.text(), /本地不默认轮询。/);
     assert.deepEqual(state.posts.filter(url => url.endsWith('/pull')), [], 'mount/focus/timer never auto-pull');
     assert.deepEqual(state.posts, [], 'mount performs zero outbound mutations');

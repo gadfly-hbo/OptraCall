@@ -34,6 +34,7 @@ export function externalWorkStatusView(entry: ExternalWorkSummaryEntry & Partial
   if (created && (created.status === 'unknown' || created.status === 'prepared' || created.status === 'submitted')) return { label: '发布待核 · UNKNOWN', tone: 'amber' };
   if (created && created.status === 'rejected') return { label: '发布被拒', tone: 'red' };
   if (!created || created.status !== 'succeeded') return { label: '准备发布', tone: 'gray' };
+  if (entry.protocol === 'optracall-work/v2') return { label: '已发布，尚未拉取', tone: 'gray' };
   if (entry.latestReview?.decision === 'accepted') return { label: '已接受', tone: 'green' };
   if (entry.latestReview?.decision === 'needs-supplement') return { label: '需补充', tone: 'amber' };
   if (entry.latestReview?.decision === 'rejected') return { label: '需重派', tone: 'red' };

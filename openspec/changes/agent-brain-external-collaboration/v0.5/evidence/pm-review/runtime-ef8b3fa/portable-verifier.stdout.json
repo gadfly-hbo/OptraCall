@@ -1,0 +1,115 @@
+{
+  "candidate": "ef8b3fa7fcefc94948e1b816c579f06b533cf723",
+  "archives": [
+    {
+      "prefix": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-9b4f719",
+      "manifestSHA256": "fe8394ae0607aae644216ba0104162fafdeec95f448d5865b8d630e57f464b3d",
+      "files": [
+        {
+          "path": "README.md",
+          "matches": true
+        },
+        {
+          "path": "REPORT-9b4f719.md",
+          "matches": true
+        },
+        {
+          "path": "archive-readback.json",
+          "matches": true
+        },
+        {
+          "path": "delta-tests.stdout.txt",
+          "matches": true
+        },
+        {
+          "path": "matrix.json",
+          "matches": true
+        },
+        {
+          "path": "owner-dto-facts.json",
+          "matches": true
+        },
+        {
+          "path": "owner-dto-probe.ts",
+          "matches": true
+        },
+        {
+          "path": "owner-dto.stdout.txt",
+          "matches": true
+        },
+        {
+          "path": "remote-facts-part1.json",
+          "matches": true
+        },
+        {
+          "path": "remote-facts-part2.json",
+          "matches": true
+        },
+        {
+          "path": "result.json",
+          "matches": true
+        },
+        {
+          "path": "source-applicability.json",
+          "matches": true
+        },
+        {
+          "path": "verify-git-archive.py",
+          "matches": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "prefix": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-9b4f719",
+      "manifestSHA256": "fe243be9aa3ad78bf60837ee94ccb5aaa6463e072ba67ff1b8688bab434f00ed",
+      "files": [
+        {
+          "path": "README.md",
+          "matches": true
+        },
+        {
+          "path": "deliveries-readonly-facts.json",
+          "matches": true
+        },
+        {
+          "path": "deliveries-readonly.ts",
+          "matches": true
+        },
+        {
+          "path": "identity-and-handoff.json",
+          "matches": true
+        },
+        {
+          "path": "matrix.csv",
+          "matches": true
+        },
+        {
+          "path": "matrix.json",
+          "matches": true
+        },
+        {
+          "path": "raw/deliveries-readonly.jsonl",
+          "matches": true
+        },
+        {
+          "path": "raw/deliveries-readonly.stderr",
+          "matches": true
+        },
+        {
+          "path": "raw/targeted.tap",
+          "matches": true
+        },
+        {
+          "path": "report.json",
+          "matches": true
+        },
+        {
+          "path": "runhost-entry.ts",
+          "matches": true
+        }
+      ],
+      "pass": true
+    }
+  ]
+}

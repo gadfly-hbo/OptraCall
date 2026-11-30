@@ -119,3 +119,9 @@ UI 非作者在 81a478 以真实云端交付和错误文件摘要复现：云端
 9b4f719 的真实发布页已无需切页即可取得本机 succeeded 回执并启用拉取，但非作者另用延迟 3.5 秒的真实原 Pi 核验复现：用户在核验完成前进入交付页并停留，Host 已 accepted，当前页却仍显示未接受；切页后才刷新。9b 两张原图、实际 DTO/DOM 与失败事实保留。现交付页接收同一原 Task dispatchNonce，effect 只重新 GET 本机 deliveries；无定时、GitHub pull 或模型调用。新回归先 RED，修后两文件 38 PASS、构建通过；真实浏览器复验待完成。
 
 9b 增量两份限定独立报告与安全包已按原 manifest 原字节复制为 [receiver-9b4f719](evidence/pm-review/receiver-9b4f719/README.md)（11 件）和 [runtime-9b4f719](evidence/pm-review/runtime-9b4f719/README.md)（13 件）。原 81 包本地全部对象核对及必要远端文件实际读回一致；新 9b 包当前复制后尚待固定 Git 对象核验。这两份只读后端 PASS 不替代上述新 UI FAIL、最终全量或用户截图确认。
+
+### 尚未拉取时不推断云端领取状态
+
+PM 本人看 ef8b3fa 的实际发布原图发现：尚无 cloudPull，却沿 legacy 分支显示“待领取”；冻结 Demo 的 published 标签原本为“已发布，尚未拉取”。该原图与差异记录保留。现只在 v2 发布 succeeded、无快照时采用冻结标签，旧版工作原标签不变；有可信快照仍用实际 phase，UNKNOWN/未确认控制不被覆盖。既有 never-pulled 用例补两项断言后先 RED，修后工作/交付/共享 legacy 三文件 66 PASS；构建通过。本行显示改动与后端、依赖、冻结输入、其余 UI 状态无差异，新的实际发布图待独立重验。
+
+独立 ef8b3fa 小 delta/归档公开包已按原 manifest 复制至 [runtime-ef8b3fa](evidence/pm-review/runtime-ef8b3fa/README.md)（11 件及 manifest），38 项通过、原报告范围限制未改。81 完整检查 FAIL 的四项原断言同源串行均通过；受验 ef8b3fa 的完整检查继续执行，已观察另两个时限窗口失败，具体负载原因未证实，原 FAIL 保留。后来仅状态标签的 UI 差异由相关回归/构建与独立浏览器另核，不冒充完整检查正在执行新的 SHA。最终 PR head 全量 Check 与 main push Check 仍未执行。

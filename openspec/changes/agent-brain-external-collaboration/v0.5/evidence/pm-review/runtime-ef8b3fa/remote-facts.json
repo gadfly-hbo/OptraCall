@@ -1,0 +1,42 @@
+[
+  {
+    "label": "runtime",
+    "path": "manifest.json",
+    "encoding": "base64",
+    "gitBlobSHA": "d9bdcb974aea7f4ef1c2bc613c737e039c14d39b",
+    "url": "https://github.com/gadfly-hbo/OptraCall/blob/ef8b3fa7fcefc94948e1b816c579f06b533cf723/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-9b4f719/manifest.json",
+    "bytes": 2180,
+    "sha256": "fe8394ae0607aae644216ba0104162fafdeec95f448d5865b8d630e57f464b3d",
+    "gitBlobMatches": true
+  },
+  {
+    "label": "runtime",
+    "path": "REPORT-9b4f719.md",
+    "encoding": "base64",
+    "gitBlobSHA": "7a1264e53af78c4163e0589e54d00412b5cf37f2",
+    "url": "https://github.com/gadfly-hbo/OptraCall/blob/ef8b3fa7fcefc94948e1b816c579f06b533cf723/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-9b4f719/REPORT-9b4f719.md",
+    "bytes": 5945,
+    "sha256": "8d6a15518b1413f5d5c1d7f2eb375d8af78b3dd86084135586e6dadb7ffd6c2e",
+    "gitBlobMatches": true
+  },
+  {
+    "label": "receiver",
+    "path": "manifest.json",
+    "encoding": "base64",
+    "gitBlobSHA": "497575bcb857b42837d76d719c29902d4c39dac6",
+    "url": "https://github.com/gadfly-hbo/OptraCall/blob/ef8b3fa7fcefc94948e1b816c579f06b533cf723/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-9b4f719/manifest.json",
+    "bytes": 1659,
+    "sha256": "fe243be9aa3ad78bf60837ee94ccb5aaa6463e072ba67ff1b8688bab434f00ed",
+    "gitBlobMatches": true
+  },
+  {
+    "label": "receiver",
+    "path": "report.json",
+    "encoding": "base64",
+    "gitBlobSHA": "a448f8ec2fa7a33a251342cf4b16b39007f1ff3a",
+    "url": "https://github.com/gadfly-hbo/OptraCall/blob/ef8b3fa7fcefc94948e1b816c579f06b533cf723/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-9b4f719/report.json",
+    "bytes": 5015,
+    "sha256": "97725ba543f5452ebf2996af93af16c68179bad84a807fa7b858c2e7b0f14de3",
+    "gitBlobMatches": true
+  }
+]

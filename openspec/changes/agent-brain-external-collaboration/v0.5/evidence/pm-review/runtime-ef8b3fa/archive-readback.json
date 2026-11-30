@@ -1,0 +1,290 @@
+{
+  "candidate": "ef8b3fa7fcefc94948e1b816c579f06b533cf723",
+  "archives": [
+    {
+      "label": "runtime",
+      "permanentPrefix": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-9b4f719/",
+      "manifestSHA256": "fe8394ae0607aae644216ba0104162fafdeec95f448d5865b8d630e57f464b3d",
+      "manifestOriginalExact": true,
+      "fileCount": 13,
+      "allExact": true,
+      "unmanifestedFiles": [],
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 2353,
+          "sha256": "64269981ec2f557e1921bc0cc1d847a9becd59795c6c6ef0daaf8caf6e6c82bc",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "REPORT-9b4f719.md",
+          "bytes": 5945,
+          "sha256": "8d6a15518b1413f5d5c1d7f2eb375d8af78b3dd86084135586e6dadb7ffd6c2e",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "archive-readback.json",
+          "bytes": 19293,
+          "sha256": "646504648f954d3545dd219974a44ba4510e6ba8f1fc21a0e54806e73d16ec02",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "delta-tests.stdout.txt",
+          "bytes": 5038,
+          "sha256": "7edb8243ab11f60dc9992d8caf5bbc5ad31c2ff861fad192c618f86aca0ab48d",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "matrix.json",
+          "bytes": 3492,
+          "sha256": "c55adf5e16361db805b86d1b5074cc831dbacd83186a94ee3581e5da0258c55f",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "owner-dto-facts.json",
+          "bytes": 678,
+          "sha256": "67472b9ce086ba1e7633153699f99213d7f0944317b166798762a5a30ec6729c",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "owner-dto-probe.ts",
+          "bytes": 5254,
+          "sha256": "1724d738a104d77f70ebab31556aef3d0422152bc96439191c983739cef8ce2f",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "owner-dto.stdout.txt",
+          "bytes": 58,
+          "sha256": "f78076f7f9c975ef9a8ebea2b2d893bffb072b6eda9a281bfffda1f3192bb879",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "remote-facts-part1.json",
+          "bytes": 2432,
+          "sha256": "fd1c4c4314266e9e722cf8ba50d40856a25a1d06e0eaa8378ac43e6319ac3c60",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "remote-facts-part2.json",
+          "bytes": 2035,
+          "sha256": "e4bf8df04d7541c4eccb1d18d747a04b9dae7494c1d3d40ffc009d9dda844322",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "result.json",
+          "bytes": 575,
+          "sha256": "f94103847a9e457c9de5301085fa410015c78dd34864141452d7a308ae6acf8e",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "source-applicability.json",
+          "bytes": 1731,
+          "sha256": "9883cd0414005c0c4482b497a39d7e1bc3074515dec3c2eb73f81d6b5a6ad4b3",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "verify-git-archive.py",
+          "bytes": 1465,
+          "sha256": "06ce71b3954cdc3511b89787cdcbdea4794cad608cbdff15961bd72ab0243e33",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        }
+      ]
+    },
+    {
+      "label": "receiver",
+      "permanentPrefix": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-9b4f719/",
+      "manifestSHA256": "fe243be9aa3ad78bf60837ee94ccb5aaa6463e072ba67ff1b8688bab434f00ed",
+      "manifestOriginalExact": true,
+      "fileCount": 11,
+      "allExact": true,
+      "unmanifestedFiles": [],
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 720,
+          "sha256": "b5a2adba16beff3c659acf0985b72b8501740fb7725830e71e07a8e99200eabc",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "deliveries-readonly-facts.json",
+          "bytes": 1624,
+          "sha256": "24c41d70d9879df2c07c32ce99c25d8205182d09b813583249407b84a81996a0",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "deliveries-readonly.ts",
+          "bytes": 8367,
+          "sha256": "0daa28fa9dc3876cbfb7633f3fca06176aec383a74543e63537261609f438039",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "identity-and-handoff.json",
+          "bytes": 3093,
+          "sha256": "51cf9b586dc812aeb5ab9eb1dfb794c52b3378e5fdd81c2c9f35204ea796cd2f",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "matrix.csv",
+          "bytes": 3181,
+          "sha256": "67b77a3ab034d171296e3e9e97d8d0cb82aebbefd666dcb7f9986bb6665d20a6",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "matrix.json",
+          "bytes": 4370,
+          "sha256": "abc53bb1abec8c4bdccabdd6dbee780227c2e8b123ccf97bd5ce85612731e7ee",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "raw/deliveries-readonly.jsonl",
+          "bytes": 1241,
+          "sha256": "4e950ca532f0f0a272003f585c2b2c7f31153f06415f3ae60dff7f2d9c47c10b",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "raw/deliveries-readonly.stderr",
+          "bytes": 319,
+          "sha256": "92664adf4f51e59007ab3ecdf95b29464d9ea296a6e1b104ac0e052e1eb37157",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "raw/targeted.tap",
+          "bytes": 6846,
+          "sha256": "e0bfd1afeb5f9032d2b23eb3bfb8a9ce78be23d4b7b5d753f84082475ab52423",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "report.json",
+          "bytes": 5015,
+          "sha256": "97725ba543f5452ebf2996af93af16c68179bad84a807fa7b858c2e7b0f14de3",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        },
+        {
+          "path": "runhost-entry.ts",
+          "bytes": 816,
+          "sha256": "52ef60771a1ac98b43af62781278a786cee9b0452baa975d7f2b6227d23e97ff",
+          "manifestMatches": true,
+          "originalExportExact": true,
+          "utf8Text": true
+        }
+      ]
+    }
+  ],
+  "remote": [
+    {
+      "label": "runtime",
+      "path": "manifest.json",
+      "encoding": "base64",
+      "gitBlobSHA": "d9bdcb974aea7f4ef1c2bc613c737e039c14d39b",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/ef8b3fa7fcefc94948e1b816c579f06b533cf723/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-9b4f719/manifest.json",
+      "bytes": 2180,
+      "sha256": "fe8394ae0607aae644216ba0104162fafdeec95f448d5865b8d630e57f464b3d",
+      "gitBlobMatches": true,
+      "remoteEqualsGitObject": true
+    },
+    {
+      "label": "runtime",
+      "path": "REPORT-9b4f719.md",
+      "encoding": "base64",
+      "gitBlobSHA": "7a1264e53af78c4163e0589e54d00412b5cf37f2",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/ef8b3fa7fcefc94948e1b816c579f06b533cf723/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-9b4f719/REPORT-9b4f719.md",
+      "bytes": 5945,
+      "sha256": "8d6a15518b1413f5d5c1d7f2eb375d8af78b3dd86084135586e6dadb7ffd6c2e",
+      "gitBlobMatches": true,
+      "remoteEqualsGitObject": true
+    },
+    {
+      "label": "receiver",
+      "path": "manifest.json",
+      "encoding": "base64",
+      "gitBlobSHA": "497575bcb857b42837d76d719c29902d4c39dac6",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/ef8b3fa7fcefc94948e1b816c579f06b533cf723/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-9b4f719/manifest.json",
+      "bytes": 1659,
+      "sha256": "fe243be9aa3ad78bf60837ee94ccb5aaa6463e072ba67ff1b8688bab434f00ed",
+      "gitBlobMatches": true,
+      "remoteEqualsGitObject": true
+    },
+    {
+      "label": "receiver",
+      "path": "report.json",
+      "encoding": "base64",
+      "gitBlobSHA": "a448f8ec2fa7a33a251342cf4b16b39007f1ff3a",
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/ef8b3fa7fcefc94948e1b816c579f06b533cf723/openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-9b4f719/report.json",
+      "bytes": 5015,
+      "sha256": "97725ba543f5452ebf2996af93af16c68179bad84a807fa7b858c2e7b0f14de3",
+      "gitBlobMatches": true,
+      "remoteEqualsGitObject": true
+    }
+  ],
+  "remote4AllExact": true,
+  "necessaryReportFactsActuallyRead": {
+    "runtimeFirstLines": [
+      "# 9b4f719 增量运行时与远端证据独立复核",
+      "",
+      "候选 `9b4f719344d21c8316f12c0a7726b8bea3fbd93e`，复核者 `/root/v05_3459_runtime_review`，仅本增量和归档范围 **PASS**。无必须修复发现。原3459/1098159 FAIL、9404/c506限定PASS及81a478图/旧版补验原报告均不改字节、只沿原实测范围适用；本次不宣称重跑未变化完整长链或浏览器验收。",
+      ""
+    ],
+    "receiverResult": "PASS_SCOPED_INCREMENTAL",
+    "receiverScope": "81→9b localledger refresh andowner-scoped GETdeliveries metadata; cloudprotocol/authority delta assessment + archived81 receipt handoff. ActualUI browser separate.",
+    "receiverNoCrossOwner": true,
+    "receiverLedgerExact": true,
+    "receiverNativeBeforeAfter": [
+      0,
+      0
+    ],
+    "receiverAdditionalRequests": 0,
+    "receiverLimits": [
+      "SeededDTOcloudproofStatus is explicitlysynthetic trustedlocalprojectioninput, not a new81/9breceiverproof claim. Original81 fullnormalreceiver chain evidence is separately preserved.",
+      "No new actualGitHubinstall/App signing/permissions/rulesetentitlement/realmodel/realbusinessdata actions.",
+      "Currenttrustedconfiguration must still bind exactreviewedC/W; unchangedsource doesnotautomaticallytrustanother versionmarker orgrant qualification.",
+      "RealUIbrowser behavior including mountedpanels,screenlayout,focus andstatefreshness is separate reviewer scope; UIharnessnotsubstitute."
+    ]
+  },
+  "scopeSafety": "Actual small JSONL is one typed synthetic DTO fact record (not native session); stderr contains shutdown receipt only; scripts, typedfacts, manifests and teststdout; no binary/venv/rawProvider/credentials or business files. Review conclusions limited, actual UI separately scoped."
+}
