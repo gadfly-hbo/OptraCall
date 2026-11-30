@@ -3696,6 +3696,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       const localSkill = /^\/api\/projects\/([a-f0-9-]+)\/tasks\/([a-f0-9-]+)\/local-assets\/skill$/.exec(url.pathname);
       if (localSkill && request.method === 'GET') {
         const projectId = localSkill[1]!, taskId = localSkill[2]!;
+        const offset = url.searchParams.has('offset') ? Number(url.searchParams.get('offset')) : undefined;
+        if (offset !== undefined && (!Number.isSafeInteger(offset) || offset < 1)) throw new RequestFault(400, 'task_skill_offset_invalid');
         assertCurrentProjectBorrower(request, projectId);
         const owner = await pair(projectId, taskId);
         const eligibility = await taskServiceEligibility(projectId, taskId);
@@ -3706,7 +3708,14 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
         const fixed = loadFixedBuiltInSkill(options.cwd, skill.id, path.join(owner.project.rootPath, '020_clean'), path.join(dataRoot, 'pi'))!;
         const controller = new AbortController();
         response.once('close', () => controller.abort());
-        const read = await readTaskSkillPackageFile({ baseDir: path.dirname(fixed.filePath), file: url.searchParams.get('file') ?? 'SKILL.md', ...(url.searchParams.has('offset') ? { offset: Number(url.searchParams.get('offset')) } : {}), signal: controller.signal, toolCallId: 'human-fixed-skill-read' });
+        let read: Awaited<ReturnType<typeof readTaskSkillPackageFile>>;
+        try { read = await readTaskSkillPackageFile({ baseDir: path.dirname(fixed.filePath), file: url.searchParams.get('file') ?? 'SKILL.md', ...(offset === undefined ? {} : { offset }), signal: controller.signal, toolCallId: 'human-fixed-skill-read' }); }
+        catch (error) {
+          const code = (error as { code?: string }).code;
+          if (code === 'task_skill_path_invalid') throw new RequestFault(400, code);
+          if (code === 'task_skill_file_unavailable') throw new RequestFault(404, code);
+          throw error;
+        }
         const current = await pair(projectId, taskId);
         if (JSON.stringify(current.task.assignment?.skill) !== JSON.stringify(skill) || !(await taskServiceEligibility(projectId, taskId)).supported) throw new RequestFault(409, 'task_skill_version_changed');
         checkAssignmentSkill(current.project, current.task.assignment!);
