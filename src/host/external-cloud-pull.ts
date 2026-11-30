@@ -67,7 +67,7 @@ type Deps = {
    * 用本轮实际读到的 Issue/评论数据构造，找不到准确匹配保持 unknown，绝不重发。
    */
   reconcilePublication?: (input: { operationId: string; author: string; probe: PublicationProbe }) => Promise<unknown>;
-  /** 仅当交付 preservation==='preserved' && late!==true 时才可能被调用；E05 交付都是 pending，故从不触发。 */
+  /** 仅当交付 preservation==='preserved' && late!==true 时才可能被调用；v0.5 E08 起由 server 接线（登记收件事实并按授权通知原 owner）。 */
   onDeliveryPulled?: (input: { workId: string; deliveryId: string }) => Promise<void>;
   /**
    * v0.5 E06：快照 finish 成功之后、同一次点击内（但状态分离）执行的本地字节保全。保全失败绝不影响
@@ -344,9 +344,8 @@ export class ExternalCloudPull {
         }
       }
 
-      // 拉取本身不通知续接（item 12）：onDeliveryPulled 依赖保留，但仅当本地存在
-      // preservation==='preserved' 且非 late 的交付时才触发。E05 只把云端交付投影进快照
-      // （preservation 概念属于 E06 的字节保全），本地没有任何 preserved 交付，故本轮从不触发。
+      // v0.5 E08（spec §7 L135）：拉取本身不创建模型会话；对新保全且按时（preserved && !late）的交付
+      // 触发 onDeliveryPulled（server 侧登记收件事实，并仅在 autoResumeAllowed=true 时通知原 owner）。
       if (outcome.status === 'succeeded' && this.#onDeliveryPulled) {
         for (const deliveryId of await this.#preservedOnTimeDeliveryIds(workId, deliveries)) {
           await this.#onDeliveryPulled({ workId, deliveryId });
@@ -415,9 +414,9 @@ export class ExternalCloudPull {
 
   /**
    * 只读地筛出"本地已保全且按时"的交付 id：查询本地 deliveries 台账，仅当某云端交付已在本地
-   * 以 preservation==='preserved' 且 late!==true 落账时才返回它。E05 从不为云端交付创建本地
-   * preservation 记录（那是 E06 的字节保全职责），故本方法在 E05 恒返回空数组，onDeliveryPulled
-   * 从不触发——这是结构性事实，不是硬编码短路。
+   * 以 preservation==='preserved' 且 late!==true 落账时才返回它。v0.5 E06 起云端交付经字节保全
+   * 落账，E08 起对这些交付触发 onDeliveryPulled（server 侧登记收件事实并按授权通知原 owner）；
+   * 未保全/迟到交付绝不触发——这是结构性事实，不是硬编码短路。
    */
   async #preservedOnTimeDeliveryIds(workId: string, deliveries: CloudPullSnapshotDelivery[]): Promise<string[]> {
     const result: string[] = [];

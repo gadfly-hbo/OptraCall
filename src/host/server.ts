@@ -2193,8 +2193,9 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
   // ever reaches turns through startProjectMessage with { userText: false };
   // pause state, reservations and stop requests live in the external ledger.
   const externalWorkStore = new ExternalWorkStore({ dataRoot });
-  // R-W2: coordinator retry timers ride the product-owned registry so host.close
-  // cancels every queued resume retry (no dangling timers after shutdown).
+  // R-W2: product-owned timer registry so host.close cancels every queued timer (staging sweep,
+  // kickoff retries). v0.5 E08: the resume coordinator itself never schedules idle retries — a
+  // busy/paused delivery stays pending until the next explicit trigger.
   const externalResumeTimers = createResumeTimerRegistry();
   const externalResume = createExternalResumeCoordinator({
     store: externalWorkStore,
@@ -2212,7 +2213,6 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       const owner = await pair(projectId, taskId);
       return priorRequest(owner.project, owner.task, requestId, undefined);
     },
-    schedule: externalResumeTimers.schedule,
   });
   // v0.5 E05 (spec §6.3/§6.4, AB10)：本地默认零状态轮询。原受限收件轮询器（ExternalInbox）已移除；
   // 启动、打开页面、恢复网络、窗口聚焦、计时到期都不再发起任何连接器读取。云端进展只经"一键有界拉取"
@@ -2319,8 +2319,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
   // v0.5 E05 (spec §6.3/§6.4, AB08/AB10/AB15/AB16)：一键有界手动拉取。零默认轮询；只经原
   // connector 的 Host-only 有界读（dispatchHostRead），绑定来源与发布路径相同（pair → task.serviceConnections.github）。
   // 可信 receiver 配置由维护者一次性接入（产品默认 null → 快照 proofStatus='unproven'）。UNKNOWN 发布只读核定
-  // 复用 externalPublisher.reconcile，probe 由本轮读到的 Issue/评论数据构造。拉取不调模型、不触发续接通知
-  // （onDeliveryPulled 故意不接线；E06 保全成功且 E08 接线后才通知）。
+  // 复用 externalPublisher.reconcile，probe 由本轮读到的 Issue/评论数据构造。拉取本身不调用模型；v0.5 E08 起
+  // 新保全的交付经 onDeliveryPulled 登记收件事实，仅在原授权 autoResumeAllowed=true 时才通知原 owner 自动核验。
   const externalCloudReceiverConfig = options.externalCloudReceiverConfig ?? (async () => null);
   // v0.5 E06/E07：云端可信交付的本地字节保全器（写入 dataRoot/external-delivery 之下，台账记 relativePath）。
   const externalCloudPreserve = new ExternalCloudPreserve({ store: externalWorkStore, dataRoot });
@@ -2339,8 +2339,28 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       return { connectionId: binding.connectionId, accountId: binding.accountId, repositories: [...(binding.repositories ?? [])] };
     },
     receiverConfig: externalCloudReceiverConfig,
-    // 快照 finish 成功后、同一次点击内做本地保全（状态分离）；onDeliveryPulled 仍故意不接线（E08 才通知）。
+    // 快照 finish 成功后、同一次点击内做本地保全（状态分离）；保全成功的交付经 onDeliveryPulled
+    // 登记收件事实并按授权决定是否通知原 owner（见下）。
     preserve: input => externalCloudPreserve.preserve(input),
+    // v0.5 E08（spec §5 L78、§7 L135，AB15）：仅本次手动拉取并保存了新的可核验交付后才通知原 owner。
+    // onDeliveryPulled 只对本地 preservation==='preserved' && late!==true 的交付触发（ExternalCloudPull
+    // 内部筛选）。对每个交付登记幂等收件事实（eventKey cloud-delivery:<workId>:<deliveryId>）；只有本轮
+    // 新登记（非重复）且 grant.autoResumeAllowed===true 时才 externalResume.notifyEvent——通知本身是独立
+    // 可观察运行，busy/暂停/停止/配置变化时保留待处理，绝不在拉取请求内强行调模型。通知失败绝不影响已保全
+    // 的交付：事实留在台账，等下一次显式触发或重启扫描接手（拉取与模型运行分开）。
+    onDeliveryPulled: async ({ workId, deliveryId }) => {
+      try {
+        const work = await externalWorkStore.getWork(workId);
+        if (!work) return;
+        const { idempotent } = await externalWorkStore.recordInboxEvent({
+          eventKey: `cloud-delivery:${workId}:${deliveryId}`,
+          projectId: work.projectId, taskId: work.taskId, workId, deliveryId,
+        });
+        if (idempotent) return; // 之前轮次已登记：不重复通知，交付保留待处理
+        const grant = await externalWorkStore.getGrant(work.grantId);
+        if (grant?.autoResumeAllowed === true) await externalResume.notifyEvent(work.projectId, work.taskId);
+      } catch { /* 收件/通知失败不改写已保全的交付事实；下一次触发或重启扫描接手 */ }
+    },
     reconcilePublication: async ({ operationId, author, probe }) => {
       // 只读核定：临时 publisher 只携带本轮 probe，transport 永不 dispatch（reconcile 从不写出）。
       const publisher = new ExternalPublisher({
@@ -4286,9 +4306,11 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                 return;
               }
               const resumed = await externalResume.resumeResume(projectId, taskId);
-              // R-W3 (spec §9/AB13): clearing the pause must also drive the coordinator —
-              // idle resumes now, a busy task keeps the delivery pending with one bounded retry.
-              const resume = await externalResume.resumeDue(projectId, taskId);
+              // R-W3 (spec §9/AB13): clearing the pause must also drive the coordinator.
+              // v0.5 E08（spec §5 L78，AB15）：本路由同时是用户"请原 Agent 核验此交付"的手动单次核验
+              // 入口——mode:'manual' 只跳过 autoResumeAllowed 与授权窗口，busy/暂停/停止/配置/权限闸门
+              // 原样保留；busy 的交付保留待处理，等下一次显式触发（无等待空闲的后台定时器）。
+              const resume = await externalResume.resumeDue(projectId, taskId, { mode: 'manual' });
               json(response, 200, { pause: null, ...(resumed ? { resumed } : {}), resume });
               return;
             }
