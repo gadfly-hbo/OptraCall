@@ -6,14 +6,19 @@
 
 - 确认件：`7cc59ea57d16848667d3f743d37c743dfb5650d1` 的 spec、任务清单、Demo，原摘要及旧二审不变。
 - 原交回：`3459f7650e98cc1336132b857416e6746d050055`，初审 FAIL 保留。
-- 当前产品源码检查点：`c506f9fe1dab3b521c86e78ebd2e5fb181dc8d0c`。本索引及归档补件不改变产品代码、构建配置、依赖或冻结输入；最终交付 head、完整检查、复核及截图确认另登记，不自动继承旧结论。
+- 当前受验产品／测试：`bde3de6cdcf4da38476a91068ae42921dff7d6b3`。归档／结果后续文档与最终交付 head 另核；完整检查、最终 UI 及截图确认待完成，不自动继承旧结论。当前收尾总状态见 [PM状态](../../pm-delivery-status-2026-11-30.md)。
 
 | 范围 | 持久位置 | 当前结论 |
 | --- | --- | --- |
-| 原运行时初审 | [原报告](original-runtime-3459/report.md)、[复制身份](original-runtime-3459/COPY-INDEX.json) | 3459 的 R1／R2／R3 FAIL，保留原报告及必要合成事实／探针 |
-| 运行时修后复核 | [公开包](runtime/README.md)、[9404 报告](runtime/REPORT-9404.md)、[41 行矩阵](runtime/matrix-9404.csv) | 9404 对应子范围 PASS；109 的 Skill 反例 FAIL 保留。新检查点增量适用性和远端接收读回待核 |
-| 云端接单与原连接 | [公开包](receiver/README.md)、[manifest](receiver/manifest.json) | 原3459、6d67、109、32的 FAIL 及官方合同事实保留；32正常完整合成链通过，但终态继续缺陷仍 FAIL。c506 修后复核待完成 |
-| 实际 UI 与最终交付 | 待补新候选报告、完整矩阵、必要原图和本人查看记录 | 独立复核、截图展示／用户明确确认、PR head Check／main push Check 均未完成，不得据本目录创建 PR 或结案 |
+| 原运行时初审 | [原报告](original-runtime-3459/report.md)、[复制身份](original-runtime-3459/COPY-INDEX.json) | 3459 的 R1／R2／R3 FAIL 保留 |
+| 本地资产／原 Agent | [9404报告](runtime/REPORT-9404.md)、[41行矩阵](runtime/matrix-9404.csv)、[c506增量](runtime-c506/manifest.json) | 原 Skill109反例及9404限定修后通过；不是最终全产品 PASS |
+| 图与旧二进制 | [81补验](runtime-graph-rollback-81a478/REPORT-81a478.md)、[manifest](runtime-graph-rollback-81a478/manifest.json) | 正常Host／官方Semantica／标准MCP／原Pi实际链与隔离旧main只读保全通过；真实业务、macOS、SQLite回退等不涵盖 |
+| 云端接单与手动拉取 | [原包](receiver/README.md)、[c506](receiver-c506/manifest.json)、[81修后完整链](receiver-81a478/README.md)、[9b只读增量](receiver-9b4f719/README.md) | 原FAIL保留；真实receiver／bareGit CAS／原connector／正常Host／原native的合成完整链与终态负例限定通过；未安装真实平台 |
+| 后续运行时／清理 | [9b](runtime-9b4f719/README.md)、[ef](runtime-ef8b3fa/README.md)、[331](runtime-3315453/README.md) | 对应delta及档案读回限定通过；331的CNR OPEN保留 |
+| CNR关闭窗口 | [1544原FAIL](runtime-1544fb1/REPORT-1544fb1.md)、[e53修后](runtime-e53ddef/REPORT-e53ddef.md) | 保留pre-close残余FAIL；e53独立waiting／waiting／ready与原firstPOST202限定通过 |
+| 原实际UI失败 | [历史原包](ui-history/README.md)、[真实公开子集](ui-history/COPY-INDEX.json)、[引用更正](ui-history/REFERENCE-CORRECTION.json) | 原3459／109／81／9b／ef／52／c419原图与FAIL不覆盖；原完整manifest仅溯源，不等于私有包全部已公开 |
+| PM检查 | [说明](pm-checks/README.md)、[复制清单](pm-checks/COPY-INDEX.json) | 原完整FAIL、因果RED／修后GREEN和夹具错误分别保存；当前bde完整运行尚未复制，最终结论待到 |
+| 最终UI／交付 | 新候选独立报告及原图待回 | 截图展示／用户明确确认、实际PR head Check／main push Check均未执行；当前不得据本目录开PR或结案 |
 
 `.gitattributes` 禁止归档证据换行转换，保留 CSV 等原字节摘要。原始清单与本次复制清单分别保存，已发生的 FAIL／中间错误不会因后续修复被改为 PASS。全量命令、退出结果和必要诊断输出将在完成后补入 PM 检查目录。
 

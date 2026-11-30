@@ -1,0 +1,25 @@
+✖ E09 work top: published receipt + manual pull entry + 尚未拉取 + zero auto-pull on mount (488.729266ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1061.90629
+
+✖ failing tests:
+
+test at tests/external-work-panel-v2-ui.test.ts:139:1
+✖ E09 work top: published receipt + manual pull entry + 尚未拉取 + zero auto-pull on mount (488.729266ms)
+  AssertionError [ERR_ASSERTION]: the frozen published state does not infer any cloud claim state
+      at TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-work-panel-v2-ui.test.ts:150:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'EXTERNAL COLLABORATION一段工作，始终回到原任务Host 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。← 继续查看原任务GitHub 进展快照拉取 GitHub 最新进展尚未拉取；目前只保存发布回执。 本地不默认轮询。已发布回执：Issue #42 · 修订 r1上次取得的外部状态待领取执行者：尚无已拉取的有效领取仅确认工单已发布，云端最新进展尚未拉取；云端可在本地关闭后继续接单。⇄核查四店会员字段映射与重复记录待领取GitHub Issue 渠道 · 授权版本 1 · 修订 r1工单GitHub Issue #42 · 本地修订 r1本地保全尚未拉取到交付原任务核验尚未核验交付与原 Agent 核验查看资产取用查看本次授权取消外派并撤回访问云端快照 · 仅代表上次拉取尚无云端快照；拉取后仅记录该次读取结果。发布 UNKNOWN 可经拉取只读核定，不自动重发。本地保全与原任务核验与云端接收分开尚未拉取到交付；云端交付经拉取保全后在此逐件显示。GitHub Issue 预览与交接规则只读当前修订没有待发布模板；已发布正文以发布回执与授权快照为准，本页不代外部宣称内容。云端与本地分开领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。已拉取回执与本地处理记录2026-11-28T10:00:00.000Z · OptraCall Host 台账外派授权已确认授权版本 1 · 工作片段：核查四店会员字段映射与重复记录 · OptraCall Host 台账GitHub 工单发布issue-create · succeeded · Issue #42本 Task 自动续接当前没有仍在授权中的自动核验。关闭自动核验的交付会保留待处理，可按需请原 Agent 核验单次；拉取本身不调用模型。',
+    expected: /已发布，尚未拉取/,
+    operator: 'match',
+    diff: 'simple'
+  }

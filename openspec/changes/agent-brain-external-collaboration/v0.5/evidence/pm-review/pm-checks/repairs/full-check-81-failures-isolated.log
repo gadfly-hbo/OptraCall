@@ -1,0 +1,13 @@
+✔ actual Pi nested short declaration retains the exact original receipt and dispatches one original IR follow-up (6400.896795ms)
+ℹ /workspace/OptraCall-issue155-check-32aefd/.local/overall-architecture-upgrade/development/delivery-native-repair/nested-short-SRvWIY
+✔ F3 a new GSA cannot silently replace a decomposition based on the old plan (2227.683177ms)
+✔ CHAT-04: every accepted native request UUID stays deduplicated after later turns and across a restart (5604.098096ms)
+✔ CONN-01: timeout aborts the actual SDK stream and leaves Host usable (2242.890453ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19680.30187

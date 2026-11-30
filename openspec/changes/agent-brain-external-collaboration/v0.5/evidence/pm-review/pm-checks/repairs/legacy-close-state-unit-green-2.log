@@ -1,0 +1,10 @@
+✔ legacy transition waits for the original public close promise after its idle record is no longer busy (5.970755ms)
+✔ closing resources in another owner or the new review contract do not become legacy occupancy (4.669695ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1347.135282

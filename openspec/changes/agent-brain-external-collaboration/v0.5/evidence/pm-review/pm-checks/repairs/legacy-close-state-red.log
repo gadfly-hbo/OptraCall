@@ -1,0 +1,46 @@
+✖ legacy transition waits for the original public close promise after its idle record is no longer busy (3.897844ms)
+✖ closing resources in another owner or the new review contract do not become legacy occupancy (2.031307ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 505.293334
+
+✖ failing tests:
+
+test at tests/verification-legacy-close-state.test.ts:39:1
+✖ legacy transition waits for the original public close promise after its idle record is no longer busy (3.897844ms)
+  AssertionError [ERR_ASSERTION]: ready must not precede actual legacy resource cleanup
+  
+  'ready' !== 'waiting'
+  
+      at TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/verification-legacy-close-state.test.ts:48:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'ready',
+    expected: 'waiting',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/verification-legacy-close-state.test.ts:55:1
+✖ closing resources in another owner or the new review contract do not become legacy occupancy (2.031307ms)
+  AssertionError [ERR_ASSERTION]: the actual old task still owns its close
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/verification-legacy-close-state.test.ts:66:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

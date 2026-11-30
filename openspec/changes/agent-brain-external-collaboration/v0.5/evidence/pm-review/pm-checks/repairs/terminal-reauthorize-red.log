@@ -1,0 +1,72 @@
+✖ a verified accepted work permits internal continuation and a fresh authorized work after its real quota window (73.09182ms)
+✖ a verified rejected work permits internal continuation and a fresh authorized work after its real quota window (48.307293ms)
+✖ a verified expired work permits internal continuation and a fresh authorized work after its real quota window (27.221174ms)
+✖ a verified cancelled work permits internal continuation and a fresh authorized work after its real quota window (21.771919ms)
+✖ unproven or unresolved ended work cannot silently free a new external slot (24.658902ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 403.114341
+
+✖ failing tests:
+
+test at tests/external-dispatch-v2.test.ts:293:71
+✖ a verified accepted work permits internal continuation and a fresh authorized work after its real quota window (73.09182ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalDispatch.chooseInternal (file:///workspace/OptraCall-issue155-v05-pm/src/host/external-dispatch.ts:279:65)
+      at async TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-dispatch-v2.test.ts:300:13)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    code: 'external_work_active',
+    status: 409
+  }
+
+test at tests/external-dispatch-v2.test.ts:293:71
+✖ a verified rejected work permits internal continuation and a fresh authorized work after its real quota window (48.307293ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalDispatch.chooseInternal (file:///workspace/OptraCall-issue155-v05-pm/src/host/external-dispatch.ts:279:65)
+      at async TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-dispatch-v2.test.ts:300:13)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_work_active',
+    status: 409
+  }
+
+test at tests/external-dispatch-v2.test.ts:293:71
+✖ a verified expired work permits internal continuation and a fresh authorized work after its real quota window (27.221174ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalDispatch.chooseInternal (file:///workspace/OptraCall-issue155-v05-pm/src/host/external-dispatch.ts:279:65)
+      at async TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-dispatch-v2.test.ts:300:13)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_work_active',
+    status: 409
+  }
+
+test at tests/external-dispatch-v2.test.ts:293:71
+✖ a verified cancelled work permits internal continuation and a fresh authorized work after its real quota window (21.771919ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at ExternalDispatch.chooseInternal (file:///workspace/OptraCall-issue155-v05-pm/src/host/external-dispatch.ts:279:65)
+      at async TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-dispatch-v2.test.ts:300:13)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_work_active',
+    status: 409
+  }
+
+test at tests/external-dispatch-v2.test.ts:310:1
+✖ unproven or unresolved ended work cannot silently free a new external slot (24.658902ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at file:///workspace/OptraCall-issue155-v05-pm/src/host/external-work-store.ts:965:167
+      at file:///workspace/OptraCall-issue155-v05-pm/src/host/external-work-store.ts:840:27
+      at async #locked (file:///workspace/OptraCall-issue155-v05-pm/src/host/external-work-store.ts:827:126)
+      at async TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-dispatch-v2.test.ts:318:19)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_grant_not_valid',
+    status: 409
+  }

@@ -1,0 +1,5 @@
+✖ MC01/04/05/06/07 SDK: append fixed data and exact sources to the original task, execute native tools, record distinct draft provenance and reopen (10029.33118ms)
+
+Interrupted while running:
+
+⚠ tests/project-data-context-host.test.ts (tests/project-data-context-host.test.ts:1:1)

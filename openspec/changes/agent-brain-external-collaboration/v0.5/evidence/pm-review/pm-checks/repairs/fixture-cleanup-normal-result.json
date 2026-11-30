@@ -1,0 +1,15 @@
+{
+  "candidate": "331545370bd75e8dd5004a3d969a6bba28a19c99",
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-name-pattern=^MC01/04/05/06/07 SDK:",
+    "tests/project-data-context-host.test.ts"
+  ],
+  "startedAtUTC": "2026-11-30T10:39:28.410780+00:00",
+  "faultInjection": false,
+  "assertionsAndDeadlinesChanged": false,
+  "exit": 0,
+  "endedAtUTC": "2026-11-30T10:39:41.927570+00:00"
+}

@@ -1,0 +1,6 @@
+{
+  "candidate": "c506f9fe1dab3b521c86e78ebd2e5fb181dc8d0c",
+  "outcome": "INTERRUPTED",
+  "reason": "Independent review reproduced RW01 atomic-save reader race on this fixed candidate; final complete check restarts on committed repair 81a478d. Original partial output retained.",
+  "at": "2026-11-30T09:27:59.933668+00:00"
+}

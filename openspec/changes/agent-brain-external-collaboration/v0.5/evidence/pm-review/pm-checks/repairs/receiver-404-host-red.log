@@ -1,0 +1,30 @@
+✖ normal Host receiver check preserves classic protection 404 through the original connector (1146.022098ms)
+✔ normal Host receiver check preserves classic protection 403 through the original connector (228.84352ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4119.666526
+
+✖ failing tests:
+
+test at tests/external-cloud-preserve-host.test.ts:330:43
+✖ normal Host receiver check preserves classic protection 404 through the original connector (1146.022098ms)
+  AssertionError [ERR_ASSERTION]: {"cloudReceiver":{"ready":false,"reason":"protection-unproven","checks":{"config":"pass","workflowFile":"unproven","stateRef":"pass","protection":"unproven","runRelationship":"unproven"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-11-30T08:52:41.089Z"}}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-cloud-preserve-host.test.ts:335:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

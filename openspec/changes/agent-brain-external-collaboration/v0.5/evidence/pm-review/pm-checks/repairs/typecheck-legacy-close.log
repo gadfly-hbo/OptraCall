@@ -1,0 +1,16 @@
+
+> optracall@0.1.0-mvp.4 typecheck
+> tsc --noEmit
+
+tests/verification-legacy-close-state.test.ts(12,7): error TS2420: Class 'ClosingRuntime' incorrectly implements interface 'SessionRuntime'.
+  Property 'startCommand' is missing in type 'ClosingRuntime' but required in type '{ startCommand(text: string, requestId: string): { requestId: string; accepted: Promise<void>; completion: Promise<any>; }; drain?(): Promise<void>; recordAutomaticAction?(data: Record<...>): Promise<...>; }'.
+tests/verification-legacy-close-state.test.ts(29,36): error TS2322: Type 'Promise<{ projectId: string; workspace: { cwd: string; }; sessionDirectory: string; codeRoot: string; resourceRoot: string; }>' is not assignable to type 'Omit<ProjectAgentOptions, "configuration"> | Promise<Omit<ProjectAgentOptions, "configuration">>'.
+  Type 'Promise<{ projectId: string; workspace: { cwd: string; }; sessionDirectory: string; codeRoot: string; resourceRoot: string; }>' is not assignable to type 'Promise<Omit<ProjectAgentOptions, "configuration">>'.
+    Property 'managementPorts' is missing in type '{ projectId: string; workspace: { cwd: string; }; sessionDirectory: string; codeRoot: string; resourceRoot: string; }' but required in type 'Omit<ProjectAgentOptions, "configuration">'.
+tests/verification-legacy-close-state.test.ts(31,5): error TS2322: Type '() => ClosingRuntime' is not assignable to type '(options: ProjectAgentOptions) => SessionRuntime'.
+  Type 'ClosingRuntime' is not assignable to type 'SessionRuntime'.
+    Property 'startCommand' is missing in type 'ClosingRuntime' but required in type '{ startCommand(text: string, requestId: string): { requestId: string; accepted: Promise<void>; completion: Promise<any>; }; drain?(): Promise<void>; recordAutomaticAction?(data: Record<...>): Promise<...>; }'.
+tests/verification-legacy-close-state.test.ts(46,78): error TS2322: Type '(projectId: any, taskId: any) => Promise<{ busy: boolean; unknown: boolean; }>' is not assignable to type '(owner: ReviewTransitionOwner) => Promise<LegacyReviewState>'.
+  Target signature provides too few arguments. Expected 2 or more, but got 1.
+tests/verification-legacy-close-state.test.ts(46,98): error TS7006: Parameter 'projectId' implicitly has an 'any' type.
+tests/verification-legacy-close-state.test.ts(46,109): error TS7006: Parameter 'taskId' implicitly has an 'any' type.

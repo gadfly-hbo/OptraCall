@@ -1,0 +1,7 @@
+{
+  "outcome": "INTERRUPTED",
+  "reason": "Author fixed independently discovered Skill and normal readiness defects while this diagnostic run was in progress; it is not a fixed-candidate full Check. Preserve partial stdout; rerun final candidate in isolated checkout.",
+  "startedFrom": "1098159e61035c0c80eb6e7c3b313932792c5b58",
+  "laterHead": "32aefd06ad9f898917620fbeb64840ee249a5857",
+  "at": "2026-11-30T08:56:45.622462+00:00"
+}

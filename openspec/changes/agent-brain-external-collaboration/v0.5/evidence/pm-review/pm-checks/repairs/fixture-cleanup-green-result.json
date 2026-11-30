@@ -1,0 +1,21 @@
+{
+  "baseCandidate": "52aea8064da415ed537781471d8ef0b2aec3e878",
+  "worktreeDelta": "only this test case cleanup registration before awaited Host startup",
+  "testFileSHA256": "b80ebfe09b7e66a88591ffc81bdba33b7130cf88a514e25e5133fdf3c0f399f6",
+  "command": [
+    "node",
+    "--import",
+    "/workspace/OptraCall/.local/issue155-v05-fix/pm/proof/host-startup-fault.mjs",
+    "--test",
+    "--test-name-pattern=^MC01/04/05/06/07 SDK:",
+    "tests/project-data-context-host.test.ts"
+  ],
+  "injection": "same isolated test-only delayed Host child as RED; product/SDK not modified",
+  "observedAtUTC": "2026-11-30T10:37:34.872307+00:00",
+  "durationSeconds": 10.6157621880011,
+  "remainedAliveAfter16Seconds": false,
+  "exit": 1,
+  "expectedStartupFailurePreserved": true,
+  "probeConclusion": "PASS_CLEANUP_NOT_TEST_PASS",
+  "realAccountsModelsBusinessDevices": false
+}

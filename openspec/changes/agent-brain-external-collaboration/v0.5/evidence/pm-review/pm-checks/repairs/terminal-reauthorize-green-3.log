@@ -1,0 +1,103 @@
+✔ S6a routes: task external-dispatch summary is read-only GET with zero records and pause state (4130.917097ms)
+✔ S6a routes: authorize validates grant input, explicit enterprise and original asset qualification (2615.1265ms)
+✔ S6a routes: authorize persists grant+work, summary reflects it and choose-internal stays blocked until cancel (2553.091499ms)
+✔ S6a routes: cancel keeps every ledger fact, records the stop request as unsupported without an external seam and is idempotent (3523.1692ms)
+✔ S6a routes: pause-resume / resume-resume persist the auto-resume pause for this task only (2464.64655ms)
+✔ S6a routes: publish requires the task GitHub binding and records nothing without it (3139.057435ms)
+✔ S6a routes: external settings view reports real core connection state and the optional workbuddy gate (3395.948385ms)
+✔ S6a client: summary/pause reads are GET, actions keep exact owner paths and bodies (41.378163ms)
+✔ S6a client: another owner summary is refused and backend codes map to typed errors (6.69577ms)
+✔ S6a card: no external work renders the agent suggestion with internal primary and dispatch secondary and zero external note (51.993896ms)
+✔ S6a card: an authorized external work switches the card to the status snapshot with the work shortcut (64.13721ms)
+✔ S6a card: backend refusal on choose-internal is shown, never silently retried (32.415269ms)
+✖ a settled cloud work retains its history and offers a separately confirmed next fragment; unproven or old revisions do not (79.340032ms)
+✔ E03 drawer: frozen fields render four editable sections without the WB entry, and confirm posts the v2 grant (63.640042ms)
+✔ S6a drawer: escape closes and focus restore hooks register (43.636222ms)
+✔ E03 drawer: confirm composes the real v2 grant input (four sections/enterprise name/trusted repo+account/exact disclosures/expiry/autoResume) (80.244809ms)
+✔ S6a drawer: missing enterprise or repository blocks confirm with visible reasons (39.671119ms)
+✔ S6a panel: dispatched work renders the frozen v0.5 skeleton (work card, ledger timeline, cloud/local split, receipt) (146.714449ms)
+✔ S6a panel: no work yet renders the hand-off CTA into the authorization drawer (26.896645ms)
+✔ S6a panel: cancel flows through the amber confirmation and shows the honest stop-request state (93.360922ms)
+✔ S6a panel: paused auto-resume offers resume and the pause reason stays visible (23.142748ms)
+✔ S6a status view: ledger facts map to the frozen tone system without inventing success (44.440802ms)
+✔ E03 drawer: loads the exact disclosure candidates from the disclosure-candidates route and posts the shrunk selection (39.330676ms)
+✔ E03 drawer: honest empty candidates never fabricate disclosures (51.533427ms)
+✔ E03 drawer: the WB selection entry is gone even when the legacy settings ledger says verified (39.722295ms)
+✔ R-U1 drawer modal focus: initial focus enters the dialog, background siblings become inert, Tab stays contained, close restores the trigger (31.226391ms)
+✔ R-U1 snapshot drawer modal focus: read-only snapshot also contains keyboard focus and restores the trigger (48.553659ms)
+✔ E03 drawer: no WorkBuddy entry, no enterprise UUID text box; four sections editable; enterprise name select defaults to the original association (130.259646ms)
+✔ E03 drawer: confirm posts exactly one optracall-work/v2 grant with trusted identity, disclosures and zero assetRefs (57.204819ms)
+✔ E03 drawer: shrinking the disclosure selection updates the live preview and the posted grant; zero excerpts is valid (123.999399ms)
+✔ E03 drawer: autoResumeAllowed defaults to true with an explicit label and can be turned off (47.264223ms)
+✔ E03 drawer: candidate read failure shows a locatable error with retry, never a silent empty list (36.06887ms)
+✔ E03 drawer: an honest empty candidate catalog is distinguished from a failure and zero-excerpt confirm stays enabled (23.088333ms)
+✔ E03 drawer: cloud receiver not ready blocks new dispatch honestly while internal completion and cancel stay zero-outbound (55.032133ms)
+✔ E03 drawer: without a trusted GitHub binding confirm is blocked with a visible reason and nothing is posted (26.273001ms)
+✔ E03 drawer: missing goal/scope/forbidden/criteria blocks confirm with visible reasons (30.720039ms)
+✔ E03 snapshot: the read-only drawer shows the complete v2 authorization with exact disclosures and zero form controls (21.289629ms)
+✔ E03 snapshot: a zero-disclosure v2 grant shows the honest empty state and autoResumeAllowed=false (20.082964ms)
+✔ E03 routes: dispatch-options reports the real binding, enterprise directory and the honest default cloud receiver state (4207.504154ms)
+✔ E03 routes: v2 authorize is refused while the cloud receiver is not configured, and the internal path stays open (2617.896476ms)
+✔ E03 routes: disclosure-candidates returns the honest catalog state for a project without enterprise scope (2654.870114ms)
+✔ v2 authorize persists the full protocol grant with zero assetRefs/inputs and zero outbound records (35.542197ms)
+✔ v2 enterprise binding: unassociated projects go through the original associateProject entry; a different association is refused (32.008949ms)
+✔ v2 enterprise: an unknown enterpriseId is refused and the client never submits a display name as identity (30.082372ms)
+✔ v2 authorize is gated by the injectable cloudReceiverReady seam; the default and ready:false both block new dispatch while internal stays open (119.691375ms)
+✔ v2 identity: connection/account/repository must match the trusted task binding; generic-agent and self-declared names are refused (19.624863ms)
+✔ v2 disclosures: the Host recomputes UTF-8 hashes, qualifies sources with the original seam, and accepts zero excerpts (36.912734ms)
+✔ v2 forbids smuggling legacy remote-asset qualification: non-empty assetRefs/inputs or empty forbidden are refused (34.388956ms)
+✔ v2 autoResumeAllowed defaults to true and persists an explicit false without touching quota policy (101.789433ms)
+✔ v2 cancel keeps zero outbound and preserves the ledger facts; confirmation and cancel never publish (79.764887ms)
+✔ local cancellation atomically rejects a prepared publication before submission (48.261802ms)
+✔ a verified accepted work permits internal continuation and a fresh authorized work after its real quota window (101.411286ms)
+✔ a verified rejected work permits internal continuation and a fresh authorized work after its real quota window (77.849085ms)
+✔ a verified expired work permits internal continuation and a fresh authorized work after its real quota window (122.441552ms)
+✔ a verified cancelled work permits internal continuation and a fresh authorized work after its real quota window (184.544186ms)
+✔ unproven or unresolved ended work cannot silently free a new external slot (98.321668ms)
+✔ a local accepted business review still waits for verified cloud settlement before another external work (76.42648ms)
+✔ E07 §11: dispatch.publish refuses a cloud-terminated work with external_work_terminated (53.199691ms)
+✔ E07 §11: a non-terminal cloud phase (delivered) never trips the termination gate (25.567827ms)
+✔ E07 §11: no cloud snapshot yet never fabricates a termination (15.727001ms)
+✔ E07 §11: a cancelled work with an UNKNOWN publication is never deleted and keeps occupying the quota window (70.976969ms)
+✔ E07 §11: a cancelled work with executed history still counts toward resourcePolicy.maxWorks (64.462041ms)
+✔ E07 §8: recordDelivery full-content idempotency reuses the original; a content change conflicts with no leak (23.072806ms)
+✔ authorize persists the grant snapshot and a revision-1 work without any external record (165.910602ms)
+✔ restricted profiles cannot authorize external work, but the internal path stays open (35.770255ms)
+✔ asset refs are granted only inside the original qualification intersection (52.77995ms)
+✔ missing explicit enterprise never falls back to a legacy default (9.745411ms)
+✔ resource policy snapshots honor lower approved policies and refuse anything above the default ceiling (15.615745ms)
+✔ authorize refuses a second dispatch while an earlier work of the same task is in flight (189.704391ms)
+✔ default 1work/24h rate holds until the window passes or the work is cancelled (371.402115ms)
+✔ grant validity must be explicitly confirmed in the future (21.538951ms)
+✔ chooseInternal records intent with zero external side effects (86.589123ms)
+✔ chooseInternal refuses a silent switch-back while external work is active; cancel unblocks (87.755076ms)
+✔ cancel preserves every fact, revokes the active claim and creates no external record (88.154184ms)
+✔ authorize input integrity: executors, repository identity, target executor and validation errors (14.944088ms)
+✔ summarize exposes separately recorded facts, never a merged success flag (75.944972ms)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 75
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23055.88685
+
+✖ failing tests:
+
+test at tests/external-dispatch-ui.test.ts:354:1
+✖ a settled cloud work retains its history and offers a separately confirmed next fragment; unproven or old revisions do not (79.340032ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  32 !== 1
+  
+      at TestContext.<anonymous> (file:///workspace/OptraCall-issue155-v05-pm/tests/external-dispatch-ui.test.ts:365:14)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 32,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

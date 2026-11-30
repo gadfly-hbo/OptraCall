@@ -1,0 +1,17 @@
+{
+  "candidate": "81a478d11a95d509e1be205d4d925dcc5a9df209",
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-name-pattern=nested short declaration|F3 a new GSA|every accepted native request UUID|timeout aborts the actual SDK",
+    "tests/analysis-delivery-native-v020.test.ts",
+    "tests/goal-trial-improvements.test.ts",
+    "tests/host-recovery.test.ts",
+    "tests/sdk-connection.test.ts"
+  ],
+  "startedAtUTC": "2026-11-30T10:05:47.108621+00:00",
+  "endedAtUTC": "2026-11-30T10:06:06.869448+00:00",
+  "exit": 0,
+  "sourceAssertionsChanged": false
+}
