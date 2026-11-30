@@ -1,0 +1,15 @@
+{
+  "candidate": "1544fb14c3f970825b533e60243ddea837b35658",
+  "base": "331545370bd75e8dd5004a3d969a6bba28a19c99",
+  "productChanges": [
+    "M\tsrc/host/ui/external-dispatch.css",
+    "M\tsrc/host/verification-sessions.ts",
+    "A\ttests/verification-legacy-close-state.test.ts"
+  ],
+  "guardDiff": "",
+  "originalPrepareReviewGuardSourceUnchanged": "verification-sessions diff adds purehelper/call only; prepareReview lines remain exact",
+  "testNoPostRetry": true,
+  "SDKOrDependencyDiff": "",
+  "sourceStatus": "?? node_modules\n",
+  "guardAndDomainUnchanged": true
+}

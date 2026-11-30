@@ -1,0 +1,88 @@
+{
+  "candidate": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+  "at": "2026-11-30T11:01:41.550Z",
+  "checks": [
+    {
+      "kind": "reader-file-preserved-positive",
+      "taskId": "a39c1312-ffa2-43eb-bd4e-ef44661b46a2",
+      "text": "EXTERNAL COLLABORATION\n\n一段工作，始终回到原任务\n\nHost 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。\n\n← 继续查看原任务\nGitHub 进展快照\n拉取 GitHub 最新进展\n\n上次成功拉取：2026/11/30 19:01:39（仅代表该次记录，非实时） 本地不默认轮询。\n\n已发布回执：Issue #102 · 修订 r1\n\n上次取得的外部状态\n已交付，待拉取或核验\n执行者：尚无已拉取的有效领取\n\n云端已登记交付，文件保全和原 Agent 核验分别记录。\n\n⇄\n核对固定合成快照并交回差异报告\n已交付，待拉取或核验\n\nGitHub Issue 渠道 · 授权版本 1 · 修订 r1\n\n工单\nGitHub Issue #102 · 本地修订 r1\n本地保全\n1/1 件已保全，正文可读\n原任务核验\n交付已到，尚未核验\n交付与原 Agent 核验\n查看资产取用\n查看本次授权\n取消外派并撤回访问\n云端快照 · 仅代表上次拉取\n已交付，待拉取或核验\n云端主状态\n已交付，待拉取或核验\n执行者\n尚无有效领取\n修订\nr1\n领取租约截止\n无有效领取租约\n云端状态版本\ncommit 4aba35bf6426b6af7067f9611567fab540740d97 · seq 2\n云端接受时间\n2026/11/30 19:01:38\n证明状态\n写者与版本证明已核验\n\n云端是领取/开工/交付/按时性的唯一权威；本地只保存该次读取的投影，绝不用当前时刻改判云端已接受的提交。\n\n本地保全与原任务核验\n与云端接收分开\n交付 ui-delivery-2\n已保全\n核验结论：待核验\n\n本地拉取：2026/11/30 19:01:39 · 云端接受：2026/11/30 19:01:38\n\n文件 1 件\n\n交付正文预览（前 200 字）\n用原 Agent 核验此交付\n单次手动核验；busy/暂停时保留待处理，不自动重试。\nGitHub Issue 预览与交接规则\n只读\n查看 Issue 与交接规则 · GitHub Issue 预览（修订 r1 · 只读）\n\n正文 sha256：c734b0c0b3b923aa1dfcd165d7e9c4c2e6bf86c98c6f8858e73562fc4920be7a · 机器段（optracall-work/v2 register）由 Host 按冻结授权确定性生成；claim/deliver 示例只展示字段名与规则，不伪造 requestId。\n\n云端与本地分开\n\n领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。\n\n已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。\n\n已拉取回执与本地处理记录\n2026-11-30T11:01:37.736Z · OptraCall Host 台账\n外派授权已确认\n\n授权版本 1 · 工作片段：核对固定合成快照并交回差异报告\n\n2026-11-30T11:01:38.028Z · OptraCall Host 台账\nGitHub 工单发布\n\nissue-create · succeeded · Issue #102\n\n2026-11-30T11:01:39.939Z · OptraCall Host 台账\n手动拉取成功\n\n云端 commit 4aba35bf6426 · seq 2 · 状态 已交付，待拉取或核验（仅代表该次记录）\n\n2026-11-30T11:01:39.968Z · OptraCall Host 台账\n本地保全 · 已保全\n\n交付 ui-delivery-2 · 文件 1 件\n\n本 Task 自动续接\n\n当前没有仍在授权中的自动核验。关闭自动核验的交付会保留待处理，可按需请原 Agent 核验单次；拉取本身不调用模型。",
+      "works": [
+        {
+          "workId": "b5f88c12-10c0-492a-8a31-29615e28e6be",
+          "cloudPull": {
+            "lastSuccess": {
+              "workId": "b5f88c12-10c0-492a-8a31-29615e28e6be",
+              "roundId": "acc3b497-3ec6-434a-94ec-e5870a6eafc2",
+              "startedAt": "2026-11-30T11:01:39.628Z",
+              "finishedAt": "2026-11-30T11:01:39.939Z",
+              "pulledAt": "2026-11-30T11:01:39.939Z",
+              "cloudStateCommit": "4aba35bf6426b6af7067f9611567fab540740d97",
+              "cloudSeq": 2,
+              "cloudAcceptedAt": "2026-11-30T11:01:38.918Z",
+              "phase": "delivered",
+              "revision": 1,
+              "claim": null,
+              "proofStatus": "verified",
+              "deliveries": [
+                {
+                  "deliveryId": "ui-delivery-2",
+                  "stateCommit": "4aba35bf6426b6af7067f9611567fab540740d97",
+                  "seq": 2,
+                  "acceptedAt": "2026-11-30T11:01:38.918Z",
+                  "commentCreatedAt": "2026-11-30T11:01:38.918Z",
+                  "late": false,
+                  "files": [
+                    {
+                      "logicalPath": "result.txt",
+                      "commit": "6cdcb812d1054b3b340a82da93e964fb60c57706",
+                      "sha256": "f730363a24c57964024b4a336e9fddb5a8217fa287802274fe8090c6890bd7ad",
+                      "bytes": 79
+                    }
+                  ]
+                }
+              ],
+              "counts": {
+                "requests": 35,
+                "comments": 4,
+                "events": 2,
+                "saved": 2,
+                "duplicates": 0
+              },
+              "cloudTipCommit": "4aba35bf6426b6af7067f9611567fab540740d97",
+              "trustDomain": "328208c3e38590948d4bfa1233b5e771898354803f2a26a9344b56ffc65b30cd",
+              "controlReceipts": []
+            },
+            "lastAttempt": {
+              "roundId": "acc3b497-3ec6-434a-94ec-e5870a6eafc2",
+              "status": "succeeded",
+              "startedAt": "2026-11-30T11:01:39.628Z",
+              "finishedAt": "2026-11-30T11:01:39.939Z",
+              "requests": 35
+            },
+            "preserve": {
+              "processed": [
+                {
+                  "deliveryId": "ui-delivery-2",
+                  "preservation": "preserved",
+                  "files": 1,
+                  "bytes": 79
+                }
+              ]
+            }
+          },
+          "deliveryCount": 1,
+          "reviews": []
+        }
+      ]
+    },
+    {
+      "kind": "file-reader-container",
+      "taskId": "a39c1312-ffa2-43eb-bd4e-ef44661b46a2",
+      "dialogs": 0,
+      "bodyVisible": [
+        "UI_SYNTHETIC_REAL_FILE_BODY_31B\n固定字节交付；未知身份仍UNKNOWN。\n"
+      ],
+      "text": "DELIVERY & ACCEPTANCE\n\n外部交付，核验后接回原任务\n\n以下附件均为外部来源；原任务 Agent 接受后沿原保存工具形成任务成果。原任务：固定文件人看容器核对 · 合成\n\n← 协作进展\n核对固定合成快照并交回差异报告\n已交付，待拉取或核验\n\n交付标准：交回可读报告、准确文件正文与已做/未做/失败/未知事项。\n\n上次手动拉取：2026/11/30 19:01:39；仅代表该次云端记录，本地不默认轮询。\n\n外部来源 · 工作片段交付\n待验收\nGitHub Closed ≠ 验收完成\nAgent 尚未接受\n\n云端正式接收：2026/11/30 19:01:38 · commit 4aba35bf6426 · seq 2\n\n本地保存：2026/11/30 19:01:39\n\n交付正文（原 Agent 已保全，可读取）\n检查项\t外部交付声明\t原任务核验状态\n读取合成字段\t外部声明已完成\t待核验\n专业效果UNKNOWN\t外部声称未知\tUNKNOWN · 外部声称未知\n真实业务未运行\t外部声明未执行\t未验证\n附件 manifest · 外部来源 / revision 1\n已保全产物的本机字节保全与摘要核对通过；内容验收另由原任务 Agent 判断。\nTXT\nresult.txt\n\nrevision 1 · 已保存字节 · 79 B\n\n本机保全摘要 sha256：f730363a24c57964024b4a336e9fddb5a8217fa287802274fe8090c6890bd7ad\n\n查看已保全内容 · result.txt\n\n上次成功读取已复核字节和 sha256；79 B · 字符偏移 0\n\nUI_SYNTHETIC_REAL_FILE_BODY_31B\n固定字节交付；未知身份仍UNKNOWN。\n\n收起预览\n\n清单承诺 sha256：46f1574dcc07766ad6582e3d3fcbc4ed71897fc9e09c92db4d8524b489a0b140 · 与本机保全字节核对一致\n\nAgent 的验收结论\n原任务判断\n\n收到附件不表示专业质量通过。原任务 Agent 会在获准范围内核查内容、准确引用与未知事项；GitHub 的关闭状态不能替代验收。\n\n交付声明的实际引用\n\n尚无获准资产的实际引用记录，交付不作资产采用声明。\n\n查看资产取用 → 核对来源、版本与读取记录\n验收范围\n\nHost 校验身份、权限、清单与保存回执。原任务 Agent 判断专业内容与适用性；重要业务取舍回到用户及原 Case。"
+    }
+  ]
+}

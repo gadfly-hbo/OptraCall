@@ -1,0 +1,644 @@
+{
+  "reviewer": "/root/v05_3459_ui_review",
+  "recordedAt": "2026-11-30T10:55:55.822Z",
+  "scope": "Actual original images viewed in this review session; historical3459/109 original lists remain separate and immutable. CapturedAt/theme/version are associated DOM/manifest, not inferred from filename.",
+  "counts": {
+    "independent-ui-c419ed0": 22,
+    "independent-ui-52aea80": 19,
+    "independent-ui-ef8b3fa": 35,
+    "independent-ui-9b4f719": 7,
+    "independent-ui-81a478d": 22
+  },
+  "images": [
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-work-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-work-1440-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-work-1024-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-work-1024-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-work-390-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-work-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-delivery-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-delivery-1440-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-delivery-1024-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-delivery-1024-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-delivery-390-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-delivery-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-assets-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-assets-1440-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-assets-1024-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-assets-1024-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-assets-390-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-assets-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-bad-hash-delivery-390-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-bad-hash-delivery-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-qualified-original-body-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-c419ed0",
+      "path": "screenshots/product-final-fixed-skill-reference-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-published-never-pulled-work-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-published-never-pulled-task-card-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-published-never-pulled-delivery-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-v2-bad-hash-delivery-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-v2-bad-hash-work-390-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-canonical-assets-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-v2-mixed-old-success-new-failure-delivery-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-local-agent-review-refreshed-delivery-without-navigation-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-mobile-boundary-delivery-390-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/demo-mobile-boundary-delivery-390-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-current-source-revoked-preview-result-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-prepare-waits-for-original-connection-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-original-agent-business-proposal-after-connection-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-canonical-task-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-canonical-task-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-canonical-report-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-canonical-report-1440-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-canonical-report-390-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-52aea80",
+      "path": "screenshots/product-canonical-report-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-local-agent-review-refreshed-delivery-without-navigation-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/cloud-work-published-never-pulled-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-bad-hash-preservation-work-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-bad-hash-delivery-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-claimed-waiting-start-delivery-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-canonical-report-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-report-source-drawer-390-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-prepare-enabled-before-original-connection-noop-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-prepare-retry-after-original-connection-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-v2-mixed-old-success-new-failure-work-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-v2-mixed-old-success-new-failure-delivery-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-v2-sse-restored-local-publication-without-navigation-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-v2-bad-hash-delivery-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-canonical-task-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-canonical-task-1440-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-canonical-task-1024-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-canonical-task-1024-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-settings-final-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-settings-final-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-final-bad-hash-delivery-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-canonical-assets-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-canonical-drawer-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-canonical-report-1024-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/demo-assets-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/demo-task-analysis-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/demo-report-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/demo-authorization-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-canonical-task-390-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-canonical-task-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-canonical-draft-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-canonical-assets-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-canonical-assets-1024-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-canonical-drawer-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-canonical-drawer-1024-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-ef8b3fa",
+      "path": "screenshots/product-case-return-focus-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-9b4f719",
+      "path": "screenshots/product-local-agent-review-stale-delivery-before-navigation-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-9b4f719",
+      "path": "screenshots/product-local-agent-review-fresh-delivery-after-navigation-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-9b4f719",
+      "path": "screenshots/product-real-graph-records-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-9b4f719",
+      "path": "screenshots/product-real-graph-source-body-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-9b4f719",
+      "path": "screenshots/product-real-graph-impact-relations-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-9b4f719",
+      "path": "screenshots/product-real-graph-source-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-9b4f719",
+      "path": "screenshots/product-real-graph-snapshot-identity-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-publication-local-receipt-stale-before-navigation-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-publication-receipt-refreshed-after-navigation-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-report-final-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-report-source-drawer-390-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-report-final-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-report-final-1440-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-report-final-1024-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-report-final-1024-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-report-final-390-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-report-source-drawer-390-dark.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-publication-unknown-real-lost-ack-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-accepted-after-actual-read-cloud-confirmed-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-cloud-bad-hash-delivery-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-cloud-link-only-delivery-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-cloud-missing-delivery-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-initial-proof-unproven-no-promoted-claim-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-cloud-bad-hash-preservation-work-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-local-pause-cloud-claim-retained-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-cancel-request-pending-cloud-still-claimed-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-cancel-cloud-confirmed-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-terminal-new-choices-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    },
+    {
+      "evidenceRoot": "independent-ui-81a478d",
+      "path": "screenshots/product-new-slice-same-window-quota-blocked-1440-light.png",
+      "personallyViewed": true,
+      "method": "tools.view_image original PNG; not thumbnail or innerText-only"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "reviewer": "/root/v05_3459_runtime_review",
+  "candidate": "e53ddef8d5f8dcf554ccb0ef168d31cff97ccf62",
+  "result": "PASS_ONLY_CNR_P2_FIX_SCOPE",
+  "overallPass": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1599,
+      "sha256": "38099f4b522b19442538e4519472b1ed8c970d35b5732cd12d910ee1c3d02365"
+    },
+    {
+      "path": "REPORT-e53ddef.md",
+      "bytes": 4729,
+      "sha256": "ea7a89b94bf9bec3cd8cbb19fae00acb32d16594618466db86a91e4a93b5455c"
+    },
+    {
+      "path": "actual-cnr-first-post-facts.json",
+      "bytes": 839,
+      "sha256": "64ab39606dfb2dc07b866aa7d29083133a9666fe0c201af8fcb6080b87c71a16"
+    },
+    {
+      "path": "helper-phases-facts.json",
+      "bytes": 1386,
+      "sha256": "ac6b24208f8fa723c1381a1210b267794af3af2bf3414c88d9eecc83fbd2eff8"
+    },
+    {
+      "path": "helper-phases-probe.ts",
+      "bytes": 5324,
+      "sha256": "597ea4efd678d6627ecbb6b658aeec06e0a6ec0500fbcb374149ebbcaa6df980"
+    },
+    {
+      "path": "logs/cnr-targeted.stdout.txt",
+      "bytes": 10060,
+      "sha256": "b339b13b0ddaaf607784b9741c80535841800c03faf45c65a0aa45ea5911f280"
+    },
+    {
+      "path": "logs/helper-phases.stdout.txt",
+      "bytes": 1386,
+      "sha256": "ac6b24208f8fa723c1381a1210b267794af3af2bf3414c88d9eecc83fbd2eff8"
+    },
+    {
+      "path": "matrix.json",
+      "bytes": 2624,
+      "sha256": "ac7253e9eb1a8a7e4fc7ee345fe35542253a7b78aaae953cf5345126fe097904"
+    },
+    {
+      "path": "result.json",
+      "bytes": 596,
+      "sha256": "dd601997fd7621acf79aca41fe85bfd2aa6c5e7bd50e0ec4ac9d2eb3ee4c854e"
+    },
+    {
+      "path": "source-applicability.json",
+      "bytes": 655,
+      "sha256": "b40b7619b163ab81431e1b140a600674ac969670567e003e422e688ddaf4442d"
+    }
+  ]
+}

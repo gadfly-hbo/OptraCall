@@ -1,0 +1,17 @@
+{
+  "candidate": "1544fb14c3f970825b533e60243ddea837b35658",
+  "records": [
+    {
+      "receiptPath": "/workspace/OptraCall/.local/issue155-v05-fix/independent-runtime-1098159/followup-1544fb1/source/.local/conclusion-recommendation-review/handoff/run-Ymf3cJ/receipt.json",
+      "receiptSHA256": "5e88fd40f9e0db3d32a7dedc6e8eb5c594dca832e2ce98f70da72b20b1fe8da7",
+      "name": "CNR-A4: admitted old manual review naturally completes through the original lifecycle before new review admission",
+      "modelRequestCount": 4,
+      "previewStatus": 200,
+      "firstReviewPOSTAfterPreviewStatus": 202,
+      "firstReviewPOSTAfterPreviewMethod": "POST",
+      "firstReviewPOSTAfterPreviewRoute": "/api/projects/3b727e24-59d8-4226-9fa9-c867df08b42a/tasks/ad7dcded-a18c-4736-bc12-89418a77d2a0/conclusion-reviews",
+      "newReviewState": "completed",
+      "scope": "Actual unchanged Host/SDK test in independent fixed154worktree; original Provider/native not exported"
+    }
+  ]
+}

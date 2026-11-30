@@ -1,0 +1,105 @@
+{
+  "candidate": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+  "tree": "bf41225345bce6ccc0945be7208e61b196feb5c6",
+  "at": "2026-11-30T10:53:34.661724+00:00",
+  "trackedStatus": "",
+  "sourceFiles": 544,
+  "changedSince52": [
+    "src/host/ui/external-dispatch.css"
+  ],
+  "keyPaths": [
+    {
+      "path": "src/host/ui/App.tsx",
+      "blob52": "fa636e5baf4e314a962188b4ab32bfb7691a857b",
+      "blobFinal": "fa636e5baf4e314a962188b4ab32bfb7691a857b",
+      "equal": true
+    },
+    {
+      "path": "src/host/ui/TaskWorkModeCard.tsx",
+      "blob52": "b0cfcfef6c8842b54d5af1b3d3be247d4988a755",
+      "blobFinal": "b0cfcfef6c8842b54d5af1b3d3be247d4988a755",
+      "equal": true
+    },
+    {
+      "path": "src/host/ui/ExternalWorkPanel.tsx",
+      "blob52": "4768c0dcb2b5505a2650d99b3be227c672881fb4",
+      "blobFinal": "4768c0dcb2b5505a2650d99b3be227c672881fb4",
+      "equal": true
+    },
+    {
+      "path": "src/host/ui/ExternalDeliveryPanel.tsx",
+      "blob52": "8ef8b25189b3a9c1ccd42cca8f4784678649d26a",
+      "blobFinal": "8ef8b25189b3a9c1ccd42cca8f4784678649d26a",
+      "equal": true
+    },
+    {
+      "path": "src/host/ui/ExternalAssetAccessPanel.tsx",
+      "blob52": "1675c31f009be37e0d5b14494f5be0fb4185d23e",
+      "blobFinal": "1675c31f009be37e0d5b14494f5be0fb4185d23e",
+      "equal": true
+    },
+    {
+      "path": "src/host/ui/TaskReportDesk.tsx",
+      "blob52": "d49053c03ea3c77c734ef9d650d2de34abbdea8a",
+      "blobFinal": "d49053c03ea3c77c734ef9d650d2de34abbdea8a",
+      "equal": true
+    },
+    {
+      "path": "src/host/ui/CaseBoard.tsx",
+      "blob52": "13377f585ccb30e77dae70f45ddd0c8bee8e48d7",
+      "blobFinal": "13377f585ccb30e77dae70f45ddd0c8bee8e48d7",
+      "equal": true
+    },
+    {
+      "path": "src/host/server.ts",
+      "blob52": "b439b15f52dbcd2d676cc51b7ca241947190ee6e",
+      "blobFinal": "b439b15f52dbcd2d676cc51b7ca241947190ee6e",
+      "equal": true
+    },
+    {
+      "path": "src/host/main.ts",
+      "blob52": "c5ca071067d4f4ad2c85cdbfd774fb99c1bd75ea",
+      "blobFinal": "c5ca071067d4f4ad2c85cdbfd774fb99c1bd75ea",
+      "equal": true
+    },
+    {
+      "path": "src/host/external-work-store.ts",
+      "blob52": "bf5787839ad776eb8fabae3c43c6be2295a9a88d",
+      "blobFinal": "bf5787839ad776eb8fabae3c43c6be2295a9a88d",
+      "equal": true
+    },
+    {
+      "path": "src/agent/sdk.ts",
+      "blob52": "090e6f302fadb2332637093d329ba2f073394dd9",
+      "blobFinal": "090e6f302fadb2332637093d329ba2f073394dd9",
+      "equal": true
+    }
+  ],
+  "frozen": [
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/spec.md",
+      "bytes": 31571,
+      "sha256": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c",
+      "frozenBytesEqual": true
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/tasks.md",
+      "bytes": 6482,
+      "sha256": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703",
+      "frozenBytesEqual": true
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html",
+      "bytes": 108566,
+      "sha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+      "frozenBytesEqual": true
+    },
+    {
+      "path": "openspec/changes/agent-brain-external-collaboration/v0.5/demo-guide.md",
+      "bytes": 5352,
+      "sha256": "0c66e3361289f38d1b59e27c0bd597e821d1eb213e6a4254c3d70b1c2700585f",
+      "frozenBytesEqual": true
+    }
+  ],
+  "meaning": "Only external-dispatch.css runtime delta since actual52 fullUI flows; old52 external page overall layout is superseded, its logic/color/counters remain scoped evidence. Original52 reports/FAIL unchanged. Other41 native/runtime/receiver paths only within peer scoped reports."
+}

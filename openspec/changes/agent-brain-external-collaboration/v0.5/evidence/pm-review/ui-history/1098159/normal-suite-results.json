@@ -1,0 +1,272 @@
+{
+  "checks": [
+    {
+      "kind": "scope-current",
+      "rows": [
+        "明确资料范围原关联：会员资料治理 · 合成 / 资料一致性",
+        "四店资料一致性核查原关联：会员资料治理 · 合成 / 资料一致性",
+        "字段治理计划原关联：会员资料治理 · 合成 / 资料一致性"
+      ],
+      "secondAbsent": true
+    },
+    {
+      "kind": "scope-all",
+      "rows": [
+        "明确资料范围原关联：会员资料治理 · 合成 / 资料一致性",
+        "四店资料一致性核查原关联：会员资料治理 · 合成 / 资料一致性",
+        "字段治理计划原关联：会员资料治理 · 合成 / 资料一致性",
+        "第二事项限定任务原关联：会员资料治理 · 合成 / UI复核第二事项"
+      ]
+    },
+    {
+      "kind": "source-tab",
+      "tab": "chat-tab",
+      "source": [
+        "原归属：分析 Task项目 · 四店会员资料核查 · 合成　/　来源 Case · 会员资料治理 · 合成← 返回来源 Case · 会员资料治理 · 合成"
+      ]
+    },
+    {
+      "kind": "source-tab",
+      "tab": "report-tab",
+      "source": [
+        "← 返回来源 Case · 会员资料治理 · 合成"
+      ]
+    },
+    {
+      "kind": "source-tab",
+      "tab": "draft-tab",
+      "source": [
+        "原归属：分析 Task项目 · 四店会员资料核查 · 合成　/　来源 Case · 会员资料治理 · 合成← 返回来源 Case · 会员资料治理 · 合成"
+      ]
+    },
+    {
+      "kind": "source-tab",
+      "tab": "work-tab",
+      "source": [
+        "原归属：分析 Task项目 · 四店会员资料核查 · 合成　/　来源 Case · 会员资料治理 · 合成← 返回来源 Case · 会员资料治理 · 合成"
+      ]
+    },
+    {
+      "kind": "source-assets",
+      "source": [
+        "原归属：分析 Task项目 · 四店会员资料核查 · 合成　/　来源 Case · 会员资料治理 · 合成← 返回来源 Case · 会员资料治理 · 合成"
+      ]
+    },
+    {
+      "kind": "case-return",
+      "tab": "项目与任务1",
+      "scope": "",
+      "focus": {
+        "cls": "",
+        "text": "会员资料治理 · 合成"
+      }
+    },
+    {
+      "kind": "drawer-keyboard",
+      "width": 1440,
+      "mode": "light",
+      "initial": {
+        "id": "ed-goal",
+        "tag": "TEXTAREA",
+        "inert": [
+          "skip-link",
+          "workspace-panel workspace-panel-navigation",
+          "workspace-panel workspace-panel-navigation",
+          "topbar",
+          "help-page",
+          "workbench-content",
+          ""
+        ]
+      },
+      "tabEscaped": false
+    },
+    {
+      "kind": "drawer-return",
+      "width": 1440,
+      "mode": "light",
+      "focus": {
+        "text": "通过 GitHub 外派",
+        "cls": "secondary-button"
+      }
+    },
+    {
+      "kind": "drawer-keyboard",
+      "width": 1440,
+      "mode": "dark",
+      "initial": {
+        "id": "ed-goal",
+        "tag": "TEXTAREA",
+        "inert": [
+          "skip-link",
+          "workspace-panel workspace-panel-navigation",
+          "workspace-panel workspace-panel-navigation",
+          "topbar",
+          "help-page",
+          "workbench-content",
+          ""
+        ]
+      },
+      "tabEscaped": false
+    },
+    {
+      "kind": "drawer-return",
+      "width": 1440,
+      "mode": "dark",
+      "focus": {
+        "text": "通过 GitHub 外派",
+        "cls": "secondary-button"
+      }
+    },
+    {
+      "kind": "drawer-keyboard",
+      "width": 1024,
+      "mode": "light",
+      "initial": {
+        "id": "ed-goal",
+        "tag": "TEXTAREA",
+        "inert": [
+          "skip-link",
+          "workspace-panel workspace-panel-navigation",
+          "workspace-panel workspace-panel-navigation",
+          "topbar",
+          "help-page",
+          "workbench-content",
+          ""
+        ]
+      },
+      "tabEscaped": false
+    },
+    {
+      "kind": "drawer-return",
+      "width": 1024,
+      "mode": "light",
+      "focus": {
+        "text": "通过 GitHub 外派",
+        "cls": "secondary-button"
+      }
+    },
+    {
+      "kind": "drawer-keyboard",
+      "width": 1024,
+      "mode": "dark",
+      "initial": {
+        "id": "ed-goal",
+        "tag": "TEXTAREA",
+        "inert": [
+          "skip-link",
+          "workspace-panel workspace-panel-navigation",
+          "workspace-panel workspace-panel-navigation",
+          "topbar",
+          "help-page",
+          "workbench-content",
+          ""
+        ]
+      },
+      "tabEscaped": false
+    },
+    {
+      "kind": "drawer-return",
+      "width": 1024,
+      "mode": "dark",
+      "focus": {
+        "text": "通过 GitHub 外派",
+        "cls": "secondary-button"
+      }
+    },
+    {
+      "kind": "drawer-keyboard",
+      "width": 390,
+      "mode": "light",
+      "initial": {
+        "id": "ed-goal",
+        "tag": "TEXTAREA",
+        "inert": [
+          "skip-link",
+          "topbar",
+          "help-page",
+          "workbench-content",
+          ""
+        ]
+      },
+      "tabEscaped": false
+    },
+    {
+      "kind": "drawer-return",
+      "width": 390,
+      "mode": "light",
+      "focus": {
+        "text": "通过 GitHub 外派",
+        "cls": "secondary-button"
+      }
+    },
+    {
+      "kind": "drawer-keyboard",
+      "width": 390,
+      "mode": "dark",
+      "initial": {
+        "id": "ed-goal",
+        "tag": "TEXTAREA",
+        "inert": [
+          "skip-link",
+          "topbar",
+          "help-page",
+          "workbench-content",
+          ""
+        ]
+      },
+      "tabEscaped": false
+    },
+    {
+      "kind": "drawer-return",
+      "width": 390,
+      "mode": "dark",
+      "focus": {
+        "text": "通过 GitHub 外派",
+        "cls": "secondary-button"
+      }
+    },
+    {
+      "kind": "six-internal",
+      "type": "requirement",
+      "worksBefore": 0,
+      "worksAfter": 0,
+      "choice": "2026-11-30T09:02:37.231Z"
+    },
+    {
+      "kind": "six-internal",
+      "type": "analysis",
+      "worksBefore": 0,
+      "worksAfter": 0,
+      "choice": "2026-11-30T09:02:38.279Z"
+    },
+    {
+      "kind": "six-internal",
+      "type": "plan",
+      "worksBefore": 0,
+      "worksAfter": 0,
+      "choice": "2026-11-30T09:02:39.112Z"
+    },
+    {
+      "kind": "six-internal",
+      "type": "decision",
+      "worksBefore": 0,
+      "worksAfter": 0,
+      "choice": "2026-11-30T09:02:39.928Z"
+    },
+    {
+      "kind": "six-internal",
+      "type": "do",
+      "worksBefore": 0,
+      "worksAfter": 0,
+      "choice": "2026-11-30T09:02:40.831Z"
+    },
+    {
+      "kind": "six-internal",
+      "type": "teach",
+      "worksBefore": 0,
+      "worksAfter": 0,
+      "choice": "2026-11-30T09:02:41.665Z"
+    }
+  ],
+  "at": "2026-11-30T09:02:41.871Z"
+}

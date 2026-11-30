@@ -1,0 +1,1455 @@
+{
+  "checks": [
+    {
+      "kind": "grant-readonly",
+      "text": "本次授权快照\n\n授权快照保留，可回看；不会因浏览而扩大\n\n×\n已确认的确切授权 · optracall-work/v2\n原任务\n云端工作台状态核对 · 核对固定合成快照并交回差异报告\n目标\n核对合成字段差异，保留UNKNOWN。\n工作片段\n核对固定合成快照并交回差异报告\n禁做事项\n不改生产，不联系真实人员，不扩大范围，不自动合并身份。\n验收标准\n交回可读报告、准确文件正文与已做/未做/失败/未知事项。\n企业\n云杉企业 · 云合成 · 服务器 ID 绑定 f87fde0c…\n渠道\nGitHub Issue · Issue #101\n仓库\nsynthetic/receiver-review · private\n连接/账户\n连接 12c39160… · 账户 100\n允许 GitHub 账户\n100\n期限\n24 小时或工作结束，以先到为准\n资源与费用\n1 个工作片段 / 24 小时窗口；费用未知，不等于免费。较低已批准策略优先。\n自动核验\n不自动核验（自动核验：否，已关闭）；交付保留待手动处理\n确切外发披露（0 条）\n\n零摘录：本次授权不含任何外发正文。\n\n以上披露正文是本次授权确切允许发到 GitHub 的内容；已外发内容不可凭撤销追回。本地可读不代表允许外发，本快照只读回看，不变更授权。\n取消外派并撤回访问\n返回",
+      "editable": 0
+    },
+    {
+      "kind": "cloud-claimed-waiting-start-1440-light",
+      "text": "EXTERNAL COLLABORATION\n\n一段工作，始终回到原任务\n\nHost 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。\n\n← 继续查看原任务\nGitHub 进展快照\n拉取 GitHub 最新进展\n\n上次成功拉取：2026/11/30 17:06:07（仅代表该次记录，非实时） 本地不默认轮询。\n\n已发布回执：Issue #101 · 修订 r1\n\n上次取得的外部状态\n已领取，待开工\n执行者：100\n\n云端已确认唯一领取；尚未收到明确开工回执。\n\n⇄\n核对固定合成快照并交回差异报告\n已领取，待开工\n\nGitHub Issue 渠道 · 授权版本 1 · 修订 r1\n\n工单\nGitHub Issue #101 · 本地修订 r1\n本地保全\n尚未拉取到交付\n原任务核验\n尚未核验\n交付与原 Agent 核验\n查看资产取用\n查看本次授权\n取消外派并撤回访问\n云端快照 · 仅代表上次拉取\n已领取，待开工\n云端主状态\n已领取，待开工\n执行者\n100（claim epoch 1）\n修订\nr1\n领取租约截止\n2026-11-30T09:36:06.748Z\n云端状态版本\ncommit c73a6183ff5b5acebe893d111de3ff5b8c134058 · seq 1\n云端接受时间\n2026/11/30 17:06:06\n证明状态\n写者与版本证明已核验\n\n云端是领取/开工/交付/按时性的唯一权威；本地只保存该次读取的投影，绝不用当前时刻改判云端已接受的提交。\n\n本地保全与原任务核验\n与云端接收分开\n\n尚未拉取到交付；云端交付经拉取保全后在此逐件显示。\n\nGitHub Issue 预览与交接规则\n只读\n查看 Issue 与交接规则 · GitHub Issue 预览（修订 r1 · 只读）\n\n正文 sha256：43c961e9917d263a6f9734e4cd325e9d722f6f26a7cacf8b73b164ecaaf526f8 · 机器段（optracall-work/v2 register）由 Host 按冻结授权确定性生成；claim/deliver 示例只展示字段名与规则，不伪造 requestId。\n\n云端与本地分开\n\n领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。\n\n已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。\n\n已拉取回执与本地处理记录\n2026-11-30T09:05:24.941Z · OptraCall Host 台账\n外派授权已确认\n\n授权版本 1 · 工作片段：核对固定合成快照并交回差异报告\n\n2026-11-30T09:05:25.217Z · OptraCall Host 台账\nGitHub 工单发布\n\nissue-create · succeeded · Issue #101\n\n2026-11-30T09:06:07.924Z · OptraCall Host 台账\n手动拉取成功\n\n云端 commit c73a6183ff5b · seq 1 · 状态 已领取，待开工（仅代表该次记录）\n\n本 Task 自动续接\n\n外部交付到达后，原任务在空闲且授权有效时自动核验续接。\n\n暂停原任务核验"
+    },
+    {
+      "kind": "cloud-running-1440-light",
+      "text": "EXTERNAL COLLABORATION\n\n一段工作，始终回到原任务\n\nHost 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。\n\n← 继续查看原任务\nGitHub 进展快照\n拉取 GitHub 最新进展\n\n上次成功拉取：2026/11/30 17:06:10（仅代表该次记录，非实时） 本地不默认轮询。\n\n已发布回执：Issue #101 · 修订 r1\n\n上次取得的外部状态\n执行中\n执行者：100\n\n截至上次拉取，执行者已报告开工；非实时在线状态，仅代表该次记录。\n\n⇄\n核对固定合成快照并交回差异报告\n执行中\n\nGitHub Issue 渠道 · 授权版本 1 · 修订 r1\n\n工单\nGitHub Issue #101 · 本地修订 r1\n本地保全\n尚未拉取到交付\n原任务核验\n尚未核验\n交付与原 Agent 核验\n查看资产取用\n查看本次授权\n取消外派并撤回访问\n云端快照 · 仅代表上次拉取\n执行中\n云端主状态\n执行中\n执行者\n100（claim epoch 1）\n修订\nr1\n领取租约截止\n2026-11-30T09:36:06.748Z\n云端状态版本\ncommit 82961db8dc2384039bc55b46581e9770d1581505 · seq 2\n云端接受时间\n2026/11/30 17:06:09\n证明状态\n写者与版本证明已核验\n\n云端是领取/开工/交付/按时性的唯一权威；本地只保存该次读取的投影，绝不用当前时刻改判云端已接受的提交。\n\n本地保全与原任务核验\n与云端接收分开\n\n尚未拉取到交付；云端交付经拉取保全后在此逐件显示。\n\nGitHub Issue 预览与交接规则\n只读\n查看 Issue 与交接规则 · GitHub Issue 预览（修订 r1 · 只读）\n\n正文 sha256：43c961e9917d263a6f9734e4cd325e9d722f6f26a7cacf8b73b164ecaaf526f8 · 机器段（optracall-work/v2 register）由 Host 按冻结授权确定性生成；claim/deliver 示例只展示字段名与规则，不伪造 requestId。\n\n云端与本地分开\n\n领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。\n\n已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。\n\n已拉取回执与本地处理记录\n2026-11-30T09:05:24.941Z · OptraCall Host 台账\n外派授权已确认\n\n授权版本 1 · 工作片段：核对固定合成快照并交回差异报告\n\n2026-11-30T09:05:25.217Z · OptraCall Host 台账\nGitHub 工单发布\n\nissue-create · succeeded · Issue #101\n\n2026-11-30T09:06:10.105Z · OptraCall Host 台账\n手动拉取成功\n\n云端 commit 82961db8dc23 · seq 2 · 状态 执行中（仅代表该次记录）\n\n本 Task 自动续接\n\n外部交付到达后，原任务在空闲且授权有效时自动核验续接。\n\n暂停原任务核验"
+    },
+    {
+      "kind": "cloud-proof-unproven-retains-old-1440-light",
+      "text": "EXTERNAL COLLABORATION\n\n一段工作，始终回到原任务\n\nHost 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。\n\n← 继续查看原任务\nGitHub 进展快照\n拉取 GitHub 最新进展\n\n上次成功拉取：2026/11/30 17:06:10（仅代表该次记录，非实时） 本地不默认轮询。\n\n已发布回执：Issue #101 · 修订 r1\n\n本次云端状态尚无完整证明，已保留旧快照。 旧快照和时间保留。重试\n上次取得的外部状态\n执行中\n执行者：100\n\n截至上次拉取，执行者已报告开工；非实时在线状态，仅代表该次记录。\n\n⇄\n核对固定合成快照并交回差异报告\n执行中\n\nGitHub Issue 渠道 · 授权版本 1 · 修订 r1\n\n工单\nGitHub Issue #101 · 本地修订 r1\n本地保全\n尚未拉取到交付\n原任务核验\n尚未核验\n交付与原 Agent 核验\n查看资产取用\n查看本次授权\n取消外派并撤回访问\n云端快照 · 仅代表上次拉取\n执行中\n云端主状态\n执行中\n执行者\n100（claim epoch 1）\n修订\nr1\n领取租约截止\n2026-11-30T09:36:06.748Z\n云端状态版本\ncommit 82961db8dc2384039bc55b46581e9770d1581505 · seq 2\n云端接受时间\n2026/11/30 17:06:09\n证明状态\n写者与版本证明已核验\n\n云端是领取/开工/交付/按时性的唯一权威；本地只保存该次读取的投影，绝不用当前时刻改判云端已接受的提交。\n\n本地保全与原任务核验\n与云端接收分开\n\n尚未拉取到交付；云端交付经拉取保全后在此逐件显示。\n\nGitHub Issue 预览与交接规则\n只读\n查看 Issue 与交接规则 · GitHub Issue 预览（修订 r1 · 只读）\n\n正文 sha256：43c961e9917d263a6f9734e4cd325e9d722f6f26a7cacf8b73b164ecaaf526f8 · 机器段（optracall-work/v2 register）由 Host 按冻结授权确定性生成；claim/deliver 示例只展示字段名与规则，不伪造 requestId。\n\n云端与本地分开\n\n领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。\n\n已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。\n\n已拉取回执与本地处理记录\n2026-11-30T09:05:24.941Z · OptraCall Host 台账\n外派授权已确认\n\n授权版本 1 · 工作片段：核对固定合成快照并交回差异报告\n\n2026-11-30T09:05:25.217Z · OptraCall Host 台账\nGitHub 工单发布\n\nissue-create · succeeded · Issue #101\n\n2026-11-30T09:06:10.105Z · OptraCall Host 台账\n手动拉取成功\n\n云端 commit 82961db8dc23 · seq 2 · 状态 执行中（仅代表该次记录）\n\n2026-11-30T09:06:10.913Z · OptraCall Host 台账\n拉取失败\n\n本次云端状态尚无完整证明，已保留旧快照。旧快照和时间保留。\n\n本 Task 自动续接\n\n外部交付到达后，原任务在空闲且授权有效时自动核验续接。\n\n暂停原任务核验"
+    },
+    {
+      "kind": "cloud-pull-network-failed-1440-light",
+      "text": "EXTERNAL COLLABORATION\n\n一段工作，始终回到原任务\n\nHost 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。\n\n← 继续查看原任务\n本次外派操作的结果尚未确认。请先刷新台账状态；不会自动重复提交。\n刷新台账状态\nGitHub 进展快照\n拉取 GitHub 最新进展\n\n上次成功拉取：2026/11/30 17:06:10（仅代表该次记录，非实时） 本地不默认轮询。\n\n已发布回执：Issue #101 · 修订 r1\n\n本次云端状态尚无完整证明，已保留旧快照。 旧快照和时间保留。重试\n上次取得的外部状态\n执行中\n执行者：100\n\n截至上次拉取，执行者已报告开工；非实时在线状态，仅代表该次记录。\n\n⇄\n核对固定合成快照并交回差异报告\n执行中\n\nGitHub Issue 渠道 · 授权版本 1 · 修订 r1\n\n工单\nGitHub Issue #101 · 本地修订 r1\n本地保全\n尚未拉取到交付\n原任务核验\n尚未核验\n交付与原 Agent 核验\n查看资产取用\n查看本次授权\n取消外派并撤回访问\n云端快照 · 仅代表上次拉取\n执行中\n云端主状态\n执行中\n执行者\n100（claim epoch 1）\n修订\nr1\n领取租约截止\n2026-11-30T09:36:06.748Z\n云端状态版本\ncommit 82961db8dc2384039bc55b46581e9770d1581505 · seq 2\n云端接受时间\n2026/11/30 17:06:09\n证明状态\n写者与版本证明已核验\n\n云端是领取/开工/交付/按时性的唯一权威；本地只保存该次读取的投影，绝不用当前时刻改判云端已接受的提交。\n\n本地保全与原任务核验\n与云端接收分开\n\n尚未拉取到交付；云端交付经拉取保全后在此逐件显示。\n\nGitHub Issue 预览与交接规则\n只读\n查看 Issue 与交接规则 · GitHub Issue 预览（修订 r1 · 只读）\n\n正文 sha256：43c961e9917d263a6f9734e4cd325e9d722f6f26a7cacf8b73b164ecaaf526f8 · 机器段（optracall-work/v2 register）由 Host 按冻结授权确定性生成；claim/deliver 示例只展示字段名与规则，不伪造 requestId。\n\n云端与本地分开\n\n领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。\n\n已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。\n\n已拉取回执与本地处理记录\n2026-11-30T09:05:24.941Z · OptraCall Host 台账\n外派授权已确认\n\n授权版本 1 · 工作片段：核对固定合成快照并交回差异报告\n\n2026-11-30T09:05:25.217Z · OptraCall Host 台账\nGitHub 工单发布\n\nissue-create · succeeded · Issue #101\n\n2026-11-30T09:06:10.105Z · OptraCall Host 台账\n手动拉取成功\n\n云端 commit 82961db8dc23 · seq 2 · 状态 执行中（仅代表该次记录）\n\n2026-11-30T09:06:10.913Z · OptraCall Host 台账\n拉取失败\n\n本次云端状态尚无完整证明，已保留旧快照。旧快照和时间保留。\n\n本 Task 自动续接\n\n外部交付到达后，原任务在空闲且授权有效时自动核验续接。\n\n暂停原任务核验"
+    },
+    {
+      "kind": "cloud-pull-recovered-1440-light",
+      "text": "EXTERNAL COLLABORATION\n\n一段工作，始终回到原任务\n\nHost 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。\n\n← 继续查看原任务\nGitHub 进展快照\n拉取 GitHub 最新进展\n\n上次成功拉取：2026/11/30 17:06:12（仅代表该次记录，非实时） 本地不默认轮询。\n\n已发布回执：Issue #101 · 修订 r1\n\n上次取得的外部状态\n执行中\n执行者：100\n\n截至上次拉取，执行者已报告开工；非实时在线状态，仅代表该次记录。\n\n⇄\n核对固定合成快照并交回差异报告\n执行中\n\nGitHub Issue 渠道 · 授权版本 1 · 修订 r1\n\n工单\nGitHub Issue #101 · 本地修订 r1\n本地保全\n尚未拉取到交付\n原任务核验\n尚未核验\n交付与原 Agent 核验\n查看资产取用\n查看本次授权\n取消外派并撤回访问\n云端快照 · 仅代表上次拉取\n执行中\n云端主状态\n执行中\n执行者\n100（claim epoch 1）\n修订\nr1\n领取租约截止\n2026-11-30T09:36:06.748Z\n云端状态版本\ncommit 82961db8dc2384039bc55b46581e9770d1581505 · seq 2\n云端接受时间\n2026/11/30 17:06:09\n证明状态\n写者与版本证明已核验\n\n云端是领取/开工/交付/按时性的唯一权威；本地只保存该次读取的投影，绝不用当前时刻改判云端已接受的提交。\n\n本地保全与原任务核验\n与云端接收分开\n\n尚未拉取到交付；云端交付经拉取保全后在此逐件显示。\n\nGitHub Issue 预览与交接规则\n只读\n查看 Issue 与交接规则 · GitHub Issue 预览（修订 r1 · 只读）\n\n正文 sha256：43c961e9917d263a6f9734e4cd325e9d722f6f26a7cacf8b73b164ecaaf526f8 · 机器段（optracall-work/v2 register）由 Host 按冻结授权确定性生成；claim/deliver 示例只展示字段名与规则，不伪造 requestId。\n\n云端与本地分开\n\n领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。\n\n已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。\n\n已拉取回执与本地处理记录\n2026-11-30T09:05:24.941Z · OptraCall Host 台账\n外派授权已确认\n\n授权版本 1 · 工作片段：核对固定合成快照并交回差异报告\n\n2026-11-30T09:05:25.217Z · OptraCall Host 台账\nGitHub 工单发布\n\nissue-create · succeeded · Issue #101\n\n2026-11-30T09:06:12.650Z · OptraCall Host 台账\n手动拉取成功\n\n云端 commit 82961db8dc23 · seq 2 · 状态 执行中（仅代表该次记录）\n\n本 Task 自动续接\n\n外部交付到达后，原任务在空闲且授权有效时自动核验续接。\n\n暂停原任务核验"
+    },
+    {
+      "kind": "cloud-delivery-preserved-pending-review-1440-light",
+      "text": "EXTERNAL COLLABORATION\n\n一段工作，始终回到原任务\n\nHost 原子工作台账保存发布、领取、交付和验收状态；GitHub 仅承载通信与证据。云端进展由你一键拉取，本地不默认轮询。\n\n← 继续查看原任务\nGitHub 进展快照\n拉取 GitHub 最新进展\n\n上次成功拉取：2026/11/30 17:06:15（仅代表该次记录，非实时） 本地不默认轮询。\n\n已发布回执：Issue #101 · 修订 r1\n\n上次取得的外部状态\n已交付，待拉取或核验\n执行者：尚无已拉取的有效领取\n\n云端已登记交付，文件保全和原 Agent 核验分别记录。\n\n⇄\n核对固定合成快照并交回差异报告\n已交付，待拉取或核验\n\nGitHub Issue 渠道 · 授权版本 1 · 修订 r1\n\n工单\nGitHub Issue #101 · 本地修订 r1\n本地保全\n1/1 件已保全，正文可读\n原任务核验\n交付已到，尚未核验\n交付与原 Agent 核验\n查看资产取用\n查看本次授权\n取消外派并撤回访问\n云端快照 · 仅代表上次拉取\n已交付，待拉取或核验\n云端主状态\n已交付，待拉取或核验\n执行者\n尚无有效领取\n修订\nr1\n领取租约截止\n无有效领取租约\n云端状态版本\ncommit d79e27fe8b05ac9165ab210538eda6acb86f6108 · seq 3\n云端接受时间\n2026/11/30 17:06:14\n证明状态\n写者与版本证明已核验\n\n云端是领取/开工/交付/按时性的唯一权威；本地只保存该次读取的投影，绝不用当前时刻改判云端已接受的提交。\n\n本地保全与原任务核验\n与云端接收分开\n交付 ui-delivery-1\n已保全\n核验结论：待核验\n\n本地拉取：2026/11/30 17:06:15 · 云端接受：2026/11/30 17:06:14\n\n文件 1 件\n\n交付正文预览（前 200 字）\n用原 Agent 核验此交付\n单次手动核验；busy/暂停时保留待处理，不自动重试。\nGitHub Issue 预览与交接规则\n只读\n查看 Issue 与交接规则 · GitHub Issue 预览（修订 r1 · 只读）\n\n正文 sha256：43c961e9917d263a6f9734e4cd325e9d722f6f26a7cacf8b73b164ecaaf526f8 · 机器段（optracall-work/v2 register）由 Host 按冻结授权确定性生成；claim/deliver 示例只展示字段名与规则，不伪造 requestId。\n\n云端与本地分开\n\n领取确认只代表接单；开工另有回执。云端登记交付，不等于文件已在本地保存或原 Agent 已接受。\n\n已发送的披露摘录不能凭撤销追回。云端接单不持有原资产库；本期第三方不使用远端 MCP。\n\n已拉取回执与本地处理记录\n2026-11-30T09:05:24.941Z · OptraCall Host 台账\n外派授权已确认\n\n授权版本 1 · 工作片段：核对固定合成快照并交回差异报告\n\n2026-11-30T09:05:25.217Z · OptraCall Host 台账\nGitHub 工单发布\n\nissue-create · succeeded · Issue #101\n\n2026-11-30T09:06:15.437Z · OptraCall Host 台账\n手动拉取成功\n\n云端 commit d79e27fe8b05 · seq 3 · 状态 已交付，待拉取或核验（仅代表该次记录）\n\n2026-11-30T09:06:15.464Z · OptraCall Host 台账\n本地保全 · 已保全\n\n交付 ui-delivery-1 · 文件 1 件\n\n本 Task 自动续接\n\n外部交付到达后，原任务在空闲且授权有效时自动核验续接。\n\n暂停原任务核验"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-30T09:06:05.445Z",
+      "url": "http://127.0.0.1:52457/api/projects/10337d8e-50c1-428d-bec6-d8b49fa26ec8/tasks/e7d16178-4e15-4251-a2de-d9d7c5567490/external-dispatch",
+      "status": 200,
+      "body": {
+        "summary": {
+          "projectId": "10337d8e-50c1-428d-bec6-d8b49fa26ec8",
+          "taskId": "e7d16178-4e15-4251-a2de-d9d7c5567490",
+          "internalChoice": null,
+          "works": [
+            {
+              "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+              "revision": 1,
+              "status": "authorized",
+              "summary": "核对固定合成快照并交回差异报告",
+              "grantId": "9461d15a-dd66-4191-846f-8560bf860f8c",
+              "grantVersion": 1,
+              "createdAt": "2026-11-30T09:05:24.941Z",
+              "publications": [
+                {
+                  "operationId": "17a1dc48-65a2-4355-a242-d205ebe62b72",
+                  "action": "issue-create",
+                  "status": "succeeded",
+                  "createdAt": "2026-11-30T09:05:25.172Z",
+                  "updatedAt": "2026-11-30T09:05:25.217Z",
+                  "issueId": "101"
+                }
+              ],
+              "claim": null,
+              "deliveryCount": 0,
+              "reviewCount": 0,
+              "latestReview": null,
+              "protocol": "optracall-work/v2",
+              "cloudPull": null,
+              "deliveryPreservation": [],
+              "stopRequests": [],
+              "publicationTemplate": null,
+              "issuePreview": {
+                "revision": 1,
+                "body": "# [OptraCall 外派工单] 核对固定合成快照并交回差异报告\n\n本工单由 OptraCall Host 依据用户已确认的冻结授权快照确定性生成；正文与授权逐字节一致，不含未确认内容。\n\n## 授权（用户已确认，只读，不随本轮扩大）\n\n- 业务目标：核对合成字段差异，保留UNKNOWN。\n- 工作片段：核对固定合成快照并交回差异报告\n- 范围：核对固定合成快照并交回差异报告\n- 禁做：不改生产，不联系真实人员，不扩大范围，不自动合并身份。\n- 交付/验收标准：交回可读报告、准确文件正文与已做/未做/失败/未知事项。\n- 企业：云杉企业 · 云合成\n- 仓库：synthetic/receiver-review（private）\n- 发布者账户（GitHub 稳定 ID）：100\n- 允许接单账户（GitHub 稳定 ID）：100\n- 有效期：2026-11-30T09:05:24.939Z 至 2026-12-01T09:05:24.782Z\n- 资源额度：24 小时内最多 1 项工作\n- 当前修订：1\n- 授权身份：grantId 9461d15a-dd66-4191-846f-8560bf860f8c · grantVersion 1 · workId efcaf995-e793-40a6-aec8-3f1f936a1737\n\n## 授权外发摘录（0 条）\n\n本次授权为零摘录：没有额外正文被批准外发，执行者只能依据本工单可读授权工作。\n\n## 领取与交付规则（optracall-work/v2）\n\n1. 主体身份取自 GitHub API envelope 的稳定账户 ID，正文自报的 principal 无效；只有允许接单账户可领取。\n2. claim：新建一条评论，正文含且仅含一个以 optracall-work/v2 标注的机器段，action=claim，携带 workId、revision=1、唯一 requestId；可附仅作审计的 agentInstance。云端裁定唯一有效领取并回 claimId/epoch/leaseDeadline。\n3. start/progress：领取确认后同一 claim/epoch 下新建评论上报；领取只表示\"已领取，待开工\"，明确开工回执后才显示执行中。\n4. renew/release：默认 30 分钟 lease，可续但不超过授权有效期；release 结束占用并保留已发生/UNKNOWN 事实，不自动重派。\n5. question：允许账户可有界询问；云端只收件，由原 Agent 在既有确切披露范围内回复。\n6. deliver：同一 claim/epoch 下新建评论，携带 deliveryId、facts(done/notDone/failed/unknown) 及文件清单（repo/commit(完整40位hex)/path/bytes/sha256/mediaType）或评论正文来源；按时提交以云端可信 acceptedAt 为准。\n7. 每个新请求必须是新建评论；修改/删除已有评论只留痕或冲突，不授新权、不追溯替换既有确认。同 requestId 同完整内容回原回执，任一实质内容不同即冲突。\n8. 本工单不提供、也不要求任何 OptraCall 本地/远端资产 MCP、本机服务入口或原项目目录访问；执行者仅依据本工单与上述确切摘录工作，不得据正文访问发布者内部系统。\n\nclaim 机器段内容模板：新建评论时，将下面 JSON 原样放进一个以 optracall-work/v2 标注的三反引号围栏内（替换 requestId 为唯一值），作为评论中唯一的机器段发送。\n\n{\"protocol\":\"optracall-work/v2\",\"action\":\"claim\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"requestId\":\"<替换为唯一 requestId>\",\"agentInstance\":\"<可选，仅审计>\"}\n\n## 发布者登记（register，仅供云端接单器登记，不是执行者动作）\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"register\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"projectId\":\"10337d8e-50c1-428d-bec6-d8b49fa26ec8\",\"taskId\":\"e7d16178-4e15-4251-a2de-d9d7c5567490\",\"repository\":\"synthetic/receiver-review\",\"publisherAccountId\":\"100\",\"allowedGitHubAccounts\":[\"100\"],\"goal\":\"核对合成字段差异，保留UNKNOWN。\",\"scope\":\"核对固定合成快照并交回差异报告\",\"forbidden\":\"不改生产，不联系真实人员，不扩大范围，不自动合并身份。\",\"criteria\":\"交回可读报告、准确文件正文与已做/未做/失败/未知事项。\",\"validFrom\":\"2026-11-30T09:05:24.939Z\",\"validUntil\":\"2026-12-01T09:05:24.782Z\",\"resourcePolicy\":{\"maxWorks\":1,\"windowHours\":24},\"disclosures\":[]}\n```",
+                "bodySha256": "43c961e9917d263a6f9734e4cd325e9d722f6f26a7cacf8b73b164ecaaf526f8"
+              }
+            }
+          ]
+        },
+        "pause": null,
+        "pull": {
+          "mode": "manual",
+          "polling": false
+        }
+      }
+    },
+    {
+      "at": "2026-11-30T09:06:05.632Z",
+      "url": "http://127.0.0.1:52457/api/projects/10337d8e-50c1-428d-bec6-d8b49fa26ec8/tasks/e7d16178-4e15-4251-a2de-d9d7c5567490/external-dispatch",
+      "status": 200,
+      "body": {
+        "summary": {
+          "projectId": "10337d8e-50c1-428d-bec6-d8b49fa26ec8",
+          "taskId": "e7d16178-4e15-4251-a2de-d9d7c5567490",
+          "internalChoice": null,
+          "works": [
+            {
+              "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+              "revision": 1,
+              "status": "authorized",
+              "summary": "核对固定合成快照并交回差异报告",
+              "grantId": "9461d15a-dd66-4191-846f-8560bf860f8c",
+              "grantVersion": 1,
+              "createdAt": "2026-11-30T09:05:24.941Z",
+              "publications": [
+                {
+                  "operationId": "17a1dc48-65a2-4355-a242-d205ebe62b72",
+                  "action": "issue-create",
+                  "status": "succeeded",
+                  "createdAt": "2026-11-30T09:05:25.172Z",
+                  "updatedAt": "2026-11-30T09:05:25.217Z",
+                  "issueId": "101"
+                }
+              ],
+              "claim": null,
+              "deliveryCount": 0,
+              "reviewCount": 0,
+              "latestReview": null,
+              "protocol": "optracall-work/v2",
+              "cloudPull": null,
+              "deliveryPreservation": [],
+              "stopRequests": [],
+              "publicationTemplate": null,
+              "issuePreview": {
+                "revision": 1,
+                "body": "# [OptraCall 外派工单] 核对固定合成快照并交回差异报告\n\n本工单由 OptraCall Host 依据用户已确认的冻结授权快照确定性生成；正文与授权逐字节一致，不含未确认内容。\n\n## 授权（用户已确认，只读，不随本轮扩大）\n\n- 业务目标：核对合成字段差异，保留UNKNOWN。\n- 工作片段：核对固定合成快照并交回差异报告\n- 范围：核对固定合成快照并交回差异报告\n- 禁做：不改生产，不联系真实人员，不扩大范围，不自动合并身份。\n- 交付/验收标准：交回可读报告、准确文件正文与已做/未做/失败/未知事项。\n- 企业：云杉企业 · 云合成\n- 仓库：synthetic/receiver-review（private）\n- 发布者账户（GitHub 稳定 ID）：100\n- 允许接单账户（GitHub 稳定 ID）：100\n- 有效期：2026-11-30T09:05:24.939Z 至 2026-12-01T09:05:24.782Z\n- 资源额度：24 小时内最多 1 项工作\n- 当前修订：1\n- 授权身份：grantId 9461d15a-dd66-4191-846f-8560bf860f8c · grantVersion 1 · workId efcaf995-e793-40a6-aec8-3f1f936a1737\n\n## 授权外发摘录（0 条）\n\n本次授权为零摘录：没有额外正文被批准外发，执行者只能依据本工单可读授权工作。\n\n## 领取与交付规则（optracall-work/v2）\n\n1. 主体身份取自 GitHub API envelope 的稳定账户 ID，正文自报的 principal 无效；只有允许接单账户可领取。\n2. claim：新建一条评论，正文含且仅含一个以 optracall-work/v2 标注的机器段，action=claim，携带 workId、revision=1、唯一 requestId；可附仅作审计的 agentInstance。云端裁定唯一有效领取并回 claimId/epoch/leaseDeadline。\n3. start/progress：领取确认后同一 claim/epoch 下新建评论上报；领取只表示\"已领取，待开工\"，明确开工回执后才显示执行中。\n4. renew/release：默认 30 分钟 lease，可续但不超过授权有效期；release 结束占用并保留已发生/UNKNOWN 事实，不自动重派。\n5. question：允许账户可有界询问；云端只收件，由原 Agent 在既有确切披露范围内回复。\n6. deliver：同一 claim/epoch 下新建评论，携带 deliveryId、facts(done/notDone/failed/unknown) 及文件清单（repo/commit(完整40位hex)/path/bytes/sha256/mediaType）或评论正文来源；按时提交以云端可信 acceptedAt 为准。\n7. 每个新请求必须是新建评论；修改/删除已有评论只留痕或冲突，不授新权、不追溯替换既有确认。同 requestId 同完整内容回原回执，任一实质内容不同即冲突。\n8. 本工单不提供、也不要求任何 OptraCall 本地/远端资产 MCP、本机服务入口或原项目目录访问；执行者仅依据本工单与上述确切摘录工作，不得据正文访问发布者内部系统。\n\nclaim 机器段内容模板：新建评论时，将下面 JSON 原样放进一个以 optracall-work/v2 标注的三反引号围栏内（替换 requestId 为唯一值），作为评论中唯一的机器段发送。\n\n{\"protocol\":\"optracall-work/v2\",\"action\":\"claim\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"requestId\":\"<替换为唯一 requestId>\",\"agentInstance\":\"<可选，仅审计>\"}\n\n## 发布者登记（register，仅供云端接单器登记，不是执行者动作）\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"register\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"projectId\":\"10337d8e-50c1-428d-bec6-d8b49fa26ec8\",\"taskId\":\"e7d16178-4e15-4251-a2de-d9d7c5567490\",\"repository\":\"synthetic/receiver-review\",\"publisherAccountId\":\"100\",\"allowedGitHubAccounts\":[\"100\"],\"goal\":\"核对合成字段差异，保留UNKNOWN。\",\"scope\":\"核对固定合成快照并交回差异报告\",\"forbidden\":\"不改生产，不联系真实人员，不扩大范围，不自动合并身份。\",\"criteria\":\"交回可读报告、准确文件正文与已做/未做/失败/未知事项。\",\"validFrom\":\"2026-11-30T09:05:24.939Z\",\"validUntil\":\"2026-12-01T09:05:24.782Z\",\"resourcePolicy\":{\"maxWorks\":1,\"windowHours\":24},\"disclosures\":[]}\n```",
+                "bodySha256": "43c961e9917d263a6f9734e4cd325e9d722f6f26a7cacf8b73b164ecaaf526f8"
+              }
+            }
+          ]
+        },
+        "pause": null,
+        "pull": {
+          "mode": "manual",
+          "polling": false
+        }
+      }
+    },
+    {
+      "at": "2026-11-30T09:06:06.245Z",
+      "url": "http://127.0.0.1:52457/api/projects/10337d8e-50c1-428d-bec6-d8b49fa26ec8/tasks/e7d16178-4e15-4251-a2de-d9d7c5567490/external-dispatch/deliveries",
+      "status": 200,
+      "body": {
+        "projectId": "10337d8e-50c1-428d-bec6-d8b49fa26ec8",
+        "taskId": "e7d16178-4e15-4251-a2de-d9d7c5567490",
+        "works": [
+          {
+            "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+            "revision": 1,
+            "status": "authorized",
+            "summary": "核对固定合成快照并交回差异报告",
+            "deliveryCriteria": "交回可读报告、准确文件正文与已做/未做/失败/未知事项。",
+            "createdAt": "2026-11-30T09:05:24.941Z",
+            "targetExecutor": null,
+            "publications": [
+              {
+                "operationId": "17a1dc48-65a2-4355-a242-d205ebe62b72",
+                "action": "issue-create",
+                "status": "succeeded",
+                "issueId": "101"
+              }
+            ],
+            "claim": null,
+            "grant": {
+              "grantId": "9461d15a-dd66-4191-846f-8560bf860f8c",
+              "grantVersion": 1,
+              "goal": "核对合成字段差异，保留UNKNOWN。",
+              "scope": "核对固定合成快照并交回差异报告",
+              "enterprise": "云杉企业 · 云合成",
+              "allowedExecutors": [
+                "100"
+              ],
+              "repository": {
+                "stableId": "synthetic/receiver-review",
+                "visibility": "private"
+              },
+              "validFrom": "2026-11-30T09:05:24.939Z",
+              "validUntil": "2026-12-01T09:05:24.782Z",
+              "assetRefs": [],
+              "forbidden": "不改生产，不联系真实人员，不扩大范围，不自动合并身份。",
+              "resourcePolicy": {
+                "maxWorks": 1,
+                "windowHours": 24
+              },
+              "autoResumeAllowed": false,
+              "protocol": "optracall-work/v2",
+              "enterpriseId": "f87fde0c-a8b0-4668-ba1a-5d455e6d4fc5",
+              "connection": {
+                "stableId": "12c39160-84a7-44c5-ad9b-f71978377c19",
+                "accountId": "100"
+              },
+              "allowedGitHubAccounts": [
+                "100"
+              ],
+              "disclosures": []
+            },
+            "deliveries": [],
+            "reviews": []
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T09:06:07.940Z",
+      "url": "http://127.0.0.1:52457/api/projects/10337d8e-50c1-428d-bec6-d8b49fa26ec8/tasks/e7d16178-4e15-4251-a2de-d9d7c5567490/external-dispatch/works/efcaf995-e793-40a6-aec8-3f1f936a1737/pull",
+      "status": 200,
+      "body": {
+        "pull": {
+          "status": "succeeded",
+          "snapshot": {
+            "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+            "roundId": "3ec51056-6cb8-469f-a8d7-71f5b1108a0f",
+            "startedAt": "2026-11-30T09:06:07.730Z",
+            "finishedAt": "2026-11-30T09:06:07.924Z",
+            "pulledAt": "2026-11-30T09:06:07.924Z",
+            "cloudStateCommit": "c73a6183ff5b5acebe893d111de3ff5b8c134058",
+            "cloudTipCommit": "c73a6183ff5b5acebe893d111de3ff5b8c134058",
+            "trustDomain": "cd460fe40951144ee8c9d10a814074bc559c5f5bf01e9e81f8a2dc4ee78171cb",
+            "cloudSeq": 1,
+            "cloudAcceptedAt": "2026-11-30T09:06:06.748Z",
+            "phase": "claimed",
+            "revision": 1,
+            "claim": {
+              "claimId": "claim-efcaf995-e793-40a6-aec8-3f1f936a1737-r1-e1",
+              "principal": "100",
+              "epoch": 1,
+              "leaseDeadline": "2026-11-30T09:36:06.748Z",
+              "status": "active"
+            },
+            "proofStatus": "verified",
+            "deliveries": [],
+            "controlReceipts": [],
+            "counts": {
+              "requests": 19,
+              "comments": 2,
+              "events": 1,
+              "saved": 1,
+              "duplicates": 0
+            }
+          },
+          "record": {
+            "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+            "lastAttempt": {
+              "roundId": "3ec51056-6cb8-469f-a8d7-71f5b1108a0f",
+              "status": "succeeded",
+              "startedAt": "2026-11-30T09:06:07.730Z",
+              "finishedAt": "2026-11-30T09:06:07.924Z",
+              "requests": 19
+            },
+            "lastSuccess": {
+              "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+              "roundId": "3ec51056-6cb8-469f-a8d7-71f5b1108a0f",
+              "startedAt": "2026-11-30T09:06:07.730Z",
+              "finishedAt": "2026-11-30T09:06:07.924Z",
+              "pulledAt": "2026-11-30T09:06:07.924Z",
+              "cloudStateCommit": "c73a6183ff5b5acebe893d111de3ff5b8c134058",
+              "cloudSeq": 1,
+              "cloudAcceptedAt": "2026-11-30T09:06:06.748Z",
+              "phase": "claimed",
+              "revision": 1,
+              "claim": {
+                "claimId": "claim-efcaf995-e793-40a6-aec8-3f1f936a1737-r1-e1",
+                "principal": "100",
+                "epoch": 1,
+                "leaseDeadline": "2026-11-30T09:36:06.748Z",
+                "status": "active"
+              },
+              "proofStatus": "verified",
+              "deliveries": [],
+              "counts": {
+                "requests": 19,
+                "comments": 2,
+                "events": 1,
+                "saved": 1,
+                "duplicates": 0
+              },
+              "cloudTipCommit": "c73a6183ff5b5acebe893d111de3ff5b8c134058",
+              "trustDomain": "cd460fe40951144ee8c9d10a814074bc559c5f5bf01e9e81f8a2dc4ee78171cb",
+              "controlReceipts": []
+            }
+          },
+          "report": {
+            "preserve": {
+              "processed": [],
+              "skipped": "no-deliveries"
+            }
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-30T09:06:07.958Z",
+      "url": "http://127.0.0.1:52457/api/projects/10337d8e-50c1-428d-bec6-d8b49fa26ec8/tasks/e7d16178-4e15-4251-a2de-d9d7c5567490/external-dispatch",
+      "status": 200,
+      "body": {
+        "summary": {
+          "projectId": "10337d8e-50c1-428d-bec6-d8b49fa26ec8",
+          "taskId": "e7d16178-4e15-4251-a2de-d9d7c5567490",
+          "internalChoice": null,
+          "works": [
+            {
+              "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+              "revision": 1,
+              "status": "authorized",
+              "summary": "核对固定合成快照并交回差异报告",
+              "grantId": "9461d15a-dd66-4191-846f-8560bf860f8c",
+              "grantVersion": 1,
+              "createdAt": "2026-11-30T09:05:24.941Z",
+              "publications": [
+                {
+                  "operationId": "17a1dc48-65a2-4355-a242-d205ebe62b72",
+                  "action": "issue-create",
+                  "status": "succeeded",
+                  "createdAt": "2026-11-30T09:05:25.172Z",
+                  "updatedAt": "2026-11-30T09:05:25.217Z",
+                  "issueId": "101"
+                }
+              ],
+              "claim": null,
+              "deliveryCount": 0,
+              "reviewCount": 0,
+              "latestReview": null,
+              "protocol": "optracall-work/v2",
+              "cloudPull": {
+                "lastSuccess": {
+                  "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+                  "roundId": "3ec51056-6cb8-469f-a8d7-71f5b1108a0f",
+                  "startedAt": "2026-11-30T09:06:07.730Z",
+                  "finishedAt": "2026-11-30T09:06:07.924Z",
+                  "pulledAt": "2026-11-30T09:06:07.924Z",
+                  "cloudStateCommit": "c73a6183ff5b5acebe893d111de3ff5b8c134058",
+                  "cloudSeq": 1,
+                  "cloudAcceptedAt": "2026-11-30T09:06:06.748Z",
+                  "phase": "claimed",
+                  "revision": 1,
+                  "claim": {
+                    "claimId": "claim-efcaf995-e793-40a6-aec8-3f1f936a1737-r1-e1",
+                    "principal": "100",
+                    "epoch": 1,
+                    "leaseDeadline": "2026-11-30T09:36:06.748Z",
+                    "status": "active"
+                  },
+                  "proofStatus": "verified",
+                  "deliveries": [],
+                  "counts": {
+                    "requests": 19,
+                    "comments": 2,
+                    "events": 1,
+                    "saved": 1,
+                    "duplicates": 0
+                  },
+                  "cloudTipCommit": "c73a6183ff5b5acebe893d111de3ff5b8c134058",
+                  "trustDomain": "cd460fe40951144ee8c9d10a814074bc559c5f5bf01e9e81f8a2dc4ee78171cb",
+                  "controlReceipts": []
+                },
+                "lastAttempt": {
+                  "roundId": "3ec51056-6cb8-469f-a8d7-71f5b1108a0f",
+                  "status": "succeeded",
+                  "startedAt": "2026-11-30T09:06:07.730Z",
+                  "finishedAt": "2026-11-30T09:06:07.924Z",
+                  "requests": 19
+                },
+                "preserve": {
+                  "processed": [],
+                  "skipped": "no-deliveries"
+                }
+              },
+              "deliveryPreservation": [],
+              "stopRequests": [],
+              "publicationTemplate": null,
+              "issuePreview": {
+                "revision": 1,
+                "body": "# [OptraCall 外派工单] 核对固定合成快照并交回差异报告\n\n本工单由 OptraCall Host 依据用户已确认的冻结授权快照确定性生成；正文与授权逐字节一致，不含未确认内容。\n\n## 授权（用户已确认，只读，不随本轮扩大）\n\n- 业务目标：核对合成字段差异，保留UNKNOWN。\n- 工作片段：核对固定合成快照并交回差异报告\n- 范围：核对固定合成快照并交回差异报告\n- 禁做：不改生产，不联系真实人员，不扩大范围，不自动合并身份。\n- 交付/验收标准：交回可读报告、准确文件正文与已做/未做/失败/未知事项。\n- 企业：云杉企业 · 云合成\n- 仓库：synthetic/receiver-review（private）\n- 发布者账户（GitHub 稳定 ID）：100\n- 允许接单账户（GitHub 稳定 ID）：100\n- 有效期：2026-11-30T09:05:24.939Z 至 2026-12-01T09:05:24.782Z\n- 资源额度：24 小时内最多 1 项工作\n- 当前修订：1\n- 授权身份：grantId 9461d15a-dd66-4191-846f-8560bf860f8c · grantVersion 1 · workId efcaf995-e793-40a6-aec8-3f1f936a1737\n\n## 授权外发摘录（0 条）\n\n本次授权为零摘录：没有额外正文被批准外发，执行者只能依据本工单可读授权工作。\n\n## 领取与交付规则（optracall-work/v2）\n\n1. 主体身份取自 GitHub API envelope 的稳定账户 ID，正文自报的 principal 无效；只有允许接单账户可领取。\n2. claim：新建一条评论，正文含且仅含一个以 optracall-work/v2 标注的机器段，action=claim，携带 workId、revision=1、唯一 requestId；可附仅作审计的 agentInstance。云端裁定唯一有效领取并回 claimId/epoch/leaseDeadline。\n3. start/progress：领取确认后同一 claim/epoch 下新建评论上报；领取只表示\"已领取，待开工\"，明确开工回执后才显示执行中。\n4. renew/release：默认 30 分钟 lease，可续但不超过授权有效期；release 结束占用并保留已发生/UNKNOWN 事实，不自动重派。\n5. question：允许账户可有界询问；云端只收件，由原 Agent 在既有确切披露范围内回复。\n6. deliver：同一 claim/epoch 下新建评论，携带 deliveryId、facts(done/notDone/failed/unknown) 及文件清单（repo/commit(完整40位hex)/path/bytes/sha256/mediaType）或评论正文来源；按时提交以云端可信 acceptedAt 为准。\n7. 每个新请求必须是新建评论；修改/删除已有评论只留痕或冲突，不授新权、不追溯替换既有确认。同 requestId 同完整内容回原回执，任一实质内容不同即冲突。\n8. 本工单不提供、也不要求任何 OptraCall 本地/远端资产 MCP、本机服务入口或原项目目录访问；执行者仅依据本工单与上述确切摘录工作，不得据正文访问发布者内部系统。\n\nclaim 机器段内容模板：新建评论时，将下面 JSON 原样放进一个以 optracall-work/v2 标注的三反引号围栏内（替换 requestId 为唯一值），作为评论中唯一的机器段发送。\n\n{\"protocol\":\"optracall-work/v2\",\"action\":\"claim\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"requestId\":\"<替换为唯一 requestId>\",\"agentInstance\":\"<可选，仅审计>\"}\n\n## 发布者登记（register，仅供云端接单器登记，不是执行者动作）\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"register\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"projectId\":\"10337d8e-50c1-428d-bec6-d8b49fa26ec8\",\"taskId\":\"e7d16178-4e15-4251-a2de-d9d7c5567490\",\"repository\":\"synthetic/receiver-review\",\"publisherAccountId\":\"100\",\"allowedGitHubAccounts\":[\"100\"],\"goal\":\"核对合成字段差异，保留UNKNOWN。\",\"scope\":\"核对固定合成快照并交回差异报告\",\"forbidden\":\"不改生产，不联系真实人员，不扩大范围，不自动合并身份。\",\"criteria\":\"交回可读报告、准确文件正文与已做/未做/失败/未知事项。\",\"validFrom\":\"2026-11-30T09:05:24.939Z\",\"validUntil\":\"2026-12-01T09:05:24.782Z\",\"resourcePolicy\":{\"maxWorks\":1,\"windowHours\":24},\"disclosures\":[]}\n```",
+                "bodySha256": "43c961e9917d263a6f9734e4cd325e9d722f6f26a7cacf8b73b164ecaaf526f8"
+              }
+            }
+          ]
+        },
+        "pause": null,
+        "pull": {
+          "mode": "manual",
+          "polling": false
+        }
+      }
+    },
+    {
+      "at": "2026-11-30T09:06:08.748Z",
+      "url": "http://127.0.0.1:52457/api/projects/10337d8e-50c1-428d-bec6-d8b49fa26ec8/tasks/e7d16178-4e15-4251-a2de-d9d7c5567490/external-dispatch",
+      "status": 200,
+      "body": {
+        "summary": {
+          "projectId": "10337d8e-50c1-428d-bec6-d8b49fa26ec8",
+          "taskId": "e7d16178-4e15-4251-a2de-d9d7c5567490",
+          "internalChoice": null,
+          "works": [
+            {
+              "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+              "revision": 1,
+              "status": "authorized",
+              "summary": "核对固定合成快照并交回差异报告",
+              "grantId": "9461d15a-dd66-4191-846f-8560bf860f8c",
+              "grantVersion": 1,
+              "createdAt": "2026-11-30T09:05:24.941Z",
+              "publications": [
+                {
+                  "operationId": "17a1dc48-65a2-4355-a242-d205ebe62b72",
+                  "action": "issue-create",
+                  "status": "succeeded",
+                  "createdAt": "2026-11-30T09:05:25.172Z",
+                  "updatedAt": "2026-11-30T09:05:25.217Z",
+                  "issueId": "101"
+                }
+              ],
+              "claim": null,
+              "deliveryCount": 0,
+              "reviewCount": 0,
+              "latestReview": null,
+              "protocol": "optracall-work/v2",
+              "cloudPull": {
+                "lastSuccess": {
+                  "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+                  "roundId": "3ec51056-6cb8-469f-a8d7-71f5b1108a0f",
+                  "startedAt": "2026-11-30T09:06:07.730Z",
+                  "finishedAt": "2026-11-30T09:06:07.924Z",
+                  "pulledAt": "2026-11-30T09:06:07.924Z",
+                  "cloudStateCommit": "c73a6183ff5b5acebe893d111de3ff5b8c134058",
+                  "cloudSeq": 1,
+                  "cloudAcceptedAt": "2026-11-30T09:06:06.748Z",
+                  "phase": "claimed",
+                  "revision": 1,
+                  "claim": {
+                    "claimId": "claim-efcaf995-e793-40a6-aec8-3f1f936a1737-r1-e1",
+                    "principal": "100",
+                    "epoch": 1,
+                    "leaseDeadline": "2026-11-30T09:36:06.748Z",
+                    "status": "active"
+                  },
+                  "proofStatus": "verified",
+                  "deliveries": [],
+                  "counts": {
+                    "requests": 19,
+                    "comments": 2,
+                    "events": 1,
+                    "saved": 1,
+                    "duplicates": 0
+                  },
+                  "cloudTipCommit": "c73a6183ff5b5acebe893d111de3ff5b8c134058",
+                  "trustDomain": "cd460fe40951144ee8c9d10a814074bc559c5f5bf01e9e81f8a2dc4ee78171cb",
+                  "controlReceipts": []
+                },
+                "lastAttempt": {
+                  "roundId": "3ec51056-6cb8-469f-a8d7-71f5b1108a0f",
+                  "status": "succeeded",
+                  "startedAt": "2026-11-30T09:06:07.730Z",
+                  "finishedAt": "2026-11-30T09:06:07.924Z",
+                  "requests": 19
+                },
+                "preserve": {
+                  "processed": [],
+                  "skipped": "no-deliveries"
+                }
+              },
+              "deliveryPreservation": [],
+              "stopRequests": [],
+              "publicationTemplate": null,
+              "issuePreview": {
+                "revision": 1,
+                "body": "# [OptraCall 外派工单] 核对固定合成快照并交回差异报告\n\n本工单由 OptraCall Host 依据用户已确认的冻结授权快照确定性生成；正文与授权逐字节一致，不含未确认内容。\n\n## 授权（用户已确认，只读，不随本轮扩大）\n\n- 业务目标：核对合成字段差异，保留UNKNOWN。\n- 工作片段：核对固定合成快照并交回差异报告\n- 范围：核对固定合成快照并交回差异报告\n- 禁做：不改生产，不联系真实人员，不扩大范围，不自动合并身份。\n- 交付/验收标准：交回可读报告、准确文件正文与已做/未做/失败/未知事项。\n- 企业：云杉企业 · 云合成\n- 仓库：synthetic/receiver-review（private）\n- 发布者账户（GitHub 稳定 ID）：100\n- 允许接单账户（GitHub 稳定 ID）：100\n- 有效期：2026-11-30T09:05:24.939Z 至 2026-12-01T09:05:24.782Z\n- 资源额度：24 小时内最多 1 项工作\n- 当前修订：1\n- 授权身份：grantId 9461d15a-dd66-4191-846f-8560bf860f8c · grantVersion 1 · workId efcaf995-e793-40a6-aec8-3f1f936a1737\n\n## 授权外发摘录（0 条）\n\n本次授权为零摘录：没有额外正文被批准外发，执行者只能依据本工单可读授权工作。\n\n## 领取与交付规则（optracall-work/v2）\n\n1. 主体身份取自 GitHub API envelope 的稳定账户 ID，正文自报的 principal 无效；只有允许接单账户可领取。\n2. claim：新建一条评论，正文含且仅含一个以 optracall-work/v2 标注的机器段，action=claim，携带 workId、revision=1、唯一 requestId；可附仅作审计的 agentInstance。云端裁定唯一有效领取并回 claimId/epoch/leaseDeadline。\n3. start/progress：领取确认后同一 claim/epoch 下新建评论上报；领取只表示\"已领取，待开工\"，明确开工回执后才显示执行中。\n4. renew/release：默认 30 分钟 lease，可续但不超过授权有效期；release 结束占用并保留已发生/UNKNOWN 事实，不自动重派。\n5. question：允许账户可有界询问；云端只收件，由原 Agent 在既有确切披露范围内回复。\n6. deliver：同一 claim/epoch 下新建评论，携带 deliveryId、facts(done/notDone/failed/unknown) 及文件清单（repo/commit(完整40位hex)/path/bytes/sha256/mediaType）或评论正文来源；按时提交以云端可信 acceptedAt 为准。\n7. 每个新请求必须是新建评论；修改/删除已有评论只留痕或冲突，不授新权、不追溯替换既有确认。同 requestId 同完整内容回原回执，任一实质内容不同即冲突。\n8. 本工单不提供、也不要求任何 OptraCall 本地/远端资产 MCP、本机服务入口或原项目目录访问；执行者仅依据本工单与上述确切摘录工作，不得据正文访问发布者内部系统。\n\nclaim 机器段内容模板：新建评论时，将下面 JSON 原样放进一个以 optracall-work/v2 标注的三反引号围栏内（替换 requestId 为唯一值），作为评论中唯一的机器段发送。\n\n{\"protocol\":\"optracall-work/v2\",\"action\":\"claim\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"requestId\":\"<替换为唯一 requestId>\",\"agentInstance\":\"<可选，仅审计>\"}\n\n## 发布者登记（register，仅供云端接单器登记，不是执行者动作）\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"register\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"projectId\":\"10337d8e-50c1-428d-bec6-d8b49fa26ec8\",\"taskId\":\"e7d16178-4e15-4251-a2de-d9d7c5567490\",\"repository\":\"synthetic/receiver-review\",\"publisherAccountId\":\"100\",\"allowedGitHubAccounts\":[\"100\"],\"goal\":\"核对合成字段差异，保留UNKNOWN。\",\"scope\":\"核对固定合成快照并交回差异报告\",\"forbidden\":\"不改生产，不联系真实人员，不扩大范围，不自动合并身份。\",\"criteria\":\"交回可读报告、准确文件正文与已做/未做/失败/未知事项。\",\"validFrom\":\"2026-11-30T09:05:24.939Z\",\"validUntil\":\"2026-12-01T09:05:24.782Z\",\"resourcePolicy\":{\"maxWorks\":1,\"windowHours\":24},\"disclosures\":[]}\n```",
+                "bodySha256": "43c961e9917d263a6f9734e4cd325e9d722f6f26a7cacf8b73b164ecaaf526f8"
+              }
+            }
+          ]
+        },
+        "pause": null,
+        "pull": {
+          "mode": "manual",
+          "polling": false
+        }
+      }
+    },
+    {
+      "at": "2026-11-30T09:06:09.132Z",
+      "url": "http://127.0.0.1:52457/api/projects/10337d8e-50c1-428d-bec6-d8b49fa26ec8/tasks/e7d16178-4e15-4251-a2de-d9d7c5567490/external-dispatch",
+      "status": 200,
+      "body": {
+        "summary": {
+          "projectId": "10337d8e-50c1-428d-bec6-d8b49fa26ec8",
+          "taskId": "e7d16178-4e15-4251-a2de-d9d7c5567490",
+          "internalChoice": null,
+          "works": [
+            {
+              "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+              "revision": 1,
+              "status": "authorized",
+              "summary": "核对固定合成快照并交回差异报告",
+              "grantId": "9461d15a-dd66-4191-846f-8560bf860f8c",
+              "grantVersion": 1,
+              "createdAt": "2026-11-30T09:05:24.941Z",
+              "publications": [
+                {
+                  "operationId": "17a1dc48-65a2-4355-a242-d205ebe62b72",
+                  "action": "issue-create",
+                  "status": "succeeded",
+                  "createdAt": "2026-11-30T09:05:25.172Z",
+                  "updatedAt": "2026-11-30T09:05:25.217Z",
+                  "issueId": "101"
+                }
+              ],
+              "claim": null,
+              "deliveryCount": 0,
+              "reviewCount": 0,
+              "latestReview": null,
+              "protocol": "optracall-work/v2",
+              "cloudPull": {
+                "lastSuccess": {
+                  "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+                  "roundId": "3ec51056-6cb8-469f-a8d7-71f5b1108a0f",
+                  "startedAt": "2026-11-30T09:06:07.730Z",
+                  "finishedAt": "2026-11-30T09:06:07.924Z",
+                  "pulledAt": "2026-11-30T09:06:07.924Z",
+                  "cloudStateCommit": "c73a6183ff5b5acebe893d111de3ff5b8c134058",
+                  "cloudSeq": 1,
+                  "cloudAcceptedAt": "2026-11-30T09:06:06.748Z",
+                  "phase": "claimed",
+                  "revision": 1,
+                  "claim": {
+                    "claimId": "claim-efcaf995-e793-40a6-aec8-3f1f936a1737-r1-e1",
+                    "principal": "100",
+                    "epoch": 1,
+                    "leaseDeadline": "2026-11-30T09:36:06.748Z",
+                    "status": "active"
+                  },
+                  "proofStatus": "verified",
+                  "deliveries": [],
+                  "counts": {
+                    "requests": 19,
+                    "comments": 2,
+                    "events": 1,
+                    "saved": 1,
+                    "duplicates": 0
+                  },
+                  "cloudTipCommit": "c73a6183ff5b5acebe893d111de3ff5b8c134058",
+                  "trustDomain": "cd460fe40951144ee8c9d10a814074bc559c5f5bf01e9e81f8a2dc4ee78171cb",
+                  "controlReceipts": []
+                },
+                "lastAttempt": {
+                  "roundId": "3ec51056-6cb8-469f-a8d7-71f5b1108a0f",
+                  "status": "succeeded",
+                  "startedAt": "2026-11-30T09:06:07.730Z",
+                  "finishedAt": "2026-11-30T09:06:07.924Z",
+                  "requests": 19
+                },
+                "preserve": {
+                  "processed": [],
+                  "skipped": "no-deliveries"
+                }
+              },
+              "deliveryPreservation": [],
+              "stopRequests": [],
+              "publicationTemplate": null,
+              "issuePreview": {
+                "revision": 1,
+                "body": "# [OptraCall 外派工单] 核对固定合成快照并交回差异报告\n\n本工单由 OptraCall Host 依据用户已确认的冻结授权快照确定性生成；正文与授权逐字节一致，不含未确认内容。\n\n## 授权（用户已确认，只读，不随本轮扩大）\n\n- 业务目标：核对合成字段差异，保留UNKNOWN。\n- 工作片段：核对固定合成快照并交回差异报告\n- 范围：核对固定合成快照并交回差异报告\n- 禁做：不改生产，不联系真实人员，不扩大范围，不自动合并身份。\n- 交付/验收标准：交回可读报告、准确文件正文与已做/未做/失败/未知事项。\n- 企业：云杉企业 · 云合成\n- 仓库：synthetic/receiver-review（private）\n- 发布者账户（GitHub 稳定 ID）：100\n- 允许接单账户（GitHub 稳定 ID）：100\n- 有效期：2026-11-30T09:05:24.939Z 至 2026-12-01T09:05:24.782Z\n- 资源额度：24 小时内最多 1 项工作\n- 当前修订：1\n- 授权身份：grantId 9461d15a-dd66-4191-846f-8560bf860f8c · grantVersion 1 · workId efcaf995-e793-40a6-aec8-3f1f936a1737\n\n## 授权外发摘录（0 条）\n\n本次授权为零摘录：没有额外正文被批准外发，执行者只能依据本工单可读授权工作。\n\n## 领取与交付规则（optracall-work/v2）\n\n1. 主体身份取自 GitHub API envelope 的稳定账户 ID，正文自报的 principal 无效；只有允许接单账户可领取。\n2. claim：新建一条评论，正文含且仅含一个以 optracall-work/v2 标注的机器段，action=claim，携带 workId、revision=1、唯一 requestId；可附仅作审计的 agentInstance。云端裁定唯一有效领取并回 claimId/epoch/leaseDeadline。\n3. start/progress：领取确认后同一 claim/epoch 下新建评论上报；领取只表示\"已领取，待开工\"，明确开工回执后才显示执行中。\n4. renew/release：默认 30 分钟 lease，可续但不超过授权有效期；release 结束占用并保留已发生/UNKNOWN 事实，不自动重派。\n5. question：允许账户可有界询问；云端只收件，由原 Agent 在既有确切披露范围内回复。\n6. deliver：同一 claim/epoch 下新建评论，携带 deliveryId、facts(done/notDone/failed/unknown) 及文件清单（repo/commit(完整40位hex)/path/bytes/sha256/mediaType）或评论正文来源；按时提交以云端可信 acceptedAt 为准。\n7. 每个新请求必须是新建评论；修改/删除已有评论只留痕或冲突，不授新权、不追溯替换既有确认。同 requestId 同完整内容回原回执，任一实质内容不同即冲突。\n8. 本工单不提供、也不要求任何 OptraCall 本地/远端资产 MCP、本机服务入口或原项目目录访问；执行者仅依据本工单与上述确切摘录工作，不得据正文访问发布者内部系统。\n\nclaim 机器段内容模板：新建评论时，将下面 JSON 原样放进一个以 optracall-work/v2 标注的三反引号围栏内（替换 requestId 为唯一值），作为评论中唯一的机器段发送。\n\n{\"protocol\":\"optracall-work/v2\",\"action\":\"claim\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"requestId\":\"<替换为唯一 requestId>\",\"agentInstance\":\"<可选，仅审计>\"}\n\n## 发布者登记（register，仅供云端接单器登记，不是执行者动作）\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"register\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"projectId\":\"10337d8e-50c1-428d-bec6-d8b49fa26ec8\",\"taskId\":\"e7d16178-4e15-4251-a2de-d9d7c5567490\",\"repository\":\"synthetic/receiver-review\",\"publisherAccountId\":\"100\",\"allowedGitHubAccounts\":[\"100\"],\"goal\":\"核对合成字段差异，保留UNKNOWN。\",\"scope\":\"核对固定合成快照并交回差异报告\",\"forbidden\":\"不改生产，不联系真实人员，不扩大范围，不自动合并身份。\",\"criteria\":\"交回可读报告、准确文件正文与已做/未做/失败/未知事项。\",\"validFrom\":\"2026-11-30T09:05:24.939Z\",\"validUntil\":\"2026-12-01T09:05:24.782Z\",\"resourcePolicy\":{\"maxWorks\":1,\"windowHours\":24},\"disclosures\":[]}\n```",
+                "bodySha256": "43c961e9917d263a6f9734e4cd325e9d722f6f26a7cacf8b73b164ecaaf526f8"
+              }
+            }
+          ]
+        },
+        "pause": null,
+        "pull": {
+          "mode": "manual",
+          "polling": false
+        }
+      }
+    },
+    {
+      "at": "2026-11-30T09:06:10.117Z",
+      "url": "http://127.0.0.1:52457/api/projects/10337d8e-50c1-428d-bec6-d8b49fa26ec8/tasks/e7d16178-4e15-4251-a2de-d9d7c5567490/external-dispatch/works/efcaf995-e793-40a6-aec8-3f1f936a1737/pull",
+      "status": 200,
+      "body": {
+        "pull": {
+          "status": "succeeded",
+          "snapshot": {
+            "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+            "roundId": "1012debb-0530-4b8e-8d41-cfc3fc7c37dc",
+            "startedAt": "2026-11-30T09:06:09.864Z",
+            "finishedAt": "2026-11-30T09:06:10.105Z",
+            "pulledAt": "2026-11-30T09:06:10.105Z",
+            "cloudStateCommit": "82961db8dc2384039bc55b46581e9770d1581505",
+            "cloudTipCommit": "82961db8dc2384039bc55b46581e9770d1581505",
+            "trustDomain": "cd460fe40951144ee8c9d10a814074bc559c5f5bf01e9e81f8a2dc4ee78171cb",
+            "cloudSeq": 2,
+            "cloudAcceptedAt": "2026-11-30T09:06:09.135Z",
+            "phase": "running",
+            "revision": 1,
+            "claim": {
+              "claimId": "claim-efcaf995-e793-40a6-aec8-3f1f936a1737-r1-e1",
+              "principal": "100",
+              "epoch": 1,
+              "leaseDeadline": "2026-11-30T09:36:06.748Z",
+              "status": "active"
+            },
+            "proofStatus": "verified",
+            "deliveries": [],
+            "controlReceipts": [],
+            "counts": {
+              "requests": 19,
+              "comments": 4,
+              "events": 2,
+              "saved": 1,
+              "duplicates": 1
+            }
+          },
+          "record": {
+            "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+            "lastAttempt": {
+              "roundId": "1012debb-0530-4b8e-8d41-cfc3fc7c37dc",
+              "status": "succeeded",
+              "startedAt": "2026-11-30T09:06:09.864Z",
+              "finishedAt": "2026-11-30T09:06:10.105Z",
+              "requests": 19
+            },
+            "lastSuccess": {
+              "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+              "roundId": "1012debb-0530-4b8e-8d41-cfc3fc7c37dc",
+              "startedAt": "2026-11-30T09:06:09.864Z",
+              "finishedAt": "2026-11-30T09:06:10.105Z",
+              "pulledAt": "2026-11-30T09:06:10.105Z",
+              "cloudStateCommit": "82961db8dc2384039bc55b46581e9770d1581505",
+              "cloudSeq": 2,
+              "cloudAcceptedAt": "2026-11-30T09:06:09.135Z",
+              "phase": "running",
+              "revision": 1,
+              "claim": {
+                "claimId": "claim-efcaf995-e793-40a6-aec8-3f1f936a1737-r1-e1",
+                "principal": "100",
+                "epoch": 1,
+                "leaseDeadline": "2026-11-30T09:36:06.748Z",
+                "status": "active"
+              },
+              "proofStatus": "verified",
+              "deliveries": [],
+              "counts": {
+                "requests": 19,
+                "comments": 4,
+                "events": 2,
+                "saved": 1,
+                "duplicates": 1
+              },
+              "cloudTipCommit": "82961db8dc2384039bc55b46581e9770d1581505",
+              "trustDomain": "cd460fe40951144ee8c9d10a814074bc559c5f5bf01e9e81f8a2dc4ee78171cb",
+              "controlReceipts": []
+            }
+          },
+          "report": {
+            "preserve": {
+              "processed": [],
+              "skipped": "no-deliveries"
+            }
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-30T09:06:10.137Z",
+      "url": "http://127.0.0.1:52457/api/projects/10337d8e-50c1-428d-bec6-d8b49fa26ec8/tasks/e7d16178-4e15-4251-a2de-d9d7c5567490/external-dispatch",
+      "status": 200,
+      "body": {
+        "summary": {
+          "projectId": "10337d8e-50c1-428d-bec6-d8b49fa26ec8",
+          "taskId": "e7d16178-4e15-4251-a2de-d9d7c5567490",
+          "internalChoice": null,
+          "works": [
+            {
+              "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+              "revision": 1,
+              "status": "authorized",
+              "summary": "核对固定合成快照并交回差异报告",
+              "grantId": "9461d15a-dd66-4191-846f-8560bf860f8c",
+              "grantVersion": 1,
+              "createdAt": "2026-11-30T09:05:24.941Z",
+              "publications": [
+                {
+                  "operationId": "17a1dc48-65a2-4355-a242-d205ebe62b72",
+                  "action": "issue-create",
+                  "status": "succeeded",
+                  "createdAt": "2026-11-30T09:05:25.172Z",
+                  "updatedAt": "2026-11-30T09:05:25.217Z",
+                  "issueId": "101"
+                }
+              ],
+              "claim": null,
+              "deliveryCount": 0,
+              "reviewCount": 0,
+              "latestReview": null,
+              "protocol": "optracall-work/v2",
+              "cloudPull": {
+                "lastSuccess": {
+                  "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+                  "roundId": "1012debb-0530-4b8e-8d41-cfc3fc7c37dc",
+                  "startedAt": "2026-11-30T09:06:09.864Z",
+                  "finishedAt": "2026-11-30T09:06:10.105Z",
+                  "pulledAt": "2026-11-30T09:06:10.105Z",
+                  "cloudStateCommit": "82961db8dc2384039bc55b46581e9770d1581505",
+                  "cloudSeq": 2,
+                  "cloudAcceptedAt": "2026-11-30T09:06:09.135Z",
+                  "phase": "running",
+                  "revision": 1,
+                  "claim": {
+                    "claimId": "claim-efcaf995-e793-40a6-aec8-3f1f936a1737-r1-e1",
+                    "principal": "100",
+                    "epoch": 1,
+                    "leaseDeadline": "2026-11-30T09:36:06.748Z",
+                    "status": "active"
+                  },
+                  "proofStatus": "verified",
+                  "deliveries": [],
+                  "counts": {
+                    "requests": 19,
+                    "comments": 4,
+                    "events": 2,
+                    "saved": 1,
+                    "duplicates": 1
+                  },
+                  "cloudTipCommit": "82961db8dc2384039bc55b46581e9770d1581505",
+                  "trustDomain": "cd460fe40951144ee8c9d10a814074bc559c5f5bf01e9e81f8a2dc4ee78171cb",
+                  "controlReceipts": []
+                },
+                "lastAttempt": {
+                  "roundId": "1012debb-0530-4b8e-8d41-cfc3fc7c37dc",
+                  "status": "succeeded",
+                  "startedAt": "2026-11-30T09:06:09.864Z",
+                  "finishedAt": "2026-11-30T09:06:10.105Z",
+                  "requests": 19
+                },
+                "preserve": {
+                  "processed": [],
+                  "skipped": "no-deliveries"
+                }
+              },
+              "deliveryPreservation": [],
+              "stopRequests": [],
+              "publicationTemplate": null,
+              "issuePreview": {
+                "revision": 1,
+                "body": "# [OptraCall 外派工单] 核对固定合成快照并交回差异报告\n\n本工单由 OptraCall Host 依据用户已确认的冻结授权快照确定性生成；正文与授权逐字节一致，不含未确认内容。\n\n## 授权（用户已确认，只读，不随本轮扩大）\n\n- 业务目标：核对合成字段差异，保留UNKNOWN。\n- 工作片段：核对固定合成快照并交回差异报告\n- 范围：核对固定合成快照并交回差异报告\n- 禁做：不改生产，不联系真实人员，不扩大范围，不自动合并身份。\n- 交付/验收标准：交回可读报告、准确文件正文与已做/未做/失败/未知事项。\n- 企业：云杉企业 · 云合成\n- 仓库：synthetic/receiver-review（private）\n- 发布者账户（GitHub 稳定 ID）：100\n- 允许接单账户（GitHub 稳定 ID）：100\n- 有效期：2026-11-30T09:05:24.939Z 至 2026-12-01T09:05:24.782Z\n- 资源额度：24 小时内最多 1 项工作\n- 当前修订：1\n- 授权身份：grantId 9461d15a-dd66-4191-846f-8560bf860f8c · grantVersion 1 · workId efcaf995-e793-40a6-aec8-3f1f936a1737\n\n## 授权外发摘录（0 条）\n\n本次授权为零摘录：没有额外正文被批准外发，执行者只能依据本工单可读授权工作。\n\n## 领取与交付规则（optracall-work/v2）\n\n1. 主体身份取自 GitHub API envelope 的稳定账户 ID，正文自报的 principal 无效；只有允许接单账户可领取。\n2. claim：新建一条评论，正文含且仅含一个以 optracall-work/v2 标注的机器段，action=claim，携带 workId、revision=1、唯一 requestId；可附仅作审计的 agentInstance。云端裁定唯一有效领取并回 claimId/epoch/leaseDeadline。\n3. start/progress：领取确认后同一 claim/epoch 下新建评论上报；领取只表示\"已领取，待开工\"，明确开工回执后才显示执行中。\n4. renew/release：默认 30 分钟 lease，可续但不超过授权有效期；release 结束占用并保留已发生/UNKNOWN 事实，不自动重派。\n5. question：允许账户可有界询问；云端只收件，由原 Agent 在既有确切披露范围内回复。\n6. deliver：同一 claim/epoch 下新建评论，携带 deliveryId、facts(done/notDone/failed/unknown) 及文件清单（repo/commit(完整40位hex)/path/bytes/sha256/mediaType）或评论正文来源；按时提交以云端可信 acceptedAt 为准。\n7. 每个新请求必须是新建评论；修改/删除已有评论只留痕或冲突，不授新权、不追溯替换既有确认。同 requestId 同完整内容回原回执，任一实质内容不同即冲突。\n8. 本工单不提供、也不要求任何 OptraCall 本地/远端资产 MCP、本机服务入口或原项目目录访问；执行者仅依据本工单与上述确切摘录工作，不得据正文访问发布者内部系统。\n\nclaim 机器段内容模板：新建评论时，将下面 JSON 原样放进一个以 optracall-work/v2 标注的三反引号围栏内（替换 requestId 为唯一值），作为评论中唯一的机器段发送。\n\n{\"protocol\":\"optracall-work/v2\",\"action\":\"claim\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"requestId\":\"<替换为唯一 requestId>\",\"agentInstance\":\"<可选，仅审计>\"}\n\n## 发布者登记（register，仅供云端接单器登记，不是执行者动作）\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"register\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"projectId\":\"10337d8e-50c1-428d-bec6-d8b49fa26ec8\",\"taskId\":\"e7d16178-4e15-4251-a2de-d9d7c5567490\",\"repository\":\"synthetic/receiver-review\",\"publisherAccountId\":\"100\",\"allowedGitHubAccounts\":[\"100\"],\"goal\":\"核对合成字段差异，保留UNKNOWN。\",\"scope\":\"核对固定合成快照并交回差异报告\",\"forbidden\":\"不改生产，不联系真实人员，不扩大范围，不自动合并身份。\",\"criteria\":\"交回可读报告、准确文件正文与已做/未做/失败/未知事项。\",\"validFrom\":\"2026-11-30T09:05:24.939Z\",\"validUntil\":\"2026-12-01T09:05:24.782Z\",\"resourcePolicy\":{\"maxWorks\":1,\"windowHours\":24},\"disclosures\":[]}\n```",
+                "bodySha256": "43c961e9917d263a6f9734e4cd325e9d722f6f26a7cacf8b73b164ecaaf526f8"
+              }
+            }
+          ]
+        },
+        "pause": null,
+        "pull": {
+          "mode": "manual",
+          "polling": false
+        }
+      }
+    },
+    {
+      "at": "2026-11-30T09:06:10.920Z",
+      "url": "http://127.0.0.1:52457/api/projects/10337d8e-50c1-428d-bec6-d8b49fa26ec8/tasks/e7d16178-4e15-4251-a2de-d9d7c5567490/external-dispatch/works/efcaf995-e793-40a6-aec8-3f1f936a1737/pull",
+      "status": 200,
+      "body": {
+        "pull": {
+          "status": "failed",
+          "reason": "cloud_proof_unproven",
+          "record": {
+            "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+            "lastAttempt": {
+              "roundId": "508c3f14-6d9e-4328-9055-28d46f6adcb6",
+              "status": "failed",
+              "startedAt": "2026-11-30T09:06:10.823Z",
+              "finishedAt": "2026-11-30T09:06:10.913Z",
+              "reason": "cloud_proof_unproven",
+              "requests": 8
+            },
+            "lastSuccess": {
+              "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+              "roundId": "1012debb-0530-4b8e-8d41-cfc3fc7c37dc",
+              "startedAt": "2026-11-30T09:06:09.864Z",
+              "finishedAt": "2026-11-30T09:06:10.105Z",
+              "pulledAt": "2026-11-30T09:06:10.105Z",
+              "cloudStateCommit": "82961db8dc2384039bc55b46581e9770d1581505",
+              "cloudSeq": 2,
+              "cloudAcceptedAt": "2026-11-30T09:06:09.135Z",
+              "phase": "running",
+              "revision": 1,
+              "claim": {
+                "claimId": "claim-efcaf995-e793-40a6-aec8-3f1f936a1737-r1-e1",
+                "principal": "100",
+                "epoch": 1,
+                "leaseDeadline": "2026-11-30T09:36:06.748Z",
+                "status": "active"
+              },
+              "proofStatus": "verified",
+              "deliveries": [],
+              "counts": {
+                "requests": 19,
+                "comments": 4,
+                "events": 2,
+                "saved": 1,
+                "duplicates": 1
+              },
+              "cloudTipCommit": "82961db8dc2384039bc55b46581e9770d1581505",
+              "trustDomain": "cd460fe40951144ee8c9d10a814074bc559c5f5bf01e9e81f8a2dc4ee78171cb",
+              "controlReceipts": []
+            },
+            "preserve": {
+              "processed": [],
+              "skipped": "no-deliveries"
+            }
+          },
+          "requests": 8
+        }
+      }
+    },
+    {
+      "at": "2026-11-30T09:06:10.938Z",
+      "url": "http://127.0.0.1:52457/api/projects/10337d8e-50c1-428d-bec6-d8b49fa26ec8/tasks/e7d16178-4e15-4251-a2de-d9d7c5567490/external-dispatch",
+      "status": 200,
+      "body": {
+        "summary": {
+          "projectId": "10337d8e-50c1-428d-bec6-d8b49fa26ec8",
+          "taskId": "e7d16178-4e15-4251-a2de-d9d7c5567490",
+          "internalChoice": null,
+          "works": [
+            {
+              "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+              "revision": 1,
+              "status": "authorized",
+              "summary": "核对固定合成快照并交回差异报告",
+              "grantId": "9461d15a-dd66-4191-846f-8560bf860f8c",
+              "grantVersion": 1,
+              "createdAt": "2026-11-30T09:05:24.941Z",
+              "publications": [
+                {
+                  "operationId": "17a1dc48-65a2-4355-a242-d205ebe62b72",
+                  "action": "issue-create",
+                  "status": "succeeded",
+                  "createdAt": "2026-11-30T09:05:25.172Z",
+                  "updatedAt": "2026-11-30T09:05:25.217Z",
+                  "issueId": "101"
+                }
+              ],
+              "claim": null,
+              "deliveryCount": 0,
+              "reviewCount": 0,
+              "latestReview": null,
+              "protocol": "optracall-work/v2",
+              "cloudPull": {
+                "lastSuccess": {
+                  "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+                  "roundId": "1012debb-0530-4b8e-8d41-cfc3fc7c37dc",
+                  "startedAt": "2026-11-30T09:06:09.864Z",
+                  "finishedAt": "2026-11-30T09:06:10.105Z",
+                  "pulledAt": "2026-11-30T09:06:10.105Z",
+                  "cloudStateCommit": "82961db8dc2384039bc55b46581e9770d1581505",
+                  "cloudSeq": 2,
+                  "cloudAcceptedAt": "2026-11-30T09:06:09.135Z",
+                  "phase": "running",
+                  "revision": 1,
+                  "claim": {
+                    "claimId": "claim-efcaf995-e793-40a6-aec8-3f1f936a1737-r1-e1",
+                    "principal": "100",
+                    "epoch": 1,
+                    "leaseDeadline": "2026-11-30T09:36:06.748Z",
+                    "status": "active"
+                  },
+                  "proofStatus": "verified",
+                  "deliveries": [],
+                  "counts": {
+                    "requests": 19,
+                    "comments": 4,
+                    "events": 2,
+                    "saved": 1,
+                    "duplicates": 1
+                  },
+                  "cloudTipCommit": "82961db8dc2384039bc55b46581e9770d1581505",
+                  "trustDomain": "cd460fe40951144ee8c9d10a814074bc559c5f5bf01e9e81f8a2dc4ee78171cb",
+                  "controlReceipts": []
+                },
+                "lastAttempt": {
+                  "roundId": "508c3f14-6d9e-4328-9055-28d46f6adcb6",
+                  "status": "failed",
+                  "startedAt": "2026-11-30T09:06:10.823Z",
+                  "finishedAt": "2026-11-30T09:06:10.913Z",
+                  "reason": "cloud_proof_unproven",
+                  "requests": 8
+                },
+                "preserve": {
+                  "processed": [],
+                  "skipped": "no-deliveries"
+                }
+              },
+              "deliveryPreservation": [],
+              "stopRequests": [],
+              "publicationTemplate": null,
+              "issuePreview": {
+                "revision": 1,
+                "body": "# [OptraCall 外派工单] 核对固定合成快照并交回差异报告\n\n本工单由 OptraCall Host 依据用户已确认的冻结授权快照确定性生成；正文与授权逐字节一致，不含未确认内容。\n\n## 授权（用户已确认，只读，不随本轮扩大）\n\n- 业务目标：核对合成字段差异，保留UNKNOWN。\n- 工作片段：核对固定合成快照并交回差异报告\n- 范围：核对固定合成快照并交回差异报告\n- 禁做：不改生产，不联系真实人员，不扩大范围，不自动合并身份。\n- 交付/验收标准：交回可读报告、准确文件正文与已做/未做/失败/未知事项。\n- 企业：云杉企业 · 云合成\n- 仓库：synthetic/receiver-review（private）\n- 发布者账户（GitHub 稳定 ID）：100\n- 允许接单账户（GitHub 稳定 ID）：100\n- 有效期：2026-11-30T09:05:24.939Z 至 2026-12-01T09:05:24.782Z\n- 资源额度：24 小时内最多 1 项工作\n- 当前修订：1\n- 授权身份：grantId 9461d15a-dd66-4191-846f-8560bf860f8c · grantVersion 1 · workId efcaf995-e793-40a6-aec8-3f1f936a1737\n\n## 授权外发摘录（0 条）\n\n本次授权为零摘录：没有额外正文被批准外发，执行者只能依据本工单可读授权工作。\n\n## 领取与交付规则（optracall-work/v2）\n\n1. 主体身份取自 GitHub API envelope 的稳定账户 ID，正文自报的 principal 无效；只有允许接单账户可领取。\n2. claim：新建一条评论，正文含且仅含一个以 optracall-work/v2 标注的机器段，action=claim，携带 workId、revision=1、唯一 requestId；可附仅作审计的 agentInstance。云端裁定唯一有效领取并回 claimId/epoch/leaseDeadline。\n3. start/progress：领取确认后同一 claim/epoch 下新建评论上报；领取只表示\"已领取，待开工\"，明确开工回执后才显示执行中。\n4. renew/release：默认 30 分钟 lease，可续但不超过授权有效期；release 结束占用并保留已发生/UNKNOWN 事实，不自动重派。\n5. question：允许账户可有界询问；云端只收件，由原 Agent 在既有确切披露范围内回复。\n6. deliver：同一 claim/epoch 下新建评论，携带 deliveryId、facts(done/notDone/failed/unknown) 及文件清单（repo/commit(完整40位hex)/path/bytes/sha256/mediaType）或评论正文来源；按时提交以云端可信 acceptedAt 为准。\n7. 每个新请求必须是新建评论；修改/删除已有评论只留痕或冲突，不授新权、不追溯替换既有确认。同 requestId 同完整内容回原回执，任一实质内容不同即冲突。\n8. 本工单不提供、也不要求任何 OptraCall 本地/远端资产 MCP、本机服务入口或原项目目录访问；执行者仅依据本工单与上述确切摘录工作，不得据正文访问发布者内部系统。\n\nclaim 机器段内容模板：新建评论时，将下面 JSON 原样放进一个以 optracall-work/v2 标注的三反引号围栏内（替换 requestId 为唯一值），作为评论中唯一的机器段发送。\n\n{\"protocol\":\"optracall-work/v2\",\"action\":\"claim\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"requestId\":\"<替换为唯一 requestId>\",\"agentInstance\":\"<可选，仅审计>\"}\n\n## 发布者登记（register，仅供云端接单器登记，不是执行者动作）\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"register\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"projectId\":\"10337d8e-50c1-428d-bec6-d8b49fa26ec8\",\"taskId\":\"e7d16178-4e15-4251-a2de-d9d7c5567490\",\"repository\":\"synthetic/receiver-review\",\"publisherAccountId\":\"100\",\"allowedGitHubAccounts\":[\"100\"],\"goal\":\"核对合成字段差异，保留UNKNOWN。\",\"scope\":\"核对固定合成快照并交回差异报告\",\"forbidden\":\"不改生产，不联系真实人员，不扩大范围，不自动合并身份。\",\"criteria\":\"交回可读报告、准确文件正文与已做/未做/失败/未知事项。\",\"validFrom\":\"2026-11-30T09:05:24.939Z\",\"validUntil\":\"2026-12-01T09:05:24.782Z\",\"resourcePolicy\":{\"maxWorks\":1,\"windowHours\":24},\"disclosures\":[]}\n```",
+                "bodySha256": "43c961e9917d263a6f9734e4cd325e9d722f6f26a7cacf8b73b164ecaaf526f8"
+              }
+            }
+          ]
+        },
+        "pause": null,
+        "pull": {
+          "mode": "manual",
+          "polling": false
+        }
+      }
+    },
+    {
+      "at": "2026-11-30T09:06:12.701Z",
+      "url": "http://127.0.0.1:52457/api/projects/10337d8e-50c1-428d-bec6-d8b49fa26ec8/tasks/e7d16178-4e15-4251-a2de-d9d7c5567490/external-dispatch/works/efcaf995-e793-40a6-aec8-3f1f936a1737/pull",
+      "status": 200,
+      "body": {
+        "pull": {
+          "status": "succeeded",
+          "snapshot": {
+            "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+            "roundId": "4ba7401e-12bd-48b1-9dd1-cf24935eaa34",
+            "startedAt": "2026-11-30T09:06:12.362Z",
+            "finishedAt": "2026-11-30T09:06:12.650Z",
+            "pulledAt": "2026-11-30T09:06:12.650Z",
+            "cloudStateCommit": "82961db8dc2384039bc55b46581e9770d1581505",
+            "cloudTipCommit": "82961db8dc2384039bc55b46581e9770d1581505",
+            "trustDomain": "cd460fe40951144ee8c9d10a814074bc559c5f5bf01e9e81f8a2dc4ee78171cb",
+            "cloudSeq": 2,
+            "cloudAcceptedAt": "2026-11-30T09:06:09.135Z",
+            "phase": "running",
+            "revision": 1,
+            "claim": {
+              "claimId": "claim-efcaf995-e793-40a6-aec8-3f1f936a1737-r1-e1",
+              "principal": "100",
+              "epoch": 1,
+              "leaseDeadline": "2026-11-30T09:36:06.748Z",
+              "status": "active"
+            },
+            "proofStatus": "verified",
+            "deliveries": [],
+            "controlReceipts": [],
+            "counts": {
+              "requests": 19,
+              "comments": 4,
+              "events": 2,
+              "saved": 0,
+              "duplicates": 2
+            }
+          },
+          "record": {
+            "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+            "lastAttempt": {
+              "roundId": "4ba7401e-12bd-48b1-9dd1-cf24935eaa34",
+              "status": "succeeded",
+              "startedAt": "2026-11-30T09:06:12.362Z",
+              "finishedAt": "2026-11-30T09:06:12.650Z",
+              "requests": 19
+            },
+            "lastSuccess": {
+              "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+              "roundId": "4ba7401e-12bd-48b1-9dd1-cf24935eaa34",
+              "startedAt": "2026-11-30T09:06:12.362Z",
+              "finishedAt": "2026-11-30T09:06:12.650Z",
+              "pulledAt": "2026-11-30T09:06:12.650Z",
+              "cloudStateCommit": "82961db8dc2384039bc55b46581e9770d1581505",
+              "cloudSeq": 2,
+              "cloudAcceptedAt": "2026-11-30T09:06:09.135Z",
+              "phase": "running",
+              "revision": 1,
+              "claim": {
+                "claimId": "claim-efcaf995-e793-40a6-aec8-3f1f936a1737-r1-e1",
+                "principal": "100",
+                "epoch": 1,
+                "leaseDeadline": "2026-11-30T09:36:06.748Z",
+                "status": "active"
+              },
+              "proofStatus": "verified",
+              "deliveries": [],
+              "counts": {
+                "requests": 19,
+                "comments": 4,
+                "events": 2,
+                "saved": 0,
+                "duplicates": 2
+              },
+              "cloudTipCommit": "82961db8dc2384039bc55b46581e9770d1581505",
+              "trustDomain": "cd460fe40951144ee8c9d10a814074bc559c5f5bf01e9e81f8a2dc4ee78171cb",
+              "controlReceipts": []
+            }
+          },
+          "report": {
+            "preserve": {
+              "processed": [],
+              "skipped": "no-deliveries"
+            }
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-30T09:06:12.815Z",
+      "url": "http://127.0.0.1:52457/api/projects/10337d8e-50c1-428d-bec6-d8b49fa26ec8/tasks/e7d16178-4e15-4251-a2de-d9d7c5567490/external-dispatch",
+      "status": 200,
+      "body": {
+        "summary": {
+          "projectId": "10337d8e-50c1-428d-bec6-d8b49fa26ec8",
+          "taskId": "e7d16178-4e15-4251-a2de-d9d7c5567490",
+          "internalChoice": null,
+          "works": [
+            {
+              "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+              "revision": 1,
+              "status": "authorized",
+              "summary": "核对固定合成快照并交回差异报告",
+              "grantId": "9461d15a-dd66-4191-846f-8560bf860f8c",
+              "grantVersion": 1,
+              "createdAt": "2026-11-30T09:05:24.941Z",
+              "publications": [
+                {
+                  "operationId": "17a1dc48-65a2-4355-a242-d205ebe62b72",
+                  "action": "issue-create",
+                  "status": "succeeded",
+                  "createdAt": "2026-11-30T09:05:25.172Z",
+                  "updatedAt": "2026-11-30T09:05:25.217Z",
+                  "issueId": "101"
+                }
+              ],
+              "claim": null,
+              "deliveryCount": 0,
+              "reviewCount": 0,
+              "latestReview": null,
+              "protocol": "optracall-work/v2",
+              "cloudPull": {
+                "lastSuccess": {
+                  "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+                  "roundId": "4ba7401e-12bd-48b1-9dd1-cf24935eaa34",
+                  "startedAt": "2026-11-30T09:06:12.362Z",
+                  "finishedAt": "2026-11-30T09:06:12.650Z",
+                  "pulledAt": "2026-11-30T09:06:12.650Z",
+                  "cloudStateCommit": "82961db8dc2384039bc55b46581e9770d1581505",
+                  "cloudSeq": 2,
+                  "cloudAcceptedAt": "2026-11-30T09:06:09.135Z",
+                  "phase": "running",
+                  "revision": 1,
+                  "claim": {
+                    "claimId": "claim-efcaf995-e793-40a6-aec8-3f1f936a1737-r1-e1",
+                    "principal": "100",
+                    "epoch": 1,
+                    "leaseDeadline": "2026-11-30T09:36:06.748Z",
+                    "status": "active"
+                  },
+                  "proofStatus": "verified",
+                  "deliveries": [],
+                  "counts": {
+                    "requests": 19,
+                    "comments": 4,
+                    "events": 2,
+                    "saved": 0,
+                    "duplicates": 2
+                  },
+                  "cloudTipCommit": "82961db8dc2384039bc55b46581e9770d1581505",
+                  "trustDomain": "cd460fe40951144ee8c9d10a814074bc559c5f5bf01e9e81f8a2dc4ee78171cb",
+                  "controlReceipts": []
+                },
+                "lastAttempt": {
+                  "roundId": "4ba7401e-12bd-48b1-9dd1-cf24935eaa34",
+                  "status": "succeeded",
+                  "startedAt": "2026-11-30T09:06:12.362Z",
+                  "finishedAt": "2026-11-30T09:06:12.650Z",
+                  "requests": 19
+                },
+                "preserve": {
+                  "processed": [],
+                  "skipped": "no-deliveries"
+                }
+              },
+              "deliveryPreservation": [],
+              "stopRequests": [],
+              "publicationTemplate": null,
+              "issuePreview": {
+                "revision": 1,
+                "body": "# [OptraCall 外派工单] 核对固定合成快照并交回差异报告\n\n本工单由 OptraCall Host 依据用户已确认的冻结授权快照确定性生成；正文与授权逐字节一致，不含未确认内容。\n\n## 授权（用户已确认，只读，不随本轮扩大）\n\n- 业务目标：核对合成字段差异，保留UNKNOWN。\n- 工作片段：核对固定合成快照并交回差异报告\n- 范围：核对固定合成快照并交回差异报告\n- 禁做：不改生产，不联系真实人员，不扩大范围，不自动合并身份。\n- 交付/验收标准：交回可读报告、准确文件正文与已做/未做/失败/未知事项。\n- 企业：云杉企业 · 云合成\n- 仓库：synthetic/receiver-review（private）\n- 发布者账户（GitHub 稳定 ID）：100\n- 允许接单账户（GitHub 稳定 ID）：100\n- 有效期：2026-11-30T09:05:24.939Z 至 2026-12-01T09:05:24.782Z\n- 资源额度：24 小时内最多 1 项工作\n- 当前修订：1\n- 授权身份：grantId 9461d15a-dd66-4191-846f-8560bf860f8c · grantVersion 1 · workId efcaf995-e793-40a6-aec8-3f1f936a1737\n\n## 授权外发摘录（0 条）\n\n本次授权为零摘录：没有额外正文被批准外发，执行者只能依据本工单可读授权工作。\n\n## 领取与交付规则（optracall-work/v2）\n\n1. 主体身份取自 GitHub API envelope 的稳定账户 ID，正文自报的 principal 无效；只有允许接单账户可领取。\n2. claim：新建一条评论，正文含且仅含一个以 optracall-work/v2 标注的机器段，action=claim，携带 workId、revision=1、唯一 requestId；可附仅作审计的 agentInstance。云端裁定唯一有效领取并回 claimId/epoch/leaseDeadline。\n3. start/progress：领取确认后同一 claim/epoch 下新建评论上报；领取只表示\"已领取，待开工\"，明确开工回执后才显示执行中。\n4. renew/release：默认 30 分钟 lease，可续但不超过授权有效期；release 结束占用并保留已发生/UNKNOWN 事实，不自动重派。\n5. question：允许账户可有界询问；云端只收件，由原 Agent 在既有确切披露范围内回复。\n6. deliver：同一 claim/epoch 下新建评论，携带 deliveryId、facts(done/notDone/failed/unknown) 及文件清单（repo/commit(完整40位hex)/path/bytes/sha256/mediaType）或评论正文来源；按时提交以云端可信 acceptedAt 为准。\n7. 每个新请求必须是新建评论；修改/删除已有评论只留痕或冲突，不授新权、不追溯替换既有确认。同 requestId 同完整内容回原回执，任一实质内容不同即冲突。\n8. 本工单不提供、也不要求任何 OptraCall 本地/远端资产 MCP、本机服务入口或原项目目录访问；执行者仅依据本工单与上述确切摘录工作，不得据正文访问发布者内部系统。\n\nclaim 机器段内容模板：新建评论时，将下面 JSON 原样放进一个以 optracall-work/v2 标注的三反引号围栏内（替换 requestId 为唯一值），作为评论中唯一的机器段发送。\n\n{\"protocol\":\"optracall-work/v2\",\"action\":\"claim\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"requestId\":\"<替换为唯一 requestId>\",\"agentInstance\":\"<可选，仅审计>\"}\n\n## 发布者登记（register，仅供云端接单器登记，不是执行者动作）\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"register\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"projectId\":\"10337d8e-50c1-428d-bec6-d8b49fa26ec8\",\"taskId\":\"e7d16178-4e15-4251-a2de-d9d7c5567490\",\"repository\":\"synthetic/receiver-review\",\"publisherAccountId\":\"100\",\"allowedGitHubAccounts\":[\"100\"],\"goal\":\"核对合成字段差异，保留UNKNOWN。\",\"scope\":\"核对固定合成快照并交回差异报告\",\"forbidden\":\"不改生产，不联系真实人员，不扩大范围，不自动合并身份。\",\"criteria\":\"交回可读报告、准确文件正文与已做/未做/失败/未知事项。\",\"validFrom\":\"2026-11-30T09:05:24.939Z\",\"validUntil\":\"2026-12-01T09:05:24.782Z\",\"resourcePolicy\":{\"maxWorks\":1,\"windowHours\":24},\"disclosures\":[]}\n```",
+                "bodySha256": "43c961e9917d263a6f9734e4cd325e9d722f6f26a7cacf8b73b164ecaaf526f8"
+              }
+            }
+          ]
+        },
+        "pause": null,
+        "pull": {
+          "mode": "manual",
+          "polling": false
+        }
+      }
+    },
+    {
+      "at": "2026-11-30T09:06:15.478Z",
+      "url": "http://127.0.0.1:52457/api/projects/10337d8e-50c1-428d-bec6-d8b49fa26ec8/tasks/e7d16178-4e15-4251-a2de-d9d7c5567490/external-dispatch/works/efcaf995-e793-40a6-aec8-3f1f936a1737/pull",
+      "status": 200,
+      "body": {
+        "pull": {
+          "status": "succeeded",
+          "snapshot": {
+            "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+            "roundId": "dcc9079f-4fd9-4142-8f9e-419e9242201e",
+            "startedAt": "2026-11-30T09:06:15.148Z",
+            "finishedAt": "2026-11-30T09:06:15.437Z",
+            "pulledAt": "2026-11-30T09:06:15.437Z",
+            "cloudStateCommit": "d79e27fe8b05ac9165ab210538eda6acb86f6108",
+            "cloudTipCommit": "d79e27fe8b05ac9165ab210538eda6acb86f6108",
+            "trustDomain": "cd460fe40951144ee8c9d10a814074bc559c5f5bf01e9e81f8a2dc4ee78171cb",
+            "cloudSeq": 3,
+            "cloudAcceptedAt": "2026-11-30T09:06:14.023Z",
+            "phase": "delivered",
+            "revision": 1,
+            "claim": null,
+            "proofStatus": "verified",
+            "deliveries": [
+              {
+                "deliveryId": "ui-delivery-1",
+                "stateCommit": "d79e27fe8b05ac9165ab210538eda6acb86f6108",
+                "seq": 3,
+                "acceptedAt": "2026-11-30T09:06:14.023Z",
+                "commentCreatedAt": "2026-11-30T09:06:14.023Z",
+                "late": false,
+                "files": [
+                  {
+                    "logicalPath": "result.txt",
+                    "commit": "1f7aa80af67f04530e4ddb52694b817e238baf61",
+                    "sha256": "f730363a24c57964024b4a336e9fddb5a8217fa287802274fe8090c6890bd7ad",
+                    "bytes": 79
+                  }
+                ]
+              }
+            ],
+            "controlReceipts": [],
+            "counts": {
+              "requests": 26,
+              "comments": 6,
+              "events": 3,
+              "saved": 1,
+              "duplicates": 2
+            }
+          },
+          "record": {
+            "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+            "lastAttempt": {
+              "roundId": "dcc9079f-4fd9-4142-8f9e-419e9242201e",
+              "status": "succeeded",
+              "startedAt": "2026-11-30T09:06:15.148Z",
+              "finishedAt": "2026-11-30T09:06:15.437Z",
+              "requests": 26
+            },
+            "lastSuccess": {
+              "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+              "roundId": "dcc9079f-4fd9-4142-8f9e-419e9242201e",
+              "startedAt": "2026-11-30T09:06:15.148Z",
+              "finishedAt": "2026-11-30T09:06:15.437Z",
+              "pulledAt": "2026-11-30T09:06:15.437Z",
+              "cloudStateCommit": "d79e27fe8b05ac9165ab210538eda6acb86f6108",
+              "cloudSeq": 3,
+              "cloudAcceptedAt": "2026-11-30T09:06:14.023Z",
+              "phase": "delivered",
+              "revision": 1,
+              "claim": null,
+              "proofStatus": "verified",
+              "deliveries": [
+                {
+                  "deliveryId": "ui-delivery-1",
+                  "stateCommit": "d79e27fe8b05ac9165ab210538eda6acb86f6108",
+                  "seq": 3,
+                  "acceptedAt": "2026-11-30T09:06:14.023Z",
+                  "commentCreatedAt": "2026-11-30T09:06:14.023Z",
+                  "late": false,
+                  "files": [
+                    {
+                      "logicalPath": "result.txt",
+                      "commit": "1f7aa80af67f04530e4ddb52694b817e238baf61",
+                      "sha256": "f730363a24c57964024b4a336e9fddb5a8217fa287802274fe8090c6890bd7ad",
+                      "bytes": 79
+                    }
+                  ]
+                }
+              ],
+              "counts": {
+                "requests": 26,
+                "comments": 6,
+                "events": 3,
+                "saved": 1,
+                "duplicates": 2
+              },
+              "cloudTipCommit": "d79e27fe8b05ac9165ab210538eda6acb86f6108",
+              "trustDomain": "cd460fe40951144ee8c9d10a814074bc559c5f5bf01e9e81f8a2dc4ee78171cb",
+              "controlReceipts": []
+            }
+          },
+          "report": {
+            "preserve": {
+              "processed": [
+                {
+                  "deliveryId": "ui-delivery-1",
+                  "preservation": "preserved",
+                  "files": 1,
+                  "bytes": 79
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-30T09:06:15.621Z",
+      "url": "http://127.0.0.1:52457/api/projects/10337d8e-50c1-428d-bec6-d8b49fa26ec8/tasks/e7d16178-4e15-4251-a2de-d9d7c5567490/external-dispatch",
+      "status": 200,
+      "body": {
+        "summary": {
+          "projectId": "10337d8e-50c1-428d-bec6-d8b49fa26ec8",
+          "taskId": "e7d16178-4e15-4251-a2de-d9d7c5567490",
+          "internalChoice": null,
+          "works": [
+            {
+              "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+              "revision": 1,
+              "status": "authorized",
+              "summary": "核对固定合成快照并交回差异报告",
+              "grantId": "9461d15a-dd66-4191-846f-8560bf860f8c",
+              "grantVersion": 1,
+              "createdAt": "2026-11-30T09:05:24.941Z",
+              "publications": [
+                {
+                  "operationId": "17a1dc48-65a2-4355-a242-d205ebe62b72",
+                  "action": "issue-create",
+                  "status": "succeeded",
+                  "createdAt": "2026-11-30T09:05:25.172Z",
+                  "updatedAt": "2026-11-30T09:05:25.217Z",
+                  "issueId": "101"
+                }
+              ],
+              "claim": null,
+              "deliveryCount": 1,
+              "reviewCount": 0,
+              "latestReview": null,
+              "protocol": "optracall-work/v2",
+              "cloudPull": {
+                "lastSuccess": {
+                  "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+                  "roundId": "dcc9079f-4fd9-4142-8f9e-419e9242201e",
+                  "startedAt": "2026-11-30T09:06:15.148Z",
+                  "finishedAt": "2026-11-30T09:06:15.437Z",
+                  "pulledAt": "2026-11-30T09:06:15.437Z",
+                  "cloudStateCommit": "d79e27fe8b05ac9165ab210538eda6acb86f6108",
+                  "cloudSeq": 3,
+                  "cloudAcceptedAt": "2026-11-30T09:06:14.023Z",
+                  "phase": "delivered",
+                  "revision": 1,
+                  "claim": null,
+                  "proofStatus": "verified",
+                  "deliveries": [
+                    {
+                      "deliveryId": "ui-delivery-1",
+                      "stateCommit": "d79e27fe8b05ac9165ab210538eda6acb86f6108",
+                      "seq": 3,
+                      "acceptedAt": "2026-11-30T09:06:14.023Z",
+                      "commentCreatedAt": "2026-11-30T09:06:14.023Z",
+                      "late": false,
+                      "files": [
+                        {
+                          "logicalPath": "result.txt",
+                          "commit": "1f7aa80af67f04530e4ddb52694b817e238baf61",
+                          "sha256": "f730363a24c57964024b4a336e9fddb5a8217fa287802274fe8090c6890bd7ad",
+                          "bytes": 79
+                        }
+                      ]
+                    }
+                  ],
+                  "counts": {
+                    "requests": 26,
+                    "comments": 6,
+                    "events": 3,
+                    "saved": 1,
+                    "duplicates": 2
+                  },
+                  "cloudTipCommit": "d79e27fe8b05ac9165ab210538eda6acb86f6108",
+                  "trustDomain": "cd460fe40951144ee8c9d10a814074bc559c5f5bf01e9e81f8a2dc4ee78171cb",
+                  "controlReceipts": []
+                },
+                "lastAttempt": {
+                  "roundId": "dcc9079f-4fd9-4142-8f9e-419e9242201e",
+                  "status": "succeeded",
+                  "startedAt": "2026-11-30T09:06:15.148Z",
+                  "finishedAt": "2026-11-30T09:06:15.437Z",
+                  "requests": 26
+                },
+                "preserve": {
+                  "processed": [
+                    {
+                      "deliveryId": "ui-delivery-1",
+                      "preservation": "preserved",
+                      "files": 1,
+                      "bytes": 79
+                    }
+                  ]
+                }
+              },
+              "deliveryPreservation": [
+                {
+                  "deliveryId": "ui-delivery-1",
+                  "revision": 1,
+                  "preservation": "preserved",
+                  "late": false,
+                  "pulledAt": "2026-11-30T09:06:15.464Z",
+                  "cloudAcceptedAt": "2026-11-30T09:06:14.023Z",
+                  "review": null,
+                  "bodyPreview": "UI_SYNTHETIC_DELIVERY_BODY_924\n仅核对合成记录，没有专业效果承诺。",
+                  "files": [
+                    {
+                      "logicalPath": "result.txt",
+                      "sha256": "f730363a24c57964024b4a336e9fddb5a8217fa287802274fe8090c6890bd7ad",
+                      "bytes": 79
+                    }
+                  ],
+                  "links": []
+                }
+              ],
+              "stopRequests": [],
+              "publicationTemplate": null,
+              "issuePreview": {
+                "revision": 1,
+                "body": "# [OptraCall 外派工单] 核对固定合成快照并交回差异报告\n\n本工单由 OptraCall Host 依据用户已确认的冻结授权快照确定性生成；正文与授权逐字节一致，不含未确认内容。\n\n## 授权（用户已确认，只读，不随本轮扩大）\n\n- 业务目标：核对合成字段差异，保留UNKNOWN。\n- 工作片段：核对固定合成快照并交回差异报告\n- 范围：核对固定合成快照并交回差异报告\n- 禁做：不改生产，不联系真实人员，不扩大范围，不自动合并身份。\n- 交付/验收标准：交回可读报告、准确文件正文与已做/未做/失败/未知事项。\n- 企业：云杉企业 · 云合成\n- 仓库：synthetic/receiver-review（private）\n- 发布者账户（GitHub 稳定 ID）：100\n- 允许接单账户（GitHub 稳定 ID）：100\n- 有效期：2026-11-30T09:05:24.939Z 至 2026-12-01T09:05:24.782Z\n- 资源额度：24 小时内最多 1 项工作\n- 当前修订：1\n- 授权身份：grantId 9461d15a-dd66-4191-846f-8560bf860f8c · grantVersion 1 · workId efcaf995-e793-40a6-aec8-3f1f936a1737\n\n## 授权外发摘录（0 条）\n\n本次授权为零摘录：没有额外正文被批准外发，执行者只能依据本工单可读授权工作。\n\n## 领取与交付规则（optracall-work/v2）\n\n1. 主体身份取自 GitHub API envelope 的稳定账户 ID，正文自报的 principal 无效；只有允许接单账户可领取。\n2. claim：新建一条评论，正文含且仅含一个以 optracall-work/v2 标注的机器段，action=claim，携带 workId、revision=1、唯一 requestId；可附仅作审计的 agentInstance。云端裁定唯一有效领取并回 claimId/epoch/leaseDeadline。\n3. start/progress：领取确认后同一 claim/epoch 下新建评论上报；领取只表示\"已领取，待开工\"，明确开工回执后才显示执行中。\n4. renew/release：默认 30 分钟 lease，可续但不超过授权有效期；release 结束占用并保留已发生/UNKNOWN 事实，不自动重派。\n5. question：允许账户可有界询问；云端只收件，由原 Agent 在既有确切披露范围内回复。\n6. deliver：同一 claim/epoch 下新建评论，携带 deliveryId、facts(done/notDone/failed/unknown) 及文件清单（repo/commit(完整40位hex)/path/bytes/sha256/mediaType）或评论正文来源；按时提交以云端可信 acceptedAt 为准。\n7. 每个新请求必须是新建评论；修改/删除已有评论只留痕或冲突，不授新权、不追溯替换既有确认。同 requestId 同完整内容回原回执，任一实质内容不同即冲突。\n8. 本工单不提供、也不要求任何 OptraCall 本地/远端资产 MCP、本机服务入口或原项目目录访问；执行者仅依据本工单与上述确切摘录工作，不得据正文访问发布者内部系统。\n\nclaim 机器段内容模板：新建评论时，将下面 JSON 原样放进一个以 optracall-work/v2 标注的三反引号围栏内（替换 requestId 为唯一值），作为评论中唯一的机器段发送。\n\n{\"protocol\":\"optracall-work/v2\",\"action\":\"claim\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"requestId\":\"<替换为唯一 requestId>\",\"agentInstance\":\"<可选，仅审计>\"}\n\n## 发布者登记（register，仅供云端接单器登记，不是执行者动作）\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"register\",\"workId\":\"efcaf995-e793-40a6-aec8-3f1f936a1737\",\"revision\":1,\"projectId\":\"10337d8e-50c1-428d-bec6-d8b49fa26ec8\",\"taskId\":\"e7d16178-4e15-4251-a2de-d9d7c5567490\",\"repository\":\"synthetic/receiver-review\",\"publisherAccountId\":\"100\",\"allowedGitHubAccounts\":[\"100\"],\"goal\":\"核对合成字段差异，保留UNKNOWN。\",\"scope\":\"核对固定合成快照并交回差异报告\",\"forbidden\":\"不改生产，不联系真实人员，不扩大范围，不自动合并身份。\",\"criteria\":\"交回可读报告、准确文件正文与已做/未做/失败/未知事项。\",\"validFrom\":\"2026-11-30T09:05:24.939Z\",\"validUntil\":\"2026-12-01T09:05:24.782Z\",\"resourcePolicy\":{\"maxWorks\":1,\"windowHours\":24},\"disclosures\":[]}\n```",
+                "bodySha256": "43c961e9917d263a6f9734e4cd325e9d722f6f26a7cacf8b73b164ecaaf526f8"
+              }
+            }
+          ]
+        },
+        "pause": null,
+        "pull": {
+          "mode": "manual",
+          "polling": false
+        }
+      }
+    },
+    {
+      "at": "2026-11-30T09:06:16.783Z",
+      "url": "http://127.0.0.1:52457/api/projects/10337d8e-50c1-428d-bec6-d8b49fa26ec8/tasks/e7d16178-4e15-4251-a2de-d9d7c5567490/external-dispatch/deliveries",
+      "status": 200,
+      "body": {
+        "projectId": "10337d8e-50c1-428d-bec6-d8b49fa26ec8",
+        "taskId": "e7d16178-4e15-4251-a2de-d9d7c5567490",
+        "works": [
+          {
+            "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+            "revision": 1,
+            "status": "authorized",
+            "summary": "核对固定合成快照并交回差异报告",
+            "deliveryCriteria": "交回可读报告、准确文件正文与已做/未做/失败/未知事项。",
+            "createdAt": "2026-11-30T09:05:24.941Z",
+            "targetExecutor": null,
+            "publications": [
+              {
+                "operationId": "17a1dc48-65a2-4355-a242-d205ebe62b72",
+                "action": "issue-create",
+                "status": "succeeded",
+                "issueId": "101"
+              }
+            ],
+            "claim": null,
+            "grant": {
+              "grantId": "9461d15a-dd66-4191-846f-8560bf860f8c",
+              "grantVersion": 1,
+              "goal": "核对合成字段差异，保留UNKNOWN。",
+              "scope": "核对固定合成快照并交回差异报告",
+              "enterprise": "云杉企业 · 云合成",
+              "allowedExecutors": [
+                "100"
+              ],
+              "repository": {
+                "stableId": "synthetic/receiver-review",
+                "visibility": "private"
+              },
+              "validFrom": "2026-11-30T09:05:24.939Z",
+              "validUntil": "2026-12-01T09:05:24.782Z",
+              "assetRefs": [],
+              "forbidden": "不改生产，不联系真实人员，不扩大范围，不自动合并身份。",
+              "resourcePolicy": {
+                "maxWorks": 1,
+                "windowHours": 24
+              },
+              "autoResumeAllowed": false,
+              "protocol": "optracall-work/v2",
+              "enterpriseId": "f87fde0c-a8b0-4668-ba1a-5d455e6d4fc5",
+              "connection": {
+                "stableId": "12c39160-84a7-44c5-ad9b-f71978377c19",
+                "accountId": "100"
+              },
+              "allowedGitHubAccounts": [
+                "100"
+              ],
+              "disclosures": []
+            },
+            "deliveries": [
+              {
+                "deliveryId": "ui-delivery-1",
+                "workId": "efcaf995-e793-40a6-aec8-3f1f936a1737",
+                "revision": 1,
+                "claimId": "claim-efcaf995-e793-40a6-aec8-3f1f936a1737-r1-e1",
+                "idempotencyKey": "deliver-1007",
+                "manifestHash": "caa06ef17c06bc713510ff251feb5abc376d1902050c7b8ead2d3d359c215018",
+                "preservation": "preserved",
+                "assetsUsed": [],
+                "facts": {
+                  "done": [
+                    "读取合成字段"
+                  ],
+                  "notDone": [
+                    "真实业务未运行"
+                  ],
+                  "failed": [],
+                  "unknown": [
+                    "专业效果UNKNOWN"
+                  ]
+                },
+                "late": false,
+                "createdAt": "2026-11-30T09:06:14.023Z",
+                "storage": [
+                  {
+                    "logicalPath": "result.txt",
+                    "relativePath": "efcaf995-e793-40a6-aec8-3f1f936a1737/ui-delivery-1/result.txt",
+                    "sha256": "f730363a24c57964024b4a336e9fddb5a8217fa287802274fe8090c6890bd7ad",
+                    "bytes": 79,
+                    "mediaType": "text/plain"
+                  }
+                ],
+                "pulledAt": "2026-11-30T09:06:15.464Z",
+                "body": {
+                  "commentId": 1007,
+                  "text": "UI_SYNTHETIC_DELIVERY_BODY_924\n仅核对合成记录，没有专业效果承诺。",
+                  "sha256": "0dc0506a75e09c78c0157a9e38a7f4c406ae97aa35e07e6b6717922a1b350fd2"
+                },
+                "cloud": {
+                  "stateCommit": "d79e27fe8b05ac9165ab210538eda6acb86f6108",
+                  "seq": 3,
+                  "acceptedAt": "2026-11-30T09:06:14.023Z",
+                  "commentCreatedAt": "2026-11-30T09:06:14.023Z",
+                  "inputCommentId": 1007
+                }
+              }
+            ],
+            "reviews": []
+          }
+        ]
+      }
+    }
+  ],
+  "at": "2026-11-30T09:06:17.125Z"
+}

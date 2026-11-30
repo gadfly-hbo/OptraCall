@@ -1,0 +1,31 @@
+{
+  "candidate": "9b4f719344d21c8316f12c0a7726b8bea3fbd93e",
+  "publicSafe": "Only synthetic UI/API results and reproduction; no credentials/raw native/provider stream",
+  "files": [
+    {
+      "path": "review-refresh-repro.json",
+      "bytes": 11453,
+      "sha256": "249ec9bc9c83646a8e5d7fc24ff166646cf01982329c428a0c6d512d1d6aa6ee"
+    },
+    {
+      "path": "review-refresh-repro.mjs",
+      "bytes": 2182,
+      "sha256": "016280defd5a34b015cf33b7a9ce19a2dc7d1c1e99844071f4b4997b43d74127"
+    },
+    {
+      "path": "screenshots/product-local-agent-review-stale-delivery-before-navigation-1440-light.png",
+      "bytes": 196817,
+      "sha256": "1579c0783f6d2804e819f76a5f4141c66805ce8050efdb37f246f5d077d79679"
+    },
+    {
+      "path": "screenshots/product-local-agent-review-fresh-delivery-after-navigation-1440-light.png",
+      "bytes": 196970,
+      "sha256": "0e163833019739a6f3bdccd9f828c0444d61f47ffae17613659894a1de7daf76"
+    },
+    {
+      "path": "checkpoint-finding.json",
+      "bytes": 939,
+      "sha256": "85f600d607e96273c8d9744c0058492b796f427e39ae798a2dd9b944896347c1"
+    }
+  ]
+}

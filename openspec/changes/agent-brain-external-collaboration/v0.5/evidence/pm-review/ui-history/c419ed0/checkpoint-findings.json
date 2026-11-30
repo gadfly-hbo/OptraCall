@@ -1,0 +1,34 @@
+{
+  "candidate": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+  "result": "FAIL",
+  "at": "2026-11-30T11:03:49.443445+00:00",
+  "findings": [
+    {
+      "id": "UI-C419-01",
+      "severity": "P2",
+      "basis": "engineering135–141 frozen interaction; AB18/E09/DEMO assets/skill-reference-modal",
+      "actual": "真实原资产/Skill/同包参考/既有图采用内联ed-card；冻结Demo说明modal。无已批准设计偏离，不能以复用或未来截图追认。",
+      "evidence": [
+        "screenshots/product-final-fixed-skill-reference-1440-light.png",
+        "screenshots/demo-frozen-skill-modal-1440-light.png",
+        "screenshots/demo-frozen-graph-modal-1440-light.png"
+      ],
+      "code": "ExternalAssetAccessPanel.tsx"
+    },
+    {
+      "id": "UI-C419-02",
+      "severity": "P2",
+      "basis": "frozen delivery file detail modal; AB18/E09/DEMO delivery",
+      "actual": "新合法Task实际receiver/Git固定SHA79B文件保全，UI点击实际读出独有正文，但dialog0、内联pre；冻结file为modal。",
+      "evidence": [
+        "file-reader-inline-results.json",
+        "file-reader-inline-repro.mjs",
+        "screenshots/product-current-delivery-file-inline-1440-light.png",
+        "screenshots/demo-frozen-delivery-file-modal-1440-light.png"
+      ],
+      "code": "ExternalDeliveryPanel.tsx: PreservedFilePreview"
+    }
+  ],
+  "allNecessaryOriginalsPersonallyViewed": true,
+  "correction": "Preliminary158PASS_SCOPED draft retained as draft-before-modal-triage-*; source unchanged, final c419 is FAIL before gate."
+}

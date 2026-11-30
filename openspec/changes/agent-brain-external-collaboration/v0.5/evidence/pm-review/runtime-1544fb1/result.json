@@ -1,0 +1,21 @@
+{
+  "candidate": "1544fb14c3f970825b533e60243ddea837b35658",
+  "conclusion": "FAIL_RESIDUAL_CNR_P2_PRE_CLOSE_WINDOW",
+  "activeCloseFix": "PASS",
+  "ownActualHelperPhasesProbeExit": 1,
+  "ownProbeNoModelOrCommand": true,
+  "targeted": {
+    "tests": 69,
+    "pass": 65,
+    "skip": 4,
+    "fail": 0,
+    "exit": 0
+  },
+  "actualNormalCNRFirstPOST202": true,
+  "old331Archive23Exact": true,
+  "overallPass": false,
+  "historicalCauseNotOverclaimed": true,
+  "originalReportsUnchanged": true,
+  "matrixRows": 12,
+  "proposedReadOnlyMinimalFollowup": "Use original domain.live(ref) for legacy records as well as complete scoped closing occupancy, or close within the original public lease before it releases; keepguards/UNKNOWN/noPOSTretry."
+}

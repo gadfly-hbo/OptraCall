@@ -1,0 +1,11 @@
+{
+  "candidate": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+  "recordedAt": "2026-11-30T11:16:01.230060+00:00",
+  "scope": "Citation erratum only; frozen c419 matrix/report unchanged",
+  "oldCitation": "runtime/9404/revoke-facts.json",
+  "correctCitation": "runtime/9404/skill-http-revoke-facts.json",
+  "repositoryPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime/9404/skill-http-revoke-facts.json",
+  "bytes": 15194,
+  "sha256": "eb6734c26faa6bbd5b5ef5aefb43d4dc86f5db88faea36a8b1d40ff9c33a310c",
+  "meaning": "Originalruntime9404 exact public revoke facts; this does not change any UI failure or test conclusion."
+}

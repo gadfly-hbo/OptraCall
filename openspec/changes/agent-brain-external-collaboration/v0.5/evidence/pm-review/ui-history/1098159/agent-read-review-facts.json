@@ -1,0 +1,39 @@
+{
+  "candidate": "1098159e61035c0c80eb6e7c3b313932792c5b58",
+  "boundary": "Actual Pi native tools with local synthetic Provider; real normal runHost/default private config + official MCP shape; actual receiver/Git CAS; platform signature/protection metadata synthetic, classic protection only. No real model/account/business effect.",
+  "body": {
+    "commentId": 1007,
+    "sha256": "0dc0506a75e09c78c0157a9e38a7f4c406ae97aa35e07e6b6717922a1b350fd2",
+    "textChars": 48,
+    "text": "UI_SYNTHETIC_DELIVERY_BODY_924\n仅核对合成记录，没有专业效果承诺。",
+    "bodyOffset": 0,
+    "nextBodyOffset": null
+  },
+  "file": {
+    "logicalPath": "result.txt",
+    "sha256": "f730363a24c57964024b4a336e9fddb5a8217fa287802274fe8090c6890bd7ad",
+    "bytes": 79,
+    "textChars": 53,
+    "text": "UI_SYNTHETIC_REAL_FILE_BODY_31B\n固定字节交付；未知身份仍UNKNOWN。\n",
+    "fileOffset": 0,
+    "nextFileOffset": null
+  },
+  "review": {
+    "reviewId": "ec2b2fa5-c693-460d-91c7-bc291f83ca54",
+    "decision": "accepted",
+    "workId": "2069fb54-8440-4ee9-b2f5-c4daac7b1ec0",
+    "deliveryId": "ui-delivery-1",
+    "publication": {
+      "status": "succeeded",
+      "operationId": "ff4210c4-908f-4768-a085-b99c891dc15c"
+    },
+    "cloudConfirmation": "pending-manual-pull",
+    "promotion": null
+  },
+  "viewOnlyModelRequests": {
+    "before": 5,
+    "after": 5,
+    "delta": 0
+  },
+  "at": "2026-11-30T09:15:14.517465+00:00"
+}

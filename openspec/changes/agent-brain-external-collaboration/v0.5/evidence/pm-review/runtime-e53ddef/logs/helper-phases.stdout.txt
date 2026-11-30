@@ -1,0 +1,51 @@
+{
+  "candidate": "e53ddef8d5f8dcf554ccb0ef168d31cff97ccf62",
+  "scope": "Actual new helper + real public domain/transition, synthetic runtime only; no SDK/product monkeypatch",
+  "beforeClose": {
+    "record": "completed",
+    "refBusy": false,
+    "scopedBusy": false,
+    "live": true,
+    "helper": {
+      "busy": true,
+      "unknown": false
+    },
+    "transition": {
+      "state": "waiting",
+      "reason": "legacy_running"
+    }
+  },
+  "duringClose": {
+    "refBusy": false,
+    "scopedBusy": true,
+    "helper": {
+      "busy": true,
+      "unknown": false
+    },
+    "transition": {
+      "state": "waiting",
+      "reason": "legacy_running"
+    }
+  },
+  "afterClose": {
+    "state": "ready"
+  },
+  "isolation": {
+    "busy": false,
+    "unknown": false
+  },
+  "unknown": {
+    "state": "waiting",
+    "reason": "legacy_cleanup_unknown"
+  },
+  "modelOrCommandCalls": 0,
+  "activeCloseWindowFixed": true,
+  "residualPreCloseWindow": false,
+  "productionSourceGap": "legacy initial finally waits writes and eventFile.close after withSession before starting domain.close; completed record/live idle resource can be observed here",
+  "phaseSequence": [
+    "waiting",
+    "waiting",
+    "ready"
+  ],
+  "conclusion": "PASS actualhelper pre-close live→closing→closed stays waiting→waiting→ready; original owner/mode/UNKNOWN and zero model/command invariants preserved."
+}

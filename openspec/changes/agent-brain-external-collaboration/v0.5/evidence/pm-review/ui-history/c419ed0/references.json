@@ -1,0 +1,118 @@
+{
+  "candidate": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+  "resolve": "These backend aliases resolve to the persisted repository files below; public UI export does not duplicate or change independent backend reports. Own aliases point to sibling subdirectories in this public package.",
+  "files": [
+    {
+      "aliasPath": "runtime/9404/runhost-typed-facts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime/9404/runhost-typed-facts.json",
+      "candidateInRepository": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+      "bytes": 1708,
+      "sha256": "995d43323da5d69fa0aad13538b4f042626eed49a05b1efb6b2102f396223d3c",
+      "executionProvenance": "independent runtime or receiver reviewer; original actual candidate/scope in that report"
+    },
+    {
+      "aliasPath": "runtime/REPORT-9404.md",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime/REPORT-9404.md",
+      "candidateInRepository": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+      "bytes": 6550,
+      "sha256": "3b0de9bc54a20d0000203c43384b95793afdf6f14a48d969a05d58c5da9f0a76",
+      "executionProvenance": "independent runtime or receiver reviewer; original actual candidate/scope in that report"
+    },
+    {
+      "aliasPath": "runtime-c506/REPORT.md",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-c506/REPORT.md",
+      "candidateInRepository": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+      "bytes": 5907,
+      "sha256": "344903b29a85f67067630a3e40b46347228c9043fff9a33a2e7bbf7c6996c468",
+      "executionProvenance": "independent runtime or receiver reviewer; original actual candidate/scope in that report"
+    },
+    {
+      "aliasPath": "runtime-graph-rollback-81a478/REPORT-81a478.md",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/REPORT-81a478.md",
+      "candidateInRepository": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+      "bytes": 8328,
+      "sha256": "c43423731db11092506a2dfacbe8056a84129cd1a1e6545de2aeb711f19706bb",
+      "executionProvenance": "independent runtime or receiver reviewer; original actual candidate/scope in that report"
+    },
+    {
+      "aliasPath": "receiver-81a478/typedfacts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-81a478/typedfacts.json",
+      "candidateInRepository": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+      "bytes": 14003,
+      "sha256": "00a4e6485f90f7bd2a8739abbd98fde9137947412acd4dc864f056007ac41d69",
+      "executionProvenance": "independent runtime or receiver reviewer; original actual candidate/scope in that report"
+    },
+    {
+      "aliasPath": "runtime/matrix-9404.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime/matrix-9404.json",
+      "candidateInRepository": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+      "bytes": 16411,
+      "sha256": "8da459e9a4d0a5120c3c8d7c55afd7866d86174e7c246523fd6f082215d1cf92",
+      "executionProvenance": "independent runtime or receiver reviewer; original actual candidate/scope in that report"
+    },
+    {
+      "aliasPath": "runtime-graph-rollback-81a478/matrix-81a478.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/matrix-81a478.json",
+      "candidateInRepository": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+      "bytes": 5795,
+      "sha256": "758b61eddc0627cbedea11bfcbc1d34ed80aee50f93b485b9fdbd25ff35dbdc7",
+      "executionProvenance": "independent runtime or receiver reviewer; original actual candidate/scope in that report"
+    },
+    {
+      "aliasPath": "receiver-81a478/report.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-81a478/report.json",
+      "candidateInRepository": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+      "bytes": 6417,
+      "sha256": "affe579807afd27f5727baa2cc45f26310a19d4534a43762cbdfe480fddc2abb",
+      "executionProvenance": "independent runtime or receiver reviewer; original actual candidate/scope in that report"
+    },
+    {
+      "aliasPath": "receiver-81a478/matrix.csv",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-81a478/matrix.csv",
+      "candidateInRepository": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+      "bytes": 6681,
+      "sha256": "057c5508f4f487cc259de299ee93921bd1c8bc7eb4aefd5fd3cdfa96496873f4",
+      "executionProvenance": "independent runtime or receiver reviewer; original actual candidate/scope in that report"
+    },
+    {
+      "aliasPath": "receiver-9b4f719/report.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/receiver-9b4f719/report.json",
+      "candidateInRepository": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+      "bytes": 5015,
+      "sha256": "97725ba543f5452ebf2996af93af16c68179bad84a807fa7b858c2e7b0f14de3",
+      "executionProvenance": "independent runtime or receiver reviewer; original actual candidate/scope in that report"
+    },
+    {
+      "aliasPath": "runtime-c506/gate-facts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-c506/gate-facts.json",
+      "candidateInRepository": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+      "bytes": 1753,
+      "sha256": "ae4046e2647c4cd62d351d623a9bd1e1667ac74b9664745d3cdb64debfe17d04",
+      "executionProvenance": "independent runtime or receiver reviewer; original actual candidate/scope in that report"
+    },
+    {
+      "aliasPath": "runtime-graph-rollback-81a478/rollback-unknown/rollback-facts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/rollback-unknown/rollback-facts.json",
+      "candidateInRepository": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+      "bytes": 7283,
+      "sha256": "bbcc78de3c263e8e5d4787357c196e6c2febc532e1ce8b77811fec89c2feba9d",
+      "executionProvenance": "independent runtime or receiver reviewer; original actual candidate/scope in that report"
+    },
+    {
+      "aliasPath": "runtime-graph-rollback-81a478/normal-graph-final2-facts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime-graph-rollback-81a478/normal-graph-final2-facts.json",
+      "candidateInRepository": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+      "bytes": 1704,
+      "sha256": "2b63ffe9832f759da1618fcd6e6fb3ef9dc910010ea9e558d1f4b0887cb367c6",
+      "executionProvenance": "independent runtime or receiver reviewer; original actual candidate/scope in that report"
+    },
+    {
+      "aliasPath": "runtime/9404/skill-http-facts.json",
+      "repoPath": "openspec/changes/agent-brain-external-collaboration/v0.5/evidence/pm-review/runtime/9404/skill-http-facts.json",
+      "candidateInRepository": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+      "bytes": 15774,
+      "sha256": "acd7474829e67dc0342276d124d3bc8bb19d0526dc49aab755369356b0594a29",
+      "executionProvenance": "independent runtime or receiver reviewer; original actual candidate/scope in that report"
+    }
+  ]
+}

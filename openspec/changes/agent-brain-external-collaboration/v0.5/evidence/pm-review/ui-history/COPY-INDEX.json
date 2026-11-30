@@ -1,0 +1,1014 @@
+{
+  "scope": "Minimal primary original UI FAIL history; not all exploratory files in old complete manifests are exported. Old reports/matrices/manifests/PNG bytes are unchanged. Source directories are provenance only; copied relative paths and hashes are the actual public artifacts.",
+  "createdAt": "2026-11-30T11:07:17.568622+00:00",
+  "candidates": {
+    "3459": {
+      "source": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "result": "FAIL"
+    },
+    "1098159": {
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "result": "FAIL"
+    },
+    "81a478": {
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-81a478d",
+      "result": "FAIL"
+    },
+    "9b4f719": {
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-9b4f719",
+      "result": "FAIL"
+    },
+    "ef8b3fa": {
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-ef8b3fa",
+      "result": "FAIL"
+    },
+    "52aea80": {
+      "source": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-52aea80",
+      "result": "FAIL"
+    }
+  },
+  "knownThemeRule": "3459 early Case filename *dark is actuallylight, as original report states. Never use filename alone as darkPASS; original pixels/names retained. See observedTheme where available.",
+  "privacy": "Synthetic only. No native JSONL, raw Provider requests/steps, private configuration/credential records, real business, runtime roots/Git/venv.",
+  "files": [
+    {
+      "path": "3459/report.md",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "report.md",
+      "bytes": 12965,
+      "sha256": "eaad639127325c1e2f69f25cff3fa5fe5897ea782dbe43795f9c0157a4a057a8",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/findings.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "findings.json",
+      "bytes": 5399,
+      "sha256": "3710218e3ba20b0456f1d3c6e789a26b92457e25bf71ab7ac763298e604d56e1",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/matrix.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "matrix.json",
+      "bytes": 129023,
+      "sha256": "58c2b588db72e275948c8bc54cc0b4cfe176c1be92c868a9115f6cdb91471683",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/matrix.md",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "matrix.md",
+      "bytes": 100351,
+      "sha256": "ffac210dd583804f73f5f4d2edf884e54c608ef797f1bd7c9962886b56e1da08",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/dist-manifest.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "dist-manifest.json",
+      "bytes": 612,
+      "sha256": "d329ac64c5a3b1a5ba8aab1e7b7130e6453a61faa43655b19da650ef27e52719",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/FROZEN.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "FROZEN.json",
+      "bytes": 900,
+      "sha256": "2e0958210387fc49c53becb0b4bcc532023d773935fd1e43d2ec9edd68e4556f",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/viewed-originals.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "viewed-originals.json",
+      "bytes": 2890,
+      "sha256": "1a977f59895a90073b56293dd8f6564c56e39fa0021dff669d9b76f86964319b",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/manifest.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "manifest.json",
+      "bytes": 136422,
+      "sha256": "c88f78b3ac6480fa39c3361005543806decbd8000d611af696e9391252944219",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/theme-audit.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "theme-audit.json",
+      "bytes": 10448,
+      "sha256": "5f1f1d19726d3839b31d798747196a6a63ac0908913d819cfda8b5d06eb71763",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/screenshots/demo-assets-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "screenshots/demo-assets-1440-light.png",
+      "bytes": 150128,
+      "sha256": "9c794b3b064431aff3b930300301f7f60e9441d53879b352ba72365c42e00fea",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/screenshots/demo-authorization-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "screenshots/demo-authorization-1440-light.png",
+      "bytes": 211164,
+      "sha256": "084ca4a077935e0e0cd02a9db4bffd3a2e88e58995cb1c360bdd9f7bc9f9cfbd",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/screenshots/demo-case-source-task-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "screenshots/demo-case-source-task-1440-light.png",
+      "bytes": 217836,
+      "sha256": "0e5ed8eb9a02c1f0ecf00159060fa8c5cd058ac2a8484c2515cf8a6ef65335a1",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/screenshots/demo-delivery-file-body-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "screenshots/demo-delivery-file-body-1440-light.png",
+      "bytes": 251637,
+      "sha256": "787ae1baae36ebe47fbd09f0c9aa3fc209d318851f85f8fa61baf4e3d726f086",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/screenshots/demo-state-claimed.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "screenshots/demo-state-claimed.png",
+      "bytes": 176969,
+      "sha256": "f245a9c8978a52c46a52dcdc26cfc14a7b5ec26ce27039219567c4ff690dbc34",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/screenshots/demo-task-analysis-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "screenshots/demo-task-analysis-1440-light.png",
+      "bytes": 204053,
+      "sha256": "b50e0ac1fb85cd179977dafc97f8184a386e81ea91ada5ca790904b6dec0c522",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/screenshots/product-case-source-task-1440-dark.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "screenshots/product-case-source-task-1440-dark.png",
+      "bytes": 282132,
+      "sha256": "2867d99f8e11fb162c6976b978d0160d59192274d7f2002cc349a00b30e051d6",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/screenshots/product-config-assets-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "screenshots/product-config-assets-1440-light.png",
+      "bytes": 243033,
+      "sha256": "46745cbeebfab4829fb06fd89b1c62fa869ea83d79a5c4fea1880d662d6d8b40",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/screenshots/product-config-authorization-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "screenshots/product-config-authorization-1440-light.png",
+      "bytes": 253000,
+      "sha256": "de3140923f775b02ae086ad02c12d2d677196b31289ae05eb6fbdd902f3a8d41",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/screenshots/product-config-delivery-390-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "screenshots/product-config-delivery-390-light.png",
+      "bytes": 83058,
+      "sha256": "edc773338b48d8f47e546fe3cf068bca2aa37879fcf4312e1da16af9f1420a9b",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/screenshots/product-config-work-claimed-unproven-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "screenshots/product-config-work-claimed-unproven-1440-light.png",
+      "bytes": 319622,
+      "sha256": "3c5ac97e33d67c6a0ae01a1a9d0401425814c7d808ea963fe290e717501da98a",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/screenshots/product-config-work-claimed-verified-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "screenshots/product-config-work-claimed-verified-1440-light.png",
+      "bytes": 318238,
+      "sha256": "f5de66241e17fdf9fb31ab4d34743ef7ddc9ddf60489978382c9f68f3622bd07",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "3459/screenshots/product-task-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-review-3459/ui",
+      "sourcePath": "screenshots/product-task-1440-light.png",
+      "bytes": 274136,
+      "sha256": "86c291aaa34149c7c92361feeaf7890037b49eb2e7f1077c193845d0142fe4da",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/report.md",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "report.md",
+      "bytes": 7622,
+      "sha256": "75c8af9427e6862d1dbdef513014ff6f1c561ac1f1c01c5c07fa2c54d6384255",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/findings.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "findings.json",
+      "bytes": 2861,
+      "sha256": "6914fd5282a9102ea46b1ca5ead9ef57d052b49666617f563849b3d6b6226236",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/matrix.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "matrix.json",
+      "bytes": 176095,
+      "sha256": "42579df838fd0f4c1cce765b12ec2dd574e41757a8a8a5e343f56c53ccd6b9f5",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/matrix.md",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "matrix.md",
+      "bytes": 110734,
+      "sha256": "f8273982c9ae1c75bb35c09528d4f09656ffa4dd4e1d0ffaafa02c0c98d32b79",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/inputs.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "inputs.json",
+      "bytes": 600,
+      "sha256": "0d1a70b668250fd54f19f066e4cf207ccb7e3ca659ce8db16459a5c873b1e573",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/dist-manifest.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "dist-manifest.json",
+      "bytes": 553,
+      "sha256": "2691d8aab6b559af88b132bcbaa7483e5f251fcd664d8fc178b85f7ff50ad980",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/FROZEN.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "FROZEN.json",
+      "bytes": 480,
+      "sha256": "b19163e2454aa32cb1a3791128dbb8876c1a3377ef85c44e5f8106870cebfc8a",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/viewed-originals.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "viewed-originals.json",
+      "bytes": 2830,
+      "sha256": "759414febf61a7f4d9060515e7733deb4de3f7944d0f437c7b3e2d323f9a7dcb",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/manifest.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "manifest.json",
+      "bytes": 183874,
+      "sha256": "d97f376d0c3d9dc47bd088dabe1c5bcc408e60a0570c5e0a3b1f5efa1aaca494",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/cloud-delivery-view-zero-model.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "cloud-delivery-view-zero-model.json",
+      "bytes": 45,
+      "sha256": "c5cb201bd71ab23acc0cd3c39ca848bdc8bc1b0be798251053a5d7f04349edae",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/agent-read-review-facts.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "agent-read-review-facts.json",
+      "bytes": 1446,
+      "sha256": "78cf457ba351e8f178b35172fbf2b8c030c8c561dbc61b065c78638268bd902b",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/asset-pagination-results.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "asset-pagination-results.json",
+      "bytes": 1485,
+      "sha256": "5b9c9c4af0d52ae5dbd2a76f19b530e6de9647b058810b42deb558c924e95b53",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/cloud-state-results.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "cloud-state-results.json",
+      "bytes": 114540,
+      "sha256": "180ab2c8745b8260907a06b31dfd260469f6cd1b235cf54c033adc911c09eb24",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/dom/cloud-work-inspect-1440-light.txt",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "dom/cloud-work-inspect-1440-light.txt",
+      "bytes": 3123,
+      "sha256": "c742875ef126df4549d26cfb0a84043e1738c3a2c02fdd8eb9f3c530fdfddb09",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/normal-suite-results.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "normal-suite-results.json",
+      "bytes": 6787,
+      "sha256": "811ba050a0116a216275b166f37cba52cde14d9279780a9cda327041b502db34",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/report-repro.log",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "report-repro.log",
+      "bytes": 1509,
+      "sha256": "9f536022a93b47b6c4af81fd862822ab80c143f01fc01e01e1d925e300becf75",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "1098159/screenshots/cloud-v4-terminal-task-no-new-choice-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "screenshots/cloud-v4-terminal-task-no-new-choice-1440-light.png",
+      "bytes": 197894,
+      "sha256": "0247494e16142039f932175a8a7cfdb0f23e5ff38eae1dec8a254b6d1149b05c",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T09:11:47.861Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "1098159/screenshots/demo-report-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "screenshots/demo-report-1440-light.png",
+      "bytes": 134791,
+      "sha256": "b3cf6f55fa32c7ab845dc6e1a9957cbf79cb5ce545f42731dfd8545e84dcc149",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T08:48:31.927Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "1098159/screenshots/product-canonical-report-390-dark.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "screenshots/product-canonical-report-390-dark.png",
+      "bytes": 58932,
+      "sha256": "d35cff709c2e97bd19932889ac074f480e61ba6afb3fc13b1d55503b89653c77",
+      "originalBytesPreserved": true,
+      "observedTheme": "dark",
+      "capturedAt": "2026-11-30T09:11:16.239Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "1098159/screenshots/product-filter-semantic-false-empty-firstpage-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "screenshots/product-filter-semantic-false-empty-firstpage-1440-light.png",
+      "bytes": 180371,
+      "sha256": "e150546743c574950bda683beae55efbfc8e74ddc50bb7b2e0d75f15802921aa",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T09:08:47.796Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "1098159/screenshots/product-filter-semantic-laterpage-present-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "screenshots/product-filter-semantic-laterpage-present-1440-light.png",
+      "bytes": 182546,
+      "sha256": "562b085380a1076db48906b5a9df8c7b93e1e9d61d61883611680a96b7807393",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T09:08:48.264Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "1098159/screenshots/repro-case-after-report.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "screenshots/repro-case-after-report.png",
+      "bytes": 138135,
+      "sha256": "228753c9ba6b270cf7f5728f724f7551abd1df97f0bb53afb2ebb57aab73ed80",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T09:01:47.252Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "1098159/screenshots/repro-case-report-return.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-1098159",
+      "sourcePath": "screenshots/repro-case-report-return.png",
+      "bytes": 162720,
+      "sha256": "cc53b8ceb71a73c6781755d5c41b24cffd4cb7b53609f44ce09c03aedb9269e1",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T09:01:48.258Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "81a478/checkpoint-report.md",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-81a478d",
+      "sourcePath": "checkpoint-report.md",
+      "bytes": 1441,
+      "sha256": "0272e24e18ecf8cb5b58ea116597bfe2c896d2e908ab7516a8375b0b50bce504",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "81a478/checkpoint-findings.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-81a478d",
+      "sourcePath": "checkpoint-findings.json",
+      "bytes": 1140,
+      "sha256": "962864e24692ad2189328086c10caff4dc56f8f6519e5d6151e6b782e2a1bc04",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "81a478/checkpoint-fail-manifest.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-81a478d",
+      "sourcePath": "checkpoint-fail-manifest.json",
+      "bytes": 1697,
+      "sha256": "72d6727f1cd97c3291a5a8e9202b34900aa71007c08be9dc5c33276b47a4a2be",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "81a478/dist-manifest.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-81a478d",
+      "sourcePath": "dist-manifest.json",
+      "bytes": 859,
+      "sha256": "8c5fac918edd96cabe812503b20426a01d168f03ed0998335c7bd46c20e93e9a",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "81a478/negative-preservation-facts.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-81a478d",
+      "sourcePath": "negative-preservation-facts.json",
+      "bytes": 19822,
+      "sha256": "7f09b47b9610b88bd7f5e0bfcca843d87ec785dd0d128e4f91b8e72de4610367",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "81a478/publication-refresh-repro.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-81a478d",
+      "sourcePath": "publication-refresh-repro.json",
+      "bytes": 10632,
+      "sha256": "aa5b44032906d829c7899a3f32b6671c66bcd2671cbac012b6364219a0238509",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "81a478/screenshots/product-cloud-bad-hash-delivery-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-81a478d",
+      "sourcePath": "screenshots/product-cloud-bad-hash-delivery-1440-light.png",
+      "bytes": 162259,
+      "sha256": "61e8a0a2b09fa9eca53986d1c2dd15548cd32da80f513c66ad264aa2322f6b3a",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T09:41:24.004Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "81a478/screenshots/product-cloud-bad-hash-preservation-work-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-81a478d",
+      "sourcePath": "screenshots/product-cloud-bad-hash-preservation-work-1440-light.png",
+      "bytes": 234698,
+      "sha256": "c0b16895f874d0cf54db19b64d4ac5d7d37cf8f8124a53a269c7b8d10a2b4b77",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T09:41:23.460Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "81a478/screenshots/product-publication-local-receipt-stale-before-navigation-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-81a478d",
+      "sourcePath": "screenshots/product-publication-local-receipt-stale-before-navigation-1440-light.png",
+      "bytes": 230853,
+      "sha256": "26208d6af3a59c4843f4a386188b54902e82b4d33cb9adb97cc30dd8b9d8a6f9",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T09:37:46.319Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "81a478/screenshots/product-publication-receipt-refreshed-after-navigation-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-81a478d",
+      "sourcePath": "screenshots/product-publication-receipt-refreshed-after-navigation-1440-light.png",
+      "bytes": 231377,
+      "sha256": "0ed893e40578cb76d7bb14135a68cfa66eee33e665fd964767d8789d2c14ac11",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T09:37:47.276Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "9b4f719/checkpoint-finding.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-9b4f719",
+      "sourcePath": "checkpoint-finding.json",
+      "bytes": 939,
+      "sha256": "85f600d607e96273c8d9744c0058492b796f427e39ae798a2dd9b944896347c1",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "9b4f719/checkpoint-fail-manifest.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-9b4f719",
+      "sourcePath": "checkpoint-fail-manifest.json",
+      "bytes": 1109,
+      "sha256": "03821b52821fb0b53d29af683906d19570428e8cab905ab094ed9c514b5b7957",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "9b4f719/dist-manifest.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-9b4f719",
+      "sourcePath": "dist-manifest.json",
+      "bytes": 859,
+      "sha256": "94b8c572d397aeb240aef466875dcd94349e70a86268a2a7fa6afebc478d0cc3",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "9b4f719/review-refresh-repro.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-9b4f719",
+      "sourcePath": "review-refresh-repro.json",
+      "bytes": 11453,
+      "sha256": "249ec9bc9c83646a8e5d7fc24ff166646cf01982329c428a0c6d512d1d6aa6ee",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "9b4f719/review-refresh-repro.mjs",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-9b4f719",
+      "sourcePath": "review-refresh-repro.mjs",
+      "bytes": 2182,
+      "sha256": "016280defd5a34b015cf33b7a9ce19a2dc7d1c1e99844071f4b4997b43d74127",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "9b4f719/screenshots/product-local-agent-review-fresh-delivery-after-navigation-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-9b4f719",
+      "sourcePath": "screenshots/product-local-agent-review-fresh-delivery-after-navigation-1440-light.png",
+      "bytes": 196970,
+      "sha256": "0e163833019739a6f3bdccd9f828c0444d61f47ffae17613659894a1de7daf76",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T10:01:16.061Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "9b4f719/screenshots/product-local-agent-review-stale-delivery-before-navigation-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-9b4f719",
+      "sourcePath": "screenshots/product-local-agent-review-stale-delivery-before-navigation-1440-light.png",
+      "bytes": 196817,
+      "sha256": "1579c0783f6d2804e819f76a5f4141c66805ce8050efdb37f246f5d077d79679",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T10:01:15.286Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "ef8b3fa/checkpoint-findings.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-ef8b3fa",
+      "sourcePath": "checkpoint-findings.json",
+      "bytes": 1082,
+      "sha256": "2c22d9a1fac19b41625cbda7379b3f16dd9353b1e8afa1cba44b200635267230",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "ef8b3fa/checkpoint-fail-manifest.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-ef8b3fa",
+      "sourcePath": "checkpoint-fail-manifest.json",
+      "bytes": 1320,
+      "sha256": "ecc7c167aaab6af4eff3b1bb242d76f78305cb3360bdeab5564d2ad5e2e647dd",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "ef8b3fa/dist-manifest.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-ef8b3fa",
+      "sourcePath": "dist-manifest.json",
+      "bytes": 859,
+      "sha256": "63ed7afadced355ec6c17ba0fbf8d8d1712399b7106658659954652bc629c997",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "ef8b3fa/dom/cloud-work-published-never-pulled-1440-light.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-ef8b3fa",
+      "sourcePath": "dom/cloud-work-published-never-pulled-1440-light.json",
+      "bytes": 2849,
+      "sha256": "064de675be2516c428f0747c9783fcbe118888a6df1b2415ee41a1f084ea36f2",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "ef8b3fa/prepare-connection-repro.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-ef8b3fa",
+      "sourcePath": "prepare-connection-repro.json",
+      "bytes": 7568,
+      "sha256": "8670f58c779561b1afc2b4da42c8ed1f0df88c400e137e4f88ec2b8cf96c7ba9",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "ef8b3fa/prepare-connection-repro.mjs",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-ef8b3fa",
+      "sourcePath": "prepare-connection-repro.mjs",
+      "bytes": 1900,
+      "sha256": "b1c017da041a0e26302d018fe5abb563ed89b526607eac5076425080de545407",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "ef8b3fa/screenshots/cloud-work-published-never-pulled-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-ef8b3fa",
+      "sourcePath": "screenshots/cloud-work-published-never-pulled-1440-light.png",
+      "bytes": 223631,
+      "sha256": "818b407fcc2fd6f86aaf6d9f7727ab74ff62b823a2abe1a2e62e86e1c9a2249e",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T10:14:35.950Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "ef8b3fa/screenshots/product-prepare-enabled-before-original-connection-noop-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-ef8b3fa",
+      "sourcePath": "screenshots/product-prepare-enabled-before-original-connection-noop-1440-light.png",
+      "bytes": 194968,
+      "sha256": "0921436988f96348df94308f669fbd6eab77f3c8c54fc49fc7167ecd1ff3beae",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T10:20:28.980Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "ef8b3fa/screenshots/product-prepare-retry-after-original-connection-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-ef8b3fa",
+      "sourcePath": "screenshots/product-prepare-retry-after-original-connection-1440-light.png",
+      "bytes": 222055,
+      "sha256": "130ec385bd6ab42e76f0c294d143ef1e2d1a4fd3ba36e8f6ea6b5a209d569b69",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T10:20:37.677Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "52aea80/checkpoint-findings.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-52aea80",
+      "sourcePath": "checkpoint-findings.json",
+      "bytes": 932,
+      "sha256": "85490047bef056123b7a607a94851acc2b6a8a7cd7776c20099ff76829902e29",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "52aea80/checkpoint-fail-manifest.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-52aea80",
+      "sourcePath": "checkpoint-fail-manifest.json",
+      "bytes": 883,
+      "sha256": "b48f245fc2d531b70ce342e60dfad290fc29a540b229607cba709632eb032815",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "52aea80/dist-manifest.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-52aea80",
+      "sourcePath": "dist-manifest.json",
+      "bytes": 859,
+      "sha256": "901842343daac679eb02ddfb75d08e5d21cdab70ef05cbe84b7d4650b8c8b3f3",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "52aea80/mobile-boundary-facts.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-52aea80",
+      "sourcePath": "mobile-boundary-facts.json",
+      "bytes": 7529,
+      "sha256": "4dbd4925900cea2d97e0361e97880cdf325e01bca5ae84eb9e371b8e84c3040c",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "52aea80/screenshots/demo-mobile-boundary-delivery-390-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-52aea80",
+      "sourcePath": "screenshots/demo-mobile-boundary-delivery-390-light.png",
+      "bytes": 72156,
+      "sha256": "fce59f9a18cfbfd6ff31ad0a1e0110814595ef5d0b827ab1f38311eaa4e46254",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T10:43:56.325Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "52aea80/screenshots/product-mobile-boundary-delivery-390-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-52aea80",
+      "sourcePath": "screenshots/product-mobile-boundary-delivery-390-light.png",
+      "bytes": 81457,
+      "sha256": "79462cecc8fecfa8fb6efff4814921f1dea887b862d8225e87cacc8eccd8d6ea",
+      "originalBytesPreserved": true,
+      "observedTheme": "light",
+      "capturedAt": "2026-11-30T10:43:51.834Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "c419ed0/inputs.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "inputs.json",
+      "bytes": 777,
+      "sha256": "6aa921e27bf9c792e875319f26c5038ea499a4951555dabb295ab227dca96862",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/checkpoint-findings.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "checkpoint-findings.json",
+      "bytes": 1566,
+      "sha256": "19d98ed46370843e9131ddced5334a8bc4d4d4487f074998141f2da97416ed75",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/matrix.md",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "matrix.md",
+      "bytes": 156598,
+      "sha256": "755b7ba42a1fae6793d64fea92851b0955e77c6f9d69a501413ddacce00eabf1",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/pre-expectations.md",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "pre-expectations.md",
+      "bytes": 5453,
+      "sha256": "6857866c271b36ffa78e903c3d932773782eddd1058a2b10dc51b47678eeb018",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/PUBLIC-PACKAGE.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "PUBLIC-PACKAGE.json",
+      "bytes": 446,
+      "sha256": "b462e45fee31d5e6fced1a792b278bbc908995a7fb9b2e5ab2fc5f1a26ba1e12",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/viewed-originals.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "viewed-originals.json",
+      "bytes": 26609,
+      "sha256": "ebe489ec44cdb2e1368c908fa6ea980084af0dc6df01787528591d3194ff51d5",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/dist-manifest.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "dist-manifest.json",
+      "bytes": 859,
+      "sha256": "d9691c4727b53707951767db47cef3349da428cf5c1fcb87455e59ad1762a4ab",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/matrix.csv",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "matrix.csv",
+      "bytes": 231202,
+      "sha256": "c08804c0ca989e6bc03171360a654f3c6a737b41f104334d9fe1e43067532b4a",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/COPY-INDEX.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "COPY-INDEX.json",
+      "bytes": 4901,
+      "sha256": "68eda93ce1414de5f72e667911c9d43aee6cc6e06dd9e0b14a1b0579e65957a3",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/build.log",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "build.log",
+      "bytes": 147,
+      "sha256": "e3073f669c5fb5b43675f6761a607da8a2449a1ca0191c995152e3f222817028",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/final-layout.mjs",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "final-layout.mjs",
+      "bytes": 4921,
+      "sha256": "f03ea1f9aa3b2196ac8453a650d7fce07a7915542b1650c1119c1fc5422eb4a3",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/manifest.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "manifest.json",
+      "bytes": 4818,
+      "sha256": "4d39a212ca0f65fae1d658406cdccf2d4e07d35e7da7797b2f895a7b19555e1a",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/references.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "references.json",
+      "bytes": 7385,
+      "sha256": "8c298283bd0b7bb57eab2a4d29e25188e9c52e77ca6adb69328bb0f5e61d1f52",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/file-reader-inline-repro.mjs",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "file-reader-inline-repro.mjs",
+      "bytes": 4237,
+      "sha256": "d6067b0d020241e3a6e3eb3712f51155c8ce0204dfdc84c2493dafe03bcf56eb",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/demo-file-modal.mjs",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "demo-file-modal.mjs",
+      "bytes": 852,
+      "sha256": "aad04b1411264931e2d060d372cbecc4fb8e9a224f6a9ee098ead1d7ae22e0ef",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/source-equivalence.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "source-equivalence.json",
+      "bytes": 13728,
+      "sha256": "c5391423c444b76a88cb3f1fc9f895f97eed51d461a7bafae88c7ca364705e74",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/README.md",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "README.md",
+      "bytes": 402,
+      "sha256": "286ff02574b76de624c9d0c0bd78753424849eea3cbb76690b93cf4e1bf887a2",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/report.md",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "report.md",
+      "bytes": 11115,
+      "sha256": "672135ed24c8b342e5ee9228978c955e512528b65afd27478cbccb831438af5d",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/browser.mjs",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "browser.mjs",
+      "bytes": 2718,
+      "sha256": "35ca67285a9f094fa75b99b2481497fa165d4703560eaf37ee201df47e569546",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/file-reader-inline-results.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "file-reader-inline-results.json",
+      "bytes": 8628,
+      "sha256": "b869cfed9d6a5651be9c0712c04ec0273d25d8c0a824fb497a533f4dbcc237d4",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/layout-facts.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "layout-facts.json",
+      "bytes": 22205,
+      "sha256": "99ae696b802f512a4820daeb3fa48c97c56c7dea3bed6964c894e7443d0b7353",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/demo-reader-modal.mjs",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "demo-reader-modal.mjs",
+      "bytes": 664,
+      "sha256": "731932be579bbc6d967f04143174445a69b329663d3b32b47651f5862d5ea78e",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/evidence-applicability.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "evidence-applicability.json",
+      "bytes": 3750,
+      "sha256": "982c1f554852defea82c8c1bc0b467b093e1feeef2a14a3aa34792636f202ec7",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/matrix.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "matrix.json",
+      "bytes": 286862,
+      "sha256": "5c8cdf78ea59f36984d414cfd30a5b389e5334b8bd125fb450aaf3a6db3c737f",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/screenshots/demo-frozen-delivery-file-modal-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "screenshots/demo-frozen-delivery-file-modal-1440-light.png",
+      "bytes": 218047,
+      "sha256": "59115ff7f36f656930d83c633f0566d2fb61569766a22db9755d8859c9ed6d46",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/screenshots/product-final-qualified-original-body-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "screenshots/product-final-qualified-original-body-1440-light.png",
+      "bytes": 193204,
+      "sha256": "355c7ecb272162888708ffd29aea68d3d1f4968356331be6a54b9ad977935345",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/screenshots/demo-frozen-graph-modal-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "screenshots/demo-frozen-graph-modal-1440-light.png",
+      "bytes": 208637,
+      "sha256": "c0e0dc6a9c386ade6db588a1179f2380e5bffb2034ce3956d3f5d48a0f67ea60",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/screenshots/product-final-fixed-skill-reference-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "screenshots/product-final-fixed-skill-reference-1440-light.png",
+      "bytes": 182268,
+      "sha256": "9e3cee5d1af5685d8f1d86c25aa16a3cda4f489c7beba83e9165323530aa56a9",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/screenshots/product-current-delivery-file-inline-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "screenshots/product-current-delivery-file-inline-1440-light.png",
+      "bytes": 164900,
+      "sha256": "3af8529ab5d0cbcec3182ebb72222b72b6cc6370c839c3c143fc11d682891bde",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0/screenshots/demo-frozen-skill-modal-1440-light.png",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-checkpoint",
+      "sourcePath": "screenshots/demo-frozen-skill-modal-1440-light.png",
+      "bytes": 237141,
+      "sha256": "b8a0c2a80b680e1925f116ee5400bdf8daec4602ef75aa0d4a6923f89a3e22f4",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0-addendum/PUBLIC-ADDENDUM.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-addendum",
+      "sourcePath": "PUBLIC-ADDENDUM.json",
+      "bytes": 330,
+      "sha256": "21da20dd20d432c6b9b25240029468510c36f94fed2b4f9cadc7e3b60f907fd9",
+      "originalBytesPreserved": true
+    },
+    {
+      "path": "c419ed0-addendum/viewed-originals-addendum.json",
+      "sourceRoot": "/workspace/OptraCall/.local/issue155-v05-fix/independent-ui-c419ed0/public-addendum",
+      "sourcePath": "viewed-originals-addendum.json",
+      "bytes": 992,
+      "sha256": "7efc5361c7846c6fdf3109d3de1cd1e9187d1d1e5997756ab2995e06bcc0ceba",
+      "originalBytesPreserved": true
+    }
+  ]
+}

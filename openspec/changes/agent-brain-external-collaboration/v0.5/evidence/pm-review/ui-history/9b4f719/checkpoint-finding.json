@@ -1,0 +1,16 @@
+{
+  "candidate": "9b4f719344d21c8316f12c0a7726b8bea3fbd93e",
+  "result": "FAIL",
+  "id": "UI9B-01",
+  "priority": "P2",
+  "expected": "Native review persists and a currently mounted delivery page refreshes local facts without switching pages or polling GitHub.",
+  "actual": "Actual original native read/body/file→accepted. API deliveries has accepted. User had opened delivery while synthetic Provider waited3.5s before review; original mounted panel remains Agent尚未接受/待核验1.2s after accepted; navigation alone updates. No DOM/status injection.",
+  "evidence": [
+    "review-refresh-repro.json",
+    "review-refresh-repro.mjs",
+    "screenshots/product-local-agent-review-stale-delivery-before-navigation-1440-light.png",
+    "screenshots/product-local-agent-review-fresh-delivery-after-navigation-1440-light.png"
+  ],
+  "rootRepair": "pending minimal refreshToken propagation",
+  "at": "2026-11-30T10:03:46.869666+00:00"
+}

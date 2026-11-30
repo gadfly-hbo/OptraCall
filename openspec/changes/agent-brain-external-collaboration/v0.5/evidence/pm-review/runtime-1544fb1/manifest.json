@@ -1,0 +1,62 @@
+{
+  "reviewer": "/root/v05_3459_runtime_review",
+  "candidate": "1544fb14c3f970825b533e60243ddea837b35658",
+  "result": "FAIL_RESIDUAL_CNR_P2_PRE_CLOSE_WINDOW",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1348,
+      "sha256": "26bf52ab069d281ad09c0354d7f3f10568389967e5c96921d5182189451e781f"
+    },
+    {
+      "path": "REPORT-1544fb1.md",
+      "bytes": 4655,
+      "sha256": "ece632112d67a6cd54cd9e1889321c4d10ccfcfa974da9d2688f9bf7f2aa89c6"
+    },
+    {
+      "path": "actual-cnr-first-post-facts.json",
+      "bytes": 980,
+      "sha256": "45398ca3cd67f17cd451c50890a33338e67d46b605a8c969a062d7cf507dc036"
+    },
+    {
+      "path": "archive-331-readback.json",
+      "bytes": 6975,
+      "sha256": "20e1e2e17b39226109562a5627aaee8be527fdb497b9cd33f20c8bc5d03cd658"
+    },
+    {
+      "path": "helper-phases-facts.json",
+      "bytes": 1330,
+      "sha256": "b49fce213411af834d12eb1493a1d574ca33e19091eb0c4901ab7a45022e1982"
+    },
+    {
+      "path": "helper-phases-probe.ts",
+      "bytes": 5003,
+      "sha256": "0b0caa5addfa9d9cda6cdcb2a968f2757c19ed2f887c2c56c630804b679a0092"
+    },
+    {
+      "path": "logs/cnr-targeted.stdout.txt",
+      "bytes": 10069,
+      "sha256": "97d993ab71114c3df5b2c61337db218f9f1d8ddfb3c5934e9e5ee793baf15105"
+    },
+    {
+      "path": "logs/helper-phases.stdout.txt",
+      "bytes": 1330,
+      "sha256": "b49fce213411af834d12eb1493a1d574ca33e19091eb0c4901ab7a45022e1982"
+    },
+    {
+      "path": "matrix.json",
+      "bytes": 2814,
+      "sha256": "0dfb7d5efaa1eaac7d021df57c358d369ff860ca2aa8589de2f83c6157c7c73a"
+    },
+    {
+      "path": "result.json",
+      "bytes": 741,
+      "sha256": "f40cc3a604e6eec58f4aa540c0262ac607903ee80619f1aa71fcf67b5128c7c6"
+    },
+    {
+      "path": "source-applicability.json",
+      "bytes": 572,
+      "sha256": "5f0dcdd3e250deb14738c5aa1c5d2d874eb385d499a797406f3f517aaa245ac8"
+    }
+  ]
+}

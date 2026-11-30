@@ -1,0 +1,7 @@
+# 81a478d UI checkpoint: FAIL
+
+Candidate81a478d11a95d509e1be205d4d925dcc5a9df209. Frozen7cc59ea v0.5 inputs unchanged. Earlier109 5 failures retained and fixed in tested paths; 81 has two new independently demonstrated failures in checkpoint-findings.json. This checkpoint is not a final all171 PASS. Parent will repair; final matrix is produced for the later fixed candidate with explicit source-equivalence and scoped evidence reuse.
+
+Actual product normal Host52485 + configured personal/default private config Host52487, negative officialMCP/realreceiver/Git Host52489. All use immutable own81dist and read-only checkout; synthetic-only. Full normal/claimed/running/unproven/network/cancel-recovery/native body-read/review/supplementr2/rejected/pending-confirmed/internalcontinue/quota and pause/cancel exercised. Negative lostACK UNKNOWN read-only reconciliation, accepted native read, link-only and real hash mismatch exercised. Empty deliver was rejected at receiver: not misreported as accepted missing delivery. Native HTML report dialog has browser-chrome focus steps(document.hasFocus=false), no page-background focus; original broad tabEscaped heuristic was corrected in later probe, not called a product defect.
+
+Source/test/spec not changed. All raw unsuccessful fixture/locator attempts retained; no DOM/CSS beauty injection or real accounts/models/business. The two failure originals/JSON must remain unchanged after repair.

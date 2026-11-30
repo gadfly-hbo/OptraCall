@@ -1,0 +1,194 @@
+{
+  "candidate": "9b4f719344d21c8316f12c0a7726b8bea3fbd93e",
+  "actual": {
+    "projectId": "27ccd83e-a529-48be-a18a-1260f18f2ed8",
+    "taskId": "f91d2c44-6f94-4c91-803a-62a6766d6a8a",
+    "works": [
+      {
+        "workId": "687c20c2-848a-49b1-83ed-632fd145e016",
+        "revision": 1,
+        "status": "authorized",
+        "summary": "核对固定合成快照并交回差异报告",
+        "deliveryCriteria": "交回可读报告、准确文件正文与已做/未做/失败/未知事项。",
+        "createdAt": "2026-11-30T09:59:21.601Z",
+        "targetExecutor": null,
+        "publications": [
+          {
+            "operationId": "0e990c1d-4053-46e3-a060-b15593b1b29c",
+            "action": "issue-create",
+            "status": "succeeded",
+            "issueId": "101"
+          },
+          {
+            "operationId": "cc9e587e-a05b-4c86-8337-6e7244064de8",
+            "action": "issue-comment",
+            "status": "submitted"
+          }
+        ],
+        "claim": null,
+        "grant": {
+          "grantId": "3a4ba419-7b87-4c31-83a2-d1b1696f78eb",
+          "grantVersion": 1,
+          "goal": "核对合成字段差异，保留UNKNOWN。",
+          "scope": "核对固定合成快照并交回差异报告",
+          "enterprise": "云杉企业 · 云合成",
+          "allowedExecutors": [
+            "100"
+          ],
+          "repository": {
+            "stableId": "synthetic/receiver-review",
+            "visibility": "private"
+          },
+          "validFrom": "2026-11-30T09:59:21.600Z",
+          "validUntil": "2026-12-01T09:59:21.141Z",
+          "assetRefs": [],
+          "forbidden": "不改生产，不联系真实人员，不扩大范围，不自动合并身份。",
+          "resourcePolicy": {
+            "maxWorks": 1,
+            "windowHours": 24
+          },
+          "autoResumeAllowed": false,
+          "protocol": "optracall-work/v2",
+          "enterpriseId": "b8124eb8-8ac1-40f8-9c28-8936b5933ae1",
+          "connection": {
+            "stableId": "4d7d3d7b-3f90-41c0-9d10-a7ac1a8420ec",
+            "accountId": "100"
+          },
+          "allowedGitHubAccounts": [
+            "100"
+          ],
+          "disclosures": []
+        },
+        "deliveries": [
+          {
+            "deliveryId": "ui-delivery-1",
+            "workId": "687c20c2-848a-49b1-83ed-632fd145e016",
+            "revision": 1,
+            "claimId": "claim-687c20c2-848a-49b1-83ed-632fd145e016-r1-e1",
+            "idempotencyKey": "deliver-1005",
+            "manifestHash": "8ab104ee59daa45cd6104ee745b4bd2e9eb5bf8c01d12be2ed4f6b54397a4600",
+            "preservation": "preserved",
+            "assetsUsed": [],
+            "facts": {
+              "done": [
+                "读取合成字段"
+              ],
+              "notDone": [
+                "真实业务未运行"
+              ],
+              "failed": [],
+              "unknown": [
+                "专业效果UNKNOWN"
+              ]
+            },
+            "late": false,
+            "createdAt": "2026-11-30T10:01:03.846Z",
+            "storage": [
+              {
+                "logicalPath": "result.txt",
+                "relativePath": "687c20c2-848a-49b1-83ed-632fd145e016/ui-delivery-1/result.txt",
+                "sha256": "f730363a24c57964024b4a336e9fddb5a8217fa287802274fe8090c6890bd7ad",
+                "bytes": 79,
+                "mediaType": "text/plain"
+              }
+            ],
+            "pulledAt": "2026-11-30T10:01:08.700Z",
+            "body": {
+              "commentId": 1005,
+              "text": "UI_SYNTHETIC_DELIVERY_BODY_924\n仅核对合成记录，没有专业效果承诺。",
+              "sha256": "0dc0506a75e09c78c0157a9e38a7f4c406ae97aa35e07e6b6717922a1b350fd2"
+            },
+            "cloud": {
+              "stateCommit": "7988e10ea106dfe4922abf25dc09e96f44bec3e4",
+              "seq": 2,
+              "acceptedAt": "2026-11-30T10:01:03.846Z",
+              "commentCreatedAt": "2026-11-30T10:01:03.846Z",
+              "inputCommentId": 1005
+            }
+          }
+        ],
+        "reviews": [
+          {
+            "reviewId": "7459e536-9e5f-4234-983e-8d8e08b451e8",
+            "workId": "687c20c2-848a-49b1-83ed-632fd145e016",
+            "deliveryId": "ui-delivery-1",
+            "decision": "accepted",
+            "reason": "合成核验：实际读取正文与result.txt；专业效果仍UNKNOWN。",
+            "deliveryHash": "8ab104ee59daa45cd6104ee745b4bd2e9eb5bf8c01d12be2ed4f6b54397a4600",
+            "createdAt": "2026-11-30T10:01:13.584Z"
+          }
+        ],
+        "cloudPull": {
+          "lastSuccess": {
+            "workId": "687c20c2-848a-49b1-83ed-632fd145e016",
+            "roundId": "49843c96-a7b3-4d86-8994-1ed91e49f49a",
+            "startedAt": "2026-11-30T10:01:07.989Z",
+            "finishedAt": "2026-11-30T10:01:08.648Z",
+            "pulledAt": "2026-11-30T10:01:08.648Z",
+            "cloudStateCommit": "7988e10ea106dfe4922abf25dc09e96f44bec3e4",
+            "cloudSeq": 2,
+            "cloudAcceptedAt": "2026-11-30T10:01:03.846Z",
+            "phase": "delivered",
+            "revision": 1,
+            "claim": null,
+            "proofStatus": "verified",
+            "deliveries": [
+              {
+                "deliveryId": "ui-delivery-1",
+                "stateCommit": "7988e10ea106dfe4922abf25dc09e96f44bec3e4",
+                "seq": 2,
+                "acceptedAt": "2026-11-30T10:01:03.846Z",
+                "commentCreatedAt": "2026-11-30T10:01:03.846Z",
+                "late": false,
+                "files": [
+                  {
+                    "logicalPath": "result.txt",
+                    "commit": "f4850c879275b0aea5a55983bbdba95f3c2a1447",
+                    "sha256": "f730363a24c57964024b4a336e9fddb5a8217fa287802274fe8090c6890bd7ad",
+                    "bytes": 79
+                  }
+                ]
+              }
+            ],
+            "counts": {
+              "requests": 34,
+              "comments": 4,
+              "events": 2,
+              "saved": 2,
+              "duplicates": 0
+            },
+            "cloudTipCommit": "7988e10ea106dfe4922abf25dc09e96f44bec3e4",
+            "trustDomain": "eec87750cb3295414ab419013e013b0a4b8c47960d6f0d950fcf866c976e0947",
+            "controlReceipts": []
+          },
+          "lastAttempt": {
+            "roundId": "49843c96-a7b3-4d86-8994-1ed91e49f49a",
+            "status": "succeeded",
+            "startedAt": "2026-11-30T10:01:07.989Z",
+            "finishedAt": "2026-11-30T10:01:08.648Z",
+            "requests": 34
+          },
+          "preserve": {
+            "processed": [
+              {
+                "deliveryId": "ui-delivery-1",
+                "preservation": "preserved",
+                "files": 1,
+                "bytes": 79
+              }
+            ]
+          }
+        },
+        "stopRequests": []
+      }
+    ]
+  },
+  "before": {
+    "text": "DELIVERY & ACCEPTANCE\n\n外部交付，核验后接回原任务\n\n以下附件均为外部来源；原任务 Agent 接受后沿原保存工具形成任务成果。原任务：云端工作台状态核对\n\n← 协作进展\n核对固定合成快照并交回差异报告\n已交付，待拉取或核验\n\n交付标准：交回可读报告、准确文件正文与已做/未做/失败/未知事项。\n\n上次手动拉取：2026/11/30 18:01:08；仅代表该次云端记录，本地不默认轮询。\n\n外部来源 · 工作片段交付\n待验收\nGitHub Closed ≠ 验收完成\nAgent 尚未接受\n\n云端正式接收：2026/11/30 18:01:03 · commit 7988e10ea106 · seq 2\n\n本地保存：2026/11/30 18:01:08\n\n交付正文（原 Agent 已保全，可读取）\n检查项\t外部交付声明\t原任务核验状态\n读取合成字段\t外部声明已完成\t待核验\n专业效果UNKNOWN\t外部声称未知\tUNKNOWN · 外部声称未知\n真实业务未运行\t外部声明未执行\t未验证\n附件 manifest · 外部来源 / revision 1\n已保全产物的本机字节保全与摘要核对通过；内容验收另由原任务 Agent 判断。\nTXT\nresult.txt\n\nrevision 1 · 已保存字节 · 79 B\n\n本机保全摘要 sha256：f730363a24c57964024b4a336e9fddb5a8217fa287802274fe8090c6890bd7ad\n\n查看已保全内容 · result.txt\n\n清单承诺 sha256：8ab104ee59daa45cd6104ee745b4bd2e9eb5bf8c01d12be2ed4f6b54397a4600 · 与本机保全字节核对一致\n\nAgent 的验收结论\n原任务判断\n\n收到附件不表示专业质量通过。原任务 Agent 会在获准范围内核查内容、准确引用与未知事项；GitHub 的关闭状态不能替代验收。\n\n交付声明的实际引用\n\n尚无获准资产的实际引用记录，交付不作资产采用声明。\n\n查看资产取用 → 核对来源、版本与读取记录\n验收范围\n\nHost 校验身份、权限、清单与保存回执。原任务 Agent 判断专业内容与适用性；重要业务取舍回到用户及原 Case。",
+    "url": "http://127.0.0.1:52497/?project=27ccd83e-a529-48be-a18a-1260f18f2ed8&task=f91d2c44-6f94-4c91-803a-62a6766d6a8a"
+  },
+  "after": {
+    "text": "DELIVERY & ACCEPTANCE\n\n外部交付，核验后接回原任务\n\n以下附件均为外部来源；原任务 Agent 接受后沿原保存工具形成任务成果。原任务：云端工作台状态核对\n\n← 协作进展\n核对固定合成快照并交回差异报告\n已交付，待拉取或核验\n\n交付标准：交回可读报告、准确文件正文与已做/未做/失败/未知事项。\n\n上次手动拉取：2026/11/30 18:01:08；仅代表该次云端记录，本地不默认轮询。\n\n外部来源 · 工作片段交付\n已验证\nGitHub Closed ≠ 验收完成\nAgent 已接受这一片段\n\n云端正式接收：2026/11/30 18:01:03 · commit 7988e10ea106 · seq 2\n\n本地保存：2026/11/30 18:01:08\n\n交付正文（原 Agent 已保全，可读取）\n检查项\t外部交付声明\t原任务核验状态\n读取合成字段\t外部声明已完成\t已验证\n专业效果UNKNOWN\t外部声称未知\tUNKNOWN · 外部声称未知\n真实业务未运行\t外部声明未执行\t未验证\n附件 manifest · 外部来源 / revision 1\n已保全产物的本机字节保全与摘要核对通过；内容验收另由原任务 Agent 判断。\nTXT\nresult.txt\n\nrevision 1 · 已保存字节 · 79 B\n\n本机保全摘要 sha256：f730363a24c57964024b4a336e9fddb5a8217fa287802274fe8090c6890bd7ad\n\n核验状态：已验证\n\n查看已保全内容 · result.txt\n\n清单承诺 sha256：8ab104ee59daa45cd6104ee745b4bd2e9eb5bf8c01d12be2ed4f6b54397a4600 · 与本机保全字节核对一致\n\nAgent 的验收结论\n原任务判断\n\n已接受：合成核验：实际读取正文与result.txt；专业效果仍UNKNOWN。\n\n接收成果只把这一片段接回原任务。若要沉淀为语义或分析资产，请沿既有候选、核定与发布流程处理；本页不产生正式资产，也不替换当前版本。\n提交资产候选\n继续原任务 →\n\n提交资产候选沿原任务由原 Agent 经既有候选流程提出。\n\n交付声明的实际引用\n\n尚无获准资产的实际引用记录，交付不作资产采用声明。\n\n查看资产取用 → 核对来源、版本与读取记录\n验收范围\n\nHost 校验身份、权限、清单与保存回执。原任务 Agent 判断专业内容与适用性；重要业务取舍回到用户及原 Case。"
+  },
+  "at": "2026-11-30T10:01:16.061Z"
+}

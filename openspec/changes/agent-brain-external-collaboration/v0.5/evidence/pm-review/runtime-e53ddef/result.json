@@ -1,0 +1,23 @@
+{
+  "candidate": "e53ddef8d5f8dcf554ccb0ef168d31cff97ccf62",
+  "conclusion": "PASS_ONLY_CNR_P2_FIX_SCOPE",
+  "CNR_P2": "CLOSED_ON_THIS_CANDIDATE",
+  "overallProductUIFullcheckPass": false,
+  "actualHelperPhases": [
+    "waiting",
+    "waiting",
+    "ready"
+  ],
+  "actualIsolationUnknownAndNoModelCommand": true,
+  "actualFirstPOST202": true,
+  "targeted": {
+    "tests": 69,
+    "pass": 65,
+    "skip": 4,
+    "fail": 0,
+    "exit": 0
+  },
+  "old154And331ReportsUnchanged": true,
+  "old154ManifestSHA256": "9c16ce76b57a4294463b4be2ac27b5f9e28c45b6b4bd9fa451fb392113b149e1",
+  "matrixRows": 12
+}

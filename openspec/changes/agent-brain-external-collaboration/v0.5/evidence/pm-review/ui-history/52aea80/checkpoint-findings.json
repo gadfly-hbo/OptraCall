@@ -1,0 +1,19 @@
+{
+  "candidate": "52aea8064da415ed537781471d8ef0b2aec3e878",
+  "result": "FAIL",
+  "findings": [
+    {
+      "id": "UI52-01",
+      "basis": "frozen spec9 title/source/tabs/workspace same boundary; AB18/E09",
+      "actual": "390x844 work/delivery/assets: common chrome x30..360 vs mainheading/card x16..374. Frozen same viewport Demo aligns its title/tabs/body x14..376. 14px product internal offset is actual computed geometry.",
+      "code": "external-dispatch.css .task-external-shell commonchrome var(--task-gutter,30px) lacks mobile16px override; external-work-scroll mobilepadding16px",
+      "evidence": [
+        "mobile-boundary-facts.json",
+        "screenshots/product-mobile-boundary-delivery-390-light.png",
+        "screenshots/demo-mobile-boundary-delivery-390-light.png"
+      ],
+      "personallyViewed": true
+    }
+  ],
+  "scope": "remaining52 normal/negative engineering facts retained; final gate not passed"
+}

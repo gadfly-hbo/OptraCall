@@ -1,0 +1,25 @@
+[
+  {
+    "id": "UI81-01",
+    "priority": "P2",
+    "title": "原Pi发布已入本机台账，授权后自动打开页仍冻结为准备发布",
+    "evidence": [
+      "publication-refresh-repro.json",
+      "screenshots/product-publication-local-receipt-stale-before-navigation-1440-light.png",
+      "screenshots/product-publication-receipt-refreshed-after-navigation-1440-light.png"
+    ],
+    "rootRepair": "98c75c429b3700e555df063a7d28bc638e79d67e pending independent recheck"
+  },
+  {
+    "id": "UI81-02",
+    "priority": "P2",
+    "title": "实际hash保全失败未显示，交付页未使用可信云端状态而误回待领取",
+    "evidence": [
+      "negative-preservation-facts.json",
+      "screenshots/product-cloud-bad-hash-preservation-work-1440-light.png",
+      "screenshots/product-cloud-bad-hash-delivery-1440-light.png"
+    ],
+    "actual": "proofStatus verified; cloud phase delivered; preserve.processed failed/content_hash_mismatch; deliveryCount0; work says not pulled and delivery empty waiting claim. No false automatic acceptance, but failure/why missing hidden.",
+    "rootRepair": "reported, pending"
+  }
+]

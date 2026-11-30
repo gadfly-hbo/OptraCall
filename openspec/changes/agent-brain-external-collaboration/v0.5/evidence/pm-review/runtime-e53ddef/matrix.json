@@ -1,0 +1,86 @@
+[
+  {
+    "item": "Pre-close live",
+    "expected": "actualhelper waits liveidleoldresource afterpubliclease",
+    "evidence": "helper-phases-facts.json",
+    "result": "PASS",
+    "limits": "Actualpublicdomain syntheticruntime"
+  },
+  {
+    "item": "Duringclose",
+    "expected": "same helper waits scopedclosinguntilresolve",
+    "evidence": "helper-phases-facts.json",
+    "result": "PASS",
+    "limits": "No partialready"
+  },
+  {
+    "item": "Afterclose",
+    "expected": "resolvedtruepublicclose→ready",
+    "evidence": "helper-phases-facts.json",
+    "result": "PASS",
+    "limits": "Sequencewaiting/waiting/ready"
+  },
+  {
+    "item": "Owner/mode",
+    "expected": "otherTask/project/newreviewnotlegacycurrentowner",
+    "evidence": "helper-phases-facts.json",
+    "result": "PASS",
+    "limits": "Originalscope preserved"
+  },
+  {
+    "item": "UNKNOWN/empty",
+    "expected": "unknowncleanupwaiting,emptyownedstateunchanged",
+    "evidence": "helper-phases-facts.json",
+    "result": "PASS",
+    "limits": "No UNKNOWN replay"
+  },
+  {
+    "item": "No model/command",
+    "expected": "readinessqueries model+commandcount0",
+    "evidence": "helper-phases-facts.json",
+    "result": "PASS",
+    "limits": "Notprofessionalanalysisquality"
+  },
+  {
+    "item": "ActualfirstPOST",
+    "expected": "originalHostSDKpreview200→firstPOST202→completed",
+    "evidence": "actual-cnr-first-post-facts.json",
+    "result": "PASS",
+    "limits": "CreateHostlegacydeployment fixture,not allrunHostrerun"
+  },
+  {
+    "item": "Regression69",
+    "expected": "5files65PASS4existingSKIP0FAILexit0",
+    "evidence": "logs/cnr-targeted.stdout.txt",
+    "result": "PASS",
+    "limits": "Originalassertions/deadlines"
+  },
+  {
+    "item": "Guard/Interface/SDK",
+    "expected": "guardexact;publicdomain/SDK/server/dependencyunchanged",
+    "evidence": "source-applicability.json",
+    "result": "PASS",
+    "limits": "Onlyreadhelper source"
+  },
+  {
+    "item": "Fourprinciples/IN",
+    "expected": "environmentfacts/Piautonomy/no secondruntime/reducedfailedclicks",
+    "evidence": "REPORT-e53ddef.md",
+    "result": "PASS_IN_CNR_SCOPE",
+    "limits": "No aggregateapproval"
+  },
+  {
+    "item": "HistoricalFAIL",
+    "expected": "331OPEN/154partialFAIL sealed,oldfullFAILunchanged",
+    "evidence": "REPORT-e53ddef.md",
+    "result": "PRESERVED",
+    "limits": "No retroactivePASS"
+  },
+  {
+    "item": "UI/fullcheck/platform",
+    "expected": "newmodalUI/finalfullcheck/171 andadoption separate",
+    "evidence": "REPORT-e53ddef.md",
+    "result": "PENDING_OUTSIDE_THIS_SCOPE",
+    "limits": "No product/UI/fullcheckPASS"
+  }
+]

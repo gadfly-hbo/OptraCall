@@ -1,0 +1,14 @@
+{
+  "candidate": "c419ed0bafb573926015d1cccf25097c6d8764cc",
+  "result": "FAIL",
+  "publicDirectory": "public-checkpoint",
+  "permission": "Only files in COPY-INDEX plus README/COPY-INDEX/manifest; bytes copied unchanged. Synthetic only.",
+  "rawExcluded": [
+    "native JSONL",
+    "Provider requests/steps",
+    "private configuration/credentials",
+    "real business",
+    "runtime data/bareGit/venv",
+    "unselected exploratory images"
+  ]
+}
