@@ -1,0 +1,12 @@
+{
+  "copiesChecked": 92,
+  "byteMismatch": [],
+  "candidateHead": "fd3ea1d017c2beaa8685345586838ebce1062460",
+  "sourceStatus": "",
+  "stagedBeforeThisCheck": 94,
+  "allStagedUnderAuthorizedSubtree": true,
+  "unstaged": "",
+  "diffCheckExit": 2,
+  "diffCheckOutput": "openspec/changes/member-pack-external-dispatch-design/evidence/pm-first-review/independent/repro/ce02-ordinary-control.ts:806: new blank line at EOF.\nopenspec/changes/member-pack-external-dispatch-design/evidence/pm-first-review/independent/repro/current-main-adapted.ts:797: new blank line at EOF.\n",
+  "note": "Two copied reproduction artifacts preserve the original extra blank line at EOF byte-identically. These are evidence whitespace warnings, not product changes. No original artifact was normalized; PM to assess delivery checks. No commit/push/GitHub action performed."
+}

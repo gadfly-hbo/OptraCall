@@ -1,0 +1,18 @@
+✔ PM: accepted sends a real publisher control, not merely a local review (83.582023ms)
+✔ PM: rejected sends a real publisher control, not merely a local review (46.937462ms)
+✔ PM: supplement cannot export undisclosed original material or advance revision before cloud confirmation (55.451901ms)
+✔ PM: cancel publishes a v2 control and remains pullable pending cloud confirmation (65.563671ms)
+✔ E04: work-read exposes the frozen publicationTemplate for v2 works and nothing for legacy works (18.531232ms)
+✔ E04: an oversized template is readable in exact chunks through workId + templateOffset (104.725445ms)
+✔ E04: port publish only accepts the byte-identical template; smuggled bodies stay zero-transport (23.906949ms)
+✔ E04: a v2 needs-supplement review appends a consumable control to the same Issue and waits for cloud confirmation (60.87904ms)
+✔ PM: only an exact verified cloud receipt advances a supplement, retaining the original Issue and delivery (84.670101ms)
+✔ E04: legacy needs-supplement keeps the original append text and legacy publish stays free-form (92.243107ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 836.425444

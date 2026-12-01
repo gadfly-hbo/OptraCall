@@ -1,0 +1,74 @@
+受限会员包任务工作区 · 原四页签与 310PX 右栏
+四店会员复购策略消费项目（仅口径/汇总）
+
+切换顶部「方案路线」与「项目权限态」，体验不同授权边界下的任务右栏、540px 逐字节预览抽屉与撤权联动。
+
+查看方案对比与反例
+查看通道隔离设置
+◈
+会员复购口径与分层方法梳理任务
+deny-detail（无明细读取权）
+任务 ID：task-mp-170-demo · 权限指纹：mp-fp-91d4a702
+任务对话
+报告与成果
+保留的草稿
+外部协作1
+外派工单 #418 · 原 Agent 要求补充（已剥离本地 review.reason）
+单次冻结工单
+目标仓库
+demo-org/optracall-member-pack-sandbox（Host 专用绑定，无个人工具）
+授权时指纹
+mp-fp-91d4a702（当前项目：mp-fp-91d4a702）
+冻结正文摘要
+SHA-256 fd92f51e8b428331028db0f1… · 2339 字节 · 披露摘录 1 条
+上次手动拉取
+今日 07:27:53（手动点击，零轮询）
+云端隐藏状态
+（仅演示参考：云端实际处于“delivered_pending_review”，须手动点击拉取才会同步到本地）
+一键手动拉取 GitHub 最新进展（零轮询）
+发送云端取消请求（cancel）终止 Claim
+查看已冻结出站 Issue 原文（与 ExternalPublisher 逐字节一致）
+云端交付 vs 本地保全与原 Agent 核验（分离记录）
+已记录本地判断
+云端交付时间
+今日 07:27:53
+本地保全时间
+今日 07:27:53（仅只读字节，不自动执行代码）
+资产隔离属性
+userQuoteEligible: false · 不覆盖锁定 060_reports · 不扩大 memberPack 明细权
+交付物摘要
+repurchase-methodology-template.md（3420 字节，SHA-256 6e79cb53c088ccec）
+本地核验判断：需补充（已生成安全控制请求，本地 review.reason 强制剥离）
+出站安全控制预览（renderExternalWorkControl）：{"protocol":"optracall-work/v2","action":"supplement","workId":"work-mp-170-demo","revision":1,"requestId":"pm-demo-supplement-01","principal":"demo-operator","deliveryId":"delivery-demo-01"}
+注：本地内部评语（review.reason）已被强制剥离，不会离开本机。
+会员包三层授权状态
+受限作用域
+工具作用域
+deny-detail
+明细边界
+无（020_clean / 010_draw 全部 403）
+权限指纹
+mp-fp-91d4a702
+read-definition：允许
+cite-summary：仅内部引用
+read-detail：禁止
+
+Agent 从源头读不到任何 020_clean 或 010_draw 明细字节；普通口径与资产查询零逐条审批。
+
+工作方式与外派入口
+B1
+
+方案 B1/B2/C deny-detail 模式：个人账号工具保持禁用；仅通过 Host 冻结 optracall-work/v2 窄出口发单。
+
+关键提醒：默认零摘录；确认前必看逐字节出站正文；零摘录 ≠ 机械证明自由文本零敏感信息。
+打开 Host 冻结外派抽屉（540px）
+不外派，改为 OptraCall 内完成
+通道与个人账号隔离
+防 CE-03
+个人账号连接（GitHub / 邮件 / 飞书） 永久禁用（403 service_profile_restricted），Agent 活跃工具中零 service_* 工具。
+已禁用
+Host 冻结外派通道（externalDispatchBinding） 仅 Host ExternalPublisher / CloudPull 可调用，绝不暴露给 Agent 个人工具。
+仅 Host
+本任务保留
+
+内部 060_reports 报告锁定不受外派影响；外部交付仅本地只读保全，绝不自动执行或覆盖正式资产。

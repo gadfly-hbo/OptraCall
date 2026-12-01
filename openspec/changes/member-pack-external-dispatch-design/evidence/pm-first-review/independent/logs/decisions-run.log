@@ -1,0 +1,8 @@
+file:///workspace/issue170-first-independent/decision-probe.mjs:12
+fs.writeFileSync(out+'/logs/decisions-probe.json',JSON.stringify({selected:state.decisions,definitionEnabledUnderD03_1:enabled,workHasDefinition:state.work.frozenText.includes('def-repurchase-v2.1'),D06BStatusAfterRevoke:state.work.localStatus,work:state.work},null,2));await page.screenshot({path:out+'/screenshots/decisions-auto-cancel-still-manual.png'});
+                                                                                                                                                                       ^
+
+TypeError: Cannot read properties of undefined (reading 'includes')
+    at file:///workspace/issue170-first-independent/decision-probe.mjs:12:168
+
+Node.js v25.9.0

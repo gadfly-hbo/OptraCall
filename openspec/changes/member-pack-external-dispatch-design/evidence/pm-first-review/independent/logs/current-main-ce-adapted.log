@@ -1,0 +1,14 @@
+✔ CE-01: zero disclosures (disclosures: []) still allows detail-derived text inside goal/scope/summary/criteria to enter the frozen Issue and register block, whereas post-freeze smuggling and raw review.reason are blocked by v2 (75.039305ms)
+✔ CE-02: real Host proves construction-owner exception vs deny-detail restriction, AND reproduces the existing disclosure-candidates gap leaking enterprise material body on a restricted deny-detail project (332.847094ms)
+✔ CE-03: personal account service_github issue_write tool bypasses WorkGrant, ExternalWork and disclosures completely, proving personal account tools must stay disabled on restricted tasks (50.165774ms)
+✔ CE-04: after member-pack grant revocation (policy change), existing ExternalWork, active Claim, and ExternalResumeCoordinator (without policyFingerprint check) remain active/resumable (168.102905ms)
+✔ CE-05: buildAuthorizedDataView proves local store-row filtering & fail-closed missing-column protection, while showing authorized Store-A rows still enter Agent context (1.773086ms)
+✔ CE-06: real Host allowlist grant exposes Store-A filtered rows while still denying service-connections and external-dispatch; revoking the grant immediately restores 403 on 020_clean (180.389538ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3027.889587

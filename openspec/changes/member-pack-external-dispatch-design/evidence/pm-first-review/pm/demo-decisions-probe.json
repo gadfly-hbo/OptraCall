@@ -1,0 +1,123 @@
+{
+  "candidate": "fd3ea1d017c2beaa8685345586838ebce1062460",
+  "role": "design Demo only; expected behavior counterexamples, not production exploits",
+  "cases": [
+    {
+      "name": "D06-B-auto-cancel-selected",
+      "state": {
+        "theme": "light",
+        "view": "task",
+        "tab": "external",
+        "scheme": "B1",
+        "scope": "revoked",
+        "enterpriseSwitchEnabled": true,
+        "hostBindingReady": true,
+        "draftNote": "计划核对会员复购率口径与时间窗分层逻辑，如需外派仅外发抽象口径框架，绝不携带任何门店明细。",
+        "work": {
+          "issueNumber": 418,
+          "repo": "demo-org/optracall-member-pack-sandbox",
+          "grantFingerprint": "mp-fp-91d4a702",
+          "frozenBody": "## 授权（用户已确认，只读，不随本轮扩大）\n\n- 业务目标：整理会员复购率与留存分层分析方法模板（仅抽象指标口径与 Python 模板，不含任何门店订单明细）\n- 范围：1. 对比 30/60/90 天复购窗口定义；2. 产出可复用空表模板与口径检验清单\n- 禁做：严禁要求或推测任何企业真实门店交易、会员手机号、客户明细或未经确认的业务数字\n- 交付/验收标准：交付单文件 Markdown 口径说明与合成样例脚本，供本地只读保全后由原 Agent 核验\n- 仓库：demo-org/optracall-member-pack-sandbox\n- 允许领取账户：demo-operator\n\n## 明确外发摘录（Disclosures）\n- （无外发摘录 · `disclosures: []`）\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"register\",\"workId\":\"work-mp-170-demo\",\"revision\":1,\"projectId\":\"proj-member-pack-demo\",\"taskId\":\"task-mp-170-demo\",\"repository\":\"demo-org/optracall-member-pack-sandbox\",\"publisherAccountId\":\"demo-operator\",\"allowedGitHubAccounts\":[\"demo-operator\"],\"goal\":\"整理会员复购率与留存分层分析方法模板（仅抽象指标口径与 Python 模板，不含任何门店订单明细）\",\"scope\":\"1. 对比 30/60/90 天复购窗口定义；2. 产出可复用空表模板与口径检验清单\",\"forbidden\":\"严禁要求或推测任何企业真实门店交易、会员手机号、客户明细或未经确认的业务数字\",\"criteria\":\"交付单文件 Markdown 口径说明与合成样例脚本，供本地只读保全后由原 Agent 核验\",\"validFrom\":\"2026-12-01T00:00:00.000Z\",\"validUntil\":\"2026-12-08T00:00:00.000Z\",\"resourcePolicy\":{\"maxWorks\":1,\"windowHours\":24},\"disclosures\":[]}\n```",
+          "sha256": "28788e43d02b3012ebfe125448d4888cb0d722417bcc923ae5fb8be63401a490",
+          "byteLength": 1698,
+          "disclosuresCount": 0,
+          "localStatus": "published_unpulled",
+          "cloudActualStatus": "waiting_claim",
+          "lastPulledAt": null,
+          "localDelivery": null,
+          "reviewDecision": null,
+          "revokedFrozen": true
+        },
+        "decisions": {
+          "D01": "B",
+          "D02": "B1",
+          "D03": "D03-2",
+          "D04": "D04-B",
+          "D05": "D05-A",
+          "D06": "D06-B",
+          "D07": "D07-A"
+        },
+        "drawerDraft": {
+          "goal": "整理会员复购率与留存分层分析方法模板（仅抽象指标口径与 Python 模板，不含任何门店订单明细）",
+          "scope": "1. 对比 30/60/90 天复购窗口定义；2. 产出可复用空表模板与口径检验清单",
+          "forbidden": "严禁要求或推测任何企业真实门店交易、会员手机号、客户明细或未经确认的业务数字",
+          "criteria": "交付单文件 Markdown 口径说明与合成样例脚本，供本地只读保全后由原 Agent 核验",
+          "discloseDef": false,
+          "repo": "demo-org/optracall-member-pack-sandbox",
+          "autoReview": false
+        }
+      },
+      "manualCancelButtonVisible": true,
+      "counterexample": true
+    },
+    {
+      "name": "D04-B-switch-off-then-B1",
+      "state": {
+        "theme": "light",
+        "view": "task",
+        "tab": "chat",
+        "scheme": "B1",
+        "scope": "deny-detail",
+        "enterpriseSwitchEnabled": false,
+        "hostBindingReady": true,
+        "draftNote": "计划核对会员复购率口径与时间窗分层逻辑，如需外派仅外发抽象口径框架，绝不携带任何门店明细。",
+        "work": null,
+        "decisions": {
+          "D01": "B",
+          "D02": "B1",
+          "D03": "D03-2",
+          "D04": "D04-B",
+          "D05": "D05-A",
+          "D06": "D06-A",
+          "D07": "D07-A"
+        },
+        "drawerDraft": {
+          "goal": "整理会员复购率与留存分层分析方法模板（仅抽象指标口径与 Python 模板，不含任何门店订单明细）",
+          "scope": "1. 对比 30/60/90 天复购窗口定义；2. 产出可复用空表模板与口径检验清单",
+          "forbidden": "严禁要求或推测任何企业真实门店交易、会员手机号、客户明细或未经确认的业务数字",
+          "criteria": "交付单文件 Markdown 口径说明与合成样例脚本，供本地只读保全后由原 Agent 核验",
+          "discloseDef": false,
+          "repo": "demo-org/optracall-member-pack-sandbox",
+          "autoReview": false
+        }
+      },
+      "drawerButtonEnabled": true,
+      "counterexample": true
+    },
+    {
+      "name": "D07-B-owner-restriction-selected",
+      "state": {
+        "theme": "light",
+        "view": "task",
+        "tab": "chat",
+        "scheme": "B1",
+        "scope": "construction-owner",
+        "enterpriseSwitchEnabled": true,
+        "hostBindingReady": true,
+        "draftNote": "计划核对会员复购率口径与时间窗分层逻辑，如需外派仅外发抽象口径框架，绝不携带任何门店明细。",
+        "work": null,
+        "decisions": {
+          "D01": "B",
+          "D02": "B1",
+          "D03": "D03-2",
+          "D04": "D04-B",
+          "D05": "D05-A",
+          "D06": "D06-A",
+          "D07": "D07-B"
+        },
+        "drawerDraft": {
+          "goal": "整理会员复购率与留存分层分析方法模板（仅抽象指标口径与 Python 模板，不含任何门店订单明细）",
+          "scope": "1. 对比 30/60/90 天复购窗口定义；2. 产出可复用空表模板与口径检验清单",
+          "forbidden": "严禁要求或推测任何企业真实门店交易、会员手机号、客户明细或未经确认的业务数字",
+          "criteria": "交付单文件 Markdown 口径说明与合成样例脚本，供本地只读保全后由原 Agent 核验",
+          "discloseDef": false,
+          "repo": "demo-org/optracall-member-pack-sandbox",
+          "autoReview": false
+        }
+      },
+      "readiness": "建设主项目 · 现行豁免（含风险提醒）",
+      "counterexample": true
+    }
+  ],
+  "pageErrors": []
+}

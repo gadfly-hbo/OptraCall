@@ -1,0 +1,13 @@
+{"readUnderForbiddenPublishProfileReturnsHistoricalDetail":true,"currentHostRestrictedPortInjected":false,"scope":"original-port proposed reuse only","memberPackPolicyFieldPresent":false}
+{"reviewOriginalPortEmitsNetworkControl":true,"controlBody":"原任务 Agent 核验结果：接受。\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"review\",\"workId\":\"fd34dbfb-e6e0-40d6-b02d-b49f61ed95f5\",\"revision\":1,\"requestId\":\"pm-1edd43f5799a900467958a2c9f50daad4594b2f7f1cbed301f34a1079206d354\",\"principal\":\"90210\",\"deliveryId\":\"1f44a408-cc1b-4f10-93b4-7a3eba6587c1\",\"decision\":\"accepted\"}\n```"}
+✔ Independent capability probe: newly granted original narrow read/review ports can expose historical plaintext and emit review controls; not an existing restricted Host bypass (74.685717ms)
+{"registerParses":true,"fullRendererBodyMatch":false,"omitted":["work.summary","enterprise","repository.visibility","grantId/grantVersion","validity readable rows","claim/start/deliver rules"],"parsedGoal":"整理会员复购率与留存分层分析方法模板（仅抽象指标口径与 Python 模板，不含任何门店订单明细）"}
+✔ Independent Demo wire probe: valid register is not a complete renderExternalWorkIssue preview (1.580088ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220.189509

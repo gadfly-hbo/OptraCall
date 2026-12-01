@@ -1,0 +1,175 @@
+{
+  "candidate": "fd3ea1d017c2beaa8685345586838ebce1062460",
+  "role": "synthetic design Demo only",
+  "demoSha256": "7a1371f8c5afab7f65d62e75ae6193217b12cb62737c27ef717ac2daeff9da36",
+  "errors": [],
+  "outside": [],
+  "checks": [
+    {
+      "name": "default-preview-hash",
+      "claimed": "28788e43d02b3012ebfe1254…",
+      "actual": "28788e43d02b3012ebfe125448d4888cb0d722417bcc923ae5fb8be63401a490",
+      "state": null
+    },
+    {
+      "name": "D03-zero-only-selection",
+      "state": {
+        "theme": "light",
+        "view": "task",
+        "tab": "chat",
+        "scheme": "B1",
+        "scope": "deny-detail",
+        "enterpriseSwitchEnabled": true,
+        "hostBindingReady": true,
+        "draftNote": "计划核对会员复购率口径与时间窗分层逻辑，如需外派仅外发抽象口径框架，绝不携带任何门店明细。",
+        "work": null,
+        "decisions": {
+          "D01": "B",
+          "D02": "B1",
+          "D03": "D03-1",
+          "D04": "D04-B",
+          "D05": "D05-A",
+          "D06": "D06-A",
+          "D07": "D07-A"
+        },
+        "drawerDraft": {
+          "goal": "整理会员复购率与留存分层分析方法模板（仅抽象指标口径与 Python 模板，不含任何门店订单明细）",
+          "scope": "1. 对比 30/60/90 天复购窗口定义；2. 产出可复用空表模板与口径检验清单",
+          "forbidden": "严禁要求或推测任何企业真实门店交易、会员手机号、客户明细或未经确认的业务数字",
+          "criteria": "交付单文件 Markdown 口径说明与合成样例脚本，供本地只读保全后由原 Agent 核验",
+          "discloseDef": false,
+          "repo": "demo-org/optracall-member-pack-sandbox",
+          "autoReview": false
+        }
+      },
+      "definitionDisabled": false
+    },
+    {
+      "name": "D05-D06-selection-after-publish",
+      "state": {
+        "theme": "light",
+        "view": "task",
+        "tab": "external",
+        "scheme": "B1",
+        "scope": "deny-detail",
+        "enterpriseSwitchEnabled": true,
+        "hostBindingReady": true,
+        "draftNote": "计划核对会员复购率口径与时间窗分层逻辑，如需外派仅外发抽象口径框架，绝不携带任何门店明细。",
+        "work": {
+          "issueNumber": 418,
+          "repo": "demo-org/optracall-member-pack-sandbox",
+          "grantFingerprint": "mp-fp-91d4a702",
+          "frozenBody": "## 授权（用户已确认，只读，不随本轮扩大）\n\n- 业务目标：整理会员复购率与留存分层分析方法模板（仅抽象指标口径与 Python 模板，不含任何门店订单明细）\n- 范围：1. 对比 30/60/90 天复购窗口定义；2. 产出可复用空表模板与口径检验清单\n- 禁做：严禁要求或推测任何企业真实门店交易、会员手机号、客户明细或未经确认的业务数字\n- 交付/验收标准：交付单文件 Markdown 口径说明与合成样例脚本，供本地只读保全后由原 Agent 核验\n- 仓库：demo-org/optracall-member-pack-sandbox\n- 允许领取账户：demo-operator\n\n## 明确外发摘录（Disclosures）\n- 来源：`studio-semantic-asset/def-repurchase-v2.1@v2.1`（sha256 `60ee64e092bec73c…`）\n  摘录原文：30 天复购率 = 当期有 ≥2 笔有效完成订单的去重会员数 / 当期有效下单去重会员数（剔除测试单与整单退款）。\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"register\",\"workId\":\"work-mp-170-demo\",\"revision\":1,\"projectId\":\"proj-member-pack-demo\",\"taskId\":\"task-mp-170-demo\",\"repository\":\"demo-org/optracall-member-pack-sandbox\",\"publisherAccountId\":\"demo-operator\",\"allowedGitHubAccounts\":[\"demo-operator\"],\"goal\":\"整理会员复购率与留存分层分析方法模板（仅抽象指标口径与 Python 模板，不含任何门店订单明细）\",\"scope\":\"1. 对比 30/60/90 天复购窗口定义；2. 产出可复用空表模板与口径检验清单\",\"forbidden\":\"严禁要求或推测任何企业真实门店交易、会员手机号、客户明细或未经确认的业务数字\",\"criteria\":\"交付单文件 Markdown 口径说明与合成样例脚本，供本地只读保全后由原 Agent 核验\",\"validFrom\":\"2026-12-01T00:00:00.000Z\",\"validUntil\":\"2026-12-08T00:00:00.000Z\",\"resourcePolicy\":{\"maxWorks\":1,\"windowHours\":24},\"disclosures\":[{\"source\":{\"authority\":\"studio-semantic-asset\",\"id\":\"def-repurchase-v2.1\",\"version\":\"v2.1\",\"hash\":\"60ee64e092bec73c1a4422cb198ce4ac943d38f1b6a79839f6b4cd75fa2c6aa1\"},\"text\":\"30 天复购率 = 当期有 ≥2 笔有效完成订单的去重会员数 / 当期有效下单去重会员数（剔除测试单与整单退款）。\",\"sha256\":\"60ee64e092bec73c1a4422cb198ce4ac943d38f1b6a79839f6b4cd75fa2c6aa1\",\"mediaType\":\"text/markdown\"}]}\n```",
+          "sha256": "fd92f51e8b428331028db0f1f39d56aa377bdce1da6e3a5ab6ace105d55d17fa",
+          "byteLength": 2339,
+          "disclosuresCount": 1,
+          "localStatus": "published_unpulled",
+          "cloudActualStatus": "waiting_claim",
+          "lastPulledAt": null,
+          "localDelivery": null,
+          "reviewDecision": null,
+          "revokedFrozen": false
+        },
+        "decisions": {
+          "D01": "B",
+          "D02": "B1",
+          "D03": "D03-1",
+          "D04": "D04-B",
+          "D05": "D05-B",
+          "D06": "D06-B",
+          "D07": "D07-A"
+        },
+        "drawerDraft": {
+          "goal": "整理会员复购率与留存分层分析方法模板（仅抽象指标口径与 Python 模板，不含任何门店订单明细）",
+          "scope": "1. 对比 30/60/90 天复购窗口定义；2. 产出可复用空表模板与口径检验清单",
+          "forbidden": "严禁要求或推测任何企业真实门店交易、会员手机号、客户明细或未经确认的业务数字",
+          "criteria": "交付单文件 Markdown 口径说明与合成样例脚本，供本地只读保全后由原 Agent 核验",
+          "discloseDef": true,
+          "repo": "demo-org/optracall-member-pack-sandbox",
+          "autoReview": false
+        }
+      },
+      "buttons": [
+        {
+          "id": "",
+          "text": "▱ 消费 · deny-detail"
+        },
+        {
+          "id": "",
+          "text": "▱ 消费 · allowlist"
+        },
+        {
+          "id": "",
+          "text": "▱ 建设主项目 · 豁免"
+        },
+        {
+          "id": "",
+          "text": "▱ 已撤权 · 指纹失效"
+        },
+        {
+          "id": "btn-theme",
+          "text": "切换暗色"
+        },
+        {
+          "id": "btn-sim-cloud",
+          "text": "模拟云端领取与交付"
+        },
+        {
+          "id": "btn-sim-revoke",
+          "text": "模拟撤回授权"
+        },
+        {
+          "id": "btn-reset",
+          "text": "重置演示"
+        },
+        {
+          "id": "",
+          "text": "查看方案对比与反例"
+        },
+        {
+          "id": "",
+          "text": "查看通道隔离设置"
+        },
+        {
+          "id": "",
+          "text": "任务对话"
+        },
+        {
+          "id": "",
+          "text": "报告与成果"
+        },
+        {
+          "id": "",
+          "text": "保留的草稿"
+        },
+        {
+          "id": "",
+          "text": "外部协作1"
+        },
+        {
+          "id": "btn-manual-pull",
+          "text": "一键手动拉取 GitHub 最新进展（零轮询）"
+        },
+        {
+          "id": "btn-send-cancel",
+          "text": "发送云端取消请求（cancel）终止 Claim"
+        },
+        {
+          "id": "btn-open-drawer",
+          "text": "打开 Host 冻结外派抽屉（540px）"
+        },
+        {
+          "id": "btn-go-internal",
+          "text": "不外派，改为 OptraCall 内完成"
+        }
+      ]
+    },
+    {
+      "name": "narrow-overflow",
+      "geometry": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    }
+  ]
+}

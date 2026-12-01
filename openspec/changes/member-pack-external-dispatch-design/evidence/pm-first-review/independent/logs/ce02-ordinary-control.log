@@ -1,0 +1,11 @@
+INDEPENDENT_CE02_ORDINARY_FIND {"status":200,"json":{"schemaVersion":1,"type":"optracall.semantic-context-result","action":"find","state":"available","items":[{"target":{"kind":"enterprise","storeId":"7d50da60-a895-48c8-ba00-9630ac708d76","materialId":"89797d52-d084-44dc-81f9-f0efd0dfe376","revisionId":"ba46dcd7-25b5-4d88-a831-912382a9a53b"},"title":"2026年10月总部会员复购汇总（内部）","state":"available","sha256":"9811ede3989fa484c6536e28c2292754f90184bce787f3ab0503213fe6fd2ece","body":null,"range":null,"recordedAt":{"field":"createdAt","value":"2026-12-01T23:26:56.380Z"},"businessTime":[],"governance":{"enabled":true},"declaration":null,"relations":[],"gaps":[]}],"unknownTime":[],"indexRevision":null,"coverage":{"complete":true,"continuation":null,"gaps":["current-directories-not-complete-historical-snapshot"]}}}
+INDEPENDENT_CE02_ORDINARY_READ {"status":200,"json":{"schemaVersion":1,"type":"optracall.semantic-context-result","action":"read","state":"available","items":[{"target":{"kind":"enterprise","storeId":"7d50da60-a895-48c8-ba00-9630ac708d76","materialId":"89797d52-d084-44dc-81f9-f0efd0dfe376","revisionId":"ba46dcd7-25b5-4d88-a831-912382a9a53b"},"title":"2026年10月总部会员复购汇总（内部）","state":"available","sha256":"9811ede3989fa484c6536e28c2292754f90184bce787f3ab0503213fe6fd2ece","body":"SYNTHETIC_SUMMARY_MATERIAL:2026年10月四店复购率汇总（星桥店41.2%、柳岸店33.8%、仅总部内部引用）","range":{"start":0,"end":69,"total":69},"recordedAt":{"field":"createdAt","value":"2026-12-01T23:26:56.380Z"},"businessTime":[],"governance":{"enabled":true},"declaration":null,"relations":[],"gaps":[]}],"unknownTime":[],"indexRevision":null,"coverage":{"complete":true,"continuation":null,"gaps":[]}}}
+✔ CE-02: real Host proves construction-owner exception vs deny-detail restriction, AND reproduces the existing disclosure-candidates gap leaking enterprise material body on a restricted deny-detail project (327.752682ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1822.078432

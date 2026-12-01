@@ -1,0 +1,15 @@
+## 授权（用户已确认，只读，不随本轮扩大）
+
+- 业务目标：整理会员复购率与留存分层分析方法模板（仅抽象指标口径与 Python 模板，不含任何门店订单明细）
+- 范围：1. 对比 30/60/90 天复购窗口定义；2. 产出可复用空表模板与口径检验清单
+- 禁做：严禁要求或推测任何企业真实门店交易、会员手机号、客户明细或未经确认的业务数字
+- 交付/验收标准：交付单文件 Markdown 口径说明与合成样例脚本，供本地只读保全后由原 Agent 核验
+- 仓库：demo-org/optracall-member-pack-sandbox
+- 允许领取账户：demo-operator
+
+## 明确外发摘录（Disclosures）
+- （无外发摘录 · `disclosures: []`）
+
+```optracall-work/v2
+{"protocol":"optracall-work/v2","action":"register","workId":"work-mp-170-demo","revision":1,"projectId":"proj-member-pack-demo","taskId":"task-mp-170-demo","repository":"demo-org/optracall-member-pack-sandbox","publisherAccountId":"demo-operator","allowedGitHubAccounts":["demo-operator"],"goal":"整理会员复购率与留存分层分析方法模板（仅抽象指标口径与 Python 模板，不含任何门店订单明细）","scope":"1. 对比 30/60/90 天复购窗口定义；2. 产出可复用空表模板与口径检验清单","forbidden":"严禁要求或推测任何企业真实门店交易、会员手机号、客户明细或未经确认的业务数字","criteria":"交付单文件 Markdown 口径说明与合成样例脚本，供本地只读保全后由原 Agent 核验","validFrom":"2026-12-01T00:00:00.000Z","validUntil":"2026-12-08T00:00:00.000Z","resourcePolicy":{"maxWorks":1,"windowHours":24},"disclosures":[]}
+```

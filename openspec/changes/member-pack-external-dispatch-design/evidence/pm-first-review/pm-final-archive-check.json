@@ -1,0 +1,10 @@
+{
+  "stagedAtCheck": 136,
+  "copyRows": 133,
+  "allOriginalBytesAndStagedBlobsMatch": true,
+  "scope": "only new evidence subtree, no candidate/product/source changes",
+  "diffCheckExit": 2,
+  "stdout": "openspec/changes/member-pack-external-dispatch-design/evidence/pm-first-review/independent/repro/ce02-ordinary-control.ts:806: new blank line at EOF.\nopenspec/changes/member-pack-external-dispatch-design/evidence/pm-first-review/independent/repro/current-main-adapted.ts:797: new blank line at EOF.\n",
+  "stderr": "",
+  "interpretation": "Two original repro EOF blanks preserved. Initial archive-check.json is the earlier95-file/92-copy checkpoint; PM added41 original invalid-navigation artifacts byte-identically for durable failure retention, not as successful view coverage."
+}

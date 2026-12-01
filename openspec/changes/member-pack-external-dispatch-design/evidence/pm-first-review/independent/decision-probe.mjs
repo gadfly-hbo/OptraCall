@@ -1,0 +1,13 @@
+import { chromium } from '/opt/codex/cua_node/lib/node_modules/playwright/index.mjs';
+import fs from 'node:fs';
+const out='/workspace/issue170-first-independent';const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});const page=await browser.newPage({viewport:{width:1440,height:1000}});
+await page.goto('http://127.0.0.1:8874/member-pack-external-dispatch-design/ui-demo.html');await page.locator('#btn-reset').click();
+await page.locator('.rail .nav a[data-view="compare"]').click();
+for (const [d,v] of [['D03','D03-1'],['D05','D05-B'],['D06','D06-B']]) await page.locator(`[data-dec-id="${d}"][data-dec-val="${v}"]`).click();
+await page.locator('.rail .nav a[data-view="task"]').click();await page.locator('#btn-open-drawer').click();
+const enabled=await page.locator('#f-disclose-def').isEnabled();await page.locator('#f-disclose-def').check();
+fs.writeFileSync(out+'/logs/decisions-zero-only-preview.txt',await page.locator('#preview-body').innerText());await page.screenshot({path:out+'/screenshots/decisions-zero-only-still-definition.png'});
+await page.locator('#drawer-confirm').click();await page.locator('#btn-sim-revoke').click();
+const state=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('optracall.issue170.memberpack.demo.v01')));
+fs.writeFileSync(out+'/logs/decisions-probe.json',JSON.stringify({selected:state.decisions,definitionEnabledUnderD03_1:enabled,workHasDefinition:state.work.frozenBody.includes('def-repurchase-v2.1'),D06BStatusAfterRevoke:state.work.localStatus,work:state.work},null,2));await page.screenshot({path:out+'/screenshots/decisions-auto-cancel-still-manual.png'});
+await browser.close();

@@ -1,0 +1,230 @@
+{
+  "errors": [],
+  "network": [],
+  "checks": [
+    {
+      "view": "task",
+      "w": 1440,
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "view": "compare",
+      "w": 1440,
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "view": "setup",
+      "w": 1440,
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "w": 1440,
+      "theme": "light",
+      "drawerWidth": 540,
+      "inert": true
+    },
+    {
+      "w": 1440,
+      "theme": "light",
+      "focus": "btn-open-drawer"
+    },
+    {
+      "view": "task",
+      "w": 1440,
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "view": "compare",
+      "w": 1440,
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "view": "setup",
+      "w": 1440,
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "w": 1440,
+      "theme": "dark",
+      "drawerWidth": 540,
+      "inert": true
+    },
+    {
+      "w": 1440,
+      "theme": "dark",
+      "focus": "btn-open-drawer"
+    },
+    {
+      "view": "task",
+      "w": 1024,
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "view": "compare",
+      "w": 1024,
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "view": "setup",
+      "w": 1024,
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "w": 1024,
+      "theme": "light",
+      "drawerWidth": 540,
+      "inert": true
+    },
+    {
+      "w": 1024,
+      "theme": "light",
+      "focus": "btn-open-drawer"
+    },
+    {
+      "view": "task",
+      "w": 1024,
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "view": "compare",
+      "w": 1024,
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "view": "setup",
+      "w": 1024,
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "w": 1024,
+      "theme": "dark",
+      "drawerWidth": 540,
+      "inert": true
+    },
+    {
+      "w": 1024,
+      "theme": "dark",
+      "focus": "btn-open-drawer"
+    },
+    {
+      "view": "task",
+      "w": 390,
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "view": "compare",
+      "w": 390,
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "view": "setup",
+      "w": 390,
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "w": 390,
+      "theme": "light",
+      "drawerWidth": 390,
+      "inert": true
+    },
+    {
+      "w": 390,
+      "theme": "light",
+      "focus": "btn-open-drawer"
+    },
+    {
+      "view": "task",
+      "w": 390,
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "view": "compare",
+      "w": 390,
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "view": "setup",
+      "w": 390,
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "w": 390,
+      "theme": "dark",
+      "drawerWidth": 390,
+      "inert": true
+    },
+    {
+      "w": 390,
+      "theme": "dark",
+      "focus": "btn-open-drawer"
+    },
+    {
+      "cancelZeroWork": true
+    },
+    {
+      "notAutoPulled": true
+    },
+    {
+      "aInternal": true
+    },
+    {
+      "b2Blank": true
+    },
+    {
+      "b2AllowsWithAuthorityDisabled": true
+    }
+  ],
+  "screens": [
+    "task-1440-light",
+    "compare-1440-light",
+    "setup-1440-light",
+    "drawer-1440-light",
+    "task-1440-dark",
+    "compare-1440-dark",
+    "setup-1440-dark",
+    "drawer-1440-dark",
+    "task-1024-light",
+    "compare-1024-light",
+    "setup-1024-light",
+    "drawer-1024-light",
+    "task-1024-dark",
+    "compare-1024-dark",
+    "setup-1024-dark",
+    "drawer-1024-dark",
+    "task-390-light",
+    "compare-390-light",
+    "setup-390-light",
+    "drawer-390-light",
+    "task-390-dark",
+    "compare-390-dark",
+    "setup-390-dark",
+    "drawer-390-dark",
+    "revoked-1440",
+    "cancel-confirmed-1440",
+    "a-blocked-1440",
+    "b1-allowlist-blocked",
+    "b2-warning-1440",
+    "c-authority-disabled",
+    "b2-authority-disabled",
+    "construction-owner-warning",
+    "frozen-v05-1440"
+  ]
+}
