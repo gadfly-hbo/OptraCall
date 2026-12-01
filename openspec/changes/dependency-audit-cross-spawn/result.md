@@ -10,7 +10,7 @@
 
 | 基准 | 实际路径、证据与当前结论 |
 | --- | --- |
-| D171-01 | 原 `npm audit --audit-level=high --json` exit1：3 critical + 1 moderate；三条消费链的同一 cross-spawn 公告不是三个独立漏洞。修后全新 `npm ci --ignore-scripts` exit0，实际 Pi/Pi-MCP/MCP 三链均解析7.1.0，无受影响嵌套实例。`audit-before*`、`npm-ci*`、`resolved-after.log.gz`、`audit-after*`；PASS |
+| D171-01 | 原 `npm audit --audit-level=high --json` exit1：3 critical + 1 moderate；三条消费链的同一 cross-spawn 公告不是三个独立漏洞。修后全新 `npm ci --ignore-scripts` exit0，实际 Pi/Pi-MCP/MCP 三链均解析7.1.0，无受影响的npm安装解析实例（不包含官方bundle内嵌代码）。`audit-before*`、`npm-ci*`、`resolved-after.log.gz`、`audit-after*`；PASS |
 | D171-02 | cross-spawn7.1.0、Pi coding-agent1.4.0、Pi-MCP1.4.0、Pi-AI1.4.0、MCP SDK1.32.2分别从锁定官方 registry 归档验完整性，逐文件比较安装字节（9/1279/76/845/701文件），零差异/零额外包文件；`package-bytes.json.gz`。package/lock 差异只涉及上述第三方覆盖；PASS |
 | D171-03 | 新公共spawn回归5/5，实际原Pi stdio工具调用回归1/1；7文件受影响组合88/88，0 FAIL/0 SKIP（含前述6项，不重复计数）。覆盖argv、错误、退出、取消、公共MCP和Pi原stdio、既有网络/会话/本地资产/服务连接消费者。`spawn-compat.log.gz`、`pi-stdio.log.gz`、`affected.log.gz`；typecheck及原check:agent-sessions exit0，`static-exits.json.gz`；PASS |
 | D171-04 | 本地高危审计exit0，critical/high均0；moderate2个节点是minimatch同一公告及其Pi传播，不代表两个新漏洞。完整 `npm run check` 选择由 PR 实际head全量 Check 执行，创建PR前待执行；局部88项不冒充全量。CI定义未变 |
@@ -29,3 +29,5 @@ Host环境/权限职责和统一Pi入口不改；Agent工具选择/自主执行�
 预计Demo/真实产品截图不适用：没有前端/布局/状态/API/默认值/权限变化，macOS正常用户路径沿原公开API，Windows变化为安全修复语义。须由独立复核核实这些事实；不能仅凭“只改依赖”免除实际影响分析。
 
 中危minimatch公告保留，不在本单擅自升降Pi解决。移除override/回旧锁将恢复已知漏洞与审计阻塞，不能作为正常安全回退。后续若上游Pi采用修复版，须按用户指定版本流程重新核定并考虑移除override。设备运行采用由用户另行安排；其它Issue需整合修好后的main并各自重验，不能从本单推断已可合并。
+
+非作者复核另发现官方Pi1.4.0 CLI/rpc-entry bundle中`dist/bundle/chunks/chunk-BSS6T6KQ.js`内嵌旧cross-spawn；npm override不会重写它，官方包保持原字节。当前产品必经链为`project-runtime.ts:329`的Node spawn → worker → `project-session.ts:25/747–749` → `sdk.ts`公开`.`入口 → 官方`dist/index.js`，Pi MCP调用独立`pi-mcp/dist/transports/stdio.js:84`；SDK自己的`utils/child-process.js`在Windows也解析独立npm依赖。现有产品src/scripts无上述bundle/CLI/rpc-entry调用，因而不阻断本单npm解析与公共审计目标；但Agent授权shell可主动运行Pi CLI等外部命令，仍有保留的Windows CLI/rpc风险，不能把审计绿色写成所有内嵌代码/外部命令已修。后续若需修官方bundle须用户指定官方SDK版本；本单不改包、不禁止Agent正常方法。
