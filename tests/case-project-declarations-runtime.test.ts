@@ -26,10 +26,22 @@ test('DW-FINAL-PROJECT-01: actual project owner Pi saves parallel declarations a
   cases.close();
   host = await startTestHost({ dataRoot: host.dataRoot, projectsRoot: host.projectsRoot });
   const route = `/api/projects/${project.id}/tasks/${task.id}`;
-  const idle = async (requestId: string) => {
+  let retiringHistoryConflicts = 0;
+  const idle = async (requestId: string, retiringAfterConfigurationChange = false) => {
     const deadline = Date.now() + 20000;
     while (Date.now() < deadline) {
-      const view = await readJson(await host.request(route));
+      const response = await host.request(route);
+      // Configuration retirement removes the live resource before its original
+      // driver finishes appending the terminal native record. A guarded history
+      // read can reject that concurrent append; it is not an idle observation.
+      // Only this known retirement phase may wait for that exact rejection.
+      if (retiringAfterConfigurationChange && response.status === 409 &&
+        (await response.clone().json()).code === 'session_history_unavailable') {
+        retiringHistoryConflicts++;
+        await new Promise(resolve => setTimeout(resolve, 20));
+        continue;
+      }
+      const view = await readJson(response);
       if (view.task.lastRun?.id === requestId && view.task.lastRun.status !== 'running' && view.snapshot.status === 'idle') return view;
       await new Promise(resolve => setTimeout(resolve, 20));
     }
@@ -88,7 +100,7 @@ test('DW-FINAL-PROJECT-01: actual project owner Pi saves parallel declarations a
   const changed = await start('明确解除原承接并撤回请求，模型配置随后改变'); await waitingConfig;
   await readJson(await host.request('/api/configuration', 'PUT', { id: configuration.id, name: '普通项目声明回环', provider: 'openai-compatible', baseUrl: provider.baseUrl, model: 'synthetic-project-declarations', apiKey: 'synthetic-new-credential-only' }));
   releaseConfig();
-  const afterConfig = await idle(changed); assert.notEqual(afterConfig.task.lastRun.status, 'completed');
+  const afterConfig = await idle(changed, true); assert.notEqual(afterConfig.task.lastRun.status, 'completed');
   ({ edges } = await readJson(await host.request(`/api/cases/${record.id}/decisions/issue-edges`)));
   ({ requests } = await readJson(await host.request(`/api/cases/${record.id}/decisions/requests`)));
   assert.equal(edges[0].revision, 1); assert.equal(requests[0].revision, 1);
@@ -118,5 +130,5 @@ test('DW-FINAL-PROJECT-01: actual project owner Pi saves parallel declarations a
   assert.equal(edges[0].revision, 1); assert.equal(requests[0].revision, 1);
   assert.equal(provider.requests.length, beforeRoute + 1); assert.equal(nextProvider.requests.length, 0);
   assert.deepEqual(provider.errors, []);
-  t.diagnostic(JSON.stringify({ dataRoot: host.dataRoot, native: completed.task.sessionFile, completedRequest: first, cancelledRequest: cancelled, changedConfigurationRequest: changed, changedRouteRequest: routeChanged, providerRequests: provider.requests.length }));
+  t.diagnostic(JSON.stringify({ dataRoot: host.dataRoot, native: completed.task.sessionFile, completedRequest: first, cancelledRequest: cancelled, changedConfigurationRequest: changed, changedRouteRequest: routeChanged, providerRequests: provider.requests.length, retiringHistoryConflicts }));
 });
