@@ -1,6 +1,15 @@
 # Issue #166 · 结果与证据索引
 
-状态：作者侧全量预检 PASS，待交回 PM。固定验收见 [spec](spec.md)，进度见 [tasks](tasks.md)。
+状态：首审 R1 返工已GREEN，待完整检查与独立预检。固定验收见 [spec](spec.md)，进度见 [tasks](tasks.md)。
+
+## 首审 R1 返工（当前候选）
+
+- 首审：[PM R1 与返工要求](https://github.com/gadfly-hbo/OptraCall/issues/166#issuecomment-7302767611)；续接 `9ef54c72c72ae61e38fbba3db490e93afaaab98a`。首轮 PASS/预检是历史，不覆盖本次 R1。
+- 因果 RED：真实 Host 首笔 seq0 六对照 **5 PASS／1 FAIL**，仅 canonical404 失败：[r1-host-red.log](evidence/verification/r1-host-red.log)。
+- 最小修复：`external-cloud-pull.ts` 导出原 `mapRejection`，`server.ts` readiness 回调复用它把精确 `service_evidence_missing` 转为既有 `cloud_evidence_missing`；没有接受任意 Error/任意404，没有改 verified-state。
+- GREEN：同一真实 Host 六对照 **6/6 PASS**：[r1-host-green.log](evidence/verification/r1-host-green.log)。受影响回归 **183/183、0 skipped**：[r1-affected-regression.log](evidence/verification/r1-affected-regression.log)；`npm run typecheck` PASS。
+- 新候选完整检查与 R1 独立预检待记录；真实 GitHub 首登仍 NOT_RUN，审计沿 #171。
+
 
 ## 当前身份
 
@@ -22,25 +31,25 @@
 | GREEN | 同 settings Host 定向测试 | 1/1 PASS；GET settings 零证据读取 | [green-settings-host.log](evidence/verification/green-settings-host.log) |
 | 受影响回归 | `node --test tests/cloud-work-receiver-*.test.ts tests/external-cloud-preserve-host.test.ts tests/external-cloud-pull.test.ts tests/external-cloud-pull-host.test.ts tests/external-settings-v2-ui.test.ts tests/external-dispatch-ui.test.ts` | 177/177 PASS，0 skipped | [affected-regression.log](evidence/verification/affected-regression.log) |
 | 类型 | `npm run typecheck` | PASS | 本记录命令与退出结果 |
-| 完整检查 | `npm run check` | PASS：agent-sessions PASS；4362 tests／4249 PASS／0 FAIL／113 skipped；build PASS，`Trial build: 0.1.0-mvp.4 0aab2a8`。首次 600s 超时后同命令延长重跑，实际 872150ms | [full-check.log](evidence/verification/full-check.log)；[首次超时现场](evidence/verification/full-check-timeout-600s.log) |
+| 首轮完整检查（历史） | `npm run check` | PASS：agent-sessions PASS；4362 tests／4249 PASS／0 FAIL／113 skipped；build PASS，`Trial build: 0.1.0-mvp.4 0aab2a8`。首次 600s 超时后同命令延长重跑，实际 872150ms | [full-check.log](evidence/verification/full-check.log)；[首次超时现场](evidence/verification/full-check-timeout-600s.log) |
 | 依赖审计 | `npm audit --audit-level=high` | **FAIL（基线既有锁定依赖）**：4 项（1 moderate、3 critical），cross-spawn/minimatch；审计建议会未经批准把 Pi 改为 `0.75.3`，未执行 | [npm-audit.log](evidence/verification/npm-audit.log) |
 
 组件 RED 首次运行还暴露既有测试遍历重复节点（16 个重复 select），已将计数改为存在性断言；该夹具现象不冒充产品 RED。有效 UI 缺陷 RED 来自真实 Host DTO。原始组件日志保留在 [red-settings-ui.log](evidence/verification/red-settings-ui.log)。
 
 真实产品 UI 已完成：[运行身份、显式点击、网络记录、亮暗三宽原图及基线布局差异](evidence/product/receipt.md)。按钮在真实 App 可见；点击前零 POST，点击一次仅新增一次本地 receiver-check POST，响应如实未配置。真实产品沿既有网格，与冻结 Demo 的既有布局差异已单列，未擅自重排。
 
-[非作者全量档预检](evidence/independent/review.md)：**PASS，可交 PM；阻断/应修均为 0；变异 5/5 被杀**。复核者独立运行 core 45/45、settings UI 7/7、Host 1/1、受影响回归177/177和 typecheck，重跑真实产品并查看三宽亮暗原图。真实 GitHub 联调按授权边界为 NOT_RUN。`npm run check` 已通过，但独立 `npm audit` 为上述基线 FAIL，因此不得表述为完整 CI/Check 已通过。
+[首轮非作者全量档预检（历史）](evidence/independent/review.md)：**PASS，可交 PM；阻断/应修均为 0；变异 5/5 被杀**。复核者独立运行 core 45/45、settings UI 7/7、Host 1/1、受影响回归177/177和 typecheck，重跑真实产品并查看三宽亮暗原图。真实 GitHub 联调按授权边界为 NOT_RUN。首轮 `npm run check` 已通过，但独立 `npm audit` 为上述基线 FAIL，因此不得表述为完整 CI/Check 已通过；首审 R1 已另行推翻首轮技术交付结论，见本文件顶部返工记录。
 
 ## 验收矩阵（作者侧，非最终独立复核）
 
 | ID | 当前结论 | 实现与证据 | 保留边界 |
 | --- | --- | --- | --- |
 | I166-01 | PASS（隔离工程） | REST 精确空树、其它 404、负根/占位/非零父；REST register+claim→readiness | 真实 GitHub 首次登记 NOT_RUN |
-| I166-02 | PASS（隔离回归） | 原 connector 测试＋177 项 cloud/Host/pull/settings 回归；CAS/丢 ACK/撤权/保护负例保持 | 未扩大为真实平台全部兼容证明 |
-| I166-03 | PASS（合成真实产品） | Host DTO、组件零自动 POST/单次点击；真实 App 三宽亮暗和一次 POST | 无真实 ready 账号联调；既有网格差异单列 |
+| I166-02 | R1修复后PASS（真实Host） | 首笔seq0实际入口 canonical404 ready；other404/401/403拒绝；183项回归 | 真实平台全部兼容不扩大；首审R1历史保留 |
+| I166-03 | PASS（合成真实产品） | Host DTO、组件零自动 POST/单次点击；真实 App 三宽亮暗和一次 POST；首笔ready由R1 Host测试补足 | 无真实 ready 账号联调；既有网格差异单列 |
 | I166-04 | PASS | CLI 白名单 reason/stage/HTTP、未知端点与任意异常脱敏测试 | 原真实失败 run 保留；真实新 run NOT_RUN |
 | I166-05 | PASS（文档） | 根建立/远端校验、register/claim、C/W/签名/保护/run 证明和诊断表 | 模板未执行，不自动改权限/发单 |
-| I166-06 | PASS（作者侧全量预检） | 完整 `npm run check`、真实产品、依赖版本、四原则和非作者全量预检均有证据 | 审计 FAIL、真实平台/模型/设备 NOT_RUN 不改写；PM最终复核/用户确认/CI待执行 |
+| I166-06 | 待R1独立预检 | R1真实Host修复与183回归已完成；新候选完整检查和独立预检待记录 | 首轮历史PASS不覆盖R1；审计FAIL、真实平台/模型/设备NOT_RUN不改写 |
 
 ## 独立预检的非阻断线索
 

@@ -51,3 +51,11 @@
 先运行直接测试取得真实 RED，再最小 GREEN；随后运行 cloud receiver、external dispatch/settings、Host 保留/CAS/ACK 回归及完整 `npm run check`。原始日志保存于 `evidence/verification/`。
 
 本单不授权真实模型、读取凭据/私有业务资料、目标仓 workflow 安装或权限/保护变更、真实 Issue/评论写入、设备部署。真实 GitHub 首次登记和产品 ready 联调在未有另行授权时记 `NOT_RUN`；隔离 fake fetch、内存云和真实 Host 合成连接不冒充真实平台验收。完整外派链由后续产品试用复验。
+
+## 7. 首审 R1 返工（2026-12-01）
+
+续接 `9ef54c72c72ae61e38fbba3db490e93afaaab98a` 和 [PM 首审 R1](https://github.com/gadfly-hbo/OptraCall/issues/166#issuecomment-7302767611)，不重做、不改变原验收。
+
+- 真实 producer 是 `service_evidence_missing`，首轮测试只覆盖映射后的 `cloud_evidence_missing`。在 Host readiness 回调复用原 `mapRejection`，精确恢复 `ExternalWorkError('cloud_evidence_missing',404)`；其它拒绝码沿原映射，不能把任意 Error、401/403 或其它树404转空。
+- 永久回归必须走真实 `POST /api/external-dispatch/receiver-check`、原 ServiceConnectionManager 和本地HTTP上游，并固定首笔已封口 `seq=0`。对照为 normal、canonical200、canonical404 ready；other404、canonical401、canonical403拒绝。
+- 新候选重跑受影响回归、完整适用检查和独立预检；首轮 PASS/FAIL/超时/NOT_RUN 全保留，首审 R1 失败不以新 GREEN 追改。真实 GitHub 与 UI 门禁仍按原边界分别记录。
