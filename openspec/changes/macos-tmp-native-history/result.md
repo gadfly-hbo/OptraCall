@@ -29,3 +29,15 @@ PM 从返工候选 caaa407 独立分支续接，原 Qoder 分支/工作树和首
 最终子进程夹具对原main再次实跑：3 PASS/3 FAIL/2真实Mac SKIP；对caaa：4 PASS/2 FAIL/2 SKIP；修后6 PASS/0 FAIL/2 SKIP。原main目标/tmp的失败来自真实reader的session_history_unavailable，不是缺export/import错误；另外两失败为无法经过/tmp接受路径的realpath/预算断言。caaa两失败准确为拒绝平台/用户路径时多解析目标。原输出及最终源摘要见evidence/pm-child-checks.json。原基线和caaa诊断只在.local副本调整导入相对路径/fixture reader literal路径，业务函数与断言不改。
 
 新的check:agent-sessions通过；产品修正相对a8不变。新固定候选的完整check和非作者测试delta重验继续，Mac原Task/适用截图/PR/CI/合并仍待，不能以平台模拟关闭这些项。
+
+## 固定173d完整检查与收尾测试落点
+
+173d0dcfb380800d4d61fa3eb5b8919cfb25173d的npm run check实际退出0：4370项，4169 PASS/0 FAIL/201条件SKIP；SDK边界、类型检查/前端构建/构建标记成功。完整输出本地保留，安全汇总、摘要和末段见evidence/pm-final-check-summary.json。独立报告在Issue169评论7301947051已持久公开并由PM实际读回。
+
+完整检查后只调整真实Darwin条件测试的/var临时目录落点：从不可供普通用户写入的/var根改为/var/tmp，仍沿/var系统别名，不改/tmp或任何产品代码/构建输入。该真实Mac分支在Linux被明确SKIP；旧173d Linux完整检查的身份保留，最终候选的这项测试修正由定向/边界重验及独立delta核定，不冒称173d运行了新文件。Mac真实Host/Task及适用截图确认仍未完成。
+
+另行npm audit --audit-level=high实际退出1：cross-spawn@7.0.6的Windows批处理命令注入公告GHSA-ghv9-86vm-4v8m沿Pi依赖链计3个critical节点，另有1moderate；不是3个独立漏洞，也未证明本产品Mac/Linux可利用性。package.json/lock与原main完全相同，未在本任务升降SDK、改包、加override或放宽CI；独立工程阻塞Issue171只作诊断/方案。故不能将npm check通过表述为所有交付检查通过。
+
+最终远端SHA、只读delta复核及回读在Issue169追加回执登记。本检查点不表示PR/CI/合并/结案，也不替代Mac专项或用户确认。
+
+最终Darwin落点修正后，reader定向仍为6 PASS/0 FAIL/2真实Mac SKIP，SDK边界检查退出0。173d完整原输出以gzip字节保全为evidence/full-check-173d.log.gz（解压后SHA256 dd0ebc7d953579e432d7599ecd478db7126b60a01a5b9779cc75d41e2679adec），可用gzip -dc读取；所有输出均为合成检查材料，未包含用户报告原会话。归档/摘要和Darwin条件体变更不改变src、构建、依赖或Linux执行分支，独立收尾复核按最终SHA另记。

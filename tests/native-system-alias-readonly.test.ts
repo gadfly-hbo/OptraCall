@@ -67,7 +67,10 @@ for (const alias of ['/tmp', '/var']) test('real macOS native history remains re
 }, async () => {
   assert.equal((await fs.lstat(alias)).isSymbolicLink(), true);
   assert.equal(await fs.realpath(alias), '/private' + alias);
-  const directory = await fs.mkdtemp(alias + '/optracall-native-169-');
+  // /var itself is not writable by an ordinary macOS user. /var/tmp still
+  // traverses the same /var alias while keeping all fixture writes in temp.
+  const temporaryParent = alias === '/var' ? '/var/tmp' : '/tmp';
+  const directory = await fs.mkdtemp(temporaryParent + '/optracall-native-169-');
   const file = path.join(directory, 'session.jsonl'), sessionId = randomUUID();
   const bytes = Buffer.from(JSON.stringify({ type: 'session', version: 3, id: sessionId, timestamp: new Date().toISOString(), cwd: directory }) + '\n');
   await fs.writeFile(file, bytes);
