@@ -3,107 +3,63 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { createRequire } from 'node:module';
-import { runInNewContext } from 'node:vm';
-import { transform } from 'esbuild';
-import { parseSessionEntries, SessionManager } from '../src/agent/sdk.ts';
+import { execFile as execFileCallback } from 'node:child_process';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
 import { readNativeSessionSnapshot } from '../src/host/native-session-snapshot.ts';
 
-// Exercise the actual reader, not just its predicate. Only this product module's
-// filesystem and platform imports are controlled; the SDK public functions and
-// file handles are real and unchanged. This is not macOS installation evidence.
-const sourcePath = new URL('../src/host/native-session-snapshot.ts', import.meta.url);
-const nativeRequire = createRequire(import.meta.url);
-let compiled: Promise<string> | undefined;
-async function controlledReader(platform: string, alias: string, resolved: string) {
-  const parent = path.resolve('.local/native-system-alias-readonly');
-  await fs.mkdir(parent, { recursive: true });
-  const directory = await fs.mkdtemp(path.join(parent, 'reader-'));
-  const logicalDirectory = alias + '/optracall-native-' + randomUUID();
-  const file = path.join(directory, 'native.jsonl');
-  const logicalFile = logicalDirectory + '/native.jsonl';
-  const sessionId = randomUUID(), timestamp = new Date().toISOString();
-  const bytes = Buffer.from([
-    { type: 'session', version: 3, id: sessionId, timestamp, cwd: logicalDirectory },
-    { type: 'message', id: 'reply', parentId: null, timestamp, message: { role: 'assistant', content: [{ type: 'text', text: 'synthetic alias reply' }] } },
-  ].map(value => JSON.stringify(value)).join('\n') + '\n');
-  await fs.writeFile(file, bytes);
-  const realpathCalls: string[] = [], opened: string[] = [];
-  const physical = (value: string) => value === logicalDirectory || value.startsWith(logicalDirectory + '/')
-    ? path.join(directory, path.relative(logicalDirectory, value)) : value;
-  const filesystem = {
-    ...fs,
-    async lstat(value: string) {
-      if (value === alias) return { isSymbolicLink: () => true, isDirectory: () => false };
-      return fs.lstat(physical(value));
-    },
-    async realpath(value: string) {
-      realpathCalls.push(value);
-      return value === alias ? resolved : fs.realpath(physical(value));
-    },
-    async open(value: string, flags: number) {
-      opened.push(value);
-      return fs.open(physical(value), flags);
-    },
-  };
-  compiled ??= fs.readFile(sourcePath, 'utf8').then(source => transform(source, { loader: 'ts', format: 'cjs', target: 'node25' })).then(result => result.code);
-  const module = { exports: {} as Record<string, unknown> };
-  runInNewContext(await compiled, {
-    module, exports: module.exports, Buffer, TextDecoder, process: { platform },
-    require(specifier: string) {
-      if (specifier === 'node:fs/promises') return filesystem;
-      if (specifier === '../agent/sdk.ts') return { parseSessionEntries, SessionManager };
-      return nativeRequire(specifier);
-    },
-  });
-  const read = module.exports.readNativeSessionSnapshot as typeof readNativeSessionSnapshot;
-  return { file, bytes, sessionId, logicalFile, logicalDirectory, realpathCalls, opened,
-    read: (budget?: number) => read(logicalFile, logicalDirectory, logicalDirectory, budget),
-  };
+// This standard Node test child mocks only the filesystem used by a fresh
+// product-reader instance. Its SDK dependencies are preloaded with real fs;
+// official SDK objects and actual file handles remain unchanged. A child-local
+// platform value is a controlled branch test, not real macOS validation.
+const execFile = promisify(execFileCallback);
+const fixturePath = new URL('./fixtures/native-system-alias-reader.mjs', import.meta.url);
+type Probe = { status: 'ok' | 'rejected'; error?: string; sessionMatches?: boolean; entries?: number; hasReply?: boolean; originalError?: string; realpathCalls: string[]; opens: number; unchanged: boolean };
+async function probe(platform: string, alias: string, resolved: string, budget?: number): Promise<Probe> {
+  const { stdout } = await execFile(process.execPath, ['--experimental-test-module-mocks', fileURLToPath(fixturePath), JSON.stringify({ platform, alias, resolved, budget })], { maxBuffer: 1024 * 1024 });
+  const value = JSON.parse(stdout.trim()) as Probe;
+  assert.equal(value.originalError, 'ENOENT', 'the preloaded production reader must retain real filesystem bindings');
+  assert.equal(value.unchanged, true);
+  return value;
 }
 
 for (const alias of ['/tmp', '/var']) test('actual readonly reader accepts exact controlled darwin alias ' + alias, async () => {
-  const f = await controlledReader('darwin', alias, '/private' + alias);
-  const value = await f.read();
-  assert.equal(value.manager.getSessionId(), f.sessionId);
-  assert.equal(value.entries.length, 1);
-  assert.equal(value.branchIds.has('reply'), true);
-  assert.deepEqual(f.realpathCalls, [alias]);
-  assert.equal(f.opened.length, 1);
-  assert.deepEqual(await fs.readFile(f.file), f.bytes);
+  const value = await probe('darwin', alias, '/private' + alias);
+  assert.equal(value.status, 'ok');
+  assert.equal(value.sessionMatches, true);
+  assert.equal(value.entries, 1);
+  assert.equal(value.hasReply, true);
+  assert.deepEqual(value.realpathCalls, [alias]);
+  assert.equal(value.opens, 1);
 });
 
 test('actual reader refuses non-darwin aliases before resolving their targets', async () => {
   for (const platform of ['linux', 'win32']) {
-    const f = await controlledReader(platform, '/tmp', '/private/tmp');
-    await assert.rejects(f.read(), /session_history_unavailable/);
-    assert.deepEqual(f.realpathCalls, [], 'a refused platform must not traverse a symlink target');
-    assert.deepEqual(f.opened, []);
-    assert.deepEqual(await fs.readFile(f.file), f.bytes);
+    const value = await probe(platform, '/tmp', '/private/tmp');
+    assert.equal(value.error, 'session_history_unavailable');
+    assert.deepEqual(value.realpathCalls, [], 'a refused platform must not traverse a symlink target');
+    assert.equal(value.opens, 0);
   }
 });
 
 test('actual reader refuses user-controlled ancestors before resolving their targets', async () => {
-  const f = await controlledReader('darwin', '/user-controlled-alias', '/private/tmp');
-  await assert.rejects(f.read(), /session_history_unavailable/);
-  assert.deepEqual(f.realpathCalls, [], 'an untrusted path must not traverse its target');
-  assert.deepEqual(f.opened, []);
-  assert.deepEqual(await fs.readFile(f.file), f.bytes);
+  const value = await probe('darwin', '/user-controlled-alias', '/private/tmp');
+  assert.equal(value.error, 'session_history_unavailable');
+  assert.deepEqual(value.realpathCalls, [], 'an untrusted path must not traverse its target');
+  assert.equal(value.opens, 0);
 });
 
 test('actual reader refuses an exact system path with a different resolved target', async () => {
-  const f = await controlledReader('darwin', '/tmp', '/private/var');
-  await assert.rejects(f.read(), /session_history_unavailable/);
-  assert.deepEqual(f.realpathCalls, ['/tmp']);
-  assert.deepEqual(f.opened, []);
-  assert.deepEqual(await fs.readFile(f.file), f.bytes);
+  const value = await probe('darwin', '/tmp', '/private/var');
+  assert.equal(value.error, 'session_history_unavailable');
+  assert.deepEqual(value.realpathCalls, ['/tmp']);
+  assert.equal(value.opens, 0);
 });
 
 test('actual reader preserves its byte budget after accepting a system alias', async () => {
-  const f = await controlledReader('darwin', '/tmp', '/private/tmp');
-  await assert.rejects(f.read(1), /native_snapshot_too_large/);
-  assert.deepEqual(f.opened, []);
-  assert.deepEqual(await fs.readFile(f.file), f.bytes);
+  const value = await probe('darwin', '/tmp', '/private/tmp', 1);
+  assert.equal(value.error, 'native_snapshot_too_large');
+  assert.equal(value.opens, 0);
 });
 
 for (const alias of ['/tmp', '/var']) test('real macOS native history remains readable through ' + alias + ' after reopening', {
