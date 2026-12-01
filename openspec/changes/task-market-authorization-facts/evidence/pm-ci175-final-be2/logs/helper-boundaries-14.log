@@ -1,0 +1,23 @@
+✔ normal phase rejects exact409 (30.236332ms)
+✔ retirement rejects other409 (1.065921ms)
+✔ retirement rejects 500 even exact code (0.812753ms)
+✔ retirement rejects missing code (0.799428ms)
+✔ retirement rejects misspelled code (0.823338ms)
+✔ malformed409 fails immediately (0.788703ms)
+✔ two exact409 then matching original 200 succeeds (42.503294ms)
+✔ does not accept wrong request (21.02499ms)
+✔ does not accept still running (20.914388ms)
+✔ does not accept snapshot running (21.385071ms)
+PERSISTENT_BOUND {"elapsed":20016,"gets":981,"writes":0}
+✔ persistent exact409 fails at actual original 20second bound (20018.090432ms)
+✔ exact409 followed by unrelated failure still rejects (20.970208ms)
+✔ request transport error is not swallowed (0.436263ms)
+✔ original outer completed prohibition remains effective (0.925576ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20447.337705

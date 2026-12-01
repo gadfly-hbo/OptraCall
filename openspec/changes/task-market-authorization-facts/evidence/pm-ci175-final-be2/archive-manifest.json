@@ -1,0 +1,372 @@
+{
+  "candidate": "be2406a8a6a1806428176e8533073d43f402944d",
+  "reviewRoot": "/workspace/issue167-ci-final-independent",
+  "excluded": [
+    "full source trees",
+    "node_modules",
+    "whole synthetic Host data roots including auth/settings",
+    "duplicate binary full main diff"
+  ],
+  "files": [
+    {
+      "path": "commands.md",
+      "source": "/workspace/issue167-ci-final-independent/commands.md",
+      "bytes": 1884,
+      "sha256": "22ad1e3bf993c528b23c167df9b063aa1ac71f779afbab356f176dedda1c77d0"
+    },
+    {
+      "path": "control/gate/append.json",
+      "source": "/workspace/issue167-ci-final-independent/control/gate/append.json",
+      "bytes": 378,
+      "sha256": "d2cb3e77a9c765171575ee57cde6028131ab5750cc191cac257dab1411ecd8f3"
+    },
+    {
+      "path": "control/gate/armed",
+      "source": "/workspace/issue167-ci-final-independent/control/gate/armed",
+      "bytes": 36,
+      "sha256": "f5f3b19ab09e881d06a54c66e9a90e11877a92224185cf0b1f123bfc268da0df"
+    },
+    {
+      "path": "control/gate/reader-ready",
+      "source": "/workspace/issue167-ci-final-independent/control/gate/reader-ready",
+      "bytes": 285,
+      "sha256": "de446bf3e70caf3ee8c0da79a90e00b6253c45a989d75854310f9b0492a3f416"
+    },
+    {
+      "path": "control/gate/writer-done",
+      "source": "/workspace/issue167-ci-final-independent/control/gate/writer-done",
+      "bytes": 36,
+      "sha256": "f5f3b19ab09e881d06a54c66e9a90e11877a92224185cf0b1f123bfc268da0df"
+    },
+    {
+      "path": "control/gate/writer-ready",
+      "source": "/workspace/issue167-ci-final-independent/control/gate/writer-ready",
+      "bytes": 36,
+      "sha256": "f5f3b19ab09e881d06a54c66e9a90e11877a92224185cf0b1f123bfc268da0df"
+    },
+    {
+      "path": "expectations.md",
+      "source": "/workspace/issue167-ci-final-independent/expectations.md",
+      "bytes": 2309,
+      "sha256": "1caa9834aa38af6485896e73b35308f3eefabbc4c02728e0377a66b05ba73267"
+    },
+    {
+      "path": "frozen/demo-guide.md",
+      "source": "/workspace/issue167-ci-final-independent/frozen/demo-guide.md",
+      "bytes": 5352,
+      "sha256": "0c66e3361289f38d1b59e27c0bd597e821d1eb213e6a4254c3d70b1c2700585f"
+    },
+    {
+      "path": "frozen/spec.md",
+      "source": "/workspace/issue167-ci-final-independent/frozen/spec.md",
+      "bytes": 31571,
+      "sha256": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c"
+    },
+    {
+      "path": "frozen/tasks.md",
+      "source": "/workspace/issue167-ci-final-independent/frozen/tasks.md",
+      "bytes": 6482,
+      "sha256": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703"
+    },
+    {
+      "path": "frozen/ui-demo.html",
+      "source": "/workspace/issue167-ci-final-independent/frozen/ui-demo.html",
+      "bytes": 108566,
+      "sha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25"
+    },
+    {
+      "path": "logs/boundary-copy.exit",
+      "source": "/workspace/issue167-ci-final-independent/logs/boundary-copy.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "logs/boundary-copy.log",
+      "source": "/workspace/issue167-ci-final-independent/logs/boundary-copy.log",
+      "bytes": 198,
+      "sha256": "107e10d5c225b32308e0748a4172b55923c26b7d460ac459ca5ac310da3f7152"
+    },
+    {
+      "path": "logs/boundary-symlink-fail.exit",
+      "source": "/workspace/issue167-ci-final-independent/logs/boundary-symlink-fail.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "logs/boundary-symlink-fail.log",
+      "source": "/workspace/issue167-ci-final-independent/logs/boundary-symlink-fail.log",
+      "bytes": 2397,
+      "sha256": "e69659247eef6de842d7ac104b9e8340f839fed168be54ac7325d66a467238b0"
+    },
+    {
+      "path": "logs/complete-592.diff",
+      "source": "/workspace/issue167-ci-final-independent/logs/complete-592.diff",
+      "bytes": 11925,
+      "sha256": "d4f944c14cb0b1b294e2eb3c784114492b1cc642ff0a3891fc2fc9e7e0294a12"
+    },
+    {
+      "path": "logs/complete-74d.diff",
+      "source": "/workspace/issue167-ci-final-independent/logs/complete-74d.diff",
+      "bytes": 7228,
+      "sha256": "fe7e4d6aa5a4903ecb232d780fc7e3f9ed2f7be460899979f1d4cb6204be1518"
+    },
+    {
+      "path": "logs/complete-main-name-status.txt",
+      "source": "/workspace/issue167-ci-final-independent/logs/complete-main-name-status.txt",
+      "bytes": 14339,
+      "sha256": "72924cd9fd95e5a79982ac318bb435503c486a7641891f3add18e720743578a2"
+    },
+    {
+      "path": "logs/complete-main-text.diff",
+      "source": "/workspace/issue167-ci-final-independent/logs/complete-main-text.diff",
+      "bytes": 5660846,
+      "sha256": "d57ebdacda3ca62abd835ba20673daa7170c0f022f96c02f624507641e9d3633"
+    },
+    {
+      "path": "logs/control-native-summary.json",
+      "source": "/workspace/issue167-ci-final-independent/logs/control-native-summary.json",
+      "bytes": 3308,
+      "sha256": "30a369ad2980a3793d4ede4562986c4c2675fb32fac2bba0c103eae3374a1214"
+    },
+    {
+      "path": "logs/control-scheduling.diff",
+      "source": "/workspace/issue167-ci-final-independent/logs/control-scheduling.diff",
+      "bytes": 4858,
+      "sha256": "13e9052e07102d9c42ce980b7c38f0ec035cfa8e552b48d28a0ade697ee12a16"
+    },
+    {
+      "path": "logs/control.exit",
+      "source": "/workspace/issue167-ci-final-independent/logs/control.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "logs/control.log",
+      "source": "/workspace/issue167-ci-final-independent/logs/control.log",
+      "bytes": 113038,
+      "sha256": "5f548d41d5372a67214bbeb5ac809b559ad1a96af6c9a18ef79ad2a4b8a33f6f"
+    },
+    {
+      "path": "logs/copied-packages.json",
+      "source": "/workspace/issue167-ci-final-independent/logs/copied-packages.json",
+      "bytes": 933,
+      "sha256": "4810f4e43abae36f2cf32b1be75f5593dd019c381db252b4177570d8277382fd"
+    },
+    {
+      "path": "logs/extracted-helper.txt",
+      "source": "/workspace/issue167-ci-final-independent/logs/extracted-helper.txt",
+      "bytes": 1162,
+      "sha256": "81643b1e723c30e4d0f0409a128a4139fa9e028e9fef4503fc00f829968dccef"
+    },
+    {
+      "path": "logs/final-source-readonly.txt",
+      "source": "/workspace/issue167-ci-final-independent/logs/final-source-readonly.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/full-product.diff",
+      "source": "/workspace/issue167-ci-final-independent/logs/full-product.diff",
+      "bytes": 90710,
+      "sha256": "37a17102ab207b217fe7cc2eba9c07efea1e0df77604f6fbff4098bc9442c492"
+    },
+    {
+      "path": "logs/helper-boundaries-14.exit",
+      "source": "/workspace/issue167-ci-final-independent/logs/helper-boundaries-14.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "logs/helper-boundaries-14.log",
+      "source": "/workspace/issue167-ci-final-independent/logs/helper-boundaries-14.log",
+      "bytes": 969,
+      "sha256": "2789a653d0a22f684f411e662df21bce98438fa309fe7416cff173a9d707c9d2"
+    },
+    {
+      "path": "logs/helper-boundaries.exit",
+      "source": "/workspace/issue167-ci-final-independent/logs/helper-boundaries.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "logs/helper-boundaries.log",
+      "source": "/workspace/issue167-ci-final-independent/logs/helper-boundaries.log",
+      "bytes": 767,
+      "sha256": "14aec3031d175425b2f73da36137b7e467d177cfa8527e06245f831b66d11adb"
+    },
+    {
+      "path": "logs/inherited-shot-manifest.json",
+      "source": "/workspace/issue167-ci-final-independent/logs/inherited-shot-manifest.json",
+      "bytes": 16378,
+      "sha256": "7142fcdb9460ff0ba5efee0be2372f87be713cd29704418b42a63f0b389c9fc8"
+    },
+    {
+      "path": "logs/issue-comments.json",
+      "source": "/workspace/issue167-ci-final-independent/logs/issue-comments.json",
+      "bytes": 62685,
+      "sha256": "7a992ff666b59cd039e0f9252cdb6f8b7edaf34bb2b133f6754579d9d22dd3a5"
+    },
+    {
+      "path": "logs/prior-official-package-map.json",
+      "source": "/workspace/issue167-ci-final-independent/logs/prior-official-package-map.json",
+      "bytes": 684,
+      "sha256": "f6e15a16073d3bc41a2d0ab11984674464b8d3cbc22d2311ef8a4a2e93cda117"
+    },
+    {
+      "path": "logs/product-key-paths.exit",
+      "source": "/workspace/issue167-ci-final-independent/logs/product-key-paths.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "logs/product-key-paths.log",
+      "source": "/workspace/issue167-ci-final-independent/logs/product-key-paths.log",
+      "bytes": 5689,
+      "sha256": "bb31da7e7d770184abbdc132dcbfbbbbe58ef1b3a278e69f541c4275727cdab5"
+    },
+    {
+      "path": "logs/replay-http-summary.json",
+      "source": "/workspace/issue167-ci-final-independent/logs/replay-http-summary.json",
+      "bytes": 474,
+      "sha256": "b5d06b19661e8dd1da1404e38552858808ef72b3602bc654531b3ed5df8b8172"
+    },
+    {
+      "path": "logs/replay-native-summary.json",
+      "source": "/workspace/issue167-ci-final-independent/logs/replay-native-summary.json",
+      "bytes": 3304,
+      "sha256": "7ebb9f01206fb06f110f2eb58668b1971f9546bf143e8b749e8e3918b996de46"
+    },
+    {
+      "path": "logs/replay-scheduling.diff",
+      "source": "/workspace/issue167-ci-final-independent/logs/replay-scheduling.diff",
+      "bytes": 4858,
+      "sha256": "ab4fe2e60c24e18e1d52d6c334b2bbd902829668ce24df8452bee883b9f1c21f"
+    },
+    {
+      "path": "logs/replay.exit",
+      "source": "/workspace/issue167-ci-final-independent/logs/replay.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "logs/replay.log",
+      "source": "/workspace/issue167-ci-final-independent/logs/replay.log",
+      "bytes": 225552,
+      "sha256": "c1f4c751635b56b3980945e4ee218cf1c9a71fe8410be3f6b6291a321c8214da"
+    },
+    {
+      "path": "logs/targeted.exit",
+      "source": "/workspace/issue167-ci-final-independent/logs/targeted.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "logs/targeted.log",
+      "source": "/workspace/issue167-ci-final-independent/logs/targeted.log",
+      "bytes": 1729,
+      "sha256": "09ec62d02bd9ccdc307025414a64caa9eb76d847c37a2256ba5beb1f2b2a2f31"
+    },
+    {
+      "path": "matrix.md",
+      "source": "/workspace/issue167-ci-final-independent/matrix.md",
+      "bytes": 7364,
+      "sha256": "6ddfce525530eb886e1feb25d8d91648e18c5e16ecaec6d6ea740f20e61a8765"
+    },
+    {
+      "path": "probes/actual-helper.ts",
+      "source": "/workspace/issue167-ci-final-independent/probes/actual-helper.ts",
+      "bytes": 1384,
+      "sha256": "e2756ee0e3366247c79df3b8f7c316bbc74801773e69f267d4f76c333194f433"
+    },
+    {
+      "path": "probes/audit.py",
+      "source": "/workspace/issue167-ci-final-independent/probes/audit.py",
+      "bytes": 3866,
+      "sha256": "50c9c1dd72c53e934e25bbcf6b91cd19dd905023c963f8a84544aa3af18953c6"
+    },
+    {
+      "path": "probes/helper-boundaries.test.ts",
+      "source": "/workspace/issue167-ci-final-independent/probes/helper-boundaries.test.ts",
+      "bytes": 3496,
+      "sha256": "1235bd2e610a46b717ea15af35696e353e284a6c29b14802a3df07a2990dc3a9"
+    },
+    {
+      "path": "probes/prepare-helper.py",
+      "source": "/workspace/issue167-ci-final-independent/probes/prepare-helper.py",
+      "bytes": 619,
+      "sha256": "a1710e83dc8961e80ed57f85253241bfd0d3bde88f5f2c02b4113d5aa2f25e7d"
+    },
+    {
+      "path": "probes/prepare.py",
+      "source": "/workspace/issue167-ci-final-independent/probes/prepare.py",
+      "bytes": 3986,
+      "sha256": "860c023f2b589a767d21708f3e857668616b9b2a5370428538404f45ead39328"
+    },
+    {
+      "path": "probes/verify-evidence.py",
+      "source": "/workspace/issue167-ci-final-independent/probes/verify-evidence.py",
+      "bytes": 1854,
+      "sha256": "20e45fefc35a8d156fc90e3541341180bbf87bfb718d2bdd9cb8ec753daa6f55"
+    },
+    {
+      "path": "replay/gate/append.json",
+      "source": "/workspace/issue167-ci-final-independent/replay/gate/append.json",
+      "bytes": 374,
+      "sha256": "9470c418fe8cc3b90245294fb7be8bf788531c0ff2c7a67b82972ae3e61e311d"
+    },
+    {
+      "path": "replay/gate/armed",
+      "source": "/workspace/issue167-ci-final-independent/replay/gate/armed",
+      "bytes": 36,
+      "sha256": "7dd29000b821942c4ac3f9b88d849426f4a75f6ba3fb6a34cbfe3b1e2727aeac"
+    },
+    {
+      "path": "replay/gate/reader-ready",
+      "source": "/workspace/issue167-ci-final-independent/replay/gate/reader-ready",
+      "bytes": 283,
+      "sha256": "76969ff87169e782280cb5bbaa68ef4e88887653e9c888a7571116cff2e5a15a"
+    },
+    {
+      "path": "replay/gate/writer-done",
+      "source": "/workspace/issue167-ci-final-independent/replay/gate/writer-done",
+      "bytes": 36,
+      "sha256": "7dd29000b821942c4ac3f9b88d849426f4a75f6ba3fb6a34cbfe3b1e2727aeac"
+    },
+    {
+      "path": "replay/gate/writer-ready",
+      "source": "/workspace/issue167-ci-final-independent/replay/gate/writer-ready",
+      "bytes": 36,
+      "sha256": "7dd29000b821942c4ac3f9b88d849426f4a75f6ba3fb6a34cbfe3b1e2727aeac"
+    },
+    {
+      "path": "report.md",
+      "source": "/workspace/issue167-ci-final-independent/report.md",
+      "bytes": 10937,
+      "sha256": "ca28a3535e18d98d98473aebbff64b81d212f5fbaf48b3fdb0987b5428eab800"
+    },
+    {
+      "path": "runs/control/original-native.jsonl",
+      "source": "/workspace/issue167-ci-final-independent/runs/control/original-native.jsonl",
+      "bytes": 116215,
+      "sha256": "6fe0f192abc43218ab10bec5a6593d89382d83d5c9dc6b858657976cf556ebf6"
+    },
+    {
+      "path": "runs/replay/original-native.jsonl",
+      "source": "/workspace/issue167-ci-final-independent/runs/replay/original-native.jsonl",
+      "bytes": 123369,
+      "sha256": "4f201f7abd4250aac3e27357e5d3739f9c8fcd97b017d5de5c1d564eafe8cf78"
+    },
+    {
+      "path": "source-map.json",
+      "source": "/workspace/issue167-ci-final-independent/source-map.json",
+      "bytes": 36115,
+      "sha256": "a9d2dc00973bf3208fad6277994cd82f78f9eb9919397b0ecbbe99b912fa7127"
+    },
+    {
+      "path": "measurement-addendum.md",
+      "source": "/workspace/issue167-ci-final-independent/measurement-addendum.md",
+      "bytes": 1019,
+      "sha256": "eb83fecdc8594105e38a71f4ce81924e5ca52b67d9b248d8b727bd1a568dbe1f"
+    }
+  ]
+}

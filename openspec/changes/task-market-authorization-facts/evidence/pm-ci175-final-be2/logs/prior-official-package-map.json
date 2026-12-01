@@ -1,0 +1,42 @@
+[
+  {
+    "name": "@earendil-works/pi-coding-agent",
+    "files": 1279,
+    "changed": 0
+  },
+  {
+    "name": "@earendil-works/pi-agent-core",
+    "files": 26,
+    "changed": 0
+  },
+  {
+    "name": "@earendil-works/pi-ai",
+    "files": 845,
+    "changed": 0
+  },
+  {
+    "name": "@earendil-works/pi-codemode",
+    "files": 66,
+    "changed": 0
+  },
+  {
+    "name": "@earendil-works/pi-mcp",
+    "files": 76,
+    "changed": 0
+  },
+  {
+    "name": "@earendil-works/pi-tui",
+    "files": 204,
+    "changed": 0
+  },
+  {
+    "name": "@earendil-works/pi-telemetry",
+    "files": 34,
+    "changed": 0
+  },
+  {
+    "name": "@modelcontextprotocol/sdk",
+    "files": 701,
+    "changed": 0
+  }
+]

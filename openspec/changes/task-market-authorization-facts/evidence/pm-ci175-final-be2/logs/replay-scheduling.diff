@@ -1,0 +1,67 @@
+--- be2406a8a6a1806428176e8533073d43f402944d/src/agent/project-session.ts
++++ replay/src/agent/project-session.ts
+@@ -1,3 +1,4 @@
++import * as reviewfs from 'node:fs/promises';
+ import { createServiceConnectionTools } from './service-connection-tools.ts';
+ import { taskSourceDeliveryType, taskSourceDeliveryDetails, tracksTaskSource } from './task-source-delivery.ts';
+ import { readTaskSkillPackageFile, taskSkillError } from './task-skill-read.ts';
+@@ -1286,7 +1287,18 @@
+         ? current.reportReview ? { ...current.reportReview, ...(outcome === 'cancelled' ? { outcome: 'cancelled' as const } : {}) }
+           : { contract: 'foreground-report-calculation-v1', requestId: id, outcome: 'not_delegated' }
+         : undefined;
++      const reviewGate = '/workspace/issue167-ci-final-independent/replay/gate';
++      const reviewArmed = await reviewfs.readFile(reviewGate + '/armed','utf8').then(v=>v===id,()=>false);
++      if (reviewArmed) {
++        await reviewfs.writeFile(reviewGate+'/writer-ready', id);
++        const end=Date.now()+10000;
++        while (!await reviewfs.access(reviewGate+'/reader-ready').then(()=>true,()=>false)) {
++          if(Date.now()>end) throw Error('review_reader_not_ready');
++          await new Promise(resolve=>setTimeout(resolve,2));
++        }
++      }
+       for (const target of current.managers) target.appendCustomEntry(RUN_ENTRY, { phase: 'settled', requestId: id, sessionId: target.getSessionId(), outcome, kind, ...(diagnostic ? { diagnostic } : {}), ...(reviewReceipt ? { reportCalculationReview: reviewReceipt } : {}) });
++      if (reviewArmed) await reviewfs.writeFile(reviewGate+'/writer-done',id);
+       run = undefined;
+       const state = snapshot();
+       publish({ type: 'snapshot', snapshot: state });
+--- be2406a8a6a1806428176e8533073d43f402944d/src/host/native-session-snapshot.ts
++++ replay/src/host/native-session-snapshot.ts
+@@ -55,6 +55,17 @@
+     const parent = path.dirname(current); if (parent === current) break; current = parent;
+   }
+   const before = await fs.lstat(file);
++  const reviewGate = '/workspace/issue167-ci-final-independent/replay/gate';
++  if (new Error().stack?.includes('savedTaskHistory') && await fs.access(reviewGate+'/writer-ready').then(()=>true,()=>false) && !await fs.access(reviewGate+'/reader-ready').then(()=>true,()=>false)) {
++    await fs.writeFile(reviewGate+'/reader-ready',JSON.stringify({file,size:before.size,mtimeMs:before.mtimeMs,ctimeMs:before.ctimeMs}));
++    const end=Date.now()+10000;
++    while (!await fs.access(reviewGate+'/writer-done').then(()=>true,()=>false)) {
++      if(Date.now()>end) throw Error('review_writer_not_done');
++      await new Promise(resolve=>setTimeout(resolve,2));
++    }
++    const after=await fs.lstat(file);
++    await fs.writeFile(reviewGate+'/append.json',JSON.stringify({file,before:{size:before.size,mtimeMs:before.mtimeMs,ctimeMs:before.ctimeMs},after:{size:after.size,mtimeMs:after.mtimeMs,ctimeMs:after.ctimeMs}}));
++  }
+   options.signal?.throwIfAborted();
+   if (!before.isFile() || before.isSymbolicLink() || before.nlink !== 1) return bad();
+   if (before.size > Math.min(nativeSnapshotLimit, byteBudget)) return bad('native_snapshot_too_large');
+--- be2406a8a6a1806428176e8533073d43f402944d/tests/case-project-declarations-runtime.test.ts
++++ replay/tests/case-project-declarations-runtime.test.ts
+@@ -1,6 +1,6 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+-import { readFile } from 'node:fs/promises';
++import { readFile, writeFile } from 'node:fs/promises';
+ import { randomUUID } from 'node:crypto';
+ import { startTestHost } from './fixtures/host-process.ts';
+ import { startToolProvider, providerMessageText } from './fixtures/tool-provider.ts';
+@@ -99,7 +99,10 @@
+   ] }; });
+   const changed = await start('明确解除原承接并撤回请求，模型配置随后改变'); await waitingConfig;
+   await readJson(await host.request('/api/configuration', 'PUT', { id: configuration.id, name: '普通项目声明回环', provider: 'openai-compatible', baseUrl: provider.baseUrl, model: 'synthetic-project-declarations', apiKey: 'synthetic-new-credential-only' }));
++  await writeFile('/workspace/issue167-ci-final-independent/replay/gate'+'/armed', changed);
+   releaseConfig();
++  const originalRequest = host.request;
++  host.request = async (...args: Parameters<typeof originalRequest>) => { const res = await originalRequest(...args); if(args[0]===route) console.log('REVIEW_REAL_GET',res.status,await res.clone().text()); return res; };
+   const afterConfig = await idle(changed, true); assert.notEqual(afterConfig.task.lastRun.status, 'completed');
+   ({ edges } = await readJson(await host.request(`/api/cases/${record.id}/decisions/issue-edges`)));
+   ({ requests } = await readJson(await host.request(`/api/cases/${record.id}/decisions/requests`)));

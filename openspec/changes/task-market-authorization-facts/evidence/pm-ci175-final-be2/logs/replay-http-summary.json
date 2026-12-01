@@ -1,0 +1,23 @@
+[
+  {
+    "status": 200,
+    "code": null,
+    "requestId": "b16d8644-7d68-4d71-be9d-fc9c7998c414",
+    "taskStatus": "running",
+    "snapshotStatus": "running"
+  },
+  {
+    "status": 409,
+    "code": "session_history_unavailable",
+    "requestId": null,
+    "taskStatus": null,
+    "snapshotStatus": null
+  },
+  {
+    "status": 200,
+    "code": null,
+    "requestId": "b16d8644-7d68-4d71-be9d-fc9c7998c414",
+    "taskStatus": "cancelled",
+    "snapshotStatus": "idle"
+  }
+]

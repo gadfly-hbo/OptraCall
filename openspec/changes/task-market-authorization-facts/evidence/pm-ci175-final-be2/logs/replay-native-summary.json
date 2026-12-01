@@ -1,0 +1,89 @@
+{
+  "source": "/tmp/optracall-host-test-Myy0lC/host/projects/eafbda8e-9804-40c0-a951-b2710e9a440a/tasks/46f65088-1e2e-40c4-a80b-7b3a1a1eccb7/sessions/2026-12-01T16-20-07-904Z_01a23268-0656-77f3-a45e-7263184373e8.jsonl",
+  "sha256": "4f201f7abd4250aac3e27357e5d3739f9c8fcd97b017d5de5c1d564eafe8cf78",
+  "bytes": 123369,
+  "gate": {
+    "file": "/tmp/optracall-host-test-Myy0lC/host/projects/eafbda8e-9804-40c0-a951-b2710e9a440a/tasks/46f65088-1e2e-40c4-a80b-7b3a1a1eccb7/sessions/2026-12-01T16-20-07-904Z_01a23268-0656-77f3-a45e-7263184373e8.jsonl",
+    "before": {
+      "size": 115656,
+      "mtimeMs": 1796142008757.278,
+      "ctimeMs": 1796142008757.278
+    },
+    "after": {
+      "size": 116209,
+      "mtimeMs": 1796142008769.278,
+      "ctimeMs": 1796142008769.278
+    }
+  },
+  "request": "b16d8644-7d68-4d71-be9d-fc9c7998c414",
+  "boundaries": [
+    {
+      "type": "custom",
+      "customType": "optracall.run",
+      "data": {
+        "phase": "started",
+        "taskSourceReceiptVersion": 1,
+        "requestId": "b16d8644-7d68-4d71-be9d-fc9c7998c414",
+        "sessionId": "01a23268-0656-77f3-a45e-7263184373e8",
+        "kind": "prompt",
+        "providedContext": {
+          "version": 1,
+          "claim": "provided-not-adopted",
+          "providedAt": "2026-12-01T16:20:08.648Z",
+          "requestTextSha256": "896417cb6f06f85214fdc122d20afb56fb71c7f2e4dc9e96fdc32c021cbb64fd",
+          "userQuoteEligible": true,
+          "goalSourceRefs": [
+            {
+              "goalId": "5d1c59d6-43e9-4d6e-8421-801608c667a4",
+              "version": 1
+            }
+          ],
+          "case": {
+            "operationId": "89c43acb-3c70-7cca-a1c1-5b2bc0439f31"
+          },
+          "reportCalculationReview": {
+            "contract": "foreground-report-calculation-v1"
+          },
+          "enterprise": {
+            "directory": {
+              "storeId": "17d61c0e-4cfd-4720-94c5-7e7cea19d648",
+              "indexPath": "/tmp/optracall-host-test-Myy0lC/host/enterprise-business-materials/catalog.json",
+              "providedAt": "2026-12-01T16:20:08.614Z",
+              "claim": "directory-visible-not-read"
+            },
+            "materials": []
+          },
+          "originalUserText": "\u660e\u786e\u89e3\u9664\u539f\u627f\u63a5\u5e76\u64a4\u56de\u8bf7\u6c42\uff0c\u6a21\u578b\u914d\u7f6e\u968f\u540e\u6539\u53d8"
+        }
+      },
+      "id": "14f603b0",
+      "parentId": "0c1065e3",
+      "timestamp": "2026-12-01T16:20:08.648Z"
+    },
+    {
+      "type": "custom",
+      "customType": "optracall.run",
+      "data": {
+        "phase": "settled",
+        "requestId": "b16d8644-7d68-4d71-be9d-fc9c7998c414",
+        "sessionId": "01a23268-0656-77f3-a45e-7263184373e8",
+        "outcome": "cancelled",
+        "kind": "prompt",
+        "diagnostic": {
+          "code": "cancelled",
+          "stage": "native_request",
+          "message": "\u672c\u6b21\u64cd\u4f5c\u5df2\u53d6\u6d88\u3002",
+          "retryCount": 0
+        },
+        "reportCalculationReview": {
+          "contract": "foreground-report-calculation-v1",
+          "requestId": "b16d8644-7d68-4d71-be9d-fc9c7998c414",
+          "outcome": "not_delegated"
+        }
+      },
+      "id": "acf5b783",
+      "parentId": "039b8a8a",
+      "timestamp": "2026-12-01T16:20:08.775Z"
+    }
+  ]
+}

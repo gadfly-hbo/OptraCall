@@ -1,0 +1,50 @@
+[
+  {
+    "package": "@earendil-works/pi-coding-agent",
+    "version": "1.4.0",
+    "files": 1513,
+    "differences": 0
+  },
+  {
+    "package": "@earendil-works/pi-agent-core",
+    "version": "1.4.0",
+    "files": 26,
+    "differences": 0
+  },
+  {
+    "package": "@earendil-works/pi-ai",
+    "version": "1.4.0",
+    "files": 845,
+    "differences": 0
+  },
+  {
+    "package": "@earendil-works/pi-codemode",
+    "version": "1.4.0",
+    "files": 66,
+    "differences": 0
+  },
+  {
+    "package": "@earendil-works/pi-mcp",
+    "version": "1.4.0",
+    "files": 76,
+    "differences": 0
+  },
+  {
+    "package": "@earendil-works/pi-tui",
+    "version": "1.4.0",
+    "files": 204,
+    "differences": 0
+  },
+  {
+    "package": "@earendil-works/pi-telemetry",
+    "version": "1.4.0",
+    "files": 34,
+    "differences": 0
+  },
+  {
+    "package": "@modelcontextprotocol/sdk",
+    "version": "1.32.2",
+    "files": 701,
+    "differences": 0
+  }
+]

@@ -1,0 +1,302 @@
+[
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/connections-1440-dark.png",
+    "bytes": 191002,
+    "sha256": "beb496ccc65714853acaa7aa3973ccf667578e06e9c7b0ccecad48b5ea3ec42d",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/connections-1440-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/connections-1440-light.png",
+    "bytes": 187941,
+    "sha256": "506f57ecfdbb707c41eefa7918b1ef7807470531f97bfecac25790b7b7f0c3a6",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/connections-1440-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/connections-390-dark.png",
+    "bytes": 67008,
+    "sha256": "379b24db72414bc6d65ae7f974cf2009c08e69737047368774a6b9ab4ecaafff",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/connections-390-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/connections-390-light.png",
+    "bytes": 64649,
+    "sha256": "7dd66cb4ba47ea75c570f445375f737250d7e0b8083c2cd133d5445260415ecb",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/connections-390-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/connections-disconnected-1440-light.png",
+    "bytes": 192676,
+    "sha256": "27f9d136db6bb63eecee8d26512169afed68cc6eed36c929b8144e5ded33f617",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/connections-disconnected-1440-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/corrected-current-proposal-1440-dark.png",
+    "bytes": 177397,
+    "sha256": "509d2043cf69168b70e19e70a692af0347ac6e8fa766d2c5bc7e9b41241db43d",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/corrected-current-proposal-1440-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/corrected-current-proposal-1440-light.png",
+    "bytes": 174998,
+    "sha256": "8ce0c2f6496fe4e1891edf057185eb2d14533dd3b98542309cbcb3d20748ade6",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/corrected-current-proposal-1440-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/corrected-current-proposal-390-dark.png",
+    "bytes": 71369,
+    "sha256": "82241af51139fae60032f97bc81aad984fd906f90351a803f61a1b83120b996c",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/corrected-current-proposal-390-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/corrected-current-proposal-390-light.png",
+    "bytes": 69650,
+    "sha256": "5ab67464938c13444b29f55dbb150f3049d06ffe323d7ffaf7570fcc07558462",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/corrected-current-proposal-390-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/new-run-no-proposal-after-old-failure-1440-dark.png",
+    "bytes": 183650,
+    "sha256": "85b3ab4f16305a223847f3edf7cadbba220968800b39b52bb5ee1f5591640b48",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/new-run-no-proposal-after-old-failure-1440-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/new-run-no-proposal-after-old-failure-1440-light.png",
+    "bytes": 180748,
+    "sha256": "1af4128eb75858786016aa017f0f5e9eed37679a1d0d4ade4bf579c7177a2a39",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/new-run-no-proposal-after-old-failure-1440-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/new-run-no-proposal-after-old-failure-390-dark.png",
+    "bytes": 74150,
+    "sha256": "960eeeab19ec3824dcc7c6ae6823a20a795643d813d9576f8f80b77b151020df",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/new-run-no-proposal-after-old-failure-390-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/new-run-no-proposal-after-old-failure-390-light.png",
+    "bytes": 72300,
+    "sha256": "a4dda63eca562114f8c510d2b9c0008b7c3b7c9e7f0d64ace4557ab77c0fda64",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/new-run-no-proposal-after-old-failure-390-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-capability-hint-1440-dark.png",
+    "bytes": 207301,
+    "sha256": "d2bccf49044472455761bb5e2ebf9eb94b64b4c1d202bb621e014ac67800fe8c",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-capability-hint-1440-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-capability-hint-1440-light.png",
+    "bytes": 206266,
+    "sha256": "4e13a9509d87f98524c41068d0c5c33ab6b722b2f19f65a070ecb2dbe2c20e13",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-capability-hint-1440-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-capability-hint-390-dark.png",
+    "bytes": 90961,
+    "sha256": "02efbceecc21a74fbd2fe73d5bc6aa0c44211bd1a0143c31b4fae27549008781",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-capability-hint-390-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-capability-hint-390-light.png",
+    "bytes": 87845,
+    "sha256": "06ef23889ce9da586a1d038241eb772aa3884143071e3d907754fc7c67de37fa",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-capability-hint-390-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-capability-refused-1440-dark.png",
+    "bytes": 242018,
+    "sha256": "c0cd2595831f1a7c3eba4cb8430a1904ddd97ca802a7d610523487b47168af1f",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-capability-refused-1440-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-capability-refused-1440-light.png",
+    "bytes": 241254,
+    "sha256": "0d48895f82884796efe6afd3c9c50d52947cc23d374c974e9e720f072bf79bd1",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-capability-refused-1440-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-capability-refused-390-dark.png",
+    "bytes": 85848,
+    "sha256": "13c7aeab9b82ec07ef5d57302022533e667110621595568cb712dd2bc37f3dfc",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-capability-refused-390-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-capability-refused-390-light.png",
+    "bytes": 85182,
+    "sha256": "2b295dba012f8590b325b545b8ac1600dc03cbbcc81924f34e5eeddaf5d2ea62",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-capability-refused-390-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-success-stale-after-new-run-1440-dark.png",
+    "bytes": 189737,
+    "sha256": "a8698ba9fd114c9d7b0202950b4bb5ef7b8503d8f0e8ff2243fb8b939600cc75",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-success-stale-after-new-run-1440-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-success-stale-after-new-run-1440-light.png",
+    "bytes": 187081,
+    "sha256": "d7c3f74dc091d18ae57e0a4d84b218c554a1f5cea34f32c4aabb5eabbb5bd2de",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-success-stale-after-new-run-1440-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-success-stale-after-new-run-390-dark.png",
+    "bytes": 78025,
+    "sha256": "97d0948cafc563aebf4e9d78764b33867ca1fbb072639aba5e81465eba6e9e8c",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-success-stale-after-new-run-390-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-success-stale-after-new-run-390-light.png",
+    "bytes": 75948,
+    "sha256": "e46aa60fd2389c31fc277efaf4be8b42cfd82fc7741e3fbbd8ac3f2353b4174d",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/old-success-stale-after-new-run-390-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/public-drawer-1440-dark.png",
+    "bytes": 194739,
+    "sha256": "dd4677dd46c674a2bede8f5e7e7a5cd0093636340c0493fdad7c4382c17b8b73",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/public-drawer-1440-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/public-drawer-1440-light.png",
+    "bytes": 192937,
+    "sha256": "5aa884994740a146c02e01b91d43c878f2418fd491803518204bf3ce060ca631",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/public-drawer-1440-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/public-drawer-390-dark.png",
+    "bytes": 86411,
+    "sha256": "a7ecd84e96072469ebe2f8c4ff3074b529c58401949671c719027125ed534696",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/public-drawer-390-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/public-drawer-390-light.png",
+    "bytes": 83871,
+    "sha256": "75f1f101637b027355d826714451311a5c71608548164bcab4663a42b466091c",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/public-drawer-390-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/public-preview-1440-dark.png",
+    "bytes": 230075,
+    "sha256": "1f77c8aa6e0275631913078c388f79cd076be21b78c7289ede0cf05194c94f75",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/public-preview-1440-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/public-preview-1440-light.png",
+    "bytes": 228168,
+    "sha256": "62560613317022a660d3b0b7b35ab31e1284811e34bbc5ae37ad3f0a584afcbb",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/public-preview-1440-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/public-preview-390-dark.png",
+    "bytes": 85188,
+    "sha256": "ed7ba9b0e98be3b08901f17f50877b3828df31b99f8cd87260c684922f320075",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/public-preview-390-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/public-preview-390-light.png",
+    "bytes": 84303,
+    "sha256": "1e26dc0707fe377ab1e0d236a8a09520f0effccaa2828ac79a89ca1df19e31d4",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/public-preview-390-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/same-run-success-then-sdk-failed-1440-dark.png",
+    "bytes": 204033,
+    "sha256": "a72a08a23d33d3a4de1e742add94187108901b0eb0b9e0fc74f3b8f3efdc7cbc",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/same-run-success-then-sdk-failed-1440-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/same-run-success-then-sdk-failed-1440-light.png",
+    "bytes": 201176,
+    "sha256": "c292855001150dd91735c8fb8b5f0d05f1447ede4dfc0768c7536c0f694913a5",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/same-run-success-then-sdk-failed-1440-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/same-run-success-then-sdk-failed-390-dark.png",
+    "bytes": 85945,
+    "sha256": "0028da606e7f0bb11ae32a3da07d866b60b6b8ac70d7bbf2bd126b356357a177",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/same-run-success-then-sdk-failed-390-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/same-run-success-then-sdk-failed-390-light.png",
+    "bytes": 83996,
+    "sha256": "da650247f005ee7bdbacecc72d622d9a2cd485bfa28ffda405254182e80f9110",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/same-run-success-then-sdk-failed-390-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/sdk-failure-reopened-draft-1440-dark.png",
+    "bytes": 212703,
+    "sha256": "86a71da1b5ac905bafd9e9a57c59313f7f488cb8652ed29e290d290a4239cf07",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/sdk-failure-reopened-draft-1440-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/sdk-failure-reopened-draft-1440-light.png",
+    "bytes": 209847,
+    "sha256": "005b4ae4180c3580429b60b6d55dbed25afc9b18b60d24ee26494bfae6d1960a",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/sdk-failure-reopened-draft-1440-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/sdk-failure-reopened-draft-390-dark.png",
+    "bytes": 85999,
+    "sha256": "89a47a3c0e84a247d7751f291470512fe8196334e27778949c33bed1bcd4da47",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/sdk-failure-reopened-draft-390-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/sdk-failure-reopened-draft-390-light.png",
+    "bytes": 84026,
+    "sha256": "ee1067554ffbdcbb52006247d1f3e041e64700e23c5c2ce4f210164a64bfa5c0",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/sdk-failure-reopened-draft-390-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/sdk-missing-failed-1440-dark.png",
+    "bytes": 212997,
+    "sha256": "b7773ed317b55345884f3d2be49fd1c07d9face5fb1163bbf567fbc1c2aee678",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/sdk-missing-failed-1440-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/sdk-missing-failed-1440-light.png",
+    "bytes": 210166,
+    "sha256": "91f64ce1ab34a2a107cb7cb1fe7fd580e93d528658b199a88a3500a44f0c75e2",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/sdk-missing-failed-1440-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/sdk-missing-failed-390-dark.png",
+    "bytes": 85999,
+    "sha256": "89a47a3c0e84a247d7751f291470512fe8196334e27778949c33bed1bcd4da47",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/sdk-missing-failed-390-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/sdk-missing-failed-390-light.png",
+    "bytes": 84026,
+    "sha256": "ee1067554ffbdcbb52006247d1f3e041e64700e23c5c2ce4f210164a64bfa5c0",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/sdk-missing-failed-390-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/settings-1440-dark.png",
+    "bytes": 235566,
+    "sha256": "f04613fa822e04eaebdb742d0fa7f4ebd30044f3e629417aaad89f67360a9eb9",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/settings-1440-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/settings-1440-light.png",
+    "bytes": 232984,
+    "sha256": "975afc6cb82d5ecace9491ba683d7323606d58874c6c459a842e5cb7039f163c",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/settings-1440-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/settings-390-dark.png",
+    "bytes": 83713,
+    "sha256": "b67fed796a7a2c6b06406351830d2ed907bfa94f581c52a66d7c2b69b54d7a3a",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/settings-390-dark.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/settings-390-light.png",
+    "bytes": 81692,
+    "sha256": "b5b0222b6b23f19567dd8ee514cc836ed482cfb0b7ccf468ca21d14cf811fe43",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/settings-390-light.json"
+  },
+  {
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/shots/settings-disconnected-1440-light.png",
+    "bytes": 223990,
+    "sha256": "26ccde78012ac8fece093b03cac9ae4f613e2ee5c8608dbd8159f7385931d709",
+    "sidecar": "/workspace/issue167-r2-independent/pm-fix-review/shots/settings-disconnected-1440-light.json"
+  }
+]

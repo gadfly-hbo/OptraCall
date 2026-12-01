@@ -1,0 +1,64 @@
+diff --git a/openspec/changes/task-market-authorization-facts/result.md b/openspec/changes/task-market-authorization-facts/result.md
+index 726a44d..3c1abd1 100644
+--- a/openspec/changes/task-market-authorization-facts/result.md
++++ b/openspec/changes/task-market-authorization-facts/result.md
+@@ -249,3 +249,14 @@ PM Codex /root 从交回候选00f43d3ef1825d2c2be45d5a23988368adbce8aa续接，
+ **当前待用户截图确认，未开PR、未合并。** 所展示产品实际运行SHA为592；后续仅完成任务状态与本结果记录，不改变产品/构建/配置/规格输入，不能冒充新文档提交已重新运行。适用的最终文档差异及截图沿用映射由非作者另核后交付。
+ 
+ 用户确认时明确继承差异：窄屏footer为两行（主确认全宽），设置采用当前main分类导航及四卡2×2；冻结Demo为单行内折字/3+1。当前主产品主题及合成资料差异如实保留，不声称逐像素一致或用户已接受。真实GitHub repository召回/账号、真实模型/私有业务、Mac实机与双端设备采用均NOT_RUN；真实产品截图使用实际Host/React/Pi和回环合成MCP/Provider，receiver ready为明确隔离seam。实际PR head CI、合并提交main push CI、用户确认及工程关单各自待后续，未提前PASS。
++
++
++## PR #175 首次 CI 失败定位及测试等待修正（2026-12-02 北京时间）
++
++用户已明确确认 7 张实际产品图及列明继承差异，并授权 PR、CI 和合并，回执 [7316372804](https://github.com/gadfly-hbo/OptraCall/issues/167#issuecomment-7316372804)。PR #175 实际 head 74d824716cbca5f3066a55773d825473469578ab 的[首次全量 Check](https://github.com/gadfly-hbo/OptraCall/actions/runs/46682367426)失败：4429 tests / 4226 PASS / 1 FAIL / 202 SKIP；audit 未运行，不标通过。完整日志保全，未合并。
++
++唯一失败为 DW-FINAL-PROJECT-01 第三轮配置凭据变更后的 GET：session_history_unavailable 409。PM 在完全未改的 74d 上单跑前 4 次通过、第 5 次复现同一失败；原 native 在停止后可由原只读 reader 正常读取。非作者在隔离副本的真实 settled append 与原 guarded read 之间控制交错，74d 与 main520 都得到底码 native_snapshot_changed 和同一409。原 reader/history/lifecycle/本测试与 main 无差异，#167 身份投影发生在读取成功后，不是该错误来源。实际 CI 机器已消失，不能追认其瞬间元数据；确定性交错证明同一继承保护窗口，不改写原失败为通过。
++
++本次最小修正只改测试等待：仅第三轮配置退休阶段，允许在原 20 秒期限内对精确 session_history_unavailable 409 继续只读等待；其他响应仍按原规则失败，最后仍必须 HTTP200、同一 requestId、非 running、idle，随后核非 completed、零迟到业务写入、原 Provider 调用次数等全部原断言。持续409仍超时失败；未重发任务、工具或业务请求，未放宽产品保护/SDK/测试时限/CI门禁。记录实际暂时拒绝次数，不能把409本身当 idle 或成功。目标 DW 与 native 保护实跑 11/11 PASS。
++
++产品 src、依赖、构建/CI、配置、冻结输入均相对用户已确认的74d/受验592保持不变；本次只修改测试及追加结果记录。旧产品图和原确认的适用性待非参与作者的复核者核定，完整候选重新跑实际 head 全量 Check；尚未通过 CI 或合并，不提前记完成。所有旧 FAIL/UNKNOWN/SKIP/NOT_RUN 保留，真实平台/模型/设备仍未验证。
+diff --git a/tests/case-project-declarations-runtime.test.ts b/tests/case-project-declarations-runtime.test.ts
+index 928e1d7..a61a9cf 100644
+--- a/tests/case-project-declarations-runtime.test.ts
++++ b/tests/case-project-declarations-runtime.test.ts
+@@ -26,10 +26,22 @@ test('DW-FINAL-PROJECT-01: actual project owner Pi saves parallel declarations a
+   cases.close();
+   host = await startTestHost({ dataRoot: host.dataRoot, projectsRoot: host.projectsRoot });
+   const route = `/api/projects/${project.id}/tasks/${task.id}`;
+-  const idle = async (requestId: string) => {
++  let retiringHistoryConflicts = 0;
++  const idle = async (requestId: string, retiringAfterConfigurationChange = false) => {
+     const deadline = Date.now() + 20000;
+     while (Date.now() < deadline) {
+-      const view = await readJson(await host.request(route));
++      const response = await host.request(route);
++      // Configuration retirement removes the live resource before its original
++      // driver finishes appending the terminal native record. A guarded history
++      // read can reject that concurrent append; it is not an idle observation.
++      // Only this known retirement phase may wait for that exact rejection.
++      if (retiringAfterConfigurationChange && response.status === 409 &&
++        (await response.clone().json()).code === 'session_history_unavailable') {
++        retiringHistoryConflicts++;
++        await new Promise(resolve => setTimeout(resolve, 20));
++        continue;
++      }
++      const view = await readJson(response);
+       if (view.task.lastRun?.id === requestId && view.task.lastRun.status !== 'running' && view.snapshot.status === 'idle') return view;
+       await new Promise(resolve => setTimeout(resolve, 20));
+     }
+@@ -88,7 +100,7 @@ test('DW-FINAL-PROJECT-01: actual project owner Pi saves parallel declarations a
+   const changed = await start('明确解除原承接并撤回请求，模型配置随后改变'); await waitingConfig;
+   await readJson(await host.request('/api/configuration', 'PUT', { id: configuration.id, name: '普通项目声明回环', provider: 'openai-compatible', baseUrl: provider.baseUrl, model: 'synthetic-project-declarations', apiKey: 'synthetic-new-credential-only' }));
+   releaseConfig();
+-  const afterConfig = await idle(changed); assert.notEqual(afterConfig.task.lastRun.status, 'completed');
++  const afterConfig = await idle(changed, true); assert.notEqual(afterConfig.task.lastRun.status, 'completed');
+   ({ edges } = await readJson(await host.request(`/api/cases/${record.id}/decisions/issue-edges`)));
+   ({ requests } = await readJson(await host.request(`/api/cases/${record.id}/decisions/requests`)));
+   assert.equal(edges[0].revision, 1); assert.equal(requests[0].revision, 1);
+@@ -118,5 +130,5 @@ test('DW-FINAL-PROJECT-01: actual project owner Pi saves parallel declarations a
+   assert.equal(edges[0].revision, 1); assert.equal(requests[0].revision, 1);
+   assert.equal(provider.requests.length, beforeRoute + 1); assert.equal(nextProvider.requests.length, 0);
+   assert.deepEqual(provider.errors, []);
+-  t.diagnostic(JSON.stringify({ dataRoot: host.dataRoot, native: completed.task.sessionFile, completedRequest: first, cancelledRequest: cancelled, changedConfigurationRequest: changed, changedRouteRequest: routeChanged, providerRequests: provider.requests.length }));
++  t.diagnostic(JSON.stringify({ dataRoot: host.dataRoot, native: completed.task.sessionFile, completedRequest: first, cancelledRequest: cancelled, changedConfigurationRequest: changed, changedRouteRequest: routeChanged, providerRequests: provider.requests.length, retiringHistoryConflicts }));
+ });

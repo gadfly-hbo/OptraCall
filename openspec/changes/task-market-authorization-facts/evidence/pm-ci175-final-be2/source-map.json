@@ -1,0 +1,855 @@
+{
+  "shas": {
+    "candidate": "be2406a8a6a1806428176e8533073d43f402944d",
+    "approved": "74d824716cbca5f3066a55773d825473469578ab",
+    "product": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+    "main": "52024598549d400f12a2d693ab17897dd76f7edb"
+  },
+  "sourceStatus": "",
+  "trackedCounts": {
+    "candidate": 6957,
+    "approved": 6957,
+    "product": 6957,
+    "main": 6824
+  },
+  "deltas": {
+    "approved": [
+      {
+        "path": "openspec/changes/task-market-authorization-facts/result.md",
+        "before": "726a44d56af3aa32b9f347de8dc56bdc43375575",
+        "after": "3c1abd15704ee3f170902da847bbe252993fc5f8"
+      },
+      {
+        "path": "tests/case-project-declarations-runtime.test.ts",
+        "before": "928e1d7cd1cbf270d8e611da9ccde0daf5ca84f4",
+        "after": "a61a9cf64473a6d479ba9031a97ea1d05665f547"
+      }
+    ],
+    "product": [
+      {
+        "path": "openspec/changes/task-market-authorization-facts/result.md",
+        "before": "be214d033b0173b60f2cb96de4b8943fb4ab99e9",
+        "after": "3c1abd15704ee3f170902da847bbe252993fc5f8"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/tasks.md",
+        "before": "adf2e971206909ad92d81a759345e17248b0c233",
+        "after": "31046be76a85674f03e5400ac1171992a3518764"
+      },
+      {
+        "path": "tests/case-project-declarations-runtime.test.ts",
+        "before": "928e1d7cd1cbf270d8e611da9ccde0daf5ca84f4",
+        "after": "a61a9cf64473a6d479ba9031a97ea1d05665f547"
+      }
+    ],
+    "main": [
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/demo-reading/drawer-1024-dark.png",
+        "before": null,
+        "after": "6ff34c5711854d19db1ae92a1a2d62bdfa6d82c2"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/demo-reading/drawer-1024-light.png",
+        "before": null,
+        "after": "e7e6d6e594a8f485cec2d78ed1d811794bc85c30"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/demo-reading/drawer-1440-dark.png",
+        "before": null,
+        "after": "580f35ff028ab262cf919302cb4297c71d563d6a"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/demo-reading/drawer-1440-light.png",
+        "before": null,
+        "after": "4d784ee480301588699a4a098380b0cb3a553bd5"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/demo-reading/drawer-390-dark.png",
+        "before": null,
+        "after": "308f21c47a0ce59d43fdee4e1ea1b175e0ad0c26"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/demo-reading/drawer-390-light.png",
+        "before": null,
+        "after": "113d22f2c13bf45ef11e459fab906bb4b005b4d5"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/demo-reading/drawer-dom-css.json",
+        "before": null,
+        "after": "8af0ee27aaf65ca9297b66ca36df70adfb8fa205"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/demo-reading/receipt.md",
+        "before": null,
+        "after": "16db09682bef4c1d082de6a6728bef40d4476d84"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/demo-reading/settings-1024-dark.png",
+        "before": null,
+        "after": "3b60f7394585eeb2693eba839cd7e51e90230dd3"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/demo-reading/settings-1024-light.png",
+        "before": null,
+        "after": "b0071e41e86196933644b4dfc41e7423a86225c8"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/demo-reading/settings-1440-dark.png",
+        "before": null,
+        "after": "d3f784eccb83d7c30be22cd1baaaebdc24d7ffaa"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/demo-reading/settings-1440-light.png",
+        "before": null,
+        "after": "af1097a44fd54eade03839e3644275ffed9eea05"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/demo-reading/settings-390-dark.png",
+        "before": null,
+        "after": "0a47c66b2227195c5b8aed23a0633146188e1f0c"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/demo-reading/settings-390-light.png",
+        "before": null,
+        "after": "4dec655317ea52dc287b587d777a63faa64373de"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/demo-reading/settings-dom-css.json",
+        "before": null,
+        "after": "954d2d39a1cf4672fd81dde0a150fb9126cf9c6c"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/demo-drawer-1440-light.png",
+        "before": null,
+        "after": "e46305b35f524bad9b0d2f7d6ef80261e72938f7"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/demo-drawer-390-dark.png",
+        "before": null,
+        "after": "c3527d5ab5e85730e25cc24cc92c8a695436ec42"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/demo-settings-1440-light.png",
+        "before": null,
+        "after": "6189045161302bf83691f8b614421d0cdfc9be46"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/logs/audit.log",
+        "before": null,
+        "after": "55a98ae3fbf60947fbe2e403b60dffe9fd8ec278"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/logs/full-check.log",
+        "before": null,
+        "after": "b955c27627212a076ecbbe70a8abf3b7e7dac27e"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/logs/mutation-M1-gate.log",
+        "before": null,
+        "after": "11e5cafde02f47ab7d58612e0e7646849232bdc5"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/logs/mutation-M2-fact-override.log",
+        "before": null,
+        "after": "62be3c179cb0e9a9e45402dc6ab12a7770d514cf"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/logs/mutation-M3-publish-gate.log",
+        "before": null,
+        "after": "c25983cdb966597390fa907d4d321915aaeb4a19"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/logs/mutation-M4-stale-current.log",
+        "before": null,
+        "after": "e6bf706cf12198f636208114fa22ad4299057a43"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/logs/mutation-baseline.log",
+        "before": null,
+        "after": "e871dfa742a8c2993ab3b37d7540dcd810f226c8"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/logs/mutation-restore.log",
+        "before": null,
+        "after": "292cd0ab8e38602e4ec61e14eeab615357dece96"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/logs/targeted.log",
+        "before": null,
+        "after": "caefdf17c5b30a06d67a82cd3eec531c9b736b45"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/logs/ui-regression.log",
+        "before": null,
+        "after": "ee2471d1938ff84ea65b51368498919df731a584"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/product-drawer-1024-dark.png",
+        "before": null,
+        "after": "aa7c5ba945323e48036e5512ea18d7938654e726"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/product-drawer-1440-light.png",
+        "before": null,
+        "after": "96b50e1efd0f773bab08f37f49e65bef807fcda6"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/product-drawer-390-dark.png",
+        "before": null,
+        "after": "d8d7a498d6f35342c8d4a19f4c704099df038861"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/product-settings-390-dark.png",
+        "before": null,
+        "after": "e11c24816ed798fc3757ccc9f3dba90b7f480fab"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-final-full/report.md",
+        "before": null,
+        "after": "1df606279d60713e142625afde21b9471a5081bc"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-precheck-01/report.md",
+        "before": null,
+        "after": "cd66e195c31ef90ae491fbf21fd40d56f5a8ffa5"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-precheck-02/report.md",
+        "before": null,
+        "after": "a1a936a0869987128cd17c3979e6063f230a0bce"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/audit.log",
+        "before": null,
+        "after": "f53e3a786f7a7bf6581a10385c2f4dc7c6478326"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/browser-facts-capability.json",
+        "before": null,
+        "after": "8bd33fab6b81a31ea3c0cccb027f76e8acc08854"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/browser-facts-demo.json",
+        "before": null,
+        "after": "83744d978fff145a6ed4bbf3c81d7e36cea3d5d7"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/browser-facts-drift.json",
+        "before": null,
+        "after": "51c402f12bf69b56fb1fc0da5bde537ff6abd43b"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/browser-facts-stable.json",
+        "before": null,
+        "after": "2354e661b919603b0ffab02440bf856d5b7ea5cd"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/full-check.log",
+        "before": null,
+        "after": "d9c5966ec3e915dbdfcc856971a4f4eae2a8fd75"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/mutate.mjs",
+        "before": null,
+        "after": "e73cecbb542452545661717fb4db717fd7601930"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/mutation-M1-authorize-fact-gate-off.log",
+        "before": null,
+        "after": "d8b0b08d75a181c7cfc93b719df08d0d5b5721e5"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/mutation-M2-authorize-unknown-clause-removed.log",
+        "before": null,
+        "after": "4cac5aadda905e3e9e62622b55baed99d6104f27"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/mutation-M3-publish-fail-open-without-seam.log",
+        "before": null,
+        "after": "29e33f0bc8c99aceb31d689ab4681da57c536295"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/mutation-M4-publish-unknown-clause-removed.log",
+        "before": null,
+        "after": "3e1b1f089cadb7efff141fb09add1e28166e66ec"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/mutation-M5-failure-requestId-wrong.log",
+        "before": null,
+        "after": "21f5674171b60b1c8106273e3df71d297b4fa17d"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/mutation-M6-old-failure-skip-removed.log",
+        "before": null,
+        "after": "cabe5742b05b0dc99dec2cb2306d59c1d8d3b09a"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/mutation-baseline.log",
+        "before": null,
+        "after": "e55c6064623dad0b3cff8fc715012a83ebbd0c6b"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/mutation-restore.log",
+        "before": null,
+        "after": "d6a40265a3158b8b789a37fe9486e5444392c2e1"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/probe-public-publish.log",
+        "before": null,
+        "after": "1cb7ee1128180d6958474dc4ad5bcb20772c368c"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/probe-public-publish.test.ts",
+        "before": null,
+        "after": "6c35a65adf1ae8b95718148b1f91bc4e79b41574"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/product.ts",
+        "before": null,
+        "after": "29a59469647814398560934787f852905a1b3bd0"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/run-product.mjs",
+        "before": null,
+        "after": "4ed7efe40ff320a5d64245afcb23e12c86bbcb2d"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/shots.mjs",
+        "before": null,
+        "after": "aaf13e63eaee147c23bb4ffabe93ed86a36af6be"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/logs/targeted.log",
+        "before": null,
+        "after": "ad6b9be1d554207433631430bfd9626d67a6746c"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/report.md",
+        "before": null,
+        "after": "ceb2ee92f37181f4e39cf6b20ef983f519deaf8f"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/shots/capability-drawer-1440-light.png",
+        "before": null,
+        "after": "47aeb37a5b3f6600a7f759563ff6648883141ffc"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/shots/capability-drawer-390-dark.png",
+        "before": null,
+        "after": "c65279b85106ad14c34e37a54692d63ab4816f04"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/shots/capability-refused-1440-light.png",
+        "before": null,
+        "after": "e835b3286a690f3a070f769d5e54b8905b9a2bb6"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/shots/demo-drawer-1440-light.png",
+        "before": null,
+        "after": "63863967c7fa8976957c7fbed900dd8a9fec5bf3"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/shots/demo-drawer-390-dark.png",
+        "before": null,
+        "after": "5ac432577457c52cf2139aecbb1efaff1820c576"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/shots/drift-drawer-1440-light.png",
+        "before": null,
+        "after": "2ae26d17f82f5533905eb05d74cf2cc7f822db67"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/shots/drift-drawer-390-dark.png",
+        "before": null,
+        "after": "c65279b85106ad14c34e37a54692d63ab4816f04"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/shots/drift-refused-reread-1440-light.png",
+        "before": null,
+        "after": "9c988b2b753095996cbe6f8e4f9079dd6fb35657"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/shots/stable-drawer-1440-light.png",
+        "before": null,
+        "after": "2ae26d17f82f5533905eb05d74cf2cc7f822db67"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-final/shots/stable-drawer-390-dark.png",
+        "before": null,
+        "after": "c65279b85106ad14c34e37a54692d63ab4816f04"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-full/demo-drawer-1440-light.png",
+        "before": null,
+        "after": "4d784ee480301588699a4a098380b0cb3a553bd5"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-full/demo-drawer-390-dark.png",
+        "before": null,
+        "after": "41596b3edbeb7f0109ca3763a6af6aa11db56dd5"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-full/demo-settings-1440-light.png",
+        "before": null,
+        "after": "6189045161302bf83691f8b614421d0cdfc9be46"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-full/logs/audit.log",
+        "before": null,
+        "after": "ef8c0e58f074ac92b1e1f54fffdedfe59cc257be"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-full/logs/full-check.log",
+        "before": null,
+        "after": "3f2ca31b373de59f4b61e6a53b3038068be46f42"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-full/logs/mutation-M1-authorize-gate-off.log",
+        "before": null,
+        "after": "53a5678e35408fdafcacdf7230c6b1d66f0b61f6"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-full/logs/mutation-M2-authorize-unknown-clause-removed.log",
+        "before": null,
+        "after": "a03d085e19546d496c134d0f2ad24bc4bb36afde"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-full/logs/mutation-M3-publish-unknown-clause-removed.log",
+        "before": null,
+        "after": "0d1c1634a6bdd36bbfe22b8451d033bf2b2ce727"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-full/logs/mutation-M4-publish-gate-removed.log",
+        "before": null,
+        "after": "6d6470d3322d1249ee78edb36fe55958d5005198"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-full/logs/mutation-M5-requestId-removed.log",
+        "before": null,
+        "after": "ad6351926b97dba5c81ae9cb62826eea071c744c"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-full/logs/mutation-M6-old-failure-skip-removed.log",
+        "before": null,
+        "after": "d6999fe46965d8f8cb42fa7c89768a09e888cb1f"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-full/logs/mutation-baseline.log",
+        "before": null,
+        "after": "4e775aae72577fbe10cc51b5bff987c416e53901"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-full/logs/mutation-restore.log",
+        "before": null,
+        "after": "9973041283b3494e006782e5a06016924d5f5bc5"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-full/logs/probe-on-candidate.log",
+        "before": null,
+        "after": "f84fe76b763ac234a240e82a8d94a3ac215f84a2"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-full/logs/probe-on-mutant.log",
+        "before": null,
+        "after": "599a9f7f8773d4cbf35c89c995df64d4c892a11b"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/independent-r1-full/logs/targeted.log",
+        "before": null,
+        "after": "ffed039e70b46163ba46c3e39fb763575b039841"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/pre-fix-observation.md",
+        "before": null,
+        "after": "3040fe3c2a2f76980eb7d9710684b0e7d8f873f6"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/product-drawer-1024-dark.png",
+        "before": null,
+        "after": "4c2233ba625e7138dbe9b39a8aa060cba2116b02"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/product-drawer-1024-light.png",
+        "before": null,
+        "after": "8a448eafef47a3e9e9e95e6aa70eaffb062171c8"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/product-drawer-1440-dark.png",
+        "before": null,
+        "after": "b3fecd9026fb8789bd1f398cd405808037648b56"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/product-drawer-1440-light.png",
+        "before": null,
+        "after": "ba6d5e0237da112c9298c1a7f6b0a214abf03d8a"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/product-drawer-390-dark.png",
+        "before": null,
+        "after": "d8d7a498d6f35342c8d4a19f4c704099df038861"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/product-drawer-390-light.png",
+        "before": null,
+        "after": "24a87fa6ee66093e386d0aef482edf70233fb1ea"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/product-drawer-dom-css.json",
+        "before": null,
+        "after": "7b82954684dfca87f00fe8d6c8749d572c287775"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/product-drawer-facts-1440-light.png",
+        "before": null,
+        "after": "9c87ee8801e49bf0240114272a0b1a9dfb4ec042"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/product-drawer-facts.json",
+        "before": null,
+        "after": "08365fcaacf199e9595a62c537f9cd1a63edefd7"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/product-settings-1024-dark.png",
+        "before": null,
+        "after": "348bed527ea180b0c6a171ad12fc3fb27aef4bad"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/product-settings-1024-light.png",
+        "before": null,
+        "after": "85590a6823ce82a604b6e3aaeb916a6ac435a3df"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/product-settings-1440-dark.png",
+        "before": null,
+        "after": "2acc189cc9b3e95e63e41e1f629c6fc7eeff1bfb"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/product-settings-1440-light.png",
+        "before": null,
+        "after": "89b4ca73797184f5db76a927f1da8422efbd8a69"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/product-settings-390-dark.png",
+        "before": null,
+        "after": "e4807f9a3a9d454c0da8331ddd9265d5fcad0363"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/product-settings-390-light.png",
+        "before": null,
+        "after": "09f8ecf747bd7c71ebd1781e3627f3ae647afc0a"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/product-task-1440-light.png",
+        "before": null,
+        "after": "fa411e40221057fa318f626de5af0127765b78e0"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-comparison/report.md",
+        "before": null,
+        "after": "d60f92f607849f31f0ae561fb382fbc7f449f1c1"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-r1/product-r1-preview-private-1440-light.png",
+        "before": null,
+        "after": "96b50e1efd0f773bab08f37f49e65bef807fcda6"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-r1/product-r1-visibility-error-1440-light.png",
+        "before": null,
+        "after": "4333d887fb77662aa4195f5925f363b7c4a6f9b3"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/product-r1/report.md",
+        "before": null,
+        "after": "b79623f441c5d665d81bce23fe4a50ac5c067114"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/audit-01.log",
+        "before": null,
+        "after": "e5a3432881b045a9bbd4ed5fdc44c26e74647387"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/full-check-01.log",
+        "before": null,
+        "after": "7d163b4b92f9f08dab8327781592fb4970a551bd"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/full-check-02.log",
+        "before": null,
+        "after": "1493b0f89d40a955e78923420ed55d507319dfdc"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/full-check-03.log",
+        "before": null,
+        "after": "e7046ab45ef26a0709691520570d0653d7944669"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/full-check-04.log",
+        "before": null,
+        "after": "8f5a41779f2284d8023b492db16db2f023d337a1"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/green-01.log",
+        "before": null,
+        "after": "94c1b298a15b8fe795dd2abc6ff62e923e50196a"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/green-02.log",
+        "before": null,
+        "after": "ed2892ed625a33b105116d1f23de4f44f0c669d4"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/r1/audit-01.log",
+        "before": null,
+        "after": "f53e3a786f7a7bf6581a10385c2f4dc7c6478326"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/r1/audit-02.log",
+        "before": null,
+        "after": "f53e3a786f7a7bf6581a10385c2f4dc7c6478326"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/r1/full-check-01.log",
+        "before": null,
+        "after": "377d70e9c4093f1eda91ce2d0b1b05ae6a3f1526"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/r1/full-check-02.log",
+        "before": null,
+        "after": "a2e9703fd1b41e915d734545acee1d81b9b0ef46"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/r1/full-check-03.log",
+        "before": null,
+        "after": "d99ff809f493bb86dbb7bb39de53bef4be3b2e9b"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/r1/red-01.log",
+        "before": null,
+        "after": "ba3d623ac52fb378dfd7b0bac0f7b22665c801c7"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/r1/red-02-drawer-reread.log",
+        "before": null,
+        "after": "6bb99bf9a67229c5705d637d3bcd1dc6f8f7d69c"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/r1/targeted-01.log",
+        "before": null,
+        "after": "344ea6ab5e608d52074991052ad7118eabd261b1"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/r1/typecheck-01.log",
+        "before": null,
+        "after": "ebba64f816ced645eb79226ac1e587fedcf0adbd"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/red-01.log",
+        "before": null,
+        "after": "758b1efe90ed6af053ad1ebd57d2e60253c94a83"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/red-baseline-probe.log",
+        "before": null,
+        "after": "e890c35643e091d73010aa27d78d9aa0c5d286cb"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/red-baseline-probe.test.ts.txt",
+        "before": null,
+        "after": "f61e7d769bac9193aabaff80e58ce9eaf894ff11"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/targeted-01.log",
+        "before": null,
+        "after": "8a87a4d136f1fe9a43bfae28dceafce55d1f337d"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/evidence/red-green/targeted-02.log",
+        "before": null,
+        "after": "c5242aa0b065adedeeb7f088bf821a9e09f1ad4c"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/result.md",
+        "before": null,
+        "after": "3c1abd15704ee3f170902da847bbe252993fc5f8"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/spec.md",
+        "before": null,
+        "after": "aeca78238b38a93e2d458533439be7822c13c4cd"
+      },
+      {
+        "path": "openspec/changes/task-market-authorization-facts/tasks.md",
+        "before": null,
+        "after": "31046be76a85674f03e5400ac1171992a3518764"
+      },
+      {
+        "path": "src/agent/context-presentation.ts",
+        "before": "d7daddbf7bc33c483f6066a157476d652e0b364a",
+        "after": "ef9826cd21cac6c7d49e9b8d7c5ec0662d8e1695"
+      },
+      {
+        "path": "src/agent/project-session.ts",
+        "before": "a6c52349eba3bb574a819b136effced961e71e66",
+        "after": "f5d4303adcf7b75e05ce387be28c5d372370c18e"
+      },
+      {
+        "path": "src/host/external-agent-port.ts",
+        "before": "fa3d8107ab9b033b174f8bdf9a5c479c4c85eff5",
+        "after": "5f7030e353646de4ceb9c0c9e7d0bcd663b2a297"
+      },
+      {
+        "path": "src/host/external-dispatch.ts",
+        "before": "b8609f645387b66998f22ad0b69a4a250f639f63",
+        "after": "2b84f5e1f26ac53ab981663b9edf5a476407c8e8"
+      },
+      {
+        "path": "src/host/external-work-issue.ts",
+        "before": "7c97f740711f96079d937af74d4fb2acfb3cbea8",
+        "after": "fbe2218a1a4c1a131356169eab06cc924aee005e"
+      },
+      {
+        "path": "src/host/external-work-proposal.ts",
+        "before": "ae03b4ec7a1de1162c3b6f84180aec0867d8924d",
+        "after": "2c3ec537d75f4928ee7dc86354c8b1141006f22f"
+      },
+      {
+        "path": "src/host/external-work-store.ts",
+        "before": "bf5787839ad776eb8fabae3c43c6be2295a9a88d",
+        "after": "7f6a2bd5900fa9c30ad4a995017cccc17c1a9cfe"
+      },
+      {
+        "path": "src/host/external-work-types.ts",
+        "before": "c24044ff7c28aec5326372578425a2da734d01e2",
+        "after": "44f6207dcd8f1daa3a0cf345e9021f1fa954c54c"
+      },
+      {
+        "path": "src/host/server.ts",
+        "before": "7712d42bd31c38dd189b98c0e1593cd1a786966e",
+        "after": "dd3b97975fdf419f734159185b0ace0d7fff381b"
+      },
+      {
+        "path": "src/host/service-connection-manager.ts",
+        "before": "ba40c1742f65567b205ae258723837e631111544",
+        "after": "19efd04b4c5ce0033008a0418b69f7dccc6deab7"
+      },
+      {
+        "path": "src/host/service-connection-mcp.ts",
+        "before": "543fee99dc0de051c45d03aff4459c74d66258d3",
+        "after": "9a6d83f75432298746ac01872e55ae49a4380bca"
+      },
+      {
+        "path": "src/host/ui/App.tsx",
+        "before": "cf39929b4873f75a442f2328e5dc01fe203704b1",
+        "after": "2fabe1af13f7c04bdb4572000d42deebfa784c01"
+      },
+      {
+        "path": "src/host/ui/ExternalDispatchDrawer.tsx",
+        "before": "c7255d8929b7dbe51d8dbca883a6008228461e17",
+        "after": "53688c1128977f9f1493c24fc7bc639278d0c809"
+      },
+      {
+        "path": "src/host/ui/ExternalDispatchSettings.tsx",
+        "before": "df7c74ba548b3cc76db08f6294f7d1bffa242a1c",
+        "after": "72ee4bc2d71f5d70757ffbbeb44a133ac8b612bc"
+      },
+      {
+        "path": "src/host/ui/ExternalGrantSnapshotDrawer.tsx",
+        "before": "d610c44e8cb8992c60dcef8950f880dfc0a24d65",
+        "after": "9368ab22d9468ccc54082995c59eb3c266b93bd5"
+      },
+      {
+        "path": "src/host/ui/TaskWorkModeCard.tsx",
+        "before": "b0cfcfef6c8842b54d5af1b3d3be247d4988a755",
+        "after": "80d046ad8a5a052b90c980b04d7acf2896038de3"
+      },
+      {
+        "path": "src/host/ui/external-dispatch-client.ts",
+        "before": "5608e0c4e1dc7921394f65a46b8f4d1561e58e21",
+        "after": "165717e64e9ec8b6f1784d693bbafba5bc5b8604"
+      },
+      {
+        "path": "src/host/ui/external-proposal-state.ts",
+        "before": null,
+        "after": "a6451a91f8ebae24a13293c3587221b1eb7a50d1"
+      },
+      {
+        "path": "src/host/ui/project-types.ts",
+        "before": "aa19370555dec91c8633aeb8fff4d4afee0fc85e",
+        "after": "38addec9590ac29317859b4009b109f284265228"
+      },
+      {
+        "path": "tests/case-project-declarations-runtime.test.ts",
+        "before": "928e1d7cd1cbf270d8e611da9ccde0daf5ca84f4",
+        "after": "a61a9cf64473a6d479ba9031a97ea1d05665f547"
+      },
+      {
+        "path": "tests/external-agent-port-host.test.ts",
+        "before": "507538e00aaeb5deeb7ddb4e68d77c8c56b87a76",
+        "after": "6e5cfd18eac96ab4813b9fd9f232581c2f95a93f"
+      },
+      {
+        "path": "tests/external-agent-port-v2.test.ts",
+        "before": "39a46b0ccf3797ed2af9a3c8251ca6a1032c327b",
+        "after": "c015cdc82e26cb100ddc44e7d385a1dffc0a45a3"
+      },
+      {
+        "path": "tests/external-dispatch-facts-ui.test.ts",
+        "before": null,
+        "after": "79484d65f7bd139625da61f82c80f0cd0792baaf"
+      },
+      {
+        "path": "tests/external-dispatch-ui.test.ts",
+        "before": "e8893a2f22721e4aac32f3bb8c349bdfe9153e5d",
+        "after": "df8eeaa1e33cce96e6f8f43080ab982ad856cd31"
+      },
+      {
+        "path": "tests/external-dispatch-v2-ui.test.ts",
+        "before": "91c01684b7186117e4a0b0081a1d565e1f399e22",
+        "after": "5a85c782cfb2254e7083d37de8bda8aed17fbe80"
+      },
+      {
+        "path": "tests/external-dispatch-v2.test.ts",
+        "before": "f2f28cc03ce468b63cc5ebc3a6ef8026a8d22278",
+        "after": "9f6937c411de71552dca1b4bc295ecbaa9ebf962"
+      },
+      {
+        "path": "tests/external-proposal-native-identity.test.ts",
+        "before": null,
+        "after": "0f9c09b95e104a094b9049d3f63af5ada7a17edd"
+      },
+      {
+        "path": "tests/external-proposal-state.test.ts",
+        "before": null,
+        "after": "f595bd141274966c40d9743ecf0b963ac1761b47"
+      },
+      {
+        "path": "tests/external-repository-facts.test.ts",
+        "before": null,
+        "after": "9cb613f32abdb9c900126ae6824ac52e93b1838e"
+      }
+    ]
+  },
+  "frozen": {
+    "ui-demo.html": {
+      "bytes": 108566,
+      "sha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+      "candidateBlob": "9407f49983a8fe39cebafab223cc5521c728032a"
+    },
+    "tasks.md": {
+      "bytes": 6482,
+      "sha256": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703",
+      "candidateBlob": "57c7cc0a72f21d19f459a8015e01b29e270a4e76"
+    },
+    "spec.md": {
+      "bytes": 31571,
+      "sha256": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c",
+      "candidateBlob": "d3fbb8cd80082b0509f146b5107f7a275e7a6e73"
+    },
+    "demo-guide.md": {
+      "bytes": 5352,
+      "sha256": "0c66e3361289f38d1b59e27c0bd597e821d1eb213e6a4254c3d70b1c2700585f",
+      "commit": "7cc59ea57d16848667d3f743d37c743dfb5650d1"
+    }
+  }
+}
