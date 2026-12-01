@@ -1,0 +1,197 @@
+{
+  "testedCandidate": "173d0dcfb380800d4d61fa3eb5b8919cfb25173d",
+  "command": "npm run check",
+  "exitCode": 0,
+  "environment": {
+    "os": "Linux",
+    "node": "25.9.0"
+  },
+  "tests": 4370,
+  "pass": 4169,
+  "fail": 0,
+  "skipped": 201,
+  "stdoutSha256": "dd0ebc7d953579e432d7599ecd478db7126b60a01a5b9779cc75d41e2679adec",
+  "lastOutput": [
+    "✔ DW12/DW13-DRAFT-01: drafts persist across reopen, CAS conflict keeps input, fragment append is idempotent & non-overwriting, discard is scoped (38.181739ms)",
+    "✔ DW11/DW14-CREATE-02: three creation branches, partial success adoption receipt preservation, and idempotent retry (39.519554ms)",
+    "✔ DW10-DIR-03: bounded read-only Case directory and daily routes work end-to-end (21.555271ms)",
+    "✔ DW-HTTP-01: real Host HTTP round-trip for issue edges, explicit requests -> choice response -> home-pending update, drafts, and case-directory (5709.06385ms)",
+    "✔ DW-AGENT-02: Pi tool schemas expose case-directory on goal-draft and save-issue-edge/save-decision-request on Case Agent (0.253554ms)",
+    "✔ DW-HTTP-03: real Host HTTP POST /api/workspace/create-case adopts candidate goal via StrategyGoalsStore and continues on exact G/S (3583.828553ms)",
+    "✔ DW-PI-LOOP-01: real Host -> official Pi 1.4.0 -> synthetic Provider invokes case-directory on goal-draft and save-issue-edge/save-decision-request on {role:case} (9113.659548ms)",
+    "✔ DW10/11: first explicit workspace create opts in through original storage initialization; GET never does (2945.269925ms)",
+    "✔ DW16/18: first-create convenience never initializes over an unmarked existing database (4458.169991ms)",
+    "✔ incomplete action sources leave the total unknown while retaining verified records (3.202503ms)",
+    "✔ project actions keep their own scope and independent Case references survive shared projects (11.393086ms)",
+    "✔ unknown project states and inaccessible Case records do not become confirmed work (4.50401ms)",
+    "✔ home and Studio share an explicit, project-bound or unselected enterprise (0.411302ms)",
+    "✔ a Case description or judgement cannot substitute for an unreadable or missing G/S binding (0.436344ms)",
+    "✔ W01: resolveInitialWorkspaceView defaults plain launch to home while preserving deep links (1.359568ms)",
+    "✔ W01: buildWorkspaceHomeModel distinguishes empty, forbidden, and unavailable states cleanly (2.145979ms)",
+    "✔ W01/W02: buildWorkspaceHomeModel pins exact goal version, separates Case vs Project action status, and wires report source (11.527553ms)",
+    "✔ W03: summarizeProjectTaskTypes counts all 6 types plus unassigned without inferring missing types (0.333727ms)",
+    "✔ W09: filterWorkspaceSearchItems searches across modules, foundation overview, settings, projects, tasks, and cases read-only (0.819283ms)",
+    "✔ R2 Finding 2: studio foundation aggregation scopes by selected enterprise, counts only formal-current as published, and surfaces 403/500 (1.046829ms)",
+    "✔ R2 Finding 2 & 3: forbidden/unavailable Case states avoid empty-Case copy; multi-project completed/cancelled, report owner, and Decision Board actions stay accurate (2.438832ms)",
+    "ℹ tests 4370",
+    "ℹ suites 0",
+    "ℹ pass 4169",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 201",
+    "ℹ todo 0",
+    "ℹ duration_ms 1468875.330956",
+    "",
+    "> optracall@0.1.0-mvp.4 build",
+    "> tsc --noEmit && node scripts/frontend.mjs build && node scripts/stamp-build.mjs",
+    "",
+    "Trial build: 0.1.0-mvp.4 173d0dc"
+  ],
+  "audit": {
+    "command": "npm audit --audit-level=high --json",
+    "exitCode": 1,
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 0,
+        "critical": 3,
+        "total": 4
+      },
+      "dependencies": {
+        "prod": 398,
+        "dev": 71,
+        "optional": 74,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 481
+      }
+    },
+    "vulnerabilities": {
+      "@earendil-works/pi-coding-agent": {
+        "name": "@earendil-works/pi-coding-agent",
+        "severity": "critical",
+        "isDirect": true,
+        "via": [
+          "@earendil-works/pi-mcp",
+          "cross-spawn",
+          "minimatch"
+        ],
+        "effects": [],
+        "range": "*",
+        "nodes": [
+          "node_modules/@earendil-works/pi-coding-agent"
+        ],
+        "fixAvailable": {
+          "name": "@earendil-works/pi-coding-agent",
+          "version": "0.75.3",
+          "isSemVerMajor": true
+        }
+      },
+      "@earendil-works/pi-mcp": {
+        "name": "@earendil-works/pi-mcp",
+        "severity": "critical",
+        "isDirect": false,
+        "via": [
+          "cross-spawn"
+        ],
+        "effects": [
+          "@earendil-works/pi-coding-agent"
+        ],
+        "range": ">=0.99.0",
+        "nodes": [
+          "node_modules/@earendil-works/pi-mcp"
+        ],
+        "fixAvailable": {
+          "name": "@earendil-works/pi-coding-agent",
+          "version": "0.75.3",
+          "isSemVerMajor": true
+        }
+      },
+      "cross-spawn": {
+        "name": "cross-spawn",
+        "severity": "critical",
+        "isDirect": false,
+        "via": [
+          {
+            "source": 1250823,
+            "name": "cross-spawn",
+            "dependency": "cross-spawn",
+            "title": "cross-spawn: Command injection on Windows when spawning batch files",
+            "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+            "severity": "critical",
+            "cwe": [
+              "CWE-78"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=7.0.0 <7.1.0"
+          }
+        ],
+        "effects": [
+          "@earendil-works/pi-coding-agent",
+          "@earendil-works/pi-mcp"
+        ],
+        "range": "7.0.0 - 7.0.6",
+        "nodes": [
+          "node_modules/cross-spawn"
+        ],
+        "fixAvailable": {
+          "name": "@earendil-works/pi-coding-agent",
+          "version": "0.75.3",
+          "isSemVerMajor": true
+        }
+      },
+      "minimatch": {
+        "name": "minimatch",
+        "severity": "moderate",
+        "isDirect": false,
+        "via": [
+          {
+            "source": 1244623,
+            "name": "minimatch",
+            "dependency": "minimatch",
+            "title": "minimatch has potential denial of service via globparts amplification",
+            "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-405"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=7.0.0 <11.0.1"
+          }
+        ],
+        "effects": [
+          "@earendil-works/pi-coding-agent"
+        ],
+        "range": "7.0.0 - 11.0.0",
+        "nodes": [
+          "node_modules/minimatch"
+        ],
+        "fixAvailable": {
+          "name": "@earendil-works/pi-coding-agent",
+          "version": "0.75.3",
+          "isSemVerMajor": true
+        }
+      }
+    },
+    "trackingIssue": 171
+  },
+  "realMacHostTask": "NOT_RUN",
+  "uiConfirmation": "PENDING",
+  "prCreated": false,
+  "merged": false,
+  "stdoutArchive": {
+    "path": "full-check-173d.log.gz",
+    "encoding": "gzip",
+    "compressedBytes": 183393,
+    "compressedSha256": "1d884273ab7091d1b6c55c9896d5a897182ba467ae105546f3d1c45da398be09",
+    "decompressedSha256": "dd0ebc7d953579e432d7599ecd478db7126b60a01a5b9779cc75d41e2679adec"
+  }
+}
