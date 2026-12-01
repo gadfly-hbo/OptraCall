@@ -2,6 +2,7 @@ import type { HostReadRequest } from '../service-connection-manager.ts';
 import type { GithubHostRead } from '../github-host-read.ts';
 import { ExternalWorkError } from '../external-work-types.ts';
 import type { CloudCommitValue, CloudWorkReceiverAdapter } from './types.ts';
+import { CANONICAL_EMPTY_TREE_SHA } from './types.ts';
 import { readGithubStateFinalization } from './github-state-proof.ts';
 import { readGithubReceiverProtection } from './github-protection-proof.ts';
 const isRecord = (value: unknown): value is Record<string, any> => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -36,7 +37,12 @@ export function createGithubCloudReadAdapter(repositoryId: string, doRead: (requ
       catch (error) { if (error instanceof ExternalWorkError && error.code === 'cloud_evidence_missing') return null; throw error; }
     },
     async readTree(sha) {
-      const payload = await evidence({ method: 'tree', sha });
+      let payload: unknown;
+      try { payload = await evidence({ method: 'tree', sha }); }
+      catch (error) {
+        if (sha === CANONICAL_EMPTY_TREE_SHA && error instanceof ExternalWorkError && error.code === 'cloud_evidence_missing') return [];
+        throw error;
+      }
       if (!isRecord(payload) || !Array.isArray(payload.tree) || payload.truncated === true) throw new ExternalWorkError('cloud_read_shape_invalid', 502);
       return payload.tree.filter(item => isRecord(item) && item.type === 'blob' && typeof item.path === 'string' && asCommitSha(item.sha)).map(item => ({ path: item.path as string, blobSha: asCommitSha(item.sha)! }));
     },

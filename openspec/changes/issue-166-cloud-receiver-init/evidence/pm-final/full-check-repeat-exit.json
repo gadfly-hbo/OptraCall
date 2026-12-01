@@ -1,0 +1,7 @@
+{
+  "candidate": "715a9c406a38b1b5ceec0b02d8eea3d4076e5469",
+  "node": "25.9.0",
+  "exit": 0,
+  "completedAt": "2026-12-01T07:56:24.393736+00:00",
+  "reasonForRepeat": "first run had Test Host startup timed out at host-process.ts:24 before business fixture creation; no product/source/timeout/assertion changed; extra UI services stopped"
+}

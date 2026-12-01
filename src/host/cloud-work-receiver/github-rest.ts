@@ -19,7 +19,7 @@
  * 本模块不读取 OptraCall 数据根/资产库/Pi，不执行评论内容。
  */
 import { ExternalWorkError } from '../external-work-types.ts';
-import { CloudRefConflictError } from './types.ts';
+import { CloudRefConflictError, CANONICAL_EMPTY_TREE_SHA } from './types.ts';
 import type {
   CloudCommitValue,
   CloudIssueComment,
@@ -269,8 +269,9 @@ export function createGitHubRestAdapter(options: GitHubRestOptions): CloudWorkRe
 
     async readTree(treeSha: string): Promise<CloudTreeEntry[]> {
       const res = await request('git.tree.read', 'GET', `${repo}/git/trees/${encodeSegment(treeSha)}?recursive=1`);
-      // 刚读到的提交其 tree 必须存在；404 视为状态损坏，失败关闭而不是当作空树。
-      if (res.status !== 200) throw res.status === 404 ? payloadInvalid('git.tree.read') : new GitHubRestError('git.tree.read', res.status);
+      // GitHub 对 canonical 空树可返回 404；其它 404 仍是对象缺失，不得转空。
+      if (res.status === 404 && treeSha === CANONICAL_EMPTY_TREE_SHA) return [];
+      if (res.status !== 200) throw new GitHubRestError('git.tree.read', res.status);
       const payload = res.payload;
       if (!isRecord(payload) || !Array.isArray(payload.tree)) throw payloadInvalid('git.tree.read');
       if (payload.truncated === true) throw payloadInvalid('git.tree.read'); // 截断树不得当作完整状态

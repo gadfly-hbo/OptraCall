@@ -1,0 +1,7 @@
+core exit=0
+settings-ui exit=0
+settings-host exit=0
+affected exit=0
+typecheck exit=0
+npm-ls exit=0
+ALL_DONE

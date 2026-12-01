@@ -4,7 +4,7 @@
  * 覆盖（ui-implementation-mapping §1 设置行、spec §9 L155-161、交接简报行为合同 6/9）：
  * - ① GitHub：当前连接/账号/仓库范围（来自真实 settings）；
  * - ② 云端接单器：ready/reason 中文（未配置／未就绪〈原因〉／已就绪）＋「一次性接入由维护者完成，产品不提供
- *   安装/权限变更按钮」＋ workflow 路径/ref/受审版本只在 ready 且 Host 提供时显示；卡内无任何按钮；
+ *   安装/权限变更按钮」＋ workflow 路径/ref/受审版本只在 ready 且 Host 提供时显示；核对按钮只使用可信仓库候选；
  * - ③ 本地资产 MCP：Host 自动管理声明＋最近任务会话 capabilities.localAssetMcp（tools/clientCalls/
  *   serverHandlerCalls/failure；无则「尚无会话记录」）＋失败原因与「重试」（重试只是提示在原任务重新发起，零出站）；
  * - ④ 后续范围：WB 自动触发、第三方本地/远端资产 MCP、云端资产库/同步、飞书邮箱完整外派、远程 Skill 计算、
@@ -111,7 +111,7 @@ test('E09 settings: four frozen sections render from real facts; WB card and 资
   } finally { ui.close(); }
 });
 
-test('E09 settings ②: one-time installation copy, zero buttons in the receiver card, workflow details only when ready', async t => {
+test('E09 settings ②: one-time installation copy, no install/permission controls, workflow details only when ready', async t => {
   const state = { posts: [] as string[], settings: baseSettings() };
   const h = await harness(fetcher(state));
   const ui = h.mount(h.ExternalDispatchSettings, {});
@@ -218,4 +218,43 @@ test('E09 settings ①: a verified connection shows the real account and reposit
     assert.match(ui.text(), /synthetic-bot/, 'the real account label');
     assert.match(ui.text(), /example-org\/private-work/, 'the repository scope when present');
   } finally { ui.close(); }
+});
+
+test('I166 settings ②: trusted repository candidates unlock one explicit bounded check with zero load-time POST', async () => {
+  const calls: Array<{ url: string; method: string; body?: unknown }> = [];
+  const settings = baseSettings({ core: { github: { status: 'verified', verified: true, accountLabel: 'synthetic-bot', repositories: ['example-org/private-work', 'example-org/second'] }, protectedMcp: { available: false }, executorClosedLoop: { verified: false } } });
+  const h = await harness(async (url, init) => {
+    const target = String(url), method = init?.method ?? 'GET';
+    calls.push({ url: target, method, ...(init?.body ? { body: JSON.parse(String(init.body)) } : {}) });
+    if (target.endsWith('/settings')) return Response.json(settings);
+    if (target.endsWith('/receiver-check')) return Response.json({ cloudReceiver: { ready: false, configured: true, reason: 'run_unproven', checkedAt: '2026-12-01T04:00:00.000Z' } });
+    throw new Error('unexpected request');
+  });
+  const ui = h.mount(h.ExternalDispatchSettings, {});
+  try {
+    await ui.settle();
+    assert.equal(calls.filter(call => call.method !== 'GET').length, 0, 'opening settings performs no GitHub check');
+    const card = cardByHeading(ui, '云端接单器');
+    const button = findAll([card], node => node.type === 'button' && text(node).includes('核对云端接单器')).at(-1);
+    assert.ok(button, 'a verified repository scope exposes the existing check button');
+    assert.ok(findAll([card], node => node.type === 'select' && node.props.value === 'example-org/private-work').length > 0);
+    button!.props.onClick?.({ preventScroll: true, currentTarget: {} });
+    await ui.settle();
+    assert.deepEqual(calls.filter(call => call.method !== 'GET'), [{ url: '/api/external-dispatch/receiver-check', method: 'POST', body: { repositoryId: 'example-org/private-work' } }]);
+    assert.match(ui.text(), /核对时间：/);
+    assert.match(ui.text(), /仅代表该次记录/);
+  } finally { ui.close(); }
+
+  const emptyCalls: Array<{ method: string }> = [];
+  const noRepository = baseSettings({ core: { github: { status: 'verified', verified: true, accountLabel: 'synthetic-bot' }, protectedMcp: { available: false }, executorClosedLoop: { verified: false } } });
+  const h2 = await harness(async (url, init) => {
+    emptyCalls.push({ method: init?.method ?? 'GET' });
+    return Response.json(noRepository);
+  });
+  const second = h2.mount(h2.ExternalDispatchSettings, {});
+  try {
+    await second.settle();
+    assert.equal(findAll(second.tree(), node => node.type === 'button' && text(node).includes('核对云端接单器')).length, 0, 'no repository is guessed');
+    assert.equal(emptyCalls.filter(call => call.method !== 'GET').length, 0);
+  } finally { second.close(); }
 });

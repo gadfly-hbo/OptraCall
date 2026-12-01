@@ -1,0 +1,20 @@
+[
+  {
+    "package": "@earendil-works/pi-coding-agent",
+    "officialFiles": 1279,
+    "mismatches": [],
+    "tarSha256": "d155c16ef6fa00960fbf58b2911536e80b05f33700e0b14fbd08967ede0c7428"
+  },
+  {
+    "package": "@earendil-works/pi-ai",
+    "officialFiles": 845,
+    "mismatches": [],
+    "tarSha256": "b40e2ba8bb6fc332908f8b96e837dc2d1fdfb45eb9cd382f5aed111462981e3c"
+  },
+  {
+    "package": "@modelcontextprotocol/sdk",
+    "officialFiles": 701,
+    "mismatches": [],
+    "tarSha256": "b8d52553a4b7937c0fd9be60c4013af3f46c9a41c5ddde39b7dd0672e4fe19ef"
+  }
+]

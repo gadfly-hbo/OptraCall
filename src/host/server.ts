@@ -99,7 +99,7 @@ import { ExternalCloudPreserve } from './external-cloud-preserve.ts';
 import { assessCloudReceiverReadiness } from './cloud-work-receiver/readiness.ts';
 import { createGithubCloudReadAdapter } from './cloud-work-receiver/connector-read.ts';
 import { cloudReceiverTrustDomain } from './cloud-work-receiver/finalization.ts';
-import { unwrapToolResult } from './external-cloud-pull.ts';
+import { mapRejection, unwrapToolResult } from './external-cloud-pull.ts';
 import type { CloudReceiverContext, CloudWorkReceiverConfig } from './cloud-work-receiver/types.ts';
 import { ExternalDeliveryPreservation } from './external-delivery.ts';
 import { WorkBuddyAdapter } from './workbuddy-adapter.ts';
@@ -2335,7 +2335,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
         // Preserve typed absence: a real classic-policy 404 permits checking
         // effective personal-repository rulesets. Permission failures remain
         // distinct and must never be treated as an absent policy.
-        if (result.outcome !== 'succeeded') throw Object.assign(new Error('check-unavailable'), { code: result.code });
+        if (result.outcome !== 'succeeded') throw mapRejection(result.code);
         return unwrapToolResult(result.value);
       });
       const result = await assessCloudReceiverReadiness(config, adapter);
@@ -3639,7 +3639,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
           : { ready: false, configured: receiver.configured ?? false, ...(receiver.checkedAt ? { checkedAt: receiver.checkedAt } : {}), ...(receiver.reason ? { reason: receiver.reason } : {}) };
         json(response, 200, {
           core: {
-            github: { status: github?.status ?? 'disconnected', verified: github?.status === 'verified', ...(github?.accountLabel ? { accountLabel: github.accountLabel } : {}) },
+            github: { status: github?.status ?? 'disconnected', verified: github?.status === 'verified', ...(github?.accountLabel ? { accountLabel: github.accountLabel } : {}), ...(github?.status === 'verified' && github.repositories?.length ? { repositories: [...github.repositories] } : {}) },
             protectedMcp: protectedMcp && protectedMcp.listening
               ? { available: true, endpoint: protectedMcp.origin }
               : { available: false, reason: protectedMcp ? (externalMcpFailure ? 'protected_mcp_start_failed' : 'protected_mcp_starting') : 'protected_mcp_endpoint_not_mounted' },
