@@ -1,0 +1,10 @@
+{
+  "path": "/workspace/OptraCall-166-169-evidence/openspec/changes/issue-166-cloud-receiver-init/evidence/resume-ci/pr-46651983504.log.gz",
+  "rawBytes": 727829,
+  "rawSha256": "a2711c41f1349493e1e99bea4b72dd3e2d0d35512881bae3c96b981bcfedf26c",
+  "testSummaries": [
+    "2026-12-01T13:31:58.8315249Z \u2139 tests 4374",
+    "2026-12-01T13:31:58.8315692Z \u2139 pass 4174",
+    "2026-12-01T13:31:58.8315902Z \u2139 fail 0"
+  ]
+}

@@ -24,3 +24,5 @@ PM已实际展示#169的正常恢复1440、未知状态拒绝重发1440、窄屏
 用户已明确确认648所展示截图并同意开PR（Issue169评论7312308483）。#166 actual-head全量Check46651983504成功并squash到main09220f4120a50588cf2bf58c8a5873d74b05b862；#169最终实际head1ce798fe1e959bd23b981d403f628542b945705e已独立核定全树等于2096，详见[最终映射确认](macos-tmp-native-history/evidence/combined-with-166/final-head-confirmation.md)。原记录中的当时待执行保留历史；实际PR/main CI与当前工单状态由同Issue后续回执记录。
 
 最终集成阶段：PR172与PR174均已squash，实际main为52024598549d400f12a2d693ab17897dd76f7edb，四条精确PR/main全量CI均SUCCESS；完整计数、原始日志与仍Open的平台验收边界见[集成结果](issues-166-169-resume-result.md)。本段补充当下结果，前文当时pending记录不回写。
+
+最终新增记录2c077c04e880658ad39b92d5b5c1bcfacbb8f41f已获[独立内容复核PASS](issues-166-169-resume-record-review/review-final.md)：四条CI完整日志经独立重新获取后摘要均吻合，PR合并/IssueOpen边界准确。此后追加仅为该报告与相关JSON的逐字副本及本索引链接，[manifest](issues-166-169-resume-record-review/manifest.json)列原件映射；不把后续证据提交当作新产品版本。

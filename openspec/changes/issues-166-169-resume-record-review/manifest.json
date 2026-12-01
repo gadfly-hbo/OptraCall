@@ -1,0 +1,47 @@
+{
+  "reviewed_record_head": "2c077c04e880658ad39b92d5b5c1bcfacbb8f41f",
+  "product_main": "52024598549d400f12a2d693ab17897dd76f7edb",
+  "scope": "Independent reports and JSON copied byte-for-byte; record-only archive, not a product version",
+  "files": [
+    {
+      "file": "final-ci-local-verification.json",
+      "bytes": 2741,
+      "sha256": "e970041c087f71d3384540ba429e8f87e485382cf9482505435b45ef6837fdcf"
+    },
+    {
+      "file": "final-issue-pr-state.json",
+      "bytes": 784,
+      "sha256": "b9c82434a7896e5c28029e5b4ab4da167f34c48918d3de07ceb8323a392e6d0a"
+    },
+    {
+      "file": "final-remote-ci.json",
+      "bytes": 10753,
+      "sha256": "53efb676bb3a5f11785395d7c91b0eb1b61e494354e49aa4224f6b700ac6c868"
+    },
+    {
+      "file": "issue-state.json",
+      "bytes": 311,
+      "sha256": "6aaf03cb678aa86935bf55b322f2a24e546908436c9d952164c90c87a35786b9"
+    },
+    {
+      "file": "manifest-source-checks.json",
+      "bytes": 16868,
+      "sha256": "745bed27145922e0f7f6b5bb5b5f71c4967a23ae67a465b32f22699632263cc7"
+    },
+    {
+      "file": "pr-46651983504.log.gz.decoded-metadata.json",
+      "bytes": 429,
+      "sha256": "720d6bb586029c0d99160ae44e62b33fb3b58d692ff292403a33c3204147caf5"
+    },
+    {
+      "file": "review-886316.md",
+      "bytes": 4521,
+      "sha256": "f2056f30fb6f3f520905071248d27b847ed7d8c415dfa2c58766eaf449650b46"
+    },
+    {
+      "file": "review-final.md",
+      "bytes": 5641,
+      "sha256": "ed5431b130a6902cac6d2ffb54628710e7d95b4f414832a473688b07542b37e2"
+    }
+  ]
+}

@@ -1,0 +1,665 @@
+[
+  {
+    "label": "166",
+    "candidate": "a9a0e97c50e39e65ca583c9899183f6b99e3a16b",
+    "files": 22,
+    "pngFiles": 0,
+    "entries": [
+      {
+        "file": "audit.exit",
+        "bytes": 2,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "audit.json",
+        "bytes": 1761,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "boundary.exit",
+        "bytes": 2,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "boundary.log",
+        "bytes": 198,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "copy-verification.json",
+        "bytes": 103,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "cross-spawn-instances.json",
+        "bytes": 87,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "integration-facts.json",
+        "bytes": 4130,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "integration.patch",
+        "bytes": 356987,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "official-bytes.json",
+        "bytes": 1401,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "pi-stdio.exit",
+        "bytes": 2,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "pi-stdio.log",
+        "bytes": 227,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "pr172-ci-snapshot.json",
+        "bytes": 404,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "prior-review-identity.json",
+        "bytes": 703,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "race.exit",
+        "bytes": 2,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "race.log",
+        "bytes": 359,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "receiver-spawn.exit",
+        "bytes": 2,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "receiver-spawn.log",
+        "bytes": 22272,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "resolution.log",
+        "bytes": 576,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "review.md",
+        "bytes": 12123,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "typecheck.exit",
+        "bytes": 2,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "typecheck.log",
+        "bytes": 51,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "ui-bundle-impact.json",
+        "bytes": 732,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      }
+    ],
+    "allManifestAndSourceBytesMatch": true
+  },
+  {
+    "label": "169-648",
+    "candidate": "6480471dda0b62c8f1ad8012bfe4dc53357abf82",
+    "files": 54,
+    "pngFiles": 20,
+    "entries": [
+      {
+        "file": "demo-probe.mjs",
+        "bytes": 1660,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/01-original-connected-suggestion-1440.png",
+        "bytes": 201591,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/01-original-connected-suggestion-1440.txt",
+        "bytes": 3629,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/02-delivery-and-original-task-1440.png",
+        "bytes": 185298,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/02-delivery-and-original-task-1440.txt",
+        "bytes": 3975,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/03-host-reopened-original-task-1440.png",
+        "bytes": 185298,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/03-host-reopened-original-task-1440.txt",
+        "bytes": 3975,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/04-host-reopened-original-task-1024.png",
+        "bytes": 179608,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/04-host-reopened-original-task-1024.txt",
+        "bytes": 3992,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/05-host-reopened-original-task-390.png",
+        "bytes": 66427,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/05-host-reopened-original-task-390.txt",
+        "bytes": 3583,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/06-invalid-native-fail-closed-1440.png",
+        "bytes": 200508,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/06-invalid-native-fail-closed-1440.txt",
+        "bytes": 3060,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/07-exact-native-restored-original-task-1440.png",
+        "bytes": 185298,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/07-exact-native-restored-original-task-1440.txt",
+        "bytes": 3975,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/08-restored-draft-connected-1440.png",
+        "bytes": 141800,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/08-restored-draft-connected-1440.txt",
+        "bytes": 3975,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/09-restored-draft-connected-1024x900.png",
+        "bytes": 132448,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/09-restored-draft-connected-1024x900.txt",
+        "bytes": 3992,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/10-restored-draft-connected-390.png",
+        "bytes": 61245,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/10-restored-draft-connected-390.txt",
+        "bytes": 3583,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/11-original-report-workspace-1440.png",
+        "bytes": 154669,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/11-original-report-workspace-1440.txt",
+        "bytes": 1690,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/12-restored-task-dark-1024.png",
+        "bytes": 134307,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/12-restored-task-dark-1440.png",
+        "bytes": 143886,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/12-restored-task-dark-390.png",
+        "bytes": 62589,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/audit-resume.json",
+        "bytes": 1761,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/boundary.log",
+        "bytes": 103,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/demo-probe.log",
+        "bytes": 432,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/demo-structure.json",
+        "bytes": 840,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/dependency-copy-verification.json",
+        "bytes": 501,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/frozen-demo-task-1024.png",
+        "bytes": 180658,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/frozen-demo-task-1440.png",
+        "bytes": 204053,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/frozen-demo-task-390.png",
+        "bytes": 83513,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/frozen-demo-task-dark-1024.png",
+        "bytes": 158211,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/frozen-demo-task-dark-1440.png",
+        "bytes": 180066,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/frozen-demo-task-dark-390.png",
+        "bytes": 86601,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/issue169-resume-comment.json",
+        "bytes": 1514,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/resolved-dependencies.log",
+        "bytes": 470,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/screenshot-manifest.json",
+        "bytes": 3800,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/spawn-compat.log",
+        "bytes": 586,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/targeted.log",
+        "bytes": 3631,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/ui-build.log",
+        "bytes": 33,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/ui-detail-probe.log",
+        "bytes": 2269,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/ui-observations.json",
+        "bytes": 16170,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/ui-probe.log",
+        "bytes": 459,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/ui-results.json",
+        "bytes": 18003,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/ui-theme-probe.log",
+        "bytes": 735,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/ui-theme-results.json",
+        "bytes": 1110,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/upstream-ci.json",
+        "bytes": 4933,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "report.md",
+        "bytes": 14488,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "ui-detail-probe.mjs",
+        "bytes": 3924,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "ui-probe.mjs",
+        "bytes": 10714,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "ui-theme-probe.mjs",
+        "bytes": 2777,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      }
+    ],
+    "allManifestAndSourceBytesMatch": true
+  },
+  {
+    "label": "169-combined",
+    "candidate": "2096e38847e120e0c3cf6fc6be2fcdf73bd0f0c7",
+    "files": 30,
+    "pngFiles": 7,
+    "entries": [
+      {
+        "file": "approval-record.json",
+        "bytes": 1498,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "final-head-confirmation.md",
+        "bytes": 2407,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "integration-facts.json",
+        "bytes": 15937,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "integration.patch",
+        "bytes": 11642952,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/01-original-connected-suggestion-1440.png",
+        "bytes": 201591,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/01-original-connected-suggestion-1440.txt",
+        "bytes": 3629,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/02-delivery-and-original-task-1440.png",
+        "bytes": 185298,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/02-delivery-and-original-task-1440.txt",
+        "bytes": 3975,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/03-host-reopened-original-task-1440.png",
+        "bytes": 185298,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/03-host-reopened-original-task-1440.txt",
+        "bytes": 3975,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/04-host-reopened-original-task-1024.png",
+        "bytes": 179608,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/04-host-reopened-original-task-1024.txt",
+        "bytes": 3992,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/05-host-reopened-original-task-390.png",
+        "bytes": 66427,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/05-host-reopened-original-task-390.txt",
+        "bytes": 3583,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/06-invalid-native-fail-closed-1440.png",
+        "bytes": 200508,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/06-invalid-native-fail-closed-1440.txt",
+        "bytes": 3060,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/07-exact-native-restored-original-task-1440.png",
+        "bytes": 185298,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/07-exact-native-restored-original-task-1440.txt",
+        "bytes": 3975,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/boundary.log",
+        "bytes": 103,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/build-compare-first-failure.txt",
+        "bytes": 435,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/screenshot-comparison.json",
+        "bytes": 1424,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/seams.log",
+        "bytes": 5752,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/ui-build-comparison.json",
+        "bytes": 2036,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/ui-build.log",
+        "bytes": 33,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/ui-observations.json",
+        "bytes": 16170,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/ui-probe-rerun.log",
+        "bytes": 459,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/ui-probe.log",
+        "bytes": 786,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "output/ui-results.json",
+        "bytes": 18043,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "report.md",
+        "bytes": 10160,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      },
+      {
+        "file": "ui-probe.mjs",
+        "bytes": 10734,
+        "manifestMatch": true,
+        "sourceByteMatch": true
+      }
+    ],
+    "allManifestAndSourceBytesMatch": true
+  }
+]

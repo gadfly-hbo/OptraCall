@@ -1,0 +1,32 @@
+{
+  "prs": [
+    {
+      "number": 172,
+      "merged": true,
+      "head": "a9a0e97c50e39e65ca583c9899183f6b99e3a16b",
+      "merge_commit_sha": "09220f4120a50588cf2bf58c8a5873d74b05b862",
+      "state": "closed"
+    },
+    {
+      "number": 174,
+      "merged": true,
+      "head": "1ce798fe1e959bd23b981d403f628542b945705e",
+      "merge_commit_sha": "52024598549d400f12a2d693ab17897dd76f7edb",
+      "state": "closed"
+    }
+  ],
+  "issues": [
+    {
+      "issue": 166,
+      "state": "open",
+      "url": "https://github.com/gadfly-hbo/OptraCall/issues/166",
+      "updated_at": "2026-12-01T14:02:48Z"
+    },
+    {
+      "issue": 169,
+      "state": "open",
+      "url": "https://github.com/gadfly-hbo/OptraCall/issues/169",
+      "updated_at": "2026-12-01T14:23:36Z"
+    }
+  ]
+}
