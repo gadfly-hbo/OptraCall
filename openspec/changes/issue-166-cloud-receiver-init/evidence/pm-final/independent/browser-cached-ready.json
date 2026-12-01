@@ -1,0 +1,310 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/configurations"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/projects"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/cases/storage"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/configurations"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/projects"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/strategy/initiatives"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/studio/systems"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/decision-board"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/workspace/home-pending"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/workspace/drafts/prepare"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/strategy/goals"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/studio/enterprises"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/workspace/home-pending"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/external-dispatch/settings"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/service-connections"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/connectors/trade-area"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/external-dispatch/settings"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/service-connections"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4300/api/connectors/trade-area"
+    }
+  ],
+  "errors": [],
+  "views": [
+    {
+      "label": "receiver",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "text": "GitHub 云端接单器\n已就绪\n\n仓库维护者一次性安装受审接单工作流与可信状态存储/保护，核对权限和 Actions 额度。启用后本机关闭也可接单。\n\n本地仅按用户点击拉取；没有状态轮询，也不要求填写证书或端口。\n\n核对仓库 \nsynthetic-team/cloud-fixture\n核对云端接单器\n工作流\n.github/workflows/optracall-work-receiver.yml\n受审版本\ndddddddddddddddddddddddddddddddddddddddd\n\n一次性接入由维护者完成，产品不提供安装/权限变更按钮；未证明就绪前绝不标就绪。",
+      "dimensions": {
+        "width": 1440,
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "label": "mcp",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "text": "本地语义与分析资产 MCP\n尚无会话记录\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n尚无会话记录；打开一个原任务会话后，这里显示该会话的真实本地 MCP 状态。\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "dimensions": {
+        "width": 1440,
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "label": "later",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "text": "后续范围 · 仅说明，不可启用\nWorkBuddy 自动触发\n本期延期，不提供启用开关；纯 GitHub 外派不受影响。\n第三方访问本地/远端资产 MCP\n远端 MCP 入口：不可用（本期延期）；后续接入并联调，本期不提供可调用地址。\n云端资产库/同步\n仅后续说明；云端接单不持有原资产库。\n飞书/邮箱完整外派\n仅后续说明；本期外派渠道只有 GitHub Issue。\n远程 Skill 计算\n仅后续说明；Skill 执行仍在本地 Pi 原运行时。\n正式资产写入\n仍走原业务候选/核定/发布流程；外部交付不直接成为正式资产。\n\n以上各项本期均不能在产品内启用；没有任何可启用开关。",
+      "dimensions": {
+        "width": 1440,
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "label": "receiver",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "text": "GitHub 云端接单器\n已就绪\n\n仓库维护者一次性安装受审接单工作流与可信状态存储/保护，核对权限和 Actions 额度。启用后本机关闭也可接单。\n\n本地仅按用户点击拉取；没有状态轮询，也不要求填写证书或端口。\n\n核对仓库 \nsynthetic-team/cloud-fixture\n核对云端接单器\n工作流\n.github/workflows/optracall-work-receiver.yml\n受审版本\ndddddddddddddddddddddddddddddddddddddddd\n\n一次性接入由维护者完成，产品不提供安装/权限变更按钮；未证明就绪前绝不标就绪。",
+      "dimensions": {
+        "width": 1440,
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "label": "mcp",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "text": "本地语义与分析资产 MCP\n尚无会话记录\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n尚无会话记录；打开一个原任务会话后，这里显示该会话的真实本地 MCP 状态。\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "dimensions": {
+        "width": 1440,
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "label": "later",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "text": "后续范围 · 仅说明，不可启用\nWorkBuddy 自动触发\n本期延期，不提供启用开关；纯 GitHub 外派不受影响。\n第三方访问本地/远端资产 MCP\n远端 MCP 入口：不可用（本期延期）；后续接入并联调，本期不提供可调用地址。\n云端资产库/同步\n仅后续说明；云端接单不持有原资产库。\n飞书/邮箱完整外派\n仅后续说明；本期外派渠道只有 GitHub Issue。\n远程 Skill 计算\n仅后续说明；Skill 执行仍在本地 Pi 原运行时。\n正式资产写入\n仍走原业务候选/核定/发布流程；外部交付不直接成为正式资产。\n\n以上各项本期均不能在产品内启用；没有任何可启用开关。",
+      "dimensions": {
+        "width": 1440,
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "label": "receiver",
+      "width": 1024,
+      "height": 900,
+      "theme": "light",
+      "text": "GitHub 云端接单器\n已就绪\n\n仓库维护者一次性安装受审接单工作流与可信状态存储/保护，核对权限和 Actions 额度。启用后本机关闭也可接单。\n\n本地仅按用户点击拉取；没有状态轮询，也不要求填写证书或端口。\n\n核对仓库 \nsynthetic-team/cloud-fixture\n核对云端接单器\n工作流\n.github/workflows/optracall-work-receiver.yml\n受审版本\ndddddddddddddddddddddddddddddddddddddddd\n\n一次性接入由维护者完成，产品不提供安装/权限变更按钮；未证明就绪前绝不标就绪。",
+      "dimensions": {
+        "width": 1024,
+        "scrollWidth": 1024
+      }
+    },
+    {
+      "label": "mcp",
+      "width": 1024,
+      "height": 900,
+      "theme": "light",
+      "text": "本地语义与分析资产 MCP\n尚无会话记录\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n尚无会话记录；打开一个原任务会话后，这里显示该会话的真实本地 MCP 状态。\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "dimensions": {
+        "width": 1024,
+        "scrollWidth": 1024
+      }
+    },
+    {
+      "label": "later",
+      "width": 1024,
+      "height": 900,
+      "theme": "light",
+      "text": "后续范围 · 仅说明，不可启用\nWorkBuddy 自动触发\n本期延期，不提供启用开关；纯 GitHub 外派不受影响。\n第三方访问本地/远端资产 MCP\n远端 MCP 入口：不可用（本期延期）；后续接入并联调，本期不提供可调用地址。\n云端资产库/同步\n仅后续说明；云端接单不持有原资产库。\n飞书/邮箱完整外派\n仅后续说明；本期外派渠道只有 GitHub Issue。\n远程 Skill 计算\n仅后续说明；Skill 执行仍在本地 Pi 原运行时。\n正式资产写入\n仍走原业务候选/核定/发布流程；外部交付不直接成为正式资产。\n\n以上各项本期均不能在产品内启用；没有任何可启用开关。",
+      "dimensions": {
+        "width": 1024,
+        "scrollWidth": 1024
+      }
+    },
+    {
+      "label": "receiver",
+      "width": 1024,
+      "height": 900,
+      "theme": "dark",
+      "text": "GitHub 云端接单器\n已就绪\n\n仓库维护者一次性安装受审接单工作流与可信状态存储/保护，核对权限和 Actions 额度。启用后本机关闭也可接单。\n\n本地仅按用户点击拉取；没有状态轮询，也不要求填写证书或端口。\n\n核对仓库 \nsynthetic-team/cloud-fixture\n核对云端接单器\n工作流\n.github/workflows/optracall-work-receiver.yml\n受审版本\ndddddddddddddddddddddddddddddddddddddddd\n\n一次性接入由维护者完成，产品不提供安装/权限变更按钮；未证明就绪前绝不标就绪。",
+      "dimensions": {
+        "width": 1024,
+        "scrollWidth": 1024
+      }
+    },
+    {
+      "label": "mcp",
+      "width": 1024,
+      "height": 900,
+      "theme": "dark",
+      "text": "本地语义与分析资产 MCP\n尚无会话记录\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n尚无会话记录；打开一个原任务会话后，这里显示该会话的真实本地 MCP 状态。\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "dimensions": {
+        "width": 1024,
+        "scrollWidth": 1024
+      }
+    },
+    {
+      "label": "later",
+      "width": 1024,
+      "height": 900,
+      "theme": "dark",
+      "text": "后续范围 · 仅说明，不可启用\nWorkBuddy 自动触发\n本期延期，不提供启用开关；纯 GitHub 外派不受影响。\n第三方访问本地/远端资产 MCP\n远端 MCP 入口：不可用（本期延期）；后续接入并联调，本期不提供可调用地址。\n云端资产库/同步\n仅后续说明；云端接单不持有原资产库。\n飞书/邮箱完整外派\n仅后续说明；本期外派渠道只有 GitHub Issue。\n远程 Skill 计算\n仅后续说明；Skill 执行仍在本地 Pi 原运行时。\n正式资产写入\n仍走原业务候选/核定/发布流程；外部交付不直接成为正式资产。\n\n以上各项本期均不能在产品内启用；没有任何可启用开关。",
+      "dimensions": {
+        "width": 1024,
+        "scrollWidth": 1024
+      }
+    },
+    {
+      "label": "receiver",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "text": "GitHub 云端接单器\n已就绪\n\n仓库维护者一次性安装受审接单工作流与可信状态存储/保护，核对权限和 Actions 额度。启用后本机关闭也可接单。\n\n本地仅按用户点击拉取；没有状态轮询，也不要求填写证书或端口。\n\n核对仓库 \nsynthetic-team/cloud-fixture\n核对云端接单器\n工作流\n.github/workflows/optracall-work-receiver.yml\n受审版本\ndddddddddddddddddddddddddddddddddddddddd\n\n一次性接入由维护者完成，产品不提供安装/权限变更按钮；未证明就绪前绝不标就绪。",
+      "dimensions": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "label": "mcp",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "text": "本地语义与分析资产 MCP\n尚无会话记录\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n尚无会话记录；打开一个原任务会话后，这里显示该会话的真实本地 MCP 状态。\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "dimensions": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "label": "later",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "text": "后续范围 · 仅说明，不可启用\nWorkBuddy 自动触发\n本期延期，不提供启用开关；纯 GitHub 外派不受影响。\n第三方访问本地/远端资产 MCP\n远端 MCP 入口：不可用（本期延期）；后续接入并联调，本期不提供可调用地址。\n云端资产库/同步\n仅后续说明；云端接单不持有原资产库。\n飞书/邮箱完整外派\n仅后续说明；本期外派渠道只有 GitHub Issue。\n远程 Skill 计算\n仅后续说明；Skill 执行仍在本地 Pi 原运行时。\n正式资产写入\n仍走原业务候选/核定/发布流程；外部交付不直接成为正式资产。\n\n以上各项本期均不能在产品内启用；没有任何可启用开关。",
+      "dimensions": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "label": "receiver",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "text": "GitHub 云端接单器\n已就绪\n\n仓库维护者一次性安装受审接单工作流与可信状态存储/保护，核对权限和 Actions 额度。启用后本机关闭也可接单。\n\n本地仅按用户点击拉取；没有状态轮询，也不要求填写证书或端口。\n\n核对仓库 \nsynthetic-team/cloud-fixture\n核对云端接单器\n工作流\n.github/workflows/optracall-work-receiver.yml\n受审版本\ndddddddddddddddddddddddddddddddddddddddd\n\n一次性接入由维护者完成，产品不提供安装/权限变更按钮；未证明就绪前绝不标就绪。",
+      "dimensions": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "label": "mcp",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "text": "本地语义与分析资产 MCP\n尚无会话记录\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n尚无会话记录；打开一个原任务会话后，这里显示该会话的真实本地 MCP 状态。\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "dimensions": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "label": "later",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "text": "后续范围 · 仅说明，不可启用\nWorkBuddy 自动触发\n本期延期，不提供启用开关；纯 GitHub 外派不受影响。\n第三方访问本地/远端资产 MCP\n远端 MCP 入口：不可用（本期延期）；后续接入并联调，本期不提供可调用地址。\n云端资产库/同步\n仅后续说明；云端接单不持有原资产库。\n飞书/邮箱完整外派\n仅后续说明；本期外派渠道只有 GitHub Issue。\n远程 Skill 计算\n仅后续说明；Skill 执行仍在本地 Pi 原运行时。\n正式资产写入\n仍走原业务候选/核定/发布流程；外部交付不直接成为正式资产。\n\n以上各项本期均不能在产品内启用；没有任何可启用开关。",
+      "dimensions": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    }
+  ],
+  "keyboardFocused": true,
+  "nextFocus": {
+    "tag": "BUTTON",
+    "text": "返回项目资料与任务授权"
+  }
+}

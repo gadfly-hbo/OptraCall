@@ -1,0 +1,8 @@
+✖ failing tests:
+
+test at tests/case-relations-runtime-host.test.ts:67:1
+✖ SM04/SM07 real Host artifact sources read the actual bounded text and keep changed bytes distinct from the historical observation (10267.451718ms)
+  Error: Test Host startup timed out.
+      at Timeout._onTimeout (file:///workspace/OptraCall-166-r2-review/tests/fixtures/host-process.ts:24:68)
+      at listOnTimeout (node:internal/timers:605:17)
+      at process.processTimers (node:internal/timers:541:7)

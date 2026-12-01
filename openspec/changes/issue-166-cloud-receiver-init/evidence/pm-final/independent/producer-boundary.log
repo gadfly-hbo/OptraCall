@@ -1,0 +1,17 @@
+✔ independent actual evidence producer HTTP404 → service_evidence_missing (79.081267ms)
+✔ independent actual evidence producer HTTP401 → service_oauth_expired (2.15095ms)
+✔ independent actual evidence producer HTTP403 → service_scope_missing (2.480978ms)
+✔ independent actual evidence producer HTTP429 → service_request_failed (1.231044ms)
+✔ independent actual evidence producer HTTP500 → service_request_failed (1.226418ms)
+✔ independent canonical tree malformed never becomes empty authority (4.793191ms)
+✔ independent canonical tree truncated never becomes empty authority (0.645064ms)
+✔ independent canonical tree unknown-shape never becomes empty authority (0.348146ms)
+✔ independent unknown plain Error bearing a missing code is not typed absence (0.357944ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 348.885363

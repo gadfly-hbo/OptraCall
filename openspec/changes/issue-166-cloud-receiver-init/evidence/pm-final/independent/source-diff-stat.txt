@@ -1,0 +1,12 @@
+ scripts/cloud-work-receiver/main.ts            | 64 ++++++++++++++++++++++----
+ src/host/cloud-work-receiver/connector-read.ts |  8 +++-
+ src/host/cloud-work-receiver/github-rest.ts    |  7 +--
+ src/host/cloud-work-receiver/types.ts          |  1 +
+ src/host/external-cloud-pull.ts                |  2 +-
+ src/host/server.ts                             |  6 +--
+ tests/cloud-work-receiver-entry.test.ts        | 31 +++++++++++++
+ tests/cloud-work-receiver-readiness.test.ts    | 28 +++++++++++
+ tests/cloud-work-receiver-rest.test.ts         | 33 +++++++++++++
+ tests/external-cloud-preserve-host.test.ts     | 32 ++++++++++++-
+ tests/external-settings-v2-ui.test.ts          | 43 ++++++++++++++++-
+ 11 files changed, 236 insertions(+), 19 deletions(-)

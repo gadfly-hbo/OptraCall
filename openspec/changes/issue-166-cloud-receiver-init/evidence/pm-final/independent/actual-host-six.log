@@ -1,0 +1,20 @@
+{"rootMode":"normal","actual":{"ready":true,"checks":{"config":"pass","workflowFile":"pass","stateRef":"pass","protection":"pass","runRelationship":"pass"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T07:05:43.628Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: normal (510.037291ms)
+{"rootMode":"canonical200","actual":{"ready":true,"checks":{"config":"pass","workflowFile":"pass","stateRef":"pass","protection":"pass","runRelationship":"pass"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T07:05:44.039Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: canonical200 (404.794985ms)
+{"rootMode":"canonical404","actual":{"ready":true,"checks":{"config":"pass","workflowFile":"pass","stateRef":"pass","protection":"pass","runRelationship":"pass"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T07:05:44.289Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: canonical404 (244.043228ms)
+{"rootMode":"other404","actual":{"ready":false,"reason":"run-unproven","checks":{"config":"pass","workflowFile":"unproven","stateRef":"pass","protection":"pass","runRelationship":"unproven"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T07:05:44.474Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: other404 (183.303043ms)
+{"rootMode":"canonical401","actual":{"ready":false,"reason":"run-unproven","checks":{"config":"pass","workflowFile":"unproven","stateRef":"pass","protection":"pass","runRelationship":"unproven"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T07:05:44.823Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: canonical401 (358.754421ms)
+{"rootMode":"canonical403","actual":{"ready":false,"reason":"run-unproven","checks":{"config":"pass","workflowFile":"unproven","stateRef":"pass","protection":"pass","runRelationship":"unproven"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T07:05:45.147Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: canonical403 (318.697482ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5189.639634

@@ -1,0 +1,7 @@
+{
+  "time": "2026-12-01T07:13:17.910790+00:00",
+  "pid": 68603,
+  "action": "SIGTERM to own hung case-relations-runtime-host test file child after SM04 failure; parent full runner continues for diagnosis; run cannot count as PASS",
+  "failedFixtureRoot": ".local/case-star-map-implementation/tdd/runtime/host-fixtures/aac4a8d8-f725-410d-89d0-af7f379b9aea",
+  "fixtureDataFiles": 0
+}

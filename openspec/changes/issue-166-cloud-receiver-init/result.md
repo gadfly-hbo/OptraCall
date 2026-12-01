@@ -1,6 +1,6 @@
 # Issue #166 · 结果与证据索引
 
-状态：R1 返工验证完成，待二次交回 PM。固定验收见 [spec](spec.md)，进度见 [tasks](tasks.md)。
+状态：PM 二审实现复核 PASS；工程未结案，截图确认、#171 审计及真实平台/CI 门禁单列。最新结果见 [PM 终审与证据](pm-final-review.md)。固定验收见 [spec](spec.md)，进度见 [tasks](tasks.md)。
 
 ## 首审 R1 返工（当前候选）
 
