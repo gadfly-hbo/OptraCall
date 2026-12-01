@@ -1,0 +1,807 @@
+{
+  "commit": "817851c221076579a324286b4cef8bb69128e4d9",
+  "build": {
+    "schema": 1,
+    "version": "0.1.0-mvp.4",
+    "commit": "817851c221076579a324286b4cef8bb69128e4d9",
+    "tree": "59a088ee4bd814eb452c56d616df60171cd7efac",
+    "builtAt": "2026-12-01T14:41:48.202Z",
+    "dirty": false,
+    "files": [
+      {
+        "path": "assets/favicon-E4MYU2T6.svg",
+        "bytes": 278,
+        "sha256": "95a5a1b4a7f74b683e11655f73fece2a7920dfb0615859cad802513f9acf69c5"
+      },
+      {
+        "path": "assets/main-6VAG2PCZ.js",
+        "bytes": 3714649,
+        "sha256": "a1aa8beceafcde33fd3e2c0b21ea814d7e5f19131c232068b6dabcbc8122b5f0"
+      },
+      {
+        "path": "assets/main-ZWV7KT4N.css",
+        "bytes": 427868,
+        "sha256": "f5ea77ab1e2ae4104a905638ee1863e5c61ac40f2a859d653ee9f3550e2874a8"
+      },
+      {
+        "path": "index.html",
+        "bytes": 584,
+        "sha256": "81f72cd77b54db00b2048cbe3f6bef0a6f113ea186eff7022317d4716a718177"
+      }
+    ]
+  },
+  "base": "http://127.0.0.1:37673",
+  "captures": [
+    {
+      "name": "product-old-connection-1440-light",
+      "url": "http://127.0.0.1:37673/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=a1a9542c-0261-4300-a88e-e23ac7c956a1",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T14:49:09.406Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 900,
+          "y": 0,
+          "width": 540,
+          "height": 1000
+        },
+        "css": {
+          "display": "flex",
+          "width": "540px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(31, 30, 40)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "product-old-connection-refused-1440-light",
+      "url": "http://127.0.0.1:37673/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=a1a9542c-0261-4300-a88e-e23ac7c956a1",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T14:49:09.754Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n仓库可见性已变化（或本次无法核实）：本次未发布任何内容，原确认不再覆盖当前披露范围；请重新核对仓库可见性并确认新的外派范围。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 900,
+          "y": 0,
+          "width": 540,
+          "height": 1000
+        },
+        "css": {
+          "display": "flex",
+          "width": "540px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(31, 30, 40)"
+        },
+        "focus": "\n    跳到主内容OptraCall持续做出更好的决策当当前工作区Case 与项目工作空间新建项目主导航⌄日常工作工作台首页Decision Case基础建设",
+        "overflow": false
+      }
+    },
+    {
+      "name": "product-old-connection-1440-dark",
+      "url": "http://127.0.0.1:37673/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=a1a9542c-0261-4300-a88e-e23ac7c956a1",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T14:49:10.364Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 900,
+          "y": 0,
+          "width": 540,
+          "height": 1000
+        },
+        "css": {
+          "display": "flex",
+          "width": "540px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(32, 31, 42)",
+          "color": "rgb(239, 239, 245)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "product-old-connection-refused-1440-dark",
+      "url": "http://127.0.0.1:37673/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=a1a9542c-0261-4300-a88e-e23ac7c956a1",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T14:49:10.797Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n仓库可见性已变化（或本次无法核实）：本次未发布任何内容，原确认不再覆盖当前披露范围；请重新核对仓库可见性并确认新的外派范围。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 900,
+          "y": 0,
+          "width": 540,
+          "height": 1000
+        },
+        "css": {
+          "display": "flex",
+          "width": "540px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(32, 31, 42)",
+          "color": "rgb(239, 239, 245)"
+        },
+        "focus": "\n    跳到主内容OptraCall持续做出更好的决策当当前工作区Case 与项目工作空间新建项目主导航⌄日常工作工作台首页Decision Case基础建设",
+        "overflow": false
+      }
+    },
+    {
+      "name": "product-old-connection-1024-light",
+      "url": "http://127.0.0.1:37673/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=a1a9542c-0261-4300-a88e-e23ac7c956a1",
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "at": "2026-12-01T14:49:11.189Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 484,
+          "y": 0,
+          "width": 540,
+          "height": 900
+        },
+        "css": {
+          "display": "flex",
+          "width": "540px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(31, 30, 40)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "product-old-connection-refused-1024-light",
+      "url": "http://127.0.0.1:37673/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=a1a9542c-0261-4300-a88e-e23ac7c956a1",
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "at": "2026-12-01T14:49:11.381Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n仓库可见性已变化（或本次无法核实）：本次未发布任何内容，原确认不再覆盖当前披露范围；请重新核对仓库可见性并确认新的外派范围。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 484,
+          "y": 0,
+          "width": 540,
+          "height": 900
+        },
+        "css": {
+          "display": "flex",
+          "width": "540px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(31, 30, 40)"
+        },
+        "focus": "\n    跳到主内容OptraCall持续做出更好的决策当当前工作区Case 与项目工作空间新建项目主导航⌄日常工作工作台首页Decision Case基础建设",
+        "overflow": false
+      }
+    },
+    {
+      "name": "product-old-connection-1024-dark",
+      "url": "http://127.0.0.1:37673/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=a1a9542c-0261-4300-a88e-e23ac7c956a1",
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "at": "2026-12-01T14:49:12.060Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 484,
+          "y": 0,
+          "width": 540,
+          "height": 900
+        },
+        "css": {
+          "display": "flex",
+          "width": "540px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(32, 31, 42)",
+          "color": "rgb(239, 239, 245)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "product-old-connection-refused-1024-dark",
+      "url": "http://127.0.0.1:37673/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=a1a9542c-0261-4300-a88e-e23ac7c956a1",
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "at": "2026-12-01T14:49:12.694Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n仓库可见性已变化（或本次无法核实）：本次未发布任何内容，原确认不再覆盖当前披露范围；请重新核对仓库可见性并确认新的外派范围。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 484,
+          "y": 0,
+          "width": 540,
+          "height": 900
+        },
+        "css": {
+          "display": "flex",
+          "width": "540px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(32, 31, 42)",
+          "color": "rgb(239, 239, 245)"
+        },
+        "focus": "\n    跳到主内容OptraCall持续做出更好的决策当当前工作区Case 与项目工作空间新建项目主导航⌄日常工作工作台首页Decision Case基础建设",
+        "overflow": false
+      }
+    },
+    {
+      "name": "product-old-connection-390-light",
+      "url": "http://127.0.0.1:37673/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=a1a9542c-0261-4300-a88e-e23ac7c956a1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T14:49:13.336Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "flex",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(31, 30, 40)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "product-old-connection-refused-390-light",
+      "url": "http://127.0.0.1:37673/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=a1a9542c-0261-4300-a88e-e23ac7c956a1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T14:49:13.749Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n仓库可见性已变化（或本次无法核实）：本次未发布任何内容，原确认不再覆盖当前披露范围；请重新核对仓库可见性并确认新的外派范围。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "flex",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(31, 30, 40)"
+        },
+        "focus": "\n    跳到主内容Issue167 独立复核合成项目 / 旧连接能力提示 · 合成原任务分析决策搜索工作区/帮助确认 GitHub 外派范围由获准 GitHu",
+        "overflow": false
+      }
+    },
+    {
+      "name": "product-old-connection-390-dark",
+      "url": "http://127.0.0.1:37673/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=a1a9542c-0261-4300-a88e-e23ac7c956a1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T14:49:14.369Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "flex",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(32, 31, 42)",
+          "color": "rgb(239, 239, 245)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "product-old-connection-refused-390-dark",
+      "url": "http://127.0.0.1:37673/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=a1a9542c-0261-4300-a88e-e23ac7c956a1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T14:49:14.822Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n仓库可见性已变化（或本次无法核实）：本次未发布任何内容，原确认不再覆盖当前披露范围；请重新核对仓库可见性并确认新的外派范围。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "flex",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(32, 31, 42)",
+          "color": "rgb(239, 239, 245)"
+        },
+        "focus": "\n    跳到主内容Issue167 独立复核合成项目 / 旧连接能力提示 · 合成原任务分析决策搜索工作区/帮助确认 GitHub 外派范围由获准 GitHu",
+        "overflow": false
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "Tab circle 1440light",
+      "initial": "ed-criteria",
+      "forward": "关闭抽屉",
+      "back": "确认外派，范围内自主推进"
+    },
+    {
+      "name": "Tab circle 1440dark",
+      "initial": "ed-criteria",
+      "forward": "关闭抽屉",
+      "back": "确认外派，范围内自主推进"
+    },
+    {
+      "name": "Tab circle 1024light",
+      "initial": "ed-criteria",
+      "forward": "关闭抽屉",
+      "back": "确认外派，范围内自主推进"
+    },
+    {
+      "name": "Tab circle 1024dark",
+      "initial": "ed-criteria",
+      "forward": "关闭抽屉",
+      "back": "确认外派，范围内自主推进"
+    },
+    {
+      "name": "Tab circle 390light",
+      "initial": "ed-criteria",
+      "forward": "关闭抽屉",
+      "back": "确认外派，范围内自主推进"
+    },
+    {
+      "name": "Tab circle 390dark",
+      "initial": "ed-criteria",
+      "forward": "关闭抽屉",
+      "back": "确认外派，范围内自主推进"
+    },
+    {
+      "name": "old capability zero work",
+      "value": []
+    }
+  ],
+  "remoteCalls": [
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "initialize",
+      "at": "2026-12-01T14:49:08.025Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "notifications/initialized",
+      "at": "2026-12-01T14:49:08.034Z"
+    },
+    {
+      "endpoint": "https://api.github.com/user",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.038Z"
+    },
+    {
+      "endpoint": "https://api.github.com/repos/synthetic-team/visibility-review",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.040Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "tools/list",
+      "at": "2026-12-01T14:49:08.046Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "DELETE",
+      "at": "2026-12-01T14:49:08.051Z"
+    }
+  ],
+  "browserRequests": [
+    {
+      "url": "http://127.0.0.1:37673/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=6e2e1250-2749-4b7e-b2aa-ed2010028464",
+      "method": "GET",
+      "at": "2026-12-01T14:49:05.901Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/assets/main-ZWV7KT4N.css",
+      "method": "GET",
+      "at": "2026-12-01T14:49:06.038Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/assets/main-6VAG2PCZ.js",
+      "method": "GET",
+      "at": "2026-12-01T14:49:06.042Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/configurations",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.052Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.086Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/assets/favicon-E4MYU2T6.svg",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.087Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/enterprise-materials",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.218Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.219Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/service-connections",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.224Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/connectors/trade-area",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.224Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.225Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.239Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.239Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.240Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.241Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/sap-method-extractions",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.250Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.250Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.251Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/events",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.252Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.414Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.418Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.508Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T14:49:07.508Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=a1a9542c-0261-4300-a88e-e23ac7c956a1",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.132Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.160Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/assets/main-ZWV7KT4N.css",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.198Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/assets/main-6VAG2PCZ.js",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.198Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/assets/favicon-E4MYU2T6.svg",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.540Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/configurations",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.547Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.548Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/enterprise-materials",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.630Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.646Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/service-connections",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.647Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/connectors/trade-area",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.647Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.648Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.648Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.649Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.649Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.663Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/sap-method-extractions",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.663Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.664Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.664Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/events",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.666Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.809Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.810Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.832Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.833Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.937Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/disclosure-candidates",
+      "method": "GET",
+      "at": "2026-12-01T14:49:08.940Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/authorize",
+      "method": "POST",
+      "at": "2026-12-01T14:49:09.524Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T14:49:09.568Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T14:49:10.017Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/disclosure-candidates",
+      "method": "GET",
+      "at": "2026-12-01T14:49:10.022Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/authorize",
+      "method": "POST",
+      "at": "2026-12-01T14:49:10.494Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T14:49:10.525Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T14:49:10.972Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/disclosure-candidates",
+      "method": "GET",
+      "at": "2026-12-01T14:49:10.973Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/authorize",
+      "method": "POST",
+      "at": "2026-12-01T14:49:11.243Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T14:49:11.259Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T14:49:11.539Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/disclosure-candidates",
+      "method": "GET",
+      "at": "2026-12-01T14:49:11.541Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/authorize",
+      "method": "POST",
+      "at": "2026-12-01T14:49:12.189Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T14:49:12.280Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T14:49:12.990Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/disclosure-candidates",
+      "method": "GET",
+      "at": "2026-12-01T14:49:12.994Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/authorize",
+      "method": "POST",
+      "at": "2026-12-01T14:49:13.434Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T14:49:13.468Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T14:49:13.930Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/disclosure-candidates",
+      "method": "GET",
+      "at": "2026-12-01T14:49:13.945Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/authorize",
+      "method": "POST",
+      "at": "2026-12-01T14:49:14.468Z"
+    },
+    {
+      "url": "http://127.0.0.1:37673/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/a1a9542c-0261-4300-a88e-e23ac7c956a1/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T14:49:14.617Z"
+    }
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,31 @@
+{
+  "issue": {
+    "id": 6711764666,
+    "url": "https://github.com/gadfly-hbo/OptraCall/issues/167",
+    "title": "[修正·P1] 任务市场授权事实：真实仓库可见性、建议失败状态与连接刷新",
+    "issue_number": 167,
+    "body": "> **2026-12-01 PM首审：不通过，退回一次R1。** [审核回执、缺陷与续修归属](https://github.com/gadfly-hbo/OptraCall/issues/167#issuecomment-7310913746)。审核对象`eb013967f3ad826c7d22fecb764062c1b43f9c29`；F1/P1：private确认可被改记public后发布、持续unknown也可发布；F2/P2：旧失败误标本轮失败。PM仅提交只读审核证据，未修产品、未开PR/合并。原领取方从交回候选续修并整合最新main（当前`418e9f4e2a1451172d3b575dec84a13aeea437ba`）；#171公共审计已解决。原工单目标/旧候选/历史结果保留如下。\n\n# 目标\n用户确认外派时看到的公开范围、建议状态及连接事实准确。对应S1-4已证部分、S3-1/S3-3与额度显示；不采纳“空表单已可发单/409必清空”的未证结论。\n\n## 已证事实\n- ExternalDispatchDrawer.tsx构造grant.repository.visibility='private'且预览固定“· private”；Host只检查客户端给public/private枚举及可信仓范围，没有核实际可见性。试用目标仓实际public。这不仅是文案，也会进入授权/Issue快照。\n- App.tsx activeProposal过滤external_work_propose的isError结果并回找成功proposal；未区分本轮未准备/准备失败/旧成功。工具/parseExternalWorkProposal必填summary，缺失会拒绝；“目标/范围/禁做/验收四项已齐”不等于建议工具成功。\n- ExternalDispatchSettings只mount/nonce读取一次；ServiceConnections连接更新有既有本地事件。组件探针：源事实从disconnected变verified，前者仍旧值，重挂载才更新。两处都应取全局连接，不能仅改标签伪装成任务级差别。\n- 有效策略默认maxWorks=1/windowHours=24，预览无数字。按真实策略和范围呈现，不猜剩余量。\n- 反证保留：空四段不能POST；模拟authorize409后四段仍保留且alert可见。“内部完成”在TaskWorkModeCard已有独立入口。不要为这些未证问题改原行为。\n\n## 任务\n- 沿原可信连接按准入仓读取实际repository元数据（必要时最小扩展现有只读能力），Host作为事实源提供并固定可见性；unknown不猜private，不得发布未经准确披露确认的内容。确认/发布时可见性从private变public等实质变化须失效原确认并重新展示，不静默改快照/重放。\n- 用原native toolResult/原请求身份区分本轮成功、失败、未准备及旧建议；失败可定位、可沿原Agent正常重试，不能把旧建议当本轮成功。模型工具契约/说明要能据错误自行修正；摘要可容错与否给出最小实现理由，但goal/scope/forbidden/criteria及身份/披露边界不得推断补造。保持Host只核结构/保存，业务内容由Agent准备。\n- 不成功时产品不得用成功状态背书；Agent收尾按真实工具结果陈述。普通失败交给原Pi纠错，不建Host专业分析循环或额外强制模型。\n- 用既有连接变更事件/本地同源状态刷新设置与授权事实；仅读本机事实，不触发GitHub进度读取/自动模型。错版/跨任务/迟到响应不得覆盖当前任务。\n- 授权界面显示本次真实有效额度数值/范围，UNKNOWN已占额度保留；不是新增限额。保持现有四段填写校验、409保留/错误提示、内部完成与零摘录。\n\n## 验收\n- [ ] public/private/读取未知、403、状态变化、旧snapshot各有正负例；公开仓必须准确披露，客户端伪填private不能使Host记录假事实或发出未经确认内容。\n- [ ] 工具缺summary/其它必填失败不会产生成功proposal状态；成功后再失败不会冒充新成功，历史准确保留；原Agent可按结构化错误修正。\n- [ ] 原会话/消息/草稿/owner不换，失败无work/授权/外发/额度副作用，忙/断线/UNKNOWN不自动重发。\n- [ ] 同页连接建立/核验/断开/账号变更后两张卡及时一致；刷新仅本地GET，任务级选择与全局连接仍分开。\n- [ ] 实际额度快照可读；三宽亮暗、焦点/返回与现有Demo相符；适用新增状态先确认设计。\n允许路径：Drawer/App/设置状态订阅与原client、Host授权事实/原GitHub读取及proposal适配/说明、直接测试/文档；禁止放开会员包或改变云接单可信门禁。\n## 统一交付合同\n- PM Agent：Codex（/root）；用户已授权核实后外发修正。反馈与裁定：[总单#165](https://github.com/gadfly-hbo/OptraCall/issues/165)，原一期#155/PR#162及原FAIL保留。\n- 固定复核main：`07c038dd228deacb35d3be64e1e9dace0f92f959`；领取时重核最新origin/main，在独立分支/工作树留言“领取 · 实际Agent/实例 · 分支 · 基线完整SHA”，回读并核唯一归属。\n- 先读根AGENTS、docs/engineering-workflow.md、本单和总单最新评论。[一期固定spec/tasks/Demo](https://github.com/gadfly-hbo/OptraCall/tree/7cc59ea57d16848667d3f743d37c743dfb5650d1/openspec/changes/agent-brain-external-collaboration/v0.5)及本次裁定为依据，不改旧确认件迁就实现。按本单范围维护简洁spec/任务清单/结果；已有设计未变可沿用，新增实质UI/权限/关键交互先补适用Demo与用户确认，受影响代码确认后再实施。UI交付仍须PR前真实截图用户确认。\n- 遵守Host管环境、Agent自主执行、优先复用Pi、减少人操作；共享会话接缝按IN01–07。Pi1.4.0/MCP SDK1.32.2保持官方原包，不升级/改包/覆写方法，不另建Runtime。\n- 保留修前反例、失败、UNKNOWN及原数据；只修已证问题，先有因果复现再GREEN和受影响回归。外派不强制，取消零出站，零摘录可行；不启用WorkBuddy/第三方远端MCP。\n- 本单不授权真实模型调用、读取凭据/私有业务资料、目标仓工作流安装/权限或保护变更、设备启停部署。真实平台/模型/macOS验收按有效授权执行，未做分别记NOT_RUN，隔离合成不冒充真实联调。\n- 交回PM时推送完整候选并回读SHA后停写，回执spec/任务/Demo适用性、逐项证据/命令/原图/失败、四原则、官方依赖及回退。PM按现行首审/终审接手规则、非作者完整复核、适用截图确认、PR实际head全量Check、获授权squash及main push全量Check后结案。用Refs关联，禁止自动关单；本轮领取方交回前不开PR/不合并。",
+    "state": "open",
+    "user": {
+      "login": "gadfly-hbo",
+      "name": "gadfly-hbo",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/252105819?v=4",
+      "id": 252105819
+    },
+    "assignees": null,
+    "labels": null,
+    "milestone": null,
+    "state_reason": null,
+    "comments": 7,
+    "created_at": "2026-12-01T03:30:37Z",
+    "updated_at": "2026-12-01T14:38:27Z",
+    "closed_at": null,
+    "display_url": "https://github.com/gadfly-hbo/OptraCall/issues/167",
+    "display_title": "[修正·P1] 任务市场授权事实：真实仓库可见性、建议失败状态与连接刷新"
+  },
+  "url": "https://github.com/gadfly-hbo/OptraCall/issues/167",
+  "title": "[修正·P1] 任务市场授权事实：真实仓库可见性、建议失败状态与连接刷新",
+  "display_url": "https://github.com/gadfly-hbo/OptraCall/issues/167",
+  "display_title": "[修正·P1] 任务市场授权事实：真实仓库可见性、建议失败状态与连接刷新"
+}

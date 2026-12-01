@@ -1,0 +1,24 @@
+[
+  {
+    "name": "@earendil-works/pi-coding-agent",
+    "version": "1.4.0",
+    "installedPath": "/workspace/OptraCall-167-pm/node_modules/@earendil-works/pi-coding-agent",
+    "filesCompared": 1279,
+    "mismatches": [],
+    "packIntegrity": "sha512-Z41LpZ3yYHSC/UUps6Mr39UMFPwH8elhJBG9DY1P7kuzsE5qSK/6eMj2EHzO5evJRQWLbKSqUMw+4nCNtIyiQg==",
+    "lockIntegrity": "sha512-Z41LpZ3yYHSC/UUps6Mr39UMFPwH8elhJBG9DY1P7kuzsE5qSK/6eMj2EHzO5evJRQWLbKSqUMw+4nCNtIyiQg==",
+    "integrityMatches": true,
+    "resolved": "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-1.4.0.tgz"
+  },
+  {
+    "name": "@modelcontextprotocol/sdk",
+    "version": "1.32.2",
+    "installedPath": "/workspace/OptraCall-167-pm/node_modules/@modelcontextprotocol/sdk",
+    "filesCompared": 701,
+    "mismatches": [],
+    "packIntegrity": "sha512-SWsVtH/0vULSQStoZ6xxH2K09Li8fXYTMC64ZeogCdpZ3XSi1eCPOByV1OpuJxuI3OcmHhosDWYyii07tpPsLw==",
+    "lockIntegrity": "sha512-SWsVtH/0vULSQStoZ6xxH2K09Li8fXYTMC64ZeogCdpZ3XSi1eCPOByV1OpuJxuI3OcmHhosDWYyii07tpPsLw==",
+    "integrityMatches": true,
+    "resolved": "https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.2.tgz"
+  }
+]

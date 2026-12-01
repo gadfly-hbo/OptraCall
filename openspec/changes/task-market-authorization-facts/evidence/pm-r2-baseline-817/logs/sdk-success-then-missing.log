@@ -1,0 +1,21 @@
+{"portCalls":1,"outcome":"completed","lastRun":{"requestId":"actual-sdk-success-then-missing","outcome":"completed"},"view":{"state":"current","proposal":{"goal":"合成目标","scope":"合成范围","forbidden":"不外发","summary":"先前成功建议","deliveryCriteria":"合成核验"},"requestId":"actual-sdk-success-then-missing"},"toolResults":[{"role":"toolResult","toolCallId":"call_1_0","toolName":"external_work_propose","content":[{"type":"text","text":"{\"type\":\"optracall.external-work-proposal\",\"projectId\":\"p\",\"taskId\":\"t\",\"proposal\":{\"goal\":\"合成目标\",\"scope\":\"合成范围\",\"forbidden\":\"不外发\",\"summary\":\"先前成功建议\",\"deliveryCriteria\":\"合成核验\"},\"requestId\":\"actual-sdk-success-then-missing\",\"sessionId\":\"01a23216-c8b0-70c7-9991-e5c08217cce1\",\"toolCallId\":\"call_1_0\"}"}],"details":{"type":"optracall.external-work-proposal","projectId":"p","taskId":"t","proposal":{"goal":"合成目标","scope":"合成范围","forbidden":"不外发","summary":"先前成功建议","deliveryCriteria":"合成核验"},"requestId":"actual-sdk-success-then-missing","sessionId":"01a23216-c8b0-70c7-9991-e5c08217cce1","toolCallId":"call_1_0"},"isError":false,"durationMs":4,"timestamp":1796136683890},{"role":"toolResult","toolCallId":"call_2_0","toolName":"external_work_propose","content":[{"type":"text","text":"Validation failed for tool \"external_work_propose\":\n  - summary: must have required properties summary\n\nReceived arguments:\n{\n  \"goal\": \"合成目标\",\n  \"scope\": \"合成范围\",\n  \"forbidden\": \"不外发\",\n  \"deliveryCriteria\": \"合成核验\"\n}"}],"details":{},"isError":true,"timestamp":1796136683922}]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: current SDK parameter error must show current failure
++ actual - expected
+
++ 'current'
+- 'failed'
+
+    at file:///workspace/issue167-r2-independent/source/.local/sdk-success-then-missing.mjs:17:712 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'current',
+  expected: 'failed',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v25.9.0

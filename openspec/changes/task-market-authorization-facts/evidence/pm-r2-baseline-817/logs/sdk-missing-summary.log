@@ -1,0 +1,19 @@
+{"portCalls":0,"outcome":"completed","lastRun":{"requestId":"actual-sdk-missing","outcome":"completed"},"view":{"state":"none"},"toolResults":[{"role":"toolResult","toolCallId":"call_1_0","toolName":"external_work_propose","content":[{"type":"text","text":"Validation failed for tool \"external_work_propose\":\n  - summary: must have required properties summary\n\nReceived arguments:\n{\n  \"goal\": \"合成目标\",\n  \"scope\": \"合成范围\",\n  \"forbidden\": \"不外发\",\n  \"deliveryCriteria\": \"合成核验\"\n}"}],"details":{},"isError":true,"timestamp":1796136227729}]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: current SDK parameter error must show current failure
+
+'none' !== 'failed'
+
+    at file:///workspace/issue167-r2-independent/source/.local/sdk-missing-summary.mjs:17:681 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'none',
+  expected: 'failed',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v25.9.0

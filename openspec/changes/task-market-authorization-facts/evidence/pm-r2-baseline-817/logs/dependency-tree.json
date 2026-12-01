@@ -1,0 +1,55 @@
+{
+  "version": "0.1.0-mvp.4",
+  "name": "optracall",
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": {
+      "version": "1.4.0",
+      "resolved": "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-1.4.0.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@earendil-works/pi-ai": {
+          "version": "1.4.0",
+          "resolved": "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.4.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@google/genai": {
+              "version": "2.21.0",
+              "resolved": "https://registry.npmjs.org/@google/genai/-/genai-2.21.0.tgz",
+              "overridden": false,
+              "dependencies": {
+                "@modelcontextprotocol/sdk": {
+                  "version": "1.32.2"
+                }
+              }
+            }
+          }
+        },
+        "@earendil-works/pi-mcp": {
+          "version": "1.4.0",
+          "resolved": "https://registry.npmjs.org/@earendil-works/pi-mcp/-/pi-mcp-1.4.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "cross-spawn": {
+              "version": "7.1.0"
+            }
+          }
+        },
+        "cross-spawn": {
+          "version": "7.1.0",
+          "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.0.tgz",
+          "overridden": true
+        }
+      }
+    },
+    "@modelcontextprotocol/sdk": {
+      "version": "1.32.2",
+      "resolved": "https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.2.tgz",
+      "overridden": false,
+      "dependencies": {
+        "cross-spawn": {
+          "version": "7.1.0"
+        }
+      }
+    }
+  }
+}

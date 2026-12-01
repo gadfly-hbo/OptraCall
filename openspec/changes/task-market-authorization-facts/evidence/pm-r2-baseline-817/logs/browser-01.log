@@ -1,0 +1,17 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"code":"service_permission_mismatch","message":"服务连接未完成，请核对当前账号、权限和原操作记录。"}
+    at api (file:///workspace/issue167-r2-independent/browser.mjs:17:320)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///workspace/issue167-r2-independent/browser.mjs:28:343 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v25.9.0

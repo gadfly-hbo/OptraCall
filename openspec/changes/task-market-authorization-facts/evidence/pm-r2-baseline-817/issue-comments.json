@@ -1,0 +1,162 @@
+{
+  "comments": [
+    {
+      "url": "https://github.com/gadfly-hbo/OptraCall/issues/167#issuecomment-7303091005",
+      "body": "领取 · QoderCN（当前主会话） · `work/qoder/issue-167-dispatch-facts` · 基线 `07c038dd228deacb35d3be64e1e9dace0f92f959`\n\n独立工作树：`/Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts`。已核 Issue Open、无既有领取评论，最新 `origin/main` 与上述基线一致。",
+      "user": {
+        "login": "gadfly-hbo",
+        "name": "gadfly-hbo",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/252105819?v=4",
+        "id": 252105819
+      },
+      "id": 7303091005,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">领取 · QoderCN（当前主会话） · <code class=\"notranslate\">work/qoder/issue-167-dispatch-facts</code> · 基线 <code class=\"notranslate\">07c038dd228deacb35d3be64e1e9dace0f92f959</code></p>\n<p dir=\"auto\">独立工作树：<code class=\"notranslate\">/Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts</code>。已核 Issue Open、无既有领取评论，最新 <code class=\"notranslate\">origin/main</code> 与上述基线一致。</p>"
+    },
+    {
+      "url": "https://github.com/gadfly-hbo/OptraCall/issues/167#issuecomment-7303463899",
+      "body": "开工阅读回执（冻结 UI Demo）· QoderCN（当前主会话）\n\n- 冻结输入：`openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html` @ `7cc59ea57d16848667d3f743d37c743dfb5650d1`，sha256 `702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25`。\n- 已用真实 Chromium 渲染并实际操作：任务页、四页签、工作方式卡、授权抽屉（四段/企业/仓库/账户/披露/期限/自动核验/快照/外发预览）、设置页四区；切换 1440×1000 / 1024×900 / 390×844 与明暗主题。\n- 已保存 12 张截图及 DOM/CSS 骨架、生产映射：`openspec/changes/task-market-authorization-facts/evidence/demo-reading/`（含 `receipt.md`）。截图均为冻结 Demo 原型，不冒充实际产品。\n- 判定：额度行是对齐冻结 Demo 已写明的 `1 work / 24h；较低原策略优先。GitHub 费用未知；无 WB 触发额度。` 的缺失实现；可见性与建议失败状态为已有区域内的事实/状态文字修正，不改布局、导航、页签、焦点/Tab/Escape 或默认选择，不另做增量 Demo。\n- 下一步：按本单因果复现取 RED，再最小实现；受影响代码完成后再做真实产品同视口对照与截图。",
+      "user": {
+        "login": "gadfly-hbo",
+        "name": "gadfly-hbo",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/252105819?v=4",
+        "id": 252105819
+      },
+      "id": 7303463899,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">开工阅读回执（冻结 UI Demo）· QoderCN（当前主会话）</p>\n<ul dir=\"auto\">\n<li>冻结输入：<code class=\"notranslate\">openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html</code> @ <code class=\"notranslate\">7cc59ea57d16848667d3f743d37c743dfb5650d1</code>，sha256 <code class=\"notranslate\">702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25</code>。</li>\n<li>已用真实 Chromium 渲染并实际操作：任务页、四页签、工作方式卡、授权抽屉（四段/企业/仓库/账户/披露/期限/自动核验/快照/外发预览）、设置页四区；切换 1440×1000 / 1024×900 / 390×844 与明暗主题。</li>\n<li>已保存 12 张截图及 DOM/CSS 骨架、生产映射：<code class=\"notranslate\">openspec/changes/task-market-authorization-facts/evidence/demo-reading/</code>（含 <code class=\"notranslate\">receipt.md</code>）。截图均为冻结 Demo 原型，不冒充实际产品。</li>\n<li>判定：额度行是对齐冻结 Demo 已写明的 <code class=\"notranslate\">1 work / 24h；较低原策略优先。GitHub 费用未知；无 WB 触发额度。</code> 的缺失实现；可见性与建议失败状态为已有区域内的事实/状态文字修正，不改布局、导航、页签、焦点/Tab/Escape 或默认选择，不另做增量 Demo。</li>\n<li>下一步：按本单因果复现取 RED，再最小实现；受影响代码完成后再做真实产品同视口对照与截图。</li>\n</ul>"
+    },
+    {
+      "url": "https://github.com/gadfly-hbo/OptraCall/issues/167#issuecomment-7306166130",
+      "body": "交回 PM · QoderCN（当前主会话）\n\n## 身份和续接起点\n\n- Issue：#167；实际执行者：QoderCN（当前主会话）。\n- 原基线：`07c038dd228deacb35d3be64e1e9dace0f92f959`。\n- 远端分支：`work/qoder/issue-167-dispatch-facts`；候选完整 SHA：`eb013967f3ad826c7d22fecb764062c1b43f9c29`（已 push 并回读一致）。\n- 代码/行为候选为 `fb99a0ddf89af5ffd799143a412b76a14ec38d62`；后续 `b8a04d0`/`eb01396` 为独立复核证据与结果记录，未改产品代码/构建/输入。\n\n## 写入归属\n\n- 原执行者已停止写入；下一位写入者为 PM。任务工作树 `/Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts` 保留给 PM 续接或核对；如另建分支可从上述候选继续。\n\n## 完成与缺口\n\n已修已证四类问题：\n\n1. **真实仓库可见性**：Host 经原可信连接只读 `search_repositories`（精确绑定仓、read scope）读元数据，`unknown` 不猜 `private`；v2 authorize 用 Host 事实覆盖客户端伪填；publish 前复核，实质变化抛 `external_repository_visibility_changed` 且零出站/零预留。\n2. **建议失败状态**：`external_work_propose` 缺 summary/必填失败返回结构化 `isError`（code/field/message），summary 保持必填且不推断补造；UI 按 `none/failed/current/stale` 区分，不冒充成功。\n3. **连接刷新**：设置卡与授权事实订阅既有 `optracall:service-connections-changed`，仅本地 GET，序号/AbortController 防迟到覆盖。\n4. **额度显示**：授权抽屉显示真实有效策略 `1 个工作片段 / 24 小时窗口`，费用未知、不猜剩余量。\n\n规格/任务/结果：`openspec/changes/task-market-authorization-facts/{spec,tasks,result}.md`。冻结 Demo 阅读回执：本单 comment 7303463899。\n\n子代理调用：SDD·TDD 实现者（主体实现，达回上限后主会话补工具说明）；SDD·TDD 独立复核者 3 次（全量档预检、轻量档差异复核、收口前全量档含变异测试）。结论：全量复核范围通过（无阻断）；整体交付仍待真实 GitHub 平台联调与用户截图确认。\n\n缺口/未验证：真实 GitHub repository 元数据读取 NOT_RUN（本单不授权真实平台）；旧已核验连接需重新核验才含 `search_repositories`（fail-safe，PM 终审前需落实提示）；用户 PR 前真实产品截图确认待 PM 展示后取得；高危依赖审计仍命中已知 #171（另单，未改阈值/SDK）。\n\n## UI 与验证\n\n- 冻结 Demo 阅读、DOM/CSS 骨架、生产映射：`openspec/changes/task-market-authorization-facts/evidence/demo-reading/`。\n- 真实产品同视口对照（1440/1024/390×亮暗）：`evidence/product-comparison/`（含 `product-drawer-facts.json`、`product-drawer-facts-1440-light.png`、`pre-fix-observation.md`）。\n- 修复后真实产品 DOM 实测：`可见性：public…`、`1 个工作片段 / 24 小时窗口…`、快照 `synthetic-team/product-shots · public`。\n- 检查：定向测试 80/80；完整 `npm run check`：4381 项/4268 PASS/0 FAIL/113 SKIP，构建成功（`evidence/red-green/full-check-04.log`）；`npm audit --audit-level=high` exit 1 仅已知 #171（`audit-01.log`）。\n- 用户截图确认：**待展示**（PM 开 PR 前向用户展示 `product-*.png` 并取得明确确认）。\n\n## 证据与风险\n\n- 证据索引：`openspec/changes/task-market-authorization-facts/evidence/`（demo-reading、product-comparison、red-green、independent-precheck-01/02、independent-final-full）。\n- 独立复核报告：`evidence/independent-final-full/report.md`（含变异测试 4/4 检出与独立实跑截图）。\n- 兼容/回退：旧 `private/public` grant 记录保持可读；legacy 无 protocol 工作保持原自由正文契约；回退不改写历史台账。\n- 风险：真实 GitHub 召回与旧连接重新核验未实测；本候选未开 PR、未合并。",
+      "user": {
+        "login": "gadfly-hbo",
+        "name": "gadfly-hbo",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/252105819?v=4",
+        "id": 252105819
+      },
+      "id": 7306166130,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">交回 PM · QoderCN（当前主会话）</p>\n<h2 dir=\"auto\">身份和续接起点</h2>\n<ul dir=\"auto\">\n<li>Issue：<a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6711764666\" data-permission-text=\"Title is private\" data-url=\"https://github.com/gadfly-hbo/OptraCall/issues/167\" data-hovercard-type=\"issue\" data-hovercard-url=\"/gadfly-hbo/OptraCall/issues/167/hovercard\" href=\"https://github.com/gadfly-hbo/OptraCall/issues/167\">#167</a>；实际执行者：QoderCN（当前主会话）。</li>\n<li>原基线：<code class=\"notranslate\">07c038dd228deacb35d3be64e1e9dace0f92f959</code>。</li>\n<li>远端分支：<code class=\"notranslate\">work/qoder/issue-167-dispatch-facts</code>；候选完整 SHA：<code class=\"notranslate\">eb013967f3ad826c7d22fecb764062c1b43f9c29</code>（已 push 并回读一致）。</li>\n<li>代码/行为候选为 <code class=\"notranslate\">fb99a0ddf89af5ffd799143a412b76a14ec38d62</code>；后续 <code class=\"notranslate\">b8a04d0</code>/<code class=\"notranslate\">eb01396</code> 为独立复核证据与结果记录，未改产品代码/构建/输入。</li>\n</ul>\n<h2 dir=\"auto\">写入归属</h2>\n<ul dir=\"auto\">\n<li>原执行者已停止写入；下一位写入者为 PM。任务工作树 <code class=\"notranslate\">/Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts</code> 保留给 PM 续接或核对；如另建分支可从上述候选继续。</li>\n</ul>\n<h2 dir=\"auto\">完成与缺口</h2>\n<p dir=\"auto\">已修已证四类问题：</p>\n<ol dir=\"auto\">\n<li><strong>真实仓库可见性</strong>：Host 经原可信连接只读 <code class=\"notranslate\">search_repositories</code>（精确绑定仓、read scope）读元数据，<code class=\"notranslate\">unknown</code> 不猜 <code class=\"notranslate\">private</code>；v2 authorize 用 Host 事实覆盖客户端伪填；publish 前复核，实质变化抛 <code class=\"notranslate\">external_repository_visibility_changed</code> 且零出站/零预留。</li>\n<li><strong>建议失败状态</strong>：<code class=\"notranslate\">external_work_propose</code> 缺 summary/必填失败返回结构化 <code class=\"notranslate\">isError</code>（code/field/message），summary 保持必填且不推断补造；UI 按 <code class=\"notranslate\">none/failed/current/stale</code> 区分，不冒充成功。</li>\n<li><strong>连接刷新</strong>：设置卡与授权事实订阅既有 <code class=\"notranslate\">optracall:service-connections-changed</code>，仅本地 GET，序号/AbortController 防迟到覆盖。</li>\n<li><strong>额度显示</strong>：授权抽屉显示真实有效策略 <code class=\"notranslate\">1 个工作片段 / 24 小时窗口</code>，费用未知、不猜剩余量。</li>\n</ol>\n<p dir=\"auto\">规格/任务/结果：<code class=\"notranslate\">openspec/changes/task-market-authorization-facts/{spec,tasks,result}.md</code>。冻结 Demo 阅读回执：本单 comment 7303463899。</p>\n<p dir=\"auto\">子代理调用：SDD·TDD 实现者（主体实现，达回上限后主会话补工具说明）；SDD·TDD 独立复核者 3 次（全量档预检、轻量档差异复核、收口前全量档含变异测试）。结论：全量复核范围通过（无阻断）；整体交付仍待真实 GitHub 平台联调与用户截图确认。</p>\n<p dir=\"auto\">缺口/未验证：真实 GitHub repository 元数据读取 NOT_RUN（本单不授权真实平台）；旧已核验连接需重新核验才含 <code class=\"notranslate\">search_repositories</code>（fail-safe，PM 终审前需落实提示）；用户 PR 前真实产品截图确认待 PM 展示后取得；高危依赖审计仍命中已知 <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6713542629\" data-permission-text=\"Title is private\" data-url=\"https://github.com/gadfly-hbo/OptraCall/issues/171\" data-hovercard-type=\"issue\" data-hovercard-url=\"/gadfly-hbo/OptraCall/issues/171/hovercard\" href=\"https://github.com/gadfly-hbo/OptraCall/issues/171\">#171</a>（另单，未改阈值/SDK）。</p>\n<h2 dir=\"auto\">UI 与验证</h2>\n<ul dir=\"auto\">\n<li>冻结 Demo 阅读、DOM/CSS 骨架、生产映射：<code class=\"notranslate\">openspec/changes/task-market-authorization-facts/evidence/demo-reading/</code>。</li>\n<li>真实产品同视口对照（1440/1024/390×亮暗）：<code class=\"notranslate\">evidence/product-comparison/</code>（含 <code class=\"notranslate\">product-drawer-facts.json</code>、<code class=\"notranslate\">product-drawer-facts-1440-light.png</code>、<code class=\"notranslate\">pre-fix-observation.md</code>）。</li>\n<li>修复后真实产品 DOM 实测：<code class=\"notranslate\">可见性：public…</code>、<code class=\"notranslate\">1 个工作片段 / 24 小时窗口…</code>、快照 <code class=\"notranslate\">synthetic-team/product-shots · public</code>。</li>\n<li>检查：定向测试 80/80；完整 <code class=\"notranslate\">npm run check</code>：4381 项/4268 PASS/0 FAIL/113 SKIP，构建成功（<code class=\"notranslate\">evidence/red-green/full-check-04.log</code>）；<code class=\"notranslate\">npm audit --audit-level=high</code> exit 1 仅已知 <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6713542629\" data-permission-text=\"Title is private\" data-url=\"https://github.com/gadfly-hbo/OptraCall/issues/171\" data-hovercard-type=\"issue\" data-hovercard-url=\"/gadfly-hbo/OptraCall/issues/171/hovercard\" href=\"https://github.com/gadfly-hbo/OptraCall/issues/171\">#171</a>（<code class=\"notranslate\">audit-01.log</code>）。</li>\n<li>用户截图确认：<strong>待展示</strong>（PM 开 PR 前向用户展示 <code class=\"notranslate\">product-*.png</code> 并取得明确确认）。</li>\n</ul>\n<h2 dir=\"auto\">证据与风险</h2>\n<ul dir=\"auto\">\n<li>证据索引：<code class=\"notranslate\">openspec/changes/task-market-authorization-facts/evidence/</code>（demo-reading、product-comparison、red-green、independent-precheck-01/02、independent-final-full）。</li>\n<li>独立复核报告：<code class=\"notranslate\">evidence/independent-final-full/report.md</code>（含变异测试 4/4 检出与独立实跑截图）。</li>\n<li>兼容/回退：旧 <code class=\"notranslate\">private/public</code> grant 记录保持可读；legacy 无 protocol 工作保持原自由正文契约；回退不改写历史台账。</li>\n<li>风险：真实 GitHub 召回与旧连接重新核验未实测；本候选未开 PR、未合并。</li>\n</ul>"
+    },
+    {
+      "url": "https://github.com/gadfly-hbo/OptraCall/issues/167#issuecomment-7310913746",
+      "body": "PM首审 · **不通过，退回一次R1修正**\n\n审核对象：`work/qoder/issue-167-dispatch-facts` / `eb013967f3ad826c7d22fecb764062c1b43f9c29`，远端已回读一致。最新main为`418e9f4e2a1451172d3b575dec84a13aeea437ba`，#171已修复并通过PR/main CI；交回候选尚未整合此基线。\n\n[完整首审报告与可复现探针/原始日志](https://github.com/gadfly-hbo/OptraCall/blob/8f1702c77cd3ad40accfcf53a11b8d28a1fbc42d/openspec/changes/task-market-authorization-facts/evidence/pm-review-r1/report.md)已推送并实际从GitHub读回。PM记录提交`8f1702c77cd3ad40accfcf53a11b8d28a1fbc42d`只新增审核材料，产品实现与交回候选逐字相同，不作为新的交付起点。\n\n**F1 / P1：确认与发布没有共用准确可见性门禁。**\n- 合成真实公开入口链路：先预览private，确认时事实变public。authorize直接改记public而不要求重新确认；随后publish成功、transport调用1次。日志：`displayed=private, submitted=private, recorded=public, publish=succeeded, outbound=1`。\n- 持续unknown也能authorize并publish成功、调用1次；只比较unknown是否仍等于unknown，不能阻断未核实范围。旧连接缺新能力、403、断线等不是当前报告所称的安全拒绝路径。\n- 修正要求：Host继续提供真实事实，但确认内容与新事实不一致须拒绝/重新展示确认；新v2可见性未知或读取失败不得外发。保留旧台账可读，确认失败零有效grant/work/额度，发布失败零publication预留/transport。补预览→确认及确认→发布的private/public/unknown正负例；旧连接给出准确重新核验提示，不能自动扩大权限。位置：external-dispatch.ts:383–384、571–576。\n\n**F2 / P2：旧失败被标为本轮失败。**\n- 真实port在previous-run制造失败，新运行new-run-with-no-proposal未调用准备工具；helper仍返回failed，卡片显示“本轮外派建议未准备成功”。错误payload缺原请求身份，错误分支不核本轮身份。\n- 修正要求：沿原context/native稳定请求身份关联失败/成功，区分新轮未准备与旧失败；保留历史，不新造Runtime。补旧失败→新轮未准备、同轮成功后失败、失败后修正成功及跨任务/迟到正负例。位置：external-agent-port.ts:407–419、external-proposal-state.ts:51–54、TaskWorkModeCard.tsx:111–112。\n\nPM清洁安装通过，现有三项新增测试文件26/26 PASS；额外三个验收反例3/3 FAIL，均为隔离合成，无真实GitHub/模型/账号/业务出站。26项绿不能覆盖上述缺陷，原领取方PASS及四项变异结论按其历史范围保留。\n\n**R1交接：**退回原领取方QoderCN；按同Issue返工领取回执明确实例/分支/候选/写入归属，PM释放本轮审核归属。必须从原交回`eb013967...`续修，保留旧候选和证据，再整合届时最新origin/main（当前418e9f4），保留#171的cross-spawn7.1.0和原并发测试修正；不升降/改写SDK、不降低CI。完成后重验直接回归/完整检查并推送回读、交回后停写。\n\n未开PR/未合并，未接手产品修复。PM没有把原截图当作最终用户确认：修正后仍须完整非作者复核、适用真实产品截图展示/用户确认及PR/main CI。若实质新增设计，先补适用Demo交PM/用户确认；现有错误/恢复/重新确认路径内的修正按已确认范围执行。真实平台、模型、业务数据及设备权限不扩大，未做项继续NOT_RUN。",
+      "user": {
+        "login": "gadfly-hbo",
+        "name": "gadfly-hbo",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/252105819?v=4",
+        "id": 252105819
+      },
+      "id": 7310913746,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">PM首审 · <strong>不通过，退回一次R1修正</strong></p>\n<p dir=\"auto\">审核对象：<code class=\"notranslate\">work/qoder/issue-167-dispatch-facts</code> / <code class=\"notranslate\">eb013967f3ad826c7d22fecb764062c1b43f9c29</code>，远端已回读一致。最新main为<code class=\"notranslate\">418e9f4e2a1451172d3b575dec84a13aeea437ba</code>，#171已修复并通过PR/main CI；交回候选尚未整合此基线。</p>\n<p dir=\"auto\"><a href=\"https://github.com/gadfly-hbo/OptraCall/blob/8f1702c77cd3ad40accfcf53a11b8d28a1fbc42d/openspec/changes/task-market-authorization-facts/evidence/pm-review-r1/report.md\">完整首审报告与可复现探针/原始日志</a>已推送并实际从GitHub读回。PM记录提交<code class=\"notranslate\">8f1702c77cd3ad40accfcf53a11b8d28a1fbc42d</code>只新增审核材料，产品实现与交回候选逐字相同，不作为新的交付起点。</p>\n<p dir=\"auto\"><strong>F1 / P1：确认与发布没有共用准确可见性门禁。</strong></p>\n<ul dir=\"auto\">\n<li>合成真实公开入口链路：先预览private，确认时事实变public。authorize直接改记public而不要求重新确认；随后publish成功、transport调用1次。日志：<code class=\"notranslate\">displayed=private, submitted=private, recorded=public, publish=succeeded, outbound=1</code>。</li>\n<li>持续unknown也能authorize并publish成功、调用1次；只比较unknown是否仍等于unknown，不能阻断未核实范围。旧连接缺新能力、403、断线等不是当前报告所称的安全拒绝路径。</li>\n<li>修正要求：Host继续提供真实事实，但确认内容与新事实不一致须拒绝/重新展示确认；新v2可见性未知或读取失败不得外发。保留旧台账可读，确认失败零有效grant/work/额度，发布失败零publication预留/transport。补预览→确认及确认→发布的private/public/unknown正负例；旧连接给出准确重新核验提示，不能自动扩大权限。位置：external-dispatch.ts:383–384、571–576。</li>\n</ul>\n<p dir=\"auto\"><strong>F2 / P2：旧失败被标为本轮失败。</strong></p>\n<ul dir=\"auto\">\n<li>真实port在previous-run制造失败，新运行new-run-with-no-proposal未调用准备工具；helper仍返回failed，卡片显示“本轮外派建议未准备成功”。错误payload缺原请求身份，错误分支不核本轮身份。</li>\n<li>修正要求：沿原context/native稳定请求身份关联失败/成功，区分新轮未准备与旧失败；保留历史，不新造Runtime。补旧失败→新轮未准备、同轮成功后失败、失败后修正成功及跨任务/迟到正负例。位置：external-agent-port.ts:407–419、external-proposal-state.ts:51–54、TaskWorkModeCard.tsx:111–112。</li>\n</ul>\n<p dir=\"auto\">PM清洁安装通过，现有三项新增测试文件26/26 PASS；额外三个验收反例3/3 FAIL，均为隔离合成，无真实GitHub/模型/账号/业务出站。26项绿不能覆盖上述缺陷，原领取方PASS及四项变异结论按其历史范围保留。</p>\n<p dir=\"auto\">**R1交接：**退回原领取方QoderCN；按同Issue返工领取回执明确实例/分支/候选/写入归属，PM释放本轮审核归属。必须从原交回<code class=\"notranslate\">eb013967...</code>续修，保留旧候选和证据，再整合届时最新origin/main（当前418e9f4），保留#171的cross-spawn7.1.0和原并发测试修正；不升降/改写SDK、不降低CI。完成后重验直接回归/完整检查并推送回读、交回后停写。</p>\n<p dir=\"auto\">未开PR/未合并，未接手产品修复。PM没有把原截图当作最终用户确认：修正后仍须完整非作者复核、适用真实产品截图展示/用户确认及PR/main CI。若实质新增设计，先补适用Demo交PM/用户确认；现有错误/恢复/重新确认路径内的修正按已确认范围执行。真实平台、模型、业务数据及设备权限不扩大，未做项继续NOT_RUN。</p>"
+    },
+    {
+      "url": "https://github.com/gadfly-hbo/OptraCall/issues/167#issuecomment-7311094388",
+      "body": "返工领取（R1） · QoderCN（当前主会话） · `work/qoder/issue-167-dispatch-facts` · 续接候选 `eb013967f3ad826c7d22fecb764062c1b43f9c29`\n\n- 从原交回候选续修，保留旧候选、旧证据及首审反例；不从 main 重做。\n- 将整合最新 `origin/main`（当前 `418e9f4e2a1451172d3b575dec84a13aeea437ba`，含 #171 cross-spawn 7.1.0 修复）。\n- 本轮写入归属：QoderCN（当前主会话）继续写入该任务分支；PM 已释放审核归属。\n- 修正目标：P1 确认/发布共用准确可见性门禁（不一致拒绝、unknown 不外发）；P2 旧失败不冒充本轮失败（按原 requestId 区分）。",
+      "user": {
+        "login": "gadfly-hbo",
+        "name": "gadfly-hbo",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/252105819?v=4",
+        "id": 252105819
+      },
+      "id": 7311094388,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">返工领取（R1） · QoderCN（当前主会话） · <code class=\"notranslate\">work/qoder/issue-167-dispatch-facts</code> · 续接候选 <code class=\"notranslate\">eb013967f3ad826c7d22fecb764062c1b43f9c29</code></p>\n<ul dir=\"auto\">\n<li>从原交回候选续修，保留旧候选、旧证据及首审反例；不从 main 重做。</li>\n<li>将整合最新 <code class=\"notranslate\">origin/main</code>（当前 <code class=\"notranslate\">418e9f4e2a1451172d3b575dec84a13aeea437ba</code>，含 <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6713542629\" data-permission-text=\"Title is private\" data-url=\"https://github.com/gadfly-hbo/OptraCall/issues/171\" data-hovercard-type=\"issue\" data-hovercard-url=\"/gadfly-hbo/OptraCall/issues/171/hovercard\" href=\"https://github.com/gadfly-hbo/OptraCall/issues/171\">#171</a> cross-spawn 7.1.0 修复）。</li>\n<li>本轮写入归属：QoderCN（当前主会话）继续写入该任务分支；PM 已释放审核归属。</li>\n<li>修正目标：P1 确认/发布共用准确可见性门禁（不一致拒绝、unknown 不外发）；P2 旧失败不冒充本轮失败（按原 requestId 区分）。</li>\n</ul>"
+    },
+    {
+      "url": "https://github.com/gadfly-hbo/OptraCall/issues/167#issuecomment-7313399348",
+      "body": "R1 交回 PM · QoderCN（当前主会话）\n\n## 身份和续接起点\n\n- Issue：#167 R1；实际执行者：QoderCN（当前主会话）。\n- 原基线：`07c038dd228deacb35d3be64e1e9dace0f92f959`；原交回候选：`eb013967f3ad826c7d22fecb764062c1b43f9c29`。\n- 已整合最新 `origin/main` `418e9f4e2a1451172d3b575dec84a13aeea437ba`（含 #171 cross-spawn 7.1.0 修复）。\n- 远端分支：`work/qoder/issue-167-dispatch-facts`；R1 交回候选 SHA：`00f43d3ef1825d2c2be45d5a23988368adbce8aa`（已 push 并回读一致）。代码/测试主体为 `7848fd72ecf6e5bee2a9e57885d1a6d6fa2ff159`，其后仅追加结果记录。\n\n## 写入归属\n\n- 原执行者已停止写入；下一位写入者为 PM。任务工作树 `/Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts` 保留给 PM 续接/核对。\n\n## R1 修正结果\n\n**P1 确认范围可被扩大 — 已修**\n\n- v2 authorize：Host 事实与用户确认值不一致（private↔public、unknown↔已知）或事实 `unknown`/读取失败（无 seam/403/离线/空/形状不符）一律抛 `external_repository_visibility_changed`，零 grant/work/额度；不再改记、不再覆盖客户端值。\n- v2 publish：失败关闭——只有事实**已知且与冻结 grant 完全一致**才放行；unknown/读取失败/不一致一律拒绝，零 publication 预留、零 transport。unknown↔unknown 也有负例。\n- 旧连接缺 `search_repositories` 时给出「旧连接…重新核验…不会自动扩大权限」提示。\n- 真实产品实跑：预览 private → 确认时事实 public → 拒绝并重读展示 public → 重新确认成功（`evidence/product-r1/`、`evidence/independent-r1-final/shots/`）。\n\n**P2 旧失败冒充本轮失败 — 已修**\n\n- `external_work_propose` 错误结果携带原 `requestId`；helper 只把 `requestId === snapshot.lastRun.requestId` 的失败判为本轮 `failed`。\n- 旧失败 + 本轮未准备 → `none`；同轮成功后失败 → `failed`；失败后修正成功 → `current`；跨任务/迟到不覆盖。历史保留在原 native。\n\n## 验证\n\n- 定向：`external-repository-facts/proposal-state/dispatch-facts-ui/external-dispatch-v2/agent-port-host/agent-port-v2` 等 9 文件 99/99 PASS（含 R6.1/R6.2 正负例与 F1 public 发布正负例）。\n- 完整：`npm run check` exit 0 → 4396 项 / 4283 PASS / 0 FAIL / 113 SKIP，构建成功（`evidence/red-green/r1/full-check-03.log`）。\n- 依赖审计：`npm audit --audit-level=high` exit 0；仅剩 minimatch（moderate，经 Pi 1.4.0），#171 cross-spawn 已修复。\n- 独立复核：`evidence/independent-r1-final/report.md`，全量档含变异测试 6/6 检出与独立浏览器实跑（drift/capability/stable）；结论：本轮复核范围通过，无阻断。\n\n## 缺口/未验证\n\n- 真实 GitHub repository 元数据读取 NOT_RUN（本单不授权真实平台）；真实模型/业务数据/设备采用 NOT_RUN。\n- 用户对真实产品截图的明确确认待 PM 展示后取得。\n- `ExternalDispatch.control`（review/supplement/cancel 控制评论）暂不套用可见性门禁，避免卡住取消等安全动作；如需扩大到 control 请另行决定。\n- 建议：拒绝错误提示在 1440 抽屉可能低于折叠线，可考虑滚入视口。\n\n未开 PR、未合并；交回后停写。",
+      "user": {
+        "login": "gadfly-hbo",
+        "name": "gadfly-hbo",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/252105819?v=4",
+        "id": 252105819
+      },
+      "id": 7313399348,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">R1 交回 PM · QoderCN（当前主会话）</p>\n<h2 dir=\"auto\">身份和续接起点</h2>\n<ul dir=\"auto\">\n<li>Issue：<a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6711764666\" data-permission-text=\"Title is private\" data-url=\"https://github.com/gadfly-hbo/OptraCall/issues/167\" data-hovercard-type=\"issue\" data-hovercard-url=\"/gadfly-hbo/OptraCall/issues/167/hovercard\" href=\"https://github.com/gadfly-hbo/OptraCall/issues/167\">#167</a> R1；实际执行者：QoderCN（当前主会话）。</li>\n<li>原基线：<code class=\"notranslate\">07c038dd228deacb35d3be64e1e9dace0f92f959</code>；原交回候选：<code class=\"notranslate\">eb013967f3ad826c7d22fecb764062c1b43f9c29</code>。</li>\n<li>已整合最新 <code class=\"notranslate\">origin/main</code> <code class=\"notranslate\">418e9f4e2a1451172d3b575dec84a13aeea437ba</code>（含 <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6713542629\" data-permission-text=\"Title is private\" data-url=\"https://github.com/gadfly-hbo/OptraCall/issues/171\" data-hovercard-type=\"issue\" data-hovercard-url=\"/gadfly-hbo/OptraCall/issues/171/hovercard\" href=\"https://github.com/gadfly-hbo/OptraCall/issues/171\">#171</a> cross-spawn 7.1.0 修复）。</li>\n<li>远端分支：<code class=\"notranslate\">work/qoder/issue-167-dispatch-facts</code>；R1 交回候选 SHA：<code class=\"notranslate\">00f43d3ef1825d2c2be45d5a23988368adbce8aa</code>（已 push 并回读一致）。代码/测试主体为 <code class=\"notranslate\">7848fd72ecf6e5bee2a9e57885d1a6d6fa2ff159</code>，其后仅追加结果记录。</li>\n</ul>\n<h2 dir=\"auto\">写入归属</h2>\n<ul dir=\"auto\">\n<li>原执行者已停止写入；下一位写入者为 PM。任务工作树 <code class=\"notranslate\">/Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts</code> 保留给 PM 续接/核对。</li>\n</ul>\n<h2 dir=\"auto\">R1 修正结果</h2>\n<p dir=\"auto\"><strong>P1 确认范围可被扩大 — 已修</strong></p>\n<ul dir=\"auto\">\n<li>v2 authorize：Host 事实与用户确认值不一致（private↔public、unknown↔已知）或事实 <code class=\"notranslate\">unknown</code>/读取失败（无 seam/403/离线/空/形状不符）一律抛 <code class=\"notranslate\">external_repository_visibility_changed</code>，零 grant/work/额度；不再改记、不再覆盖客户端值。</li>\n<li>v2 publish：失败关闭——只有事实<strong>已知且与冻结 grant 完全一致</strong>才放行；unknown/读取失败/不一致一律拒绝，零 publication 预留、零 transport。unknown↔unknown 也有负例。</li>\n<li>旧连接缺 <code class=\"notranslate\">search_repositories</code> 时给出「旧连接…重新核验…不会自动扩大权限」提示。</li>\n<li>真实产品实跑：预览 private → 确认时事实 public → 拒绝并重读展示 public → 重新确认成功（<code class=\"notranslate\">evidence/product-r1/</code>、<code class=\"notranslate\">evidence/independent-r1-final/shots/</code>）。</li>\n</ul>\n<p dir=\"auto\"><strong>P2 旧失败冒充本轮失败 — 已修</strong></p>\n<ul dir=\"auto\">\n<li><code class=\"notranslate\">external_work_propose</code> 错误结果携带原 <code class=\"notranslate\">requestId</code>；helper 只把 <code class=\"notranslate\">requestId === snapshot.lastRun.requestId</code> 的失败判为本轮 <code class=\"notranslate\">failed</code>。</li>\n<li>旧失败 + 本轮未准备 → <code class=\"notranslate\">none</code>；同轮成功后失败 → <code class=\"notranslate\">failed</code>；失败后修正成功 → <code class=\"notranslate\">current</code>；跨任务/迟到不覆盖。历史保留在原 native。</li>\n</ul>\n<h2 dir=\"auto\">验证</h2>\n<ul dir=\"auto\">\n<li>定向：<code class=\"notranslate\">external-repository-facts/proposal-state/dispatch-facts-ui/external-dispatch-v2/agent-port-host/agent-port-v2</code> 等 9 文件 99/99 PASS（含 R6.1/R6.2 正负例与 F1 public 发布正负例）。</li>\n<li>完整：<code class=\"notranslate\">npm run check</code> exit 0 → 4396 项 / 4283 PASS / 0 FAIL / 113 SKIP，构建成功（<code class=\"notranslate\">evidence/red-green/r1/full-check-03.log</code>）。</li>\n<li>依赖审计：<code class=\"notranslate\">npm audit --audit-level=high</code> exit 0；仅剩 minimatch（moderate，经 Pi 1.4.0），<a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6713542629\" data-permission-text=\"Title is private\" data-url=\"https://github.com/gadfly-hbo/OptraCall/issues/171\" data-hovercard-type=\"issue\" data-hovercard-url=\"/gadfly-hbo/OptraCall/issues/171/hovercard\" href=\"https://github.com/gadfly-hbo/OptraCall/issues/171\">#171</a> cross-spawn 已修复。</li>\n<li>独立复核：<code class=\"notranslate\">evidence/independent-r1-final/report.md</code>，全量档含变异测试 6/6 检出与独立浏览器实跑（drift/capability/stable）；结论：本轮复核范围通过，无阻断。</li>\n</ul>\n<h2 dir=\"auto\">缺口/未验证</h2>\n<ul dir=\"auto\">\n<li>真实 GitHub repository 元数据读取 NOT_RUN（本单不授权真实平台）；真实模型/业务数据/设备采用 NOT_RUN。</li>\n<li>用户对真实产品截图的明确确认待 PM 展示后取得。</li>\n<li><code class=\"notranslate\">ExternalDispatch.control</code>（review/supplement/cancel 控制评论）暂不套用可见性门禁，避免卡住取消等安全动作；如需扩大到 control 请另行决定。</li>\n<li>建议：拒绝错误提示在 1440 抽屉可能低于折叠线，可考虑滚入视口。</li>\n</ul>\n<p dir=\"auto\">未开 PR、未合并；交回后停写。</p>"
+    },
+    {
+      "url": "https://github.com/gadfly-hbo/OptraCall/issues/167#issuecomment-7314587648",
+      "body": "PM二审接收 · Codex /root · 从 R1 交回候选 `00f43d3ef1825d2c2be45d5a23988368adbce8aa` 续接。\n\n已读回交接7313399348及远端分支SHA，确认QoderCN已停写。PM另建 `codex/issue-167-pm-final`，工作树 `/workspace/OptraCall-167-pm`，保留原分支、首审候选和全部失败证据。当前最新main为 `52024598549d400f12a2d693ab17897dd76f7edb`（已含#166/#169），交回候选仅整合418e9f4，PM将先核对并整合新增main，再复验受影响接缝。\n\n二审为领取交付终审；如发现已授权范围内问题，由PM接收修正，不再第三次退回。最终完整候选安排独立于全部作者的非作者复核，真实产品截图须展示并取得用户明确确认后才开PR。此接收不提前判PASS、不授权真实GitHub/模型/业务/设备副作用，未做项保留NOT_RUN。",
+      "user": {
+        "login": "gadfly-hbo",
+        "name": "gadfly-hbo",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/252105819?v=4",
+        "id": 252105819
+      },
+      "id": 7314587648,
+      "pull_request_review_id": null,
+      "in_reply_to_id": null,
+      "created_at": null,
+      "updated_at": null,
+      "review": null,
+      "side": null,
+      "line": null,
+      "start_line": null,
+      "path": null,
+      "body_html": "<p dir=\"auto\">PM二审接收 · Codex /root · 从 R1 交回候选 <code class=\"notranslate\">00f43d3ef1825d2c2be45d5a23988368adbce8aa</code> 续接。</p>\n<p dir=\"auto\">已读回交接7313399348及远端分支SHA，确认QoderCN已停写。PM另建 <code class=\"notranslate\">codex/issue-167-pm-final</code>，工作树 <code class=\"notranslate\">/workspace/OptraCall-167-pm</code>，保留原分支、首审候选和全部失败证据。当前最新main为 <code class=\"notranslate\">52024598549d400f12a2d693ab17897dd76f7edb</code>（已含<a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6711763267\" data-permission-text=\"Title is private\" data-url=\"https://github.com/gadfly-hbo/OptraCall/issues/166\" data-hovercard-type=\"issue\" data-hovercard-url=\"/gadfly-hbo/OptraCall/issues/166/hovercard\" href=\"https://github.com/gadfly-hbo/OptraCall/issues/166\">#166</a>/<a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"6711767649\" data-permission-text=\"Title is private\" data-url=\"https://github.com/gadfly-hbo/OptraCall/issues/169\" data-hovercard-type=\"issue\" data-hovercard-url=\"/gadfly-hbo/OptraCall/issues/169/hovercard\" href=\"https://github.com/gadfly-hbo/OptraCall/issues/169\">#169</a>），交回候选仅整合418e9f4，PM将先核对并整合新增main，再复验受影响接缝。</p>\n<p dir=\"auto\">二审为领取交付终审；如发现已授权范围内问题，由PM接收修正，不再第三次退回。最终完整候选安排独立于全部作者的非作者复核，真实产品截图须展示并取得用户明确确认后才开PR。此接收不提前判PASS、不授权真实GitHub/模型/业务/设备副作用，未做项保留NOT_RUN。</p>"
+    }
+  ],
+  "url": "https://github.com/gadfly-hbo/OptraCall/issues/167",
+  "title": "gadfly-hbo/OptraCall Issue #167 comments",
+  "display_url": "https://github.com/gadfly-hbo/OptraCall/issues/167",
+  "display_title": "gadfly-hbo/OptraCall Issue #167 comments"
+}

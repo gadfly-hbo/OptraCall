@@ -1,0 +1,56 @@
+[
+  {
+    "name": "@earendil-works/pi-agent-core",
+    "version": "1.4.0",
+    "path": "/workspace/issue167-r2-independent/source/node_modules/@earendil-works/pi-agent-core",
+    "filesCompared": 26,
+    "mismatches": [],
+    "integrityMatches": true,
+    "resolved": "https://registry.npmjs.org/@earendil-works/pi-agent-core/-/pi-agent-core-1.4.0.tgz"
+  },
+  {
+    "name": "@earendil-works/pi-ai",
+    "version": "1.4.0",
+    "path": "/workspace/issue167-r2-independent/source/node_modules/@earendil-works/pi-ai",
+    "filesCompared": 845,
+    "mismatches": [],
+    "integrityMatches": true,
+    "resolved": "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.4.0.tgz"
+  },
+  {
+    "name": "@earendil-works/pi-codemode",
+    "version": "1.4.0",
+    "path": "/workspace/issue167-r2-independent/source/node_modules/@earendil-works/pi-codemode",
+    "filesCompared": 66,
+    "mismatches": [],
+    "integrityMatches": true,
+    "resolved": "https://registry.npmjs.org/@earendil-works/pi-codemode/-/pi-codemode-1.4.0.tgz"
+  },
+  {
+    "name": "@earendil-works/pi-mcp",
+    "version": "1.4.0",
+    "path": "/workspace/issue167-r2-independent/source/node_modules/@earendil-works/pi-mcp",
+    "filesCompared": 76,
+    "mismatches": [],
+    "integrityMatches": true,
+    "resolved": "https://registry.npmjs.org/@earendil-works/pi-mcp/-/pi-mcp-1.4.0.tgz"
+  },
+  {
+    "name": "@earendil-works/pi-telemetry",
+    "version": "1.4.0",
+    "path": "/workspace/issue167-r2-independent/source/node_modules/@earendil-works/pi-telemetry",
+    "filesCompared": 34,
+    "mismatches": [],
+    "integrityMatches": true,
+    "resolved": "https://registry.npmjs.org/@earendil-works/pi-telemetry/-/pi-telemetry-1.4.0.tgz"
+  },
+  {
+    "name": "@earendil-works/pi-tui",
+    "version": "1.4.0",
+    "path": "/workspace/issue167-r2-independent/source/node_modules/@earendil-works/pi-tui",
+    "filesCompared": 204,
+    "mismatches": [],
+    "integrityMatches": true,
+    "resolved": "https://registry.npmjs.org/@earendil-works/pi-tui/-/pi-tui-1.4.0.tgz"
+  }
+]

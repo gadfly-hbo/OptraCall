@@ -1,0 +1,56 @@
+{
+  "createdAt": "2026-12-01T14:53:22.527135+00:00",
+  "candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+  "base": "52024598549d400f12a2d693ab17897dd76f7edb",
+  "sourcePath": "/workspace/OptraCall-167-pm",
+  "sourceHeadAtCheck": "817851c221076579a324286b4cef8bb69128e4d9",
+  "sourceStatusAtCheck": "",
+  "independentSnapshot": "/workspace/issue167-r2-independent/source",
+  "snapshotComparedFiles": 1336,
+  "snapshotMismatch": [],
+  "frozenCommit": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+  "frozenSha256": {
+    "ui-demo.html": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+    "publication.md": "d4edbc619390a874d4323852fa22b6fe621fd90ea548828150275e6a78b91e07",
+    "tasks.md": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703",
+    "demo-guide.md": "0c66e3361289f38d1b59e27c0bd597e821d1eb213e6a4254c3d70b1c2700585f",
+    "README.md": "7bf935db98f40c50f4356dbbf42aba97ea71f1dcaa76c1ac3b3bca3c62bac311",
+    "preparation-result.md": "7dc4747c1a67b71d12d642f1dd2723a083cf149d970693712f97a4f380994db0",
+    "spec.md": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c",
+    "cloud-receiver-research.md": "0997440027b1f7caa0eaf10e68d76a07e752560bce1a47e1be16a1f30afb760f",
+    "confirmation-manifest.json": "8a7f0efa04f395d55acd1b4b037944fd0ddaa4e7014f711f4bf23468621af821",
+    ".gitattributes": "ea6de81af551f13495c58a250382fbf9de5db6f40a9b82a1681e7691e888926b"
+  },
+  "build": {
+    "schema": 1,
+    "version": "0.1.0-mvp.4",
+    "commit": "817851c221076579a324286b4cef8bb69128e4d9",
+    "tree": "59a088ee4bd814eb452c56d616df60171cd7efac",
+    "builtAt": "2026-12-01T14:41:48.202Z",
+    "dirty": false,
+    "files": [
+      {
+        "path": "assets/favicon-E4MYU2T6.svg",
+        "bytes": 278,
+        "sha256": "95a5a1b4a7f74b683e11655f73fece2a7920dfb0615859cad802513f9acf69c5"
+      },
+      {
+        "path": "assets/main-6VAG2PCZ.js",
+        "bytes": 3714649,
+        "sha256": "a1aa8beceafcde33fd3e2c0b21ea814d7e5f19131c232068b6dabcbc8122b5f0"
+      },
+      {
+        "path": "assets/main-ZWV7KT4N.css",
+        "bytes": 427868,
+        "sha256": "f5ea77ab1e2ae4104a905638ee1863e5c61ac40f2a859d653ee9f3550e2874a8"
+      },
+      {
+        "path": "index.html",
+        "bytes": 584,
+        "sha256": "81f72cd77b54db00b2048cbe3f6bef0a6f113ea186eff7022317d4716a718177"
+      }
+    ]
+  },
+  "node": "v25.9.0",
+  "packages": "logs/official-package-compare.json / logs/official-pi-compare.json"
+}

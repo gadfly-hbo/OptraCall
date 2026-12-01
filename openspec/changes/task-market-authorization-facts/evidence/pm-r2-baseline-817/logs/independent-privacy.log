@@ -1,0 +1,32 @@
+file:///workspace/issue167-r2-independent/source/.local/independent-privacy.mjs:20
+import type { ExternalGrantInput, ExternalRepositoryFact } from '../src/host/external-dispatch.ts';
+            ^
+
+SyntaxError: Unexpected token '{'
+    at compileSourceTextModule (node:internal/modules/esm/utils:354:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:91:18)
+    at #translate (node:internal/modules/esm/loader:451:20)
+    at afterLoad (node:internal/modules/esm/loader:507:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:512:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:555:36)
+    at afterResolve (node:internal/modules/esm/loader:603:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:609:12)
+    at node:internal/modules/esm/loader:628:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+
+Node.js v25.9.0
+✖ .local/independent-privacy.mjs (98.535104ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 116.571291
+
+✖ failing tests:
+
+test at .local/independent-privacy.mjs:1:1
+✖ .local/independent-privacy.mjs (98.535104ms)
+  'test failed'

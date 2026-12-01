@@ -1,0 +1,28 @@
+{
+  "name": "demo-drawer-390-dark",
+  "at": "2026-12-01T14:49:42.389Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dom": {
+    "text": "确认 GitHub 外派范围\n\n第三方按 Issue 执行，本期不调用 MCP。\n\n×\n核对 Agent 准备的建议。只允许下方确切内容外发，不开放原资产库。\n业务目标\n工作片段\n禁做事项\n验收要求\n企业\n\n云杉零售 · 沿原项目关联\n\nGitHub 仓库\nyunshan-demo/private-member-audit\n允许领取的 GitHub 账户\ndemo-executor-a\ndemo-executor-b\n以 GitHub 实际账户核对；Agent 名称只是实例声明。\n允许外发的必要摘录 · 可缩小\n\n内部能读不代表可以外发。取消勾选后，该摘录不会进入工单。\n\n会员与有效会员定义 v2.1\n本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。\n四店字段映射 v0.5\n仅使用脱敏合成字段：甲店 member_key、乙店 member_id；掩码差异不能作为身份合并证据。\n资料一致性检查方法 v1.2\n交付需列明差异位置、采用依据与未知事项；无法判断的内容保留未知。\n期限\n24 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n可取消。取消后仍可手动拉取和保全，等待你明确请原 Agent 核验。\n\n默认 1 work/24h，较低原策略优先；不申请 WorkBuddy 触发额度。已发内容不能凭取消追回。\n\n将保存的授权快照\n业务目标\n核对四店合成资料的一致性，交回可追溯的差异表和说明。\n工作片段\n核对四店字段映射与重复记录\n禁做事项\n不改生产；不联系会员；不扩大门店范围；不自动合并未知身份；不发布正式资产。\n验收要求\n列出准确差异位置、采用依据及版本、已做/未做/失败/未知事项，并交回可读取的报告正文或固定提交文件。\n企业/仓库\n云杉零售 / yunshan-demo/private-member-audit\n允许账户\ndemo-executor-a\n期限\n24 小时或工作结束，以先到为准\n原任务核验\n拉取新交付后允许自动核验\n资源\n1 work / 24h；较低原策略优先。GitHub 费用未知；无 WB 触发额度。\n确切允许外发的内容\n会员与有效会员定义 v2.1\n\n本轮按 member_key 核对合成快照；身份对应未知时保留 UNKNOWN，不自动合并。\n\n本次只允许该摘录；不授予原库访问权。\n四店字段映射 v0.5\n\n仅使用脱敏合成字段：甲店 member_key、乙店 member_id；掩码差异不能作为身份合并证据。\n\n本次只允许该摘录；不授予原库访问权。\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+    "box": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "css": {
+      "display": "block",
+      "width": "390px",
+      "padding": "0px",
+      "fontSize": "14px",
+      "background": "rgb(36, 28, 44)",
+      "color": "rgb(242, 237, 248)"
+    },
+    "focus": "auth-goal",
+    "overflow": false
+  },
+  "url": "http://127.0.0.1:35901/#task/analysis"
+}

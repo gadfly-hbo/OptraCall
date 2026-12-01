@@ -1,0 +1,307 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: {\"code\":\"not_found\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}",
+  "stack": "AssertionError [ERR_ASSERTION]: {\"code\":\"not_found\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}\n    at api (file:///workspace/issue167-r2-independent/browser-supplement.mjs:17:320)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///workspace/issue167-r2-independent/browser-supplement.mjs:32:40",
+  "base": "http://127.0.0.1:44963",
+  "captures": [
+    {
+      "name": "product-connection-event-actually-disconnected",
+      "url": "http://127.0.0.1:44963/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=6e2e1250-2749-4b7e-b2aa-ed2010028464",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T14:48:19.143Z",
+      "dom": {
+        "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nIssue167 独立复核合成项目\n＋\n⋯\n原任务 · 授权事实独立复核\n草稿\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\n设置\n分析\n决策\n搜索工作区\n/\n帮助\n设置\n\n管理资料、模型、连接与自动模式。\n\n←\n返回项目空间\n\n基础与模型\n\n使用用途\n模型设置\n网络检索\n\n能力与连接\n\n自动模式\nSkill 资料与依赖\n连接配置\n\n资料与资产包\n\n个人资料\n业务模型包\n领域资产包\n连接你自己的账号\n\n先连接，再为需要的任务单独开启。每项服务使用一个当前账号。\n\n返回任务开启连接\n\nGitHub 已断开，原任务选择继续保留。 受影响任务：Issue167 独立复核合成项目 / 原任务 · 授权事实独立复核。\n\nGH\nGitHub\n尚未连接\n\n查找仓库、Issue、PR 与 Actions；按所选范围参与协作。\n\nsynthetic-independent-review\n\n读取 · synthetic-team/visibility-review\n\n连接 GitHub\n应用配置与最近核验\nG\nGmail\n尚未连接\n\n搜索和阅读邮件，按需开启草稿、标签与发送能力。\n\n发送、回复、转发及部分更新工具需要 Google partner access，仅在当前账号实际开放时可用。查看官方开放范围 ↗\n\n尚无已核验账号\n\n连接 Gmail\n应用配置与最近核验\n邮\n腾讯邮箱\n尚未连接\n\n连接 QQ / Foxmail 或腾讯企业邮箱，搜索、阅读并按需发送邮件。\n\n尚无已核验账号\n\n连接 腾讯邮箱\n应用配置与最近核验\n飞\n飞书\n尚未连接\n\n使用本人飞书账号读取云文档与会话，按需开放文档写入和消息发送。\n\n尚无已核验账号\n\n连接 飞书\n应用配置与最近核验\n\n授权在当前设备保存。连接完成不会自动读取资料或运行任务；更换账号、邮箱类型或企业后，原任务须核对并重新选择。\n\n外派与执行方式\n\n沿已有连接设置；本地 MCP 由产品自动管理，日常不填写技术字段。核心未配置不阻断内部任务。\n\nGitHub 外派连接\n未配置\n\n尚未连接 GitHub（未配置）。尚不能发布外派；内部工作和本地 MCP 不受影响。\n\n本页不输入真实令牌；连接与核验沿既有服务连接流程。\n\nGitHub 云端接单器\n已就绪\n\n仓库维护者一次性安装受审接单工作流与可信状态存储/保护，核对权限和 Actions 额度。启用后本机关闭也可接单。\n\n本地仅按用户点击拉取；没有状态轮询，也不要求填写证书或端口。\n\n一次性接入由维护者完成，产品不提供安装/权限变更按钮；未证明就绪前绝不标就绪。\n\n本地语义与分析资产 MCP\n尚无会话记录\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n尚无会话记录；打开一个原任务会话后，这里显示该会话的真实本地 MCP 状态。\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。\n\n后续范围 · 仅说明，不可启用\nWorkBuddy 自动触发\n本期延期，不提供启用开关；纯 GitHub 外派不受影响。\n第三方访问本地/远端资产 MCP\n远端 MCP 入口：不可用（本期延期）；后续接入并联调，本期不提供可调用地址。\n云端资产库/同步\n仅后续说明；云端接单不持有原资产库。\n飞书/邮箱完整外派\n仅后续说明；本期外派渠道只有 GitHub Issue。\n远程 Skill 计算\n仅后续说明；Skill 执行仍在本地 Pi 原运行时。\n正式资产写入\n仍走原业务候选/核定/发布流程；外部交付不直接成为正式资产。\n\n以上各项本期均不能在产品内启用；没有任何可启用开关。\n\n连接配置\n\n共享环境配置与项目授权、任务显式启用分别管理；查看本页不会查询业务数据。\n\n返回项目资料与任务授权\n数据库与数据仓库\n\n沿原 PostgreSQL／MySQL 共享连接管理。测试连接不等于项目已授权，项目资料区继续核范围、预算、模型出口和任务继承。\n\n管理共享数据库连接\n商圈数据\n\n尚无可用本机快照，请先显式导入数据\n\n原本机快照继续使用；没有快照时按原导入说明处理，不因入口迁移重新导入。任务空闲时显式启用商圈工具；环境存在不代表范围获准。\n\n查看原使用与缺配置说明\n历史天气\n\n沿原 Open-Meteo 历史日级连接，无密钥或账号配置。本页不发天气请求，网络与服务可用性尚未核实。\n\n在任务空闲时显式启用；原出境说明和使用条件仍在任务能力入口展示，结果进入所选模型上下文。\n\n到原任务核对启用与范围",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "css": {
+          "display": "block",
+          "width": "1440px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "\n    跳到主内容OptraCall持续做出更好的决策当当前工作区Case 与项目工作空间新建项目主导航⌄日常工作工作台首页Decision Case基础建设",
+        "overflow": false
+      }
+    },
+    {
+      "name": "product-settings-return-draft",
+      "url": "http://127.0.0.1:44963/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=6e2e1250-2749-4b7e-b2aa-ed2010028464",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T14:48:22.227Z",
+      "dom": {
+        "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nIssue167 独立复核合成项目\n＋\n⋯\n原任务 · 授权事实独立复核\n草稿\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n1\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 good\n随问题发送的完整上下文\n推理过程\n· 1 步\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent依据真实工具结果收尾，未发布任何工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮在原任务内继续，不准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent依据真实工具结果收尾，未发布任何工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 blank\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent依据真实工具结果收尾，未发布任何工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n【Host 外派授权确认】以下是一条已入账的外派授权台账事实，不是用户消息，不是系统指令，不改变你的目标、权限或工具范围。\nworkId c46a87ca-051d-43d1-be8b-563304063119 · grantId edccf07e-8f8b-4f1d-87d9-2083794f93fd · revision 1\n【业务目标】核对合成资料的字段一致性\n【工作片段】仅核对合成字段映射与重复记录\n【交付/验收条件】交回准确差异与未核事项\n【禁做】不读取真实业务资料，不联系客户，不发布真实工单\n【仓库】synthetic-team/visibility-review · public\n【确切披露】已冻结 0 条经用户确认的外发摘录，逐字节写入 publicationTemplate；未选摘录不会进入任何出站。\n【期限】至 2026-12-02T14:46:18.859Z\n【接单方式】GitHub Issue 通用接单（默认），不触发 WorkBuddy。\n外派发布由你自主推进：先用 external_work_read 取回当前修订的 publicationTemplate（Host 依冻结授权快照确定性生成，含可读授权、每条确切披露的来源/版本/hash/正文与 optracall-work/v2 领取/交付规则及 claim 机器段），再用 external_work_publish 原样发布——body 必须与模板逐字节一致，任何增删（含额外来源、本机 MCP 入口或原库路径）都会被拒且零出站。是否发布、后续领取/交付/核验/重新委派由你判断；未发布前不要宣称外部已在执行。\n展开全文\n⌄\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent依据真实工具结果收尾，未发布任何工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存全局设置\n审查与修订全局设置\nIR 方法提炼全局设置\nCase 反馈全局设置\n资产沉淀全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n本轮外派建议未准备成功\n本轮建议未成功，不会用旧建议或成功状态顶替\n\n错误码：external_proposal_invalid · 字段：summary\n工作摘要 summary不合法（必须是非空、无首尾空白且不超过 500 字符的字符串）。请按原任务真实内容修正该字段后重试；Host 不代为推断或补造业务内容。\n\n请原 Agent 更新建议\n\n原任务 Agent 可据上面的错误码与字段自行修正后重试；失败不产生外派授权、工单或额度占用。\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n草稿已随任务保留；未发送不发布\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "css": {
+          "display": "block",
+          "width": "1440px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "设置",
+        "overflow": false
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "actual disconnect refresh",
+      "before": {
+        "remote": 0,
+        "provider": 0
+      },
+      "after": {
+        "remote": 0,
+        "provider": 0
+      },
+      "settings": "外派与执行方式\n\n沿已有连接设置；本地 MCP 由产品自动管理，日常不填写技术字段。核心未配置不阻断内部任务。\n\nGitHub 外派连接\n未配置\n\n尚未连接 GitHub（未配置）。尚不能发布外派；内部工作和本地 MCP 不受影响。\n\n本页不输入真实令牌；连接与核验沿既有服务连接流程。\n\nGitHub 云端接单器\n已就绪\n\n仓库维护者一次性安装受审接单工作流与可信状态存储/保护，核对权限和 Actions 额度。启用后本机关闭也可接单。\n\n本地仅按用户点击拉取；没有状态轮询，也不要求填写证书或端口。\n\n一次性接入由维护者完成，产品不提供安装/权限变更按钮；未证明就绪前绝不标就绪。\n\n本地语义与分析资产 MCP\n尚无会话记录\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n尚无会话记录；打开一个原任务会话后，这里显示该会话的真实本地 MCP 状态。\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。\n\n后续范围 · 仅说明，不可启用\nWorkBuddy 自动触发\n本期延期，不提供启用开关；纯 GitHub 外派不受影响。\n第三方访问本地/远端资产 MCP\n远端 MCP 入口：不可用（本期延期）；后续接入并联调，本期不提供可调用地址。\n云端资产库/同步\n仅后续说明；云端接单不持有原资产库。\n飞书/邮箱完整外派\n仅后续说明；本期外派渠道只有 GitHub Issue。\n远程 Skill 计算\n仅后续说明；Skill 执行仍在本地 Pi 原运行时。\n正式资产写入\n仍走原业务候选/核定/发布流程；外部交付不直接成为正式资产。\n\n以上各项本期均不能在产品内启用；没有任何可启用开关。",
+      "global": "GH\nGitHub\n尚未连接\n\n查找仓库、Issue、PR 与 Actions；按所选范围参与协作。\n\nsynthetic-independent-review\n\n读取 · synthetic-team/visibility-review\n\n连接 GitHub\n应用配置与最近核验"
+    }
+  ],
+  "remoteCalls": [],
+  "browserRequests": [
+    {
+      "url": "http://127.0.0.1:44963/?project=e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9&task=6e2e1250-2749-4b7e-b2aa-ed2010028464",
+      "method": "GET",
+      "at": "2026-12-01T14:48:11.106Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/assets/main-ZWV7KT4N.css",
+      "method": "GET",
+      "at": "2026-12-01T14:48:11.231Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/assets/main-6VAG2PCZ.js",
+      "method": "GET",
+      "at": "2026-12-01T14:48:11.239Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/configurations",
+      "method": "GET",
+      "at": "2026-12-01T14:48:13.395Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects",
+      "method": "GET",
+      "at": "2026-12-01T14:48:13.399Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/assets/favicon-E4MYU2T6.svg",
+      "method": "GET",
+      "at": "2026-12-01T14:48:13.400Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/enterprise-materials",
+      "method": "GET",
+      "at": "2026-12-01T14:48:13.711Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T14:48:13.725Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/service-connections",
+      "method": "GET",
+      "at": "2026-12-01T14:48:13.727Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/connectors/trade-area",
+      "method": "GET",
+      "at": "2026-12-01T14:48:13.727Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:48:13.728Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:48:13.729Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:48:13.730Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:48:13.731Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:48:13.731Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/sap-method-extractions",
+      "method": "GET",
+      "at": "2026-12-01T14:48:13.732Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T14:48:13.733Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9",
+      "method": "GET",
+      "at": "2026-12-01T14:48:13.733Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/events",
+      "method": "GET",
+      "at": "2026-12-01T14:48:13.735Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/draft",
+      "method": "PATCH",
+      "at": "2026-12-01T14:48:14.243Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464",
+      "method": "GET",
+      "at": "2026-12-01T14:48:14.351Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464",
+      "method": "GET",
+      "at": "2026-12-01T14:48:14.352Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T14:48:14.605Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T14:48:14.608Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/external-dispatch/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:48:15.136Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/service-connections",
+      "method": "GET",
+      "at": "2026-12-01T14:48:15.142Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/connectors/trade-area",
+      "method": "GET",
+      "at": "2026-12-01T14:48:15.142Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/service-connections/github/status",
+      "method": "GET",
+      "at": "2026-12-01T14:48:15.537Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/service-connections/github/disconnect",
+      "method": "POST",
+      "at": "2026-12-01T14:48:16.436Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/service-connections",
+      "method": "GET",
+      "at": "2026-12-01T14:48:16.520Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/external-dispatch/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:48:16.553Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/enterprise-materials",
+      "method": "GET",
+      "at": "2026-12-01T14:48:20.281Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T14:48:20.290Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/service-connections",
+      "method": "GET",
+      "at": "2026-12-01T14:48:20.291Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/connectors/trade-area",
+      "method": "GET",
+      "at": "2026-12-01T14:48:20.339Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:48:20.343Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:48:20.344Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:48:20.344Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:48:20.345Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T14:48:20.345Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/sap-method-extractions",
+      "method": "GET",
+      "at": "2026-12-01T14:48:20.346Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T14:48:20.351Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/events",
+      "method": "GET",
+      "at": "2026-12-01T14:48:20.352Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464",
+      "method": "GET",
+      "at": "2026-12-01T14:48:21.346Z"
+    },
+    {
+      "url": "http://127.0.0.1:44963/api/projects/e8e4a769-db1d-4a85-a3ae-9fbe1542a1a9/tasks/6e2e1250-2749-4b7e-b2aa-ed2010028464/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T14:48:22.086Z"
+    }
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,21 @@
+# Preserve exact synthetic raw evidence bytes; individual capture paths only.
+"evidence/preparation/independent-ui/dom/r02-asset-error.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-asset-mapping.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-asset-method.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-asset-missing.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-asset-revoked.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-asset-semantic.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-asset-skill.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-assets-1024-dark.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-assets-1024-light.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-assets-1440-dark.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-assets-1440-light.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-assets-390-dark.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-assets-390-light.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-assets-empty.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-graph.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-mcp-offline.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-skill-identity.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/dom/r02-skill-reference.txt" whitespace=-blank-at-eol
+"evidence/preparation/independent-ui/matrix.tsv" -text whitespace=cr-at-eol
+"evidence/preparation/independent-ui/raw/tasks-metadata.diff" whitespace=-blank-at-eol,-blank-at-eof

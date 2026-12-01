@@ -1,0 +1,21 @@
+✔ Independent confirmation refuses private to public with zero durable effects (42.609266ms)
+ℹ {"displayed":"private","actual":"public","associationWrites":0,"grants":0,"works":0,"transport":0}
+✔ Independent confirmation refuses public to private with zero durable effects (43.49966ms)
+ℹ {"displayed":"public","actual":"private","associationWrites":0,"grants":0,"works":0,"transport":0}
+✔ Independent confirmation refuses unknown to public with zero durable effects (11.930591ms)
+ℹ {"displayed":"unknown","actual":"public","associationWrites":0,"grants":0,"works":0,"transport":0}
+✔ Independent confirmation refuses private to unknown with zero durable effects (23.419952ms)
+ℹ {"displayed":"private","actual":"unknown","associationWrites":0,"grants":0,"works":0,"transport":0}
+✔ Independent confirmation refuses unknown to unknown with zero durable effects (9.095157ms)
+ℹ {"displayed":"unknown","actual":"unknown","associationWrites":0,"grants":0,"works":0,"transport":0}
+✔ Independent public grant publication with current public (46.617318ms)
+✔ Independent public grant publication with current private (23.368077ms)
+✔ Independent public grant publication with current unknown (17.959184ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 495.277437
