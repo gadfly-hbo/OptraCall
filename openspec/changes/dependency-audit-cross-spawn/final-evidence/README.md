@@ -23,7 +23,7 @@ main 中 spec/tasks/result 保留 PR 前及首轮CI续修时的固定快照，�
 
 - [PR成功完整日志](pr-46621154135.log.gz)、[main成功完整日志](main-46626650386.log.gz)，`gzip -dc <file.gz>`可直接读取。
 - [manifest](manifest.json)列原始解压字节数/摘要、固定产品身份及所有归档文件身份。日志仅将GitHub已解码输出CRLF归一为LF并保留一个尾换行，没有筛掉失败、跳过或警告。
-- 首轮失败和作者对照的31份原始gzip在父目录 [evidence/manifest.json](../evidence/manifest.json)，已随main提交保全；独立两轮均实际从GitHub读回并解压核对。两次独立报告和关键原文的永久Issue回执分别为 [7306656477](https://github.com/gadfly-hbo/OptraCall/issues/171#issuecomment-7306656477)、[7307508372](https://github.com/gadfly-hbo/OptraCall/issues/171#issuecomment-7307508372)。
+- 首轮失败和作者对照的31份原始gzip在父目录 [evidence/manifest.json](../evidence/manifest.json)，已随main提交保全；两轮独立复核均实际解压各阶段全部证据核对manifest，并从GitHub读回对应固定manifest及代表性完整日志。首轮当时15份，续修后31份，不宣称两轮分别远端读取全部31份。两次独立报告和关键原文的永久Issue回执分别为 [7306656477](https://github.com/gadfly-hbo/OptraCall/issues/171#issuecomment-7306656477)、[7307508372](https://github.com/gadfly-hbo/OptraCall/issues/171#issuecomment-7307508372)。
 
 责任方为PM；本证据只含公开依赖及隔离合成测试，不含真实模型/账号/业务资料。后续读回须核固定提交，不只确认路径存在。源码、原报告、原FAIL与独立复核自身的缓存/安装布局偏差均保留。
 
