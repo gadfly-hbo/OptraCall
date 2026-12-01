@@ -1,0 +1,5 @@
+
+> optracall@0.1.0-mvp.4 typecheck
+> tsc --noEmit
+
+typecheck_exit=0

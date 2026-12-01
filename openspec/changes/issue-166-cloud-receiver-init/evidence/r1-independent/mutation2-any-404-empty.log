@@ -1,0 +1,41 @@
+{"rootMode":"normal","actual":{"ready":true,"checks":{"config":"pass","workflowFile":"pass","stateRef":"pass","protection":"pass","runRelationship":"pass"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T06:49:49.631Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: normal (457.266625ms)
+{"rootMode":"canonical200","actual":{"ready":true,"checks":{"config":"pass","workflowFile":"pass","stateRef":"pass","protection":"pass","runRelationship":"pass"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T06:49:50.156Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: canonical200 (516.41025ms)
+{"rootMode":"canonical404","actual":{"ready":true,"checks":{"config":"pass","workflowFile":"pass","stateRef":"pass","protection":"pass","runRelationship":"pass"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T06:49:50.603Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: canonical404 (467.022833ms)
+{"rootMode":"other404","actual":{"ready":true,"checks":{"config":"pass","workflowFile":"pass","stateRef":"pass","protection":"pass","runRelationship":"pass"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T06:49:50.998Z"}}
+✖ I166 R1 actual Host first sealed seq0 readiness: other404 (370.162416ms)
+{"rootMode":"canonical401","actual":{"ready":false,"reason":"run-unproven","checks":{"config":"pass","workflowFile":"unproven","stateRef":"pass","protection":"pass","runRelationship":"unproven"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T06:49:51.265Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: canonical401 (268.538334ms)
+{"rootMode":"canonical403","actual":{"ready":false,"reason":"run-unproven","checks":{"config":"pass","workflowFile":"unproven","stateRef":"pass","protection":"pass","runRelationship":"unproven"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T06:49:51.595Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: canonical403 (346.4265ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4003.338416
+
+✖ failing tests:
+
+test at tests/external-cloud-preserve-host.test.ts:356:121
+✖ I166 R1 actual Host first sealed seq0 readiness: other404 (370.162416ms)
+  AssertionError [ERR_ASSERTION]: only the exact canonical empty-tree 404 is compatible through the real Host callback
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-166-cloud-receiver-init/.local/issue-166-r1-review/mutant/tests/external-cloud-preserve-host.test.ts:361:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+mutation2_exit=1

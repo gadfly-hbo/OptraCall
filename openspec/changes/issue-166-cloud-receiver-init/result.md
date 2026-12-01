@@ -1,6 +1,6 @@
 # Issue #166 · 结果与证据索引
 
-状态：首审 R1 返工已GREEN，待完整检查与独立预检。固定验收见 [spec](spec.md)，进度见 [tasks](tasks.md)。
+状态：R1 返工验证完成，待二次交回 PM。固定验收见 [spec](spec.md)，进度见 [tasks](tasks.md)。
 
 ## 首审 R1 返工（当前候选）
 
@@ -8,7 +8,10 @@
 - 因果 RED：真实 Host 首笔 seq0 六对照 **5 PASS／1 FAIL**，仅 canonical404 失败：[r1-host-red.log](evidence/verification/r1-host-red.log)。
 - 最小修复：`external-cloud-pull.ts` 导出原 `mapRejection`，`server.ts` readiness 回调复用它把精确 `service_evidence_missing` 转为既有 `cloud_evidence_missing`；没有接受任意 Error/任意404，没有改 verified-state。
 - GREEN：同一真实 Host 六对照 **6/6 PASS**：[r1-host-green.log](evidence/verification/r1-host-green.log)。受影响回归 **183/183、0 skipped**：[r1-affected-regression.log](evidence/verification/r1-affected-regression.log)；`npm run typecheck` PASS。
-- 新候选完整检查与 R1 独立预检待记录；真实 GitHub 首登仍 NOT_RUN，审计沿 #171。
+- [R1 轻量档非作者预检](evidence/r1-independent/review.md)：**PASS，阻断/应修 0**；独立重跑 R1 六对照/pull回归/受影响183，对应变异①只杀canonical404、②只杀other404。复核者建议的具体树SHA断言已固定在 `a537c41aba599e7d1ac9e4208625e096bb76d6d7` 并重跑6/6。
+- 新候选 `npm run check`：**PASS**，4368 tests／4255 PASS／0 FAIL／113 skipped：[r1-full-check.log](evidence/verification/r1-full-check.log)。运行工作树包含 `a537c41` 的测试精确性修正，之后仅新增记录/证据；[精确构建](evidence/verification/r1-exact-build.log)为 `Trial build: 0.1.0-mvp.4 a537c41`。
+- [ready UI 真实产品回执](evidence/product/r1-ready-receipt.md)：1440/1024/390亮及390暗均已实际查看，一次点击仅一次本地POST；ready注入点与R1真实connector链分别记录。
+- 真实 GitHub 首登仍 NOT_RUN，审计沿 #171；PR前用户截图确认和PM最终复核仍待执行。
 
 
 ## 当前身份
@@ -49,7 +52,7 @@
 | I166-03 | PASS（合成真实产品） | Host DTO、组件零自动 POST/单次点击；真实 App 三宽亮暗和一次 POST；首笔ready由R1 Host测试补足 | 无真实 ready 账号联调；既有网格差异单列 |
 | I166-04 | PASS | CLI 白名单 reason/stage/HTTP、未知端点与任意异常脱敏测试 | 原真实失败 run 保留；真实新 run NOT_RUN |
 | I166-05 | PASS（文档） | 根建立/远端校验、register/claim、C/W/签名/保护/run 证明和诊断表 | 模板未执行，不自动改权限/发单 |
-| I166-06 | 待R1独立预检 | R1真实Host修复与183回归已完成；新候选完整检查和独立预检待记录 | 首轮历史PASS不覆盖R1；审计FAIL、真实平台/模型/设备NOT_RUN不改写 |
+| I166-06 | PASS（R1轻量预检） | 新候选完整检查、ready UI、依赖版本、四原则和R1独立预检均有证据 | 首轮历史PASS不覆盖R1；审计FAIL、真实平台/模型/设备NOT_RUN不改写 |
 
 ## 独立预检的非阻断线索
 
