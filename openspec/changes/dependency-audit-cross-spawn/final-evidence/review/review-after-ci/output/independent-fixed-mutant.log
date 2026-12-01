@@ -1,0 +1,26 @@
+✖ RCR03 simultaneous preparations cannot compete for the same foreground delegation (9898.977119ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10417.419898
+
+✖ failing tests:
+
+test at tests/subagent-runtime.test.ts:352:1
+✖ RCR03 simultaneous preparations cannot compete for the same foreground delegation (9898.977119ms)
+  AssertionError [ERR_ASSERTION]: the second preparation is rejected while the first is still held
+      at until (file:///workspace/issue171-independent-review/review-after-ci/fixed-mutant/tests/subagent-runtime.test.ts:22:29)
+      at async TestContext.<anonymous> (file:///workspace/issue171-independent-review/review-after-ci/fixed-mutant/tests/subagent-runtime.test.ts:384:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,44 @@
+✔ adapter forwards SDK transport messages to Pi listeners and unsubscribes (1.461688ms)
+✔ adapter send dispatches to the linked SDK end and fans out errors/close (0.384787ms)
+✔ adapter does not dispatch a send after the Pi signal is already aborted (0.355927ms)
+✔ bridge performs a real initialize + tools/list and exposes semantic_context (19.42333ms)
+✔ bridge callSemanticContext passes action/input/_meta binding and returns Host body/version/hash (7.752812ms)
+✔ bridge exposes an observable tools/call count proving the compatible tool is actually invoked (2.967032ms)
+✔ bridge propagates a Host denial code without letting _meta bypass it (3.246071ms)
+✔ bridge maps a mid-call cancellation to the semantic error code (34.952439ms)
+✔ bridge rejects new and in-flight calls after close, refusing late content (1.618799ms)
+✔ an eligible worker never silently bypasses MCP after bridge construction fails (10.645296ms)
+✔ bridge registers exactly the capability-selected read-only tools (5.360398ms)
+✔ studio_assets forwards catalog/read/read-source and refuses write or non-listed actions with zero Host IO (3.828685ms)
+✔ sap_method_source forwards every read-only action and refuses anything else with zero Host IO (2.911687ms)
+✔ task_skill routes through the MCP handler, keeps pagination params and preserves typed failure codes (3.103426ms)
+✔ calling a tool the capability set did not register fails instead of widening the surface (1.783636ms)
+✔ bridge source uses only public registration and never overwrites official instances/prototypes (17.676343ms)
+✔ R2: unsupported SDK version rejects before evaluating the fixed internal MCP module (270.193921ms)
+✔ R2: missing fixed internal MCP module reports a stable compatibility error when requested (146.303359ms)
+✔ R2: absent or non-function MCP loader exports are explicit compatibility failures (322.615431ms)
+✔ R2: the fixed original parser receives unchanged options and preserves configuration errors (203.157478ms)
+✔ R2: actual parser execution failures retain their own error instead of becoming empty config (164.413913ms)
+✔ native Pi HTTP discovery/pages, trusted GitHub ID/repository verification and exact tool whitelist are used (121.754523ms)
+✔ outside repositories, tool expansion, scope widening and changed schemas stop before tool effects (29.533303ms)
+✔ GitHub query scope cannot be widened by alternate repo, OR, org/user, quote or escaped filter (0.790366ms)
+✔ lost native MCP write result is UNKNOWN and no automatic replay occurs (23.10341ms)
+✔ native OAuth rejection, identity failure, bounded body, cancelled and stale calls expose only safe failures (26.03315ms)
+✔ native failed retirement is preserved and retries only session DELETE after explicit lifecycle close (20.683379ms)
+✔ official Gmail reply/forward and label tools are intersected with chosen scopes; filters/trash/new tools stay excluded (0.790051ms)
+✔ OAuth rotated access and refresh tokens are redacted after a tool-local 401 refresh (25.105032ms)
+✔ Feishu native user/tenant/app identity and partial admin tool allowance are verified independently (26.215502ms)
+✔ Feishu existing-document edits require a discovered expected-version precondition (0.592296ms)
+✔ remote description and annotation changes revoke the frozen catalog before tool dispatch (24.159652ms)
+✔ GitHub merge requires exact confirmed SHA and verifies the current trusted PR head before native atomic merge (40.792815ms)
+✔ Gmail manage scope cannot apply or remove reserved trash/spam labels through ordinary label tools (0.817787ms)
+✔ OAuth refreshed during discovery cannot leak the new token through a frozen schema or metadata (39.715382ms)
+✔ Gmail draft subject/body and label display names may contain literal TRASH or SPAM (13.221927ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1580.747249

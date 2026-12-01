@@ -1,0 +1,33 @@
+✖ RCR03 simultaneous preparations cannot compete for the same foreground delegation (2056.63901ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2526.225113
+
+✖ failing tests:
+
+test at tests/subagent-runtime.test.ts:351:1
+✖ RCR03 simultaneous preparations cannot compete for the same foreground delegation (2056.63901ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /report_calculation_preparing/. Input:
+  
+  'Script completed\n' +
+    'Wall time 0.4 seconds\n' +
+    'Output:\n' +
+    '\n' +
+    '["{\\"type\\":\\"optracall.report-calculation-review\\",\\"version\\":1,\\"requestId\\":\\"rcr-parallel-prepare\\",\\"toolCallId\\":\\"parallel-prepare/1\\",\\"sessionId\\":\\"01a23107-b668-7149-8bf5-2b1196a3ef51\\",\\"outcome\\":\\"completed\\",\\"receipt\\":{\\"report\\":{\\"path\\":\\"060_reports/first.md\\"}},\\"text\\":\\"ONE_PARALLEL_REVIEW\\"}",{"error":"Error: report_calculation_already_attempted"}]'
+  
+      at TestContext.<anonymous> (file:///workspace/issue171-independent-review/review-after-ci/old-late/tests/subagent-runtime.test.ts:383:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Script completed\nWall time 0.4 seconds\nOutput:\n\n["{\\"type\\":\\"optracall.report-calculation-review\\",\\"version\\":1,\\"requestId\\":\\"rcr-parallel-prepare\\",\\"toolCallId\\":\\"parallel-prepare/1\\",\\"sessionId\\":\\"01a23107-b668-7149-8bf5-2b1196a3ef51\\",\\"outcome\\":\\"completed\\",\\"receipt\\":{\\"report\\":{\\"path\\":\\"060_reports/first.md\\"}},\\"text\\":\\"ONE_PARALLEL_REVIEW\\"}",{"error":"Error: report_calculation_already_attempted"}]',
+    expected: /report_calculation_preparing/,
+    operator: 'match',
+    diff: 'simple'
+  }

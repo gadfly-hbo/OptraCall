@@ -1,0 +1,62 @@
+✔ D171 public cross-spawn sync preserves literal arguments without a shell (163.939634ms)
+✔ D171 public cross-spawn async preserves literal arguments without a shell (139.951851ms)
+✔ D171 public cross-spawn preserves ENOENT and a nonzero child exit (100.222771ms)
+✔ D171 public cross-spawn forwards abort and waits for the child to close (201.575205ms)
+✔ D171 MCP SDK public stdio transport starts, exchanges tools and closes with the new dependency (85.826744ms)
+✔ D171 actual Pi SDK loads its unchanged stdio MCP client, calls a tool and reaps the server (1737.63119ms)
+✔ R3: actual SDK MCP StreamableHTTP JSON initializes, calls and closes via the installed dispatcher (1610.001535ms)
+✔ R3: actual SDK MCP StreamableHTTP SSE initializes, calls and closes via the installed dispatcher (1618.376323ms)
+✔ R3: MCP HTTP cancellation sends the matching cancellation and a late result cannot enter the next explicit run (1926.304579ms)
+✔ R3: MCP HTTP http-error is returned as a tool error without secret persistence or POST replay (1608.317886ms)
+✔ R3: MCP HTTP disconnect is returned as a tool error without secret persistence or POST replay (1343.210721ms)
+✔ R3: trusted synthetic TLS MCP uses the same real SDK HTTP path with certificate verification enabled (1527.308187ms)
+✔ R3: actual model HTTPS handshake trusted (1877.762154ms)
+✔ R3: actual model HTTPS handshake untrusted-ca (1814.411714ms)
+✔ R3: actual model HTTPS handshake hostname-mismatch (1745.078727ms)
+✔ R3: actual SDK pre-header wait is bounded by its request timer and preserves an unknown transport cause without replay (1711.499346ms)
+✔ R3: the original undici dispatcher independently enforces a real headers timeout without an SDK timer (1129.561507ms)
+✔ R3: a local TCP accept without TLS completion reaches the original real UND_ERR_CONNECT_TIMEOUT (11738.88161ms)
+✔ RCR02/03 a qualified parent gets one fixed-material foreground review before its final response (1818.276728ms)
+ℹ Captured requests at /workspace/issue171-independent-review/review-after-ci/source/.local/task-agent-capabilities/runtime/subagent-r8eTws/requests.json
+✔ RCR03 admits at most one attempt and legacy or no-report turns have accurate native status (1739.761594ms)
+ℹ Captured requests at /workspace/issue171-independent-review/review-after-ci/source/.local/task-agent-capabilities/runtime/subagent-VCiYCi/requests.json
+✔ RCR03 a legal codemode child call preserves exact review evidence in the parent native record (1889.383847ms)
+ℹ Captured requests at /workspace/issue171-independent-review/review-after-ci/source/.local/task-agent-capabilities/runtime/subagent-FwpN5C/requests.json
+✔ RCR05/06 the actual calculation child cannot read or execute beyond fixed material (1796.571535ms)
+ℹ Captured requests at /workspace/issue171-independent-review/review-after-ci/source/.local/task-agent-capabilities/runtime/subagent-u3VFGM/requests.json
+✔ RCR09 cancelled review cannot return a late opinion or dispatch a final reply (1289.379765ms)
+ℹ Captured requests at /workspace/issue171-independent-review/review-after-ci/source/.local/task-agent-capabilities/runtime/subagent-7MWvAs/requests.json
+✔ RCR09 revoked review cannot return a late opinion or dispatch a final reply (1251.501357ms)
+ℹ Captured requests at /workspace/issue171-independent-review/review-after-ci/source/.local/task-agent-capabilities/runtime/subagent-evG5Po/requests.json
+✔ RCR09 a material preparation failure records failed without inventing a child request (1334.475964ms)
+ℹ Captured requests at /workspace/issue171-independent-review/review-after-ci/source/.local/task-agent-capabilities/runtime/subagent-K4mlwv/requests.json
+✔ RCR03 a corrected material selection can prepare again before the one actual child dispatch (1580.559141ms)
+ℹ Captured requests at /workspace/issue171-independent-review/review-after-ci/source/.local/task-agent-capabilities/runtime/subagent-PonwKR/requests.json
+✔ RCR03 simultaneous preparations cannot compete for the same foreground delegation (1828.467915ms)
+ℹ Captured requests at /workspace/issue171-independent-review/review-after-ci/source/.local/task-agent-capabilities/runtime/subagent-ms1aJx/requests.json
+✔ RCR03 a failed actual child startup consumes the delegation slot (1604.940491ms)
+ℹ Captured requests at /workspace/issue171-independent-review/review-after-ci/source/.local/task-agent-capabilities/runtime/subagent-kT0AC9/requests.json
+✔ task SDK delegates single, parallel and chain with fresh role contexts and the frozen parent model (1957.009604ms)
+✔ delegated tools execute actual read/bash/write under ordinary task policy (1227.506078ms)
+﹣ delegated tools execute actual read/bash/write under ordinary managed task policy (0.253625ms) # SKIP
+✔ parent cancellation aborts the actual child stream and reopening preserves the parent history without replay (2441.326775ms)
+✔ delegated output is redacted before parent IPC and native persistence (1231.437725ms)
+✔ business workspaces, closed text resources and protected execution exclude the delegation tool (3550.957953ms)
+✔ a role with read-only tools cannot execute a malicious write tool call (1188.028743ms)
+✔ a failed or empty child model result remains failed and stops the chain before the next role (1150.296982ms)
+﹣ parallel managed children may reuse a supplier tool-call id without colliding or mixing results (0.118389ms) # SKIP
+﹣ managed child tools cannot read credentials or native history or write beyond their scope (0.033498ms) # SKIP
+﹣ managed parent stop reclaims a child bash process before closing its execution journal (0.035671ms) # SKIP
+﹣ a lost managed child execution result remains failed even after child and parent model success text (0.033137ms) # SKIP
+✔ a narrowed role retains codemode read but cannot invoke omitted write indirectly in unmanaged execution (1485.103182ms)
+﹣ a narrowed role retains codemode read but cannot invoke omitted write indirectly in managed execution (0.206275ms) # SKIP
+✔ ordinary public session owners retain failed child disposal until an explicit successful cleanup retry (2577.054298ms)
+✔ ordinary child model failure remains a result and does not quarantine a clean public owner (1294.007798ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 6
+ℹ todo 0
+ℹ duration_ms 34956.956427
