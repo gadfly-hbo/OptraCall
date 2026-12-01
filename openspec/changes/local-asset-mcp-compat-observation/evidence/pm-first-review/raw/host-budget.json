@@ -1,0 +1,511 @@
+{
+  "startedAt": "2026-12-01T16:04:15.544Z",
+  "entries": [
+    {
+      "taskId": "13a46d33-5722-450e-8b97-c0dd74394a2e",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/13a46d33-5722-450e-8b97-c0dd74394a2e/sessions/2026-12-01T16-04-16-791Z_01a23259-8315-7598-8d08-57a4c4838288.jsonl",
+      "sessionId": "01a23259-8315-7598-8d08-57a4c4838288",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "af85b9ad-5df5-4080-99f9-8e0d8eb2c70a",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/af85b9ad-5df5-4080-99f9-8e0d8eb2c70a/sessions/2026-12-01T16-04-18-065Z_01a23259-8810-711c-8f8f-6bdb1806d9d7.jsonl",
+      "sessionId": "01a23259-8810-711c-8f8f-6bdb1806d9d7",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "dd5b015c-0c66-4d4a-8950-529bf75df10f",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/dd5b015c-0c66-4d4a-8950-529bf75df10f/sessions/2026-12-01T16-04-19-236Z_01a23259-8ca3-7728-a704-d1fb6b008e42.jsonl",
+      "sessionId": "01a23259-8ca3-7728-a704-d1fb6b008e42",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "7591e220-fc7b-41f4-925d-fdcb1aaf98e4",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/7591e220-fc7b-41f4-925d-fdcb1aaf98e4/sessions/2026-12-01T16-04-20-401Z_01a23259-9130-72c1-a5a5-444dc8b18e56.jsonl",
+      "sessionId": "01a23259-9130-72c1-a5a5-444dc8b18e56",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "aee3dd94-cf36-4ec9-aa26-ec0951094d10",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/aee3dd94-cf36-4ec9-aa26-ec0951094d10/sessions/2026-12-01T16-04-21-596Z_01a23259-95db-77f3-97d5-943d1f92db03.jsonl",
+      "sessionId": "01a23259-95db-77f3-97d5-943d1f92db03",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "996fb292-59e6-47c1-ab94-df1f0789cb74",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/996fb292-59e6-47c1-ab94-df1f0789cb74/sessions/2026-12-01T16-04-22-764Z_01a23259-9a6c-7657-ad53-0d22abebbb69.jsonl",
+      "sessionId": "01a23259-9a6c-7657-ad53-0d22abebbb69",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "ac732e5d-a602-4f4f-b01c-6d5a3bbce121",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/ac732e5d-a602-4f4f-b01c-6d5a3bbce121/sessions/2026-12-01T16-04-23-916Z_01a23259-9eeb-776b-a89d-4f33ed6530a0.jsonl",
+      "sessionId": "01a23259-9eeb-776b-a89d-4f33ed6530a0",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "2b78278b-de10-4736-9d1f-676c91650204",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/2b78278b-de10-4736-9d1f-676c91650204/sessions/2026-12-01T16-04-25-064Z_01a23259-a368-71e2-a7f4-7536417a5632.jsonl",
+      "sessionId": "01a23259-a368-71e2-a7f4-7536417a5632",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "88dcc3a9-ac32-4cf1-a05e-e9b451f8e14c",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/88dcc3a9-ac32-4cf1-a05e-e9b451f8e14c/sessions/2026-12-01T16-04-26-238Z_01a23259-a7fd-7231-9ce5-43a7bdae6327.jsonl",
+      "sessionId": "01a23259-a7fd-7231-9ce5-43a7bdae6327",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "7c964561-f495-4933-8ee8-eb92739705b2",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/7c964561-f495-4933-8ee8-eb92739705b2/sessions/2026-12-01T16-04-27-430Z_01a23259-aca5-7433-8ab6-97b36e0586dc.jsonl",
+      "sessionId": "01a23259-aca5-7433-8ab6-97b36e0586dc",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "abae2fd5-1d20-412c-a694-47b06a8105d9",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/abae2fd5-1d20-412c-a694-47b06a8105d9/sessions/2026-12-01T16-04-28-601Z_01a23259-b138-73c6-a8dd-1c535f035600.jsonl",
+      "sessionId": "01a23259-b138-73c6-a8dd-1c535f035600",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "995832d6-4030-4ea9-ba98-8a2113332e99",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/995832d6-4030-4ea9-ba98-8a2113332e99/sessions/2026-12-01T16-04-29-777Z_01a23259-b5d0-7782-ac00-224980ecc706.jsonl",
+      "sessionId": "01a23259-b5d0-7782-ac00-224980ecc706",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "a473be9f-86d8-40d4-bf8f-e8cd588100a0",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/a473be9f-86d8-40d4-bf8f-e8cd588100a0/sessions/2026-12-01T16-04-31-048Z_01a23259-bac7-738b-9d9c-465af9b66a9a.jsonl",
+      "sessionId": "01a23259-bac7-738b-9d9c-465af9b66a9a",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "2ac0ddd7-86f8-49e2-a1ee-065ae853ee94",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/2ac0ddd7-86f8-49e2-a1ee-065ae853ee94/sessions/2026-12-01T16-04-32-252Z_01a23259-bf7b-73fb-874b-5a57531b717d.jsonl",
+      "sessionId": "01a23259-bf7b-73fb-874b-5a57531b717d",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "4ab454be-6bf6-4f20-bbc6-67d1b588e7b0",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/4ab454be-6bf6-4f20-bbc6-67d1b588e7b0/sessions/2026-12-01T16-04-33-329Z_01a23259-c3b0-7067-b71a-6727509d5611.jsonl",
+      "sessionId": "01a23259-c3b0-7067-b71a-6727509d5611",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "cd6573d0-4c96-464a-9826-5ac7d73a9efb",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/cd6573d0-4c96-464a-9826-5ac7d73a9efb/sessions/2026-12-01T16-04-34-458Z_01a23259-c819-771c-b9ef-84aa56705b49.jsonl",
+      "sessionId": "01a23259-c819-771c-b9ef-84aa56705b49",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "ae788d00-cc20-428d-8cd1-0664e6122435",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/ae788d00-cc20-428d-8cd1-0664e6122435/sessions/2026-12-01T16-04-35-612Z_01a23259-cc9b-75f7-b819-9fb012e19aed.jsonl",
+      "sessionId": "01a23259-cc9b-75f7-b819-9fb012e19aed",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "2b2ff0f8-f88c-4b3b-ad58-4fa141a7baea",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/2b2ff0f8-f88c-4b3b-ad58-4fa141a7baea/sessions/2026-12-01T16-04-36-849Z_01a23259-d170-7297-945c-56d81a09fd0c.jsonl",
+      "sessionId": "01a23259-d170-7297-945c-56d81a09fd0c",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "a2c60abe-dfce-43bf-b85c-3102ebb278aa",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/a2c60abe-dfce-43bf-b85c-3102ebb278aa/sessions/2026-12-01T16-04-38-027Z_01a23259-d60a-70e9-a408-329769afd82a.jsonl",
+      "sessionId": "01a23259-d60a-70e9-a408-329769afd82a",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "taskId": "19a4df39-f898-489f-a2fd-ec1e3be558e7",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/19a4df39-f898-489f-a2fd-ec1e3be558e7/sessions/2026-12-01T16-04-39-250Z_01a23259-dad1-7105-8af0-6a87b20b0196.jsonl",
+      "sessionId": "01a23259-dad1-7105-8af0-6a87b20b0196",
+      "caps": {
+        "tools": [
+          "semantic_context",
+          "studio_assets"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    }
+  ],
+  "before": {
+    "core": {
+      "github": {
+        "status": "disconnected",
+        "verified": false
+      },
+      "protectedMcp": {
+        "available": false,
+        "reason": "protected_mcp_endpoint_not_mounted"
+      },
+      "executorClosedLoop": {
+        "verified": false,
+        "reason": "executor_closed_loop_not_exercised"
+      }
+    },
+    "optional": {
+      "optional": true,
+      "defaultState": "integration_unverified",
+      "connection": "local-workbuddy",
+      "ready": false,
+      "verification": {
+        "apiOnline": "unverified",
+        "connector": "unverified",
+        "joint": "unverified"
+      },
+      "quota": {
+        "limit": 3
+      }
+    },
+    "cloudReceiver": {
+      "ready": false,
+      "configured": false,
+      "reason": "cloud_receiver_not_configured"
+    },
+    "localMcp": {
+      "observedAt": "2026-12-01T15:55:09.404Z",
+      "projectId": "6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d",
+      "taskId": "a7679e4c-87a4-4713-b129-02147da05161",
+      "sessionId": "01a23251-26ff-7368-8a4a-ca1a92c46ca1",
+      "requestId": "8f91bf66-4b0d-4099-9f2e-41e9d40d721e",
+      "lifecycle": "historical",
+      "source": "native-history",
+      "tools": [
+        "semantic_context",
+        "studio_assets"
+      ],
+      "clientCalls": 1,
+      "serverHandlerCalls": 1,
+      "failedCalls": 0,
+      "cancelledCalls": 0,
+      "validationFailures": 0,
+      "directCalls": 1,
+      "codemodeCalls": 0
+    }
+  },
+  "beforeRestart": {
+    "core": {
+      "github": {
+        "status": "disconnected",
+        "verified": false
+      },
+      "protectedMcp": {
+        "available": false,
+        "reason": "protected_mcp_endpoint_not_mounted"
+      },
+      "executorClosedLoop": {
+        "verified": false,
+        "reason": "executor_closed_loop_not_exercised"
+      }
+    },
+    "optional": {
+      "optional": true,
+      "defaultState": "integration_unverified",
+      "connection": "local-workbuddy",
+      "ready": false,
+      "verification": {
+        "apiOnline": "unverified",
+        "connector": "unverified",
+        "joint": "unverified"
+      },
+      "quota": {
+        "limit": 3
+      }
+    },
+    "cloudReceiver": {
+      "ready": false,
+      "configured": false,
+      "reason": "cloud_receiver_not_configured"
+    },
+    "localMcp": {
+      "observedAt": "2026-12-01T16:04:39.309Z",
+      "projectId": "6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d",
+      "taskId": "19a4df39-f898-489f-a2fd-ec1e3be558e7",
+      "sessionId": "01a23259-dad1-7105-8af0-6a87b20b0196",
+      "lifecycle": "live",
+      "source": "live-session",
+      "tools": [
+        "semantic_context",
+        "studio_assets"
+      ],
+      "clientCalls": 0,
+      "serverHandlerCalls": 0,
+      "failedCalls": 0,
+      "cancelledCalls": 0,
+      "validationFailures": 0,
+      "directCalls": 0,
+      "codemodeCalls": 0
+    }
+  },
+  "afterRestart": {
+    "core": {
+      "github": {
+        "status": "disconnected",
+        "verified": false
+      },
+      "protectedMcp": {
+        "available": false,
+        "reason": "protected_mcp_endpoint_not_mounted"
+      },
+      "executorClosedLoop": {
+        "verified": false,
+        "reason": "executor_closed_loop_not_exercised"
+      }
+    },
+    "optional": {
+      "optional": true,
+      "defaultState": "integration_unverified",
+      "connection": "local-workbuddy",
+      "ready": false,
+      "verification": {
+        "apiOnline": "unverified",
+        "connector": "unverified",
+        "joint": "unverified"
+      },
+      "quota": {
+        "limit": 3
+      }
+    },
+    "cloudReceiver": {
+      "ready": false,
+      "configured": false,
+      "reason": "cloud_receiver_not_configured"
+    },
+    "localMcp": null
+  },
+  "endedAt": "2026-12-01T16:04:41.049Z"
+}

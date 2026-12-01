@@ -1,0 +1,14 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '设置', exact: true })[22m
+
+    at settings (/workspace/issue168-first-independent/ui-host.ts:23:125)
+    at async file:///workspace/issue168-first-independent/ui-host.ts:40:23 {
+  name: 'TimeoutError'
+}
+
+Node.js v25.9.0

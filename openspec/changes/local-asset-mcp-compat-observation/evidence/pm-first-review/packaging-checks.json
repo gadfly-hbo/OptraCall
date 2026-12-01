@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scope": "evidence-only archive",
+  "baseHead": "618786714696a65cdb1b834339efc4d9e4e50766",
+  "branch": "codex/issue-168-pm-review-r1",
+  "stagedScopeOnly": true,
+  "productFilesModified": false,
+  "commitPushGitHubPerformed": false,
+  "whitespaceCheck": {
+    "command": "git diff --cached --check",
+    "exitCode": 2,
+    "stdout": "openspec/changes/local-asset-mcp-compat-observation/evidence/pm-first-review/candidate-files/tests/external-settings-v2-ui.test.ts:331: new blank line at EOF.\nopenspec/changes/local-asset-mcp-compat-observation/evidence/pm-first-review/candidate-files/tests/local-asset-mcp-runtime.test.ts:426: new blank line at EOF.\nopenspec/changes/local-asset-mcp-compat-observation/evidence/pm-first-review/raw/full.diff:138: trailing whitespace.\n+ \nopenspec/changes/local-asset-mcp-compat-observation/evidence/pm-first-review/raw/full.diff:147: trailing whitespace.\n+ \nopenspec/changes/local-asset-mcp-compat-observation/evidence/pm-first-review/raw/full.diff:151: trailing whitespace.\n+ \nopenspec/changes/local-asset-mcp-compat-observation/evidence/pm-first-review/raw/full.diff:337: trailing whitespace.\n+ \nopenspec/changes/local-asset-mcp-compat-observation/evidence/pm-first-review/raw/full.diff:346: trailing whitespace.\n+ \nopenspec/changes/local-asset-mcp-compat-observation/evidence/pm-first-review/raw/full.diff:843: trailing whitespace.\n+ \nopenspec/changes/local-asset-mcp-compat-observation/evidence/pm-first-review/raw/npm-ls.log:11: new blank line at EOF.\n",
+    "stderr": "",
+    "interpretation": "Preserved original bytes: two candidate test snapshots contain existing EOF blank lines, raw/full.diff contains original diff context whitespace. Do not normalize evidence or suppress the check."
+  },
+  "copyByteVerification": "PASS with --check-origins",
+  "credentialBoundary": "No Host auth.json/settings.json, connection databases, real credential source, node_modules, npm cache, tmp or full source were copied. JSON credential-value field scan found zero fields. Original script literals and native inputs are synthetic only. Official registry tar archives are public original packages.",
+  "indexCompletion": {
+    "initialInventoryCheck": "Detected 25 copied .log originals omitted by repository ignore rules during ordinary git add. Corrected with git add -f limited to this evidence directory. No original bytes or ignore rules changed.",
+    "expectedFinalStagedFiles": 239,
+    "originalCopies": 234
+  }
+}

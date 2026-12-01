@@ -1,0 +1,3 @@
+{"type":"session","version":3,"id":"01a23259-c3b0-7067-b71a-6727509d5611","timestamp":"2026-12-01T16:04:33.329Z","cwd":"/workspace/issue168-first-independent/ui-projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/020_clean"}
+{"type":"model_change","id":"9d337c7d","parentId":null,"timestamp":"2026-12-01T16:04:33.357Z","provider":"optracall-e61ed8bc-b2c9-4953-9dc9-5f26b3764394-1","modelId":"synthetic-review"}
+{"type":"thinking_level_change","id":"bda637ae","parentId":"9d337c7d","timestamp":"2026-12-01T16:04:33.357Z","thinkingLevel":"off"}

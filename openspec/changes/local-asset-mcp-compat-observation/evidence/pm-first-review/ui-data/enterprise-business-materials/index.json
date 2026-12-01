@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "storeId": "51c8cb10-2d8c-45c1-8e80-44de69bfc6ec",
+  "materials": [
+    {
+      "id": "d5f7493f-2e2e-4c79-9f22-5dec8ac7543f",
+      "version": 2,
+      "createdAt": "2026-12-01T15:55:07.725Z",
+      "updatedAt": "2026-12-01T15:55:07.732Z",
+      "enabled": true,
+      "activeRevisionId": "ce1ba7bd-9cdf-4c16-baf7-15ff705c5ec7",
+      "draft": {
+        "title": "独立合成依据",
+        "category": "",
+        "source": "",
+        "owner": "",
+        "scope": "",
+        "effectiveTime": "",
+        "sourceFileId": null,
+        "bodyFileId": "bb639667-ee5d-4789-9ab1-b6d0215c0baa",
+        "bodySha256": "ccc86e2b3e26d231db2384c44b177237ad7e15cfc962ac0104c524140e120d92",
+        "bodyBytes": 35
+      },
+      "revisions": [
+        {
+          "title": "独立合成依据",
+          "category": "",
+          "source": "",
+          "owner": "",
+          "scope": "",
+          "effectiveTime": "",
+          "sourceFileId": null,
+          "bodyFileId": "bb639667-ee5d-4789-9ab1-b6d0215c0baa",
+          "bodySha256": "ccc86e2b3e26d231db2384c44b177237ad7e15cfc962ac0104c524140e120d92",
+          "bodyBytes": 35,
+          "revisionId": "ce1ba7bd-9cdf-4c16-baf7-15ff705c5ec7",
+          "number": 1,
+          "createdAt": "2026-12-01T15:55:07.732Z"
+        }
+      ],
+      "files": []
+    }
+  ]
+}

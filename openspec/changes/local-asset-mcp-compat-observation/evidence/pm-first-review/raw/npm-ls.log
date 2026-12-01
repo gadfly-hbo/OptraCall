@@ -1,0 +1,11 @@
+optracall@0.1.0-mvp.4 /workspace/issue168-first-independent/source
+├─┬ @earendil-works/pi-coding-agent@1.4.0
+│ ├─┬ @earendil-works/pi-agent-core@1.4.0
+│ │ └── @earendil-works/pi-ai@1.4.0 deduped
+│ ├─┬ @earendil-works/pi-ai@1.4.0
+│ │ └─┬ @google/genai@2.21.0
+│ │   └── @modelcontextprotocol/sdk@1.32.2 deduped
+│ ├── @earendil-works/pi-codemode@1.4.0
+│ └── @earendil-works/pi-mcp@1.4.0
+└── @modelcontextprotocol/sdk@1.32.2
+

@@ -1,0 +1,12 @@
+[eval]:1
+import("./source/node_modules/@earendil-works/pi-ai/dist/index.js").then(x=>console.log(x.getModel("zai","glm-5.3-flash"))))
+                                                                                                                           ^
+Expression expected
+
+SyntaxError: Unexpected token ')'
+    at makeContextifyScript (node:internal/vm:194:14)
+    at compileScript (node:internal/process/execution:420:10)
+    at evalTypeScript (node:internal/process/execution:292:22)
+    at node:internal/main/eval_string:71:3
+
+Node.js v25.9.0

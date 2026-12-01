@@ -1,0 +1,24 @@
+{
+  "before": {
+    "observedAt": "2026-12-01T15:55:09.404Z",
+    "projectId": "6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d",
+    "taskId": "a7679e4c-87a4-4713-b129-02147da05161",
+    "sessionId": "01a23251-26ff-7368-8a4a-ca1a92c46ca1",
+    "requestId": "8f91bf66-4b0d-4099-9f2e-41e9d40d721e",
+    "lifecycle": "historical",
+    "source": "native-history",
+    "tools": [
+      "semantic_context",
+      "studio_assets"
+    ],
+    "clientCalls": 1,
+    "serverHandlerCalls": 1,
+    "failedCalls": 0,
+    "cancelledCalls": 0,
+    "validationFailures": 0,
+    "directCalls": 1,
+    "codemodeCalls": 0
+  },
+  "afterRestart": null,
+  "newOpenCount": 20
+}

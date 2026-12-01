@@ -1,0 +1,11 @@
+# Independent expectations before dynamic review
+
+Candidate 618786714696a65cdb1b834339efc4d9e4e50766; baseline 52024598549d400f12a2d693ab17897dd76f7edb. Review is read-only; all execution in archived source under this root.
+
+1. A root anyOf is legal JSON Schema. Capture actual Pi hook and final SDK requests before accepting any wire compatibility claim. Empty object must fail original SDK validation before bridge; direct and nested codemode legal calls must use original MCP and return precise source content. Preserve find/read/trace/graph, exact version/hash, pagination, revocation and current-run identity.
+2. Non-strict projection must convey valid parameter constraints, preserve actual branch capability and avoid inventing defaults. Strict and Anthropic serialization must be checked separately. Synthetic serialization success cannot establish GLM causal root or live compatibility.
+3. Real completed MCP round trips, handlers, validation failures, MCP errors and cancellations must remain distinct. Counts and native append must bind true run/session/owner; late callbacks must not pollute replacement resources.
+4. Recent proven observation must retain authentic source/time, distinguish live availability from currently executing work, historical/closed/failure/zero/unknown and remain correct after restart, close, refresh, cross task and expired cache. Historical evidence cannot become a current success merely because the owner opens a new session. Missing old fields stay unknown.
+5. Native reads retain trusted path/header protections and budget; derived state does not become a second authority. Store no source body, credential, sensitive path. No SDK patch, prototype/instance/loader rewrite, allowlist changes, parallel runtime or new user approvals.
+6. UI must be inspected in actual production components and frozen 7cc59ea57d16848667d3f743d37c743dfb5650d1 Demo at 1440x1000,1024x900,390x844 light/dark. Preserve affected settings/asset information architecture and navigation, exercise normal/failure/history/unknown. User PR screenshot confirmation remains pending and cannot be replaced by review.
+7. Preserve author RED/FAIL/NOT_RUN; no real model, private business, credentials, device, external writes or PR. #167 integration remains future work; review original #168 only.

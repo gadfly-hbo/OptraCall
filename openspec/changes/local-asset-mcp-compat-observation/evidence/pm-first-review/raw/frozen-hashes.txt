@@ -1,0 +1,4 @@
+fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c  openspec/changes/agent-brain-external-collaboration/v0.5/spec.md
+c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703  openspec/changes/agent-brain-external-collaboration/v0.5/tasks.md
+702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25  openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html
+0c66e3361289f38d1b59e27c0bd597e821d1eb213e6a4254c3d70b1c2700585f  openspec/changes/agent-brain-external-collaboration/v0.5/demo-guide.md

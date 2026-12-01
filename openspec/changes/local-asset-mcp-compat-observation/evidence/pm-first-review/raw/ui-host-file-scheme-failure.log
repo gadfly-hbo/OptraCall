@@ -1,0 +1,13 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///workspace/issue168-first-independent/demo/openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html#setup
+Call log:
+[2m  - navigating to "file:///workspace/issue168-first-independent/demo/openspec/changes/agent-brain-external-collaboration/v0.5/ui-demo.html#setup", waiting until "load"[22m
+
+    at /workspace/issue168-first-independent/ui-host.ts:34:13 {
+  name: 'Error'
+}
+
+Node.js v25.9.0

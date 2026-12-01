@@ -1,0 +1,82 @@
+[host_tool_failed e6717338-5730-4413-8987-a6380882b523] Error: Validation failed for tool "read_semantic_context": SYNTHETIC_MCP_BUSINESS_FAULT
+    at Object.semanticContext (file:///workspace/issue168-first-independent/probes.ts:16:498)
+    at file:///workspace/issue168-first-independent/source/src/agent/project-runtime.ts:274:721
+    at #personalRequest (file:///workspace/issue168-first-independent/source/src/agent/project-runtime.ts:310:7)
+    at ChildProcess.<anonymous> (file:///workspace/issue168-first-independent/source/src/agent/project-runtime.ts:338:81)
+    at ChildProcess.emit (node:events:521:24)
+    at emit (node:internal/child_process:956:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:91:21)
+{
+  "runs": {
+    "0": {
+      "tools": [
+        "semantic_context"
+      ],
+      "clientCalls": 0,
+      "serverHandlerCalls": 0,
+      "failedCalls": 0,
+      "cancelledCalls": 0,
+      "validationFailures": 1,
+      "directCalls": 0,
+      "codemodeCalls": 0
+    },
+    "1": {
+      "tools": [
+        "semantic_context"
+      ],
+      "clientCalls": 0,
+      "serverHandlerCalls": 0,
+      "failedCalls": 0,
+      "cancelledCalls": 0,
+      "validationFailures": 1,
+      "directCalls": 0,
+      "codemodeCalls": 0
+    },
+    "2": {
+      "tools": [
+        "semantic_context"
+      ],
+      "clientCalls": 1,
+      "serverHandlerCalls": 1,
+      "failedCalls": 1,
+      "cancelledCalls": 0,
+      "validationFailures": 1,
+      "directCalls": 1,
+      "codemodeCalls": 0
+    }
+  },
+  "handlerCalls": 1,
+  "mismatch": [
+    {
+      "args": {
+        "action": "read"
+      },
+      "wireAccepts": true,
+      "registeredAccepts": false,
+      "sdkError": "Error: Validation failed for tool \"read_semantic_context\":\n  - action: must be equal to constant\n  - target: must have required properties target\n  - root: must match a schema in anyOf\n\nReceived arguments:\n{\n  \"action\": \"read\"\n}"
+    },
+    {
+      "args": {
+        "action": "trace"
+      },
+      "wireAccepts": true,
+      "registeredAccepts": false,
+      "sdkError": "Error: Validation failed for tool \"read_semantic_context\":\n  - action: must be equal to constant\n  - target: must have required properties target\n  - root: must match a schema in anyOf\n\nReceived arguments:\n{\n  \"action\": \"trace\"\n}"
+    },
+    {
+      "args": {
+        "action": "find",
+        "target": {
+          "kind": "enterprise",
+          "storeId": "s",
+          "materialId": "m",
+          "revisionId": "r"
+        }
+      },
+      "wireAccepts": true,
+      "registeredAccepts": false,
+      "sdkError": "Error: Validation failed for tool \"read_semantic_context\":\n  - target: schema is false\n  - root: must not have additional properties\n  - action: must be equal to constant\n  - action: must be equal to constant\n  - action: must match a schema in anyOf\n  - root: must match a schema in anyOf\n\nReceived arguments:\n{\n  \"action\": \"find\",\n  \"target\": {\n    \"kind\": \"enterprise\",\n    \"storeId\": \"s\",\n    \"materialId\": \"m\",\n    \"revisionId\": \"r\"\n  }\n}"
+    }
+  ],
+  "strictUntouched": true
+}

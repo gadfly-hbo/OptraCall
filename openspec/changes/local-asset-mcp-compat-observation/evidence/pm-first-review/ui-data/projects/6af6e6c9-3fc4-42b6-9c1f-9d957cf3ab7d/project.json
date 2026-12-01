@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 2,
+  "id": "6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d",
+  "name": "独立复核合成项目",
+  "createdAt": "2026-12-01T15:55:07.706Z",
+  "updatedAt": "2026-12-01T16:04:39.297Z",
+  "configuration": {
+    "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+    "name": "Independent synthetic",
+    "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+    "model": "synthetic-review",
+    "baseUrl": "http://127.0.0.1:34689/v1",
+    "revision": 1,
+    "api": "openai-completions"
+  },
+  "uploads": [],
+  "archivedAt": null,
+  "tasks": [
+    {
+      "id": "a7679e4c-87a4-4713-b129-02147da05161",
+      "name": "合成资产观测任务",
+      "createdAt": "2026-12-01T15:55:07.716Z",
+      "updatedAt": "2026-12-01T16:00:08.434Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/a7679e4c-87a4-4713-b129-02147da05161/sessions/2026-12-01T15-55-08-929Z_01a23251-26ff-7368-8a4a-ca1a92c46ca1.jsonl",
+      "lastRun": {
+        "id": "8f91bf66-4b0d-4099-9f2e-41e9d40d721e",
+        "status": "completed",
+        "startedAt": "2026-12-01T15:55:07.755Z",
+        "settledAt": "2026-12-01T15:55:09.429Z"
+      },
+      "simulationTools": true
+    },
+    {
+      "id": "13a46d33-5722-450e-8b97-c0dd74394a2e",
+      "name": "预算复核空会话 0",
+      "createdAt": "2026-12-01T16:04:15.618Z",
+      "updatedAt": "2026-12-01T16:04:16.850Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/13a46d33-5722-450e-8b97-c0dd74394a2e/sessions/2026-12-01T16-04-16-791Z_01a23259-8315-7598-8d08-57a4c4838288.jsonl"
+    },
+    {
+      "id": "af85b9ad-5df5-4080-99f9-8e0d8eb2c70a",
+      "name": "预算复核空会话 1",
+      "createdAt": "2026-12-01T16:04:16.865Z",
+      "updatedAt": "2026-12-01T16:04:18.111Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/af85b9ad-5df5-4080-99f9-8e0d8eb2c70a/sessions/2026-12-01T16-04-18-065Z_01a23259-8810-711c-8f8f-6bdb1806d9d7.jsonl"
+    },
+    {
+      "id": "dd5b015c-0c66-4d4a-8950-529bf75df10f",
+      "name": "预算复核空会话 2",
+      "createdAt": "2026-12-01T16:04:18.120Z",
+      "updatedAt": "2026-12-01T16:04:19.279Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/dd5b015c-0c66-4d4a-8950-529bf75df10f/sessions/2026-12-01T16-04-19-236Z_01a23259-8ca3-7728-a704-d1fb6b008e42.jsonl"
+    },
+    {
+      "id": "7591e220-fc7b-41f4-925d-fdcb1aaf98e4",
+      "name": "预算复核空会话 3",
+      "createdAt": "2026-12-01T16:04:19.289Z",
+      "updatedAt": "2026-12-01T16:04:20.477Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/7591e220-fc7b-41f4-925d-fdcb1aaf98e4/sessions/2026-12-01T16-04-20-401Z_01a23259-9130-72c1-a5a5-444dc8b18e56.jsonl"
+    },
+    {
+      "id": "aee3dd94-cf36-4ec9-aa26-ec0951094d10",
+      "name": "预算复核空会话 4",
+      "createdAt": "2026-12-01T16:04:20.492Z",
+      "updatedAt": "2026-12-01T16:04:21.646Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/aee3dd94-cf36-4ec9-aa26-ec0951094d10/sessions/2026-12-01T16-04-21-596Z_01a23259-95db-77f3-97d5-943d1f92db03.jsonl"
+    },
+    {
+      "id": "996fb292-59e6-47c1-ab94-df1f0789cb74",
+      "name": "预算复核空会话 5",
+      "createdAt": "2026-12-01T16:04:21.658Z",
+      "updatedAt": "2026-12-01T16:04:22.810Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/996fb292-59e6-47c1-ab94-df1f0789cb74/sessions/2026-12-01T16-04-22-764Z_01a23259-9a6c-7657-ad53-0d22abebbb69.jsonl"
+    },
+    {
+      "id": "ac732e5d-a602-4f4f-b01c-6d5a3bbce121",
+      "name": "预算复核空会话 6",
+      "createdAt": "2026-12-01T16:04:22.819Z",
+      "updatedAt": "2026-12-01T16:04:23.964Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/ac732e5d-a602-4f4f-b01c-6d5a3bbce121/sessions/2026-12-01T16-04-23-916Z_01a23259-9eeb-776b-a89d-4f33ed6530a0.jsonl"
+    },
+    {
+      "id": "2b78278b-de10-4736-9d1f-676c91650204",
+      "name": "预算复核空会话 7",
+      "createdAt": "2026-12-01T16:04:23.977Z",
+      "updatedAt": "2026-12-01T16:04:25.111Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/2b78278b-de10-4736-9d1f-676c91650204/sessions/2026-12-01T16-04-25-064Z_01a23259-a368-71e2-a7f4-7536417a5632.jsonl"
+    },
+    {
+      "id": "88dcc3a9-ac32-4cf1-a05e-e9b451f8e14c",
+      "name": "预算复核空会话 8",
+      "createdAt": "2026-12-01T16:04:25.124Z",
+      "updatedAt": "2026-12-01T16:04:26.287Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/88dcc3a9-ac32-4cf1-a05e-e9b451f8e14c/sessions/2026-12-01T16-04-26-238Z_01a23259-a7fd-7231-9ce5-43a7bdae6327.jsonl"
+    },
+    {
+      "id": "7c964561-f495-4933-8ee8-eb92739705b2",
+      "name": "预算复核空会话 9",
+      "createdAt": "2026-12-01T16:04:26.299Z",
+      "updatedAt": "2026-12-01T16:04:27.477Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/7c964561-f495-4933-8ee8-eb92739705b2/sessions/2026-12-01T16-04-27-430Z_01a23259-aca5-7433-8ab6-97b36e0586dc.jsonl"
+    },
+    {
+      "id": "abae2fd5-1d20-412c-a694-47b06a8105d9",
+      "name": "预算复核空会话 10",
+      "createdAt": "2026-12-01T16:04:27.491Z",
+      "updatedAt": "2026-12-01T16:04:28.649Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/abae2fd5-1d20-412c-a694-47b06a8105d9/sessions/2026-12-01T16-04-28-601Z_01a23259-b138-73c6-a8dd-1c535f035600.jsonl"
+    },
+    {
+      "id": "995832d6-4030-4ea9-ba98-8a2113332e99",
+      "name": "预算复核空会话 11",
+      "createdAt": "2026-12-01T16:04:28.666Z",
+      "updatedAt": "2026-12-01T16:04:29.830Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/995832d6-4030-4ea9-ba98-8a2113332e99/sessions/2026-12-01T16-04-29-777Z_01a23259-b5d0-7782-ac00-224980ecc706.jsonl"
+    },
+    {
+      "id": "a473be9f-86d8-40d4-bf8f-e8cd588100a0",
+      "name": "预算复核空会话 12",
+      "createdAt": "2026-12-01T16:04:29.848Z",
+      "updatedAt": "2026-12-01T16:04:31.137Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/a473be9f-86d8-40d4-bf8f-e8cd588100a0/sessions/2026-12-01T16-04-31-048Z_01a23259-bac7-738b-9d9c-465af9b66a9a.jsonl"
+    },
+    {
+      "id": "2ac0ddd7-86f8-49e2-a1ee-065ae853ee94",
+      "name": "预算复核空会话 13",
+      "createdAt": "2026-12-01T16:04:31.149Z",
+      "updatedAt": "2026-12-01T16:04:32.298Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/2ac0ddd7-86f8-49e2-a1ee-065ae853ee94/sessions/2026-12-01T16-04-32-252Z_01a23259-bf7b-73fb-874b-5a57531b717d.jsonl"
+    },
+    {
+      "id": "4ab454be-6bf6-4f20-bbc6-67d1b588e7b0",
+      "name": "预算复核空会话 14",
+      "createdAt": "2026-12-01T16:04:32.307Z",
+      "updatedAt": "2026-12-01T16:04:33.369Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/4ab454be-6bf6-4f20-bbc6-67d1b588e7b0/sessions/2026-12-01T16-04-33-329Z_01a23259-c3b0-7067-b71a-6727509d5611.jsonl"
+    },
+    {
+      "id": "cd6573d0-4c96-464a-9826-5ac7d73a9efb",
+      "name": "预算复核空会话 15",
+      "createdAt": "2026-12-01T16:04:33.378Z",
+      "updatedAt": "2026-12-01T16:04:34.502Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/cd6573d0-4c96-464a-9826-5ac7d73a9efb/sessions/2026-12-01T16-04-34-458Z_01a23259-c819-771c-b9ef-84aa56705b49.jsonl"
+    },
+    {
+      "id": "ae788d00-cc20-428d-8cd1-0664e6122435",
+      "name": "预算复核空会话 16",
+      "createdAt": "2026-12-01T16:04:34.510Z",
+      "updatedAt": "2026-12-01T16:04:35.657Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/ae788d00-cc20-428d-8cd1-0664e6122435/sessions/2026-12-01T16-04-35-612Z_01a23259-cc9b-75f7-b819-9fb012e19aed.jsonl"
+    },
+    {
+      "id": "2b2ff0f8-f88c-4b3b-ad58-4fa141a7baea",
+      "name": "预算复核空会话 17",
+      "createdAt": "2026-12-01T16:04:35.665Z",
+      "updatedAt": "2026-12-01T16:04:36.909Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/2b2ff0f8-f88c-4b3b-ad58-4fa141a7baea/sessions/2026-12-01T16-04-36-849Z_01a23259-d170-7297-945c-56d81a09fd0c.jsonl"
+    },
+    {
+      "id": "a2c60abe-dfce-43bf-b85c-3102ebb278aa",
+      "name": "预算复核空会话 18",
+      "createdAt": "2026-12-01T16:04:36.922Z",
+      "updatedAt": "2026-12-01T16:04:38.073Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/a2c60abe-dfce-43bf-b85c-3102ebb278aa/sessions/2026-12-01T16-04-38-027Z_01a23259-d60a-70e9-a408-329769afd82a.jsonl"
+    },
+    {
+      "id": "19a4df39-f898-489f-a2fd-ec1e3be558e7",
+      "name": "预算复核空会话 19",
+      "createdAt": "2026-12-01T16:04:38.085Z",
+      "updatedAt": "2026-12-01T16:04:39.297Z",
+      "draft": "",
+      "configuration": {
+        "id": "e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "name": "Independent synthetic",
+        "provider": "custom-e61ed8bc-b2c9-4953-9dc9-5f26b3764394",
+        "model": "synthetic-review",
+        "baseUrl": "http://127.0.0.1:34689/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-first-independent/ui-data/projects/6af6e6c9-3fc4-42b6-9c1f-9d957cf3ab7d/tasks/19a4df39-f898-489f-a2fd-ec1e3be558e7/sessions/2026-12-01T16-04-39-250Z_01a23259-dad1-7105-8af0-6a87b20b0196.jsonl"
+    }
+  ]
+}

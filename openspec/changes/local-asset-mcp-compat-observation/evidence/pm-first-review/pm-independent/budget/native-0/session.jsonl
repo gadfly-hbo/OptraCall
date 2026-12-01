@@ -1,0 +1,2 @@
+{"type":"session","version":3,"id":"session-0","timestamp":"2026-12-01T00:00:00.000Z","cwd":"/workspace/issue168-pm-review/budget/020_clean"}
+{"type":"custom","id":"entry0","parentId":null,"timestamp":"2026-12-01T00:00:00.000Z","customType":"optracall.local-asset-mcp","data":{"schemaVersion":1,"projectId":"project","taskId":"task-0","sessionId":"session-0","requestId":"request-0","observedAt":"2026-12-01T00:00:00.000Z","tools":["semantic_context"],"clientCalls":1,"serverHandlerCalls":1}}

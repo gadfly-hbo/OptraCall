@@ -1,0 +1,30 @@
+
+> optracall@0.1.0-mvp.4 build
+> tsc --noEmit && node scripts/frontend.mjs build && node scripts/stamp-build.mjs
+
+node:internal/errors:998
+  const err = new Error(message);
+              ^
+
+Error: Command failed: git rev-parse HEAD
+fatal: not a git repository (or any of the parent directories): .git
+
+    at genericNodeError (node:internal/errors:998:15)
+    at wrappedFn (node:internal/errors:543:14)
+    at checkExecSyncError (node:child_process:925:11)
+    at execFileSync (node:child_process:961:15)
+    at git (file:///workspace/issue168-first-independent/source/scripts/stamp-build.mjs:7:26)
+    at file:///workspace/issue168-first-independent/source/scripts/stamp-build.mjs:22:59 {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    '',
+    'fatal: not a git repository (or any of the parent directories): .git\n'
+  ],
+  pid: 280456,
+  stdout: '',
+  stderr: 'fatal: not a git repository (or any of the parent directories): .git\n'
+}
+
+Node.js v25.9.0

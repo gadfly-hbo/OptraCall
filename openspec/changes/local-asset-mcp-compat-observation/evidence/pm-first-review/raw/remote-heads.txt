@@ -1,0 +1,2 @@
+52024598549d400f12a2d693ab17897dd76f7edb	refs/heads/main
+618786714696a65cdb1b834339efc4d9e4e50766	refs/heads/work/antigravity/issue-168-local-asset-mcp

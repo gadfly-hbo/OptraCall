@@ -1,0 +1,14 @@
+{
+  "report.md": "1b672c9927d8fde22a86c71dfb3017b86b06e423b9e85d19c62f92310279ee4d",
+  "matrix.md": "075a237a340e54428b642fc4a8f6f133636cf35d046bf7fde43782af8aeff194",
+  "expectations.md": "9c524124c0be501e7c5e9a366f8851b54e5ffad60b207ba438f12a209a388075",
+  "commands.md": "ae872435f25fa5604dc310986289fb5465a8dec3773397dcdde04283a77e51f6",
+  "raw/full.diff": "f829f3f2d9a113f19724c1ea5190ead0f04977810c77fb95e37fbea4448ead34",
+  "raw/probes.json": "6d90436220519ca8b33ffc12ded0c8df199a105dcc46e62ea01baa43fa92c435",
+  "raw/zai-probes.json": "e4e24a808da2304047975c235402c5e67eecb4d72dcfd5d6985611502ae5146d",
+  "raw/responses-wire.json": "d38538e8229f9fd560143bae8b20606732fe43c25a61232c8c8bd892786410c1",
+  "raw/budget-probe.json": "5d98e52bb40364a2afc75695166db4677d9218b527dd3f3f551eea67610de35b",
+  "raw/host-budget.json": "11aea585f829bc36873b3536190d1e3c4efeb3851b6e1e752fef5bedb504fcf2",
+  "raw/ui-evidence.json": "ed1fba96dad0783492c6654c38dcae6a5a7391c3cb79ef5b21e470d61f97887a",
+  "raw/assets-evidence.json": "b2a5d90882ba19077b5260d177addc304b65562bd19b9ba524f25ae1e1d0f442"
+}

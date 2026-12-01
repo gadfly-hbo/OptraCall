@@ -1,0 +1,80 @@
+[
+  {
+    "path": "openspec/changes/local-asset-mcp-compat-observation/result.md",
+    "archiveSha256": "6a769e99650760bb9da3f6917b723211dccae1146b6f543ec93dfd3c27992268",
+    "candidateSha256": "6a769e99650760bb9da3f6917b723211dccae1146b6f543ec93dfd3c27992268",
+    "same": true
+  },
+  {
+    "path": "openspec/changes/local-asset-mcp-compat-observation/spec.md",
+    "archiveSha256": "1d5fc60c6d0dccfd8c4dbe340f5cbc468ecfc2c45e7cb4438ff58474fc38329f",
+    "candidateSha256": "1d5fc60c6d0dccfd8c4dbe340f5cbc468ecfc2c45e7cb4438ff58474fc38329f",
+    "same": true
+  },
+  {
+    "path": "src/agent/local-asset-mcp.ts",
+    "archiveSha256": "fbe4e7ceadbb833c4db36fe806dbc039428dbe2ddedd7aad8cffad47f88469d6",
+    "candidateSha256": "fbe4e7ceadbb833c4db36fe806dbc039428dbe2ddedd7aad8cffad47f88469d6",
+    "same": true
+  },
+  {
+    "path": "src/agent/project-session.ts",
+    "archiveSha256": "f39a0165aa9bce2d105653000b143584ce2996927afb43ac639b8288e6003d04",
+    "candidateSha256": "f39a0165aa9bce2d105653000b143584ce2996927afb43ac639b8288e6003d04",
+    "same": true
+  },
+  {
+    "path": "src/agent/semantic-context-wire.ts",
+    "archiveSha256": "6587bcf75e7d0794dd6881ea17a53bb9723c2587600d971782f4599f4e4a7dca",
+    "candidateSha256": "6587bcf75e7d0794dd6881ea17a53bb9723c2587600d971782f4599f4e4a7dca",
+    "same": true
+  },
+  {
+    "path": "src/host/local-asset-mcp-observation.ts",
+    "archiveSha256": "467d5b9ed9e1d42f3e987161a72e4341e2c9e4f72102baa98519f7bcbd269750",
+    "candidateSha256": "467d5b9ed9e1d42f3e987161a72e4341e2c9e4f72102baa98519f7bcbd269750",
+    "same": true
+  },
+  {
+    "path": "src/host/server.ts",
+    "archiveSha256": "ea44ab6edcdf0a304f9e9e91eb2994bd7b84a8d1ed5cd6a0f9acdb2ffdbfb6d6",
+    "candidateSha256": "ea44ab6edcdf0a304f9e9e91eb2994bd7b84a8d1ed5cd6a0f9acdb2ffdbfb6d6",
+    "same": true
+  },
+  {
+    "path": "src/host/ui/ExternalAssetAccessPanel.tsx",
+    "archiveSha256": "9efa2b09e76c9ce15730a0946d46c448b30115ecca5a87f32b87fbc7fc7a0206",
+    "candidateSha256": "9efa2b09e76c9ce15730a0946d46c448b30115ecca5a87f32b87fbc7fc7a0206",
+    "same": true
+  },
+  {
+    "path": "src/host/ui/ExternalDispatchSettings.tsx",
+    "archiveSha256": "045ad6ae6cd1b6d1443231b117f7cf602c2980f463549d70beb51e2340a44b8a",
+    "candidateSha256": "045ad6ae6cd1b6d1443231b117f7cf602c2980f463549d70beb51e2340a44b8a",
+    "same": true
+  },
+  {
+    "path": "src/host/ui/external-dispatch-client.ts",
+    "archiveSha256": "7a05b755cc7f4df253761ac51d9853c9c466e9783007e344a6e6a053519bc0fd",
+    "candidateSha256": "7a05b755cc7f4df253761ac51d9853c9c466e9783007e344a6e6a053519bc0fd",
+    "same": true
+  },
+  {
+    "path": "tests/external-settings-v2-ui.test.ts",
+    "archiveSha256": "7b59e5f80266f52a2631ff6ef4a6a2976295ef7d0894b52846fe847676ca86df",
+    "candidateSha256": "7b59e5f80266f52a2631ff6ef4a6a2976295ef7d0894b52846fe847676ca86df",
+    "same": true
+  },
+  {
+    "path": "tests/local-asset-mcp-compat-observation.test.ts",
+    "archiveSha256": "cb80c408d023dd86f792d4f74d8c93f7183dbfdef8dd76ee0f8a1e4840b46a65",
+    "candidateSha256": "cb80c408d023dd86f792d4f74d8c93f7183dbfdef8dd76ee0f8a1e4840b46a65",
+    "same": true
+  },
+  {
+    "path": "tests/local-asset-mcp-runtime.test.ts",
+    "archiveSha256": "bf3a409eb3e03ceecf214894bbfe77d04923eb4b34d7720f3c2332a321311dc6",
+    "candidateSha256": "bf3a409eb3e03ceecf214894bbfe77d04923eb4b34d7720f3c2332a321311dc6",
+    "same": true
+  }
+]

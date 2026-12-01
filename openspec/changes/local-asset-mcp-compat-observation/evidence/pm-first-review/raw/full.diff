@@ -1,0 +1,1214 @@
+diff --git a/openspec/changes/local-asset-mcp-compat-observation/result.md b/openspec/changes/local-asset-mcp-compat-observation/result.md
+new file mode 100644
+index 0000000..94b6985
+--- /dev/null
++++ b/openspec/changes/local-asset-mcp-compat-observation/result.md
+@@ -0,0 +1,79 @@
++# Issue #168 实施与验证记录
++
++- 工单：Refs #168（总单 Refs #165，一期冻结规格 `openspec/changes/agent-brain-external-collaboration/v0.5/spec.md`）
++- 执行 Agent：Antigravity (devbox)
++- 独立分支：`work/antigravity/issue-168-local-asset-mcp`
++- 基线完整 SHA：`52024598549d400f12a2d693ab17897dd76f7edb`（`origin/main`）
++- 环境与固定官方依赖：Linux Ubuntu 24.04 · Node `v25.9.0` · npm `11.12.1` · `@earendil-works/pi-coding-agent@1.4.0` · `@modelcontextprotocol/sdk@1.32.2`（原包未修改、未升级、未覆写实例/原型）
++- 规范版本：`docs/engineering-workflow.md` v1.18、`docs/agent-session-integration.md`（Interface v3）
++
++## 1. 参数兼容诊断（Task 1）
++
++通过只读核对 Pi 1.4.0 内置模型目录、工具序列化与校验路径，固定以下可复现事实：
++
++1. **注册 schema 差异**：
++   - `read_semantic_context` 使用 `legacyReadSemanticContextParameters` / `readSemanticContextParameters` / `semanticGraphParameters`，根级均为 `Type.Union([...])`（JSON Schema 根键仅 `["anyOf"]`，无根级 `type: "object"`、`properties`、`required`）。
++   - 同组其余本地资产 MCP 工具（`studio_assets`、`sap_method_source`、`read_task_skill`）均为根级 `Type.Object`。
++2. **模型/Provider/API 路径**：
++   - Pi 1.4.0 内置 `zai/glm-5.3-flash` 为 `api: "openai-completions"`，`compat.supportsStrictMode: true`、`compat.zaiToolStream: true`。
++   - `pi-ai` 在 `makeStrictJsonSchema` 遇到对象联合时抛出 `UnsupportedStrictJsonSchemaError: object and array unions are unsupported`，自动回落 `strict: false`，并以 `getJsonSchemaToolParameters(tool, false)` 原样输出 `{ anyOf: [...] }`。
++   - `src/agent/project-session.ts` 的 `before_provider_request` 此前仅在 `ctx.model?.api === 'anthropic-messages'` 调用 `semanticContextAnthropicPayload` 补全根级 `type: "object"` 与 `properties`，遗漏了 `openai-completions` 与 `openai-responses`。
++3. **codemode 声明对比**：
++   - `@earendil-works/pi-codemode/declarations` 的 `renderToolSample` 会将 `anyOf` 展开为完整 TypeScript 联合声明，因此在 `codemode` 中模型可直接看到 `{ action: "find", ... } | { action: "read" | "trace", target: ... }`。
++4. **空 `{}` 失败阶段**：
++   - `read_semantic_context({})` 在 Pi `validateToolArguments` 阶段即被拒绝（`Validation failed for tool "read_semantic_context"`），未进入 `execute()`，本地 MCP 桥 `clientCalls = 0`、`serverHandlerCalls = 0`。
++5. **未证边界**：
++   - 本次无真实模型授权且未获得原 Mac 私有 JSONL，`GLM-5.3-Flash[zai]` 真实线上调用是否仅由该 wire 缺口导致保持 **`NOT_RUN`**，不以合成模型通过代替真实模型验收。
++
++## 2. 修前 RED 反例（基线 `52024598549d400f12a2d693ab17897dd76f7edb`）
++
++在修改产品代码前运行 `node --test tests/local-asset-mcp-compat-observation.test.ts`（3 FAIL）：
++1. `openai-completions` 广告 `read_semantic_context` 缺少根级 `type: 'object'`（`actual: undefined, expected: 'object'`）。
++2. `LocalAssetMcpBridge` 缺少 `failedCalls` / `cancelledCalls` 分离计数（`actual: undefined, expected: 1`）。
++3. Host `GET /api/external-dispatch/settings` 返回的 `localMcp` 缺少 `lifecycle`（`actual: undefined, expected: 'live'`），且重启后内存丢失。
++
++## 3. 实施变更范围
++
++- `src/agent/semantic-context-wire.ts`：保留原 `semanticContextAnthropicPayload` 向后兼容；新增 `semanticContextProviderPayload`，为非 strict 的 `openai-completions` / `openai-responses`（及 codex/azure responses）做 wire-only 根级 `type: "object"`、`properties`、`required`、`additionalProperties: false` 与字符串字面量联合 `enum` 扁平化投影；注册的 TypeBox `Type.Union` 原对象不可变，不猜默认 `action`/`target`/`latest`，不触碰 `strict: true`。
++- `src/agent/local-asset-mcp.ts`：`LocalAssetMcpBridge.stats` 增加 `failedCalls` 与 `cancelledCalls`，严格区分已完成往返、失败响应/连接异常与信号取消。
++- `src/agent/project-session.ts`：
++  - `before_provider_request` 改用 `semanticContextProviderPayload(ctx.model?.api, event.payload, tool.parameters)`。
++  - 通过官方 `tool_call` / `tool_result` / `message_end` 钩子分别记录 `validationFailures`（按 `toolCallId` 去重，且不计入 `clientCalls`/`serverHandlerCalls`）与 `directCalls` / `codemodeCalls`。
++  - 在运行 settle 时将脱敏 `optracall.local-asset-mcp` 记录追加到原任务 native JSONL（仅工具名、时间戳、身份与计数，零正文/路径/凭据）。
++- `src/host/local-asset-mcp-observation.ts` & `src/host/server.ts`：
++  - 新增纯只读重建器 `findLatestLocalAssetMcpObservation`（复用 `readNativeSessionSnapshot` 与读预算，零模型/GitHub/worker 副作用）。
++  - `resolveLocalAssetMcpObservation()` 结合 `projectSessions.read(ref).live` 实时判定 `lifecycle`（`live` / `closed` / `historical`），标注 `source`（`live-session` / `native-history`），任务删除时自动失效缓存并重建。
++- `src/host/ui/external-dispatch-client.ts`、`src/host/ui/ExternalDispatchSettings.tsx`、`src/host/ui/ExternalAssetAccessPanel.tsx`：
++  - 设置第三卡如实区分当前活会话 / 已关闭历史 / 重启原生历史 / 启动失败 / 尚无记录，展示分离计数与来源，提供只读「刷新状态」按钮（零 POST/外呼）；资产面板按当前 `(projectId, taskId)` 隔离显示。
++
++## 4. 逐项验收矩阵与验证结果
++
++| 验收项 | 预期 | 证据 | 结论 |
++| --- | --- | --- | --- |
++| T1 广告 schema 与非 strict wire 投影 | `openai-completions` / `openai-responses` 暴露根级 `type: "object"`、`properties`、`required`、`additionalProperties: false`；不改注册 TypeBox schema、不触碰 `strict: true`、不注入未授权分支 | `tests/local-asset-mcp-compat-observation.test.ts` (`#168 T1 wire unit`)、`tests/local-asset-mcp-runtime.test.ts` (`#168 T1/T2/T3`)、`tests/semantic-context-runtime.test.ts` (`L1 wire`) | 通过（合成确定性验证） |
++| T2 空 `{}` 失败阶段与直调/codemode 读取 | `{}` 在 Pi `validateToolArguments` 拒绝且零 MCP 调用；模型按错误反馈修正后，直接调用与 `codemode` 均经本地 MCP 读到准确正文 | `tests/local-asset-mcp-runtime.test.ts` (`#168 T1/T2/T3`)、`tests/local-asset-mcp-host.test.ts` | 通过 |
++| 真实模型 GLM-5.3-Flash[zai] 线上验证 | 无真实模型授权与原 Mac 私有 JSONL 时保留 `NOT_RUN`，不以合成模型冒充 | 无真实模型调用（本单未授权） | **NOT_RUN** |
++| T3 计数分离与调用方式追溯 | `clientCalls` / `serverHandlerCalls` / `failedCalls` / `cancelledCalls` / `validationFailures` / `directCalls` / `codemodeCalls` 分别计数；校验失败不伪造成 server 调用 | `tests/local-asset-mcp-compat-observation.test.ts` (`#168 T3`)、`tests/local-asset-mcp-runtime.test.ts` (`#168 T1/T2/T3`) | 通过 |
++| T4/T5 重启/关闭/零调用/跨任务/脱敏与 UI 显示 | 会话关闭呈 `closed`、Host 重启自 native JSONL 只读重建呈 `historical`（`native-history`）、零调用可区分、跨任务隔离、无密钥/正文留存；设置第三卡只读刷新零 POST | `tests/local-asset-mcp-compat-observation.test.ts` (`#168 T4/T5`)、`tests/external-settings-v2-ui.test.ts` (`I168 settings ③`) | 通过（工程/组件验收；PR 前真实产品截图待 PM/用户确认） |
++| 原资产/权限/官方包/统一会话回归 | 原目录/版本/hash/Skill/Studio/SAP/撤权/分页回归有效；官方 Pi 1.4.0 & MCP SDK 1.32.2 未改；`check:agent-sessions` 通过且未扩白名单 | 下述命令汇总 | 通过 |
++
++### 实际运行命令与退出结果
++
++- `npm run check:agent-sessions` → exit `0`（PASS）
++- `npm run build` (`tsc --noEmit && node scripts/frontend.mjs build && node scripts/stamp-build.mjs`) → exit `0`（PASS）
++- `npm audit --audit-level=high` → exit `0`（0 high/critical）
++- `node --test tests/local-asset-mcp-compat-observation.test.ts tests/local-asset-mcp-runtime.test.ts` → exit `0`（14 PASS / 0 FAIL / 1 条件 SKIP）
++- `node --test tests/external-settings-v2-ui.test.ts tests/local-asset-mcp.test.ts tests/local-asset-mcp-host.test.ts` → exit `0`（27 PASS / 0 FAIL / 0 SKIP）
++- `node --test tests/semantic-context-runtime.test.ts` → exit `0`（28 PASS / 0 FAIL / 0 SKIP）
++- `node --test tests/external-work-panel-v2-ui.test.ts tests/agent-sessions.test.ts` → exit `0`（57 PASS / 0 FAIL / 0 SKIP）
++- `node --test tests/external-dispatch-v2-ui.test.ts` → exit `0`（14 PASS / 0 FAIL / 0 SKIP）
++- 未全量跑 `npm run test`（其余无关模块留待 PM 集成复核与全量 Check）；`tests/local-asset-mcp-graph-host.test.ts` 中 2 项需独立 S3/S2 Python 环境保持 `NOT_RUN`。
++
++## 5. 四点产品原则与回退说明
++
++- **四点产品原则**：Host 仅负责只读重建、生命周期判定与权限边界；Agent 沿原 Pi 自主选择直调/`codemode` 并按清晰错误自纠；全部复用官方 Pi 1.4.0 钩子与 MCP SDK 1.32.2，无官方包修改；未新增用户必填或逐条审批。
++- **回退方式**：本变更向后兼容旧 native JSONL（无 `optracall.local-asset-mcp` 时 `localMcp` 返回 `null`），不改写旧文件；如需回退，直接回退本分支提交即可，新增 native custom entry 不破坏旧代码读取。
++- **未执行项（保留 `NOT_RUN`）**：
++  - 真实 `GLM-5.3-Flash[zai]` 线上模型验证（缺真实模型调用授权与原 Mac 私有 JSONL）。
++  - `tests/local-asset-mcp-graph-host.test.ts` 中需独立 S3/S2 Python 环境的 2 项及 macOS 专有受管执行 1 项条件 `SKIP`。
++  - PR 前真实产品截图用户确认（交回 PM 后按流程组织，本轮暂不开 PR、不合并）。
+diff --git a/openspec/changes/local-asset-mcp-compat-observation/spec.md b/openspec/changes/local-asset-mcp-compat-observation/spec.md
+new file mode 100644
+index 0000000..8d56f4c
+--- /dev/null
++++ b/openspec/changes/local-asset-mcp-compat-observation/spec.md
+@@ -0,0 +1,35 @@
++# Issue #168 规格与任务清单：本地资产 MCP 模型参数兼容定位与最近会话观测可靠留存
++
++- 关联工单：Refs #168（总单 Refs #165，一期固定规格 `openspec/changes/agent-brain-external-collaboration/v0.5/spec.md`）
++- 规范依据：`docs/engineering-workflow.md` v1.18、`docs/agent-session-integration.md`（Interface v3）
++- 固定官方依赖：`@earendil-works/pi-coding-agent@1.4.0`、`@modelcontextprotocol/sdk@1.32.2`（保持原包，不升级、不改包、不覆写实例或原型）
++- 允许修改路径：`src/agent/semantic-context-wire.ts`、`src/agent/local-asset-mcp.ts`、`src/agent/project-session.ts`、`src/host/local-asset-mcp-observation.ts`、`src/host/server.ts`、`src/host/ui/external-dispatch-client.ts`、`src/host/ui/ExternalDispatchSettings.tsx`、`src/host/ui/ExternalAssetAccessPanel.tsx` 及对应测试/变更记录。
++- UI Demo 适用性说明：沿用已冻结 v0.5 `#setup` 设置第三卡与任务资产只读页骨架，不新增页面、弹窗、必填字段或逐条审批，仅修正状态口径、计数分离与轻量刷新；仍保留 PR 前真实产品截图用户确认门禁。
++
++## 1. 根因定位结论（合成确定性证据 + 未证边界）
++
++1. **已证自有适配缺口**：
++   - `read_semantic_context` 注册参数（`legacyReadSemanticContextParameters` / `readSemanticContextParameters` / `semanticGraphParameters`）均为 `Type.Union([...])`，JSON Schema 根键仅 `{ anyOf: [...] }`，无根级 `type: "object"`、`properties`、`required`。其余本地资产 MCP 工具（`studio_assets`、`sap_method_source`、`read_task_skill`）均为根级 `Type.Object`。
++   - Pi 1.4.0 内置 `zai/glm-5.3-flash` 使用 `api: "openai-completions"`（`compat.supportsStrictMode: true`）。由于 `makeStrictJsonSchema` 不支持对象联合，Pi 回落到非 strict 并原样发送 `{ anyOf: [...] }`。
++   - `src/agent/project-session.ts` 的 `before_provider_request` 此前仅在 `ctx.model?.api === 'anthropic-messages'` 时调用 `semanticContextAnthropicPayload` 补全根级 `type: "object"` 与 `properties`，对 `openai-completions` / `openai-responses` 未做同源 wire 投影。
++   - 相比之下，`pi-codemode` 的 `renderToolSample` 将 `anyOf` 展开为显式 TypeScript 联合类型声明，因此模型在 `codemode` 中可见完整字段。
++   - 模型调用 `read_semantic_context({})` 时，失败发生在 Pi `validateToolArguments` 阶段（`execute()` 未执行，本地 MCP `clientCalls=0`、`serverHandlerCalls=0`）。
++2. **未证边界**：
++   - 无真实模型授权、无原 Mac 私有 JSONL，因此 `GLM-5.3-Flash[zai]` 真实线上调用是否仅由该 wire schema 缺口引起保持 `NOT_RUN`，不得以合成模型通过宣称 GLM 已修好。
++
++## 2. 目标与验收映射
++
++| 标识 | 要求 | 完成标准 |
++| --- | --- | --- |
++| T1 | 固定广告 schema、模型/API 版本、错误阶段与 codemode 声明；补齐非 strict `openai-completions` / `openai-responses` wire 投影 | 合成 `openai-completions` / `openai-responses` 请求中 `read_semantic_context` 具有根级 `type: "object"`、`properties`、`required`，且不修改注册 TypeBox schema、不扩 `additionalProperties`、不猜默认 `action`/`target`/`latest`、不触碰 `strict: true` |
++| T2 | 保留 `find`/`read`/`trace`/`graph` 原能力与精确 target/version/hash、分页、权限/撤权/取消及合法直接/codemode 调用 | 空 `{}` 仍被 Pi `validateToolArguments` 拒绝且零 MCP 调用；模型按错误反馈修正后，直接调用与 `codemode` 调用均经真实本地 MCP 读到准确正文 |
++| T3 | 计数分离与调用方式追溯 | `LocalAssetMcpBridge` 与 `project-session` 分别记录 `clientCalls`、`serverHandlerCalls`、`failedCalls`、`cancelledCalls`、`validationFailures`、`directCalls`、`codemodeCalls`；schema 校验失败不计入 `clientCalls`/`serverHandlerCalls` |
++| T4 | 最近已证观测复用原 native JSONL 留存/重建与生命周期区分 | 在原任务 native JSONL 追加脱敏 `optracall.local-asset-mcp` 记录（无正文/路径/凭据）；Host 重启后只读重建为 `lifecycle: 'historical'`（`source: 'native-history'`），会话关闭后动态投影为 `lifecycle: 'closed'`，活会话为 `lifecycle: 'live'`；零调用、失败、取消、跨任务与失效缓存均准确表达 |
++| T5 | 设置第三卡与资产面板口径准确、无敏感保存、无隐式外派/模型/GitHub 读取 | `ExternalDispatchSettings` 第三卡清晰区分当前活会话/已关闭历史/重启后原生历史/启动失败/尚无记录，展示分离计数并提供只读刷新；`ExternalAssetAccessPanel` 保持按当前任务隔离 |
++
++## 3. 四点产品原则检查
++
++- **Host 管环境**：只读重建与生命周期判定在 Host（`readNativeSessionSnapshot` + `projectSessions.read`），不建立第二资产库或新运行时；保留所有现有 owner/profile/撤权/取消边界。
++- **Agent 自主执行**：不强迫直调或禁用 `codemode`，不代 Agent 猜 `action`/`target`/`version`，将清晰校验与 MCP 错误返回给原 Pi 由 Agent 自主修正。
++- **优先复用 Pi 已有能力**：复用官方 `before_provider_request`、`tool_call`/`tool_result` 钩子、`appendCustomEntry` 与 `McpClient`/`McpServer`，不修改官方包。
++- **减少人的操作**：不新增技术必填项、不新增逐条失败审批，设置页第三卡提供只读刷新查看最新状态。
+diff --git a/src/agent/local-asset-mcp.ts b/src/agent/local-asset-mcp.ts
+index e0977fd..72e4300 100644
+--- a/src/agent/local-asset-mcp.ts
++++ b/src/agent/local-asset-mcp.ts
+@@ -48,7 +48,7 @@ export interface LocalAssetMcpBridge {
+   listTools(): Promise<{ name: string }[]>;
+   close(): Promise<void>;
+   readonly closed: boolean;
+-  readonly stats: { clientCalls: number; serverHandlerCalls: number };
++  readonly stats: { clientCalls: number; serverHandlerCalls: number; failedCalls: number; cancelledCalls: number };
+ }
+ 
+ type PiJsonRpcMessage = Parameters<McpTransport['send']>[0];
+@@ -144,7 +144,7 @@ export async function createLocalAssetMcpBridge(options: {
+   clientVersion?: string;
+ }): Promise<LocalAssetMcpBridge> {
+   const invoke = options.invoke;
+-  const stats = { clientCalls: 0, serverHandlerCalls: 0 };
++  const stats = { clientCalls: 0, serverHandlerCalls: 0, failedCalls: 0, cancelledCalls: 0 };
+   let closed = false;
+ 
+   const server = new McpServer({ name: 'optracall-local-asset', version: '0.2.0' });
+@@ -230,19 +230,22 @@ export async function createLocalAssetMcpBridge(options: {
+   type CallResult = { content?: { type: 'text'; text: string }[]; isError?: boolean; structuredContent?: { details?: unknown; error?: { code?: string; message?: string; details?: unknown; diagnosticId?: string } } };
+ 
+   const callTool = async (tool: LocalAssetToolName, args: SemanticContextArgs, bound: SemanticContextMeta, signal: AbortSignal, errorCode: string): Promise<SemanticContextResult> => {
+-    if (closed) throw new Error(errorCode);
+-    signal.throwIfAborted();
++    if (closed) { stats.failedCalls += 1; throw new Error(errorCode); }
++    if (signal.aborted) { stats.cancelledCalls += 1; signal.throwIfAborted(); }
+     let result: CallResult;
+     try {
+       result = await client.request('tools/call', { name: tool, arguments: args, _meta: bound }, { signal }) as CallResult;
+     } catch (error) {
+       const name = (error as Error)?.name;
+-      if (closed || signal.aborted || name === 'AbortError' || name === 'McpConnectionClosedError' || name === 'McpTimeoutError') throw new Error(errorCode);
++      if (signal.aborted || name === 'AbortError') { stats.cancelledCalls += 1; throw new Error(errorCode); }
++      stats.failedCalls += 1;
++      if (closed || name === 'McpConnectionClosedError' || name === 'McpTimeoutError') throw new Error(errorCode);
+       throw error;
+     }
+     stats.clientCalls += 1;
+     const fault = result?.structuredContent?.error;
+     if (result?.isError || fault) {
++      stats.failedCalls += 1;
+       const error = new Error(fault?.message ?? errorCode) as Error & { code?: string; details?: unknown; diagnosticId?: string };
+       error.code = typeof fault?.code === 'string' ? fault.code : errorCode;
+       if (fault?.details !== undefined) error.details = fault.details;
+diff --git a/src/agent/project-session.ts b/src/agent/project-session.ts
+index a6c5234..abbefb3 100644
+--- a/src/agent/project-session.ts
++++ b/src/agent/project-session.ts
+@@ -12,7 +12,7 @@ import { ANALYSIS_DELIVERY_TOOL, ANALYSIS_DELIVERY_GUIDANCE } from './analysis-d
+ import { PROJECT_TASK_RESULTS_TOOL } from './project-task-results.ts';
+ import { prepareStudioArguments, studioParameters, studioReadParameters, STUDIO_ACTIONS, STUDIO_READ_ACTIONS, type StudioToolResult } from './studio.ts';
+ import { inspectAnalysisPython, analysisPythonGuidance, type AnalysisPythonAvailability } from './analysis-python.ts';
+-import { semanticContextAnthropicPayload } from './semantic-context-wire.ts';
++import { semanticContextProviderPayload } from './semantic-context-wire.ts';
+ import { sapMethodSourceParameters, sapMethodSourceToolName, type SapMethodSourceToolResult } from './sap-method-extraction.ts';
+ import { readCaseSourcesParameters } from './case-sources.ts';
+ import { readSemanticContextParameters, legacyReadSemanticContextParameters, semanticGraphParameters, recordAnalysisSourcesParameters, type SemanticContextToolResult } from './semantic-context.ts';
+@@ -133,6 +133,37 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
+   // Issue #155 v0.5 E02: the registered read-only tool names, exposed in the snapshot
+   // capabilities so the Host/UI can observe the bridge state without a second channel.
+   let localAssetMcpTools: string[] | undefined;
++  let localAssetMcpValidationFailures = 0;
++  let localAssetMcpDirectCalls = 0;
++  let localAssetMcpCodemodeCalls = 0;
++  const localAssetMcpCallModes = new Map<string, 'direct' | 'codemode'>();
++  const localAssetMcpCountedValidationIds = new Set<string>();
++  const LOCAL_ASSET_MCP_COMPAT_TOOLS = new Set(['read_semantic_context', 'studio_assets', 'sap_method_source', 'read_task_skill']);
++  const localAssetMcpSnapshot = () => localAssetMcp ? {
++    tools: localAssetMcpTools ?? [],
++    clientCalls: localAssetMcp.stats.clientCalls,
++    serverHandlerCalls: localAssetMcp.stats.serverHandlerCalls,
++    failedCalls: localAssetMcp.stats.failedCalls,
++    cancelledCalls: localAssetMcp.stats.cancelledCalls,
++    validationFailures: localAssetMcpValidationFailures,
++    directCalls: localAssetMcpDirectCalls,
++    codemodeCalls: localAssetMcpCodemodeCalls,
++  } : localAssetMcpFailure ? {
++    failure: localAssetMcpFailure,
++    validationFailures: localAssetMcpValidationFailures,
++  } : undefined;
++  const recordLocalAssetValidationFailure = (toolName: unknown, toolCallId: unknown, isError: unknown, content: unknown) => {
++    if (!localAssetMcp && !localAssetMcpFailure) return;
++    if (isError !== true || typeof toolName !== 'string' || !LOCAL_ASSET_MCP_COMPAT_TOOLS.has(toolName)) return;
++    const callId = typeof toolCallId === 'string' && toolCallId ? toolCallId : undefined;
++    if (callId && localAssetMcpCountedValidationIds.has(callId)) return;
++    const text = Array.isArray(content)
++      ? content.filter((part): part is { type: string; text: string } => Boolean(part && typeof part === 'object' && (part as { type?: unknown }).type === 'text' && typeof (part as { text?: unknown }).text === 'string')).map(part => part.text).join('\n')
++      : typeof content === 'string' ? content : '';
++    if (!text.includes(`Validation failed for tool "${toolName}"`)) return;
++    if (callId) localAssetMcpCountedValidationIds.add(callId);
++    localAssetMcpValidationFailures += 1;
++  };
+   let unavailableSkills: string[] = [];
+   let analysisPython: AnalysisPythonAvailability | undefined;
+   let executionId: string | undefined;
+@@ -298,14 +329,14 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
+         : isRestrictedMemberPack
+           ? session!.resourceLoader.getSkills().skills.length > 0
+           : (!protectedTools || Boolean(activeScope?.skillRoot));
+-    return { sessionId: manager!.getSessionId(), sessionFile: manager!.getSessionFile(), messages: redact(presentContextMessages(session!.messages, manager!.getBranch(), manager!.getSessionId())) as Record<string, any>[], tools: session!.getActiveToolNames(), status: run ? 'running' : 'idle', sdkVersion: VERSION, ...(previous ? { lastRun: previous } : {}), uiRequests: browserUI?.pending() ?? [], capabilities: { ...(previous?.reportCalculationReview ? { reportCalculationReview: previous.reportCalculationReview } : {}), ...(analysisPython ? { analysisPython } : {}), nativeTools: !fixedInput() && !(isRestrictedMemberPack && !protectedTools), subagent: session!.getActiveToolNames().includes('subagent'), nativeSearch: publicSearch() || !fixedInput() && !options.workspace && (!protectedTools || ordinaryManaged()) && !options.webSearchEnabled ? nativeSearchMode(options.configuration) ?? false : false, python: fixedInput() || (isRestrictedMemberPack && !protectedTools) ? false : 'bash', powershell: fixedInput() || protectedTools || isRestrictedMemberPack ? false : 'Windows only (upstream)', compaction: session!.autoCompactionEnabled, retry: session!.settingsManager.getRetrySettings().enabled, httpTransport: transport.settings(), resources: options.resourceRoot, extensions: !fixedInput() && !protectedTools && !options.memberPackWorkspaceRoot, skills: skillsEnabled, ...(strategySkills ? { strategySkills } : {}), mcp: !fixedInput() && !protectedTools && !options.memberPackWorkspaceRoot, codemode: !fixedInput() && !(isRestrictedMemberPack && !protectedTools), sessionTree: !fixedInput() && (!protectedTools || ordinaryManaged() || Boolean(options.memberPackExecutionScope)), ...(protectedTools ? { protectedExecution: { id: protectedTools.scope.id, profile: activeScope?.profile ?? 'protected', cwd: protectedTools.scope.cwd, writeRoots: protectedTools.scope.writeRoots ?? [], journal: 'sdk-only', backgroundLifetime: 'scope', executionId, unsupportedResources: ['existing-or-remote-mcp', 'user-execution-extensions', ...(unavailableSkills.length ? ['unavailable-skills'] : [])], unavailableSkills, unavailableTools: protectedTools.unavailableTools, pythonRuntimes: protectedTools.pythonRuntimes, codemodeStore: 'execution-scope' } } : {}), ...(semanticProvision() ? { semanticContext: semanticProvision() } : {}), ...(localAssetMcp ? { localAssetMcp: { tools: localAssetMcpTools ?? [], clientCalls: localAssetMcp.stats.clientCalls, serverHandlerCalls: localAssetMcp.stats.serverHandlerCalls } } : localAssetMcpFailure ? { localAssetMcp: { failure: localAssetMcpFailure } } : {}), extensionUI: { dialogs: fixedInput() || protectedTools ? [] : ['select', 'confirm', 'input', 'editor'], status: !fixedInput() && !protectedTools, terminalComponents: false } } };
++    const mcpCaps = localAssetMcpSnapshot();
++    return { sessionId: manager!.getSessionId(), sessionFile: manager!.getSessionFile(), messages: redact(presentContextMessages(session!.messages, manager!.getBranch(), manager!.getSessionId())) as Record<string, any>[], tools: session!.getActiveToolNames(), status: run ? 'running' : 'idle', sdkVersion: VERSION, ...(previous ? { lastRun: previous } : {}), uiRequests: browserUI?.pending() ?? [], capabilities: { ...(previous?.reportCalculationReview ? { reportCalculationReview: previous.reportCalculationReview } : {}), ...(analysisPython ? { analysisPython } : {}), nativeTools: !fixedInput() && !(isRestrictedMemberPack && !protectedTools), subagent: session!.getActiveToolNames().includes('subagent'), nativeSearch: publicSearch() || !fixedInput() && !options.workspace && (!protectedTools || ordinaryManaged()) && !options.webSearchEnabled ? nativeSearchMode(options.configuration) ?? false : false, python: fixedInput() || (isRestrictedMemberPack && !protectedTools) ? false : 'bash', powershell: fixedInput() || protectedTools || isRestrictedMemberPack ? false : 'Windows only (upstream)', compaction: session!.autoCompactionEnabled, retry: session!.settingsManager.getRetrySettings().enabled, httpTransport: transport.settings(), resources: options.resourceRoot, extensions: !fixedInput() && !protectedTools && !options.memberPackWorkspaceRoot, skills: skillsEnabled, ...(strategySkills ? { strategySkills } : {}), mcp: !fixedInput() && !protectedTools && !options.memberPackWorkspaceRoot, codemode: !fixedInput() && !(isRestrictedMemberPack && !protectedTools), sessionTree: !fixedInput() && (!protectedTools || ordinaryManaged() || Boolean(options.memberPackExecutionScope)), ...(protectedTools ? { protectedExecution: { id: protectedTools.scope.id, profile: activeScope?.profile ?? 'protected', cwd: protectedTools.scope.cwd, writeRoots: protectedTools.scope.writeRoots ?? [], journal: 'sdk-only', backgroundLifetime: 'scope', executionId, unsupportedResources: ['existing-or-remote-mcp', 'user-execution-extensions', ...(unavailableSkills.length ? ['unavailable-skills'] : [])], unavailableSkills, unavailableTools: protectedTools.unavailableTools, pythonRuntimes: protectedTools.pythonRuntimes, codemodeStore: 'execution-scope' } } : {}), ...(semanticProvision() ? { semanticContext: semanticProvision() } : {}), ...(mcpCaps ? { localAssetMcp: mcpCaps } : {}), extensionUI: { dialogs: fixedInput() || protectedTools ? [] : ['select', 'confirm', 'input', 'editor'], status: !fixedInput() && !protectedTools, terminalComponents: false } } };
+   };
+   const environmentExtension: ExtensionFactory = pi => {
+     pi.on('before_provider_request', (event, ctx) => {
+       if (foreground.hasFailures()) { ctx.abort(); return event.payload; }
+-      if (ctx.model?.api !== 'anthropic-messages') return;
+       const tool = pi.getAllTools().find(tool => tool.name === 'read_semantic_context');
+-      return tool ? semanticContextAnthropicPayload(event.payload, tool.parameters) : undefined;
++      return tool ? semanticContextProviderPayload(ctx.model?.api, event.payload, tool.parameters) : undefined;
+     });
+     const eligible = !fixedInput() && !options.protectedExecution && !options.memberPackWorkspaceRoot;
+     const connectors = [
+@@ -347,6 +378,9 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
+     // MCP waits for direct servers before this observation; this is not a model-turn gate.
+     pi.on('before_agent_start', () => { for (const connector of connectors) checkDirectory(connector); });
+     pi.on('tool_call', async event => {
++      if (LOCAL_ASSET_MCP_COMPAT_TOOLS.has(event.toolName) && typeof event.toolCallId === 'string' && event.toolCallId) {
++        localAssetMcpCallModes.set(event.toolCallId, event.parentToolCallId ? 'codemode' : 'direct');
++      }
+       if (options.memberPackGuardEnabled && ['read', 'write', 'edit', 'grep', 'find', 'ls', 'bash', 'powershell', 'codemode', 'subagent'].includes(event.toolName) && run && manager) {
+         try {
+           const check = await requestHostTool(
+@@ -373,6 +407,10 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
+       if (!connector.enabled) return { block: true, reason: `${connector.label}工具未在当前普通任务资源开启。` };
+       if (!checkDirectory(connector)) return { block: true, reason: connectorDirectories.get(connector.prefix)?.frozen ? `${connector.label}工具目录已变化，本会话连接器已冻结；请核对版本后关闭并重开会话。` : `${connector.label}工具目录尚未完整就绪，请先核对连接器状态。` };
+     });
++    pi.on('tool_result', event => {
++      if (typeof event.toolCallId === 'string') localAssetMcpCallModes.delete(event.toolCallId);
++      recordLocalAssetValidationFailure(event.toolName, event.toolCallId, event.isError, event.content);
++    });
+     if (options.memberPackContextStartAt !== undefined) {
+       const contextStartAt = options.memberPackContextStartAt;
+       // Keep the native history intact. The current policy only qualifies messages from its own execution context.
+@@ -387,7 +425,11 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
+       });
+     }
+     // The SDK applies this replacement to agent state before its own JSONL append.
+-    pi.on('message_end', event => ({ message: redact(event.message) }));
++    pi.on('message_end', event => {
++      const msg = event.message as { role?: unknown; toolName?: unknown; toolCallId?: unknown; isError?: unknown; content?: unknown } | undefined;
++      if (msg?.role === 'toolResult') recordLocalAssetValidationFailure(msg.toolName, msg.toolCallId, msg.isError, msg.content);
++      return { message: redact(event.message) };
++    });
+     pi.on('before_agent_start', event => analysisPython ? ({ systemPrompt: event.systemPrompt + '\n' + analysisPythonGuidance(analysisPython, options.protectedExecution ? 'private' : 'existing') }) : undefined);
+   };
+   function streamDelta(delta: string) {
+@@ -671,6 +713,11 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
+               : feature === 'sap-method-source' && mcpSap ? 'sap_method_source'
+                 : undefined;
+           if (mcpTool && !localAssetMcp) throw new Error(localAssetMcpFailure ?? 'local_asset_mcp_unavailable');
++          if (mcpTool) {
++            const callMode = localAssetMcpCallModes.get(toolCallId) ?? 'direct';
++            localAssetMcpCallModes.delete(toolCallId);
++            if (callMode === 'codemode') localAssetMcpCodemodeCalls += 1; else localAssetMcpDirectCalls += 1;
++          }
+           const value = (mcpTool
+             ? await localAssetMcp!.callTool(mcpTool,
+                 { action: String(sourceAction), ...sourceInput },
+@@ -735,6 +782,11 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
+           };
+           assertCurrent();
+           if (!localAssetMcp) throw new Error(localAssetMcpFailure ?? 'local_asset_mcp_unavailable');
++          {
++            const callMode = localAssetMcpCallModes.get(toolCallId) ?? 'direct';
++            localAssetMcpCallModes.delete(toolCallId);
++            if (callMode === 'codemode') localAssetMcpCodemodeCalls += 1; else localAssetMcpDirectCalls += 1;
++          }
+           const value = await localAssetMcp.callTool('task_skill',
+             { ...(typeof params.file === 'string' && params.file.trim() ? { file: params.file } : {}), ...(params.offset === undefined ? {} : { offset: params.offset }), ...(params.limit === undefined ? {} : { limit: params.limit }) },
+             { feature: 'task-skill', action: 'read', toolCallId, requestId: originalRun!.id, sessionId: boundSessionId },
+@@ -1287,6 +1339,26 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
+           : { contract: 'foreground-report-calculation-v1', requestId: id, outcome: 'not_delegated' }
+         : undefined;
+       for (const target of current.managers) target.appendCustomEntry(RUN_ENTRY, { phase: 'settled', requestId: id, sessionId: target.getSessionId(), outcome, kind, ...(diagnostic ? { diagnostic } : {}), ...(reviewReceipt ? { reportCalculationReview: reviewReceipt } : {}) });
++      if (options.projectId && options.taskId && !options.workspace) {
++        const mcpObs = localAssetMcpSnapshot();
++        if (mcpObs) {
++          const observedAt = new Date().toISOString();
++          for (const target of current.managers) {
++            try {
++              target.appendCustomEntry('optracall.local-asset-mcp', {
++                schemaVersion: 1,
++                type: 'optracall.local-asset-mcp',
++                observedAt,
++                projectId: options.projectId,
++                taskId: options.taskId,
++                sessionId: target.getSessionId(),
++                requestId: id,
++                ...mcpObs,
++              });
++            } catch { /* non-fatal observation */ }
++          }
++        }
++      }
+       run = undefined;
+       const state = snapshot();
+       publish({ type: 'snapshot', snapshot: state });
+diff --git a/src/agent/semantic-context-wire.ts b/src/agent/semantic-context-wire.ts
+index f27d46e..d1eb556 100644
+--- a/src/agent/semantic-context-wire.ts
++++ b/src/agent/semantic-context-wire.ts
+@@ -1,4 +1,4 @@
+-type ObjectBranch = { properties: Record<string, unknown>; required: string[] };
++type ObjectBranch = { properties: Record<string, unknown>; required: string[]; additionalProperties?: unknown };
+ const object = (value: unknown): value is Record<string, unknown> => Boolean(value && typeof value === 'object' && !Array.isArray(value));
+ 
+ function objectBranches(value: unknown): ObjectBranch[] | undefined {
+@@ -13,23 +13,87 @@ function objectBranches(value: unknown): ObjectBranch[] | undefined {
+   }
+   if (value.type !== 'object' || !object(value.properties)) return;
+   if (value.required !== undefined && (!Array.isArray(value.required) || value.required.some(name => typeof name !== 'string'))) return;
+-  return [{ properties: value.properties, required: (value.required ?? []) as string[] }];
++  return [{ properties: value.properties, required: (value.required ?? []) as string[], additionalProperties: value.additionalProperties }];
+ }
+ 
+-/** Provider serialization metadata only; registered TypeBox parameters stay original. */
+-export function semanticContextAnthropicPayload(payload: unknown, parameters: unknown): unknown | undefined {
+-  if (!object(payload) || !Array.isArray(payload.tools) || !object(parameters) || !Array.isArray(parameters.anyOf)) return;
+-  const tool = payload.tools.find(item => object(item) && item.name === 'read_semantic_context');
+-  if (!object(tool) || !object(tool.input_schema) || tool.strict === true) return;
++function collectStringLiterals(value: unknown): string[] | undefined {
++  if (!object(value)) return;
++  if (typeof value.const === 'string') return [value.const];
++  if (Array.isArray(value.enum) && value.enum.length > 0 && value.enum.every(item => typeof item === 'string')) return [...(value.enum as string[])];
++  if (Array.isArray(value.anyOf) && value.anyOf.length > 0) {
++    const out: string[] = [];
++    for (const branch of value.anyOf) {
++      const literals = collectStringLiterals(branch);
++      if (!literals) return;
++      out.push(...literals);
++    }
++    return out;
++  }
++  return;
++}
++
++function projectUnionObject(parameters: unknown, flattenEnums: boolean): { properties: Record<string, unknown>; required: string[]; additionalPropertiesFalse: boolean } | undefined {
++  if (!object(parameters) || !Array.isArray(parameters.anyOf)) return;
+   const branches = objectBranches(parameters); if (!branches) return;
+   const names = [...new Set(branches.flatMap(branch => Object.keys(branch.properties)))];
+   const properties = Object.fromEntries(names.map(name => {
+     const variants = [...new Map(branches.filter(branch => name in branch.properties).map(branch => [JSON.stringify(branch.properties[name]), branch.properties[name]])).values()];
+-    return [name, variants.length === 1 ? variants[0] : { anyOf: variants }];
++    if (variants.length === 1) return [name, variants[0]];
++    if (flattenEnums) {
++      const literals = collectStringLiterals({ anyOf: variants });
++      if (literals && literals.length > 0) return [name, { type: 'string', enum: [...new Set(literals)] }];
++    }
++    return [name, { anyOf: variants }];
+   }));
+   const required = branches[0]!.required.filter(name => branches.every(branch => branch.required.includes(name)));
++  const additionalPropertiesFalse = branches.every(branch => branch.additionalProperties === false);
++  return { properties, required, additionalPropertiesFalse };
++}
++
++/** Provider serialization metadata only; registered TypeBox parameters stay original. */
++export function semanticContextAnthropicPayload(payload: unknown, parameters: unknown): unknown | undefined {
++  if (!object(payload) || !Array.isArray(payload.tools)) return;
++  const tool = payload.tools.find(item => object(item) && item.name === 'read_semantic_context');
++  if (!object(tool) || !object(tool.input_schema) || tool.strict === true) return;
++  const projected = projectUnionObject(parameters, false); if (!projected) return;
+   // The SDK payload hook shares references with earlier handlers. Return fresh
+   // wire-only objects, including nested schema metadata; never edit parameters.
+-  const input_schema = JSON.parse(JSON.stringify({ ...tool.input_schema, type: 'object', properties, required })) as unknown;
++  const input_schema = JSON.parse(JSON.stringify({ ...tool.input_schema, type: 'object', properties: projected.properties, required: projected.required })) as unknown;
+   return { ...payload, tools: payload.tools.map(item => item === tool ? { ...tool, input_schema } : item) };
+ }
++
++function projectOpenAIParameters(existing: Record<string, unknown>, parameters: unknown): Record<string, unknown> | undefined {
++  const projected = projectUnionObject(parameters, true); if (!projected) return;
++  const { anyOf: _droppedAnyOf, ...rest } = existing;
++  return JSON.parse(JSON.stringify({
++    ...rest,
++    type: 'object',
++    properties: projected.properties,
++    required: projected.required,
++    ...(projected.additionalPropertiesFalse ? { additionalProperties: false } : {}),
++  })) as Record<string, unknown>;
++}
++
++/**
++ * Provider-aware wire projection for `read_semantic_context` only.
++ * Registered TypeBox parameters remain untouched so Pi's `validateToolArguments`
++ * continues enforcing exact per-branch contracts and rejecting empty/mixed args.
++ */
++export function semanticContextProviderPayload(api: string | undefined, payload: unknown, parameters: unknown): unknown | undefined {
++  if (api === 'anthropic-messages') return semanticContextAnthropicPayload(payload, parameters);
++  if (!object(payload) || !Array.isArray(payload.tools)) return;
++  if (api === 'openai-completions') {
++    const tool = payload.tools.find(item => object(item) && item.type === 'function' && object(item.function) && item.function.name === 'read_semantic_context');
++    if (!object(tool) || !object(tool.function) || tool.function.strict === true || !object(tool.function.parameters)) return;
++    const fn = tool.function;
++    const nextParams = projectOpenAIParameters(fn.parameters as Record<string, unknown>, parameters); if (!nextParams) return;
++    return { ...payload, tools: payload.tools.map(item => item === tool ? { ...tool, function: { ...fn, parameters: nextParams } } : item) };
++  }
++  if (api === 'openai-responses' || api === 'openai-codex-responses' || api === 'azure-openai-responses') {
++    const tool = payload.tools.find(item => object(item) && item.type === 'function' && item.name === 'read_semantic_context');
++    if (!object(tool) || tool.strict === true || !object(tool.parameters)) return;
++    const nextParams = projectOpenAIParameters(tool.parameters, parameters); if (!nextParams) return;
++    return { ...payload, tools: payload.tools.map(item => item === tool ? { ...tool, parameters: nextParams } : item) };
++  }
++  return;
++}
+diff --git a/src/host/local-asset-mcp-observation.ts b/src/host/local-asset-mcp-observation.ts
+new file mode 100644
+index 0000000..be84c04
+--- /dev/null
++++ b/src/host/local-asset-mcp-observation.ts
+@@ -0,0 +1,182 @@
++import path from 'node:path';
++import type { ProjectRecord, TaskRecord } from './project-store.ts';
++import { createNativeSnapshotReadBudget, readNativeSessionSnapshot } from './native-session-snapshot.ts';
++
++export type LocalAssetMcpLifecycle = 'live' | 'closed' | 'historical';
++export type LocalAssetMcpObservationSource = 'live-session' | 'native-history';
++
++export type LocalAssetMcpObservation = {
++  observedAt: string;
++  projectId: string;
++  taskId: string;
++  sessionId?: string;
++  requestId?: string;
++  lifecycle: LocalAssetMcpLifecycle;
++  source: LocalAssetMcpObservationSource;
++  tools?: string[];
++  clientCalls?: number;
++  serverHandlerCalls?: number;
++  failedCalls?: number;
++  cancelledCalls?: number;
++  validationFailures?: number;
++  directCalls?: number;
++  codemodeCalls?: number;
++  failure?: string;
++};
++
++type RawSnapshotCaps = {
++  tools?: unknown;
++  clientCalls?: unknown;
++  serverHandlerCalls?: unknown;
++  failedCalls?: unknown;
++  cancelledCalls?: unknown;
++  validationFailures?: unknown;
++  directCalls?: unknown;
++  codemodeCalls?: unknown;
++  failure?: unknown;
++};
++
++const nonNegInt = (value: unknown): number | undefined =>
++  typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : undefined;
++
++const toolNames = (value: unknown): string[] | undefined => {
++  if (!Array.isArray(value)) return undefined;
++  const filtered = value.filter((item): item is string => typeof item === 'string' && /^[a-z0-9_:-]{1,64}$/i.test(item));
++  return filtered.length === value.length ? filtered : undefined;
++};
++
++const safeCode = (value: unknown): string | undefined =>
++  typeof value === 'string' && /^[a-z0-9_:-]{1,120}$/i.test(value) ? value : undefined;
++
++/** Build a strictly non-sensitive observation from a live task snapshot's capabilities.localAssetMcp. */
++export function observationFromSnapshotCapabilities(
++  raw: unknown,
++  context: { projectId: string; taskId: string; sessionId?: string; requestId?: string; observedAt?: string; live: boolean },
++): LocalAssetMcpObservation | null {
++  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
++  const caps = raw as RawSnapshotCaps;
++  const tools = toolNames(caps.tools);
++  const clientCalls = nonNegInt(caps.clientCalls);
++  const serverHandlerCalls = nonNegInt(caps.serverHandlerCalls);
++  const failedCalls = nonNegInt(caps.failedCalls);
++  const cancelledCalls = nonNegInt(caps.cancelledCalls);
++  const validationFailures = nonNegInt(caps.validationFailures);
++  const directCalls = nonNegInt(caps.directCalls);
++  const codemodeCalls = nonNegInt(caps.codemodeCalls);
++  const failure = safeCode(caps.failure);
++  if (!tools && !failure && clientCalls === undefined && validationFailures === undefined) return null;
++  return {
++    observedAt: context.observedAt && Number.isFinite(Date.parse(context.observedAt)) ? context.observedAt : new Date().toISOString(),
++    projectId: context.projectId,
++    taskId: context.taskId,
++    ...(typeof context.sessionId === 'string' && context.sessionId.trim() ? { sessionId: context.sessionId } : {}),
++    ...(typeof context.requestId === 'string' && context.requestId.trim() ? { requestId: context.requestId } : {}),
++    lifecycle: context.live ? 'live' : 'closed',
++    source: 'live-session',
++    ...(tools ? { tools } : {}),
++    ...(clientCalls !== undefined ? { clientCalls } : {}),
++    ...(serverHandlerCalls !== undefined ? { serverHandlerCalls } : {}),
++    ...(failedCalls !== undefined ? { failedCalls } : {}),
++    ...(cancelledCalls !== undefined ? { cancelledCalls } : {}),
++    ...(validationFailures !== undefined ? { validationFailures } : {}),
++    ...(directCalls !== undefined ? { directCalls } : {}),
++    ...(codemodeCalls !== undefined ? { codemodeCalls } : {}),
++    ...(failure ? { failure } : {}),
++  };
++}
++
++/**
++ * Extract the latest proven `optracall.local-asset-mcp` observation from already-verified
++ * native JSONL entries. Strictly read-only; never reads credentials, file paths, or bodies.
++ */
++export function extractLocalAssetMcpObservation(
++  entries: ReadonlyArray<{ type?: string; customType?: string; timestamp?: string; data?: unknown }>,
++  projectId: string,
++  taskId: string,
++): LocalAssetMcpObservation | null {
++  let latest: LocalAssetMcpObservation | null = null;
++  let latestTime = -Infinity;
++  for (const entry of entries) {
++    if (entry.type !== 'custom' || entry.customType !== 'optracall.local-asset-mcp') continue;
++    if (!entry.data || typeof entry.data !== 'object' || Array.isArray(entry.data)) continue;
++    const data = entry.data as Record<string, unknown>;
++    if (data.projectId !== projectId || data.taskId !== taskId) continue;
++    const observedAt = typeof data.observedAt === 'string' && Number.isFinite(Date.parse(data.observedAt))
++      ? data.observedAt
++      : typeof entry.timestamp === 'string' && Number.isFinite(Date.parse(entry.timestamp))
++        ? entry.timestamp
++        : null;
++    if (!observedAt) continue;
++    const time = Date.parse(observedAt);
++    if (time < latestTime) continue;
++    const parsed = observationFromSnapshotCapabilities(data, {
++      projectId,
++      taskId,
++      sessionId: typeof data.sessionId === 'string' ? data.sessionId : undefined,
++      requestId: typeof data.requestId === 'string' ? data.requestId : undefined,
++      observedAt,
++      live: false,
++    });
++    if (!parsed) continue;
++    latest = { ...parsed, lifecycle: 'historical', source: 'native-history' };
++    latestTime = time;
++  }
++  return latest;
++}
++
++const taskSortTime = (task: TaskRecord): number => {
++  const candidates = [task.lastRun?.settledAt, task.lastRun?.startedAt, task.updatedAt, task.createdAt];
++  for (const value of candidates) {
++    if (typeof value === 'string') {
++      const ms = Date.parse(value);
++      if (Number.isFinite(ms)) return ms;
++    }
++  }
++  return 0;
++};
++
++/**
++ * Reconstruct the latest proven local-asset MCP observation across projects/tasks
++ * strictly from existing native JSONL files via `readNativeSessionSnapshot` (bounded,
++ * read-only, zero model/GitHub/worker side effects).
++ */
++export async function findLatestLocalAssetMcpObservation(
++  projects: readonly ProjectRecord[],
++  options: { signal?: AbortSignal } = {},
++): Promise<LocalAssetMcpObservation | null> {
++  const candidates: Array<{ project: ProjectRecord; task: TaskRecord; sortTime: number }> = [];
++  for (const project of projects) {
++    for (const task of project.tasks) {
++      if (!task.sessionFile) continue;
++      candidates.push({ project, task, sortTime: taskSortTime(task) });
++    }
++  }
++  candidates.sort((a, b) => b.sortTime - a.sortTime);
++  const budget = createNativeSnapshotReadBudget();
++  let latest: LocalAssetMcpObservation | null = null;
++  let latestTime = -Infinity;
++  for (const { project, task } of candidates) {
++    options.signal?.throwIfAborted();
++    if (budget.files < 1) break;
++    let snapshot;
++    try {
++      snapshot = await readNativeSessionSnapshot(
++        task.sessionFile!,
++        task.sessionDirectory,
++        path.join(project.rootPath, '020_clean'),
++        budget.bytes,
++        { signal: options.signal, budget },
++      );
++    } catch {
++      continue;
++    }
++    const found = extractLocalAssetMcpObservation(snapshot.entries, project.id, task.id);
++    if (!found) continue;
++    const ms = Date.parse(found.observedAt);
++    if (ms > latestTime) {
++      latest = found;
++      latestTime = ms;
++    }
++  }
++  return latest;
++}
+diff --git a/src/host/server.ts b/src/host/server.ts
+index 7712d42..7640c53 100644
+--- a/src/host/server.ts
++++ b/src/host/server.ts
+@@ -164,6 +164,7 @@ import { createPptRefinerSessions } from './ppt-refiner-sessions.ts';
+ import { createPptRefinerAccess } from './ppt-refiner-access.ts';
+ import { createAgentSessionDomain, type AgentSessionDomain, type SessionContext } from './agent-sessions.ts';
+ import { checkTeachObservationHistory, savedTaskHistory, priorTaskRequest, taskContextReceipts, readSavedTaskReply, ProjectHistoryError } from './project-history.ts';
++import { findLatestLocalAssetMcpObservation, observationFromSnapshotCapabilities, type LocalAssetMcpObservation } from './local-asset-mcp-observation.ts';
+ import { readRunDiagnostic, runtimeDiagnostic, taskSkillVersionChangedMessage } from '../agent/run-diagnostics.ts';
+ import { createVerificationFeature, parseVerificationSelection } from './verification-host.ts';
+ import { VerificationStoreError } from './verification-store.ts';
+@@ -2546,10 +2547,46 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
+   const externalMcpStart = protectedMcp ? ready.then(() => protectedMcp.start()) : undefined;
+   let externalMcpFailure: unknown;
+   externalMcpStart?.catch(error => { externalMcpFailure = error; });
+-  // v0.5 E09（加法）：最近一次任务会话快照里观察到的 capabilities.localAssetMcp（设置页第③区的真实状态）。
+-  // 观察点在 taskState（打开任务/SSE 快照都会经过）；Host 重启后尚无会话经过时保持 null＝「尚无会话记录」，
+-  // 绝不伪造运行状态。字段只含工具名与调用计数/失败枚举，不含路径、令牌或正文。
+-  let lastLocalAssetMcpObservation: { observedAt: string; projectId: string; taskId: string; tools?: string[]; clientCalls?: number; serverHandlerCalls?: number; failure?: string } | null = null;
++  // Issue #168: 最近一次任务会话的本地资产 MCP 已证观测缓存（derived cache）。
++  // 来源为当前活会话 snapshot 或只读 native JSONL 重建（optracall.local-asset-mcp）；
++  // 读取时按真实 projectSessions.read(ref).live 实时判定 lifecycle（live/closed/historical），
++  // 若目标任务已删除则失效缓存并重建。绝不保存凭据、路径或正文，不新建第二资产库。
++  let lastLocalAssetMcpObservation: LocalAssetMcpObservation | null = null;
++  async function resolveLocalAssetMcpObservation(): Promise<LocalAssetMcpObservation | null> {
++    const allProjects = await projects.list();
++    if (lastLocalAssetMcpObservation) {
++      const targetProject = allProjects.find(item => item.id === lastLocalAssetMcpObservation!.projectId);
++      const targetTask = targetProject?.tasks.find(item => item.id === lastLocalAssetMcpObservation!.taskId);
++      if (!targetProject || !targetTask) {
++        lastLocalAssetMcpObservation = null;
++      } else {
++        const ref = projectSessions.ref({ project: targetProject, task: targetTask });
++        const current = await projectSessions.read(ref);
++        if (current.live) {
++          const liveCaps = (current.snapshot?.capabilities as Record<string, unknown> | undefined)?.localAssetMcp;
++          const refreshed = observationFromSnapshotCapabilities(liveCaps, {
++            projectId: targetProject.id,
++            taskId: targetTask.id,
++            sessionId: current.snapshot?.sessionId ?? lastLocalAssetMcpObservation.sessionId,
++            requestId: targetTask.lastRun?.id ?? lastLocalAssetMcpObservation.requestId,
++            live: true,
++          });
++          if (refreshed) {
++            lastLocalAssetMcpObservation = refreshed;
++            return refreshed;
++          }
++          return { ...lastLocalAssetMcpObservation, lifecycle: 'live' };
++        }
++        return {
++          ...lastLocalAssetMcpObservation,
++          lifecycle: lastLocalAssetMcpObservation.source === 'native-history' ? 'historical' : 'closed',
++        };
++      }
++    }
++    const reconstructed = await findLatestLocalAssetMcpObservation(allProjects);
++    if (reconstructed) lastLocalAssetMcpObservation = reconstructed;
++    return reconstructed;
++  }
+   async function taskState(projectId: string, taskId: string, activate = false, inMutation = false) {
+     let { project, task } = await pair(projectId, taskId);
+     await checkReceivedHistory({ project, task }, { signal: AbortSignal.timeout(30000), assertCurrent() { if (closing) throw new RequestFault(409, 'host_closing'); } });
+@@ -2586,19 +2623,16 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
+     const execution = projectSessions.executionState(ref);
+     snapshot.capabilities = { ...snapshot.capabilities, serviceConnections: await taskServiceEligibility(projectId, taskId) };
+     snapshot = await presentFrameworkHistory(projectId, taskId, { ...snapshot, status: execution.busy ? 'running' : 'idle', ...(execution.cleanupRequestId ? { cleanupRequestId: execution.cleanupRequestId } : {}) });
+-    // v0.5 E09（加法）：记录最近一次任务会话的本地资产 MCP 能力，供设置页第③区如实显示。
+-    // 只观察 project-session 已经计算出的 capabilities，绝不新启会话、不改 src/agent；无该能力时保持不动。
++    // 记录最近一次任务会话的本地资产 MCP 能力，供设置页第③区如实显示。
++    // 只观察 project-session 已经计算出的 capabilities，绝不新启会话；无该能力时保持不动。
+     const observedMcp = (snapshot.capabilities as Record<string, unknown> | undefined)?.localAssetMcp;
+-    if (observedMcp && typeof observedMcp === 'object') {
+-      const caps = observedMcp as { tools?: string[]; clientCalls?: number; serverHandlerCalls?: number; failure?: string };
+-      lastLocalAssetMcpObservation = {
+-        observedAt: new Date().toISOString(), projectId, taskId,
+-        ...(caps.tools ? { tools: [...caps.tools] } : {}),
+-        ...(typeof caps.clientCalls === 'number' ? { clientCalls: caps.clientCalls } : {}),
+-        ...(typeof caps.serverHandlerCalls === 'number' ? { serverHandlerCalls: caps.serverHandlerCalls } : {}),
+-        ...(caps.failure ? { failure: caps.failure } : {}),
+-      };
+-    }
++    const parsedMcp = observationFromSnapshotCapabilities(observedMcp, {
++      projectId, taskId,
++      sessionId: snapshot.sessionId,
++      requestId: task.lastRun?.id,
++      live: current.live,
++    });
++    if (parsedMcp) lastLocalAssetMcpObservation = parsedMcp;
+     return { project: decorateProject(project), task, snapshot };
+   }
+   async function settleProjectRun(owner: ProjectOwner, context: SessionContext<ProjectOwner>, requestId: string, startedAt: string, result?: Record<string, any>) {
+@@ -2620,6 +2654,14 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
+       // of treating the completed delivery as still-accepted and skipping wrongly.
+       const resumeReceipts = await externalWorkStore.listResumeReceipts(project.id, task.id);
+       if (resumeReceipts.some(receipt => receipt.requestId === requestId && receipt.status !== 'settled')) await externalResume.markSettled(project.id, task.id, requestId);
++      const settledMcp = observationFromSnapshotCapabilities(result?.snapshot?.capabilities?.localAssetMcp, {
++        projectId: project.id,
++        taskId: task.id,
++        sessionId: typeof result?.snapshot?.sessionId === 'string' ? result.snapshot.sessionId : undefined,
++        requestId,
++        live: true,
++      });
++      if (settledMcp) lastLocalAssetMcpObservation = settledMcp;
+     });
+   }
+   const stableActionId = (value: unknown) => { const hash = createHash('sha256').update(JSON.stringify(value)).digest('hex'); return `${hash.slice(0,8)}-${hash.slice(8,12)}-8${hash.slice(13,16)}-${((parseInt(hash[16]!,16)&3)|8).toString(16)}${hash.slice(17,20)}-${hash.slice(20,32)}`; };
+@@ -3625,7 +3667,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
+           optional: await externalWorkbuddy.settingsView(),
+           // v0.5 E09（加法）：云端接单器与本地资产 MCP 的真实状态（第②③区）。localMcp=null 表示尚无会话记录。
+           cloudReceiver,
+-          localMcp: lastLocalAssetMcpObservation,
++          localMcp: await resolveLocalAssetMcpObservation(),
+         });
+         return;
+       }
+diff --git a/src/host/ui/ExternalAssetAccessPanel.tsx b/src/host/ui/ExternalAssetAccessPanel.tsx
+index ea2787d..e7d06d0 100644
+--- a/src/host/ui/ExternalAssetAccessPanel.tsx
++++ b/src/host/ui/ExternalAssetAccessPanel.tsx
+@@ -103,7 +103,7 @@ export function ExternalAssetAccessPanel({ projectId, taskId, taskName, graphs =
+     <header className="page-heading external-work-heading"><div><p className="eyebrow">LOCAL ASSET MCP</p><h2>语义与分析依据</h2><p>当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。</p></div><button type="button" className="text-button" onClick={() => onSwitchPanel('chat')}>← 原任务</button></header>
+     {error && <div className="ed-notice" role="alert">{error}<button type="button" className="text-button" onClick={() => setNonce(value => value + 1)}>重试读取</button></div>}
+     <div className="external-work-grid"><div className="ed-stack"><section className="ed-card" aria-label="当前项目可查用的资产">
+-      <div className="ed-card-head"><h2>当前项目可查用的资产</h2><span className="ed-pill" data-tone={observation?.failure ? 'amber' : 'gray'}>{observation ? observation.failure ? '本地 MCP 需重试' : '本地 MCP 已有会话记录' : '本地 MCP 随原任务按需启动'}</span></div>
++      <div className="ed-card-head"><h2>当前项目可查用的资产</h2><span className="ed-pill" data-tone={observation?.failure ? 'amber' : observation?.lifecycle === 'live' ? 'green' : 'gray'}>{observation ? observation.failure ? '本地 MCP 需重试' : observation.lifecycle === 'live' ? '本地 MCP 当前会话运行中' : '本地 MCP 已有历史记录' : '本地 MCP 随原任务按需启动'}</span></div>
+       <div className="ed-card-body"><form className="ed-actions ed-asset-filters" onSubmit={event => { event.preventDefault(); setCatalogQuery(query.trim()); setNonce(value => value + 1); }}><label>类型 <select value={filter} disabled={busy} onChange={event => setFilter(event.target.value)}><option value="all">全部</option><option value="semantic">语义</option><option value="analysis">分析</option></select></label><label>查找 <input value={query} onChange={event => setQuery(event.target.value)} placeholder="名称或关键词" /></label><button type="submit" className="secondary-button" disabled={busy}>查找</button></form>
+         {busy && <p role="status">正在读取原依据…</p>}
+         {items.map(item => <div className="ed-list-row" key={JSON.stringify(item.target)}><div><strong>{title(item)}</strong><small>{item.target.kind} · {version(item)} · {item.state}</small></div><button type="button" className="secondary-button" disabled={busy || readBusy} onClick={event => void load(item, undefined, event.currentTarget)}>读取准确版本</button></div>)}
+diff --git a/src/host/ui/ExternalDispatchSettings.tsx b/src/host/ui/ExternalDispatchSettings.tsx
+index df7c74b..15c280b 100644
+--- a/src/host/ui/ExternalDispatchSettings.tsx
++++ b/src/host/ui/ExternalDispatchSettings.tsx
+@@ -69,8 +69,19 @@ export function ExternalDispatchSettings() {
+   const localMcpState = localMcp
+     ? localMcp.failure
+       ? { label: '未就绪', tone: 'red' as const }
+-      : { label: '运行中（最近任务会话）', tone: 'green' as const }
++      : localMcp.lifecycle === 'closed'
++        ? { label: '会话已关闭（保留历史记录）', tone: 'gray' as const }
++        : localMcp.lifecycle === 'historical'
++          ? { label: '历史记录（当前未运行）', tone: 'gray' as const }
++          : { label: '运行中（最近任务会话）', tone: 'green' as const }
+     : { label: '尚无会话记录', tone: 'gray' as const };
++  const localMcpSourceText = localMcp
++    ? localMcp.source === 'native-history'
++      ? '原任务原生记录（只读重建 · 当前未运行）'
++      : localMcp.lifecycle === 'closed'
++        ? '本进程已关闭会话（保留最近记录）'
++        : '当前活跃任务会话'
++    : '';
+   return <section className="ed-settings" aria-label="外派与执行方式">
+     <header className="ed-settings-intro">
+       <h3>外派与执行方式</h3>
+@@ -115,16 +126,29 @@ export function ExternalDispatchSettings() {
+           {localMcp
+             ? localMcp.failure
+               ? <>
+-                  <p className="ed-callout red section-space" data-tone="red" role="alert">最近一次任务会话启动失败：{localMcp.failure}（{localTime(localMcp.observedAt)} 记录）。</p>
+-                  <button type="button" className="secondary-button" onClick={() => setRetryHint(true)}>重试</button>
++                  <p className="ed-callout red section-space" data-tone="red" role="alert">最近一次任务会话启动失败：{localMcp.failure}（{localTime(localMcp.observedAt)} 记录；{localMcpSourceText}）。</p>
++                  <div className="ed-actions">
++                    <button type="button" className="secondary-button" onClick={() => setRetryHint(true)}>重试</button>
++                    <button type="button" className="text-button" onClick={() => setNonce(value => value + 1)}>刷新状态</button>
++                  </div>
+                   {retryHint && <p className="ed-muted section-space">请在原任务重新发起会话以重试；本地 MCP 由 Host 随原任务会话管理，产品不代替原任务伪造重启。</p>}
+                 </>
+-              : <dl className="ed-meta section-space">
+-                  <div><dt>工具</dt><dd>{localMcp.tools?.length ? localMcp.tools.join(' · ') : '本次会话未登记工具'}</dd></div>
+-                  <div><dt>调用</dt><dd>客户端调用 {localMcp.clientCalls ?? 0} 次 · 服务端处理 {localMcp.serverHandlerCalls ?? 0} 次</dd></div>
+-                  <div><dt>最近记录</dt><dd>{localTime(localMcp.observedAt)}</dd></div>
+-                </dl>
+-            : <p className="ed-muted section-space">尚无会话记录；打开一个原任务会话后，这里显示该会话的真实本地 MCP 状态。</p>}
++              : <>
++                  <dl className="ed-meta section-space">
++                    <div><dt>工具</dt><dd>{localMcp.tools?.length ? localMcp.tools.join(' · ') : '本次会话未登记工具'}</dd></div>
++                    <div><dt>调用</dt><dd>客户端调用 {localMcp.clientCalls ?? 0} 次 · 服务端处理 {localMcp.serverHandlerCalls ?? 0} 次</dd></div>
++                    {(localMcp.failedCalls !== undefined || localMcp.cancelledCalls !== undefined) && <div><dt>异常与取消</dt><dd>失败请求 {localMcp.failedCalls ?? 0} 次 · 已取消 {localMcp.cancelledCalls ?? 0} 次</dd></div>}
++                    {localMcp.validationFailures !== undefined && <div><dt>参数校验</dt><dd>校验失败 {localMcp.validationFailures} 次（未进入本地 MCP）</dd></div>}
++                    {(localMcp.directCalls !== undefined || localMcp.codemodeCalls !== undefined) && <div><dt>调用方式</dt><dd>直接调用 {localMcp.directCalls ?? 0} 次 · codemode {localMcp.codemodeCalls ?? 0} 次</dd></div>}
++                    <div><dt>来源</dt><dd>{localMcpSourceText}</dd></div>
++                    <div><dt>最近记录</dt><dd>{localTime(localMcp.observedAt)}</dd></div>
++                  </dl>
++                  <button type="button" className="text-button section-space" onClick={() => setNonce(value => value + 1)}>刷新状态</button>
++                </>
++            : <>
++                <p className="ed-muted section-space">尚无会话记录；打开一个原任务会话后，这里显示该会话的真实本地 MCP 状态。</p>
++                <button type="button" className="text-button section-space" onClick={() => setNonce(value => value + 1)}>刷新状态</button>
++              </>}
+           <p className="ed-muted section-space">创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。</p>
+         </div>
+       </article>
+diff --git a/src/host/ui/external-dispatch-client.ts b/src/host/ui/external-dispatch-client.ts
+index 5608e0c..39db8ed 100644
+--- a/src/host/ui/external-dispatch-client.ts
++++ b/src/host/ui/external-dispatch-client.ts
+@@ -176,7 +176,24 @@ export type ExternalDispatchSettings = {
+   /** v0.5 E09 加法：云端接单器的真实就绪状态；workflow 细节只在 ready 且 Host 提供时出现。 */
+   cloudReceiver?: { ready: boolean; configured?: boolean; checkedAt?: string; reason?: string; workflow?: { path: string; stateRef?: string; reviewedCodeSha?: string } };
+   /** v0.5 E09 加法：最近一次任务会话观察到的本地资产 MCP 能力；null＝尚无会话记录。 */
+-  localMcp?: { observedAt: string; projectId: string; taskId: string; tools?: string[]; clientCalls?: number; serverHandlerCalls?: number; failure?: string } | null;
++  localMcp?: {
++    observedAt: string;
++    projectId: string;
++    taskId: string;
++    sessionId?: string;
++    requestId?: string;
++    lifecycle?: 'live' | 'closed' | 'historical';
++    source?: 'live-session' | 'native-history';
++    tools?: string[];
++    clientCalls?: number;
++    serverHandlerCalls?: number;
++    failedCalls?: number;
++    cancelledCalls?: number;
++    validationFailures?: number;
++    directCalls?: number;
++    codemodeCalls?: number;
++    failure?: string;
++  } | null;
+ };
+ 
+ const errorMessages: Record<string, string> = {
+diff --git a/tests/external-settings-v2-ui.test.ts b/tests/external-settings-v2-ui.test.ts
+index 331a95c..05d4f3c 100644
+--- a/tests/external-settings-v2-ui.test.ts
++++ b/tests/external-settings-v2-ui.test.ts
+@@ -258,3 +258,74 @@ test('I166 settings ②: trusted repository candidates unlock one explicit bound
+     assert.equal(emptyCalls.filter(call => call.method !== 'GET').length, 0);
+   } finally { second.close(); }
+ });
++
++test('I168 settings ③: distinguishes historical/closed lifecycle from live, separates validation/failed/cancelled/codemode counters, and refreshes read-only', async () => {
++  let reads = 0;
++  const posts: string[] = [];
++  let currentSettings = baseSettings({
++    localMcp: {
++      observedAt: '2026-12-01T10:00:00.000Z',
++      projectId: 'proj-168',
++      taskId: 'task-168',
++      lifecycle: 'historical',
++      source: 'native-history',
++      tools: ['semantic_context', 'task_skill'],
++      clientCalls: 2,
++      serverHandlerCalls: 2,
++      failedCalls: 1,
++      cancelledCalls: 1,
++      validationFailures: 3,
++      directCalls: 1,
++      codemodeCalls: 1,
++    },
++  });
++  const h = await harness(async (url, init) => {
++    const method = init?.method ?? 'GET';
++    if (method !== 'GET') { posts.push(`${method} ${url}`); throw new Error('unexpected write'); }
++    reads += 1;
++    return Response.json(currentSettings);
++  });
++  const ui = h.mount(h.ExternalDispatchSettings, {});
++  try {
++    await ui.settle();
++    assert.equal(reads, 1);
++    const body = ui.text();
++    assert.match(body, /历史记录（当前未运行）/, 'reconstructed native history must not claim live');
++    assert.ok(!body.includes('运行中（最近任务会话）'), 'historical observation must not display as running');
++    assert.ok(!body.includes('尚无会话记录'), 'historical observation must not display as never used');
++    assert.match(body, /客户端调用 2 次 · 服务端处理 2 次/);
++    assert.match(body, /失败请求 1 次 · 已取消 1 次/);
++    assert.match(body, /校验失败 3 次（未进入本地 MCP）/);
++    assert.match(body, /直接调用 1 次 · codemode 1 次/);
++    assert.match(body, /原任务原生记录（只读重建 · 当前未运行）/);
++
++    // Switch backend state to closed and click 刷新状态 (read-only GET).
++    currentSettings = baseSettings({
++      localMcp: {
++        observedAt: '2026-12-01T10:05:00.000Z',
++        projectId: 'proj-168',
++        taskId: 'task-168',
++        lifecycle: 'closed',
++        source: 'live-session',
++        tools: ['semantic_context'],
++        clientCalls: 0,
++        serverHandlerCalls: 0,
++        failedCalls: 0,
++        cancelledCalls: 0,
++        validationFailures: 0,
++        directCalls: 0,
++        codemodeCalls: 0,
++      },
++    });
++    const card = cardByHeading(ui, '本地语义与分析资产 MCP');
++    const refresh = findAll([card], node => node.type === 'button' && text(node).includes('刷新状态')).at(-1);
++    assert.ok(refresh, 'card 3 exposes a read-only refresh button');
++    refresh!.props.onClick?.({ preventScroll: true, currentTarget: {} });
++    await ui.settle();
++    assert.equal(reads, 2);
++    assert.deepEqual(posts, [], 'refresh performs zero POST/write requests');
++    assert.match(ui.text(), /会话已关闭（保留历史记录）/);
++    assert.match(ui.text(), /本进程已关闭会话（保留最近记录）/);
++  } finally { ui.close(); }
++});
++
+diff --git a/tests/local-asset-mcp-compat-observation.test.ts b/tests/local-asset-mcp-compat-observation.test.ts
+new file mode 100644
+index 0000000..51754b4
+--- /dev/null
++++ b/tests/local-asset-mcp-compat-observation.test.ts
+@@ -0,0 +1,224 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { mkdtemp, readFile, rm } from 'node:fs/promises';
++import os from 'node:os';
++import path from 'node:path';
++import { randomUUID } from 'node:crypto';
++import { createLocalAssetMcpBridge } from '../src/agent/local-asset-mcp.ts';
++import { semanticContextProviderPayload } from '../src/agent/semantic-context-wire.ts';
++import { legacyReadSemanticContextParameters, readSemanticContextParameters, semanticGraphParameters } from '../src/agent/semantic-context.ts';
++import { startToolProvider, type SyntheticToolCall } from './fixtures/tool-provider.ts';
++import { startTestHost } from './fixtures/host-process.ts';
++import { readJson } from './fixtures/joint-context.ts';
++import { sessionEvents } from './fixtures/session-events.ts';
++import { approvedTaskSkills } from '../src/host/task-assignment.ts';
++
++// Issue #168: deterministic synthetic proof (using only public Host/bridge/wire seams,
++// zero ProjectAgent direct imports in compliance with IN07) covering:
++// 1. OpenAI-compatible wire schema projection for read_semantic_context (openai-completions &
++//    openai-responses) without mutating registered TypeBox schemas or strict tools.
++// 2. Separation of failedCalls, cancelledCalls, validationFailures, directCalls, and codemodeCalls.
++// 3. Reliable local-asset MCP observation across live session, session close, Host restart
++//    (read-only native JSONL reconstruction), zero-call sessions, cross-task isolation,
++//    and sensitive-data hygiene.
++// Note: Real GLM-5.3-Flash[zai] live verification requires explicit authorization and remains NOT_RUN.
++
++test('#168 T1 wire unit: semanticContextProviderPayload projects openai-completions & openai-responses without mutating TypeBox schemas or strict tools', () => {
++  for (const parameters of [legacyReadSemanticContextParameters, readSemanticContextParameters, semanticGraphParameters]) {
++    const before = JSON.stringify(parameters);
++    const completionsPayload = { tools: [{ type: 'function', function: { name: 'read_semantic_context', strict: false, parameters: { anyOf: [{ type: 'object' }] } } }] };
++    const projectedComp = semanticContextProviderPayload('openai-completions', completionsPayload, parameters) as typeof completionsPayload;
++    assert.ok(projectedComp);
++    const pComp = projectedComp.tools[0]!.function.parameters as Record<string, unknown>;
++    assert.equal(pComp.type, 'object');
++    assert.equal(pComp.anyOf, undefined);
++    assert.equal(pComp.additionalProperties, false);
++    const propsComp = pComp.properties as Record<string, Record<string, unknown>>;
++    assert.equal('target' in propsComp, parameters !== semanticGraphParameters, 'graph-only gains no legacy target');
++    assert.equal('operation' in propsComp, parameters !== legacyReadSemanticContextParameters, 'legacy gains no graph operation');
++    if (parameters === legacyReadSemanticContextParameters) assert.deepEqual(propsComp.action, { type: 'string', enum: ['find', 'read', 'trace'] });
++    if (parameters === readSemanticContextParameters) assert.deepEqual(propsComp.action, { type: 'string', enum: ['find', 'read', 'trace', 'graph'] });
++    if (parameters === semanticGraphParameters) assert.deepEqual(propsComp.action, { type: 'string', const: 'graph' });
++
++    const responsesPayload = { tools: [{ type: 'function', name: 'read_semantic_context', strict: false, parameters: { anyOf: [{ type: 'object' }] } }] };
++    const projectedResp = semanticContextProviderPayload('openai-responses', responsesPayload, parameters) as typeof responsesPayload;
++    assert.ok(projectedResp);
++    assert.equal((projectedResp.tools[0]!.parameters as Record<string, unknown>).type, 'object');
++    assert.equal(JSON.stringify(parameters), before, 'registered TypeBox schema must remain completely immutable');
++  }
++
++  // Strict tools and unrelated tools stay untouched.
++  assert.equal(semanticContextProviderPayload('openai-completions', { tools: [{ type: 'function', function: { name: 'read_semantic_context', strict: true, parameters: {} } }] }, readSemanticContextParameters), undefined);
++  assert.equal(semanticContextProviderPayload('openai-responses', { tools: [{ type: 'function', name: 'read_semantic_context', strict: true, parameters: {} }] }, readSemanticContextParameters), undefined);
++  assert.equal(semanticContextProviderPayload('openai-completions', { tools: [{ type: 'function', function: { name: 'studio_assets', parameters: {} } }] }, readSemanticContextParameters), undefined);
++});
++
++test('#168 T3: LocalAssetMcpBridge separates failedCalls and cancelledCalls from successful round-trips', async t => {
++  let mode: 'ok' | 'fail' | 'hang' = 'ok';
++  const bridge = await createLocalAssetMcpBridge({
++    semanticContext: true,
++    invoke: async (_inv, signal) => {
++      if (mode === 'fail') {
++        const err = new Error('semantic_denied') as Error & { code: string };
++        err.code = 'semantic_denied';
++        throw err;
++      }
++      if (mode === 'hang') {
++        await new Promise<void>((_resolve, reject) => {
++          signal.addEventListener('abort', () => reject(new Error('aborted')), { once: true });
++        });
++      }
++      return { content: [{ type: 'text', text: 'ok' }], details: {} };
++    },
++  });
++  t.after(() => bridge.close());
++
++  const meta = { feature: 'semantic-context', action: 'find', toolCallId: 'tc-1', requestId: 'req-1', sessionId: 'sess-1' };
++  await bridge.callTool('semantic_context', { action: 'find', query: 'a' }, meta, new AbortController().signal, 'semantic_context_run_unavailable');
++
++  mode = 'fail';
++  await assert.rejects(
++    bridge.callTool('semantic_context', { action: 'find', query: 'b' }, { ...meta, toolCallId: 'tc-2' }, new AbortController().signal, 'semantic_context_run_unavailable'),
++    /semantic_denied/,
++  );
++
++  mode = 'hang';
++  const controller = new AbortController();
++  const pending = bridge.callTool('semantic_context', { action: 'find', query: 'c' }, { ...meta, toolCallId: 'tc-3' }, controller.signal, 'semantic_context_run_unavailable');
++  setTimeout(() => controller.abort(), 20);
++  await assert.rejects(pending, /semantic_context_run_unavailable/);
++
++  assert.equal(bridge.stats.clientCalls, 2, 'completed MCP round-trips (1 ok + 1 error reply)');
++  assert.equal(bridge.stats.serverHandlerCalls, 3, 'server handler ran for ok, fail, and in-flight cancelled call');
++  assert.equal(bridge.stats.failedCalls, 1, 'failed MCP call must be counted separately');
++  assert.equal(bridge.stats.cancelledCalls, 1, 'cancelled MCP call must be counted separately');
++});
++
++test('#168 T4/T5: Host settings localMcp survives session close and Host restart via read-only native JSONL without marking history as live or leaking secrets', { timeout: 180_000 }, async t => {
++  const scratch = await mkdtemp(path.join(os.tmpdir(), 'optracall-168-host-'));
++  const dataRoot = path.join(scratch, 'host');
++  const projectsRoot = path.join(scratch, 'projects');
++  const provider = await startToolProvider();
++  t.after(async () => { await provider.close(); await rm(scratch, { recursive: true, force: true }); });
++
++  const secretKey = 'synthetic-168-never-persist-secret';
++  const secretBody = 'UNIQUE_ENTERPRISE_BODY_NEVER_IN_OBSERVATION_168';
++
++  const host1 = await startTestHost({ dataRoot, projectsRoot });
++  let projectId = '';
++  let taskAId = '';
++  let taskBId = '';
++  let sessionFileA = '';
++  try {
++    await readJson(await host1.request('/api/configuration', 'PUT', {
++      name: '168 Host persistence test', provider: 'openai-compatible',
++      baseUrl: provider.baseUrl, model: 'synthetic-168-host', apiKey: secretKey,
++    }));
++    const { project } = await readJson(await host1.request('/api/projects', 'POST', { name: '168 观测持久化项目' }), 201);
++    projectId = project.id;
++
++    // Publish one enterprise material so task A reads real content through MCP.
++    const createdMat = await readJson(await host1.request('/api/enterprise-materials', 'POST', { title: '168 合成材料', body: secretBody, scope: '' }), 201);
++    const enabledMat = await readJson(await host1.request(`/api/enterprise-materials/${createdMat.material.id}/enable`, 'POST', { expectedVersion: createdMat.material.version }));
++    const entTarget = { kind: 'enterprise', storeId: enabledMat.storeId, materialId: createdMat.material.id, revisionId: enabledMat.material.activeRevisionId };
++
++    const { task: taskA } = await readJson(await host1.request(`/api/projects/${projectId}/tasks`, 'POST', {
++      name: '168 任务A', assignment: { type: 'analysis', skill: { ...approvedTaskSkills.analysis! } },
++    }), 201);
++    const { task: taskB } = await readJson(await host1.request(`/api/projects/${projectId}/tasks`, 'POST', { name: '168 任务B' }), 201);
++    taskAId = taskA.id;
++    taskBId = taskB.id;
++
++    const plan: SyntheticToolCall[] = [
++      { name: 'read_semantic_context', arguments: {} },
++      { name: 'read_semantic_context', arguments: { action: 'read', target: entTarget } },
++    ];
++    provider.setResponder(({ requestNumber }) => {
++      const call = plan[requestNumber - 1];
++      return call ? { calls: [call] } : { text: '168 任务A 已完成读取。' };
++    });
++
++    const routeA = `/api/projects/${projectId}/tasks/${taskAId}`;
++    const stream = await sessionEvents(host1, projectId, taskAId);
++    try {
++      await readJson(await host1.request(routeA + '/messages', 'POST', { requestId: randomUUID(), text: '请读取 168 合成材料。' }), 202);
++      const terminal = await stream.terminal;
++      assert.equal(terminal.type, 'run.settled');
++      if (terminal.type === 'run.settled') assert.equal(terminal.outcome, 'completed', JSON.stringify(terminal));
++    } finally { await stream.close(); }
++
++    const stateA = await readJson(await host1.request(routeA));
++    sessionFileA = stateA.task.sessionFile;
++
++    // 1. Live session: settings.localMcp must report lifecycle='live' with separated counts.
++    const liveSettings = await readJson(await host1.request('/api/external-dispatch/settings'));
++    assert.ok(liveSettings.localMcp, 'live session must populate settings.localMcp');
++    assert.equal(liveSettings.localMcp.lifecycle, 'live');
++    assert.equal(liveSettings.localMcp.projectId, projectId);
++    assert.equal(liveSettings.localMcp.taskId, taskAId);
++    assert.equal(liveSettings.localMcp.clientCalls, 1);
++    assert.equal(liveSettings.localMcp.serverHandlerCalls, 1);
++    assert.equal(liveSettings.localMcp.validationFailures, 1);
++    assert.equal(liveSettings.localMcp.directCalls, 1);
++
++    // Cross-task: Task B snapshot must NOT inherit Task A's live localAssetMcp observation.
++    const stateB = await readJson(await host1.request(`/api/projects/${projectId}/tasks/${taskBId}`));
++    assert.equal(stateB.snapshot.capabilities.localAssetMcp, undefined, 'unopened Task B must not inherit Task A localAssetMcp');
++
++    // 2. Close Task A session (toggling a task capability closes the live worker):
++    // settings.localMcp must stay present with lifecycle='closed' (not live, not null).
++    await readJson(await host1.request(routeA + '/simulation-tools', 'PUT', { enabled: true }));
++    const closedSettings = await readJson(await host1.request('/api/external-dispatch/settings'));
++    assert.ok(closedSettings.localMcp, 'closed session observation must not vanish');
++    assert.equal(closedSettings.localMcp.lifecycle, 'closed', 'closed session must not claim to be live');
++    assert.equal(closedSettings.localMcp.clientCalls, 1);
++    assert.equal(closedSettings.localMcp.validationFailures, 1);
++  } finally {
++    await host1.close();
++  }
++
++  // Verify native JSONL persisted optracall.local-asset-mcp without leaking secrets or asset body.
++  const rawNative = await readFile(sessionFileA, 'utf8');
++  const mcpEntries = rawNative.trim().split('\n').map(line => JSON.parse(line)).filter(e => e.type === 'custom' && e.customType === 'optracall.local-asset-mcp');
++  assert.ok(mcpEntries.length >= 1, 'native JSONL must persist optracall.local-asset-mcp observation');
++  const mcpJson = JSON.stringify(mcpEntries);
++  assert.ok(!mcpJson.includes(secretKey), 'observation entry must never contain API key');
++  assert.ok(!mcpJson.includes(secretBody), 'observation entry must never contain asset body text');
++
++  // 3. Restart Host on the same dataRoot/projectsRoot: settings.localMcp must reconstruct read-only from native JSONL.
++  const host2 = await startTestHost({ dataRoot, projectsRoot });
++  try {
++    const restartedSettings = await readJson(await host2.request('/api/external-dispatch/settings'));
++    assert.ok(restartedSettings.localMcp, 'Host restart must reconstruct latest proven observation from native JSONL');
++    assert.equal(restartedSettings.localMcp.lifecycle, 'historical', 'restarted Host must mark reconstructed observation as historical, never live');
++    assert.equal(restartedSettings.localMcp.source, 'native-history');
++    assert.equal(restartedSettings.localMcp.projectId, projectId);
++    assert.equal(restartedSettings.localMcp.taskId, taskAId);
++    assert.equal(restartedSettings.localMcp.clientCalls, 1);
++    assert.equal(restartedSettings.localMcp.serverHandlerCalls, 1);
++    assert.equal(restartedSettings.localMcp.validationFailures, 1);
++    const settingsJson = JSON.stringify(restartedSettings.localMcp);
++    assert.ok(!settingsJson.includes(secretKey) && !settingsJson.includes(secretBody), 'settings response must never leak secret or body');
++
++    // 4. Zero-call run on Task B updates latest observation with clientCalls=0 (distinguishable from null/never-observed).
++    provider.setResponder(() => ({ text: '168 任务B 零工具调用直接完成。' }));
++    const routeB = `/api/projects/${projectId}/tasks/${taskBId}`;
++    const streamB = await sessionEvents(host2, projectId, taskBId);
++    try {
++      await readJson(await host2.request(routeB + '/messages', 'POST', { requestId: randomUUID(), text: '无需调用工具，直接回答。' }), 202);
++      const terminalB = await streamB.terminal;
++      assert.equal(terminalB.type, 'run.settled');
++      if (terminalB.type === 'run.settled') assert.equal(terminalB.outcome, 'completed', JSON.stringify(terminalB));
++    } finally { await streamB.close(); }
++
++    const zeroCallSettings = await readJson(await host2.request('/api/external-dispatch/settings'));
++    assert.ok(zeroCallSettings.localMcp);
++    assert.equal(zeroCallSettings.localMcp.lifecycle, 'live');
++    assert.equal(zeroCallSettings.localMcp.taskId, taskBId);
++    assert.equal(zeroCallSettings.localMcp.clientCalls, 0);
++    assert.equal(zeroCallSettings.localMcp.serverHandlerCalls, 0);
++    assert.equal(zeroCallSettings.localMcp.validationFailures, 0);
++  } finally {
++    await host2.close();
++  }
++});
+diff --git a/tests/local-asset-mcp-runtime.test.ts b/tests/local-asset-mcp-runtime.test.ts
+index 2a3f615..f428cde 100644
+--- a/tests/local-asset-mcp-runtime.test.ts
++++ b/tests/local-asset-mcp-runtime.test.ts
+@@ -371,3 +371,56 @@ test('#155 E02: sealed fixed-input profiles create no internal MCP and perform z
+   assert.equal((await run.completion).outcome, 'completed');
+   assert.equal(await localMcp(agent), undefined, 'fixed-draft/text-only profiles never create the internal asset MCP');
+ });
++
++test('#168 T1/T2/T3: openai-completions advertises object properties for read_semantic_context; empty {} fails at Pi validation with zero MCP calls; direct & codemode both succeed via MCP', async t => {
++  const f = await fixture(t);
++  const bodyToken = 'SYNTHETIC_168_EXACT_SAP_BODY_V1';
++  const hostCalls: Array<{ action: string; input: Record<string, unknown> }> = [];
++  f.drive([
++    { name: 'read_semantic_context', arguments: {} },
++    { name: 'read_semantic_context', arguments: { action: 'find', query: 'repurchase_rate' } },
++    { name: 'codemode', arguments: { code: `return await tools.read_semantic_context(${JSON.stringify({ action: 'read', target })});` } },
++  ]);
++  const agent = f.create({
++    semanticContext: async (action, input, context) => {
++      context.assertCurrent();
++      hostCalls.push({ action, input });
++      return queryResult(action, action === 'find' ? JSON.stringify({ items: [{ target, title: '复购率口径' }] }) : bodyToken);
++    },
++  });
++  await agent.open();
++  const settled = await agent.start('请核对复购率口径', 'req-168-compat').completion;
++  assert.equal(settled.outcome, 'completed', JSON.stringify(settled.diagnostic));
++
++  type WireTool = { type?: string; function?: { name?: string; parameters?: Record<string, unknown> } };
++  const firstBody = f.provider.requests[0]?.body as { tools?: WireTool[] } | undefined;
++  const advertised = firstBody?.tools?.find(item => item.type === 'function' && item.function?.name === 'read_semantic_context');
++  assert.ok(advertised?.function?.parameters, 'read_semantic_context must be advertised on openai-completions');
++  const wireParams = advertised!.function!.parameters!;
++  assert.equal(wireParams.type, 'object', 'wire schema must declare root type=object for openai-completions');
++  assert.equal(wireParams.anyOf, undefined, 'wire schema must not leave root anyOf unprojected for openai-completions');
++  const wireProps = wireParams.properties as Record<string, unknown> | undefined;
++  assert.ok(wireProps && 'action' in wireProps && 'query' in wireProps && 'target' in wireProps, 'wire schema must expose explicit properties');
++  assert.deepEqual(wireParams.required, ['action']);
++  assert.equal(wireParams.additionalProperties, false);
++
++  assert.equal(hostCalls.length, 2, 'only valid direct find and valid codemode read should reach Host');
++  assert.equal(hostCalls[0]!.action, 'find');
++  assert.equal(hostCalls[1]!.action, 'read');
++  assert.ok(transcript(f).includes('Validation failed for tool'), 'empty {} must fail at Pi validation');
++  assert.ok(transcript(f).includes(bodyToken), 'codemode read must return exact published body');
++
++  const caps = await localMcp(agent) as {
++    tools: string[]; clientCalls: number; serverHandlerCalls: number;
++    failedCalls?: number; cancelledCalls?: number; validationFailures?: number;
++    directCalls?: number; codemodeCalls?: number;
++  };
++  assert.equal(caps.clientCalls, 2);
++  assert.equal(caps.serverHandlerCalls, 2);
++  assert.equal(caps.failedCalls, 0);
++  assert.equal(caps.cancelledCalls, 0);
++  assert.equal(caps.validationFailures, 1);
++  assert.equal(caps.directCalls, 1);
++  assert.equal(caps.codemodeCalls, 1);
++});
++

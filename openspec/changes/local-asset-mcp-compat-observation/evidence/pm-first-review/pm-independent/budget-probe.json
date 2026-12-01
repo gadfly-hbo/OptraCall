@@ -1,0 +1,18 @@
+{
+  "twentyOneTasks": null,
+  "twentyTasks": {
+    "observedAt": "2026-12-01T00:00:00.000Z",
+    "projectId": "project",
+    "taskId": "task-0",
+    "sessionId": "session-0",
+    "requestId": "request-0",
+    "lifecycle": "historical",
+    "source": "native-history",
+    "tools": [
+      "semantic_context"
+    ],
+    "clientCalls": 1,
+    "serverHandlerCalls": 1
+  },
+  "explanation": "21 files: 20 newer empty native histories consume file budget and hide the sole real observation. null carries no incomplete-scan signal."
+}

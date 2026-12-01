@@ -1,0 +1,44 @@
+[
+  {
+    "name": "@earendil-works/pi-agent-core",
+    "version": "1.4.0",
+    "archive": "earendil-works-pi-agent-core-1.4.0.tgz",
+    "files": 26,
+    "mismatch": []
+  },
+  {
+    "name": "@earendil-works/pi-mcp",
+    "version": "1.4.0",
+    "archive": "earendil-works-pi-mcp-1.4.0.tgz",
+    "files": 76,
+    "mismatch": []
+  },
+  {
+    "name": "@earendil-works/pi-ai",
+    "version": "1.4.0",
+    "archive": "earendil-works-pi-ai-1.4.0.tgz",
+    "files": 845,
+    "mismatch": []
+  },
+  {
+    "name": "@modelcontextprotocol/sdk",
+    "version": "1.32.2",
+    "archive": "modelcontextprotocol-sdk-1.32.2.tgz",
+    "files": 701,
+    "mismatch": []
+  },
+  {
+    "name": "@earendil-works/pi-codemode",
+    "version": "1.4.0",
+    "archive": "earendil-works-pi-codemode-1.4.0.tgz",
+    "files": 66,
+    "mismatch": []
+  },
+  {
+    "name": "@earendil-works/pi-coding-agent",
+    "version": "1.4.0",
+    "archive": "earendil-works-pi-coding-agent-1.4.0.tgz",
+    "files": 1279,
+    "mismatch": []
+  }
+]
