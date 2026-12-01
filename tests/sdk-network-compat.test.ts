@@ -40,11 +40,12 @@ async function certificates(root: string, validHostname = true) {
   openssl(['x509', '-req', '-in', csr, '-CA', caPath, '-CAkey', caKey, '-set_serial', '1', '-days', '2', '-out', cert, '-extfile', extensions]);
   return { caPath, key: await readFile(key), cert: await readFile(cert) };
 }
-async function agentFixture(t: TestContext, root: string, baseUrl: string, options: { caPath?: string; mcpUrl?: string; idleMs?: number } = {}) {
+async function agentFixture(t: TestContext, root: string, baseUrl: string, options: { caPath?: string; mcpUrl?: string; mcpCommand?: { command: string; args: string[] }; idleMs?: number } = {}) {
   const projectDirectory = path.join(root, 'project'), resourceRoot = path.join(root, 'resources'), codeRoot = path.join(root, 'fixture-code'), observationPath = path.join(root, 'worker-observation.json');
   for (const directory of [resourceRoot, path.join(codeRoot, 'scripts'), ...['010_draw', '020_clean', '060_reports'].map(name => path.join(projectDirectory, name))]) await mkdir(directory, { recursive: true, mode: 0o700 });
   await writeFile(path.join(resourceRoot, 'settings.json'), JSON.stringify({ retry: { enabled: false, maxRetries: 0 }, ...(options.idleMs === undefined ? {} : { httpIdleTimeoutMs: options.idleMs }) }));
   if (options.mcpUrl) await writeFile(path.join(resourceRoot, 'mcp.json'), JSON.stringify({ autoEnableCodemode: false, mcpServers: { 'sdk-network': { type: 'http', url: options.mcpUrl, exposure: 'direct', timeout: 15, headers: { Authorization: `Bearer ${KEY}` } } } }));
+  if (options.mcpCommand) await writeFile(path.join(resourceRoot, 'mcp.json'), JSON.stringify({ autoEnableCodemode: false, mcpServers: { 'sdk-network': { ...options.mcpCommand, exposure: 'direct', timeout: 15 } } }));
   await writeFile(path.join(codeRoot, 'scripts/project-entry.mjs'), `import { runNetworkWorker } from ${JSON.stringify(pathToFileURL(path.resolve('tests/fixtures/sdk-network-worker.mjs')).href)};\nawait runNetworkWorker(${JSON.stringify({ codeRoot: process.cwd(), observationPath, caPath: options.caPath })});\n`);
   const agentOptions: ProjectAgentOptions = { projectId: 'sdk-network-synthetic', projectDirectory, resourceRoot, codeRoot, sessionDirectory: path.join(root, 'sessions'), managementPorts: [], configuration: { id: 'sdk-network-synthetic', revision: 1, provider: 'synthetic', api: 'openai-completions', name: 'Synthetic network compatibility', model: 'synthetic-network-model', baseUrl, apiKey: KEY } };
   const agent = new ProjectAgent(agentOptions), events: ProjectEvent[] = [];
@@ -100,6 +101,24 @@ function useEcho(provider: Awaited<ReturnType<typeof startToolProvider>>) {
     return context.recentToolResults.length ? { text: 'SDK_NETWORK_DONE ' + providerMessageText(context.recentToolResults.at(-1)?.content) } : { calls: [{ name: TOOL, arguments: { value: 'synthetic-input' } }] };
   });
 }
+
+test('D171 actual Pi SDK loads its unchanged stdio MCP client, calls a tool and reaps the server', { timeout: 30_000 }, async t => {
+  const root = await rootFor('cross-spawn-stdio'), provider = await startToolProvider(); t.after(() => provider.close());
+  const record = path.join(root, 'stdio-peer.jsonl'), arg = '中文 space "quote" %PATH% & |';
+  const f = await agentFixture(t, root, provider.baseUrl, { mcpCommand: { command: process.execPath, args: [path.resolve('tests/fixtures/dependency-stdio-server.mjs'), `--record=${record}`, arg] } });
+  useEcho(provider);
+  assert.equal((await f.agent.open()).sdkVersion, '1.4.0');
+  const result = await f.agent.start('Synthetic stdio dependency compatibility.', 'cross-spawn-stdio').completion;
+  assert.equal(result.outcome, 'completed'); assert.match(result.text, /SDK_NETWORK_ECHO:synthetic-input/);
+  assert.equal(provider.requests.length, 2);
+  await nativeEvidence(f);
+  await f.agent.close();
+  const observations = (await readFile(record, 'utf8')).trim().split('\n').map(line => JSON.parse(line));
+  assert.deepEqual(observations[0].args, [`--record=${record}`, arg]);
+  assert.ok(observations.some(item => item.event === 'tools/call'));
+  const pid = observations[0].pid;
+  await until(() => { try { process.kill(pid, 0); return false; } catch (error) { return (error as NodeJS.ErrnoException).code === 'ESRCH'; } }, 'the original Pi MCP client must reap its own child');
+});
 
 for (const json of [true, false]) test(`R3: actual SDK MCP StreamableHTTP ${json ? 'JSON' : 'SSE'} initializes, calls and closes via the installed dispatcher`, { timeout: 30_000 }, async t => {
   const root = await rootFor(json ? 'mcp-json' : 'mcp-sse'), provider = await startToolProvider(); t.after(() => provider.close());
