@@ -227,6 +227,24 @@ test('R6.1: an exact known fact still authorizes, and the recorded grant carries
   assert.deepEqual(await store.listPublications(work.workId), [], 'confirming still performs zero outbound');
 });
 
+test('R6.1: unknown↔unknown is still an unverified scope and never authorizes or publishes', async t => {
+  const { store, dispatch } = await fixture(t, { repositoryFact: async () => ({ visibility: 'unknown' }) });
+  await assert.rejects(
+    dispatch.authorize('project-1', 'task-1', v2Input({ repository: { stableId: REPOSITORY, visibility: 'unknown' } })),
+    expectCode('external_repository_visibility_changed'),
+    'a matching unknown pair is still unverified and cannot be confirmed',
+  );
+  assert.deepEqual(await store.listGrants({ projectId: 'project-1' }), []);
+  const seeded = await seededV2(t, { visibility: 'unknown', repositoryFact: async () => ({ visibility: 'unknown' }) });
+  await assert.rejects(
+    seeded.dispatch.publish('project-1', 'task-1', { workId: seeded.work.workId, revision: 1, action: 'issue-create', body: renderExternalWorkIssue(seeded.grant, seeded.work, 1, 'issue-create') }),
+    expectCode('external_repository_visibility_changed'),
+    'an unknown grant cannot publish while the fact is still unknown',
+  );
+  assert.equal(seeded.github.calls.length, 0);
+  assert.deepEqual(await seeded.store.listPublications(seeded.work.workId), []);
+});
+
 test('R1: repositoryFacts reports each bound repository and only stamps checkedAt on a verified known fact', async t => {
   const { dispatch } = await fixture(t, {
     repositoryFact: async (_projectId, _taskId, repositoryId) => {
@@ -237,7 +255,7 @@ test('R1: repositoryFacts reports each bound repository and only stamps checkedA
   const facts = await dispatch.repositoryFacts('project-1', 'task-1');
   assert.deepEqual(facts, [
     { stableId: REPOSITORY, visibility: 'public', checkedAt: iso(T0) },
-    { stableId: 'example-org/second', visibility: 'unknown' },
+    { stableId: 'example-org/second', visibility: 'unknown', reason: 'read_failed' },
   ]);
   const unbound = await fixture(t, { binding: null, repositoryFact: async () => ({ visibility: 'private' }) });
   assert.deepEqual(await unbound.dispatch.repositoryFacts('project-1', 'task-1'), [], 'a task without a trusted binding reports no repository facts');

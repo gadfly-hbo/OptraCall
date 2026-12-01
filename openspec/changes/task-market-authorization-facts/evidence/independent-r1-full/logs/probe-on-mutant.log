@@ -1,0 +1,54 @@
+✔ R5: unknown is a first-class visibility, legacy private/public records stay readable, invalid values stay refused (134.328542ms)
+✔ R1: repository metadata maps only exact facts; item shapes, private flags and internal repositories never guess (0.201417ms)
+✔ R6.1: a private confirmation is refused when the Host reads public — zero grant, work or quota, no rewrite (53.430792ms)
+✔ R6.1: a client claim of unknown against a known fact is refused instead of being silently resolved (81.737708ms)
+✔ R6.1: an unverifiable visibility (no seam, 403, offline, empty, malformed, explicit unknown) refuses the confirmation (230.537958ms)
+✔ R6.1: an exact known fact still authorizes, and the recorded grant carries the same fact (118.035084ms)
+✔ R1: repositoryFacts reports each bound repository and only stamps checkedAt on a verified known fact (97.310292ms)
+✔ R1: publish re-checks the live visibility and refuses a material change with zero outbound and zero reservation (115.147625ms)
+✔ R1: publish refuses when a previously known visibility can no longer be verified (known↔unknown counts as a change) (253.302875ms)
+✔ R6.1: publish refuses whenever the visibility cannot be verified — zero reservation, zero transport (591.013042ms)
+✔ R1: an unchanged visibility publishes exactly once; legacy free-form works keep their original contract (136.616458ms)
+✔ R1: the Issue body states the recorded visibility; unknown is written as Host-unverified, never as private (0.401083ms)
+✔ R1: the new repository-metadata read stays inside the original binding, exact repository and read scope (714.892417ms)
+✔ R1: repository metadata read is an exact bound-repository query, never a search syntax escape (0.443417ms)
+✔ R1: the host-route fact chain is positive end-to-end — trusted binding → connector read → exact mapping → authorize fact (201.139041ms)
+✖ PROBE R6.1: unknown submission against an unknown fact is refused (authorize) (88.747042ms)
+✖ PROBE R6.1: an unknown ledger grant never publishes even when the fact stays unknown (278.34225ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 15
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3300.852042
+
+✖ failing tests:
+
+test at tests/probe-unknown.test.ts:429:1
+✖ PROBE R6.1: unknown submission against an unknown fact is refused (authorize) (88.747042ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection: an unverified scope can never be confirmed, even when both sides say unknown
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/.local/r1-full/mutation/tests/probe-unknown.test.ts:431:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/probe-unknown.test.ts:439:1
+✖ PROBE R6.1: an unknown ledger grant never publishes even when the fact stays unknown (278.34225ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection: unknown equality is not a verified scope
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/.local/r1-full/mutation/tests/probe-unknown.test.ts:441:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+mutant probe exit=1

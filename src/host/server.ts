@@ -2398,7 +2398,12 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
           repositoryId, tool: 'search_repositories', searchText: repositoryId,
           hostContext: { assertCurrent: () => { if (closing) throw new Error('host-closing'); } },
         });
-        if (result.outcome !== 'succeeded') return { visibility: 'unknown' };
+        if (result.outcome !== 'succeeded') {
+          // Issue #167 R6.1: an old verified connection may predate the repository-metadata read
+          // tool. Report that exact capability gap so the UI can tell the user to re-verify; never
+          // auto-expand the frozen tool set or guess a visibility.
+          return { visibility: 'unknown', ...(result.code === 'service_permission_missing' ? { reason: 'repository_metadata_capability_missing' as const } : { reason: 'read_failed' as const }) };
+        }
         const visibility = repositoryVisibilityFromMetadata(unwrapToolResult(result.value), repositoryId);
         return visibility === 'unknown' ? { visibility } : { visibility, checkedAt: new Date().toISOString() };
       } catch { return { visibility: 'unknown' }; }

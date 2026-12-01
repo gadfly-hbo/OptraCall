@@ -295,7 +295,7 @@ export type ExternalDispatchOptions = {
   taskId: string;
   github: { connectionId: string; accountId: string; accountLabel?: string; repositories: string[] } | null;
   /** Issue #167 R1（加法）：每个准入仓的真实可见性事实；旧 Host 缺字段时按未知处理。 */
-  repositoryFacts?: { stableId: string; visibility: ExternalRepositoryVisibility; checkedAt?: string }[];
+  repositoryFacts?: { stableId: string; visibility: ExternalRepositoryVisibility; checkedAt?: string; reason?: 'repository_metadata_capability_missing' | 'read_failed' }[];
   enterprises: { id: string; name: string }[];
   associatedEnterpriseId: string | null;
   cloudReceiver: { ready: boolean; configured?: boolean; checkedAt?: string; reason?: string };

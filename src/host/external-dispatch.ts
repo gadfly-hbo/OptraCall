@@ -41,9 +41,9 @@ export type ExternalTrustedGithubBinding = { connectionId: string; accountId: st
  * original trusted read-only connector; `checkedAt` is stamped only when a known fact was verified.
  * Missing/absent/403/shape-mismatch answers are "unknown" — the caller never guesses `private`.
  */
-export type ExternalRepositoryFact = { visibility: ExternalRepositoryVisibility; checkedAt?: string };
+export type ExternalRepositoryFact = { visibility: ExternalRepositoryVisibility; checkedAt?: string; reason?: 'repository_metadata_capability_missing' | 'read_failed' };
 export type ExternalRepositoryFactLookup = (projectId: string, taskId: string, repositoryId: string) => Promise<ExternalRepositoryFact | undefined>;
-export type ExternalRepositoryFactRow = { stableId: string; visibility: ExternalRepositoryVisibility; checkedAt?: string };
+export type ExternalRepositoryFactRow = { stableId: string; visibility: ExternalRepositoryVisibility; checkedAt?: string; reason?: 'repository_metadata_capability_missing' | 'read_failed' };
 /** Original enterprise directory seam (EnterpriseScopeStore): the name is back-filled by the Host, association goes through the original entry. */
 export type ExternalEnterpriseDirectory = {
   get(enterpriseId: string): { id: string; name: string } | undefined;
@@ -146,16 +146,17 @@ export class ExternalDispatch {
    * unexpected answer is `unknown`; the client claim and the old default are never substituted.
    */
   async #readRepositoryFact(projectId: string, taskId: string, repositoryId: string): Promise<ExternalRepositoryFact> {
-    if (!this.#repositoryFact) return { visibility: 'unknown' };
+    if (!this.#repositoryFact) return { visibility: 'unknown', reason: 'read_failed' };
     try {
       const fact = await this.#repositoryFact(projectId, taskId, repositoryId);
-      if (!fact) return { visibility: 'unknown' };
+      if (!fact) return { visibility: 'unknown', reason: 'read_failed' };
       const visibility = fact.visibility;
-      if (visibility !== 'public' && visibility !== 'private' && visibility !== 'unknown') return { visibility: 'unknown' };
-      if (visibility === 'unknown') return { visibility };
+      const reason = fact.reason === 'repository_metadata_capability_missing' ? 'repository_metadata_capability_missing' : 'read_failed';
+      if (visibility !== 'public' && visibility !== 'private' && visibility !== 'unknown') return { visibility: 'unknown', reason };
+      if (visibility === 'unknown') return { visibility, reason };
       const checkedAt = typeof fact.checkedAt === 'string' && Number.isFinite(Date.parse(fact.checkedAt)) ? fact.checkedAt : new Date(this.#now()).toISOString();
       return { visibility, checkedAt };
-    } catch { return { visibility: 'unknown' }; }
+    } catch { return { visibility: 'unknown', reason: 'read_failed' }; }
   }
 
   /** Issue #167 R1/R3: per-repository facts for the authorization drawer; no binding means no facts. */
@@ -167,7 +168,7 @@ export class ExternalDispatch {
     const rows: ExternalRepositoryFactRow[] = [];
     for (const stableId of binding.repositories) {
       const fact = await this.#readRepositoryFact(owner.projectId, owner.taskId, stableId);
-      rows.push({ stableId, visibility: fact.visibility, ...(fact.checkedAt === undefined ? {} : { checkedAt: fact.checkedAt }) });
+      rows.push({ stableId, visibility: fact.visibility, ...(fact.checkedAt === undefined ? {} : { checkedAt: fact.checkedAt }), ...(fact.visibility === 'unknown' && fact.reason !== undefined ? { reason: fact.reason } : {}) });
     }
     return rows;
   }

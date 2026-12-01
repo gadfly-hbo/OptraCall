@@ -166,8 +166,12 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
   const sectionsFilled = goal.trim().length > 0 && scope.trim().length > 0 && forbidden.trim().length > 0 && criteria.trim().length > 0;
   const ready = sectionsFilled && Boolean(enterpriseId) && Boolean(repository) && Boolean(github) && cloudConfigured;
   // Issue #167 R1：仓库可见性只来自 Host 事实；没有事实就是未知，绝不回退 private。
-  const visibility: ExternalRepositoryVisibility = options?.repositoryFacts?.find(fact => fact.stableId === repository)?.visibility ?? 'unknown';
+  const fact = options?.repositoryFacts?.find(item => item.stableId === repository);
+  const visibility: ExternalRepositoryVisibility = fact?.visibility ?? 'unknown';
   const visibilityText = repositoryVisibilityLabel(visibility);
+  const capabilityHint = visibility === 'unknown' && fact?.reason === 'repository_metadata_capability_missing'
+    ? '当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。'
+    : '';
   const resourcePolicy = DEFAULT_EXTERNAL_RESOURCE_POLICY;
   const confirm = async () => {
     if (working) return;
@@ -251,7 +255,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
           {github && github.repositories.length ? <select id="ed-repository" value={repository} onChange={event => setRepository(event.target.value)}>
             {github.repositories.map(item => <option key={item} value={item}>{item}</option>)}
           </select> : <p className="ed-callout amber" data-tone="amber">本任务还没有已核验的 GitHub 协作绑定；请先在右栏任务账号连接开启，再确认外派。</p>}
-          {github && github.repositories.length > 0 && <p className="ed-muted" data-testid="ed-repository-visibility">可见性：{visibilityText}<small>（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）</small></p>}
+          {github && github.repositories.length > 0 && <p className="ed-muted" data-testid="ed-repository-visibility">可见性：{visibilityText}<small>（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）</small>{capabilityHint && <><br /><span data-testid="ed-repository-capability-hint" className="ed-notice amber" data-tone="amber" role="status">{capabilityHint}</span></>}</p>}
           {github && <p className="ed-muted">允许账户：{github.accountLabel ? `${github.accountLabel} · ` : ''}{github.accountId}（可信连接绑定，不接受自报名称）</p>}
         </div>
         <div className="ed-form-field">

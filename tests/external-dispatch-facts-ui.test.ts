@@ -155,6 +155,22 @@ test('R1 drawer: an unverified repository is disclosed as unknown and submitted 
   } finally { ui2.close(); }
 });
 
+test('R1 drawer: an old connection without repository metadata capability gets an exact re-verify hint', async t => {
+  const state: { bodies: unknown[]; options?: () => Record<string, unknown> } = {
+    bodies: [],
+    options: () => dispatchOptions({ repositoryFacts: [{ stableId: 'example-org/public-work', visibility: 'unknown', reason: 'repository_metadata_capability_missing' }] }),
+  };
+  const h = await harness(recordingFetcher(state));
+  const ui = h.mount(h.ExternalDispatchDrawer, drawerProps());
+  try {
+    await ui.settle();
+    assert.match(ui.text(), /可见性未知（Host 未能核实）/);
+    assert.match(ui.text(), /旧连接/, 'the gap names the old verified connection');
+    assert.match(ui.text(), /重新核验/, 'the recovery is re-verification, not an automatic permission expansion');
+    assert.ok(!/自动扩大权限/.test(ui.text().replace('产品不会自动扩大权限', '')) || /不会自动扩大权限/.test(ui.text()));
+  } finally { ui.close(); }
+});
+
 test('R6.1 drawer: a refused confirmation re-reads the Host fact and asks for a fresh confirm instead of resubmitting the old value', async t => {
   let optionsReads = 0;
   const bodies: unknown[] = [];

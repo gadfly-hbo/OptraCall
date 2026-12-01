@@ -194,6 +194,7 @@
   `tests/external-agent-port-host.test.ts`（v2 e2e fixture）各补 `repositoryFact`（与所种子 grant 一致的 private）。
 - **允许路径外 1 行夹具**：`tests/external-agent-port-v2.test.ts` 的 fixture 补 `repositoryFact`。理由：v2 publish 现为失败关闭，
   该文件若干发布/复核用例若不提供 seam 必然全部失败；未改任何断言。需主 Agent 确认接受（否则请改判该文件为「无事实即不可发布」的负例）。
+  → **接受**：该 fixture 提供的是与种子 grant 一致的 private 事实，只维持原用例的发布前提；无断言弱化。R6.1 的「无事实/不可核实」负例由 `external-repository-facts.test.ts` 覆盖。
 - 未搬入模拟数据、未改 SDK/依赖、未触碰 `cloud-work-receiver/**` 与会员包权限。
 
 ### 待决与边界（需主 Agent 决定）

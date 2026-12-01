@@ -1,0 +1,82 @@
+✔ R1/R4 drawer: the real Host visibility and the effective quota are shown and submitted, never a hardcoded private (118.056958ms)
+✔ R1 drawer: an unverified repository is disclosed as unknown and submitted as unknown, never guessed private (43.838125ms)
+✔ R6.1 drawer: a refused confirmation re-reads the Host fact and asks for a fresh confirm instead of resubmitting the old value (25.158791ms)
+✔ R3 drawer: the existing connection-changed event re-reads dispatch options locally, and a late old response cannot overwrite the newer fact (10.25225ms)
+✔ R3 settings: both cards stay consistent after a global connection change, with local GETs only (10.26975ms)
+✔ R3 settings: a late response from an older read cannot overwrite the current facts (12.050417ms)
+✔ R2 card: a failed proposal shows a locatable error and a retry, never a success badge (9.027833ms)
+✔ R2 card: an older success is labelled stale and never presented as this round (10.546084ms)
+✔ R2 card: a current suggestion keeps today's presentation and a prepared-none state stays honest (12.369542ms)
+✔ R2: a proposal without summary returns an isError structured result and records no suggestion, work or grant (36.218209ms)
+✔ R2: other required fields and formats fail as external_proposal_invalid with a locatable field (40.589042ms)
+✔ R2: a valid proposal keeps the exact success payload (owner, requestId, session, toolCall) and stays zero-outbound (94.566416ms)
+✔ R5: proposal state is none/failed/current/stale from the native tool result and the current run identity (0.6535ms)
+✔ R2/R5: a failure after an earlier success is failed, never the old success dressed as this round (0.102ms)
+✔ R6.2: an old failure never masquerades as this round's failure when this round prepared nothing (0.094792ms)
+✔ R6.2: failure and success are attributed by the same requestId, including a later correction (0.101041ms)
+✔ R6.2: a late or foreign-run payload never overwrites this round's result (0.066666ms)
+✔ R3/R5: other tasks, other tools and unreadable results never become this task's suggestion (0.10725ms)
+✔ R5: unknown is a first-class visibility, legacy private/public records stay readable, invalid values stay refused (190.295834ms)
+✔ R1: repository metadata maps only exact facts; item shapes, private flags and internal repositories never guess (0.214208ms)
+✔ R6.1: a private confirmation is refused when the Host reads public — zero grant, work or quota, no rewrite (116.437667ms)
+✔ R6.1: a client claim of unknown against a known fact is refused instead of being silently resolved (68.185083ms)
+✔ R6.1: an unverifiable visibility (no seam, 403, offline, empty, malformed, explicit unknown) refuses the confirmation (251.905458ms)
+✔ R6.1: an exact known fact still authorizes, and the recorded grant carries the same fact (58.659042ms)
+✔ R1: repositoryFacts reports each bound repository and only stamps checkedAt on a verified known fact (73.969625ms)
+✖ R1: publish re-checks the live visibility and refuses a material change with zero outbound and zero reservation (139.576542ms)
+✖ R1: publish refuses when a previously known visibility can no longer be verified (known↔unknown counts as a change) (114.178834ms)
+✖ R6.1: publish refuses whenever the visibility cannot be verified — zero reservation, zero transport (125.641042ms)
+✔ R1: an unchanged visibility publishes exactly once; legacy free-form works keep their original contract (412.736833ms)
+✔ R1: the Issue body states the recorded visibility; unknown is written as Host-unverified, never as private (0.649334ms)
+✔ R1: the new repository-metadata read stays inside the original binding, exact repository and read scope (713.444292ms)
+✔ R1: repository metadata read is an exact bound-repository query, never a search syntax escape (0.212959ms)
+✔ R1: the host-route fact chain is positive end-to-end — trusted binding → connector read → exact mapping → authorize fact (321.88825ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 30
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2806.976834
+
+✖ failing tests:
+
+test at tests/external-repository-facts.test.ts:258:1
+✖ R1: publish re-checks the live visibility and refuses a material change with zero outbound and zero reservation (139.576542ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/.local/r1-full/mutation/tests/external-repository-facts.test.ts:261:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/external-repository-facts.test.ts:270:1
+✖ R1: publish refuses when a previously known visibility can no longer be verified (known↔unknown counts as a change) (114.178834ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/.local/r1-full/mutation/tests/external-repository-facts.test.ts:273:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/external-repository-facts.test.ts:288:1
+✖ R6.1: publish refuses whenever the visibility cannot be verified — zero reservation, zero transport (125.641042ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection: no seam must not leave the Host
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/.local/r1-full/mutation/tests/external-repository-facts.test.ts:299:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
