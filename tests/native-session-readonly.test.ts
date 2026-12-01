@@ -108,13 +108,13 @@ test('readonly native adapter rejects user-controlled symlink ancestors on all p
 // macOS system alias detection tests (Issue #169)
 // These tests verify the isMacOSSystemAlias function correctly identifies
 // exact macOS system aliases while rejecting user-controlled symlinks.
-// The /tmp test case FAILS on unpatched code (RED) and PASSES after fix (GREEN).
+// Reader-level regressions and the macOS-only real filesystem checks live in
+// native-system-alias-readonly.test.ts; these cases cover the pure predicate.
 // ---------------------------------------------------------------------------
 
 test('isMacOSSystemAlias accepts exact /tmp system alias on darwin', () => {
   // This is the core fix for Issue #169: /tmp -> /private/tmp on macOS
-  // RED: This test fails on unpatched code because /tmp was not included
-  // GREEN: This test passes after adding /tmp -> /private/tmp support
+  // The reader-level test also checks that traversal uses this decision.
   assert.equal(
     isMacOSSystemAlias('/tmp', 'darwin', '/private/tmp'),
     true,

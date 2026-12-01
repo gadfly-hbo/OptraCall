@@ -46,7 +46,8 @@ export async function readNativeSessionSnapshot(file: string, directory: string,
     const stat = await fs.lstat(current);
     // macOS exposes the system /var and /tmp aliases for its own temporary directories.
     // These exact OS aliases are not project-controlled session links.
-    if (stat.isSymbolicLink() && isMacOSSystemAlias(current, process.platform, await fs.realpath(current))) {
+    if (stat.isSymbolicLink() && process.platform === 'darwin' && (current === '/var' || current === '/tmp')
+      && isMacOSSystemAlias(current, process.platform, await fs.realpath(current))) {
       current = '/';
       continue;
     }
