@@ -1,0 +1,97 @@
+{
+  "kind": "Main push CI and final integration record independent factual increment; earlier originals unchanged",
+  "candidate": "be2406a8a6a1806428176e8533073d43f402944d",
+  "main": "c6372fcf1ea80d151ec98c5cd17cb216de7d3f92",
+  "files": [
+    {
+      "path": "connector-0.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-main/connector-0.json",
+      "bytes": 27018,
+      "sha256": "a7b3fccf240d76640730a4945d74818082165c4b12ff21ab9e13a1e57b64eaca"
+    },
+    {
+      "path": "connector-1.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-main/connector-1.json",
+      "bytes": 1930,
+      "sha256": "279b08b428d773b049a68fa01d316e8fd024b91e905994ce8428d8e0d11e3482"
+    },
+    {
+      "path": "connector-2.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-main/connector-2.json",
+      "bytes": 1492,
+      "sha256": "6ede1d0f765c6098c9cae09af4ca86457746217f9a92ba199e1ad0f9771c3d63"
+    },
+    {
+      "path": "connector-3.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-main/connector-3.json",
+      "bytes": 744226,
+      "sha256": "4d6aa287232c44c5c9952806928c50330db984665e5c4478e07497c759e45e71"
+    },
+    {
+      "path": "connector-4.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-main/connector-4.json",
+      "bytes": 1149,
+      "sha256": "08f011c56e83efcadfd32d3aa9ecf3baf0a59bd8b6565dd3ca314d06f0a0fa44"
+    },
+    {
+      "path": "decoded.log",
+      "source": "/workspace/issue167-ci-final-independent/ci-main/decoded.log",
+      "bytes": 737468,
+      "sha256": "2df04ab7ab0db06c95345863ccd25276375c2838e121ed73a51ae528587de9d8"
+    },
+    {
+      "path": "issue-167-readback.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-main/issue-167-readback.json",
+      "bytes": 29338,
+      "sha256": "66c581873b38e73c22775554e1b3094094c496bb4b355060093c47754473120d"
+    },
+    {
+      "path": "issue-168-readback.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-main/issue-168-readback.json",
+      "bytes": 22894,
+      "sha256": "1c14f8490c1c93ffed24a2d256e2977914d5b777caa3ab956a429a2e78dc9efe"
+    },
+    {
+      "path": "pm-ci175-integration.md",
+      "source": "/workspace/issue167-ci-final-independent/ci-main/pm-ci175-integration.md",
+      "bytes": 3844,
+      "sha256": "00035adceac2464f7d18f66874c4a441ebbd6c9d8a722ce6da46c41f2e3ea9d5"
+    },
+    {
+      "path": "pm-ci175-merge-readback.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-main/pm-ci175-merge-readback.json",
+      "bytes": 86308,
+      "sha256": "f705cc188a55bda8fb6a984045fb41ee84dd481688d8f70e845b01499761c71e"
+    },
+    {
+      "path": "pm-original-ci.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-main/pm-original-ci.json",
+      "bytes": 759398,
+      "sha256": "aeccb2864d2787b3d2c4b9b0aaa87c3d22159fd31fbf6c7a80691b869477798f"
+    },
+    {
+      "path": "prior-fixed-report-hashes.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-main/prior-fixed-report-hashes.json",
+      "bytes": 1017,
+      "sha256": "6fec0f8022284fb77a8607472bc5ef6b0192518b9369fed47b3dc28bb91d1126"
+    },
+    {
+      "path": "report.md",
+      "source": "/workspace/issue167-ci-final-independent/ci-main/report.md",
+      "bytes": 6250,
+      "sha256": "c3df8c353b5c03b5f749f82e50ae256d4cda52e5c402963ae71a6ca93139b7fa"
+    },
+    {
+      "path": "rules-and-merge-map.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-main/rules-and-merge-map.json",
+      "bytes": 533,
+      "sha256": "21ea8b01588c2ba3cc0d069c730543e92952f05a9083f0b30b8038c94fcb2331"
+    },
+    {
+      "path": "verification.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-main/verification.json",
+      "bytes": 493,
+      "sha256": "48967d61df91cf7498a472ba798c7a638b4188564e6669e290526a40e0faa88f"
+    }
+  ]
+}

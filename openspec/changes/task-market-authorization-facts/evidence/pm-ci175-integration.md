@@ -1,6 +1,6 @@
 # Issue #167 PM 工程集成回执
 
-当前阶段：**已合并，精确 main push CI 待完成；工程 Issue 尚未关闭。** 本页是 PM 当前进度索引，原候选、原报告、FAIL/UNKNOWN/SKIP/NOT_RUN 及用户决定保留于固定原件和 GitHub 评论，更新本页不覆盖其历史。
+当前阶段：**PR与精确main push全量CI均已通过，工程交付条件齐备，待回填关闭Issue。** 本页是 PM 当前进度索引，原候选、原报告、FAIL/UNKNOWN/SKIP/NOT_RUN 及用户决定保留于固定原件和 GitHub 评论，更新本页不覆盖其历史。
 
 | 任务 | 实际结果及证据 |
 | --- | --- |
@@ -8,7 +8,7 @@
 | PM05：适用真实产品截图用户确认 | 已取得用户明确确认“确认截图，继续 PR、CI 和合并”，回执 [7316372804](https://github.com/gadfly-hbo/OptraCall/issues/167#issuecomment-7316372804)。实际受验592的7图及窄屏footer两行、设置四卡2×2差异确认继续有效；be2只测试/结果变更，无产品或输入变化，非作者已核定沿用，不冒充be2重拍 |
 | PM06：实际 PR head CI | be2406a 的 [Check46689548003](https://github.com/gadfly-hbo/OptraCall/actions/runs/46689548003) 成功：4429 / 4227 PASS / 0 FAIL / 202 条件SKIP，check/build/high audit全部成功。[独立CI增量](pm-ci175-final-be2/ci-head/report.md) |
 | PM06：获授权合并及本地main | [PR175](https://github.com/gadfly-hbo/OptraCall/pull/175) squash SHA **c6372fcf1ea80d151ec98c5cd17cb216de7d3f92**，唯一父5202459，合并树与be2完全一致；GitHub读回merged=true。本地main未被工作树占用，经祖先/差异检查和CAS安全快进，WIP不动 |
-| PM06：精确 main push CI及结案 | [Check46693875809](https://github.com/gadfly-hbo/OptraCall/actions/runs/46693875809) 对c637 push仍运行；完成后再记最终结果、回填并关闭工程Issue |
+| PM06：精确 main push CI及结案 | [Check46693875809](https://github.com/gadfly-hbo/OptraCall/actions/runs/46693875809) 对精确c637 push成功：4429 / 4227 PASS / 0 FAIL / 202条件SKIP，check/build/high audit全部步骤成功（2 moderate）。最终原始日志与非作者增量见[main CI记录](pm-ci175-final-be2/ci-main/report.md)；回填关闭工程Issue属于随后GitHub结案，不提前声称远端已关闭 |
 
 ## 本轮失败及修正的准确边界
 

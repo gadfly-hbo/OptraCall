@@ -1,0 +1,19 @@
+{
+  "head": "c6372fcf1ea80d151ec98c5cd17cb216de7d3f92",
+  "event": "push",
+  "branch": "main",
+  "run": 46693875809,
+  "job": 142808389028,
+  "counts": {
+    "tests": 4429,
+    "pass": 4227,
+    "fail": 0,
+    "skipped": 202
+  },
+  "skippedMarkers": 202,
+  "allStepsSuccess": true,
+  "decodedBytes": 737468,
+  "decodedSHA256": "2df04ab7ab0db06c95345863ccd25276375c2838e121ed73a51ae528587de9d8",
+  "independentLogMatchesPM": true,
+  "githubMainRef": "c6372fcf1ea80d151ec98c5cd17cb216de7d3f92"
+}

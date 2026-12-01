@@ -1,0 +1,22 @@
+[
+  {
+    "path": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-ci175-final-be2/report.md",
+    "bytes": 10937,
+    "sha256": "ca28a3535e18d98d98473aebbff64b81d212f5fbaf48b3fdb0987b5428eab800"
+  },
+  {
+    "path": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-ci175-final-be2/matrix.md",
+    "bytes": 7364,
+    "sha256": "6ddfce525530eb886e1feb25d8d91648e18c5e16ecaec6d6ea740f20e61a8765"
+  },
+  {
+    "path": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-ci175-final-be2/measurement-addendum.md",
+    "bytes": 1019,
+    "sha256": "eb83fecdc8594105e38a71f4ce81924e5ca52b67d9b248d8b727bd1a568dbe1f"
+  },
+  {
+    "path": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-ci175-final-be2/ci-head/report.md",
+    "bytes": 4346,
+    "sha256": "6e2b34c43a4abd3aa73a090e6013939e7dc67de961818629bb57f6c351ebf986"
+  }
+]
