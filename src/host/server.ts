@@ -3616,7 +3616,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
           : { ready: false, configured: receiver.configured ?? false, ...(receiver.checkedAt ? { checkedAt: receiver.checkedAt } : {}), ...(receiver.reason ? { reason: receiver.reason } : {}) };
         json(response, 200, {
           core: {
-            github: { status: github?.status ?? 'disconnected', verified: github?.status === 'verified', ...(github?.accountLabel ? { accountLabel: github.accountLabel } : {}) },
+            github: { status: github?.status ?? 'disconnected', verified: github?.status === 'verified', ...(github?.accountLabel ? { accountLabel: github.accountLabel } : {}), ...(github?.status === 'verified' && github.repositories?.length ? { repositories: [...github.repositories] } : {}) },
             protectedMcp: protectedMcp && protectedMcp.listening
               ? { available: true, endpoint: protectedMcp.origin }
               : { available: false, reason: protectedMcp ? (externalMcpFailure ? 'protected_mcp_start_failed' : 'protected_mcp_starting') : 'protected_mcp_endpoint_not_mounted' },

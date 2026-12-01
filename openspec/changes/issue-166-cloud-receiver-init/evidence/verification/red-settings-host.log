@@ -1,0 +1,33 @@
+✖ I166: settings exposes the verified repository scope without an implicit GitHub receiver check (253.2035ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1536.776958
+
+✖ failing tests:
+
+test at tests/external-cloud-preserve-host.test.ts:338:1
+✖ I166: settings exposes the verified repository scope without an implicit GitHub receiver check (253.2035ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   'synthetic-team/cloud-fixture'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-166-cloud-receiver-init/tests/external-cloud-preserve-host.test.ts:344:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ 'synthetic-team/cloud-fixture' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

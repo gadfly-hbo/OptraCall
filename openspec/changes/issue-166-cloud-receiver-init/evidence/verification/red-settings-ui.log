@@ -1,0 +1,34 @@
+✔ E09 settings: four frozen sections render from real facts; WB card and 资产工作 MCP copy are gone (49.426334ms)
+✔ E09 settings ②: one-time installation copy, no install/permission controls, workflow details only when ready (10.750292ms)
+✔ E09 settings ③: Host-managed copy, the latest session capabilities, and 尚无会话记录 without one (14.299333ms)
+✔ E09 settings ③: an explicit failure keeps its reason and 重试 only explains the original-task retry (zero outbound) (4.143083ms)
+✔ E09 settings ④: postponed scope lists every frozen item with zero enable controls; remote MCP stays 不可用（本期延期） (3.962333ms)
+✔ E09 settings ①: a verified connection shows the real account and repository scope when the Host provides it (2.60275ms)
+✖ I166 settings ②: trusted repository candidates unlock one explicit bounded check with zero load-time POST (3.892042ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 197.978333
+
+✖ failing tests:
+
+test at tests/external-settings-v2-ui.test.ts:223:1
+✖ I166 settings ②: trusted repository candidates unlock one explicit bounded check with zero load-time POST (3.892042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  16 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-166-cloud-receiver-init/tests/external-settings-v2-ui.test.ts:240:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 16,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

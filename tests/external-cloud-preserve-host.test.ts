@@ -335,6 +335,18 @@ test('E06 host (c): product-default missing receiver config keeps the snapshot u
   assert.equal(await dirExists(path.join(f.dataRoot, 'external-delivery', workId)), false);
 });
 
+test('I166: settings exposes the verified repository scope without an implicit GitHub receiver check', async t => {
+  const f = await startCloudHost(t, 'settings-repository-candidates');
+  const reads = f.state.reads;
+  const evidencePaths = [...f.state.evidencePaths];
+  const view = await (await f.request('/api/external-dispatch/settings')).json();
+  assert.equal(view.core.github.verified, true);
+  assert.deepEqual(view.core.github.repositories, [REPO]);
+  assert.equal(view.cloudReceiver.ready, false);
+  assert.equal(f.state.reads, reads, 'GET settings only uses local connection and cached diagnostic facts');
+  assert.deepEqual(f.state.evidencePaths, evidencePaths, 'GET settings performs zero GitHub evidence reads');
+});
+
 for (const status of [404, 403] as const) test(`normal Host receiver check preserves classic protection ${status} through the original connector`, async t => {
   const f = await startCloudHost(t, `personal-${status}`, { personalProtection: status });
   const workId = randomUUID();

@@ -16,6 +16,8 @@ import {
   MAX_EVENT_FILE_BYTES, RECEIVER_WORKFLOW_PATH,
 } from '../scripts/cloud-work-receiver/main.ts';
 import type { ReceiverEntryEnv } from '../scripts/cloud-work-receiver/main.ts';
+import { GitHubRestError } from '../src/host/cloud-work-receiver/github-rest.ts';
+import { ExternalWorkError } from '../src/host/external-work-types.ts';
 import {
   createMemoryCloud, makeRun, v2CommentBody,
   PUBLISHER_ID, REPOSITORY, REVIEWED_CODE_SHA, WORKER_A, WORKFLOW_PATH, WRITER_ID,
@@ -263,6 +265,35 @@ test('普通非工单 Issue：register 无效按 skipped 退出 0（不使每次
   assert.equal(outcome.exitCode, 0);
   assert.equal(outcome.reason, 'register-invalid');
   assert.equal(cloud.tip(), GENESIS_COMMIT);
+});
+
+test('I166: controlled failures expose only known reason, REST stage and numeric HTTP status', async () => {
+  const cases = [
+    { error: new GitHubRestError('git.tree.read', 404), reason: 'github-object-missing', stage: 'git.tree.read', httpStatus: 404 },
+    { error: new GitHubRestError('actions.run.read', 403), reason: 'github-permission-denied', stage: 'actions.run.read', httpStatus: 403 },
+    { error: new ExternalWorkError('cloud_receiver_rest_payload_invalid', 502), reason: 'github-payload-invalid', httpStatus: 502 },
+    { error: new ExternalWorkError('cloud_receiver_cas_exhausted', 409), reason: 'state-cas-exhausted', stage: 'git.ref.update', httpStatus: 409 },
+  ];
+  for (const item of cases) {
+    const cloud = createMemoryCloud({ runs: [RUN] });
+    cloud.adapter.readRun = async () => { throw item.error; };
+    const result = await runEntry({}, { cloud });
+    assert.equal(result.outcome.status, 'failed');
+    assert.equal(result.outcome.reason, item.reason);
+    assert.equal(result.outcome.stage, item.stage);
+    assert.equal(result.outcome.httpStatus, item.httpStatus);
+    const expected = `failed: ${item.reason}${item.stage ? ` stage=${item.stage}` : ''} http=${item.httpStatus}`;
+    assert.ok(result.logs.includes(expected), JSON.stringify(result.logs));
+    assert.ok(!result.logs.join('\n').includes(TOKEN));
+  }
+
+  const cloud = createMemoryCloud({ runs: [RUN] });
+  cloud.adapter.readRun = async () => { throw new GitHubRestError(`https://invalid.example/${TOKEN}`, 403); };
+  const unsafe = await runEntry({}, { cloud });
+  assert.equal(unsafe.outcome.reason, 'github-permission-denied');
+  assert.equal(unsafe.outcome.stage, undefined);
+  assert.ok(!unsafe.logs.join('\n').includes(TOKEN));
+  assert.ok(!unsafe.logs.join('\n').includes('invalid.example'));
 });
 
 test('任意异常只记录受控 reason：错误消息中的敏感文本不进日志', async () => {
