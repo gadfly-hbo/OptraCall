@@ -61,6 +61,14 @@
 - 门禁拒绝分支已补直接单测 `R1: repository metadata read is an exact bound-repository query, never a search syntax escape`；测试后端继续走同一生产门禁函数。
 - F2 按要求将在最终候选上执行全量档独立复核（含变异测试）；此前全量预检报告不覆盖该门禁改动。
 
+## 2026-12-01 · 收口前全量档独立复核
+
+- 报告：`evidence/independent-final-full/report.md`（含独立运行日志与 7 张实跑截图）。范围 `07c038dd..fb99a0d`。
+- 结论：**本轮复核范围通过（无阻断）**；整体交付仍待真实 GitHub 平台联调、用户 PR 前截图确认与 PM 终审。
+- 变异测试 4/4 检出：门禁 query 分支、Host 事实覆盖、publish gate、stale/current 判定；还原后 26/26 绿。
+- 独立浏览器实跑：产品抽屉 `可见性：public` + 真实额度行，1440/1024 抽屉 540px、390 全宽，焦点/Escape/返回与冻结 Demo 一致；R3 同页连接断开/核验两卡即时一致。
+- 重要遗留：I2 延续（旧已核验连接需重新核验才含 `search_repositories`；真实 GitHub 召回 NOT_RUN），须 PM 终审前落实提示与真实平台验证。
+
 ## 2026-12-01 · 实现轮（SDD·TDD 实现者）
 
 ### 本轮目标与范围

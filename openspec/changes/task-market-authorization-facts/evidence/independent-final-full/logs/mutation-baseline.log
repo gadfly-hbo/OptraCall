@@ -1,0 +1,35 @@
+✔ R1/R4 drawer: the real Host visibility and the effective quota are shown and submitted, never a hardcoded private (122.716083ms)
+✔ R1 drawer: an unverified repository is disclosed as unknown and submitted as unknown, never guessed private (64.217792ms)
+✔ R3 drawer: the existing connection-changed event re-reads dispatch options locally, and a late old response cannot overwrite the newer fact (11.72175ms)
+✔ R3 settings: both cards stay consistent after a global connection change, with local GETs only (20.901833ms)
+✔ R3 settings: a late response from an older read cannot overwrite the current facts (13.035333ms)
+✔ R2 card: a failed proposal shows a locatable error and a retry, never a success badge (13.30825ms)
+✔ R2 card: an older success is labelled stale and never presented as this round (15.927583ms)
+✔ R2 card: a current suggestion keeps today's presentation and a prepared-none state stays honest (14.542291ms)
+✔ R2: a proposal without summary returns an isError structured result and records no suggestion, work or grant (91.511083ms)
+✔ R2: other required fields and formats fail as external_proposal_invalid with a locatable field (20.331458ms)
+✔ R2: a valid proposal keeps the exact success payload (owner, requestId, session, toolCall) and stays zero-outbound (17.547666ms)
+✔ R5: proposal state is none/failed/current/stale from the native tool result and the current run identity (0.5725ms)
+✔ R2/R5: a failure after an earlier success is failed, never the old success dressed as this round (0.113083ms)
+✔ R3/R5: other tasks, other tools and unreadable results never become this task's suggestion (0.107292ms)
+✔ R5: unknown is a first-class visibility, legacy private/public records stay readable, invalid values stay refused (73.224084ms)
+✔ R1: repository metadata maps only exact facts; item shapes, private flags and internal repositories never guess (0.550042ms)
+✔ R1: v2 authorize records the Host fact, so a client-claimed private cannot become the truth (70.607875ms)
+✔ R1: a missing, failing or malformed fact read records unknown and never falls back to private (145.040833ms)
+✔ R1: repositoryFacts reports each bound repository and only stamps checkedAt on a verified known fact (86.508625ms)
+✔ R1: publish re-checks the live visibility and refuses a material change with zero outbound and zero reservation (83.562333ms)
+✔ R1: publish refuses when a previously known visibility can no longer be verified (known↔unknown counts as a change) (103.420958ms)
+✔ R1: an unchanged visibility publishes exactly once; legacy free-form works keep their original contract (184.421292ms)
+✔ R1: the Issue body states the recorded visibility; unknown is written as Host-unverified, never as private (0.50925ms)
+✔ R1: the new repository-metadata read stays inside the original binding, exact repository and read scope (789.4225ms)
+✔ R1: repository metadata read is an exact bound-repository query, never a search syntax escape (0.437125ms)
+✔ R1: the host-route fact chain is positive end-to-end — trusted binding → connector read → exact mapping → authorize fact (276.56025ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2060.045833
+exit=0
