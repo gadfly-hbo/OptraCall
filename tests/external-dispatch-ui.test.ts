@@ -426,6 +426,8 @@ function v2OptionsFetcher(bodies: unknown[], overrides: { github?: unknown; clou
     if (target.endsWith('/dispatch-options')) return Response.json({
       projectId: 'project-a', taskId: 'task-a',
       github: overrides.github === undefined ? { connectionId: 'conn-uuid-1', accountId: '90210', accountLabel: 'synthetic-bot', repositories: ['example-org/private-work'] } : overrides.github,
+      // Issue #167 R1：Host 读到的可见性事实（真实私有仓）；抽屉只回传同一事实，不再写死 private。
+      repositoryFacts: [{ stableId: 'example-org/private-work', visibility: 'private', checkedAt: '2026-12-01T08:00:00.000Z' }],
       enterprises: [{ id: 'ent-uuid-1', name: '合成企业甲' }],
       associatedEnterpriseId: 'ent-uuid-1',
       cloudReceiver: overrides.cloudReceiver ?? { ready: true },

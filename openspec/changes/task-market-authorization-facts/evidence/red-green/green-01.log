@@ -1,0 +1,156 @@
+✖ R1/R4 drawer: the real Host visibility and the effective quota are shown and submitted, never a hardcoded private (39.919542ms)
+✖ R1 drawer: an unverified repository is disclosed as unknown and submitted as unknown, never guessed private (10.222792ms)
+✔ R3 drawer: the existing connection-changed event re-reads dispatch options locally, and a late old response cannot overwrite the newer fact (6.131125ms)
+✖ R3 settings: both cards stay consistent after a global connection change, with local GETs only (4.860125ms)
+✔ R3 settings: a late response from an older read cannot overwrite the current facts (4.401ms)
+✔ R2 card: a failed proposal shows a locatable error and a retry, never a success badge (3.5525ms)
+✔ R2 card: an older success is labelled stale and never presented as this round (4.747292ms)
+✔ R2 card: a current suggestion keeps today's presentation and a prepared-none state stays honest (5.074875ms)
+✔ R2: a proposal without summary returns an isError structured result and records no suggestion, work or grant (33.191875ms)
+✔ R2: other required fields and formats fail as external_proposal_invalid with a locatable field (14.674541ms)
+✖ R2: a valid proposal keeps the exact success payload (owner, requestId, session, toolCall) and stays zero-outbound (13.909917ms)
+✔ R5: proposal state is none/failed/current/stale from the native tool result and the current run identity (0.65275ms)
+✔ R2/R5: a failure after an earlier success is failed, never the old success dressed as this round (0.089125ms)
+✔ R3/R5: other tasks, other tools and unreadable results never become this task's suggestion (0.098084ms)
+✖ R5: unknown is a first-class visibility, legacy private/public records stay readable, invalid values stay refused (55.635375ms)
+✔ R1: repository metadata maps only exact facts; item shapes, private flags and internal repositories never guess (0.398ms)
+✔ R1: v2 authorize records the Host fact, so a client-claimed private cannot become the truth (39.831375ms)
+✔ R1: a missing, failing or malformed fact read records unknown and never falls back to private (105.562792ms)
+✔ R1: repositoryFacts reports each bound repository and only stamps checkedAt on a verified known fact (20.415875ms)
+✖ R1: publish re-checks the live visibility and refuses a material change with zero outbound and zero reservation (19.848459ms)
+✖ R1: publish refuses when a previously known visibility can no longer be verified (known↔unknown counts as a change) (19.75775ms)
+✖ R1: an unchanged visibility publishes exactly once; legacy free-form works keep their original contract (21.043083ms)
+✔ R1: the Issue body states the recorded visibility; unknown is written as Host-unverified, never as private (1.418417ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 15
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 420.436875
+
+✖ failing tests:
+
+test at tests/external-dispatch-facts-ui.test.ts:113:1
+✖ R1/R4 drawer: the real Host visibility and the effective quota are shown and submitted, never a hardcoded private (39.919542ms)
+  AssertionError [ERR_ASSERTION]: no remaining quota is invented
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-dispatch-facts-ui.test.ts:126:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-facts-ui.test.ts:135:1
+✖ R1 drawer: an unverified repository is disclosed as unknown and submitted as unknown, never guessed private (10.222792ms)
+  TypeError: Cannot read properties of undefined (reading 'repository')
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-dispatch-facts-ui.test.ts:145:63)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests/external-dispatch-facts-ui.test.ts:201:1
+✖ R3 settings: both cards stay consistent after a global connection change, with local GETs only (4.860125ms)
+  AssertionError [ERR_ASSERTION]: the receiver card follows the same change
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-dispatch-facts-ui.test.ts:228:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '外派与执行方式沿已有连接设置；本地 MCP 由产品自动管理，日常不填写技术字段。核心未配置不阻断内部任务。GitHub 外派连接已核验当前连接：synthetic-bot-2（已核验）。仓库范围：example-org/public-work（来自已核验连接；任务级绑定以任务账号连接为准）。本页不输入真实令牌；连接与核验沿既有服务连接流程。GitHub 云端接单器未就绪（仓库保护或完整写者范围尚未证实）仓库维护者一次性安装受审接单工作流与可信状态存储/保护，核对权限和 Actions 额度。启用后本机关闭也可接单。本地仅按用户点击拉取；没有状态轮询，也不要求填写证书或端口。核对仓库 example-org/public-work核对云端接单器一次性接入由维护者完成，产品不提供安装/权限变更按钮；未证明就绪前绝不标就绪。本地语义与分析资产 MCP尚无会话记录Host 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。尚无会话记录；打开一个原任务会话后，这里显示该会话的真实本地 MCP 状态。创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。后续范围 · 仅说明，不可启用WorkBuddy 自动触发本期延期，不提供启用开关；纯 GitHub 外派不受影响。第三方访问本地/远端资产 MCP远端 MCP 入口：不可用（本期延期）；后续接入并联调，本期不提供可调用地址。云端资产库/同步仅后续说明；云端接单不持有原资产库。飞书/邮箱完整外派仅后续说明；本期外派渠道只有 GitHub Issue。远程 Skill 计算仅后续说明；Skill 执行仍在本地 Pi 原运行时。正式资产写入仍走原业务候选/核定/发布流程；外部交付不直接成为正式资产。以上各项本期均不能在产品内启用；没有任何可启用开关。',
+    expected: /未就绪（protection-unverified）|protection-unverified/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-proposal-state.test.ts:91:1
+✖ R2: a valid proposal keeps the exact success payload (owner, requestId, session, toolCall) and stays zero-outbound (13.909917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      deliveryCriteria: '交回准确差异和未知',
+  +   disclosureRefs: [],
+      forbidden: '不修改生产',
+      goal: '核对四店会员口径',
+      scope: '只核对字段映射',
+      summary: '字段映射核查'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-proposal-state.test.ts:97:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { goal: '核对四店会员口径', scope: '只核对字段映射', forbidden: '不修改生产', summary: '字段映射核查', deliveryCriteria: '交回准确差异和未知', disclosureRefs: [] },
+    expected: { goal: '核对四店会员口径', scope: '只核对字段映射', forbidden: '不修改生产', summary: '字段映射核查', deliveryCriteria: '交回准确差异和未知' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-repository-facts.test.ts:129:1
+✖ R5: unknown is a first-class visibility, legacy private/public records stay readable, invalid values stay refused (55.635375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'external_grant_invalid'
+  - 'external_record_invalid'
+              ^
+  
+      at Object.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-repository-facts.test.ts:39:10)
+      at expectedException (node:assert:553:17)
+      at expectsError (node:assert:678:21)
+      at strict.rejects (node:assert:744:3)
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-repository-facts.test.ts:139:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'external_grant_invalid',
+    expected: 'external_record_invalid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-repository-facts.test.ts:221:1
+✖ R1: publish re-checks the live visibility and refuses a material change with zero outbound and zero reservation (19.848459ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at invalid (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/src/host/external-work-issue.ts:24:23)
+      at assertV2 (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/src/host/external-work-issue.ts:65:168)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/src/host/external-work-issue.ts:167:3)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-repository-facts.test.ts:223:16)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_publication_invalid',
+    status: 400
+  }
+
+test at tests/external-repository-facts.test.ts:233:1
+✖ R1: publish refuses when a previously known visibility can no longer be verified (known↔unknown counts as a change) (19.75775ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at invalid (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/src/host/external-work-issue.ts:24:23)
+      at assertV2 (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/src/host/external-work-issue.ts:65:168)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/src/host/external-work-issue.ts:167:3)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-repository-facts.test.ts:235:16)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_publication_invalid',
+    status: 400
+  }
+
+test at tests/external-repository-facts.test.ts:251:1
+✖ R1: an unchanged visibility publishes exactly once; legacy free-form works keep their original contract (21.043083ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at invalid (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/src/host/external-work-issue.ts:24:23)
+      at assertV2 (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/src/host/external-work-issue.ts:65:168)
+      at renderExternalWorkIssue (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/src/host/external-work-issue.ts:167:3)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-repository-facts.test.ts:253:16)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_publication_invalid',
+    status: 400
+  }

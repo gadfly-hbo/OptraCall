@@ -120,7 +120,8 @@ function parsePolicy(value: unknown): ExternalResourcePolicy {
 function parseRepository(value: unknown): ExternalRepositoryRef {
   if (!externalRecord(value)) throw new ExternalWorkError('external_record_invalid', 503);
   externalKeys(value, ['stableId', 'visibility']);
-  if (value.visibility !== 'private' && value.visibility !== 'public') throw new ExternalWorkError('external_record_invalid', 503);
+  // Issue #167 R1: `unknown`（Host 未能核实）是一等记录；旧 private/public 记录照常可读。
+  if (value.visibility !== 'private' && value.visibility !== 'public' && value.visibility !== 'unknown') throw new ExternalWorkError('external_record_invalid', 503);
   return { stableId: externalText(value.stableId, 300), visibility: value.visibility };
 }
 function parseSourceCaseRef(value: unknown): { caseId: string; issueId: string } {

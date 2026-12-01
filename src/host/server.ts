@@ -103,7 +103,7 @@ import { mapRejection, unwrapToolResult } from './external-cloud-pull.ts';
 import type { CloudReceiverContext, CloudWorkReceiverConfig } from './cloud-work-receiver/types.ts';
 import { ExternalDeliveryPreservation } from './external-delivery.ts';
 import { WorkBuddyAdapter } from './workbuddy-adapter.ts';
-import { ExternalWorkError, externalAssetRefText } from './external-work-types.ts';
+import { ExternalWorkError, externalAssetRefText, repositoryVisibilityFromMetadata, repositoryVisibilityLabel } from './external-work-types.ts';
 import { externalWorkPublicationTemplate, renderExternalWorkIssue } from './external-work-issue.ts';
 import { ServiceConnectionError, isServiceId, serviceKeys, serviceRecord, servicePolicyFingerprint, type TaskServiceBindings } from './service-connection-types.ts';
 import { readTradeAreaStatus } from './trade-area-status.ts';
@@ -2386,6 +2386,29 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       if (!binding) return undefined;
       return { connectionId: binding.connectionId, accountId: binding.accountId, accountLabel: binding.accountLabel, repositories: [...(binding.repositories ?? [])] };
     },
+    // Issue #167 R1（事实源）：沿原可信连接的只读 search_repositories 读取本准入仓的真实
+    // repository 元数据，再按精确 full_name 映射可见性。读取不到/403/形状不符/超限一律 unknown，
+    // 绝不回退 private；checkedAt 只在真读到已知事实时打。
+    repositoryFact: async (projectId, taskId, repositoryId) => {
+      const { task } = await pair(projectId, taskId);
+      const binding = task.serviceConnections?.github;
+      if (!binding) return { visibility: 'unknown' };
+      try {
+        const result = await serviceConnections.dispatchHostRead(binding, {
+          // 只发准确 query；不附加分页参数，避免与具体 connector 的 schema 差异把事实读成失败。
+          repositoryId, tool: 'search_repositories', searchText: repositoryId,
+          hostContext: { assertCurrent: () => { if (closing) throw new Error('host-closing'); } },
+        });
+        if (result.outcome !== 'succeeded') {
+          // Issue #167 R6.1: an old verified connection may predate the repository-metadata read
+          // tool. Report that exact capability gap so the UI can tell the user to re-verify; never
+          // auto-expand the frozen tool set or guess a visibility.
+          return { visibility: 'unknown', ...(result.code === 'service_permission_missing' ? { reason: 'repository_metadata_capability_missing' as const } : { reason: 'read_failed' as const }) };
+        }
+        const visibility = repositoryVisibilityFromMetadata(unwrapToolResult(result.value), repositoryId);
+        return visibility === 'unknown' ? { visibility } : { visibility, checkedAt: new Date().toISOString() };
+      } catch { return { visibility: 'unknown' }; }
+    },
     enterpriseDirectory: {
       get: id => { try { const record = studio.enterpriseScopes.get(id); return { id: record.id, name: record.name }; } catch { return undefined; } },
       enterpriseIdForProject: projectId => studio.enterpriseScopes.enterpriseIdForProject(projectId),
@@ -2494,7 +2517,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
         `【工作片段】${clip(work.summary)}`,
         `【交付/验收条件】${clip(work.deliveryCriteria)}`,
         `【禁做】${clip(grant.forbidden || '（无）')}`,
-        `【仓库】${grant.repository.stableId} · ${grant.repository.visibility}`,
+        `【仓库】${grant.repository.stableId} · ${repositoryVisibilityLabel(grant.repository.visibility as Parameters<typeof repositoryVisibilityLabel>[0])}`,
         isV2
           ? `【确切披露】已冻结 ${(grant.disclosures ?? []).length} 条经用户确认的外发摘录，逐字节写入 publicationTemplate；未选摘录不会进入任何出站。`
           : `【获准资产】${grant.assetRefs.length ? grant.assetRefs.map(ref => `${ref.authority}/${ref.id}@${ref.version}`).join('；') : '无（不开放资产读取）'}`,
@@ -4464,6 +4487,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
               json(response, 200, {
                 projectId, taskId,
                 github: binding ? { connectionId: binding.connectionId, accountId: binding.accountId, accountLabel: binding.accountLabel, repositories: [...(binding.repositories ?? [])] } : null,
+                // Issue #167 R1（加法）：每个准入仓的真实可见性事实；github.repositories 保持原兼容字段。
+                repositoryFacts: await externalDispatch.repositoryFacts(projectId, taskId),
                 enterprises,
                 associatedEnterpriseId,
                 cloudReceiver: await externalCloudReceiverReadiness({ projectId, taskId, repositoryId: url.searchParams.get('repositoryId') ?? binding?.repositories?.[0] }),

@@ -1,0 +1,110 @@
+✖ RED R1: a Host-known public repository cannot be recorded as the client-claimed private (54.047958ms)
+✖ RED R1: an unverifiable repository records unknown instead of the client-declared private (62.755542ms)
+✖ RED R1: the store refuses to persist an unknown visibility today (13.466792ms)
+✖ RED R1: publish refuses a repository whose visibility changed after confirmation (96.781875ms)
+✖ RED R1: the Issue body states an unverified visibility instead of claiming private (1.023083ms)
+✖ RED R2: a proposal without summary returns a structured isError result instead of throwing (23.766375ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 456.989125
+
+✖ failing tests:
+
+test at tests/issue167-red-probe.test.ts:33:1
+✖ RED R1: a Host-known public repository cannot be recorded as the client-claimed private (54.047958ms)
+  AssertionError [ERR_ASSERTION]: the Host fact must win over the client claim
+  + actual - expected
+  
+  + 'private'
+  - 'public'
+  
+      at TestContext.<anonymous> (file:///private/tmp/oc167-baseline/tests/issue167-red-probe.test.ts:54:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'private',
+    expected: 'public',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/issue167-red-probe.test.ts:57:1
+✖ RED R1: an unverifiable repository records unknown instead of the client-declared private (62.755542ms)
+  AssertionError [ERR_ASSERTION]: no readable fact means unknown, never private
+  + actual - expected
+  
+  + 'private'
+  - 'unknown'
+  
+      at TestContext.<anonymous> (file:///private/tmp/oc167-baseline/tests/issue167-red-probe.test.ts:74:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'private',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/issue167-red-probe.test.ts:77:1
+✖ RED R1: the store refuses to persist an unknown visibility today (13.466792ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at parseGrant (file:///private/tmp/oc167-baseline/src/host/external-work-store.ts:183:124)
+      at ExternalWorkStore.createGrantWithWork (file:///private/tmp/oc167-baseline/src/host/external-work-store.ts:900:19)
+      at TestContext.<anonymous> (file:///private/tmp/oc167-baseline/tests/issue167-red-probe.test.ts:87:15)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_grant_invalid',
+    status: 400
+  }
+
+test at tests/issue167-red-probe.test.ts:91:1
+✖ RED R1: publish refuses a repository whose visibility changed after confirmation (96.781875ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///private/tmp/oc167-baseline/tests/issue167-red-probe.test.ts:111:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/issue167-red-probe.test.ts:115:1
+✖ RED R1: the Issue body states an unverified visibility instead of claiming private (1.023083ms)
+  AssertionError [ERR_ASSERTION]: unknown is disclosed as unverified
+      at TestContext.<anonymous> (file:///private/tmp/oc167-baseline/tests/issue167-red-probe.test.ts:127:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/issue167-red-probe.test.ts:130:1
+✖ RED R2: a proposal without summary returns a structured isError result instead of throwing (23.766375ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at externalText (file:///private/tmp/oc167-baseline/src/host/external-work-types.ts:307:144)
+      at parseExternalWorkProposal (file:///private/tmp/oc167-baseline/src/host/external-work-proposal.ts:11:147)
+      at file:///private/tmp/oc167-baseline/src/host/external-agent-port.ts:395:26
+      at async TestContext.<anonymous> (file:///private/tmp/oc167-baseline/tests/issue167-red-probe.test.ts:137:18)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'external_record_invalid',
+    status: 503
+  }

@@ -19,7 +19,7 @@ import type { ExternalWorkStore } from './external-work-store.ts';
 import { externalWorkPublicationTemplate, renderExternalWorkIssue } from './external-work-issue.ts';
 import type { ExternalWorkPublicationTemplate } from './external-work-issue.ts';
 import { deliveryFileText, readVerifiedDeliveryFile } from './external-delivery-file.ts';
-import { parseExternalWorkProposal } from './external-work-proposal.ts';
+import { parseExternalWorkProposal, ExternalProposalError } from './external-work-proposal.ts';
 
 export type ExternalAgentAction = 'propose' | 'work-read' | 'publish' | 'delivery-read' | 'review';
 export const EXTERNAL_AGENT_ACTIONS: readonly ExternalAgentAction[] = ['propose', 'work-read', 'publish', 'delivery-read', 'review'];
@@ -48,7 +48,7 @@ function contentChunk(text: string, offset: number, encodedBudget: number): { te
 
 /** Real tool context only; the runtime supplies identity, cancellation and currentness. */
 export type ExternalAgentToolContext = { signal: AbortSignal; requestId: string; sessionId: string; toolCallId: string; assertCurrent: () => void };
-export type ExternalAgentToolResult = { content: { type: 'text'; text: string }[]; details: Record<string, unknown> };
+export type ExternalAgentToolResult = { content: { type: 'text'; text: string }[]; details: Record<string, unknown>; isError?: boolean };
 export type ExternalAgentPort = (action: ExternalAgentAction, input: Record<string, unknown>, context: ExternalAgentToolContext) => Promise<ExternalAgentToolResult>;
 
 export type ExternalAgentPortOptions = {
@@ -392,9 +392,35 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
       case 'propose': {
         await options.assertOwner(true);
         live(context);
-        const proposal = parseExternalWorkProposal(input);
+        let proposal;
+        try {
+          proposal = parseExternalWorkProposal(input);
+        } catch (error) {
+          if (!(error instanceof ExternalWorkError)) throw error;
+          // Issue #167 R2/R5: a failed preparation is a structured tool error, not a silent
+          // non-result and not a success suggestion. `isError` keeps it out of the "prepared"
+          // state in the original conversation, and code/field let the same Agent self-correct.
+          const field = error instanceof ExternalProposalError ? error.field : undefined;
+          const code = error instanceof ExternalProposalError ? error.code
+            : error.code === 'external_proposal_too_large' ? error.code
+              : 'external_proposal_invalid';
+          // Issue #167 R6.2: the failure carries the same request identity as a success, so the UI
+          // can attribute it to this run and an older failure never masquerades as this round's.
+          const failure = {
+            type: 'optracall.external-work-proposal-error', code,
+            ...(field === undefined ? {} : { field }),
+            requestId: context.requestId,
+            message: error.code === 'external_proposal_too_large'
+              ? '外派建议内容过大（超过单次工具结果上限）；请缩小 goal/scope/forbidden/deliveryCriteria 或摘录数量后重试。'
+              : error.message,
+          };
+          return { content: [{ type: 'text', text: JSON.stringify(failure) }], details: failure, isError: true };
+        }
         const payload = { type: 'optracall.external-work-proposal', projectId, taskId, proposal, requestId: context.requestId, sessionId: context.sessionId, toolCallId: context.toolCallId };
-        if (JSON.stringify(payload).length > MAX_TEXT_CHARS) throw new ExternalWorkError('external_proposal_too_large', 400);
+        if (JSON.stringify(payload).length > MAX_TEXT_CHARS) {
+          const failure = { type: 'optracall.external-work-proposal-error', code: 'external_proposal_too_large', requestId: context.requestId, message: '外派建议内容过大（超过单次工具结果上限）；请缩小 goal/scope/forbidden/deliveryCriteria 或摘录数量后重试。' };
+          return { content: [{ type: 'text', text: JSON.stringify(failure) }], details: failure, isError: true };
+        }
         return { content: [{ type: 'text', text: JSON.stringify(payload) }], details: payload };
       }
       case 'work-read': return readWorks(input);

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ExternalWorkProposal } from '../external-work-proposal.ts';
-import type { ExternalDisclosure } from '../external-work-types.ts';
+import { DEFAULT_EXTERNAL_RESOURCE_POLICY, repositoryVisibilityLabel } from '../external-work-types.ts';
+import type { ExternalDisclosure, ExternalRepositoryVisibility } from '../external-work-types.ts';
 import {
-  authorizeExternalWork, externalDispatchErrorText, readExternalDisclosureCandidates, readExternalDispatchOptions,
+  authorizeExternalWork, ExternalDispatchRequestError, externalDispatchErrorText, readExternalDisclosureCandidates, readExternalDispatchOptions,
   type ExternalAuthorizeResult, type ExternalDisclosureCandidate, type ExternalDispatchGrantInput, type ExternalDispatchOptions,
 } from './external-dispatch-client.ts';
 import './external-dispatch.css';
@@ -74,6 +75,9 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
   const [selected, setSelected] = useState<string[]>([]);
   const selectionInitialized = useRef(false);
   const [retryNonce, setRetryNonce] = useState(0);
+  // Issue #167 R3：连接变更只重新 GET 本机事实；序号保证迟到/错版响应不覆盖当前任务的更新事实。
+  const [factsNonce, setFactsNonce] = useState(0);
+  const factsSequence = useRef(0);
   const [working, setWorking] = useState(false);
   const [error, setError] = useState('');
   const workingRef = useRef(false);
@@ -87,17 +91,29 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
   useEffect(() => {
     if (!open) return;
     const controller = new AbortController();
+    const sequence = ++factsSequence.current;
     setOptionsError('');
     readExternalDispatchOptions(projectId, taskId, controller.signal)
       .then(value => {
-        if (controller.signal.aborted) return;
+        if (controller.signal.aborted || sequence !== factsSequence.current) return;
         setOptions(value);
         setEnterpriseId(value.associatedEnterpriseId ?? (value.enterprises.length === 1 ? value.enterprises[0]!.id : ''));
-        setRepository(value.github?.repositories[0] ?? repositories?.[0] ?? '');
+        setRepository(previous => {
+          const available = value.github?.repositories ?? repositories ?? [];
+          if (previous && available.includes(previous)) return previous;
+          return value.github?.repositories[0] ?? repositories?.[0] ?? '';
+        });
       })
-      .catch(fault => { if (!controller.signal.aborted && (fault as Error).name !== 'AbortError') setOptionsError(externalDispatchErrorText(fault)); });
+      .catch(fault => { if (!controller.signal.aborted && sequence === factsSequence.current && (fault as Error).name !== 'AbortError') setOptionsError(externalDispatchErrorText(fault)); });
     return () => controller.abort();
-  }, [open, projectId, taskId, retryNonce]);
+  }, [open, projectId, taskId, retryNonce, factsNonce]);
+  // Issue #167 R3：复用既有连接变更事件，只重新读取本机授权事实（不触发 GitHub 进度读取或自动模型）。
+  useEffect(() => {
+    if (!open || typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
+    const refresh = () => setFactsNonce(value => value + 1);
+    window.addEventListener('optracall:service-connections-changed', refresh);
+    return () => window.removeEventListener('optracall:service-connections-changed', refresh);
+  }, [open]);
   // v0.5 E03: exact outward-text candidates from the same qualification seam authorize applies;
   // a read failure stays visible with a retry, never a silent empty list.
   useEffect(() => {
@@ -149,6 +165,14 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
   const selectedCandidates = candidates.filter(candidate => selected.includes(refKey(candidate.ref)));
   const sectionsFilled = goal.trim().length > 0 && scope.trim().length > 0 && forbidden.trim().length > 0 && criteria.trim().length > 0;
   const ready = sectionsFilled && Boolean(enterpriseId) && Boolean(repository) && Boolean(github) && cloudConfigured;
+  // Issue #167 R1：仓库可见性只来自 Host 事实；没有事实就是未知，绝不回退 private。
+  const fact = options?.repositoryFacts?.find(item => item.stableId === repository);
+  const visibility: ExternalRepositoryVisibility = fact?.visibility ?? 'unknown';
+  const visibilityText = repositoryVisibilityLabel(visibility);
+  const capabilityHint = visibility === 'unknown' && fact?.reason === 'repository_metadata_capability_missing'
+    ? '当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。'
+    : '';
+  const resourcePolicy = DEFAULT_EXTERNAL_RESOURCE_POLICY;
   const confirm = async () => {
     if (working) return;
     if (!goal.trim() || !scope.trim() || !forbidden.trim() || !criteria.trim()) { setError('请先填写完整的业务目标、工作片段、禁做事项与验收标准；四段都不能为空。'); return; }
@@ -169,7 +193,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
       forbidden: forbidden.trim(),
       allowedExecutors: [github.accountId],
       allowedGitHubAccounts: [github.accountId],
-      repository: { stableId: repository, visibility: 'private' },
+      repository: { stableId: repository, visibility },
       connection: { stableId: github.connectionId, accountId: github.accountId },
       enterpriseId,
       assetRefs: [],
@@ -182,7 +206,12 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
       ...(sourceCaseRef ? { sourceCaseRef } : {}),
     };
     try { onAuthorized(await authorizeExternalWork(projectId, taskId, grant)); }
-    catch (fault) { setError(externalDispatchErrorText(fault)); }
+    catch (fault) {
+      setError(externalDispatchErrorText(fault));
+      // Issue #167 R6.1：确认与 Host 事实不一致/无法核实已被拒绝；重新读取本机事实并重新展示，
+      // 让用户对新事实再次确认，而不是拿旧值反复提交。
+      if (fault instanceof ExternalDispatchRequestError && fault.code === 'external_repository_visibility_changed') setFactsNonce(value => value + 1);
+    }
     finally { setWorking(false); }
   };
   const enterpriseName = options?.enterprises.find(item => item.id === enterpriseId)?.name;
@@ -226,6 +255,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
           {github && github.repositories.length ? <select id="ed-repository" value={repository} onChange={event => setRepository(event.target.value)}>
             {github.repositories.map(item => <option key={item} value={item}>{item}</option>)}
           </select> : <p className="ed-callout amber" data-tone="amber">本任务还没有已核验的 GitHub 协作绑定；请先在右栏任务账号连接开启，再确认外派。</p>}
+          {github && github.repositories.length > 0 && <p className="ed-muted" data-testid="ed-repository-visibility">可见性：{visibilityText}<small>（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）</small>{capabilityHint && <><br /><span data-testid="ed-repository-capability-hint" className="ed-notice amber" data-tone="amber" role="status">{capabilityHint}</span></>}</p>}
           {github && <p className="ed-muted">允许账户：{github.accountLabel ? `${github.accountLabel} · ` : ''}{github.accountId}（可信连接绑定，不接受自报名称）</p>}
         </div>
         <div className="ed-form-field">
@@ -262,8 +292,9 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
             <div><dt>禁做事项</dt><dd>{forbidden.trim() || '（尚未填写，v2 授权必须显式）'}</dd></div>
             <div><dt>验收标准</dt><dd>{criteria.trim() || '（尚未填写）'}</dd></div>
             <div><dt>企业</dt><dd>{enterpriseName ?? '（尚未选择）'}</dd></div>
-            <div><dt>仓库</dt><dd>{repository || '（尚未选择）'} · private</dd></div>
+            <div><dt>仓库</dt><dd>{repository || '（尚未选择）'} · {visibilityText}</dd></div>
             <div><dt>允许账户</dt><dd>{github ? github.accountId : '（无可信绑定）'}</dd></div>
+            <div><dt>资源</dt><dd data-testid="ed-resource-policy">{resourcePolicy.maxWorks} 个工作片段 / {resourcePolicy.windowHours} 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。</dd></div>
             <div><dt>期限</dt><dd>{expiry} 小时或工作结束，以先到为准</dd></div>
             <div><dt>自动核验</dt><dd>{autoResume ? '拉取新交付后允许原任务自动核验' : '不自动核验；交付保留待手动处理'}</dd></div>
             {sourceCaseRef && <div><dt>来源 Case</dt><dd>{sourceCaseRef.caseId} / {sourceCaseRef.issueId}</dd></div>}

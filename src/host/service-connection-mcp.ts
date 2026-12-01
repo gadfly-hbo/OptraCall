@@ -29,6 +29,8 @@ export const REMOTE_SERVICE_TOOL_POLICY: Readonly<Record<RemoteService, Readonly
   github: Object.freeze({
     get_file_contents: read, get_repository_tree: read, list_branches: read, list_tags: read, get_tag: read,
     get_commit: read, list_commits: read, list_issues: read, issue_read: read, search_issues: read,
+    // Issue #167 R1：Host 只读仓库元数据（准入仓可见性事实）；不是新的写权限或搜索入口。
+    search_repositories: read,
     list_pull_requests: read, pull_request_read: read, search_pull_requests: read, search_code: read,
     get_workflow: read, list_workflows: read, list_workflow_runs: read, list_workflow_jobs: read, actions_list: read, actions_get: read,
     get_workflow_run: read, get_workflow_run_logs: read, get_job_logs: read, get_workflow_run_usage: read,
@@ -108,6 +110,12 @@ export function catalogServiceTools(connection: Pick<ServiceConnection, 'service
 export function enforceGithubRepository(connection: Pick<ServiceConnection, 'repositories'>, toolName: string, args: Record<string, unknown>): void {
   const allowed = new Set(connection.repositories?.map(repo => repo.toLowerCase()) ?? []);
   if (!allowed.size) throw new ServiceConnectionError('service_repository_required', 403);
+  if (toolName === 'search_repositories') {
+    // Issue #167 R1: repository metadata is read for one exact bound repository only.
+    const query = args.query;
+    if (typeof query !== 'string' || !allowed.has(query.toLowerCase())) throw new ServiceConnectionError('service_repository_outside_scope', 403);
+    return;
+  }
   if (['search_issues', 'search_pull_requests', 'search_code'].includes(toolName)) {
     const query = args.query;
     if (typeof query !== 'string' || query.length > 16000 || /[()\\]/.test(query) || /\b(?:OR|NOT)\b/i.test(query) || /(?:^|\s)(?:user|org|enterprise):/i.test(query)) throw new ServiceConnectionError('service_repository_outside_scope', 403);

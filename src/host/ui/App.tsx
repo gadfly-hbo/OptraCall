@@ -74,6 +74,7 @@ import { TaskCapabilityList } from './TaskCapabilities.tsx';
 import { ServiceConnectionsSettings, TaskServiceConnections } from './ServiceConnections.tsx';
 import { TASK_CAPABILITIES, type TaskCapability, type TaskCapabilities } from '../task-capabilities.ts';
 import { bindProjectContext, answerInteraction, archiveTask as archiveDiskTask, restoreTask as restoreDiskTask, archiveProject, createTask as createDiskTask, createProject as createDiskProject, HostRequestError, listProjects, openTask, readConfigurations, readTask, renameProject, restoreProject, runCommand, saveDraft, saveReport, sendMessage, setTaskCapability, stopTask, observeTask, type TaskObservationState } from './runtime-client.ts';
+import { readExternalProposalState } from './external-proposal-state.ts';
 import { messageText, nativeMessageText, taskKey, type BrowserUIRequest, type BrowserUIResponse, type ClientProject, type ClientTask, type NativeMessage, type ProjectEvent, type PublicModelConfiguration, type SessionSnapshot } from './project-types.ts';
 import { SapMethodExtractionPanel } from './SapMethodExtractionPanel.tsx';
 import type { SapMethodRef } from '../../../extensions/business-plugins/metric-factory/methods/types.ts';
@@ -1131,14 +1132,15 @@ export function App() {
     lastWorkspace.current = 'cases';
     setView('cases');
   };
-  const activeProposal = current?.snapshot?.messages.slice().reverse().flatMap(message => {
-    if (message.role !== 'toolResult' || message.toolName !== 'external_work_propose' || message.isError) return [];
-    try {
-      const value = JSON.parse(nativeMessageText(message));
-      const p = value.proposal;
-      return value.type === 'optracall.external-work-proposal' && value.projectId === active?.id && value.taskId === activeTask?.id && p && ['goal', 'scope', 'forbidden', 'summary', 'deliveryCriteria'].every(key => typeof p[key] === 'string' && p[key].trim()) ? [p as import('../external-work-proposal.ts').ExternalWorkProposal] : [];
-    } catch { return []; }
-  })[0];
+  // Issue #167 R2/R5：建议状态由原 native toolResult 与本次运行身份判定；失败不再回找旧成功冒充本轮，
+  // 旧成功如实标 stale，且只有本轮成功才用于预填确认抽屉。
+  const activeProposalView = readExternalProposalState({
+    messages: current?.snapshot?.messages, projectId: active?.id, taskId: activeTask?.id,
+    lastRunRequestId: current?.snapshot?.lastRun?.requestId,
+  });
+  const activeProposal = activeProposalView.state === 'current' ? activeProposalView.proposal : undefined;
+  const activeProposalForCard = activeProposalView.state === 'current' || activeProposalView.state === 'stale' ? activeProposalView.proposal : undefined;
+  const activeProposalError = activeProposalView.state === 'failed' ? activeProposalView.error : undefined;
   const activeTaskTypeLabel = activeTask?.assignment ? taskPurpose[activeTask.assignment.type].label.replace(/\s+[A-Za-z].*$/, '') : '通用';
   const externalChrome = { typeLabel: activeTaskTypeLabel, taskName: activeTask?.name ?? '', projectName: active?.name ?? '', sourceTitle: currentTaskSourceCase?.caseTitle || currentTaskSourceCase?.caseId, onReturnCase: currentTaskSourceCase ? returnActiveTaskSourceCase : undefined, externalCount, onSwitch: switchTaskPanel };
   const chatContent = active && activeTask ? (view === 'chat' && currentTaskPanel === 'external' ? (
@@ -1304,7 +1306,9 @@ export function App() {
             key={`work-mode-${activeKey}`}
             projectId={active.id}
             taskId={activeTask.id}
-            proposal={activeProposal}
+            proposal={activeProposalForCard}
+            proposalState={activeProposalView.state}
+            proposalError={activeProposalError}
             prepareReady={Boolean(current?.connected)}
             onPrepare={() => { void send('请根据本任务目标和已有材料，判断哪些片段适合外派。需要外派时准备一份可确认的外派建议，列明准确目标、工作片段、禁做事项和验收要求；不要创建工单或发布，保留现有任务草稿。也请说明可以在 OptraCall 内完成的方式。'); }}
             busy={contextLocked || capabilityUpdating}

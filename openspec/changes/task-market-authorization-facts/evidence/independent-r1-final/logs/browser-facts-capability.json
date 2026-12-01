@@ -1,0 +1,51 @@
+{
+  "mode": "capability",
+  "capturedAt": "2026-12-01T13:41:55.758Z",
+  "candidate": "d77d1095957f0b3dfe6e62ca5ca286c978db58e1",
+  "steps": [
+    {
+      "step": "preview-visibility",
+      "detail": "可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。"
+    },
+    {
+      "step": "capability-hint",
+      "detail": "当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。"
+    },
+    {
+      "step": "resource-policy",
+      "detail": "1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。"
+    },
+    {
+      "step": "narrow-visibility",
+      "detail": "可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。"
+    },
+    {
+      "step": "narrow-drawer-box",
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "step": "refusal-error",
+      "detail": "仓库可见性已变化（或本次无法核实）：本次未发布任何内容，原确认不再覆盖当前披露范围；请重新核对仓库可见性并确认新的外派范围。"
+    },
+    {
+      "step": "drawer-still-open",
+      "detail": true
+    },
+    {
+      "step": "ledger-after-refusal",
+      "detail": {
+        "status": 200,
+        "works": []
+      }
+    },
+    {
+      "step": "escape",
+      "detail": "drawer closed via Escape"
+    }
+  ]
+}

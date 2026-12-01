@@ -1,4 +1,4 @@
-import type { ExternalWork, WorkGrant, PublicationAttempt, ExternalTaskSummary, InternalChoice, ExternalAssetRef, ExternalConnectionRef, ExternalDisclosure, ExternalDeliveryRef, ExternalWorkSummaryEntry, ExternalWorkStatus, ExternalPublicationAction, ExternalPublicationStatus, ExternalResourcePolicy, ReviewDecision, ClaimStatus, CloudPullSnapshot, CloudPullAttempt, CloudPreserveReport, CloudPullFailureReason } from '../external-work-types.ts';
+import type { ExternalWork, WorkGrant, PublicationAttempt, ExternalTaskSummary, InternalChoice, ExternalAssetRef, ExternalConnectionRef, ExternalDisclosure, ExternalDeliveryRef, ExternalWorkSummaryEntry, ExternalWorkStatus, ExternalPublicationAction, ExternalPublicationStatus, ExternalRepositoryVisibility, ExternalResourcePolicy, ReviewDecision, ClaimStatus, CloudPullSnapshot, CloudPullAttempt, CloudPreserveReport, CloudPullFailureReason } from '../external-work-types.ts';
 import type { ExternalStopRequestRecord, ResumePauseRecord } from '../external-work-store.ts';
 import type { ExternalWorkPublicationTemplate } from '../external-work-issue.ts';
 
@@ -9,7 +9,8 @@ export type ExternalDispatchGrantInput = {
   scope: string;
   forbidden: string;
   allowedExecutors: string[];
-  repository: { stableId: string; visibility: 'private' | 'public' };
+  /** Issue #167 R1：客户端只回传 Host 展示过的事实；Host 仍用自己的读取值覆盖。 */
+  repository: { stableId: string; visibility: ExternalRepositoryVisibility };
   assetRefs: ExternalAssetRef[];
   /** Legacy grants only; a v2 grant carries no remote asset-read refs. */
   enterprise?: string;
@@ -220,6 +221,7 @@ const errorMessages: Record<string, string> = {
   external_connection_unavailable: '本任务还没有可信的 GitHub 协作绑定；请先在任务账号连接开启 GitHub 协作。',
   external_repository_not_allowed: '所选仓库不在当前可信连接的授权范围内。',
   external_account_not_trusted: '允许的 GitHub 账户必须来自当前可信连接；不接受 generic-agent 或自报名称。',
+  external_repository_visibility_changed: '仓库可见性已变化（或本次无法核实）：本次未发布任何内容，原确认不再覆盖当前披露范围；请重新核对仓库可见性并确认新的外派范围。',
   external_disclosure_hash_mismatch: '披露摘录的正文与 hash 不一致；请重新读取候选后再确认。',
   external_disclosure_invalid: '披露摘录内容不合法（为空、超过 64KiB 或含控制字符）。',
   sync_in_progress: '已有一轮拉取正在进行；等待完成或取消后再试。',
@@ -309,6 +311,8 @@ export type ExternalDispatchOptions = {
   projectId: string;
   taskId: string;
   github: { connectionId: string; accountId: string; accountLabel?: string; repositories: string[] } | null;
+  /** Issue #167 R1（加法）：每个准入仓的真实可见性事实；旧 Host 缺字段时按未知处理。 */
+  repositoryFacts?: { stableId: string; visibility: ExternalRepositoryVisibility; checkedAt?: string; reason?: 'repository_metadata_capability_missing' | 'read_failed' }[];
   enterprises: { id: string; name: string }[];
   associatedEnterpriseId: string | null;
   cloudReceiver: { ready: boolean; configured?: boolean; checkedAt?: string; reason?: string };
@@ -337,7 +341,7 @@ export type ExternalDeliveryGrantView = {
   scope: string;
   enterprise: string;
   allowedExecutors: string[];
-  repository: { stableId: string; visibility: 'private' | 'public' };
+  repository: { stableId: string; visibility: ExternalRepositoryVisibility };
   validFrom: string;
   validUntil: string;
   assetRefs: ExternalAssetRef[];

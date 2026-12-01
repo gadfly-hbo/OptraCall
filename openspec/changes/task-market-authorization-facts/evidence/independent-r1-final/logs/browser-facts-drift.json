@@ -1,0 +1,56 @@
+{
+  "mode": "drift",
+  "capturedAt": "2026-12-01T13:41:46.956Z",
+  "candidate": "d77d1095957f0b3dfe6e62ca5ca286c978db58e1",
+  "steps": [
+    {
+      "step": "preview-visibility",
+      "detail": "可见性：private（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）"
+    },
+    {
+      "step": "capability-hint",
+      "detail": null
+    },
+    {
+      "step": "resource-policy",
+      "detail": "1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。"
+    },
+    {
+      "step": "narrow-visibility",
+      "detail": "可见性：public（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）"
+    },
+    {
+      "step": "narrow-drawer-box",
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "step": "refusal-error",
+      "detail": "仓库可见性已变化（或本次无法核实）：本次未发布任何内容，原确认不再覆盖当前披露范围；请重新核对仓库可见性并确认新的外派范围。"
+    },
+    {
+      "step": "reread-visibility",
+      "detail": "可见性：public（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）"
+    },
+    {
+      "step": "reconfirm",
+      "detail": "drawer closed after second confirmation with the re-displayed public fact"
+    },
+    {
+      "step": "ledger-after-reconfirm",
+      "detail": {
+        "status": 200,
+        "works": [
+          {
+            "workId": "ccd6db60-ebba-4719-907e-03b11bc4c360",
+            "status": "authorized"
+          }
+        ]
+      }
+    }
+  ]
+}
