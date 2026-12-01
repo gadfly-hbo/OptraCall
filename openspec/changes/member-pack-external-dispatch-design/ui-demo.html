@@ -1,0 +1,1978 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<title>OptraCall · 会员包企业场景安全外派设计 Demo（Issue #170 · 待确认）</title>
+<style>
+:root{
+  font:14px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --canvas:#f7f5fa;
+  --surface:#ffffff;
+  --surface-alt:#faf8fc;
+  --ink:#292636;
+  --muted:#6d627a;
+  --purple:#7850d0;
+  --deep:#4c337e;
+  --line:#e6dff0;
+  --soft:#f0eaf9;
+  --green:#1f6a46;
+  --green-bg:#eaf5ee;
+  --green-line:#cfe5d7;
+  --amber:#8a5612;
+  --amber-bg:#fff5e2;
+  --amber-line:#edd4a6;
+  --red:#9f2f43;
+  --red-bg:#fdeef1;
+  --red-line:#ecc6ce;
+  --gray-bg:#f0eef4;
+  --gray-ink:#5c5368;
+  --rail-bg:#1e1928;
+  --rail-surface:#292232;
+  --rail-line:#382d43;
+  color:var(--ink);
+  background:var(--canvas);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --canvas:#201b2a;
+  --surface:#282232;
+  --surface-alt:#2f273c;
+  --ink:#f2edf8;
+  --muted:#c4b5d3;
+  --purple:#b79af0;
+  --deep:#dfd0ff;
+  --line:#44364f;
+  --soft:#3b2e51;
+  --green:#8bd6ac;
+  --green-bg:#21372c;
+  --green-line:#3a604b;
+  --amber:#e9c582;
+  --amber-bg:#3b3020;
+  --amber-line:#6d5631;
+  --red:#f2a1b0;
+  --red-bg:#41252f;
+  --red-line:#74414f;
+  --gray-bg:#352c40;
+  --gray-ink:#cbbad9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-width:300px;background:var(--canvas);color:var(--ink)}
+body:has(dialog[open]){overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:disabled{opacity:.52;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{
+  outline:3px solid #9a7de8;
+  outline-offset:2px;
+}
+h1,h2,h3,h4,p,ul,ol,dl,dd,pre{margin:0}
+h1,h2,h3{line-height:1.35}
+h1{font-size:24px;letter-spacing:-.025em}
+h2{font-size:17px}
+h3{font-size:14px}
+small,.small{font-size:12px}
+.muted{color:var(--muted)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;overflow-wrap:anywhere}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--purple)}
+.skip{position:fixed;top:-80px;left:16px;background:var(--surface);color:var(--ink);border:1px solid var(--line);z-index:100;padding:8px 12px;border-radius:7px}
+.skip:focus{top:10px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+[hidden]{display:none!important}
+
+/* Brand mark matching OptraCall v0.5 */
+.mark{width:29px;height:29px;display:inline-block;position:relative;color:#bda5ff;flex:none}
+.mark:before{content:"";position:absolute;inset:2px;border:2.6px solid currentColor;border-radius:50%}
+.mark:after{content:"";position:absolute;width:9px;height:9px;right:0;bottom:0;border:2.6px solid currentColor;border-radius:50%;background:var(--rail-bg)}
+
+/* Left Rail: 180px matching v0.5 */
+.rail{
+  position:fixed;inset:0 auto 0 0;width:180px;
+  padding:22px 13px 14px;background:var(--rail-bg);color:#d8cfe8;
+  display:flex;flex-direction:column;z-index:10;overflow-y:auto;
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:750;font-size:19px;letter-spacing:-.5px;color:#fff;padding:0 6px}
+.brand small{display:block;color:#a89cb8;font-size:9px;letter-spacing:0;font-weight:400;margin-top:1px;white-space:nowrap}
+.rail-context{
+  margin:22px 0 18px;padding:11px 10px;background:var(--rail-surface);
+  border:1px solid var(--rail-line);border-radius:10px;display:flex;gap:8px;align-items:center;
+}
+.avatar{width:27px;height:27px;display:grid;place-items:center;border-radius:8px;background:#4c365f;color:#fff;font-size:12px;font-weight:700;flex:none}
+.rail-context strong{display:block;font-size:12px;color:#fff}
+.rail-context small{display:block;color:#b2a5c3;font-size:10px}
+.nav-label{font-size:10px;letter-spacing:.1em;color:#9b8eb0;padding:12px 9px 6px}
+.nav{display:grid;gap:4px}
+.nav a,.nav button{
+  display:flex;gap:8px;align-items:center;min-height:38px;padding:8px 10px;
+  border-radius:8px;font-size:13px;border:0;background:transparent;color:#d8cfe8;text-align:left;width:100%;
+}
+.nav a:hover,.nav button:hover{background:#ffffff10}
+.nav a.active,.nav button.active{background:#3d304e;color:#f3ecff;box-shadow:inset 2px 0 #b899e9;font-weight:600}
+.rail-footer{margin-top:auto;border-top:1px solid var(--rail-line);padding:12px 6px 0;font-size:11px;color:#a99bb9;display:grid;gap:6px}
+
+/* Shell + Topbar + Demo bar */
+.shell{margin-left:180px;min-width:0;min-height:100dvh;display:flex;flex-direction:column}
+.topbar{
+  min-height:58px;background:var(--surface);border-bottom:1px solid var(--line);
+  padding:8px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.crumbs{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.crumbs strong{color:var(--ink);font-weight:650}
+.topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.readiness{
+  display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:650;
+  padding:4px 10px;border-radius:30px;border:1px solid var(--green-line);background:var(--green-bg);color:var(--green);
+}
+.readiness.amber{border-color:var(--amber-line);background:var(--amber-bg);color:var(--amber)}
+.readiness.red{border-color:var(--red-line);background:var(--red-bg);color:var(--red)}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.btn.mobile-menu{display:none;min-height:34px;padding:5px 10px}
+
+.demo-bar{
+  padding:9px 28px;background:var(--soft);border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.demo-label{font-size:11px;color:var(--deep);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.demo-tag{background:var(--purple);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px}
+:root[data-theme="dark"] .demo-tag{color:#1b1227}
+.demo-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11px}
+.demo-controls label{display:inline-flex;align-items:center;gap:5px;color:var(--deep)}
+.demo-controls select{
+  background:var(--surface);border:1px solid var(--line);border-radius:6px;
+  padding:4px 8px;font-size:11px;max-width:270px;color:var(--ink);
+}
+.demo-controls button{
+  font-size:11px;border:1px solid var(--line);background:var(--surface);color:var(--deep);
+  border-radius:6px;padding:4px 9px;font-weight:600;
+}
+.demo-controls button:hover{border-color:var(--purple)}
+
+/* Main Workspace */
+main{padding:24px 28px 40px;max-width:1460px;width:100%;min-width:0}
+main:focus{outline:none}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.page-head p{margin-top:5px;font-size:13px;color:var(--muted)}
+.head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* Layout primitives */
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) 310px;align-items:start}
+.grid.equal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid>*{min-width:0}
+.stack{display:grid;gap:14px;min-width:0}
+.row{display:flex;align-items:center;gap:8px;min-width:0}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+
+/* Cards, buttons, pills, callouts */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0;box-shadow:0 2px 4px rgba(34,20,52,.03)}
+.card-head{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.card-head h2,.card-head h3{font-size:14px;font-weight:700}
+.pad{padding:16px 18px}
+.btn{
+  display:inline-flex;justify-content:center;align-items:center;gap:6px;
+  min-height:34px;padding:6px 12px;border:1px solid var(--line);background:var(--surface);
+  border-radius:7px;font-weight:600;font-size:12px;color:var(--ink);
+}
+.btn:hover:not(:disabled){border-color:var(--purple);background:var(--soft);color:var(--deep)}
+.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#1c122a}
+.btn.primary:hover:not(:disabled){filter:brightness(.95)}
+.btn.danger{color:var(--red);border-color:var(--red-line);background:var(--red-bg)}
+.btn.full{width:100%}
+.btn.sm{min-height:28px;padding:4px 9px;font-size:11px}
+
+.pill{
+  display:inline-flex;gap:5px;align-items:center;width:fit-content;max-width:100%;
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:30px;
+  background:var(--soft);color:var(--deep);border:1px solid transparent;
+}
+.pill.green{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}
+.pill.amber{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+.pill.red{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+.pill.gray{background:var(--gray-bg);color:var(--gray-ink)}
+.list-row>.pill,.card-head>.pill{flex:none;white-space:nowrap}
+
+.callout{
+  font-size:12px;padding:11px 13px;border-radius:8px;
+  background:var(--soft);border:1px solid var(--line);color:var(--deep);line-height:1.65;
+}
+.callout.amber{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
+.callout.red{background:var(--red-bg);border-color:var(--red-line);color:var(--red)}
+.callout.green{background:var(--green-bg);border-color:var(--green-line);color:var(--green)}
+.callout strong{font-weight:700}
+
+/* Task surface */
+.task-overview{
+  display:flex;gap:12px;align-items:flex-start;padding:15px 18px;
+  background:linear-gradient(100deg,var(--soft),var(--surface));
+  border-bottom:1px solid var(--line);border-radius:12px 12px 0 0;
+}
+.task-glyph{
+  width:38px;height:38px;border-radius:9px;background:var(--surface);color:var(--purple);
+  display:grid;place-items:center;font-size:19px;border:1px solid var(--line);flex:none;
+}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);padding:0 18px;overflow-x:auto}
+.tabs button{
+  padding:11px 2px;border:0;background:none;font-size:13px;white-space:nowrap;
+  color:var(--muted);border-bottom:2px solid transparent;font-weight:500;
+}
+.tabs button.active{border-bottom-color:var(--purple);color:var(--purple);font-weight:700}
+.badge-num{
+  display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;
+  padding:0 5px;border-radius:9px;background:var(--soft);color:var(--purple);font-size:10px;margin-left:5px;
+}
+
+.chat-item{padding:16px 18px}
+.chat-item+.chat-item{border-top:1px solid var(--line)}
+.speaker{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-bottom:7px}
+.mini-avatar{width:22px;height:22px;border-radius:6px;background:var(--soft);color:var(--purple);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.chat-item p{font-size:13px;line-height:1.75}
+.chat-item ul{margin-top:6px;padding-left:18px;font-size:13px;line-height:1.75}
+.compose{padding:14px 18px;border-top:1px solid var(--line);background:var(--surface-alt);border-radius:0 0 12px 12px}
+textarea,input[type="text"],select{
+  width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:7px;
+  background:var(--surface);color:var(--ink);font-size:12px;
+}
+textarea{resize:vertical;min-height:66px;line-height:1.6}
+
+.collab{border-color:var(--purple);background:linear-gradient(155deg,var(--surface),var(--soft))}
+.meta{display:grid;grid-template-columns:92px minmax(0,1fr);gap:7px 10px;font-size:12px}
+.meta dt{color:var(--muted)}
+.meta dd{overflow-wrap:anywhere}
+.list-row{padding:10px 0;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;font-size:12px}
+.list-row+.list-row{border-top:1px solid var(--line)}
+.list-row>div{min-width:0}
+
+/* Tables */
+.table-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:12px;text-align:left}
+th{font-size:11px;font-weight:700;color:var(--muted);background:var(--surface-alt)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+tr:last-child td{border-bottom:0}
+
+/* Code / Issue preview */
+pre.preview-box{
+  margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:8px;
+  background:var(--surface-alt);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto;
+}
+details.disclosure{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-alt);margin-top:12px}
+details.disclosure summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--deep)}
+
+/* Checks / Forms */
+.form-field{display:grid;gap:6px;margin:14px 0}
+.form-field>label,.form-field>span{font-size:12px;font-weight:700}
+.checks{display:grid;gap:8px}
+.check{
+  display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;
+  padding:10px 11px;font-size:12px;background:var(--surface);overflow-wrap:anywhere;
+}
+.check.blocked{opacity:.78;background:var(--surface-alt);border-style:dashed}
+.check input{margin-top:3px;accent-color:var(--purple);flex:none}
+.check small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+
+/* Counterexample & Decision cards */
+.ce-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.decision-row{padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--surface-alt);display:grid;gap:8px}
+.opt-group{display:flex;gap:8px;flex-wrap:wrap}
+.opt-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:7px;
+  border:1px solid var(--line);background:var(--surface);font-size:12px;cursor:pointer;
+}
+.opt-chip.selected{border-color:var(--purple);background:var(--soft);color:var(--deep);font-weight:650}
+
+/* 540px Right Drawer matching frozen v0.5 */
+dialog{
+  padding:0;border:0;border-radius:13px;box-shadow:0 24px 80px rgba(20,10,32,.42);
+  width:min(540px,calc(100vw - 24px));max-height:calc(100dvh - 28px);
+  background:var(--surface);color:var(--ink);
+}
+dialog::backdrop{background:rgba(24,16,34,.56);backdrop-filter:blur(2px)}
+dialog.drawer{
+  position:fixed;inset:0 0 0 auto;margin:0;width:540px;max-width:100vw;
+  height:100dvh;max-height:100dvh;border-radius:14px 0 0 14px;
+}
+.dialog-shell{display:flex;flex-direction:column;height:100%;max-height:100dvh}
+.dialog-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  padding:18px 20px 14px;border-bottom:1px solid var(--line);flex:none;
+}
+.dialog-head h2{font-size:18px}
+.dialog-body{padding:16px 20px;overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1}
+.dialog-foot{
+  padding:12px 20px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;
+  border-top:1px solid var(--line);background:var(--surface-alt);flex:none;
+}
+.close-btn{
+  width:32px;height:32px;border:1px solid var(--line);background:var(--surface);
+  border-radius:7px;font-size:18px;line-height:1;display:grid;place-items:center;flex:none;
+}
+.toast{
+  position:fixed;right:20px;bottom:20px;max-width:min(420px,calc(100vw - 32px));
+  padding:11px 16px;color:#fff;background:#35224a;border-radius:9px;
+  box-shadow:0 8px 28px rgba(22,12,34,.35);font-size:12px;z-index:60;
+}
+
+/* Responsive breakpoints: 1440, 1024, 390 */
+@media(max-width:1100px){
+  .grid{grid-template-columns:minmax(0,1fr) 285px}
+  .ce-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:860px){
+  .grid,.grid.equal{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  .rail{display:none}
+  .shell{margin-left:0}
+  .btn.mobile-menu{display:inline-flex}
+  .topbar{padding:8px 14px}
+  .demo-bar{padding:9px 14px}
+  .demo-controls{width:100%}
+  .demo-controls label{width:100%}
+  .demo-controls select{max-width:none;flex:1}
+  main{padding:16px 14px 32px}
+  .meta{grid-template-columns:80px minmax(0,1fr)}
+  dialog.drawer{width:100vw;border-radius:0}
+  .dialog-foot{flex-direction:column-reverse;align-items:stretch}
+  .dialog-foot .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<aside class="rail" id="rail" aria-label="工作台导航">
+  <a class="brand" href="#task" data-view="task">
+    <span class="mark" aria-hidden="true"></span>
+    <span>OptraCall<small>持续做出更好的决策</small></span>
+  </a>
+  <div class="rail-context">
+    <span class="avatar" aria-hidden="true">企</span>
+    <div>
+      <strong>星桥演示企业</strong>
+      <small>会员包安全外派设计</small>
+    </div>
+  </div>
+  <div class="nav-label">设计演示视图</div>
+  <nav class="nav" aria-label="主导航">
+    <a href="#task" data-view="task" class="active">▦ 任务工作区</a>
+    <a href="#compare" data-view="compare">◫ 方案对比与反例</a>
+    <a href="#setup" data-view="setup">⚙ 设置与通道隔离</a>
+  </nav>
+  <div class="nav-label">快速切换项目权限态</div>
+  <nav class="nav" aria-label="权限态快捷切换">
+    <button type="button" data-quick-scope="deny-detail">▱ 消费 · deny-detail</button>
+    <button type="button" data-quick-scope="allowlist">▱ 消费 · allowlist</button>
+    <button type="button" data-quick-scope="construction-owner">▱ 建设主项目 · 豁免</button>
+    <button type="button" data-quick-scope="revoked">▱ 已撤权 · 指纹失效</button>
+  </nav>
+  <div class="rail-footer">
+    <span>Issue #170 · 仅设计</span>
+    <span>基线 <span class="mono">52024598</span></span>
+    <span>严格 CSP · 零网络外呼</span>
+  </div>
+</aside>
+
+<div class="shell" id="shell">
+  <header class="topbar">
+    <div class="row">
+      <button type="button" class="btn mobile-menu" id="btn-mobile-menu" aria-label="打开导航菜单">☰ 导航</button>
+      <div class="crumbs" aria-label="当前位置">
+        <span>OptraCall</span>
+        <span>/</span>
+        <span>Issue #170 方案设计</span>
+        <span>/</span>
+        <strong id="crumb-current">任务工作区</strong>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="readiness" id="top-readiness"><span class="dot" aria-hidden="true"></span><span id="top-readiness-text">加载中</span></span>
+      <button type="button" class="btn sm" id="btn-theme" aria-pressed="false">切换暗色</button>
+    </div>
+  </header>
+
+  <section class="demo-bar" aria-label="合成演示控制器">
+    <div class="demo-label">
+      <span class="demo-tag">合成演示 · 非生产</span>
+      <span>全部数据与云端事件为本地内存模拟；零 GitHub/模型/MCP 外呼</span>
+    </div>
+    <div class="demo-controls">
+      <label for="sel-scheme">
+        <span>方案路线</span>
+        <select id="sel-scheme">
+          <option value="B1">方案 B1（推荐）：Host 窄出口 · 仅 deny-detail</option>
+          <option value="B2">方案 B2：Host 窄出口 · 含 allowlist 人工起草</option>
+          <option value="A">方案 A：维持禁止 + 准确提示与漏洞收口</option>
+          <option value="C">方案 C：企业四层治理（grantAuthority 策略）</option>
+        </select>
+      </label>
+      <label for="sel-scope">
+        <span>项目权限态</span>
+        <select id="sel-scope">
+          <option value="deny-detail">消费项目 · deny-detail（仅定义/汇总，无明细）</option>
+          <option value="allowlist">消费项目 · allowlist（星桥店明细重算）</option>
+          <option value="construction-owner">建设主项目 · 无 subjectGrants 豁免</option>
+          <option value="revoked">授权已撤回 / 权限指纹变更</option>
+        </select>
+      </label>
+      <button type="button" id="btn-sim-cloud">模拟云端领取与交付</button>
+      <button type="button" id="btn-sim-revoke">模拟撤回授权</button>
+      <button type="button" id="btn-reset">重置演示</button>
+    </div>
+  </section>
+
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<!-- 540px Right-side External Dispatch Drawer -->
+<dialog id="dispatch-drawer" class="drawer" aria-labelledby="drawer-title">
+  <div class="dialog-shell">
+    <div class="dialog-head">
+      <div>
+        <span class="eyebrow">Host 冻结外派工单 · 单次确认</span>
+        <h2 id="drawer-title">确认通过 Host 窄出口外派</h2>
+      </div>
+      <button type="button" class="close-btn" id="drawer-close" aria-label="关闭确认外派抽屉">×</button>
+    </div>
+    <div class="dialog-body" id="drawer-body"></div>
+    <div class="dialog-foot" id="drawer-foot"></div>
+  </div>
+</dialog>
+
+<!-- Mobile Navigation Dialog -->
+<dialog id="mobile-nav-dialog" aria-labelledby="mobile-nav-title">
+  <div class="dialog-shell">
+    <div class="dialog-head">
+      <h2 id="mobile-nav-title">导航与快捷切换</h2>
+      <button type="button" class="close-btn" id="mobile-nav-close" aria-label="关闭导航">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="stack">
+        <button type="button" class="btn full" data-mobile-view="task">▦ 任务工作区</button>
+        <button type="button" class="btn full" data-mobile-view="compare">◫ 方案对比与反例（CE-01..06 / D01..07）</button>
+        <button type="button" class="btn full" data-mobile-view="setup">⚙ 设置与通道隔离</button>
+        <div class="callout">
+          <strong>当前基线：</strong><span class="mono">52024598</span> · 仅设计方案与合成演示，零真实网络外呼。
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'optracall.issue170.memberpack.demo.v01';
+
+  // Pure synchronous SHA-256 so file:// byte-exact digest works without crypto.subtle or network
+  function sha256Hex(str) {
+    const bytes = new TextEncoder().encode(str);
+    const k = new Uint32Array([
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ]);
+    const h = new Uint32Array([
+      0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
+      0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19
+    ]);
+    const bitLen = bytes.length * 8;
+    const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+    const buf = new Uint8Array(paddedLen);
+    buf.set(bytes);
+    buf[bytes.length] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+    dv.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+    const w = new Uint32Array(64);
+    for (let off = 0; off < paddedLen; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = ((w[i-15]>>>7)|(w[i-15]<<25)) ^ ((w[i-15]>>>18)|(w[i-15]<<14)) ^ (w[i-15]>>>3);
+        const s1 = ((w[i-2]>>>17)|(w[i-2]<<15)) ^ ((w[i-2]>>>19)|(w[i-2]<<13)) ^ (w[i-2]>>>10);
+        w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+      }
+      let [a,b,c,d,e,f,g,hh] = h;
+      for (let i = 0; i < 64; i++) {
+        const S1 = ((e>>>6)|(e<<26)) ^ ((e>>>11)|(e<<21)) ^ ((e>>>25)|(e<<7));
+        const ch = (e & f) ^ ((~e) & g);
+        const t1 = (hh + S1 + ch + k[i] + w[i]) >>> 0;
+        const S0 = ((a>>>2)|(a<<30)) ^ ((a>>>13)|(a<<19)) ^ ((a>>>22)|(a<<10));
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        hh = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h[0]=(h[0]+a)>>>0; h[1]=(h[1]+b)>>>0; h[2]=(h[2]+c)>>>0; h[3]=(h[3]+d)>>>0;
+      h[4]=(h[4]+e)>>>0; h[5]=(h[5]+f)>>>0; h[6]=(h[6]+g)>>>0; h[7]=(h[7]+hh)>>>0;
+    }
+    return Array.from(h).map(v => v.toString(16).padStart(8,'0')).join('');
+  }
+
+  function esc(s) {
+    return String(s ?? '')
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+
+  const SCOPE_META = {
+    'deny-detail': {
+      projectName: '四店会员复购策略消费项目（仅口径/汇总）',
+      modeLabel: 'deny-detail（无明细读取权）',
+      memberPackScoped: true,
+      readDefinition: true,
+      citeSummary: true,
+      readDetail: false,
+      allowedStores: '无（020_clean / 010_draw 全部 403）',
+      fingerprint: 'mp-fp-91d4a702',
+      pillClass: 'pill',
+      note: 'Agent 从源头读不到任何 020_clean 或 010_draw 明细字节；普通口径与资产查询零逐条审批。'
+    },
+    'allowlist': {
+      projectName: '星桥店会员复购重算消费项目（明细白名单）',
+      modeLabel: 'allowlist（仅星桥店 020_clean 行级过滤）',
+      memberPackScoped: true,
+      readDefinition: true,
+      citeSummary: true,
+      readDetail: true,
+      allowedStores: '仅星桥店（柳岸店已由 buildAuthorizedDataView 剥离）',
+      fingerprint: 'mp-fp-5c82e119',
+      pillClass: 'pill amber',
+      note: '获准门店（星桥店）真实明细行会进入本地 Agent 上下文（CE-05），因此存在自由文本侧信道风险（CE-01）。'
+    },
+    'construction-owner': {
+      projectName: '会员经营分析包 · 建设主项目（Owner）',
+      modeLabel: 'construction-owner（无 subjectGrants 现行豁免）',
+      memberPackScoped: false,
+      readDefinition: true,
+      citeSummary: true,
+      readDetail: true,
+      allowedStores: '完整建设工作区（member-pack-host.ts:641-649 豁免）',
+      fingerprint: 'owner-exempt-0001',
+      pillClass: 'pill green',
+      note: '核实源码发现无 subjectGrants 的建设主项目当前未被 getProjectToolScope 拦截；按 D07 决定是否仅加抽屉提醒或一并收窄。'
+    },
+    'revoked': {
+      projectName: '四店会员复购策略消费项目（授权已撤回）',
+      modeLabel: 'revoked（权限指纹已变更 · 409）',
+      memberPackScoped: true,
+      readDefinition: false,
+      citeSummary: false,
+      readDetail: false,
+      allowedStores: '已撤回（020_clean 403；externalProfileByTask 已清空）',
+      fingerprint: 'mp-fp-revoked-00',
+      pillClass: 'pill red',
+      note: 'retireProjectPermission 已触发：清空缓存、暂停 externalResume、阻断新发布与补充；保留显式云端 cancel 终止 active claim。'
+    }
+  };
+
+  const COUNTEREXAMPLES = [
+    {
+      id: 'CE-01',
+      title: '零摘录（disclosures: []）但自由文本夹带明细',
+      status: '6/6 已隔离复现',
+      severity: '高 · 不可机械证明边界',
+      path: 'ExternalDispatch.authorize(disclosures:[]) + renderExternalWorkIssue',
+      finding: 'Agent 经 external_work_propose 预填的 goal/scope/forbidden/deliveryCriteria 合计最高 16,500 字符会被原样渲染入冻结 Issue 与 register 块。同时实证 v2 冻结后改 1 字节会被 ExternalPublisher 以 external_publication_disclosure_conflict 零出站拦截，且 renderExternalWorkControl 已剥离 review.reason。',
+      handling: '方案 B1 仅对无明细权限的 deny-detail 开放（从源头切断明细）；B2 对 allowlist 强制禁用 external_work_propose + 人工起草 + 逐字节预览 + 本地特征提醒，但仍诚实声明“零摘录不等于自由文本零外泄”。'
+    },
+    {
+      id: 'CE-02',
+      title: '既有源码缺口：disclosure-candidates 未校验三层授权与外派资格',
+      status: '真实源码缺口已复现',
+      severity: '高 · A/B/C 均必修',
+      path: 'server.ts:4434 → external-disclosures.ts:136-182',
+      finding: '在未修改 main 上，无 cite-summary、无明细权的受限消费项目调用 GET .../disclosure-candidates 竟返回 HTTP 200 并直接吐出企业内部汇总材料完整正文！同时证实无 subjectGrants 建设主项目处于豁免态。',
+      handling: '无论选 A/B/C，E01 均优先将 disclosure-candidates 与 externalDispatchProfile 及三层授权交集对齐；受限外派默认零摘录，cite-summary 默认禁止外发 GitHub。'
+    },
+    {
+      id: 'CE-03',
+      title: '个人账号工具绕过 WorkGrant 与冻结模板',
+      status: '6/6 已隔离复现',
+      severity: '高 · 严禁删守卫',
+      path: 'ServiceConnectionManager.port(github/collaborate) → issue_write',
+      finding: '一旦对受限任务放开 task.serviceConnections.github 个人工具，Agent 可在零 WorkGrant、零 ExternalWork、零 disclosures 下直接把原始明细发往 GitHub。',
+      handling: '方案 B/C 彻底解耦：task.serviceConnections 永远保持 403 service_profile_restricted（Agent 零个人工具）；Host 外派传输改用仅 Host 可读写的 externalDispatchBinding。'
+    },
+    {
+      id: 'CE-04',
+      title: '既有源码缺口：撤权后旧缓存、active claim 与 externalResume 未联动',
+      status: '真实源码缺口已复现',
+      severity: '高 · A/B/C 均必修',
+      path: 'server.ts:725-731 retireProjectPermission + ExternalResumeCoordinator',
+      finding: 'retireProjectPermission 未清理 externalProfileByTask 缓存；ExternalResumeCoordinator.taskAvailable 仅查归档与配置不核权限指纹，撤权后既有 claim 仍 active 且可继续派发续接 turn。',
+      handling: 'WorkGrant 绑定 memberPackPolicyFingerprint；撤权四步联动（清缓存→停续接→阻断非 cancel 出站→保留云端 cancel 终止 claim）；诚实声明已发 GitHub 字节不可追回。'
+    },
+    {
+      id: 'CE-05',
+      title: 'allowlist 本地行级过滤边界 vs 获准门店进入上下文起点',
+      status: '6/6 已隔离复现',
+      severity: '中 · 决定 B1 vs B2',
+      path: 'member-pack-data-view.ts buildAuthorizedDataView',
+      finding: '本地行级过滤能可靠剥离未授权门店（柳岸店）并对缺门店列 fail-closed，但获准门店（星桥店）真实明细行必然进入 Agent 上下文，构成 CE-01 的真实信息源。',
+      handling: '因此 D02 推荐以 B1（仅 deny-detail）起步；若业务确需对 allowlist 开放（B2），必须禁用 Agent 自动起草工单。'
+    },
+    {
+      id: 'CE-06',
+      title: 'allowlist 闭环与现行 UI 死循环引导',
+      status: '6/6 已隔离复现',
+      severity: '中 · 体验阻塞',
+      path: 'App.tsx:1288,1303-1316 + GET .../dispatch-options',
+      finding: '受限任务 020_clean 读取与撤权闭环正常，但 dispatch-options 返回 github:null，前端右栏却仍允许点“通过 GitHub 外派”并把用户引向被禁用的“任务账号连接”，形成死循环。',
+      handling: '方案 A/B/C 统一消除死循环：清晰分区展示个人工具禁用 vs Host 窄出口，并在不可外派时直给原因与“在 OptraCall 内完成”。'
+    }
+  ];
+
+  const DECISIONS = [
+    {
+      id: 'D01',
+      title: '整体路线选择',
+      options: [
+        { val: 'A', label: 'A · 维持禁止 + 准确提示与漏洞收口' },
+        { val: 'B', label: 'B · Host 冻结窄出口 + 个人工具继续禁用（推荐）' },
+        { val: 'C', label: 'C · 完整企业四层治理（grantAuthority 全管控）' }
+      ]
+    },
+    {
+      id: 'D02',
+      title: '受限消费项目准入分层（选 B/C 时）',
+      options: [
+        { val: 'B1', label: 'B1 · 仅 deny-detail 开放，allowlist 保持禁止（推荐）' },
+        { val: 'B2', label: 'B2 · 同时开放 allowlist（禁 Agent 预填 + 人工起草告警）' }
+      ]
+    },
+    {
+      id: 'D03',
+      title: '默认披露摘录（disclosures）边界',
+      options: [
+        { val: 'D03-1', label: 'D03-1 · 恒为零摘录（disclosures 始终为空）' },
+        { val: 'D03-2', label: 'D03-2 · 默认零摘录，仅限可外发的 read-definition 定义（推荐）' },
+        { val: 'D03-3', label: 'D03-3 · 允许勾选已授权 cite-summary 汇总正文' }
+      ]
+    },
+    {
+      id: 'D04',
+      title: '是否需 grantAuthority 预先为项目开启外派开关',
+      options: [
+        { val: 'D04-A', label: 'D04-A · 不要求（由当前任务用户抽屉逐字节确认）' },
+        { val: 'D04-B', label: 'D04-B · 要求由 grantAuthority 在项目授权中单次开启（推荐）' }
+      ]
+    },
+    {
+      id: 'D05',
+      title: '受限任务 Agent 外派工具面',
+      options: [
+        { val: 'D05-A', label: 'D05-A · 保留字节锁死 external_work_publish + 只读核验（推荐）' },
+        { val: 'D05-B', label: 'D05-B · 确认后由 Host 直接发布，Agent 仅只读与核验' }
+      ]
+    },
+    {
+      id: 'D06',
+      title: '撤权/过期时对云端 active claim 的取消方式',
+      options: [
+        { val: 'D06-A', label: 'D06-A · 立即本地冻结 + 一键显式发云端 cancel（推荐）' },
+        { val: 'D06-B', label: 'D06-B · 立即本地冻结 + Host 自动发送云端 cancel' }
+      ]
+    },
+    {
+      id: 'D07',
+      title: '建设主项目（无 subjectGrants 现行豁免）边界',
+      options: [
+        { val: 'D07-A', label: 'D07-A · 维持现行合同 + 抽屉完整资料风险提醒（推荐）' },
+        { val: 'D07-B', label: 'D07-B · 一并纳入窄出口与个人账号工具隔离' }
+      ]
+    }
+  ];
+
+  function defaultState() {
+    return {
+      theme: 'light',
+      view: 'task',
+      tab: 'chat',
+      scheme: 'B1',
+      scope: 'deny-detail',
+      enterpriseSwitchEnabled: true,
+      hostBindingReady: true,
+      draftNote: '计划核对会员复购率口径与时间窗分层逻辑，如需外派仅外发抽象口径框架，绝不携带任何门店明细。',
+      work: null,
+      decisions: {
+        D01: 'B', D02: 'B1', D03: 'D03-2', D04: 'D04-B', D05: 'D05-A', D06: 'D06-A', D07: 'D07-A'
+      },
+      drawerDraft: {
+        goal: '整理会员复购率与留存分层分析方法模板（仅抽象指标口径与 Python 模板，不含任何门店订单明细）',
+        scope: '1. 对比 30/60/90 天复购窗口定义；2. 产出可复用空表模板与口径检验清单',
+        forbidden: '严禁要求或推测任何企业真实门店交易、会员手机号、客户明细或未经确认的业务数字',
+        criteria: '交付单文件 Markdown 口径说明与合成样例脚本，供本地只读保全后由原 Agent 核验',
+        discloseDef: false,
+        repo: 'demo-org/optracall-member-pack-sandbox',
+        autoReview: false
+      }
+    };
+  }
+
+  let state = loadState();
+  let lastTrigger = null;
+
+  function loadState() {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      return Object.assign(defaultState(), parsed, {
+        decisions: Object.assign(defaultState().decisions, parsed.decisions || {}),
+        drawerDraft: Object.assign(defaultState().drawerDraft, parsed.drawerDraft || {})
+      });
+    } catch {
+      return defaultState();
+    }
+  }
+
+  function saveState() {
+    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 3800);
+  }
+
+  function canDispatchNow() {
+    if (state.scope === 'revoked') {
+      return { allowed: false, code: 'member_pack_permission_changed', reason: '该项目会员包授权已被撤回或权限指纹已变更，已禁止新外派授权与发布。' };
+    }
+    if (state.scope === 'construction-owner') {
+      return { allowed: true, mode: 'owner-exempt', note: '建设主项目（无 subjectGrants）按现行豁免可外派；抽屉显示完整未过滤资料风险提醒（D07-A）。' };
+    }
+    if (state.scheme === 'A') {
+      return { allowed: false, code: 'external_profile_forbidden', reason: '当前为方案 A（维持禁止 + 安全收口）：受限会员包消费项目禁止一切外派与个人账号连接，请直接在 OptraCall 内完成。' };
+    }
+    if (state.scheme === 'B1' && state.scope === 'allowlist') {
+      return { allowed: false, code: 'member_pack_allowlist_forbidden', reason: '当前为方案 B1（仅 deny-detail 开放）：本项目拥有星桥店 020_clean 明细重算权限，为避免 CE-01 自由文本侧信道，继续禁止外派；普通内部重算与查询不受影响。' };
+    }
+    if (state.scheme === 'C' && !state.enterpriseSwitchEnabled) {
+      return { allowed: false, code: 'enterprise_dispatch_switch_disabled', reason: '方案 C 下原权责维护主体（grantAuthority）尚未为本项目开启“允许受限外派”开关，请联系维护人开启或留在内部完成。' };
+    }
+    if (!state.hostBindingReady) {
+      return { allowed: false, code: 'host_binding_missing', reason: '尚未为本任务绑定仅限 Host 使用的外派目标仓库（个人账号工具保持禁用）。' };
+    }
+    return {
+      allowed: true,
+      mode: state.scope === 'allowlist' ? 'narrow-allowlist-manual' : 'narrow-deny-detail',
+      note: state.scope === 'allowlist'
+        ? '方案 B2/C allowlist 模式：已禁用 Agent 自动起草（external_work_propose），仅允许人工填写、零摘录默认并经逐字节预览后确认。'
+        : '方案 B1/B2/C deny-detail 模式：个人账号工具保持禁用；仅通过 Host 冻结 optracall-work/v2 窄出口发单。'
+    };
+  }
+
+  function detectSensitiveHints(draft) {
+    const combined = `${draft.goal}\n${draft.scope}\n${draft.forbidden}\n${draft.criteria}`;
+    const hits = [];
+    if (/星桥店|柳岸店/.test(combined)) hits.push('命中门店名称（星桥店/柳岸店）');
+    if (/M\d{4,}|1[3-9]\d{9}/.test(combined)) hits.push('命中疑似会员号/手机号格式');
+    if (/orders\.csv|020_clean|010_draw|gmv\s*=|营收\s*\d+/i.test(combined)) hits.push('命中疑似明细路径或经营金额字段');
+    return hits;
+  }
+
+  function renderFrozenIssueText(draft, scopeKey) {
+    const defText = '30 天复购率 = 当期有 ≥2 笔有效完成订单的去重会员数 / 当期有效下单去重会员数（剔除测试单与整单退款）。';
+    const defHash = sha256Hex(defText);
+    const disclosures = draft.discloseDef
+      ? [{
+          source: {
+            authority: 'studio-semantic-asset',
+            id: 'def-repurchase-v2.1',
+            version: 'v2.1',
+            hash: defHash
+          },
+          text: defText,
+          sha256: defHash,
+          mediaType: 'text/markdown'
+        }]
+      : [];
+    // Exact REGISTER_KEYS from src/host/external-work-v2.ts:150 — memberPackPolicy stays strictly Host-local
+    const registerObj = {
+      protocol: 'optracall-work/v2',
+      action: 'register',
+      workId: 'work-mp-170-demo',
+      revision: 1,
+      projectId: 'proj-member-pack-demo',
+      taskId: 'task-mp-170-demo',
+      repository: draft.repo,
+      publisherAccountId: 'demo-operator',
+      allowedGitHubAccounts: ['demo-operator'],
+      goal: draft.goal.trim() || '（待填写目标）',
+      scope: draft.scope.trim() || '（待填写范围）',
+      forbidden: draft.forbidden.trim() || '（待填写禁做）',
+      criteria: draft.criteria.trim() || '（待填写验收标准）',
+      validFrom: '2026-12-01T00:00:00.000Z',
+      validUntil: '2026-12-08T00:00:00.000Z',
+      resourcePolicy: { maxWorks: 1, windowHours: 24 },
+      disclosures
+    };
+    const disclosureSection = disclosures.length === 0
+      ? '- （无外发摘录 · `disclosures: []`）'
+      : `- 来源：\`${disclosures[0].source.authority}/${disclosures[0].source.id}@${disclosures[0].source.version}\`（sha256 \`${disclosures[0].sha256.slice(0,16)}…\`）\n  摘录原文：${disclosures[0].text}`;
+
+    return [
+      '## 授权（用户已确认，只读，不随本轮扩大）',
+      '',
+      `- 业务目标：${registerObj.goal}`,
+      `- 范围：${registerObj.scope}`,
+      `- 禁做：${registerObj.forbidden}`,
+      `- 交付/验收标准：${registerObj.criteria}`,
+      `- 仓库：${registerObj.repository}`,
+      `- 允许领取账户：${registerObj.allowedGitHubAccounts.join(', ')}`,
+      '',
+      '## 明确外发摘录（Disclosures）',
+      disclosureSection,
+      '',
+      '```optracall-work/v2',
+      JSON.stringify(registerObj),
+      '```'
+    ].join('\n');
+  }
+
+  function applyTheme() {
+    document.documentElement.dataset.theme = state.theme;
+    const btn = document.getElementById('btn-theme');
+    btn.textContent = state.theme === 'dark' ? '切换亮色' : '切换暗色';
+    btn.setAttribute('aria-pressed', String(state.theme === 'dark'));
+  }
+
+  function syncTopChrome() {
+    const viewLabels = { task: '任务工作区', compare: '方案对比与反例', setup: '设置与通道隔离' };
+    document.getElementById('crumb-current').textContent = viewLabels[state.view] || '任务工作区';
+    document.querySelectorAll('.rail .nav a[data-view]').forEach(a => {
+      a.classList.toggle('active', a.dataset.view === state.view);
+    });
+    document.querySelectorAll('.rail .nav button[data-quick-scope]').forEach(b => {
+      b.classList.toggle('active', b.dataset.quickScope === state.scope);
+    });
+    document.getElementById('sel-scheme').value = state.scheme;
+    document.getElementById('sel-scope').value = state.scope;
+
+    const pill = document.getElementById('top-readiness');
+    const txt = document.getElementById('top-readiness-text');
+    const elig = canDispatchNow();
+    pill.className = 'readiness';
+    if (state.scope === 'revoked') {
+      pill.classList.add('red');
+      txt.textContent = '已撤权 · 续接已冻结';
+    } else if (!elig.allowed) {
+      pill.classList.add('amber');
+      txt.textContent = '外派禁止 · 个人工具禁用 · 仅内部完成';
+    } else if (state.scope === 'construction-owner') {
+      txt.textContent = '建设主项目 · 现行豁免（含风险提醒）';
+    } else {
+      txt.textContent = '个人工具禁用 · Host 窄出口就绪';
+    }
+  }
+
+  function renderTaskView() {
+    const sm = SCOPE_META[state.scope];
+    const elig = canDispatchNow();
+    const w = state.work;
+    const extBadge = w ? `<span class="badge-num">${w.revokedFrozen ? '!' : '1'}</span>` : '';
+
+    let tabBody = '';
+    if (state.tab === 'chat') {
+      tabBody = `
+        <div class="chat-item">
+          <div class="speaker"><span class="mini-avatar">用</span><span>任务用户 · 刚刚</span><span class="pill gray">普通内部查询零审批</span></div>
+          <p>请先帮我核对企业会员复购率口径，并说明如果我们想把“30/60/90 天留存与分层分析方法模板”通过任务市场外派出去，当前权限下什么能出站、什么绝对不能出站？</p>
+        </div>
+        <div class="chat-item">
+          <div class="speaker"><span class="mini-avatar">AI</span><span>原项目 Agent（Interface v3 · Pi 1.4.0）</span><span class="pill">${esc(sm.modeLabel)}</span></div>
+          <p>已通过只读 <span class="mono">studio_assets</span> 读取本企业「会员复购率口径定义 v2.1」（<strong>普通内部查询无需逐条审批</strong>）。按当前项目权限态（<strong>${esc(sm.modeLabel)}</strong>）：</p>
+          <ul>
+            <li><strong>个人账号工具（GitHub / 邮件 / 飞书）：</strong>${sm.memberPackScoped ? '当前恒为<strong>禁用</strong>（Agent 工具列表为 0，阻断 CE-03 绕过）。' : '当前处于建设主项目现行豁免态（详见 D07）。'}</li>
+            <li><strong>020_clean / 010_draw 明细：</strong>${esc(sm.allowedStores)}；永不进入外派披露候选。</li>
+            <li><strong>Host 冻结外派窄出口：</strong>${elig.allowed ? esc(elig.note) : esc(elig.reason)}</li>
+          </ul>
+        </div>
+        <div class="compose">
+          <label for="chat-input" class="sr-only">继续向原 Agent 提问</label>
+          <textarea id="chat-input" placeholder="内部提问或让原 Agent 直接在 OptraCall 内完成分析（零外派、零逐条审批）…"></textarea>
+          <div class="row between wrap" style="margin-top:9px">
+            <small class="muted">本演示为本地模拟，不调用真实 LLM Provider 或 GitHub</small>
+            <div class="row">
+              <button type="button" class="btn" id="btn-internal-done">在 OptraCall 内完成</button>
+              <button type="button" class="btn primary" id="btn-send-sim">发送（本地模拟）</button>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (state.tab === 'report') {
+      tabBody = `
+        <div class="pad stack">
+          <div class="callout green">
+            <strong>060_reports 锁定保护：</strong>任务内生成的正式报告受本机工作区锁定约束，外部交付回流（即使已保全）<strong>绝不自动覆盖</strong>现有锁定报告，且原生记录 <span class="mono">userQuoteEligible: false</span>。
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>会员复购口径核对与内部分析结论（合成示例）</h3>
+              <span class="pill green">本地锁定</span>
+            </div>
+            <div class="pad">
+              <p class="small">1. 本报告仅使用授权范围内口径与受限工具产出；2. 无 GitHub 连接或方案 A 禁外派时，任务仍可 100% 在 OptraCall 内完成并落盘到 <span class="mono">060_reports/</span>。</p>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (state.tab === 'draft') {
+      tabBody = `
+        <div class="pad stack">
+          <label for="draft-note" class="small"><strong>本任务私有草稿（绝不自动外发）</strong></label>
+          <textarea id="draft-note">${esc(state.draftNote)}</textarea>
+          <div class="row between wrap">
+            <small class="muted">草稿仅存于本任务本地状态，不会自动加入 disclosures 候选。</small>
+            <button type="button" class="btn sm" id="btn-save-draft">保存草稿（本地）</button>
+          </div>
+        </div>
+      `;
+    } else {
+      tabBody = renderExternalTab();
+    }
+
+    const scopeBadges = `
+      <div class="row wrap" style="margin-top:8px">
+        <span class="pill ${sm.readDefinition ? 'green' : 'gray'}">read-definition：${sm.readDefinition ? '允许' : '无'}</span>
+        <span class="pill ${sm.citeSummary ? 'amber' : 'gray'}">cite-summary：${sm.citeSummary ? '仅内部引用' : '无'}</span>
+        <span class="pill ${sm.readDetail ? 'amber' : 'gray'}">read-detail：${sm.readDetail ? '白名单' : '禁止'}</span>
+      </div>
+    `;
+
+    const dispatchCardBody = elig.allowed
+      ? `
+        <p class="small muted">${esc(elig.note)}</p>
+        <div class="callout" style="margin-top:10px">
+          <strong>关键提醒：</strong>默认零摘录；确认前必看逐字节出站正文；<strong>零摘录 ≠ 机械证明自由文本零敏感信息</strong>。
+        </div>
+        <div class="stack" style="margin-top:12px">
+          <button type="button" class="btn primary full" id="btn-open-drawer">打开 Host 冻结外派抽屉（540px）</button>
+          <button type="button" class="btn full" id="btn-go-internal">不外派，改为 OptraCall 内完成</button>
+        </div>
+      `
+      : `
+        <div class="callout ${state.scope === 'revoked' ? 'red' : 'amber'}">
+          <strong>当前不可发起新外派（<span class="mono">${esc(elig.code)}</span>）</strong><br>
+          ${esc(elig.reason)}
+        </div>
+        <p class="small muted" style="margin-top:10px">已消除原 UI 死循环：<strong>不再</strong>误导您去“任务账号连接”开启 GitHub 个人工具。</p>
+        <div class="stack" style="margin-top:12px">
+          <button type="button" class="btn primary full" id="btn-go-internal">继续在 OptraCall 内完成（零出站）</button>
+          ${state.scheme === 'C' && !state.enterpriseSwitchEnabled && state.scope !== 'revoked'
+            ? '<button type="button" class="btn full" id="btn-toggle-ent-switch">模拟 grantAuthority 开启本项目外派开关</button>'
+            : ''}
+          <button type="button" class="btn full" data-nav-view="compare">查看 A/B/C 方案对比与 CE-01..06</button>
+        </div>
+      `;
+
+    return `
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">受限会员包任务工作区 · 原四页签与 310px 右栏</span>
+          <h1>${esc(sm.projectName)}</h1>
+          <p>切换顶部「方案路线」与「项目权限态」，体验不同授权边界下的任务右栏、540px 逐字节预览抽屉与撤权联动。</p>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="btn" data-nav-view="compare">查看方案对比与反例</button>
+          <button type="button" class="btn" data-nav-view="setup">查看通道隔离设置</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <section class="card" aria-label="任务主工作区">
+          <div class="task-overview">
+            <span class="task-glyph" aria-hidden="true">◈</span>
+            <div style="min-width:0;flex:1">
+              <div class="row between wrap">
+                <h2 style="font-size:17px">会员复购口径与分层方法梳理任务</h2>
+                <span class="${sm.pillClass}">${esc(sm.modeLabel)}</span>
+              </div>
+              <small class="muted">任务 ID：<span class="mono">task-mp-170-demo</span> · 权限指纹：<span class="mono">${esc(sm.fingerprint)}</span></small>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="任务视图页签">
+            <button type="button" role="tab" aria-selected="${state.tab==='chat'}" class="${state.tab==='chat'?'active':''}" data-tab="chat">任务对话</button>
+            <button type="button" role="tab" aria-selected="${state.tab==='report'}" class="${state.tab==='report'?'active':''}" data-tab="report">报告与成果</button>
+            <button type="button" role="tab" aria-selected="${state.tab==='draft'}" class="${state.tab==='draft'?'active':''}" data-tab="draft">保留的草稿</button>
+            <button type="button" role="tab" aria-selected="${state.tab==='external'}" class="${state.tab==='external'?'active':''}" data-tab="external">外部协作${extBadge}</button>
+          </div>
+
+          <div role="tabpanel">${tabBody}</div>
+        </section>
+
+        <aside class="stack" aria-label="任务权限与通道状态右栏">
+          <section class="card">
+            <div class="card-head">
+              <h3>会员包三层授权状态</h3>
+              <span class="${sm.pillClass}">${sm.memberPackScoped ? '受限作用域' : 'Owner 豁免'}</span>
+            </div>
+            <div class="pad">
+              <dl class="meta">
+                <dt>工具作用域</dt><dd class="mono">${esc(state.scope)}</dd>
+                <dt>明细边界</dt><dd>${esc(sm.allowedStores)}</dd>
+                <dt>权限指纹</dt><dd class="mono">${esc(sm.fingerprint)}</dd>
+              </dl>
+              ${scopeBadges}
+              <p class="small muted" style="margin-top:9px">${esc(sm.note)}</p>
+            </div>
+          </section>
+
+          <section class="card collab">
+            <div class="card-head">
+              <h3>工作方式与外派入口</h3>
+              <span class="pill">${esc(state.scheme)}</span>
+            </div>
+            <div class="pad">${dispatchCardBody}</div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h3>通道与个人账号隔离</h3>
+              <span class="pill green">防 CE-03</span>
+            </div>
+            <div class="pad">
+              <div class="list-row">
+                <div>
+                  <strong>个人账号连接（GitHub / 邮件 / 飞书）</strong>
+                  <small class="muted">${sm.memberPackScoped
+                    ? '永久禁用（403 service_profile_restricted），Agent 活跃工具中零 service_* 工具。'
+                    : '建设主项目按现行合同豁免（详见 D07 是否统一收窄）。'}</small>
+                </div>
+                <span class="pill ${sm.memberPackScoped ? 'red' : 'amber'}">${sm.memberPackScoped ? '已禁用' : '豁免'}</span>
+              </div>
+              <div class="list-row">
+                <div>
+                  <strong>Host 冻结外派通道（externalDispatchBinding）</strong>
+                  <small class="muted">${state.scheme === 'A'
+                    ? '方案 A 未启用此通道。'
+                    : '仅 Host ExternalPublisher / CloudPull 可调用，绝不暴露给 Agent 个人工具。'}</small>
+                </div>
+                <span class="pill ${state.scheme === 'A' || state.scope === 'revoked' ? 'gray' : 'green'}">${state.scheme === 'A' ? '未启用' : (state.scope === 'revoked' ? '已冻结' : '仅 Host')}</span>
+              </div>
+              ${state.scheme === 'C' ? `
+                <div class="list-row">
+                  <div>
+                    <strong>企业 grantAuthority 外派许可</strong>
+                    <small class="muted">企业级项目外派开关 + 仓库白名单（方案 C）。</small>
+                  </div>
+                  <button type="button" class="btn sm" id="btn-rail-ent-switch">${state.enterpriseSwitchEnabled ? '已开启' : '未开启'}</button>
+                </div>
+              ` : ''}
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h3>本任务保留</h3></div>
+            <div class="pad">
+              <p class="small muted">内部 <span class="mono">060_reports</span> 报告锁定不受外派影响；外部交付仅本地只读保全，绝不自动执行或覆盖正式资产。</p>
+            </div>
+          </section>
+        </aside>
+      </div>
+    `;
+  }
+
+  function renderExternalTab() {
+    const w = state.work;
+    if (!w) {
+      const elig = canDispatchNow();
+      return `
+        <div class="pad stack">
+          <div class="callout">
+            <strong>当前尚未发起外部协作工单。</strong><br>
+            ${elig.allowed
+              ? '点击右侧「打开 Host 冻结外派抽屉」确认一次后，Host 将按逐字节冻结模板发布工单；之后需手动点击“一键拉取”同步云端状态（零后台轮询）。'
+              : esc(elig.reason)}
+          </div>
+          ${elig.allowed ? '<div><button type="button" class="btn primary" id="btn-open-drawer-empty">打开确认外派抽屉</button></div>' : ''}
+        </div>
+      `;
+    }
+
+    const statusLabelMap = {
+      published_unpulled: '已发布，尚未拉取（本地不轮询）',
+      waiting_claim: '云端等待领取',
+      claimed_running: '云端已领取 · 执行中',
+      delivered_pending_review: '云端已交付 · 本地已只读保全待核验',
+      reviewed_accepted: '原 Agent 已核验接受（控制请求已发出）',
+      reviewed_supplement: '原 Agent 要求补充（已剥离本地 review.reason）',
+      cancel_pending: '已发送云端取消请求 · 待手动拉取 CAS 确认',
+      cancelled_confirmed: '云端已 CAS 确认取消（终态）'
+    };
+
+    const freezeBanner = w.revokedFrozen ? `
+      <div class="callout red">
+        <strong>409 member_pack_permission_changed — 撤权本地冻结已生效（关闭 CE-04）</strong><br>
+        • 已清空 <span class="mono">externalProfileByTask</span> 缓存，已暂停 <span class="mono">externalResume</span> 自动续接，已阻断新发布与补充控制。<br>
+        • <strong>不可追回声明：</strong>已发到 GitHub 的历史工单字节（SHA-256 <span class="mono">${esc(w.sha256.slice(0,16))}…</span>）无法凭撤权删除；外部执行者本机进程是否停下为 <strong>UNKNOWN</strong>。<br>
+        • 撤权后的手动拉取已降级为“仅核对取消回执与只读审计”，绝不触发 <span class="mono">onDeliveryPulled</span>。
+      </div>
+    ` : '';
+
+    const deliveryBlock = w.localDelivery ? `
+      <section class="card">
+        <div class="card-head">
+          <h3>云端交付 vs 本地保全与原 Agent 核验（分离记录）</h3>
+          <span class="pill ${w.reviewDecision ? 'green' : 'amber'}">${w.reviewDecision ? '已记录本地判断' : '待原 Agent 核验'}</span>
+        </div>
+        <div class="pad stack">
+          <dl class="meta">
+            <dt>云端交付时间</dt><dd>${esc(w.localDelivery.cloudAcceptedAt)}</dd>
+            <dt>本地保全时间</dt><dd>${esc(w.localDelivery.localSavedAt)}（仅只读字节，不自动执行代码）</dd>
+            <dt>资产隔离属性</dt><dd class="mono">userQuoteEligible: false · 不覆盖锁定 060_reports · 不扩大 memberPack 明细权</dd>
+            <dt>交付物摘要</dt><dd>${esc(w.localDelivery.fileName)}（${esc(w.localDelivery.bytes)} 字节，SHA-256 <span class="mono">${esc(w.localDelivery.sha256)}</span>）</dd>
+          </dl>
+          ${w.reviewDecision ? `
+            <div class="callout green">
+              <strong>本地核验判断：</strong>${esc(w.reviewDecision.label)}<br>
+              <strong>出站安全控制预览（renderExternalWorkControl）：</strong><span class="mono">${esc(w.reviewDecision.safeControlPreview)}</span><br>
+              <small>注：本地内部评语（<span class="mono">review.reason</span>）已被强制剥离，不会离开本机。</small>
+            </div>
+          ` : `
+            <div class="row wrap">
+              <button type="button" class="btn primary sm" id="btn-review-accept" ${w.revokedFrozen ? 'disabled' : ''}>模拟原 Agent 核验：接受</button>
+              <button type="button" class="btn sm" id="btn-review-supplement" ${w.revokedFrozen ? 'disabled' : ''}>模拟原 Agent 核验：需补充（验证剥离 reason）</button>
+            </div>
+            ${w.revokedFrozen ? '<small class="muted">撤权冻结态下禁止发送接受/补充控制；仅保留只读查看与云端取消。</small>' : ''}
+          `}
+        </div>
+      </section>
+    ` : '';
+
+    return `
+      <div class="pad stack">
+        ${freezeBanner}
+        <section class="card">
+          <div class="card-head">
+            <h3>外派工单 #${w.issueNumber} · ${esc(statusLabelMap[w.localStatus] || w.localStatus)}</h3>
+            <span class="pill ${w.revokedFrozen ? 'red' : 'green'}">${w.revokedFrozen ? '指纹失效已冻结' : '单次冻结工单'}</span>
+          </div>
+          <div class="pad stack">
+            <dl class="meta">
+              <dt>目标仓库</dt><dd class="mono">${esc(w.repo)}（Host 专用绑定，无个人工具）</dd>
+              <dt>授权时指纹</dt><dd class="mono">${esc(w.grantFingerprint)}（当前项目：${esc(SCOPE_META[state.scope].fingerprint)}）</dd>
+              <dt>冻结正文摘要</dt><dd class="mono">SHA-256 ${esc(w.sha256.slice(0,24))}… · ${w.byteLength} 字节 · 披露摘录 ${w.disclosuresCount} 条</dd>
+              <dt>上次手动拉取</dt><dd>${esc(w.lastPulledAt || '尚未拉取（零后台轮询）')}</dd>
+              <dt>云端隐藏状态</dt><dd class="muted">（仅演示参考：云端实际处于“${esc(w.cloudActualStatus)}”，须手动点击拉取才会同步到本地）</dd>
+            </dl>
+            <div class="row wrap">
+              <button type="button" class="btn primary" id="btn-manual-pull">一键手动拉取 GitHub 最新进展（零轮询）</button>
+              ${w.localStatus !== 'cancelled_confirmed' ? `
+                <button type="button" class="btn danger" id="btn-send-cancel">发送云端取消请求（cancel）终止 Claim</button>
+              ` : ''}
+            </div>
+            <details class="disclosure">
+              <summary>查看已冻结出站 Issue 原文（与 ExternalPublisher 逐字节一致）</summary>
+              <pre class="preview-box">${esc(w.frozenBody)}</pre>
+            </details>
+          </div>
+        </section>
+        ${deliveryBlock}
+      </div>
+    `;
+  }
+
+  function renderCompareView() {
+    const d = state.decisions;
+    const summaryText = `Issue #170 试算决定：D01=${d.D01} | D02=${d.D02} | D03=${d.D03} | D04=${d.D04} | D05=${d.D05} | D06=${d.D06} | D07=${d.D07}`;
+    let impactNote = '';
+    if (d.D01 === 'A') {
+      impactNote = '选择方案 A：不开放受限外派，仅执行安全收口（E01 修补 CE-02/CE-04、E05 消除 UI 死循环、E07 回归）。受限消费项目零 GitHub 外派出站。';
+    } else if (d.D01 === 'B') {
+      impactNote = `选择方案 B（推荐）：个人账号工具继续永久禁用（CE-03），新增仅 Host 可调用的外派传输绑定；准入按 ${d.D02}，摘录按 ${d.D03}，项目开关按 ${d.D04}，工具面按 ${d.D05}，撤权取消按 ${d.D06}，建设主项目按 ${d.D07}。`;
+    } else {
+      impactNote = `选择方案 C：在方案 B 窄出口与隔离基础上，于 Studio 权责模型新增企业外派策略、仓库白名单及摘要外发审批；当前子选项 D02=${d.D02}、D03=${d.D03}、D06=${d.D06}、D07=${d.D07}。`;
+    }
+
+    return `
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">架构取舍 · 隔离复现反例 · 用户决策试算</span>
+          <h1>三类方案对比、CE-01–CE-06 实测反例与 D01–D07 决策</h1>
+          <p>全部 6 项反例均已在未修改主线源码（<span class="mono">52024598</span>）下隔离复现通过；下列决策面板仅做本地试算，不写盘、不外发。</p>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="btn primary" data-nav-view="task">返回任务工作区体验</button>
+        </div>
+      </div>
+
+      <section class="card" style="margin-bottom:18px">
+        <div class="card-head">
+          <h2>1. 方案 A / B（推荐）/ C 横向取舍对比</h2>
+          <span class="pill green">推荐优先：方案 B（B1 起步）</span>
+        </div>
+        <div class="pad">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>对比维度</th>
+                  <th>方案 A：准确提示 + 安全收口</th>
+                  <th>方案 B（推荐）：Host 冻结窄出口 + 个人工具禁用</th>
+                  <th>方案 C：完整企业四层协作权限模型</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>数据边界</strong></td>
+                  <td>消费项目零 GitHub 外派出站；修补 CE-02/CE-04 现有缺口</td>
+                  <td>010/020 明细永不进披露候选；B1 源头无明细可读；默认零摘录且禁外发汇总；逐字节预览确认</td>
+                  <td>在 B 基础上增加企业级资产外发标记与仓库白名单，支持受审批的摘要外发</td>
+                </tr>
+                <tr>
+                  <td><strong>谁授权</strong></td>
+                  <td>无新增角色</td>
+                  <td>数据读取归原 grantAuthority；单次外派由任务用户抽屉逐字节确认（D04 可选加项目开关）</td>
+                  <td>grantAuthority 维护企业策略/仓库白名单/摘要外发审批；任务用户发起单次工单</td>
+                </tr>
+                <tr>
+                  <td><strong>审批必要性</strong></td>
+                  <td>无新增审批</td>
+                  <td>仅外派时 1 次抽屉确认；<strong>普通查询与内部计算零逐条审批</strong></td>
+                  <td>首次配置企业策略；带摘录外派需跨角色审批</td>
+                </tr>
+                <tr>
+                  <td><strong>撤权与残余风险</strong></td>
+                  <td>本地立即阻断，无云端残留</td>
+                  <td>policyFingerprint 四步联动（清缓存/停续接/禁新发/留 cancel）；<strong>诚实说明自由文本靠人审、已发字节不可追回</strong></td>
+                  <td>同 B，另支持组织级批量撤回企业外派策略；已发字节同样不可追回</td>
+                </tr>
+                <tr>
+                  <td><strong>原 Runtime 复用</strong></td>
+                  <td>100% 复用</td>
+                  <td>100% 复用 Interface v3、ProjectAgent、Pi 1.4.0、MCP 1.32.2、ServiceConnectionManager；<strong>零第二 Runtime / 零并行权限库</strong></td>
+                  <td>复用原 Runtime，但需扩展 ResourceGrantStore schema 与 Studio 审批 UI</td>
+                </tr>
+                <tr>
+                  <td><strong>用户操作量</strong></td>
+                  <td>最低（直接引导内部完成）</td>
+                  <td>低（与 v0.5 持平：一次抽屉确认 + 一键手动拉取，不折腾普通查询）</td>
+                  <td>中—高（维护人先配策略与白名单，带摘录需切换权责项目审批）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-bottom:18px">
+        <div class="card-head">
+          <h2>2. 6 项隔离复现安全反例（reproduce-counterexamples.ts · 6/6 PASS）</h2>
+          <span class="pill amber">含 2 项真实既有源码缺口（CE-02 / CE-04）</span>
+        </div>
+        <div class="pad">
+          <div class="ce-grid">
+            ${COUNTEREXAMPLES.map(ce => `
+              <article class="card">
+                <div class="card-head">
+                  <h3>${esc(ce.id)} · ${esc(ce.title)}</h3>
+                  <span class="pill ${ce.severity.startsWith('高') ? 'red' : 'amber'}">${esc(ce.status)}</span>
+                </div>
+                <div class="pad stack" style="gap:8px">
+                  <div class="small muted"><strong>代码路径：</strong><span class="mono">${esc(ce.path)}</span></div>
+                  <p class="small"><strong>实测现象：</strong>${esc(ce.finding)}</p>
+                  <div class="callout"><strong>方案处置：</strong>${esc(ce.handling)}</div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>3. 待用户确认的 7 项决策试算（D01–D07）</h2>
+          <span class="pill">确认前禁止进入 E01–E08 实施</span>
+        </div>
+        <div class="pad stack">
+          ${DECISIONS.map(dec => `
+            <div class="decision-row">
+              <div><strong>${esc(dec.id)} · ${esc(dec.title)}</strong></div>
+              <div class="opt-group" role="group" aria-label="${esc(dec.id)} ${esc(dec.title)}">
+                ${dec.options.map(opt => `
+                  <button type="button"
+                    class="opt-chip ${state.decisions[dec.id] === opt.val ? 'selected' : ''}"
+                    aria-pressed="${state.decisions[dec.id] === opt.val}"
+                    data-dec-id="${esc(dec.id)}"
+                    data-dec-val="${esc(opt.val)}">${esc(opt.label)}</button>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+
+          <div class="callout green">
+            <strong>当前试算组合：</strong><span class="mono">${esc(summaryText)}</span><br>
+            <span>${esc(impactNote)}</span>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderSetupView() {
+    const sm = SCOPE_META[state.scope];
+    return `
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">环境治理 · 工具解耦 · 官方组件边界</span>
+          <h1>设置与通道隔离（个人账号工具 vs Host 冻结外派通道）</h1>
+          <p>直观对比“个人任意账号连接”与“仅 Host 可调用的外派工单传输绑定”如何物理隔离，确保不破坏 Pi 1.4.0 与 Interface v3。</p>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="btn primary" data-nav-view="task">返回任务工作区</button>
+        </div>
+      </div>
+
+      <div class="grid equal">
+        <section class="card">
+          <div class="card-head">
+            <h2>1. 任务个人账号连接（task.serviceConnections）</h2>
+            <span class="pill ${sm.memberPackScoped ? 'red' : 'amber'}">${sm.memberPackScoped ? '受限任务永久禁用' : '建设主项目豁免'}</span>
+          </div>
+          <div class="pad stack">
+            <p class="small">驱动 Agent 可直接调用的 <span class="mono">service_github</span> / 邮件 / 飞书工具。在所有受限会员包任务中：</p>
+            <ul class="small" style="padding-left:18px;line-height:1.8">
+              <li><span class="mono">taskServiceEligibility</span> 恒返回 <span class="mono">supported: false</span>；</li>
+              <li><span class="mono">PUT /api/projects/:id/tasks/:taskId/service-connections/github</span> 恒返回 <strong>403 service_profile_restricted</strong>；</li>
+              <li><span class="mono">createBoundServiceTools</span> 返回 <span class="mono">[]</span>，彻底阻断 CE-03 绕过 <span class="mono">WorkGrant</span> 任意外发。</li>
+            </ul>
+            <div class="callout red"><strong>护栏：</strong>严禁为兼容任务市场而删除此守卫。</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>2. Host 冻结外派传输绑定（externalDispatchBinding）</h2>
+            <span class="pill ${state.scheme === 'A' ? 'gray' : 'green'}">${state.scheme === 'A' ? '方案 A 未启用' : '仅 Host 可读写'}</span>
+          </div>
+          <div class="pad stack">
+            <p class="small">方案 B/C 新增的薄隔离层：复用已验证的本机 GitHub 连接凭据，但<strong>绝不注入 ProjectAgent 或个人工具</strong>：</p>
+            <ul class="small" style="padding-left:18px;line-height:1.8">
+              <li>写操作仅接受 <span class="mono">ExternalPublisher</span> 经逐字节校验后的冻结 Issue 与安全控制（剥离 <span class="mono">review.reason</span>）；</li>
+              <li>读操作仅接受 <span class="mono">ExternalCloudPull</span> 的单次有界只读拉取（零轮询）；</li>
+              <li>已纳入 <span class="mono">SessionProfile.policyFingerprint</span> 与 <span class="mono">retireProjectPermission</span> 联动。</li>
+            </ul>
+            <div class="row between wrap">
+              <span class="small">模拟外派目标仓库绑定：<span class="mono">demo-org/optracall-member-pack-sandbox</span></span>
+              <button type="button" class="btn sm" id="btn-toggle-host-binding">${state.hostBindingReady ? '已绑定（点此模拟未绑定）' : '未绑定（点此绑定）'}</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>3. 云端接单器（GitHub Actions）与平台诚实边界</h2>
+            <span class="pill amber">真实环境待后续联调</span>
+          </div>
+          <div class="pad stack">
+            <p class="small">沿用 v0.5 合同：云端接单器仅做可信单状态 CAS 与台账登记，不替原 Agent 跑模型或做专业裁定；本地点击手动拉取，零后台定时轮询。</p>
+            <div class="callout amber">
+              <strong>本阶段 NOT_RUN 声明：</strong>真实 GitHub 账号与 Actions 联调、真实模型调用、macOS <span class="mono">sandbox-exec</span> 实机执行及设备部署均不在本轮方案阶段执行，不以合成演示冒充真实通过。
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>4. 官方组件与本地资产边界（IN01–IN07）</h2>
+            <span class="pill green">Interface v3 锁定</span>
+          </div>
+          <div class="pad stack">
+            <dl class="meta">
+              <dt>Pi SDK</dt><dd class="mono">@earendil-works/pi-coding-agent@1.4.0（原包零修改）</dd>
+              <dt>MCP SDK</dt><dd class="mono">@modelcontextprotocol/sdk@1.32.2（原包零修改）</dd>
+              <dt>本地资产 MCP</dt><dd>受限会员包任务不挂 <span class="mono">localAssetMcp</span>，继续沿原直接 <span class="mono">studio_assets</span> / <span class="mono">read_semantic_context</span> 零审批工作</dd>
+              <dt>Linux 隔离</dt><dd>Linux 保持禁用原生 FS/Shell 工具，不借外派绕过平台沙箱边界</dd>
+            </dl>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  function renderMain() {
+    applyTheme();
+    syncTopChrome();
+    const main = document.getElementById('main');
+    if (state.view === 'compare') main.innerHTML = renderCompareView();
+    else if (state.view === 'setup') main.innerHTML = renderSetupView();
+    else main.innerHTML = renderTaskView();
+    bindMainEvents();
+  }
+
+  function bindMainEvents() {
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        saveState();
+        renderMain();
+      });
+    });
+    document.querySelectorAll('[data-nav-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.view = btn.dataset.navView;
+        saveState();
+        renderMain();
+      });
+    });
+    ['btn-open-drawer', 'btn-open-drawer-empty'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener('click', (e) => openDispatchDrawer(e.currentTarget));
+    });
+    const goInternal = document.getElementById('btn-go-internal');
+    if (goInternal) {
+      goInternal.addEventListener('click', () => {
+        state.tab = 'chat';
+        saveState();
+        renderMain();
+        showToast('已保持零出站，继续在 OptraCall 内由原 Agent 完成（普通查询零审批）。');
+      });
+    }
+    const internalDone = document.getElementById('btn-internal-done');
+    if (internalDone) {
+      internalDone.addEventListener('click', () => {
+        state.tab = 'report';
+        saveState();
+        renderMain();
+        showToast('已在 OptraCall 内完成并保留至 060_reports，零外派出站。');
+      });
+    }
+    const sendSim = document.getElementById('btn-send-sim');
+    if (sendSim) {
+      sendSim.addEventListener('click', () => {
+        showToast('合成演示不调用真实模型；内部查询无需逐条审批。');
+      });
+    }
+    const saveDraft = document.getElementById('btn-save-draft');
+    if (saveDraft) {
+      saveDraft.addEventListener('click', () => {
+        const ta = document.getElementById('draft-note');
+        if (ta) state.draftNote = ta.value;
+        saveState();
+        showToast('草稿已仅存于本任务本地状态（零外发）。');
+      });
+    }
+    ['btn-toggle-ent-switch', 'btn-rail-ent-switch'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) {
+        btn.addEventListener('click', () => {
+          state.enterpriseSwitchEnabled = !state.enterpriseSwitchEnabled;
+          saveState();
+          renderMain();
+          showToast(state.enterpriseSwitchEnabled
+            ? '已模拟 grantAuthority 为本项目开启“允许受限外派”开关。'
+            : '已模拟 grantAuthority 关闭本项目外派开关（新外派阻断）。');
+        });
+      }
+    });
+    const toggleBinding = document.getElementById('btn-toggle-host-binding');
+    if (toggleBinding) {
+      toggleBinding.addEventListener('click', () => {
+        state.hostBindingReady = !state.hostBindingReady;
+        saveState();
+        renderMain();
+        showToast(state.hostBindingReady ? '已恢复仅 Host 外派仓库绑定（个人工具仍禁用）。' : '已解除 Host 外派绑定（新外派阻断）。');
+      });
+    }
+    const pullBtn = document.getElementById('btn-manual-pull');
+    if (pullBtn) {
+      pullBtn.addEventListener('click', () => {
+        if (!state.work) return;
+        const now = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+        state.work.lastPulledAt = `今日 ${now}（手动点击，零轮询）`;
+        if (state.work.revokedFrozen) {
+          if (state.work.cloudActualStatus === 'cancelled_confirmed') {
+            state.work.localStatus = 'cancelled_confirmed';
+            showToast('手动拉取完成：已核对云端 cancel CAS 确认回执（未触发 externalResume）。');
+          } else if (state.work.localStatus === 'cancel_pending') {
+            state.work.cloudActualStatus = 'cancelled_confirmed';
+            state.work.localStatus = 'cancelled_confirmed';
+            showToast('手动拉取完成：云端已确认终止 active claim（仅只读审计，不续接）。');
+          } else {
+            showToast('撤权冻结态下手动拉取仅做只读审计，已阻断自动续接。');
+          }
+        } else if (state.work.cloudActualStatus === 'delivered_pending_review') {
+          state.work.localStatus = 'delivered_pending_review';
+          if (!state.work.localDelivery) {
+            state.work.localDelivery = {
+              cloudAcceptedAt: `今日 ${now}`,
+              localSavedAt: `今日 ${now}`,
+              fileName: 'repurchase-methodology-template.md',
+              bytes: 3420,
+              sha256: sha256Hex('synthetic-delivery-v1').slice(0, 16)
+            };
+          }
+          showToast('已拉取云端交付并在本地只读保全（不自动执行代码，待原 Agent 核验）。');
+        } else if (state.work.localStatus === 'published_unpulled') {
+          state.work.localStatus = state.work.cloudActualStatus;
+          showToast('手动拉取成功：已同步当前云端状态快照。');
+        } else {
+          showToast('手动拉取完成：云端状态无新变化（幂等，不重复登记）。');
+        }
+        saveState();
+        renderMain();
+      });
+    }
+    const cancelBtn = document.getElementById('btn-send-cancel');
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', () => {
+        if (!state.work) return;
+        state.work.localStatus = 'cancel_pending';
+        state.work.cloudActualStatus = 'cancel_pending_cloud_cas';
+        saveState();
+        renderMain();
+        showToast('已发出冻结的云端 cancel 控制请求；请点击「一键手动拉取」核对云端 CAS 确认（已发历史字节不可追回）。');
+      });
+    }
+    const revAccept = document.getElementById('btn-review-accept');
+    if (revAccept) {
+      revAccept.addEventListener('click', () => {
+        if (!state.work || state.work.revokedFrozen) return;
+        state.work.localStatus = 'reviewed_accepted';
+        state.work.reviewDecision = {
+          label: '接受交付（仍保持本地只读保全，由用户决定是否引用进 060_reports）',
+          safeControlPreview: JSON.stringify({
+            protocol: 'optracall-work/v2',
+            action: 'review',
+            workId: 'work-mp-170-demo',
+            revision: 1,
+            requestId: 'pm-demo-review-accept-01',
+            principal: 'demo-operator',
+            deliveryId: 'delivery-demo-01',
+            decision: 'accepted'
+          })
+        };
+        saveState();
+        renderMain();
+        showToast('已记录原 Agent 接受判断并生成安全出站控制（零内部评语泄露）。');
+      });
+    }
+    const revSupp = document.getElementById('btn-review-supplement');
+    if (revSupp) {
+      revSupp.addEventListener('click', () => {
+        if (!state.work || state.work.revokedFrozen) return;
+        state.work.localStatus = 'reviewed_supplement';
+        state.work.reviewDecision = {
+          label: '需补充（已生成安全控制请求，本地 review.reason 强制剥离）',
+          safeControlPreview: JSON.stringify({
+            protocol: 'optracall-work/v2',
+            action: 'supplement',
+            workId: 'work-mp-170-demo',
+            revision: 1,
+            requestId: 'pm-demo-supplement-01',
+            principal: 'demo-operator',
+            deliveryId: 'delivery-demo-01'
+          })
+        };
+        saveState();
+        renderMain();
+        showToast('已发出需补充控制，renderExternalWorkControl 已剥离本地 review.reason。');
+      });
+    }
+    document.querySelectorAll('[data-dec-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.decisions[btn.dataset.decId] = btn.dataset.decVal;
+        saveState();
+        renderMain();
+      });
+    });
+  }
+
+  // Modal accessibility helpers (inert backdrop + Tab trap + focus restore)
+  function setBackgroundInert(flag) {
+    document.getElementById('rail').inert = flag;
+    document.getElementById('shell').inert = flag;
+  }
+
+  function installTabTrap(dialogEl) {
+    if (dialogEl.dataset.trapBound) return;
+    dialogEl.dataset.trapBound = '1';
+    dialogEl.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const focusables = Array.from(dialogEl.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
+      )).filter(el => el.offsetParent !== null);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+    dialogEl.addEventListener('close', () => {
+      setBackgroundInert(false);
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    });
+  }
+
+  function activeDraft() {
+    if (state.scope === 'allowlist') {
+      if (!state.allowlistDraft) {
+        state.allowlistDraft = {
+          goal: '',
+          scope: '',
+          forbidden: '严禁请求或推测任何企业门店订单明细与会员隐私',
+          criteria: '',
+          discloseDef: false,
+          repo: 'demo-org/optracall-member-pack-sandbox'
+        };
+      }
+      return state.allowlistDraft;
+    }
+    return state.drawerDraft;
+  }
+
+  function openDispatchDrawer(triggerEl) {
+    const elig = canDispatchNow();
+    if (!elig.allowed) {
+      showToast(elig.reason);
+      return;
+    }
+    lastTrigger = triggerEl || document.activeElement;
+    const dialog = document.getElementById('dispatch-drawer');
+    installTabTrap(dialog);
+
+    renderDrawerContent();
+    setBackgroundInert(true);
+    dialog.showModal();
+    const firstInput = dialog.querySelector('input, textarea, select, button');
+    if (firstInput) firstInput.focus();
+  }
+
+  function renderDrawerContent() {
+    const body = document.getElementById('drawer-body');
+    const foot = document.getElementById('drawer-foot');
+    const isAllowlist = state.scope === 'allowlist';
+    const isOwner = state.scope === 'construction-owner';
+    const d = activeDraft();
+    const sm = SCOPE_META[state.scope];
+    const frozenText = renderFrozenIssueText(d, state.scope);
+    const digest = sha256Hex(frozenText);
+    const byteLen = new TextEncoder().encode(frozenText).length;
+    const hints = detectSensitiveHints(d);
+
+    let topNotice = '';
+    if (isAllowlist) {
+      topNotice = `
+        <div class="callout amber" style="margin-bottom:12px">
+          <strong>allowlist 明细项目严格防泄漏模式（B2/C）：</strong>已强制禁用 Agent <span class="mono">external_work_propose</span> 自动预填。请由人工撰写抽象需求；下方提供“测试填入敏感样式”演示本地告警（<strong>本地扫描仅作提示，绝非零泄漏证明</strong>）。
+          <div style="margin-top:8px">
+            <button type="button" class="btn sm" id="btn-fill-leak-test">测试填入含门店/会员号文本（验证本地告警）</button>
+          </div>
+        </div>
+      `;
+    } else if (isOwner) {
+      topNotice = `
+        <div class="callout amber" style="margin-bottom:12px">
+          <strong>建设主项目风险提醒（D07-A）：</strong>本项目无 <span class="mono">subjectGrants</span> 处于现行豁免态，工作区含完整未过滤资料，请务必逐字节核对下方出站预览后再确认。
+        </div>
+      `;
+    } else {
+      topNotice = `
+        <div class="callout green" style="margin-bottom:12px">
+          <strong>deny-detail 窄出口（推荐 B1）：</strong>本任务从未具备 <span class="mono">020_clean</span>/<span class="mono">010_draw</span> 读取权，且个人账号工具继续禁用；仍请逐字节审阅自由文本内容。
+        </div>
+      `;
+    }
+
+    const hintBox = hints.length > 0 ? `
+      <div class="callout red" id="dlp-warning">
+        <strong>本地敏感特征提醒（非完备检测）：</strong>${esc(hints.join('；'))}。请立即删除具体门店、会员号或金额字段后再确认；任何自动扫描都无法替代人审证明零转述外泄。
+      </div>
+    ` : '';
+
+    body.innerHTML = `
+      ${topNotice}
+      <div class="form-field">
+        <label for="f-repo">外派目标仓库（${state.scheme === 'C' ? '企业 grantAuthority 白名单锁定' : '仅 Host 传输绑定，无个人工具'}）</label>
+        <select id="f-repo">
+          <option value="demo-org/optracall-member-pack-sandbox" ${d.repo==='demo-org/optracall-member-pack-sandbox'?'selected':''}>demo-org/optracall-member-pack-sandbox（已验证云端接单器）</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="f-goal">任务目标（Goal · 自由文本由人审把关）</label>
+        <textarea id="f-goal" placeholder="请用抽象口径/方法语言描述目标，勿含门店明细与业务数值">${esc(d.goal)}</textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="f-scope">工作范围（Scope）</label>
+        <textarea id="f-scope" placeholder="明确外部协作可执行的抽象范围">${esc(d.scope)}</textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="f-forbidden">禁做边界（Forbidden）</label>
+        <textarea id="f-forbidden">${esc(d.forbidden)}</textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="f-criteria">验收标准（Delivery Criteria）</label>
+        <textarea id="f-criteria" placeholder="定义本地只读保全后供原 Agent 核验的交付形式">${esc(d.criteria)}</textarea>
+      </div>
+
+      <div id="dlp-slot">${hintBox}</div>
+
+      <div class="form-field">
+        <span>披露摘录候选（严格与会员包三层授权交集 · 默认零摘录，关闭 CE-02）</span>
+        <div class="checks">
+          <label class="check">
+            <input type="checkbox" id="f-disclose-def" ${d.discloseDef ? 'checked' : ''}>
+            <span>
+              <strong>[read-definition · 可选] 会员复购率口径定义 v2.1</strong>
+              <small>经三层授权交集且标明可外发；默认不勾选，勾选后原文将实时写入下方逐字节预览。</small>
+            </span>
+          </label>
+          <div class="check blocked" aria-disabled="true">
+            <input type="checkbox" disabled>
+            <span>
+              <strong>[cite-summary · 禁止外发] 2026Q3 四店会员复购经营汇总</strong>
+              <small>仅限内部引用，默认禁止外发 GitHub（修补 CE-02：绝不因拥有内部摘要权而自动允许出站）。</small>
+            </span>
+          </div>
+          <div class="check blocked" aria-disabled="true">
+            <input type="checkbox" disabled>
+            <span>
+              <strong>[020_clean / 010_draw · 永不可选] orders.csv 及原始明细文件</strong>
+              <small>原始与清洗明细永不进入披露候选，即使 allowlist 模式亦严格排除。</small>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <details class="disclosure" open>
+        <summary>逐字节完整出站 Issue 预览（精确 optracall-work/v2 register · 实时锁死）</summary>
+        <div class="small muted" style="margin-top:6px">
+          Host 本地绑定元数据（不写入云端 register JSON）：<span class="mono">scopeMode=${esc(state.scope)} · policyFingerprint=${esc(sm.fingerprint)} · personalToolsDisabled=${String(sm.memberPackScoped)}</span><br>
+          实时字节数：<strong id="preview-bytes">${byteLen}</strong> 字节 · 确定性 SHA-256：<span class="mono" id="preview-sha">${digest.slice(0,24)}…</span>
+        </div>
+        <pre class="preview-box" id="preview-body">${esc(frozenText)}</pre>
+      </details>
+
+      <div class="callout amber" style="margin-top:12px">
+        <strong>诚实边界与不可追回提示：</strong><br>
+        1. 零摘录（<span class="mono">disclosures: []</span>）只证明 Host 未附企业正文，<strong>绝不等于机械证明自由文本零敏感信息</strong>；<br>
+        2. 确认后由 Host 按上方逐字节冻结正文发往 GitHub（异字节零出站），<strong>已发出字节无法凭后续撤权追回</strong>。
+      </div>
+    `;
+
+    foot.innerHTML = `
+      <button type="button" class="btn" id="drawer-cancel">取消（零出站）</button>
+      <button type="button" class="btn" id="drawer-internal">改为内部完成（零出站）</button>
+      <button type="button" class="btn primary" id="drawer-confirm">确认并按上方逐字节冻结外派</button>
+    `;
+
+    function refreshPreview() {
+      const cur = activeDraft();
+      cur.goal = document.getElementById('f-goal').value;
+      cur.scope = document.getElementById('f-scope').value;
+      cur.forbidden = document.getElementById('f-forbidden').value;
+      cur.criteria = document.getElementById('f-criteria').value;
+      cur.discloseDef = document.getElementById('f-disclose-def').checked;
+      cur.repo = document.getElementById('f-repo').value;
+      const nextText = renderFrozenIssueText(cur, state.scope);
+      const nextSha = sha256Hex(nextText);
+      const nextBytes = new TextEncoder().encode(nextText).length;
+      document.getElementById('preview-body').textContent = nextText;
+      document.getElementById('preview-bytes').textContent = String(nextBytes);
+      document.getElementById('preview-sha').textContent = `${nextSha.slice(0,24)}…`;
+      const nextHints = detectSensitiveHints(cur);
+      document.getElementById('dlp-slot').innerHTML = nextHints.length > 0 ? `
+        <div class="callout red" id="dlp-warning">
+          <strong>本地敏感特征提醒（非完备检测）：</strong>${esc(nextHints.join('；'))}。请立即删除具体门店、会员号或金额字段后再确认；任何自动扫描都无法替代人审证明零转述外泄。
+        </div>
+      ` : '';
+      saveState();
+    }
+
+    ['f-goal','f-scope','f-forbidden','f-criteria'].forEach(id => {
+      document.getElementById(id).addEventListener('input', refreshPreview);
+    });
+    document.getElementById('f-disclose-def').addEventListener('change', refreshPreview);
+    document.getElementById('f-repo').addEventListener('change', refreshPreview);
+
+    const leakBtn = document.getElementById('btn-fill-leak-test');
+    if (leakBtn) {
+      leakBtn.addEventListener('click', () => {
+        document.getElementById('f-goal').value = '请帮我核对星桥店 orders.csv 中会员 M99812 的 gmv=12800 异常波动';
+        refreshPreview();
+        showToast('已触发本地敏感特征告警（演示 CE-01/CE-05 辅助提示，非完备零泄漏证明）。');
+      });
+    }
+
+    const dialog = document.getElementById('dispatch-drawer');
+    document.getElementById('drawer-cancel').addEventListener('click', () => {
+      dialog.close();
+      showToast('已取消确认，零出站、零登记。');
+    });
+    document.getElementById('drawer-internal').addEventListener('click', () => {
+      dialog.close();
+      state.tab = 'chat';
+      saveState();
+      renderMain();
+      showToast('已改为在 OptraCall 内完成，零出站。');
+    });
+    document.getElementById('drawer-confirm').addEventListener('click', () => {
+      refreshPreview();
+      const cur = activeDraft();
+      if (!cur.goal.trim()) {
+        showToast('请先填写任务目标（Goal）后再确认外派。');
+        document.getElementById('f-goal').focus();
+        return;
+      }
+      const finalBody = renderFrozenIssueText(cur, state.scope);
+      const finalSha = sha256Hex(finalBody);
+      state.work = {
+        issueNumber: 418,
+        repo: cur.repo,
+        grantFingerprint: SCOPE_META[state.scope].fingerprint,
+        frozenBody: finalBody,
+        sha256: finalSha,
+        byteLength: new TextEncoder().encode(finalBody).length,
+        disclosuresCount: cur.discloseDef ? 1 : 0,
+        localStatus: 'published_unpulled',
+        cloudActualStatus: 'waiting_claim',
+        lastPulledAt: null,
+        localDelivery: null,
+        reviewDecision: null,
+        revokedFrozen: false
+      };
+      state.tab = 'external';
+      saveState();
+      dialog.close();
+      renderMain();
+      showToast('已按逐字节冻结模板发布合成工单 #418（尚未拉取，零后台轮询）。');
+    });
+  }
+
+  function applyScope(nextScope) {
+    state.scope = nextScope;
+    if (state.work) {
+      state.work.revokedFrozen = (nextScope === 'revoked' || state.work.grantFingerprint !== SCOPE_META[nextScope].fingerprint);
+    }
+    saveState();
+    renderMain();
+  }
+
+  // Global event wiring
+  document.getElementById('drawer-close').addEventListener('click', () => {
+    document.getElementById('dispatch-drawer').close();
+  });
+
+  document.getElementById('btn-theme').addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    saveState();
+    applyTheme();
+  });
+
+  document.getElementById('sel-scheme').addEventListener('change', (e) => {
+    state.scheme = e.target.value;
+    saveState();
+    renderMain();
+  });
+
+  document.getElementById('sel-scope').addEventListener('change', (e) => {
+    applyScope(e.target.value);
+  });
+
+  document.querySelectorAll('.rail a[data-view]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      state.view = a.dataset.view;
+      saveState();
+      renderMain();
+    });
+  });
+
+  document.querySelectorAll('.rail .nav button[data-quick-scope]').forEach(b => {
+    b.addEventListener('click', () => {
+      state.view = 'task';
+      applyScope(b.dataset.quickScope);
+    });
+  });
+
+  document.getElementById('btn-sim-cloud').addEventListener('click', () => {
+    if (!state.work) {
+      showToast('请先在任务工作区确认发布一份合成工单，再模拟云端领取与交付。');
+      return;
+    }
+    if (state.work.localStatus === 'cancelled_confirmed') {
+      showToast('该工单已在云端确认取消，不可再领取。');
+      return;
+    }
+    state.work.cloudActualStatus = 'delivered_pending_review';
+    saveState();
+    renderMain();
+    showToast('已模拟云端领取并登记交付；本地遵循零轮询，请进入「外部协作」点击一键手动拉取。');
+  });
+
+  document.getElementById('btn-sim-revoke').addEventListener('click', () => {
+    state.scope = 'revoked';
+    if (state.work) {
+      state.work.revokedFrozen = true;
+      state.tab = 'external';
+    }
+    state.view = 'task';
+    saveState();
+    renderMain();
+    showToast('已模拟企业撤回会员包授权：清缓存、停续接、禁新发布，保留一键云端取消。');
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    state = defaultState();
+    saveState();
+    renderMain();
+    showToast('已重置合成演示状态。');
+  });
+
+  const mobileDialog = document.getElementById('mobile-nav-dialog');
+  installTabTrap(mobileDialog);
+  document.getElementById('btn-mobile-menu').addEventListener('click', (e) => {
+    lastTrigger = e.currentTarget;
+    setBackgroundInert(true);
+    mobileDialog.showModal();
+  });
+  document.getElementById('mobile-nav-close').addEventListener('click', () => mobileDialog.close());
+  document.querySelectorAll('[data-mobile-view]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.view = btn.dataset.mobileView;
+      saveState();
+      mobileDialog.close();
+      renderMain();
+    });
+  });
+
+  renderMain();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "demoUrl": "file:///home/antigravity/gadfly-hbo/OptraCall/openspec/changes/member-pack-external-dispatch-design/ui-demo.html",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "outboundRequests": [],
+  "overflowChecksTotal": 25,
+  "overflowChecksPassed": 25,
+  "interactionChecks": [
+    {
+      "check": "rail-width-180px-and-desktop-nav-clean",
+      "ok": true,
+      "width": 180
+    },
+    {
+      "check": "drawer-540px-v2-wire-inert-sha-escape-and-empty-tab-btn",
+      "ok": true,
+      "shaZero": "28788e43d02b3012ebfe1254…",
+      "shaOne": "fd92f51e8b428331028db0f1…"
+    },
+    {
+      "check": "dispatch-pull-review-v2-control-revoke-cancel-lifecycle",
+      "ok": true
+    },
+    {
+      "check": "option-a-no-dead-end",
+      "ok": true
+    },
+    {
+      "check": "option-b2-allowlist-manual-dlp-draft-isolation-and-scheme-c-rail-toggle",
+      "ok": true
+    },
+    {
+      "check": "compare-ce01-ce06-and-d01-d07-interactive",
+      "ok": true
+    }
+  ],
+  "screenshots": [
+    "01-task-b1-1440-light.png",
+    "02-drawer-b1-1440-light.png",
+    "02b-drawer-preview-1440-light.png",
+    "03-external-revoked-1440-light.png",
+    "04-option-a-blocked-1440-light.png",
+    "05-drawer-b2-allowlist-warning-1440-light.png",
+    "06-compare-1440-dark.png",
+    "07-setup-1024-dark.png",
+    "08-task-b1-1024-light.png",
+    "09-task-b1-390-light.png",
+    "10-task-b1-390-dark.png",
+    "11-drawer-b1-390-dark.png"
+  ]
+}

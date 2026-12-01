@@ -1,0 +1,14 @@
+✔ R-W1: a real Pi task registers the four external tools and their calls publish and review through runtime-provided tool context (2005.923466ms)
+✔ R-W1: restricted profiles never receive the external tools while an ordinary task does (8295.856451ms)
+✔ R-W1/AB03+AB12: the real Host task agent reads the ledger and records a supplement review that promotes the revision (5106.301782ms)
+✔ E04 e2e: the real Pi original Agent reads the frozen template and publishes exactly one Issue through the original connector (1915.58791ms)
+✔ E04 e2e: a needs-supplement review sends a safe consumable control through the same Issue connector and waits for cloud confirmation (2015.612882ms)
+✔ PM: original Pi native persists a local proposal without authorization, publication or quota records (1757.243633ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22441.816333
