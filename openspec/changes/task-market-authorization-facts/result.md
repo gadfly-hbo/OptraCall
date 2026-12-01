@@ -230,3 +230,23 @@
 
 - 最终代码/测试候选：`7848fd72ecf6e5bee2a9e57885d1a6d6fa2ff159`（含 R1 P1/P2 修正、独立复核证据、F1 发布正负例）。推送后以远端最新提交为准。
 - 未开 PR、未合并；用户对真实产品截图的明确确认待 PM 展示后取得。
+## 2026-12-01 · PM二审终审接手修正与待确认交付
+
+PM Codex /root 从交回候选00f43d3ef1825d2c2be45d5a23988368adbce8aa续接，无冲突整合最新main52024598549d400f12a2d693ab17897dd76f7edb，保留817851c完整二审不通过及原SDK反例；不再第三次退回领取方。产品修正实际受验提交为 **59236f6e13d89fd56ed346326fd68ab1e6e7bf32**，分支`codex/issue-167-pm-sdk-errors`。
+
+二审非作者复核发现：官方Pi在Host port前拒绝缺summary的参数，原native错误没有业务payload requestId，UI漏判失败，甚至沿用同轮较早成功。PM在既有只读context-presentation投影中沿准确run/session/toolCall关联补可选nativeRequestId，业务helper复用原参数parser定位失败code/field；保留原SDK错误供原Agent纠正，不复制其参数全文到卡片。严格schema、官方SDK、原JSONL与Interface v3/原owner/profile均保持，不增加运行权威、模型循环或用户操作。
+
+先补永久RED，再最小修正；独立实际SDK复验缺字段、同run先成后败、纠正成功、新轮未准备与原历史重开，原F1已关闭，无新增阻断。真实产品以592 clean构建完成50张图及逐项矩阵；PM本地完整`npm run check` exit0：**4429 tests /4228 PASS /0 FAIL /201条件SKIP**，build592成功；高危审计exit0（high0/critical0/moderate2）。Pi1.4.0/MCP1.32.2官方原包及cross-spawn7.1.0保持，PM/独立构建资产数组相同。
+
+完整固定证据归档为36014eb0d886e6c3b2c9faebbbb49bdf57230e23，证据分支不是产品版本：
+
+- [本轮结果与边界](https://github.com/gadfly-hbo/OptraCall/blob/36014eb0d886e6c3b2c9faebbbb49bdf57230e23/openspec/changes/task-market-authorization-facts/evidence/pm-r2-ready.md)
+- [817原不通过报告](https://github.com/gadfly-hbo/OptraCall/blob/36014eb0d886e6c3b2c9faebbbb49bdf57230e23/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/report.md)与[592独立复核通过](https://github.com/gadfly-hbo/OptraCall/blob/36014eb0d886e6c3b2c9faebbbb49bdf57230e23/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/report.md)
+- [完整日志与实际运行身份](https://github.com/gadfly-hbo/OptraCall/blob/36014eb0d886e6c3b2c9faebbbb49bdf57230e23/openspec/changes/task-market-authorization-facts/evidence/pm-r2-checks/manifest.json)及[最终记录非作者复核](https://github.com/gadfly-hbo/OptraCall/blob/36014eb0d886e6c3b2c9faebbbb49bdf57230e23/openspec/changes/task-market-authorization-facts/evidence/pm-record-review/final-ready-review.md)
+
+全部旧FAIL/UNKNOWN/原native/原图保留。原817中断全套实际8条约10秒失败，早期进度只提及其中3条issue121；旧817单跑6PASS仅覆盖issue121。新592全套中8例均PASS，不倒推旧失败原因。69c新增SDK测试文件被既有会话边界拦截的FAIL也保留，已仅迁移同一测试/断言至原核准的external-agent-port-host.test.ts，没有修改规则或扩大白名单。
+
+**当前待用户截图确认，未开PR、未合并。** 所展示产品实际运行SHA为592；后续仅完成任务状态与本结果记录，不改变产品/构建/配置/规格输入，不能冒充新文档提交已重新运行。适用的最终文档差异及截图沿用映射由非作者另核后交付。
+
+用户确认时明确继承差异：窄屏footer为两行（主确认全宽），设置采用当前main分类导航及四卡2×2；冻结Demo为单行内折字/3+1。当前主产品主题及合成资料差异如实保留，不声称逐像素一致或用户已接受。真实GitHub repository召回/账号、真实模型/私有业务、Mac实机与双端设备采用均NOT_RUN；真实产品截图使用实际Host/React/Pi和回环合成MCP/Provider，receiver ready为明确隔离seam。实际PR head CI、合并提交main push CI、用户确认及工程关单各自待后续，未提前PASS。
+
