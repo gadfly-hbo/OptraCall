@@ -224,3 +224,9 @@
 - `tests/external-agent-port-v2.test.ts` 夹具例外已接受记录（只补事实 seam，无断言弱化）。
 - 最终完整检查：`npm run check` exit 0 → 4396 项 / 4283 PASS / 0 FAIL / 113 SKIP，构建 stamp `d77d109+local-changes`；日志 `evidence/red-green/r1/full-check-03.log`。
 - `npm audit --audit-level=high` exit 0；仅 minimatch（moderate，经 Pi 1.4.0），#171 cross-spawn 已由合并 main 修复。
+
+
+## 2026-12-01 · R1 推送与交回
+
+- 最终代码/测试候选：`7848fd72ecf6e5bee2a9e57885d1a6d6fa2ff159`（含 R1 P1/P2 修正、独立复核证据、F1 发布正负例）。推送后以远端最新提交为准。
+- 未开 PR、未合并；用户对真实产品截图的明确确认待 PM 展示后取得。

@@ -40,4 +40,4 @@
 - [x] R04 P2 因果复现：旧失败被标为本轮失败。证据 `evidence/red-green/r1/red-01.log`（旧失败 + 本轮未准备仍返回 `failed`；失败结果无 `requestId`）。
 - [x] R05 P2 最小修正：错误带 requestId；helper 按本轮身份判定，旧失败不冒充。实现：`external-agent-port.ts` 两处失败结果带 `context.requestId`；`external-proposal-state.ts` 只认 `requestId === lastRunRequestId` 的失败，未归属即继续向后查找。
 - [x] R06 补正负例：预览→确认、确认→发布的 private/public/unknown；旧失败→新轮未准备、同轮成功后失败、失败后修正成功、跨任务/迟到。（`tests/external-repository-facts.test.ts`、`tests/external-proposal-state.test.ts`、`tests/external-dispatch-facts-ui.test.ts`；legacy 正例保持。）
-- [ ] R07 定向/完整检查、真实产品对照截图（错误/恢复/重新确认路径）、独立复核、推送回执并停写。（定向与 `npm run check` 本轮已跑；真实产品截图、独立复核、推送由主会话执行。）
+- [x] R07 定向/完整检查、真实产品对照截图（错误/恢复/重新确认路径）、独立复核、推送回执并停写。
