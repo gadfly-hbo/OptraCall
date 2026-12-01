@@ -1,0 +1,11 @@
+--- control-base/tests/subagent-runtime.test.ts
++++ fixed-late/tests/subagent-runtime.test.ts
+@@ -366,7 +366,7 @@
+     if (!result) return respond(response, record.body, undefined, {
+       name: 'codemode', id: 'parallel-prepare',
+       args: { code: 'const one = tools.review_report_calculations({report:{path:"060_reports/first.md"}}); ' +
+-        'const two = tools.review_report_calculations({report:{path:"060_reports/second.md"}}).then(value => value, async error => { ' +
++        'const two = tools.bash({command:"sleep 0.2"}).then(() => tools.review_report_calculations({report:{path:"060_reports/second.md"}})).then(value => value, async error => { ' +
+         'const rejected = {error:String(error)}; ' +
+         `await tools.write({path:${JSON.stringify(rejectedPath)},content:JSON.stringify(rejected)}); return rejected; }); ` +
+         'text(await Promise.all([one,two]));' },

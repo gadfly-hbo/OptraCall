@@ -1,0 +1,11 @@
+--- fixed/src/agent/project-session.ts
++++ fixed-mutant/src/agent/project-session.ts
+@@ -851,7 +851,7 @@
+           };
+           assertCurrent();
+           if (current.reportReviewDelegated) throw new Error('report_calculation_already_attempted');
+-          if (current.reportReviewPreparing) throw new Error('report_calculation_preparing');
++          // Independent review mutation: preparing guard removed.
+           current.reportReviewPreparing = true;
+           current.reportReview = { contract: 'foreground-report-calculation-v1', requestId: current.id, toolCallId, outcome: 'unknown' };
+           let stage: 'prepare' | 'child' | 'validate' = 'prepare';

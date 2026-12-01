@@ -1,0 +1,11 @@
+--- control-base/tests/subagent-runtime.test.ts
++++ old-late/tests/subagent-runtime.test.ts
+@@ -364,7 +364,7 @@
+     if (!result) return respond(response, record.body, undefined, {
+       name: 'codemode', id: 'parallel-prepare',
+       args: { code: 'const one = tools.review_report_calculations({report:{path:"060_reports/first.md"}}); ' +
+-        'const two = tools.review_report_calculations({report:{path:"060_reports/second.md"}}).then(value => value, error => ({error:String(error)})); ' +
++        'const two = tools.bash({command:"sleep 0.2"}).then(() => tools.review_report_calculations({report:{path:"060_reports/second.md"}})).then(value => value, error => ({error:String(error)})); ' +
+         'text(await Promise.all([one,two]));' },
+     });
+     respond(response, record.body, contentText(result.content));

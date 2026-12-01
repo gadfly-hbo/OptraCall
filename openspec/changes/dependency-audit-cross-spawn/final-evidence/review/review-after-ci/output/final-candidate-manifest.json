@@ -1,0 +1,215 @@
+{
+  "sha": "a05b6b753889266117a970d47ad4544d7123bdd0",
+  "files": [
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/affected.exit.gz",
+      "bytes": 22,
+      "sha256": "cabc3a30b39528db601f65ca3ced008dd775595c901102d08ac8ae8976b29bcf"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/affected.log.gz",
+      "bytes": 3988,
+      "sha256": "771bfc8312577b780527f9a1f1c5e7b804c2f68ed640f84c1d3db1f8bc73f658"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/audit-after.exit.gz",
+      "bytes": 22,
+      "sha256": "cabc3a30b39528db601f65ca3ced008dd775595c901102d08ac8ae8976b29bcf"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/audit-after.json.gz",
+      "bytes": 587,
+      "sha256": "8f3628317eeaf847d3938365eec79861a26bd3446caadda8a8d261e9716cfdb4"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/audit-before.exit.gz",
+      "bytes": 22,
+      "sha256": "d381e5a9b7c1c71b5fb3fef202103bf4b6098ce288f148735de1ecf61d4e3b75"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/audit-before.json.gz",
+      "bytes": 756,
+      "sha256": "ec2096ca09e07f647bdf621c1e1c99b9917b56014872249b9d19f7512f25fed3"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/boundary.log.gz",
+      "bytes": 168,
+      "sha256": "6b192bab7ef329014ce7c5e32918d1f457bcbda69b4f3758ea536d93619d0537"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/manifest.json",
+      "bytes": 5223,
+      "sha256": "680f63e33cd07482757d0ea6e105f5d2e625c9627cd4d1cee508ddccb0abaee7"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/npm-ci.exit.gz",
+      "bytes": 22,
+      "sha256": "cabc3a30b39528db601f65ca3ced008dd775595c901102d08ac8ae8976b29bcf"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/npm-ci.log.gz",
+      "bytes": 461,
+      "sha256": "0cb9e8f6e2afd47116f3f7adf1db9b0738523f61786fb88da3c149c0056a6039"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/package-bytes.json.gz",
+      "bytes": 828,
+      "sha256": "601e47686901bdf540794381493d1c705f47c1a6910011580066a79097e48f19"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/parallel-gate.log.gz",
+      "bytes": 258,
+      "sha256": "ed4252a7d9596f773347095ef6fc0d41016895dd6cee07472d85cb184b5f0077"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/pi-stdio.log.gz",
+      "bytes": 186,
+      "sha256": "917b1db6039799c68ed36eedd9ec04ab5dce7d705836de768c6a668e8b9d70c2"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/post-race-affected.exit.gz",
+      "bytes": 22,
+      "sha256": "cabc3a30b39528db601f65ca3ced008dd775595c901102d08ac8ae8976b29bcf"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/post-race-affected.log.gz",
+      "bytes": 2217,
+      "sha256": "b3e5f3c0ab2aebeb11cedadbb92380f0d982017b77c57475c44ba9d0019ba060"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/post-race-boundary.exit.gz",
+      "bytes": 22,
+      "sha256": "cabc3a30b39528db601f65ca3ced008dd775595c901102d08ac8ae8976b29bcf"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/post-race-boundary.log.gz",
+      "bytes": 168,
+      "sha256": "6b192bab7ef329014ce7c5e32918d1f457bcbda69b4f3758ea536d93619d0537"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/post-race-typecheck.exit.gz",
+      "bytes": 22,
+      "sha256": "cabc3a30b39528db601f65ca3ced008dd775595c901102d08ac8ae8976b29bcf"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/post-race-typecheck.log.gz",
+      "bytes": 71,
+      "sha256": "f183e3203df2e3f95d4e2db5048ae9e9c47763a0b9dd8ca0bfbba3d43554ad8d"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/pr-first-failure.log.gz",
+      "bytes": 224222,
+      "sha256": "06412b31b5faac4ba83dc3e3395e161b524144bf7accb4d8ed43de4a03670637"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/race-control-patches.diff.gz",
+      "bytes": 740,
+      "sha256": "40ceaa476c803c57e37f3265f9aa7c594c501736492b762da58f0a09aeb15465"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/race-controls.json.gz",
+      "bytes": 250,
+      "sha256": "c2d991ce4f7c5a75bafdf87cc2f8acb69a068bb232378528d017fd8ed6765e9c"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/race-fixed-late.exit.gz",
+      "bytes": 22,
+      "sha256": "cabc3a30b39528db601f65ca3ced008dd775595c901102d08ac8ae8976b29bcf"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/race-fixed-late.log.gz",
+      "bytes": 278,
+      "sha256": "5fbd8b19af5da3027941d544f7935b6435a5db26b10ec8fcff45d999db1b78fe"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/race-fixed-mutant.exit.gz",
+      "bytes": 22,
+      "sha256": "d381e5a9b7c1c71b5fb3fef202103bf4b6098ce288f148735de1ecf61d4e3b75"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/race-fixed-mutant.log.gz",
+      "bytes": 525,
+      "sha256": "9970bcbd650651808c37625e7e7576975be5bcf2e47fece527921791f80a3d0e"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/race-old-late.exit.gz",
+      "bytes": 22,
+      "sha256": "d381e5a9b7c1c71b5fb3fef202103bf4b6098ce288f148735de1ecf61d4e3b75"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/race-old-late.log.gz",
+      "bytes": 843,
+      "sha256": "dc38fea8e117331cbadc504d44079ade82414ccca8083401fb53ec9c4ba66882"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/resolved-after.log.gz",
+      "bytes": 233,
+      "sha256": "021a902eba3c608e2d45b9e3bc51a6e95e35a7c0579cfc8ce40a9f598419bfb2"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/spawn-compat.log.gz",
+      "bytes": 329,
+      "sha256": "177ff21f41449174fdfe853aca76b3b89e9d558820f7efa6a9dd58f5eca9e7ca"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/static-exits.json.gz",
+      "bytes": 48,
+      "sha256": "38334ab5d04edb32cb81471de19d0cc85ed936265d39769c9d8549457e460bc2"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/typecheck.log.gz",
+      "bytes": 71,
+      "sha256": "f183e3203df2e3f95d4e2db5048ae9e9c47763a0b9dd8ca0bfbba3d43554ad8d"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/evidence/upstream.json",
+      "bytes": 2469,
+      "sha256": "126f6894785c43a5dd868778ee356106c971f15a28a8bff75735c40b460be1f2"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/result.md",
+      "bytes": 8298,
+      "sha256": "bae891de7b2a9c555d4e778dd2e2a6027cef84d099ff042ec72d32d49757a425"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/spec.md",
+      "bytes": 5768,
+      "sha256": "b472a02625dcd05f8a115d037d42d5966f44f8ea90053bba2ca9e97d3b8c649a"
+    },
+    {
+      "file": "openspec/changes/dependency-audit-cross-spawn/tasks.md",
+      "bytes": 1016,
+      "sha256": "54558cb8c8df2fea4079a8a81f0ee0b5f4c04bb9128aa3fa14442f67cae97ee1"
+    },
+    {
+      "file": "package-lock.json",
+      "bytes": 236453,
+      "sha256": "5cca0ffc156be1e0f1f74c3b7a38c0f9ead6f92520f95c25fb124ec60f54d6a8"
+    },
+    {
+      "file": "package.json",
+      "bytes": 1828,
+      "sha256": "df9d8e5e96b6e118e9c2e03095bfc6f2add2aae797a357f560d7690d46ef5e0d"
+    },
+    {
+      "file": "tests/cross-spawn-compatibility.test.ts",
+      "bytes": 4403,
+      "sha256": "4cf9d645f7842c473a3e83a6f6f90c4a0e2f5b5ebe418dfe33a8daae6b57d7ce"
+    },
+    {
+      "file": "tests/fixtures/dependency-stdio-server.mjs",
+      "bytes": 1643,
+      "sha256": "f061b88d8c8009cc911126591519f31b4250ad65e7e649e23c0361d58068169f"
+    },
+    {
+      "file": "tests/sdk-network-compat.test.ts",
+      "bytes": 24783,
+      "sha256": "393cf0869a3f8a13435ddf60188b889f30ab0533c96ebab206d68c78b1794e10"
+    },
+    {
+      "file": "tests/subagent-runtime.test.ts",
+      "bytes": 55116,
+      "sha256": "694b5012f0059167d807986207e660b076b2db2b2c7b7368669539e72a5fbe53"
+    }
+  ]
+}

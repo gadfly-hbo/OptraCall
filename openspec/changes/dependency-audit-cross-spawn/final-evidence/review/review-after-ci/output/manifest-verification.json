@@ -1,0 +1,157 @@
+[
+  {
+    "file": "audit-before.json.gz",
+    "ok": true,
+    "bytes": 3272
+  },
+  {
+    "file": "audit-before.exit.gz",
+    "ok": true,
+    "bytes": 2
+  },
+  {
+    "file": "audit-after.json.gz",
+    "ok": true,
+    "bytes": 1761
+  },
+  {
+    "file": "audit-after.exit.gz",
+    "ok": true,
+    "bytes": 2
+  },
+  {
+    "file": "npm-ci.log.gz",
+    "ok": true,
+    "bytes": 797
+  },
+  {
+    "file": "npm-ci.exit.gz",
+    "ok": true,
+    "bytes": 2
+  },
+  {
+    "file": "resolved-after.log.gz",
+    "ok": true,
+    "bytes": 556
+  },
+  {
+    "file": "spawn-compat.log.gz",
+    "ok": true,
+    "bytes": 586
+  },
+  {
+    "file": "pi-stdio.log.gz",
+    "ok": true,
+    "bytes": 224
+  },
+  {
+    "file": "affected.log.gz",
+    "ok": true,
+    "bytes": 9394
+  },
+  {
+    "file": "affected.exit.gz",
+    "ok": true,
+    "bytes": 2
+  },
+  {
+    "file": "typecheck.log.gz",
+    "ok": true,
+    "bytes": 51
+  },
+  {
+    "file": "boundary.log.gz",
+    "ok": true,
+    "bytes": 198
+  },
+  {
+    "file": "static-exits.json.gz",
+    "ok": true,
+    "bytes": 31
+  },
+  {
+    "file": "package-bytes.json.gz",
+    "ok": true,
+    "bytes": 2081
+  },
+  {
+    "file": "pr-first-failure.log.gz",
+    "ok": true,
+    "bytes": 723189
+  },
+  {
+    "file": "parallel-gate.log.gz",
+    "ok": true,
+    "bytes": 340
+  },
+  {
+    "file": "race-old-late.log.gz",
+    "ok": true,
+    "bytes": 2024
+  },
+  {
+    "file": "race-old-late.exit.gz",
+    "ok": true,
+    "bytes": 2
+  },
+  {
+    "file": "race-fixed-late.log.gz",
+    "ok": true,
+    "bytes": 383
+  },
+  {
+    "file": "race-fixed-late.exit.gz",
+    "ok": true,
+    "bytes": 2
+  },
+  {
+    "file": "race-fixed-mutant.log.gz",
+    "ok": true,
+    "bytes": 1065
+  },
+  {
+    "file": "race-fixed-mutant.exit.gz",
+    "ok": true,
+    "bytes": 2
+  },
+  {
+    "file": "race-control-patches.diff.gz",
+    "ok": true,
+    "bytes": 2370
+  },
+  {
+    "file": "race-controls.json.gz",
+    "ok": true,
+    "bytes": 499
+  },
+  {
+    "file": "post-race-affected.log.gz",
+    "ok": true,
+    "bytes": 6067
+  },
+  {
+    "file": "post-race-affected.exit.gz",
+    "ok": true,
+    "bytes": 2
+  },
+  {
+    "file": "post-race-typecheck.log.gz",
+    "ok": true,
+    "bytes": 51
+  },
+  {
+    "file": "post-race-typecheck.exit.gz",
+    "ok": true,
+    "bytes": 2
+  },
+  {
+    "file": "post-race-boundary.log.gz",
+    "ok": true,
+    "bytes": 198
+  },
+  {
+    "file": "post-race-boundary.exit.gz",
+    "ok": true,
+    "bytes": 2
+  }
+]

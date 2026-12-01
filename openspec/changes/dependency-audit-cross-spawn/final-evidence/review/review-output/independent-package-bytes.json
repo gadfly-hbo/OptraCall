@@ -1,0 +1,42 @@
+[
+  {
+    "package": "cross-spawn",
+    "version": "7.1.0",
+    "integrity_ok": true,
+    "files": 9,
+    "mismatches": [],
+    "extras": []
+  },
+  {
+    "package": "@earendil-works/pi-coding-agent",
+    "version": "1.4.0",
+    "integrity_ok": true,
+    "files": 1279,
+    "mismatches": [],
+    "extras": []
+  },
+  {
+    "package": "@earendil-works/pi-mcp",
+    "version": "1.4.0",
+    "integrity_ok": true,
+    "files": 76,
+    "mismatches": [],
+    "extras": []
+  },
+  {
+    "package": "@earendil-works/pi-ai",
+    "version": "1.4.0",
+    "integrity_ok": true,
+    "files": 845,
+    "mismatches": [],
+    "extras": []
+  },
+  {
+    "package": "@modelcontextprotocol/sdk",
+    "version": "1.32.2",
+    "integrity_ok": true,
+    "files": 701,
+    "mismatches": [],
+    "extras": []
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "file": "audit-before.json.gz",
+    "ok": true,
+    "bytes": 3272
+  },
+  {
+    "file": "audit-before.exit.gz",
+    "ok": true,
+    "bytes": 2
+  },
+  {
+    "file": "audit-after.json.gz",
+    "ok": true,
+    "bytes": 1761
+  },
+  {
+    "file": "audit-after.exit.gz",
+    "ok": true,
+    "bytes": 2
+  },
+  {
+    "file": "npm-ci.log.gz",
+    "ok": true,
+    "bytes": 797
+  },
+  {
+    "file": "npm-ci.exit.gz",
+    "ok": true,
+    "bytes": 2
+  },
+  {
+    "file": "resolved-after.log.gz",
+    "ok": true,
+    "bytes": 556
+  },
+  {
+    "file": "spawn-compat.log.gz",
+    "ok": true,
+    "bytes": 586
+  },
+  {
+    "file": "pi-stdio.log.gz",
+    "ok": true,
+    "bytes": 224
+  },
+  {
+    "file": "affected.log.gz",
+    "ok": true,
+    "bytes": 9394
+  },
+  {
+    "file": "affected.exit.gz",
+    "ok": true,
+    "bytes": 2
+  },
+  {
+    "file": "typecheck.log.gz",
+    "ok": true,
+    "bytes": 51
+  },
+  {
+    "file": "boundary.log.gz",
+    "ok": true,
+    "bytes": 198
+  },
+  {
+    "file": "static-exits.json.gz",
+    "ok": true,
+    "bytes": 31
+  },
+  {
+    "file": "package-bytes.json.gz",
+    "ok": true,
+    "bytes": 2081
+  }
+]
