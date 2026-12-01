@@ -48,7 +48,7 @@ export interface LocalAssetMcpBridge {
   listTools(): Promise<{ name: string }[]>;
   close(): Promise<void>;
   readonly closed: boolean;
-  readonly stats: { clientCalls: number; serverHandlerCalls: number };
+  readonly stats: { clientCalls: number; serverHandlerCalls: number; failedCalls: number; cancelledCalls: number };
 }
 
 type PiJsonRpcMessage = Parameters<McpTransport['send']>[0];
@@ -144,7 +144,7 @@ export async function createLocalAssetMcpBridge(options: {
   clientVersion?: string;
 }): Promise<LocalAssetMcpBridge> {
   const invoke = options.invoke;
-  const stats = { clientCalls: 0, serverHandlerCalls: 0 };
+  const stats = { clientCalls: 0, serverHandlerCalls: 0, failedCalls: 0, cancelledCalls: 0 };
   let closed = false;
 
   const server = new McpServer({ name: 'optracall-local-asset', version: '0.2.0' });
@@ -230,19 +230,22 @@ export async function createLocalAssetMcpBridge(options: {
   type CallResult = { content?: { type: 'text'; text: string }[]; isError?: boolean; structuredContent?: { details?: unknown; error?: { code?: string; message?: string; details?: unknown; diagnosticId?: string } } };
 
   const callTool = async (tool: LocalAssetToolName, args: SemanticContextArgs, bound: SemanticContextMeta, signal: AbortSignal, errorCode: string): Promise<SemanticContextResult> => {
-    if (closed) throw new Error(errorCode);
-    signal.throwIfAborted();
+    if (closed) { stats.failedCalls += 1; throw new Error(errorCode); }
+    if (signal.aborted) { stats.cancelledCalls += 1; signal.throwIfAborted(); }
     let result: CallResult;
     try {
       result = await client.request('tools/call', { name: tool, arguments: args, _meta: bound }, { signal }) as CallResult;
     } catch (error) {
       const name = (error as Error)?.name;
-      if (closed || signal.aborted || name === 'AbortError' || name === 'McpConnectionClosedError' || name === 'McpTimeoutError') throw new Error(errorCode);
+      if (signal.aborted || name === 'AbortError') { stats.cancelledCalls += 1; throw new Error(errorCode); }
+      stats.failedCalls += 1;
+      if (closed || name === 'McpConnectionClosedError' || name === 'McpTimeoutError') throw new Error(errorCode);
       throw error;
     }
     stats.clientCalls += 1;
     const fault = result?.structuredContent?.error;
     if (result?.isError || fault) {
+      stats.failedCalls += 1;
       const error = new Error(fault?.message ?? errorCode) as Error & { code?: string; details?: unknown; diagnosticId?: string };
       error.code = typeof fault?.code === 'string' ? fault.code : errorCode;
       if (fault?.details !== undefined) error.details = fault.details;

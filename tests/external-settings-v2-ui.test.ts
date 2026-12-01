@@ -258,3 +258,74 @@ test('I166 settings ②: trusted repository candidates unlock one explicit bound
     assert.equal(emptyCalls.filter(call => call.method !== 'GET').length, 0);
   } finally { second.close(); }
 });
+
+test('I168 settings ③: distinguishes historical/closed lifecycle from live, separates validation/failed/cancelled/codemode counters, and refreshes read-only', async () => {
+  let reads = 0;
+  const posts: string[] = [];
+  let currentSettings = baseSettings({
+    localMcp: {
+      observedAt: '2026-12-01T10:00:00.000Z',
+      projectId: 'proj-168',
+      taskId: 'task-168',
+      lifecycle: 'historical',
+      source: 'native-history',
+      tools: ['semantic_context', 'task_skill'],
+      clientCalls: 2,
+      serverHandlerCalls: 2,
+      failedCalls: 1,
+      cancelledCalls: 1,
+      validationFailures: 3,
+      directCalls: 1,
+      codemodeCalls: 1,
+    },
+  });
+  const h = await harness(async (url, init) => {
+    const method = init?.method ?? 'GET';
+    if (method !== 'GET') { posts.push(`${method} ${url}`); throw new Error('unexpected write'); }
+    reads += 1;
+    return Response.json(currentSettings);
+  });
+  const ui = h.mount(h.ExternalDispatchSettings, {});
+  try {
+    await ui.settle();
+    assert.equal(reads, 1);
+    const body = ui.text();
+    assert.match(body, /历史记录（当前未运行）/, 'reconstructed native history must not claim live');
+    assert.ok(!body.includes('运行中（最近任务会话）'), 'historical observation must not display as running');
+    assert.ok(!body.includes('尚无会话记录'), 'historical observation must not display as never used');
+    assert.match(body, /客户端调用 2 次 · 服务端处理 2 次/);
+    assert.match(body, /失败请求 1 次 · 已取消 1 次/);
+    assert.match(body, /校验失败 3 次（未进入本地 MCP）/);
+    assert.match(body, /直接调用 1 次 · codemode 1 次/);
+    assert.match(body, /原任务原生记录（只读重建 · 当前未运行）/);
+
+    // Switch backend state to closed and click 刷新状态 (read-only GET).
+    currentSettings = baseSettings({
+      localMcp: {
+        observedAt: '2026-12-01T10:05:00.000Z',
+        projectId: 'proj-168',
+        taskId: 'task-168',
+        lifecycle: 'closed',
+        source: 'live-session',
+        tools: ['semantic_context'],
+        clientCalls: 0,
+        serverHandlerCalls: 0,
+        failedCalls: 0,
+        cancelledCalls: 0,
+        validationFailures: 0,
+        directCalls: 0,
+        codemodeCalls: 0,
+      },
+    });
+    const card = cardByHeading(ui, '本地语义与分析资产 MCP');
+    const refresh = findAll([card], node => node.type === 'button' && text(node).includes('刷新状态')).at(-1);
+    assert.ok(refresh, 'card 3 exposes a read-only refresh button');
+    refresh!.props.onClick?.({ preventScroll: true, currentTarget: {} });
+    await ui.settle();
+    assert.equal(reads, 2);
+    assert.deepEqual(posts, [], 'refresh performs zero POST/write requests');
+    assert.match(ui.text(), /会话已关闭（保留历史记录）/);
+    assert.match(ui.text(), /本进程已关闭会话（保留最近记录）/);
+  } finally { ui.close(); }
+});
+

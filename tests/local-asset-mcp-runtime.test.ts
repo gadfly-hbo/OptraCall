@@ -371,3 +371,56 @@ test('#155 E02: sealed fixed-input profiles create no internal MCP and perform z
   assert.equal((await run.completion).outcome, 'completed');
   assert.equal(await localMcp(agent), undefined, 'fixed-draft/text-only profiles never create the internal asset MCP');
 });
+
+test('#168 T1/T2/T3: openai-completions advertises object properties for read_semantic_context; empty {} fails at Pi validation with zero MCP calls; direct & codemode both succeed via MCP', async t => {
+  const f = await fixture(t);
+  const bodyToken = 'SYNTHETIC_168_EXACT_SAP_BODY_V1';
+  const hostCalls: Array<{ action: string; input: Record<string, unknown> }> = [];
+  f.drive([
+    { name: 'read_semantic_context', arguments: {} },
+    { name: 'read_semantic_context', arguments: { action: 'find', query: 'repurchase_rate' } },
+    { name: 'codemode', arguments: { code: `return await tools.read_semantic_context(${JSON.stringify({ action: 'read', target })});` } },
+  ]);
+  const agent = f.create({
+    semanticContext: async (action, input, context) => {
+      context.assertCurrent();
+      hostCalls.push({ action, input });
+      return queryResult(action, action === 'find' ? JSON.stringify({ items: [{ target, title: '复购率口径' }] }) : bodyToken);
+    },
+  });
+  await agent.open();
+  const settled = await agent.start('请核对复购率口径', 'req-168-compat').completion;
+  assert.equal(settled.outcome, 'completed', JSON.stringify(settled.diagnostic));
+
+  type WireTool = { type?: string; function?: { name?: string; parameters?: Record<string, unknown> } };
+  const firstBody = f.provider.requests[0]?.body as { tools?: WireTool[] } | undefined;
+  const advertised = firstBody?.tools?.find(item => item.type === 'function' && item.function?.name === 'read_semantic_context');
+  assert.ok(advertised?.function?.parameters, 'read_semantic_context must be advertised on openai-completions');
+  const wireParams = advertised!.function!.parameters!;
+  assert.equal(wireParams.type, 'object', 'wire schema must declare root type=object for openai-completions');
+  assert.equal(wireParams.anyOf, undefined, 'wire schema must not leave root anyOf unprojected for openai-completions');
+  const wireProps = wireParams.properties as Record<string, unknown> | undefined;
+  assert.ok(wireProps && 'action' in wireProps && 'query' in wireProps && 'target' in wireProps, 'wire schema must expose explicit properties');
+  assert.deepEqual(wireParams.required, ['action']);
+  assert.equal(wireParams.additionalProperties, false);
+
+  assert.equal(hostCalls.length, 2, 'only valid direct find and valid codemode read should reach Host');
+  assert.equal(hostCalls[0]!.action, 'find');
+  assert.equal(hostCalls[1]!.action, 'read');
+  assert.ok(transcript(f).includes('Validation failed for tool'), 'empty {} must fail at Pi validation');
+  assert.ok(transcript(f).includes(bodyToken), 'codemode read must return exact published body');
+
+  const caps = await localMcp(agent) as {
+    tools: string[]; clientCalls: number; serverHandlerCalls: number;
+    failedCalls?: number; cancelledCalls?: number; validationFailures?: number;
+    directCalls?: number; codemodeCalls?: number;
+  };
+  assert.equal(caps.clientCalls, 2);
+  assert.equal(caps.serverHandlerCalls, 2);
+  assert.equal(caps.failedCalls, 0);
+  assert.equal(caps.cancelledCalls, 0);
+  assert.equal(caps.validationFailures, 1);
+  assert.equal(caps.directCalls, 1);
+  assert.equal(caps.codemodeCalls, 1);
+});
+

@@ -12,7 +12,7 @@ import { ANALYSIS_DELIVERY_TOOL, ANALYSIS_DELIVERY_GUIDANCE } from './analysis-d
 import { PROJECT_TASK_RESULTS_TOOL } from './project-task-results.ts';
 import { prepareStudioArguments, studioParameters, studioReadParameters, STUDIO_ACTIONS, STUDIO_READ_ACTIONS, type StudioToolResult } from './studio.ts';
 import { inspectAnalysisPython, analysisPythonGuidance, type AnalysisPythonAvailability } from './analysis-python.ts';
-import { semanticContextAnthropicPayload } from './semantic-context-wire.ts';
+import { semanticContextProviderPayload } from './semantic-context-wire.ts';
 import { sapMethodSourceParameters, sapMethodSourceToolName, type SapMethodSourceToolResult } from './sap-method-extraction.ts';
 import { readCaseSourcesParameters } from './case-sources.ts';
 import { readSemanticContextParameters, legacyReadSemanticContextParameters, semanticGraphParameters, recordAnalysisSourcesParameters, type SemanticContextToolResult } from './semantic-context.ts';
@@ -133,6 +133,37 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
   // Issue #155 v0.5 E02: the registered read-only tool names, exposed in the snapshot
   // capabilities so the Host/UI can observe the bridge state without a second channel.
   let localAssetMcpTools: string[] | undefined;
+  let localAssetMcpValidationFailures = 0;
+  let localAssetMcpDirectCalls = 0;
+  let localAssetMcpCodemodeCalls = 0;
+  const localAssetMcpCallModes = new Map<string, 'direct' | 'codemode'>();
+  const localAssetMcpCountedValidationIds = new Set<string>();
+  const LOCAL_ASSET_MCP_COMPAT_TOOLS = new Set(['read_semantic_context', 'studio_assets', 'sap_method_source', 'read_task_skill']);
+  const localAssetMcpSnapshot = () => localAssetMcp ? {
+    tools: localAssetMcpTools ?? [],
+    clientCalls: localAssetMcp.stats.clientCalls,
+    serverHandlerCalls: localAssetMcp.stats.serverHandlerCalls,
+    failedCalls: localAssetMcp.stats.failedCalls,
+    cancelledCalls: localAssetMcp.stats.cancelledCalls,
+    validationFailures: localAssetMcpValidationFailures,
+    directCalls: localAssetMcpDirectCalls,
+    codemodeCalls: localAssetMcpCodemodeCalls,
+  } : localAssetMcpFailure ? {
+    failure: localAssetMcpFailure,
+    validationFailures: localAssetMcpValidationFailures,
+  } : undefined;
+  const recordLocalAssetValidationFailure = (toolName: unknown, toolCallId: unknown, isError: unknown, content: unknown) => {
+    if (!localAssetMcp && !localAssetMcpFailure) return;
+    if (isError !== true || typeof toolName !== 'string' || !LOCAL_ASSET_MCP_COMPAT_TOOLS.has(toolName)) return;
+    const callId = typeof toolCallId === 'string' && toolCallId ? toolCallId : undefined;
+    if (callId && localAssetMcpCountedValidationIds.has(callId)) return;
+    const text = Array.isArray(content)
+      ? content.filter((part): part is { type: string; text: string } => Boolean(part && typeof part === 'object' && (part as { type?: unknown }).type === 'text' && typeof (part as { text?: unknown }).text === 'string')).map(part => part.text).join('\n')
+      : typeof content === 'string' ? content : '';
+    if (!text.includes(`Validation failed for tool "${toolName}"`)) return;
+    if (callId) localAssetMcpCountedValidationIds.add(callId);
+    localAssetMcpValidationFailures += 1;
+  };
   let unavailableSkills: string[] = [];
   let analysisPython: AnalysisPythonAvailability | undefined;
   let executionId: string | undefined;
@@ -298,14 +329,14 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
         : isRestrictedMemberPack
           ? session!.resourceLoader.getSkills().skills.length > 0
           : (!protectedTools || Boolean(activeScope?.skillRoot));
-    return { sessionId: manager!.getSessionId(), sessionFile: manager!.getSessionFile(), messages: redact(presentContextMessages(session!.messages, manager!.getBranch(), manager!.getSessionId())) as Record<string, any>[], tools: session!.getActiveToolNames(), status: run ? 'running' : 'idle', sdkVersion: VERSION, ...(previous ? { lastRun: previous } : {}), uiRequests: browserUI?.pending() ?? [], capabilities: { ...(previous?.reportCalculationReview ? { reportCalculationReview: previous.reportCalculationReview } : {}), ...(analysisPython ? { analysisPython } : {}), nativeTools: !fixedInput() && !(isRestrictedMemberPack && !protectedTools), subagent: session!.getActiveToolNames().includes('subagent'), nativeSearch: publicSearch() || !fixedInput() && !options.workspace && (!protectedTools || ordinaryManaged()) && !options.webSearchEnabled ? nativeSearchMode(options.configuration) ?? false : false, python: fixedInput() || (isRestrictedMemberPack && !protectedTools) ? false : 'bash', powershell: fixedInput() || protectedTools || isRestrictedMemberPack ? false : 'Windows only (upstream)', compaction: session!.autoCompactionEnabled, retry: session!.settingsManager.getRetrySettings().enabled, httpTransport: transport.settings(), resources: options.resourceRoot, extensions: !fixedInput() && !protectedTools && !options.memberPackWorkspaceRoot, skills: skillsEnabled, ...(strategySkills ? { strategySkills } : {}), mcp: !fixedInput() && !protectedTools && !options.memberPackWorkspaceRoot, codemode: !fixedInput() && !(isRestrictedMemberPack && !protectedTools), sessionTree: !fixedInput() && (!protectedTools || ordinaryManaged() || Boolean(options.memberPackExecutionScope)), ...(protectedTools ? { protectedExecution: { id: protectedTools.scope.id, profile: activeScope?.profile ?? 'protected', cwd: protectedTools.scope.cwd, writeRoots: protectedTools.scope.writeRoots ?? [], journal: 'sdk-only', backgroundLifetime: 'scope', executionId, unsupportedResources: ['existing-or-remote-mcp', 'user-execution-extensions', ...(unavailableSkills.length ? ['unavailable-skills'] : [])], unavailableSkills, unavailableTools: protectedTools.unavailableTools, pythonRuntimes: protectedTools.pythonRuntimes, codemodeStore: 'execution-scope' } } : {}), ...(semanticProvision() ? { semanticContext: semanticProvision() } : {}), ...(localAssetMcp ? { localAssetMcp: { tools: localAssetMcpTools ?? [], clientCalls: localAssetMcp.stats.clientCalls, serverHandlerCalls: localAssetMcp.stats.serverHandlerCalls } } : localAssetMcpFailure ? { localAssetMcp: { failure: localAssetMcpFailure } } : {}), extensionUI: { dialogs: fixedInput() || protectedTools ? [] : ['select', 'confirm', 'input', 'editor'], status: !fixedInput() && !protectedTools, terminalComponents: false } } };
+    const mcpCaps = localAssetMcpSnapshot();
+    return { sessionId: manager!.getSessionId(), sessionFile: manager!.getSessionFile(), messages: redact(presentContextMessages(session!.messages, manager!.getBranch(), manager!.getSessionId())) as Record<string, any>[], tools: session!.getActiveToolNames(), status: run ? 'running' : 'idle', sdkVersion: VERSION, ...(previous ? { lastRun: previous } : {}), uiRequests: browserUI?.pending() ?? [], capabilities: { ...(previous?.reportCalculationReview ? { reportCalculationReview: previous.reportCalculationReview } : {}), ...(analysisPython ? { analysisPython } : {}), nativeTools: !fixedInput() && !(isRestrictedMemberPack && !protectedTools), subagent: session!.getActiveToolNames().includes('subagent'), nativeSearch: publicSearch() || !fixedInput() && !options.workspace && (!protectedTools || ordinaryManaged()) && !options.webSearchEnabled ? nativeSearchMode(options.configuration) ?? false : false, python: fixedInput() || (isRestrictedMemberPack && !protectedTools) ? false : 'bash', powershell: fixedInput() || protectedTools || isRestrictedMemberPack ? false : 'Windows only (upstream)', compaction: session!.autoCompactionEnabled, retry: session!.settingsManager.getRetrySettings().enabled, httpTransport: transport.settings(), resources: options.resourceRoot, extensions: !fixedInput() && !protectedTools && !options.memberPackWorkspaceRoot, skills: skillsEnabled, ...(strategySkills ? { strategySkills } : {}), mcp: !fixedInput() && !protectedTools && !options.memberPackWorkspaceRoot, codemode: !fixedInput() && !(isRestrictedMemberPack && !protectedTools), sessionTree: !fixedInput() && (!protectedTools || ordinaryManaged() || Boolean(options.memberPackExecutionScope)), ...(protectedTools ? { protectedExecution: { id: protectedTools.scope.id, profile: activeScope?.profile ?? 'protected', cwd: protectedTools.scope.cwd, writeRoots: protectedTools.scope.writeRoots ?? [], journal: 'sdk-only', backgroundLifetime: 'scope', executionId, unsupportedResources: ['existing-or-remote-mcp', 'user-execution-extensions', ...(unavailableSkills.length ? ['unavailable-skills'] : [])], unavailableSkills, unavailableTools: protectedTools.unavailableTools, pythonRuntimes: protectedTools.pythonRuntimes, codemodeStore: 'execution-scope' } } : {}), ...(semanticProvision() ? { semanticContext: semanticProvision() } : {}), ...(mcpCaps ? { localAssetMcp: mcpCaps } : {}), extensionUI: { dialogs: fixedInput() || protectedTools ? [] : ['select', 'confirm', 'input', 'editor'], status: !fixedInput() && !protectedTools, terminalComponents: false } } };
   };
   const environmentExtension: ExtensionFactory = pi => {
     pi.on('before_provider_request', (event, ctx) => {
       if (foreground.hasFailures()) { ctx.abort(); return event.payload; }
-      if (ctx.model?.api !== 'anthropic-messages') return;
       const tool = pi.getAllTools().find(tool => tool.name === 'read_semantic_context');
-      return tool ? semanticContextAnthropicPayload(event.payload, tool.parameters) : undefined;
+      return tool ? semanticContextProviderPayload(ctx.model?.api, event.payload, tool.parameters) : undefined;
     });
     const eligible = !fixedInput() && !options.protectedExecution && !options.memberPackWorkspaceRoot;
     const connectors = [
@@ -347,6 +378,9 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
     // MCP waits for direct servers before this observation; this is not a model-turn gate.
     pi.on('before_agent_start', () => { for (const connector of connectors) checkDirectory(connector); });
     pi.on('tool_call', async event => {
+      if (LOCAL_ASSET_MCP_COMPAT_TOOLS.has(event.toolName) && typeof event.toolCallId === 'string' && event.toolCallId) {
+        localAssetMcpCallModes.set(event.toolCallId, event.parentToolCallId ? 'codemode' : 'direct');
+      }
       if (options.memberPackGuardEnabled && ['read', 'write', 'edit', 'grep', 'find', 'ls', 'bash', 'powershell', 'codemode', 'subagent'].includes(event.toolName) && run && manager) {
         try {
           const check = await requestHostTool(
@@ -373,6 +407,10 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
       if (!connector.enabled) return { block: true, reason: `${connector.label}工具未在当前普通任务资源开启。` };
       if (!checkDirectory(connector)) return { block: true, reason: connectorDirectories.get(connector.prefix)?.frozen ? `${connector.label}工具目录已变化，本会话连接器已冻结；请核对版本后关闭并重开会话。` : `${connector.label}工具目录尚未完整就绪，请先核对连接器状态。` };
     });
+    pi.on('tool_result', event => {
+      if (typeof event.toolCallId === 'string') localAssetMcpCallModes.delete(event.toolCallId);
+      recordLocalAssetValidationFailure(event.toolName, event.toolCallId, event.isError, event.content);
+    });
     if (options.memberPackContextStartAt !== undefined) {
       const contextStartAt = options.memberPackContextStartAt;
       // Keep the native history intact. The current policy only qualifies messages from its own execution context.
@@ -387,7 +425,11 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
       });
     }
     // The SDK applies this replacement to agent state before its own JSONL append.
-    pi.on('message_end', event => ({ message: redact(event.message) }));
+    pi.on('message_end', event => {
+      const msg = event.message as { role?: unknown; toolName?: unknown; toolCallId?: unknown; isError?: unknown; content?: unknown } | undefined;
+      if (msg?.role === 'toolResult') recordLocalAssetValidationFailure(msg.toolName, msg.toolCallId, msg.isError, msg.content);
+      return { message: redact(event.message) };
+    });
     pi.on('before_agent_start', event => analysisPython ? ({ systemPrompt: event.systemPrompt + '\n' + analysisPythonGuidance(analysisPython, options.protectedExecution ? 'private' : 'existing') }) : undefined);
   };
   function streamDelta(delta: string) {
@@ -671,6 +713,11 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
               : feature === 'sap-method-source' && mcpSap ? 'sap_method_source'
                 : undefined;
           if (mcpTool && !localAssetMcp) throw new Error(localAssetMcpFailure ?? 'local_asset_mcp_unavailable');
+          if (mcpTool) {
+            const callMode = localAssetMcpCallModes.get(toolCallId) ?? 'direct';
+            localAssetMcpCallModes.delete(toolCallId);
+            if (callMode === 'codemode') localAssetMcpCodemodeCalls += 1; else localAssetMcpDirectCalls += 1;
+          }
           const value = (mcpTool
             ? await localAssetMcp!.callTool(mcpTool,
                 { action: String(sourceAction), ...sourceInput },
@@ -735,6 +782,11 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
           };
           assertCurrent();
           if (!localAssetMcp) throw new Error(localAssetMcpFailure ?? 'local_asset_mcp_unavailable');
+          {
+            const callMode = localAssetMcpCallModes.get(toolCallId) ?? 'direct';
+            localAssetMcpCallModes.delete(toolCallId);
+            if (callMode === 'codemode') localAssetMcpCodemodeCalls += 1; else localAssetMcpDirectCalls += 1;
+          }
           const value = await localAssetMcp.callTool('task_skill',
             { ...(typeof params.file === 'string' && params.file.trim() ? { file: params.file } : {}), ...(params.offset === undefined ? {} : { offset: params.offset }), ...(params.limit === undefined ? {} : { limit: params.limit }) },
             { feature: 'task-skill', action: 'read', toolCallId, requestId: originalRun!.id, sessionId: boundSessionId },
@@ -1287,6 +1339,26 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
           : { contract: 'foreground-report-calculation-v1', requestId: id, outcome: 'not_delegated' }
         : undefined;
       for (const target of current.managers) target.appendCustomEntry(RUN_ENTRY, { phase: 'settled', requestId: id, sessionId: target.getSessionId(), outcome, kind, ...(diagnostic ? { diagnostic } : {}), ...(reviewReceipt ? { reportCalculationReview: reviewReceipt } : {}) });
+      if (options.projectId && options.taskId && !options.workspace) {
+        const mcpObs = localAssetMcpSnapshot();
+        if (mcpObs) {
+          const observedAt = new Date().toISOString();
+          for (const target of current.managers) {
+            try {
+              target.appendCustomEntry('optracall.local-asset-mcp', {
+                schemaVersion: 1,
+                type: 'optracall.local-asset-mcp',
+                observedAt,
+                projectId: options.projectId,
+                taskId: options.taskId,
+                sessionId: target.getSessionId(),
+                requestId: id,
+                ...mcpObs,
+              });
+            } catch { /* non-fatal observation */ }
+          }
+        }
+      }
       run = undefined;
       const state = snapshot();
       publish({ type: 'snapshot', snapshot: state });

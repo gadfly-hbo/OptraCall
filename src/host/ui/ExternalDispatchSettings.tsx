@@ -69,8 +69,19 @@ export function ExternalDispatchSettings() {
   const localMcpState = localMcp
     ? localMcp.failure
       ? { label: '未就绪', tone: 'red' as const }
-      : { label: '运行中（最近任务会话）', tone: 'green' as const }
+      : localMcp.lifecycle === 'closed'
+        ? { label: '会话已关闭（保留历史记录）', tone: 'gray' as const }
+        : localMcp.lifecycle === 'historical'
+          ? { label: '历史记录（当前未运行）', tone: 'gray' as const }
+          : { label: '运行中（最近任务会话）', tone: 'green' as const }
     : { label: '尚无会话记录', tone: 'gray' as const };
+  const localMcpSourceText = localMcp
+    ? localMcp.source === 'native-history'
+      ? '原任务原生记录（只读重建 · 当前未运行）'
+      : localMcp.lifecycle === 'closed'
+        ? '本进程已关闭会话（保留最近记录）'
+        : '当前活跃任务会话'
+    : '';
   return <section className="ed-settings" aria-label="外派与执行方式">
     <header className="ed-settings-intro">
       <h3>外派与执行方式</h3>
@@ -115,16 +126,29 @@ export function ExternalDispatchSettings() {
           {localMcp
             ? localMcp.failure
               ? <>
-                  <p className="ed-callout red section-space" data-tone="red" role="alert">最近一次任务会话启动失败：{localMcp.failure}（{localTime(localMcp.observedAt)} 记录）。</p>
-                  <button type="button" className="secondary-button" onClick={() => setRetryHint(true)}>重试</button>
+                  <p className="ed-callout red section-space" data-tone="red" role="alert">最近一次任务会话启动失败：{localMcp.failure}（{localTime(localMcp.observedAt)} 记录；{localMcpSourceText}）。</p>
+                  <div className="ed-actions">
+                    <button type="button" className="secondary-button" onClick={() => setRetryHint(true)}>重试</button>
+                    <button type="button" className="text-button" onClick={() => setNonce(value => value + 1)}>刷新状态</button>
+                  </div>
                   {retryHint && <p className="ed-muted section-space">请在原任务重新发起会话以重试；本地 MCP 由 Host 随原任务会话管理，产品不代替原任务伪造重启。</p>}
                 </>
-              : <dl className="ed-meta section-space">
-                  <div><dt>工具</dt><dd>{localMcp.tools?.length ? localMcp.tools.join(' · ') : '本次会话未登记工具'}</dd></div>
-                  <div><dt>调用</dt><dd>客户端调用 {localMcp.clientCalls ?? 0} 次 · 服务端处理 {localMcp.serverHandlerCalls ?? 0} 次</dd></div>
-                  <div><dt>最近记录</dt><dd>{localTime(localMcp.observedAt)}</dd></div>
-                </dl>
-            : <p className="ed-muted section-space">尚无会话记录；打开一个原任务会话后，这里显示该会话的真实本地 MCP 状态。</p>}
+              : <>
+                  <dl className="ed-meta section-space">
+                    <div><dt>工具</dt><dd>{localMcp.tools?.length ? localMcp.tools.join(' · ') : '本次会话未登记工具'}</dd></div>
+                    <div><dt>调用</dt><dd>客户端调用 {localMcp.clientCalls ?? 0} 次 · 服务端处理 {localMcp.serverHandlerCalls ?? 0} 次</dd></div>
+                    {(localMcp.failedCalls !== undefined || localMcp.cancelledCalls !== undefined) && <div><dt>异常与取消</dt><dd>失败请求 {localMcp.failedCalls ?? 0} 次 · 已取消 {localMcp.cancelledCalls ?? 0} 次</dd></div>}
+                    {localMcp.validationFailures !== undefined && <div><dt>参数校验</dt><dd>校验失败 {localMcp.validationFailures} 次（未进入本地 MCP）</dd></div>}
+                    {(localMcp.directCalls !== undefined || localMcp.codemodeCalls !== undefined) && <div><dt>调用方式</dt><dd>直接调用 {localMcp.directCalls ?? 0} 次 · codemode {localMcp.codemodeCalls ?? 0} 次</dd></div>}
+                    <div><dt>来源</dt><dd>{localMcpSourceText}</dd></div>
+                    <div><dt>最近记录</dt><dd>{localTime(localMcp.observedAt)}</dd></div>
+                  </dl>
+                  <button type="button" className="text-button section-space" onClick={() => setNonce(value => value + 1)}>刷新状态</button>
+                </>
+            : <>
+                <p className="ed-muted section-space">尚无会话记录；打开一个原任务会话后，这里显示该会话的真实本地 MCP 状态。</p>
+                <button type="button" className="text-button section-space" onClick={() => setNonce(value => value + 1)}>刷新状态</button>
+              </>}
           <p className="ed-muted section-space">创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。</p>
         </div>
       </article>
