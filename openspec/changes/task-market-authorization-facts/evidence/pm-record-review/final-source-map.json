@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-01T15:37:19.058394+00:00",
+  "candidate": "74d824716cbca5f3066a55773d825473469578ab",
+  "testedSource": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+  "productSource": "/workspace/OptraCall-167-pm-sdk",
+  "worktreeStates": {
+    "status": "",
+    "staged": "",
+    "unstaged": "",
+    "untracked": ""
+  },
+  "changedTrackedPaths": [
+    "openspec/changes/task-market-authorization-facts/result.md",
+    "openspec/changes/task-market-authorization-facts/tasks.md"
+  ],
+  "allTrackedPathsCompared": 6957,
+  "onlyTwoDocumentationBlobsChanged": [
+    "openspec/changes/task-market-authorization-facts/result.md",
+    "openspec/changes/task-market-authorization-facts/tasks.md"
+  ],
+  "evidenceCommit": "36014eb0d886e6c3b2c9faebbbb49bdf57230e23",
+  "evidenceParent": "c5a0a11c1f9445f93247559ba1b5f4e4f2caa47c",
+  "evidenceChangeEntries": 223,
+  "evidenceNonEvidencePaths": [],
+  "fixedGitHubBlobLinks": [
+    {
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/36014eb0d886e6c3b2c9faebbbb49bdf57230e23/openspec/changes/task-market-authorization-facts/evidence/pm-r2-ready.md",
+      "path": "openspec/changes/task-market-authorization-facts/evidence/pm-r2-ready.md",
+      "commitBlobExists": true,
+      "matchesWorkingArchive": true,
+      "sha256": "2a08797ad3199ff3dfba6f1399fa78c047880fc2924566d1f2b08eb9d3ae0d56"
+    },
+    {
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/36014eb0d886e6c3b2c9faebbbb49bdf57230e23/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/report.md",
+      "path": "openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/report.md",
+      "commitBlobExists": true,
+      "matchesWorkingArchive": true,
+      "sha256": "31dbffd36441d73d40892521aed65b8f4008db5c003e7aa52a49aa824190541d"
+    },
+    {
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/36014eb0d886e6c3b2c9faebbbb49bdf57230e23/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/report.md",
+      "path": "openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/report.md",
+      "commitBlobExists": true,
+      "matchesWorkingArchive": true,
+      "sha256": "827d5f34e29848d4ccaa44c5e574af8ba2f7cb5c53f75d1fe7fe23ac9f8074c3"
+    },
+    {
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/36014eb0d886e6c3b2c9faebbbb49bdf57230e23/openspec/changes/task-market-authorization-facts/evidence/pm-r2-checks/manifest.json",
+      "path": "openspec/changes/task-market-authorization-facts/evidence/pm-r2-checks/manifest.json",
+      "commitBlobExists": true,
+      "matchesWorkingArchive": true,
+      "sha256": "24ef35b7caca586adb44766182c0c97403c30dcd7d3057c7333fe34b6ec13d35"
+    },
+    {
+      "url": "https://github.com/gadfly-hbo/OptraCall/blob/36014eb0d886e6c3b2c9faebbbb49bdf57230e23/openspec/changes/task-market-authorization-facts/evidence/pm-record-review/final-ready-review.md",
+      "path": "openspec/changes/task-market-authorization-facts/evidence/pm-record-review/final-ready-review.md",
+      "commitBlobExists": true,
+      "matchesWorkingArchive": true,
+      "sha256": "05a2a5c0accf8d0b536f72d7d544df216dfb97fea5d15e2cc889448740de08c9"
+    }
+  ],
+  "finalReadyCopies": [
+    {
+      "file": "final-ready-review.md",
+      "bytes": 3619,
+      "sha256": "05a2a5c0accf8d0b536f72d7d544df216dfb97fea5d15e2cc889448740de08c9",
+      "matchesOriginal": true
+    },
+    {
+      "file": "final-ready-verification.json",
+      "bytes": 4463,
+      "sha256": "cbce73e4cbc4f968eee70ae29ff3141c66e5140d13a6a1db0c4ad4b0aaa9ed70",
+      "matchesOriginal": true
+    }
+  ],
+  "fixedArchiveChecks": [
+    {
+      "folder": "pm-r2-baseline-817",
+      "files": 247,
+      "errors": []
+    },
+    {
+      "folder": "pm-r2-fixed-592",
+      "files": 143,
+      "errors": []
+    },
+    {
+      "folder": "pm-record-review",
+      "files": 8,
+      "errors": []
+    }
+  ],
+  "PM04Complete": true,
+  "PM05UserConfirmationPending": true,
+  "PM06PRMergeCIPending": true,
+  "recordedRuntimeSource": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+  "runtimeReexecutedOn74d": false,
+  "mappedScope": "592 full check/audit and independent actual592 UI50 images retain the same product/config/build/test/spec inputs under74d; actual run and screenshot identity remains592",
+  "preparationNote": "Initial checker expected six new result links but the actual text contains five; corrected count only, all five immutable E blobs exist. No product failure.",
+  "conclusion": "PASS no-impact source mapping; remote delivery/readback and user screenshot confirmation remain later actions"
+}

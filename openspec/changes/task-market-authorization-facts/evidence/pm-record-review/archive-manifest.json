@@ -1,5 +1,5 @@
 {
-  "scope": "Original copy/record review and final exact592 full/audit/build completion delta; all reports/JSON/scripts byte-for-byte",
+  "scope": "Original independent record reviews, completed592 check/audit/build review, final74d documentation-only source mapping; all reports/JSON/scripts copied byte-for-byte",
   "files": [
     {
       "file": "delta-verification.json",
@@ -40,6 +40,21 @@
       "file": "final-ready-verification.json",
       "bytes": 4463,
       "sha256": "cbce73e4cbc4f968eee70ae29ff3141c66e5140d13a6a1db0c4ad4b0aaa9ed70"
+    },
+    {
+      "file": "final-source-map.md",
+      "bytes": 4676,
+      "sha256": "41e0e547768fa5aef67e1c4dd66612907acad2c34ff43120c6fc4fefa1036e7a"
+    },
+    {
+      "file": "final-source-map.json",
+      "bytes": 4597,
+      "sha256": "617b9f258a0cc93617c3afbe19e65b94f3d2830e3f2dd37535d86cdcea74210a"
+    },
+    {
+      "file": "verify-source-map.py",
+      "bytes": 4464,
+      "sha256": "9a22128c3ca9b69f0078af81ca6f7ed1130d5ed7ebb514da4a8a411e1dffacba"
     }
   ]
 }
