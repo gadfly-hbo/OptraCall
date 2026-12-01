@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "2341c9f7-5559-441c-a6ad-3dbc5a4681f0",
+  "name": "普通项目声明",
+  "createdAt": "2026-12-01T16:12:54.956Z",
+  "updatedAt": "2026-12-01T16:12:58.845Z",
+  "configuration": {
+    "id": "2d84e567-ec5b-484d-ae56-db4f7b3cded9",
+    "name": "普通项目声明回环",
+    "provider": "custom-2d84e567-ec5b-484d-ae56-db4f7b3cded9",
+    "model": "synthetic-project-declarations",
+    "baseUrl": "http://127.0.0.1:36637/v1",
+    "revision": 1,
+    "api": "openai-completions"
+  },
+  "uploads": [],
+  "archivedAt": null,
+  "tasks": [
+    {
+      "id": "d7158ae4-9840-461b-86c3-1eff9907ef32",
+      "name": "普通任务",
+      "createdAt": "2026-12-01T16:12:54.972Z",
+      "updatedAt": "2026-12-01T16:12:58.845Z",
+      "draft": "",
+      "configuration": {
+        "id": "2d84e567-ec5b-484d-ae56-db4f7b3cded9",
+        "name": "普通项目声明回环",
+        "provider": "custom-2d84e567-ec5b-484d-ae56-db4f7b3cded9",
+        "model": "synthetic-project-declarations",
+        "baseUrl": "http://127.0.0.1:36637/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/tmp/optracall-host-test-6pcKg3/host/projects/2341c9f7-5559-441c-a6ad-3dbc5a4681f0/tasks/d7158ae4-9840-461b-86c3-1eff9907ef32/sessions/2026-12-01T16-12-58-084Z_01a23261-7763-7559-90f6-56ebdbbbe4dd.jsonl",
+      "lastRun": {
+        "id": "029f2fc0-019d-41c3-bd91-c2cfca320145",
+        "status": "running",
+        "startedAt": "2026-12-01T16:12:58.821Z"
+      }
+    }
+  ]
+}

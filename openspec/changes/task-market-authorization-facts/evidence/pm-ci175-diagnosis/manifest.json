@@ -1,0 +1,356 @@
+{
+  "at": "2026-12-01T16:17:53.579614+00:00",
+  "scope": "raw logs/exit, diagnostic probes/patches/fixtures, native JSONL/project identity and scheduling evidence; excludes regenerable source/node_modules",
+  "files": [
+    {
+      "path": "logs/baseline-deterministic.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "logs/baseline-deterministic.log",
+      "bytes": 2473,
+      "sha256": "58f8912a7264e3415dbb6ebe53d5f4f8d82a10dc8f459ded4b810a89086c1039"
+    },
+    {
+      "path": "logs/baseline-eventual-bounded.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "logs/baseline-eventual-bounded.log",
+      "bytes": 2909,
+      "sha256": "c02a09a17dfa94e0050a126fda547c53f7417bf293602c4265d62e0a74ed1eb0"
+    },
+    {
+      "path": "logs/baseline-eventual.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "logs/baseline-eventual.log",
+      "bytes": 3728,
+      "sha256": "000b47871685751bc77493bec2faf85c4cf3d99c57dd0f1bed3cf08a9458e132"
+    },
+    {
+      "path": "logs/baseline-natural.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "logs/baseline-natural.log",
+      "bytes": 887,
+      "sha256": "dcdfeb81e10e6b9df626264785b37a9f3feefefdb5b765d3d4df375acbe097e3"
+    },
+    {
+      "path": "logs/baseline-observed.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "logs/baseline-observed.log",
+      "bytes": 3579,
+      "sha256": "43e42b3415dc880e1aa726520a81478c9bdb4261c84b4e1dbd1d465c2e59f762"
+    },
+    {
+      "path": "logs/candidate-deterministic.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "logs/candidate-deterministic.log",
+      "bytes": 2481,
+      "sha256": "828e58c5fdbb5cdd44bf4d286b2447e64960ad1543a0185b30f16e4ab2a418a1"
+    },
+    {
+      "path": "logs/candidate-eventual.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "logs/candidate-eventual.log",
+      "bytes": 2860,
+      "sha256": "097bf8d85e7acadd8bfaebec49bf74210056f6b5ce397a04aa5de94fdf914f26"
+    },
+    {
+      "path": "logs/candidate-natural.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "logs/candidate-natural.log",
+      "bytes": 888,
+      "sha256": "7dba363ecc7872d35f4267f65cc035f9940b3cd39b0fe1470b6e5aa27458cc0c"
+    },
+    {
+      "path": "logs/candidate-observed.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "logs/candidate-observed.log",
+      "bytes": 3581,
+      "sha256": "e6e4a3dbe8b297e8d449887fe5268a6f59feccb040e69a560b4f8ae1feda6411"
+    },
+    {
+      "path": "logs/pr175-attempt1-original.log",
+      "bytes": 735350,
+      "sha256": "0003ec3730541c0dc546ae691bddf0f801715ba1b4f6c0f8ed76019145f0c658"
+    },
+    {
+      "path": "logs/root-isolated-05-original.log",
+      "bytes": 1389,
+      "sha256": "91fb7e0ef6d670126adf99dc503a7476a4ce6cba7be73576c2f8fceb5c2a4d80"
+    },
+    {
+      "path": "probes/baseline-native-session-snapshot.ts.patch",
+      "bytes": 1649,
+      "sha256": "a4b92e8974e6b6276e13a7e577d251aa6049b829749a2589730d6e284ac183b3"
+    },
+    {
+      "path": "probes/baseline-project-history.ts.patch",
+      "bytes": 1120,
+      "sha256": "00bdfbe21f1f4d506e738c039894f94ba8167b0e6f36e3f4dffc6d46ad983447"
+    },
+    {
+      "path": "probes/baseline-project-session.ts.patch",
+      "bytes": 1922,
+      "sha256": "e87caab4a7afb35d6242cbcaa6f7be24ee4d8273a60118a4fabd1270b3b997f3"
+    },
+    {
+      "path": "probes/candidate-native-session-snapshot.ts.patch",
+      "bytes": 1650,
+      "sha256": "fe9de5b23dc102fff11b314a82173994e165956d49db5a858bdbf583bd30c5b6"
+    },
+    {
+      "path": "probes/candidate-project-history.ts.patch",
+      "bytes": 1120,
+      "sha256": "28b2de2d76d3262a0e075dc6c20476e35d420dcffc75bd7ac02aa7083d880069"
+    },
+    {
+      "path": "probes/candidate-project-session.ts.patch",
+      "bytes": 1923,
+      "sha256": "f4396fab2ab2ec8421b32f8f7a3f848ca429d9fff990399491f2b9dc6a9070d6"
+    },
+    {
+      "path": "probes/gate-eventual-first-baseline/actual-append.json",
+      "bytes": 441,
+      "sha256": "6d6716380dce32939f5f54dfce7f4fe87d7151732b00c2958acb6381d5c0b30c"
+    },
+    {
+      "path": "probes/gate-eventual-first-baseline/armed",
+      "bytes": 36,
+      "sha256": "c0a5b8bebe1dc0691e02d39461b4411983b10fdd139a22282bcfccc748886b88"
+    },
+    {
+      "path": "probes/gate-eventual-first-baseline/reader-ready",
+      "bytes": 359,
+      "sha256": "4fabc0c7c0c9a7ace32a15385d4eb57807555576484821bf1a8ba78e2d28b4a9"
+    },
+    {
+      "path": "probes/gate-eventual-first-baseline/writer-done",
+      "bytes": 36,
+      "sha256": "c0a5b8bebe1dc0691e02d39461b4411983b10fdd139a22282bcfccc748886b88"
+    },
+    {
+      "path": "probes/gate-eventual-first-baseline/writer-ready",
+      "bytes": 36,
+      "sha256": "c0a5b8bebe1dc0691e02d39461b4411983b10fdd139a22282bcfccc748886b88"
+    },
+    {
+      "path": "probes/prepare-deterministic.py",
+      "bytes": 3155,
+      "sha256": "5d2012b0c83254d8b6434d17a2dd7f45a46dee6e742b34f5a6f8d210b12aa8f9"
+    },
+    {
+      "path": "probes/prepare-eventual.py",
+      "bytes": 1555,
+      "sha256": "71abe9e7a4dba626760b90ff795c9a9d17606160c22c2d1d44993c38d5db988f"
+    },
+    {
+      "path": "probes/prepare-gated.py",
+      "bytes": 3011,
+      "sha256": "f75af2f12b155e6bdfdd6a4d44d6e879c16139d1b601aa685014197f5af1b422"
+    },
+    {
+      "path": "probes/prepare-observed.py",
+      "bytes": 1715,
+      "sha256": "27d57c21e0fd93bdfd47523090aad910676268fbb301c0f65c4582808ad9cb02"
+    },
+    {
+      "path": "runs/baseline-deterministic/gate/actual-append.json",
+      "bytes": 451,
+      "sha256": "da2f04a0f3f876fc27b8c63d20e1639197dcace117e77ec8b6dc879eacb06a4c"
+    },
+    {
+      "path": "runs/baseline-deterministic/gate/reader-ready",
+      "bytes": 369,
+      "sha256": "da92af4b20fc58bedf04320a0635735343a800a52a4ab53b83a57ab216caace6"
+    },
+    {
+      "path": "runs/baseline-deterministic/host/projects/b69f48cc-a023-40b0-b1e9-f7f70ff4872b/project.json",
+      "bytes": 1597,
+      "sha256": "c858889f764ff3915bbbab6fd4bae28b57dbc11ef870f13565591981a13227c2"
+    },
+    {
+      "path": "runs/baseline-deterministic/host/projects/b69f48cc-a023-40b0-b1e9-f7f70ff4872b/tasks/203ce7cb-08e2-45ad-b1a7-539b5d986ccf/sessions/2026-12-01T16-15-16-228Z_01a23263-9302-72ce-bb76-7d322b703cd3.jsonl",
+      "bytes": 116284,
+      "sha256": "9b5daccf42567e762887a28a39a5af6e31adaeeca1597ce039c3dc331abbd00c"
+    },
+    {
+      "path": "runs/baseline-eventual/host/projects/485794dc-ae02-440d-aae5-4f752af7b41e/project.json",
+      "bytes": 1821,
+      "sha256": "a42f60ae1caf5113f6c8eb518d33b0342dc84a50c940583331192c454d8c6c75"
+    },
+    {
+      "path": "runs/baseline-eventual/host/projects/485794dc-ae02-440d-aae5-4f752af7b41e/tasks/16d293c2-76d8-4660-a60a-01403422e3c7/sessions/2026-12-01T16-16-03-328Z_01a23264-4aff-7251-95ac-c2760eb017df.jsonl",
+      "bytes": 116232,
+      "sha256": "c92851bfb7ca59de4fa60c7733fbdbb8fbaf31d8037ac1d2534e3835badf98ee"
+    },
+    {
+      "path": "runs/baseline-eventual-bounded/host/projects/f163c05a-6f3c-45d2-80f5-5d06c77b1a3d/project.json",
+      "bytes": 1600,
+      "sha256": "4bae42f06c86179db3c048fc98d1ac8ed0c5e71dd8e2cc1be812bc364d35a0ef"
+    },
+    {
+      "path": "runs/baseline-eventual-bounded/host/projects/f163c05a-6f3c-45d2-80f5-5d06c77b1a3d/tasks/caa72d48-1835-4e5a-9d67-77575e33245e/sessions/2026-12-01T16-16-44-421Z_01a23264-eb83-70de-9041-cd845bb93b7d.jsonl",
+      "bytes": 123572,
+      "sha256": "9d71150d353eab5e272d3386643e2b4ea4bc5db8724e4dfa6e3f82b9ffa1a1c1"
+    },
+    {
+      "path": "runs/baseline-natural/host/projects/e552e83b-7b0a-4d30-af45-e901ca9ab4be/project.json",
+      "bytes": 1591,
+      "sha256": "49cbebd284f7d1f60ce381fec73ece4e6ee71906689580599e0597a5bf9c1265"
+    },
+    {
+      "path": "runs/baseline-natural/host/projects/e552e83b-7b0a-4d30-af45-e901ca9ab4be/tasks/998ea1f4-ec5e-41d7-bab1-0eec0719693d/sessions/2026-12-01T16-10-53-283Z_01a2325f-8fe2-7279-98e6-339d09740c94.jsonl",
+      "bytes": 123466,
+      "sha256": "c7be73af49e53295cef7313179688918b5139c38be09f7160a694b0e6b66fd84"
+    },
+    {
+      "path": "runs/baseline-observed/host/projects/80701200-9b0b-4dd9-a573-dc4ce9dd9703/project.json",
+      "bytes": 1592,
+      "sha256": "c21282e8d4b08c4d436a40a8c6ac48ad19ab951408338f3a5219bd08774fdb6a"
+    },
+    {
+      "path": "runs/baseline-observed/host/projects/80701200-9b0b-4dd9-a573-dc4ce9dd9703/tasks/8cb84252-87d4-4f03-b5b9-0c8f5bed1183/sessions/2026-12-01T16-14-18-208Z_01a23262-b05f-723b-8d78-e085636c0c53.jsonl",
+      "bytes": 123478,
+      "sha256": "2ab52d2a21c6ba10eb8e6899dc5a19be6905232b4cf96c42a495ac29a57e79e2"
+    },
+    {
+      "path": "runs/candidate-deterministic/gate/actual-append.json",
+      "bytes": 444,
+      "sha256": "46fba34c16c97e4ada6353539e0f557bdd60b32e03cdefda49914ae3cb16e1a9"
+    },
+    {
+      "path": "runs/candidate-deterministic/gate/reader-ready",
+      "bytes": 362,
+      "sha256": "c65f8e73e57d466273d84f84378e90facfaea5d1b5e73055dc0c8488b36ebf4a"
+    },
+    {
+      "path": "runs/candidate-deterministic/host/projects/5f39355c-02a5-4e26-9411-cec807a841ef/project.json",
+      "bytes": 1598,
+      "sha256": "45c18ef1d3b8e9669db117566d710173382f0e9e3747efb13ebf12902eaa7783"
+    },
+    {
+      "path": "runs/candidate-deterministic/host/projects/5f39355c-02a5-4e26-9411-cec807a841ef/tasks/6ca315e8-6292-4181-b7f3-4b4bbfb3f3ba/sessions/2026-12-01T16-15-16-473Z_01a23263-93f8-75dc-bf8c-b802232bb7c4.jsonl",
+      "bytes": 116783,
+      "sha256": "fca83904af942926209ab3c6dd8e8f9de7c185dbd50cf68a4582ea0b4aa087a5"
+    },
+    {
+      "path": "runs/candidate-eventual/host/projects/97a97cb3-8eba-4128-a6b3-9cd8e6809219/project.json",
+      "bytes": 1593,
+      "sha256": "ae3a1dffbcb655334e605c47cf026fcfb8a08752b57b31cb76b2da59dc3eabb5"
+    },
+    {
+      "path": "runs/candidate-eventual/host/projects/97a97cb3-8eba-4128-a6b3-9cd8e6809219/tasks/ea5b8319-043b-425e-90f5-eff986c81ce3/sessions/2026-12-01T16-16-02-971Z_01a23264-499a-74f6-abb5-b124a9cdcf38.jsonl",
+      "bytes": 123979,
+      "sha256": "82f2979a2d929c94a0a5619297f29454f3d81f8bb915514caf7c94eef7651e18"
+    },
+    {
+      "path": "runs/candidate-natural/host/projects/3c7cb2a2-e431-4525-ba81-656d996c1d3d/project.json",
+      "bytes": 1821,
+      "sha256": "9bb1989c8d2c22905a2334cd931299e663cb8139feeb38797b4d90315cf979e9"
+    },
+    {
+      "path": "runs/candidate-natural/host/projects/3c7cb2a2-e431-4525-ba81-656d996c1d3d/tasks/adb5e000-36d9-41be-924e-ca836720cca4/sessions/2026-12-01T16-10-51-911Z_01a2325f-8a86-7532-ac2e-d566438766ba.jsonl",
+      "bytes": 123967,
+      "sha256": "5137efba29fa1f7754e6f052fa15a473bf69ab9f638b5afe2d6c1019435b5067"
+    },
+    {
+      "path": "runs/candidate-observed/host/projects/d55df290-5be7-473b-81c6-1fe818e014c6/project.json",
+      "bytes": 1593,
+      "sha256": "01c94c8d43592ab18898211d3bf993df4a37d66a11043605682da38f15d13296"
+    },
+    {
+      "path": "runs/candidate-observed/host/projects/d55df290-5be7-473b-81c6-1fe818e014c6/tasks/03288d71-4b69-4f56-a0c4-9911ff891350/sessions/2026-12-01T16-14-18-245Z_01a23262-b084-76c9-ad1e-24932f385e61.jsonl",
+      "bytes": 123981,
+      "sha256": "dd9180846044dbed07e7ee16a5a645db00f3c4e9a624288d90c0417cd07c47ff"
+    },
+    {
+      "path": "runs/root-isolated-05-original/native.jsonl",
+      "bytes": 116073,
+      "sha256": "b6441a5c01187cd28c184a87a3d9380b4e5f768b788062060beeb427106d1099"
+    },
+    {
+      "path": "runs/root-isolated-05-original/project.json",
+      "bytes": 1550,
+      "sha256": "7aa66019825d35371809a849d63b15785aafd5f506bf1046519d6416d6a17012"
+    },
+    {
+      "path": "candidate/.local/ci175-deterministic.test.ts",
+      "bytes": 11323,
+      "sha256": "d7e4c13864aaa44a97b5dc804b53ae6a31ae935c3dc35884885ddf7905f9cf44"
+    },
+    {
+      "path": "candidate/.local/ci175-eventual.test.ts",
+      "bytes": 12068,
+      "sha256": "39d3eef159eb1998b36863239b94a3039254c6728bcdadd318df0b848ad3f350"
+    },
+    {
+      "path": "candidate/.local/ci175-gated.test.ts",
+      "bytes": 12276,
+      "sha256": "091a02809f5e3d9485dd09c439a5af8e7ce55e599c3e2ee8b3d76fcf436db249"
+    },
+    {
+      "path": "candidate/.local/ci175-observed.test.ts",
+      "bytes": 12065,
+      "sha256": "2d99ffc123c6425eddf2974985734c6d541efebd8ee84d97b47baddb7796ae51"
+    },
+    {
+      "path": "candidate/.local/ci175-runtime.test.ts",
+      "bytes": 11187,
+      "sha256": "5a1d9de1adf23f2cd4d058aff37664cc4116bf9839ce5b572ce5fa06b3a2a134"
+    },
+    {
+      "path": "baseline/.local/ci175-deterministic.test.ts",
+      "bytes": 11322,
+      "sha256": "8f7d84c857fc7dbe47c7b6b9e9cde51523e47824d4da42e60b583ae64ddb0125"
+    },
+    {
+      "path": "baseline/.local/ci175-eventual-bounded.test.ts",
+      "bytes": 12054,
+      "sha256": "25cc98400897f3818e6745514a0284eb85047780f0e3704f329b341c9de5f4b1"
+    },
+    {
+      "path": "baseline/.local/ci175-eventual.test.ts",
+      "bytes": 12067,
+      "sha256": "0252150aeed999b7634c8083a202806b8ec163c59b9c5f75c264cc646b6f876a"
+    },
+    {
+      "path": "baseline/.local/ci175-gated.test.ts",
+      "bytes": 12276,
+      "sha256": "091a02809f5e3d9485dd09c439a5af8e7ce55e599c3e2ee8b3d76fcf436db249"
+    },
+    {
+      "path": "baseline/.local/ci175-observed.test.ts",
+      "bytes": 12065,
+      "sha256": "2d99ffc123c6425eddf2974985734c6d541efebd8ee84d97b47baddb7796ae51"
+    },
+    {
+      "path": "baseline/.local/ci175-runtime.test.ts",
+      "bytes": 11187,
+      "sha256": "5a1d9de1adf23f2cd4d058aff37664cc4116bf9839ce5b572ce5fa06b3a2a134"
+    }
+  ]
+}

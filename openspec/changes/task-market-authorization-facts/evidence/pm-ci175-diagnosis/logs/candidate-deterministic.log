@@ -1,0 +1,32 @@
+CI175_DIAGNOSTIC_FAILURE {"requestId":"dcf659c9-c2e4-4034-95a3-1e33019300bd","status":409,"body":"{\"code\":\"session_history_unavailable\",\"message\":\"请求未完成，请检查输入或本地服务后重试。\"}","hostOutput":{"stdout":"{\"kind\":\"host-ready\",\"port\":41537,\"sdkVersion\":\"1.4.0\",\"transportVersion\":\"8.12.2\"}\n","stderr":"{\"kind\":\"ci175-saved-history-error\",\"code\":\"native_snapshot_changed\",\"message\":\"native_snapshot_changed\",\"file\":\"/workspace/issue167-r2-independent/ci175-diagnosis/runs/candidate-deterministic/host/projects/5f39355c-02a5-4e26-9411-cec807a841ef/tasks/6ca315e8-6292-4181-b7f3-4b4bbfb3f3ba/sessions/2026-12-01T16-15-16-473Z_01a23263-93f8-75dc-bf8c-b802232bb7c4.jsonl\",\"directory\":\"/workspace/issue167-r2-independent/ci175-diagnosis/runs/candidate-deterministic/host/projects/5f39355c-02a5-4e26-9411-cec807a841ef/tasks/6ca315e8-6292-4181-b7f3-4b4bbfb3f3ba/sessions\"}\n"},"dataRoot":"/workspace/issue167-r2-independent/ci175-diagnosis/runs/candidate-deterministic/host"}
+✖ DW-FINAL-PROJECT-01: actual project owner Pi saves parallel declarations and public stop rejects its delayed next declaration batch (6826.211371ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7328.684513
+
+✖ failing tests:
+
+test at .local/ci175-deterministic.test.ts:11:1
+✖ DW-FINAL-PROJECT-01: actual project owner Pi saves parallel declarations and public stop rejects its delayed next declaration batch (6826.211371ms)
+  AssertionError [ERR_ASSERTION]: {"code":"session_history_unavailable","message":"请求未完成，请检查输入或本地服务后重试。"}
+  
+  409 !== 200
+  
+      at readJson (file:///workspace/issue167-r2-independent/ci175-diagnosis/candidate/tests/fixtures/joint-context.ts:11:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async idle (file:///workspace/issue167-r2-independent/ci175-diagnosis/candidate/.local/ci175-deterministic.test.ts:35:20)
+      at async TestContext.<anonymous> (file:///workspace/issue167-r2-independent/ci175-diagnosis/candidate/.local/ci175-deterministic.test.ts:95:23)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

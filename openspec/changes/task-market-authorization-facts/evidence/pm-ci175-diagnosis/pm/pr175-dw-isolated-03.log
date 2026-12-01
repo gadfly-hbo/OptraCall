@@ -1,0 +1,10 @@
+✔ DW-FINAL-PROJECT-01: actual project owner Pi saves parallel declarations and public stop rejects its delayed next declaration batch (6618.603577ms)
+ℹ {"dataRoot":"/tmp/optracall-host-test-fpTocj/host","native":"/tmp/optracall-host-test-fpTocj/host/projects/2a9593a1-e7e6-4126-aa0f-942b09adb26a/tasks/3de59fb9-6b74-48d0-831c-2831d31a2f3e/sessions/2026-12-01T16-12-43-858Z_01a23261-3fd0-767d-a780-cf60da357e21.jsonl","completedRequest":"ef966550-784c-48b9-b5a7-d3edd5ed6eb1","cancelledRequest":"bce00c45-9d10-434b-8262-cd7cdbbaf9f6","changedConfigurationRequest":"36f5c073-bde1-43b1-93e0-ee6dc863bedc","changedRouteRequest":"355b3fbd-8939-464a-9254-800547462963","providerRequests":5}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6872.323753

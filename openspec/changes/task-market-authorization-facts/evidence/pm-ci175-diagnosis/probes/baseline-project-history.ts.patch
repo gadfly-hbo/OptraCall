@@ -1,0 +1,11 @@
+--- 52024598549d400f12a2d693ab17897dd76f7edb/src/host/project-history.ts
++++ diagnostic-copy/src/host/project-history.ts
+@@ -19,7 +19,7 @@
+ export async function savedTaskHistory(project: ProjectRecord, task: TaskRecord, sdkVersion: string, capabilities: Record<string, unknown> = {}): Promise<ProjectSnapshot> {
+   let manager;
+   try { manager = task.sessionFile ? (await readNativeSessionSnapshot(task.sessionFile, task.sessionDirectory, path.join(project.rootPath, '020_clean'))).manager : SessionManager.inMemory(path.join(project.rootPath, '020_clean')); }
+-  catch { throw new ProjectHistoryError('session_history_unavailable'); }
++  catch (error) { console.error(JSON.stringify({ kind: 'ci175-saved-history-error', code: (error as any)?.code, message: (error as any)?.message, file: task.sessionFile, directory: task.sessionDirectory })); throw new ProjectHistoryError('session_history_unavailable'); }
+   let lastRun: ProjectSnapshot['lastRun'], activeRequestId: string | undefined;
+   let providedContext: Record<string, unknown> | undefined;
+   let calculationReview: ReportCalculationRunReceipt | undefined;

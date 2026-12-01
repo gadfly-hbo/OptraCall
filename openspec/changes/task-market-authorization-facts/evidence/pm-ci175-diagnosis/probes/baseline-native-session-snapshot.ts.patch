@@ -1,0 +1,21 @@
+--- 52024598549d400f12a2d693ab17897dd76f7edb/src/host/native-session-snapshot.ts
++++ diagnostic-copy/src/host/native-session-snapshot.ts
+@@ -55,6 +55,18 @@
+     const parent = path.dirname(current); if (parent === current) break; current = parent;
+   }
+   const before = await fs.lstat(file);
++  // Independent diagnostic: let the real settled append occur inside this read.
++  const ci175Gate = '/workspace/issue167-r2-independent/ci175-diagnosis/runs/baseline-deterministic/gate';
++  if (new Error().stack?.includes('savedTaskHistory') && await fs.access(ci175Gate+'/writer-ready').then(()=>true,()=>false) && !await fs.access(ci175Gate+'/reader-ready').then(()=>true,()=>false)) {
++    await fs.writeFile(ci175Gate+'/reader-ready',JSON.stringify({file,before:{size:before.size,mtimeMs:before.mtimeMs,ctimeMs:before.ctimeMs,ino:before.ino,dev:before.dev}}));
++    const ci175Deadline=Date.now()+10000;
++    while (!await fs.access(ci175Gate+'/writer-done').then(()=>true,()=>false)) {
++      if(Date.now()>ci175Deadline) throw Error('ci175_writer_not_done');
++      await new Promise(resolve=>setTimeout(resolve,2));
++    }
++    const after=await fs.lstat(file);
++    await fs.writeFile(ci175Gate+'/actual-append.json',JSON.stringify({file,before:{size:before.size,mtimeMs:before.mtimeMs,ctimeMs:before.ctimeMs},after:{size:after.size,mtimeMs:after.mtimeMs,ctimeMs:after.ctimeMs,ino:after.ino,dev:after.dev}}));
++  }
+   options.signal?.throwIfAborted();
+   if (!before.isFile() || before.isSymbolicLink() || before.nlink !== 1) return bad();
+   if (before.size > Math.min(nativeSnapshotLimit, byteBudget)) return bad('native_snapshot_too_large');

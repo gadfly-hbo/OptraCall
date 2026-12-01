@@ -1,0 +1,26 @@
+--- 74d824716cbca5f3066a55773d825473469578ab/src/agent/project-session.ts
++++ diagnostic-copy/src/agent/project-session.ts
+@@ -1,3 +1,4 @@
++import * as ci175fs from 'node:fs/promises';
+ import { createServiceConnectionTools } from './service-connection-tools.ts';
+ import { taskSourceDeliveryType, taskSourceDeliveryDetails, tracksTaskSource } from './task-source-delivery.ts';
+ import { readTaskSkillPackageFile, taskSkillError } from './task-skill-read.ts';
+@@ -1286,7 +1287,18 @@
+         ? current.reportReview ? { ...current.reportReview, ...(outcome === 'cancelled' ? { outcome: 'cancelled' as const } : {}) }
+           : { contract: 'foreground-report-calculation-v1', requestId: id, outcome: 'not_delegated' }
+         : undefined;
++      // Independent diagnostic: schedule the real existing settled append.
++      const ci175Gate = '/workspace/issue167-r2-independent/ci175-diagnosis/runs/candidate-deterministic/gate';
++      if (await ci175fs.readFile(ci175Gate + '/armed','utf8').then(v=>v===id,()=>false)) {
++        await ci175fs.writeFile(ci175Gate + '/writer-ready', id);
++        const ci175Deadline=Date.now()+10000;
++        while (!await ci175fs.access(ci175Gate+'/reader-ready').then(()=>true,()=>false)) {
++          if(Date.now()>ci175Deadline) throw Error('ci175_reader_not_ready');
++          await new Promise(resolve=>setTimeout(resolve,2));
++        }
++      }
+       for (const target of current.managers) target.appendCustomEntry(RUN_ENTRY, { phase: 'settled', requestId: id, sessionId: target.getSessionId(), outcome, kind, ...(diagnostic ? { diagnostic } : {}), ...(reviewReceipt ? { reportCalculationReview: reviewReceipt } : {}) });
++      if (await ci175fs.readFile(ci175Gate+'/armed','utf8').then(v=>v===id,()=>false)) await ci175fs.writeFile(ci175Gate+'/writer-done',id);
+       run = undefined;
+       const state = snapshot();
+       publish({ type: 'snapshot', snapshot: state });

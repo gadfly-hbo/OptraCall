@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "e552e83b-7b0a-4d30-af45-e901ca9ab4be",
+  "name": "普通项目声明",
+  "createdAt": "2026-12-01T16:10:50.065Z",
+  "updatedAt": "2026-12-01T16:10:55.254Z",
+  "configuration": {
+    "id": "61f35cfd-ff2a-4641-9b82-388f27659e24",
+    "name": "普通项目声明回环",
+    "provider": "custom-61f35cfd-ff2a-4641-9b82-388f27659e24",
+    "model": "synthetic-project-declarations",
+    "baseUrl": "http://127.0.0.1:33867/v1",
+    "revision": 1,
+    "api": "openai-completions"
+  },
+  "uploads": [],
+  "archivedAt": null,
+  "tasks": [
+    {
+      "id": "998ea1f4-ec5e-41d7-bab1-0eec0719693d",
+      "name": "普通任务",
+      "createdAt": "2026-12-01T16:10:50.096Z",
+      "updatedAt": "2026-12-01T16:10:55.254Z",
+      "draft": "",
+      "configuration": {
+        "id": "61f35cfd-ff2a-4641-9b82-388f27659e24",
+        "name": "普通项目声明回环",
+        "provider": "custom-61f35cfd-ff2a-4641-9b82-388f27659e24",
+        "model": "synthetic-project-declarations",
+        "baseUrl": "http://127.0.0.1:33867/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue167-r2-independent/ci175-diagnosis/runs/baseline-natural/host/projects/e552e83b-7b0a-4d30-af45-e901ca9ab4be/tasks/998ea1f4-ec5e-41d7-bab1-0eec0719693d/sessions/2026-12-01T16-10-53-283Z_01a2325f-8fe2-7279-98e6-339d09740c94.jsonl",
+      "lastRun": {
+        "id": "9b6d4797-c688-4f13-baf3-ac62298b6b99",
+        "status": "running",
+        "startedAt": "2026-12-01T16:10:54.260Z"
+      }
+    }
+  ]
+}

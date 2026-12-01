@@ -1,0 +1,20 @@
+✔ DW-FINAL-PROJECT-01: actual project owner Pi saves parallel declarations and public stop rejects its delayed next declaration batch (6891.337361ms)
+ℹ {"dataRoot":"/tmp/optracall-host-test-7348vH/host","native":"/tmp/optracall-host-test-7348vH/host/projects/5164c3a8-bcce-4501-9a5e-90a012982902/tasks/be6b1db5-76fd-41f9-8721-fc3a4b2c3c20/sessions/2026-12-01T16-16-49-172Z_01a23264-fe13-7652-a468-89cbb013c6ec.jsonl","completedRequest":"ee552962-7f2d-4b74-904f-946a50480bb0","cancelledRequest":"13f10954-2ce9-4b3e-8489-bd5bb5deac48","changedConfigurationRequest":"a235c057-551a-4715-aab7-52efc3de1cf4","changedRouteRequest":"f3dc5876-16cf-4a0f-8cbf-9dd30889264f","providerRequests":5,"retiringHistoryConflicts":0}
+✔ native reply read refuses an old native version without migrating or rewriting its bytes (40.2451ms)
+✔ readonly native adapter refuses duplicate IDs, cycles, missing parents and malformed bytes without altering the source (156.503466ms)
+✔ readonly native adapter never follows a native file link, hardlink or session-directory alias (18.991051ms)
+✔ readonly native adapter rejects user-controlled symlink ancestors on all platforms (14.071795ms)
+✔ isMacOSSystemAlias accepts exact /tmp system alias on darwin (0.290418ms)
+✔ isMacOSSystemAlias accepts exact /var system alias on darwin (0.134865ms)
+✔ isMacOSSystemAlias rejects /tmp on non-darwin platforms (0.064664ms)
+✔ isMacOSSystemAlias rejects incorrect realpath targets (0.082693ms)
+✔ isMacOSSystemAlias rejects user-controlled paths (0.184861ms)
+✔ isMacOSSystemAlias rejects empty or malformed inputs (0.173967ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8235.054441

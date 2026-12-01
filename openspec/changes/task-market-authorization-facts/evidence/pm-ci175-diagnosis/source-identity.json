@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-01T16:16:56.177947+00:00",
+  "shas": {
+    "candidate": "74d824716cbca5f3066a55773d825473469578ab",
+    "baseline": "52024598549d400f12a2d693ab17897dd76f7edb"
+  },
+  "paths": [
+    {
+      "path": "src/host/native-session-snapshot.ts",
+      "equal": true,
+      "sha256": {
+        "candidate": "372710fbad443025c8622a8cc74cba0c7ae4c78fd1239b20e7c0c7377ddb1510",
+        "baseline": "372710fbad443025c8622a8cc74cba0c7ae4c78fd1239b20e7c0c7377ddb1510"
+      }
+    },
+    {
+      "path": "src/host/project-history.ts",
+      "equal": true,
+      "sha256": {
+        "candidate": "097def436297e59f3ae8451bd352e5f7831fcccdfc46534a64abbb7b7cc2cb69",
+        "baseline": "097def436297e59f3ae8451bd352e5f7831fcccdfc46534a64abbb7b7cc2cb69"
+      }
+    },
+    {
+      "path": "src/host/agent-sessions.ts",
+      "equal": true,
+      "sha256": {
+        "candidate": "4cec7fc70675f4112a0f415c510a0dce3d34e45f26db4b60951567e3f11effe8",
+        "baseline": "4cec7fc70675f4112a0f415c510a0dce3d34e45f26db4b60951567e3f11effe8"
+      }
+    },
+    {
+      "path": "src/agent/project-runtime.ts",
+      "equal": true,
+      "sha256": {
+        "candidate": "ef8ab3ecc1c57821807c7042fa0ae039a342129010a1c101c0f317f6ea117c60",
+        "baseline": "ef8ab3ecc1c57821807c7042fa0ae039a342129010a1c101c0f317f6ea117c60"
+      }
+    },
+    {
+      "path": "tests/case-project-declarations-runtime.test.ts",
+      "equal": true,
+      "sha256": {
+        "candidate": "1e468ea35877dad4456678186bdbd787d40077dc9c3251ae51eba596f9ceefae",
+        "baseline": "1e468ea35877dad4456678186bdbd787d40077dc9c3251ae51eba596f9ceefae"
+      }
+    },
+    {
+      "path": "src/agent/project-session.ts",
+      "equal": false,
+      "sha256": {
+        "candidate": "75008417175bdc3c7b27a37d13d2eed4ae5e0abf209703b9c2dbd10ee7c7b34b",
+        "baseline": "5805417ba968f4d490dad571abd6777f6e6c1fb64d0438f1a08fed21c6431b26"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+✔ DW-FINAL-PROJECT-01: actual project owner Pi saves parallel declarations and public stop rejects its delayed next declaration batch (8293.61789ms)
+ℹ {"dataRoot":"/workspace/issue167-r2-independent/ci175-diagnosis/runs/candidate-natural/host","native":"/workspace/issue167-r2-independent/ci175-diagnosis/runs/candidate-natural/host/projects/3c7cb2a2-e431-4525-ba81-656d996c1d3d/tasks/adb5e000-36d9-41be-924e-ca836720cca4/sessions/2026-12-01T16-10-51-911Z_01a2325f-8a86-7532-ac2e-d566438766ba.jsonl","completedRequest":"349047bb-3251-4797-aabd-8fb88e92226b","cancelledRequest":"eec1ea49-a3a0-42b3-b43d-2afa6c3b8ccc","changedConfigurationRequest":"873d5284-8695-4e2f-9c30-1e0f910d776f","changedRouteRequest":"df5b6100-9af6-4288-b65d-a094029eb205","providerRequests":5}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8636.527289

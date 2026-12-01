@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-01T16:19:05.891041+00:00",
+  "source": "GitHub decoded workflow job logs",
+  "job": 142766935589,
+  "relation": "old retained copy equals exact connector UTF-8 bytes plus exactly one trailing LF; no other differences",
+  "correction": "Prior report label original/unchanged means retained supplied PM copy, not byte-exact connector content. Exact connector evidence is the appended exact-connector log. Prior report and manifest are intentionally unchanged.",
+  "files": [
+    {
+      "path": "logs/pr175-attempt1-original.log",
+      "bytes": 735350,
+      "sha256": "0003ec3730541c0dc546ae691bddf0f801715ba1b4f6c0f8ed76019145f0c658"
+    },
+    {
+      "path": "logs/pr175-attempt1-exact-connector.log",
+      "bytes": 735349,
+      "sha256": "c241ee8e0803e1c5471b4687a81af78fcebabb1c963f48ba9ac06cc2e5c33891"
+    },
+    {
+      "path": "logs/pr175-attempt1-exact-connector-decoded.json",
+      "bytes": 742110,
+      "sha256": "54406eabf4b97b9357a3712ff75650009fdfeafcc03b22fff52d97c753ddc986"
+    }
+  ],
+  "prior_files_unchanged": {
+    "logs/pr175-attempt1-original.log": "0003ec3730541c0dc546ae691bddf0f801715ba1b4f6c0f8ed76019145f0c658",
+    "report.md": "1efa96a5b4638ec2caf459ee78bea5699f2a420e18aebc28557b0bac49add572",
+    "manifest.json": "b45604be0aacd12a255f463b563d425b7f4146addd0f3c8f1b657a4f77a9db14"
+  },
+  "scope": "record correction only; no product verification repeated"
+}

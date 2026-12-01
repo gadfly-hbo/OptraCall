@@ -1,0 +1,31 @@
+✖ DW-FINAL-PROJECT-01: actual project owner Pi saves parallel declarations and public stop rejects its delayed next declaration batch (5853.7708ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6135.298648
+
+✖ failing tests:
+
+test at tests/case-project-declarations-runtime.test.ts:11:1
+✖ DW-FINAL-PROJECT-01: actual project owner Pi saves parallel declarations and public stop rejects its delayed next declaration batch (5853.7708ms)
+  AssertionError [ERR_ASSERTION]: {"code":"session_history_unavailable","message":"请求未完成，请检查输入或本地服务后重试。"}
+  
+  409 !== 200
+  
+      at readJson (file:///workspace/OptraCall-167-pm-sdk/tests/fixtures/joint-context.ts:11:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async idle (file:///workspace/OptraCall-167-pm-sdk/tests/case-project-declarations-runtime.test.ts:32:20)
+      at async TestContext.<anonymous> (file:///workspace/OptraCall-167-pm-sdk/tests/case-project-declarations-runtime.test.ts:91:23)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
