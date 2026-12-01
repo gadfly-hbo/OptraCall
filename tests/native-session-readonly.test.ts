@@ -5,7 +5,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { ProjectStore } from '../src/host/project-store.ts';
 import { readSavedTaskReply } from '../src/host/project-history.ts';
-import { readNativeSessionSnapshot } from '../src/host/native-session-snapshot.ts';
+import { readNativeSessionSnapshot, isMacOSSystemAlias } from '../src/host/native-session-snapshot.ts';
 
 async function fixture(t: { after(fn: () => Promise<void>): void }) {
   const roots = path.resolve('.local/fourbase-modules/m31/implementation/native/test-roots');
@@ -102,4 +102,105 @@ test('readonly native adapter rejects user-controlled symlink ancestors on all p
     'user-controlled symlink should be rejected on all platforms'
   );
   assert.deepEqual(await fs.readFile(original), bytes);
+});
+
+// ---------------------------------------------------------------------------
+// macOS system alias detection tests (Issue #169)
+// These tests verify the isMacOSSystemAlias function correctly identifies
+// exact macOS system aliases while rejecting user-controlled symlinks.
+// The /tmp test case FAILS on unpatched code (RED) and PASSES after fix (GREEN).
+// ---------------------------------------------------------------------------
+
+test('isMacOSSystemAlias accepts exact /tmp system alias on darwin', () => {
+  // This is the core fix for Issue #169: /tmp -> /private/tmp on macOS
+  // RED: This test fails on unpatched code because /tmp was not included
+  // GREEN: This test passes after adding /tmp -> /private/tmp support
+  assert.equal(
+    isMacOSSystemAlias('/tmp', 'darwin', '/private/tmp'),
+    true,
+    'macOS /tmp -> /private/tmp system alias must be accepted'
+  );
+});
+
+test('isMacOSSystemAlias accepts exact /var system alias on darwin', () => {
+  // Existing /var support must continue to work
+  assert.equal(
+    isMacOSSystemAlias('/var', 'darwin', '/private/var'),
+    true,
+    'macOS /var -> /private/var system alias must be accepted'
+  );
+});
+
+test('isMacOSSystemAlias rejects /tmp on non-darwin platforms', () => {
+  // Linux and other platforms must NOT accept /tmp as a system alias
+  assert.equal(
+    isMacOSSystemAlias('/tmp', 'linux', '/private/tmp'),
+    false,
+    '/tmp must not be accepted on Linux'
+  );
+  assert.equal(
+    isMacOSSystemAlias('/tmp', 'win32', '/private/tmp'),
+    false,
+    '/tmp must not be accepted on Windows'
+  );
+  assert.equal(
+    isMacOSSystemAlias('/var', 'linux', '/private/var'),
+    false,
+    '/var must not be accepted on Linux'
+  );
+});
+
+test('isMacOSSystemAlias rejects incorrect realpath targets', () => {
+  // Even on darwin, incorrect realpath targets must be rejected
+  assert.equal(
+    isMacOSSystemAlias('/tmp', 'darwin', '/wrong/path'),
+    false,
+    '/tmp with wrong realpath must be rejected'
+  );
+  assert.equal(
+    isMacOSSystemAlias('/tmp', 'darwin', '/private/var'),
+    false,
+    '/tmp pointing to /private/var must be rejected'
+  );
+  assert.equal(
+    isMacOSSystemAlias('/var', 'darwin', '/private/tmp'),
+    false,
+    '/var pointing to /private/tmp must be rejected'
+  );
+  assert.equal(
+    isMacOSSystemAlias('/var', 'darwin', '/wrong/path'),
+    false,
+    '/var with wrong realpath must be rejected'
+  );
+});
+
+test('isMacOSSystemAlias rejects user-controlled paths', () => {
+  // User-controlled paths must never be accepted, even with matching realpath
+  assert.equal(
+    isMacOSSystemAlias('/home/user/tmp', 'darwin', '/private/tmp'),
+    false,
+    'user-controlled /home/user/tmp must be rejected'
+  );
+  assert.equal(
+    isMacOSSystemAlias('/tmp', 'darwin', '/home/user/malicious'),
+    false,
+    '/tmp pointing to user directory must be rejected'
+  );
+  assert.equal(
+    isMacOSSystemAlias('/private/tmp', 'darwin', '/private/tmp'),
+    false,
+    'direct /private/tmp path is not an alias and should not match'
+  );
+  assert.equal(
+    isMacOSSystemAlias('/tmp/subdir', 'darwin', '/private/tmp/subdir'),
+    false,
+    'subdirectories of /tmp are not system aliases'
+  );
+});
+
+test('isMacOSSystemAlias rejects empty or malformed inputs', () => {
+  assert.equal(isMacOSSystemAlias('', 'darwin', '/private/tmp'), false, 'empty path rejected');
+  assert.equal(isMacOSSystemAlias('/tmp', '', '/private/tmp'), false, 'empty platform rejected');
+  assert.equal(isMacOSSystemAlias('/tmp', 'darwin', ''), false, 'empty realpath rejected');
+  assert.equal(isMacOSSystemAlias('tmp', 'darwin', '/private/tmp'), false, 'relative path rejected');
 });

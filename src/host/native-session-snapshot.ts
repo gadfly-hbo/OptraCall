@@ -16,6 +16,22 @@ const object = (v: unknown): v is Record<string, unknown> => Boolean(v && typeof
 const text = (v: unknown): v is string => typeof v === 'string' && Boolean(v.trim());
 const kinds = new Set(['message', 'thinking_level_change', 'model_change', 'usage', 'compaction', 'branch_summary', 'custom', 'label', 'session_info', 'custom_message', 'context_edit']);
 
+/**
+ * Identifies macOS system directory aliases that are safe to traverse.
+ * These are exact OS-managed symlinks, not project-controlled session links.
+ *
+ * @param current - The current directory path being checked
+ * @param platform - The operating system platform (process.platform)
+ * @param realpath - The resolved real path of the current directory
+ * @returns true if this is an exact macOS system alias (/var or /tmp)
+ */
+export function isMacOSSystemAlias(current: string, platform: string, realpath: string): boolean {
+  if (platform !== 'darwin') return false;
+  if (current === '/var' && realpath === '/private/var') return true;
+  if (current === '/tmp' && realpath === '/private/tmp') return true;
+  return false;
+}
+
 /** This adapter never calls open(), migrates a file, follows parentSession, or repairs JSONL. */
 export async function readNativeSessionSnapshot(file: string, directory: string, cwd: string, byteBudget = nativeSnapshotLimit, options: { signal?: AbortSignal; budget?: NativeSnapshotReadBudget } = {}) {
   options.signal?.throwIfAborted();
@@ -30,9 +46,9 @@ export async function readNativeSessionSnapshot(file: string, directory: string,
     const stat = await fs.lstat(current);
     // macOS exposes the system /var and /tmp aliases for its own temporary directories.
     // These exact OS aliases are not project-controlled session links.
-    if (stat.isSymbolicLink() && process.platform === 'darwin') {
-      if (current === '/var' && await fs.realpath(current) === '/private/var') { current = '/'; continue; }
-      if (current === '/tmp' && await fs.realpath(current) === '/private/tmp') { current = '/'; continue; }
+    if (stat.isSymbolicLink() && isMacOSSystemAlias(current, process.platform, await fs.realpath(current))) {
+      current = '/';
+      continue;
     }
     if (!stat.isDirectory() || stat.isSymbolicLink()) return bad();
     const parent = path.dirname(current); if (parent === current) break; current = parent;
