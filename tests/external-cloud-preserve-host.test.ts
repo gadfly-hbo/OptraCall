@@ -359,7 +359,10 @@ for (const rootMode of ['normal', 'canonical200', 'canonical404', 'other404', 'c
   const check = await (await f.request('/api/external-dispatch/receiver-check', 'POST', { repositoryId: REPO })).json();
   console.log(JSON.stringify({ rootMode, actual: check.cloudReceiver }));
   assert.equal(check.cloudReceiver.ready, ['normal', 'canonical200', 'canonical404'].includes(rootMode), 'only the exact canonical empty-tree 404 is compatible through the real Host callback');
-  if (rootMode !== 'normal') assert.ok(f.state.evidencePaths.some(route => route.includes('/git/trees/')), 'the real evidence callback reaches the genesis tree');
+  if (rootMode !== 'normal') {
+    const rootSha = rootMode === 'other404' ? '2'.repeat(40) : '4b825dc642cb6eb9a060e54bf8d69288fbee4904';
+    assert.ok(f.state.evidencePaths.includes(`/repos/${REPO}/git/trees/${rootSha}`), 'the real evidence callback reads the exact configured genesis tree');
+  }
 });
 
 for (const status of [404, 403] as const) test(`normal Host receiver check preserves classic protection ${status} through the original connector`, async t => {
