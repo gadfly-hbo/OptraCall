@@ -1,0 +1,70 @@
+{
+  "repository": "moxystudio/node-cross-spawn",
+  "release": "v7.1.0",
+  "commit": "515dc55a97592a3d96745b8ed47d084baff00f1f",
+  "compare": "https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.0",
+  "changed_production_files": [
+    "lib/parse.js",
+    "lib/util/escape.js",
+    "lib/util/readShebang.js"
+  ],
+  "run": {
+    "id": 46177600444,
+    "html_url": "https://github.com/moxystudio/node-cross-spawn/actions/runs/46177600444",
+    "head_sha": "515dc55a97592a3d96745b8ed47d084baff00f1f",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "jobs": [
+    {
+      "id": 141079724658,
+      "name": "unit (ubuntu-latest, 18)",
+      "html_url": "https://github.com/moxystudio/node-cross-spawn/actions/runs/46177600444/job/141079724658",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141079724813,
+      "name": "unit (windows-latest, 22)",
+      "html_url": "https://github.com/moxystudio/node-cross-spawn/actions/runs/46177600444/job/141079724813",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141079724845,
+      "name": "unit (ubuntu-latest, 22)",
+      "html_url": "https://github.com/moxystudio/node-cross-spawn/actions/runs/46177600444/job/141079724845",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141079724868,
+      "name": "unit (windows-latest, 18)",
+      "html_url": "https://github.com/moxystudio/node-cross-spawn/actions/runs/46177600444/job/141079724868",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141079724877,
+      "name": "unit (ubuntu-latest, 20)",
+      "html_url": "https://github.com/moxystudio/node-cross-spawn/actions/runs/46177600444/job/141079724877",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141079724880,
+      "name": "unit (windows-latest, 20)",
+      "html_url": "https://github.com/moxystudio/node-cross-spawn/actions/runs/46177600444/job/141079724880",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141079725296,
+      "name": "lint",
+      "html_url": "https://github.com/moxystudio/node-cross-spawn/actions/runs/46177600444/job/141079725296",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "limitation": "Official upstream Windows Node18/20/22 PASS is upstream evidence, not OptraCall on Windows/Node25 nor macOS device validation."
+}
