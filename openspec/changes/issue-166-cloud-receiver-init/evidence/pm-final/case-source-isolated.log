@@ -1,0 +1,9 @@
+✔ SM04/SM07 real Host artifact sources read the actual bounded text and keep changed bytes distinct from the historical observation (9153.029643ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9344.942647

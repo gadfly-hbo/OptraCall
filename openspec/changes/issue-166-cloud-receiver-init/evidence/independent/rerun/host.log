@@ -1,0 +1,12 @@
+
+> optracall@0.1.0-mvp.4 host
+> node scripts/start-host.mjs --port=4195 --ui-port=4194 --data-root=/Users/bendandebaba/.qoder-cn/worktrees/issue-166-cloud-receiver-init/.local/issue-166-independent-review/rerun/host --projects-root=/Users/bendandebaba/.qoder-cn/worktrees/issue-166-cloud-receiver-init/.local/issue-166-independent-review/rerun/projects
+
+{"kind":"host-ready","port":4195,"sdkVersion":"1.4.0","transportVersion":"8.12.2"}
+{"kind":"host-shutdown-start","at":"2026-12-01T05:31:59.240Z","pid":82194,"signal":"SIGTERM"}
+{"kind":"host-wrapper-signal","at":"2026-12-01T05:31:59.242Z","wrapperPid":82112,"signal":"SIGTERM","hostPid":82194}
+{"kind":"host-wrapper-signal","at":"2026-12-01T05:31:59.244Z","wrapperPid":82112,"signal":"SIGTERM","hostPid":82194}
+{"kind":"host-wrapper-signal","at":"2026-12-01T05:31:59.244Z","wrapperPid":82112,"signal":"SIGTERM","hostPid":82194}
+{"kind":"host-shutdown-complete","at":"2026-12-01T05:31:59.246Z","pid":82194,"signal":"SIGTERM","exitCode":0}
+{"kind":"host-process-exit","at":"2026-12-01T05:31:59.246Z","pid":82194,"exitCode":0,"reason":"signal_sigterm"}
+{"kind":"host-wrapper-exit","at":"2026-12-01T05:31:59.254Z","wrapperPid":82112,"hostPid":82194,"exitCode":0,"signal":null}

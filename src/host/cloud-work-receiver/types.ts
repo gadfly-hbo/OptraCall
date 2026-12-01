@@ -12,6 +12,7 @@ import type { CloudFinalization } from './finalization.ts';
 export const CLOUD_WORK_STATE_SCHEMA = 'optracall-cloud-work/v1';
 export const CLOUD_WORK_STATE_REF = 'refs/heads/optracall-work-state';
 export const DEFAULT_CLOUD_LEASE_MINUTES = 30;
+export const CANONICAL_EMPTY_TREE_SHA = '4b825dc642cb6eb9a060e54bf8d69288fbee4904';
 
 /** 云端工作阶段。claimed（已领取待开工）与 running（执行中，start 后）严格分开；终局阶段终止后续资格。 */
 export type CloudWorkPhase = 'awaiting-claim' | 'claimed' | 'running' | 'delivered' | 'accepted' | 'rejected' | 'cancelled' | 'expired';

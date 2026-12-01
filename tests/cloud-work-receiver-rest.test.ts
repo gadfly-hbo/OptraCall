@@ -17,6 +17,7 @@ import { CloudRefConflictError } from '../src/host/cloud-work-receiver/types.ts'
 import type { CloudRunIdentity } from '../src/host/cloud-work-receiver/types.ts';
 import { ExternalWorkError } from '../src/host/external-work-types.ts';
 import { CloudWorkReceiver } from '../src/host/cloud-work-receiver/receiver.ts';
+import { assessCloudReceiverReadiness } from '../src/host/cloud-work-receiver/readiness.ts';
 import {
   createMemoryCloud, makeRun, receiverConfig, v2CommentBody,
   REPOSITORY, REVIEWED_CODE_SHA, WORKER_A, WORKFLOW_PATH, WRITER_ID,
@@ -25,6 +26,7 @@ import type { MemoryCloud } from './cloud-work-receiver-helpers.ts';
 
 const TOKEN = 'ghs_secret_do_not_log_123';
 const BASE = 'https://api.github.com';
+const CANONICAL_EMPTY_TREE_SHA = '4b825dc642cb6eb9a060e54bf8d69288fbee4904';
 
 test('PM: real protection shapes prove exact users/apps and enabled flags; team or admin bypass fails closed', () => {
   const protectedBranch = { enforce_admins: { enabled: true }, allow_deletions: { enabled: false }, allow_force_pushes: { enabled: false }, restrictions: { users: [{ id: 77 }], teams: [], apps: [] } };
@@ -183,6 +185,17 @@ test('git 数据面映射：readRef 404→null、readCommit/readTree/readBlob �
   const truncated = makeAdapter({}, () => jsonResponse(200, { sha: 't'.repeat(40), truncated: true, tree: [] }));
   await assert.rejects(truncated.adapter.readTree('t'.repeat(40)),
     (error: unknown) => error instanceof ExternalWorkError, 'truncated 树必须失败关闭，不得当作完整状态');
+});
+
+test('I166: only the canonical empty tree 404 is empty; every other tree 404 stays a staged REST failure', async () => {
+  const { adapter } = makeAdapter();
+  assert.deepEqual(await adapter.readTree(CANONICAL_EMPTY_TREE_SHA), []);
+  await assert.rejects(adapter.readTree('b'.repeat(40)), (error: unknown) => {
+    assert.ok(error instanceof GitHubRestError);
+    assert.equal((error as GitHubRestError).endpoint, 'git.tree.read');
+    assert.equal((error as GitHubRestError).status, 404);
+    return true;
+  });
 });
 
 test('写入面参数：createBlob/createTree/createCommit 的 POST 端点与请求体', async () => {
@@ -520,6 +533,26 @@ test('集成：register+claim 经 REST 桥完成，先持久后 ACK，force 恒 
   assert.ok(rest.calls.every(c => !(c.body && 'force' in c.body && c.body.force !== false)));
   assert.equal(rest.calls.some(call => new URL(call.url).pathname === '/user'), false, 'production installation-token path never depends on /user');
   assert.ok(rest.calls.some(call => new URL(call.url).pathname.includes('/commits/') && !new URL(call.url).pathname.includes('/git/commits/')), 'created commit has an actual full API signer check');
+});
+
+test('I166 integration: a pinned zero-parent canonical empty-tree genesis accepts the first state and becomes ready', async () => {
+  const cloud = createMemoryCloud({ runs: [makeRun(RUN_ID, RUN)] });
+  cloud.commits.get(GENESIS_COMMIT)!.treeSha = CANONICAL_EMPTY_TREE_SHA;
+  const rest = makeFakeGitHubRest(cloud);
+  const adapter = createGitHubRestAdapter({ token: TOKEN, repository: REPOSITORY, fetchImpl: rest.fetchImpl, writerId: WRITER_ID, receiverConfig: receiverConfig(), emitFinalization: line => { rest.proofLogLines.push(line); } });
+  const receiver = new CloudWorkReceiver(receiverConfig({ now: () => Date.parse('2026-11-30T10:00:00.000Z') }), adapter);
+  const claim = cloud.addComment({ body: v2CommentBody('claim', { requestId: 'canonical-genesis-first-claim' }), userId: WORKER_A });
+
+  const report = await receiver.handleIssueCommentEvent({ issueNumber: cloud.issue.number, commentId: claim.id, envelope: 'created', runId: RUN_ID });
+  assert.equal(report.registered, true);
+  assert.equal(report.processed.find(item => item.commentId === claim.id)?.outcome, 'accepted');
+  assert.equal(cloud.stateAt(null, cloud.issue.number)?.phase, 'claimed');
+  assert.equal(cloud.ackComments().length, 1);
+  assert.ok(rest.calls.some(call => new URL(call.url).pathname.endsWith(`/git/trees/${CANONICAL_EMPTY_TREE_SHA}`)), 'the real 404 tree path is exercised');
+
+  const readiness = await assessCloudReceiverReadiness(receiverConfig(), adapter);
+  assert.equal(readiness.ready, true, JSON.stringify(readiness));
+  assert.equal(readiness.reason, undefined);
 });
 
 test('production REST restart proves old exact job markers and recovers only the lost ACK after the lease expires', async () => {

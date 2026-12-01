@@ -1,0 +1,418 @@
+{
+  "stagedCount": 72,
+  "outOfScope": [],
+  "unstaged": "",
+  "records": [
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/affected.log",
+      "sha256": "e1fd20f3613695936262e41b941dccba2f16119a93670f5e87b4f9f66ada3dd5",
+      "bytes": 21794
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/audit-exit.txt",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/audit-final-exit.txt",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/audit-final.json",
+      "sha256": "1087f4948f22fecac73907ebae95ed6de5fc64c22b65cc5cd8747fe8956e25f9",
+      "bytes": 3272
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/audit.json",
+      "sha256": "1087f4948f22fecac73907ebae95ed6de5fc64c22b65cc5cd8747fe8956e25f9",
+      "bytes": 3272
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/case-source-isolated.log",
+      "sha256": "7a570c433df88b04a280532eb22112114678134af10619df506aedb3040ed7e0",
+      "bytes": 266
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/full-check-exit.json",
+      "sha256": "55631c9100824cc5218957921e3bbb79135eb4f950e14a291158d8cd72847e29",
+      "bytes": 147
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/full-check-failure.txt",
+      "sha256": "3b69b0f193cffdf060a9c273a96d28542466d27936766a7e1757aebcc28d0790",
+      "bytes": 486
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/full-check-first-715a9c4.log.gz",
+      "sha256": "df5eeea6db1f7c45c444e70e7e363424cb3abe297e716ea48ea97f030a818eaf",
+      "bytes": 183794
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/full-check-intervention.json",
+      "sha256": "e6b0ab4df3fba3274d6d47f577574ff51e3bd09704782dc63e6191eb1b5cf3fb",
+      "bytes": 382
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/full-check-repeat-715a9c4.log.gz",
+      "sha256": "26875e88b769ee6bc1f11260b5ba4a4b2663d6cad13c983adbfd3e932efafdb9",
+      "bytes": 183805
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/full-check-repeat-exit.json",
+      "sha256": "17e6e74746eba1fd750c4dfa17e2ced60335f264b49b9e667c7a8dc46b349088",
+      "bytes": 340
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent-evidence-verified.json",
+      "sha256": "8b20439cd51a3775623ad9b098cd15b6b176fec432fd59d84fef99b19729222b",
+      "bytes": 146
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/actual-host-six.log",
+      "sha256": "618527bd2edd29b1a762c570da40f75b87c635456b46e2b16f92fb2f70a6f9b0",
+      "bytes": 2283
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/browser-cached-ready.json",
+      "sha256": "983bd43797e5a9367b75371b5cb0f8c101efd10c24be144e0a6f9bfe219637fa",
+      "bytes": 16436
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/browser-cached-ready.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/browser-cached-ready.mjs",
+      "sha256": "8ce591c6047b73058e18e25ef1f70e1d3fae247772996c17777a84b8c4b3bb21",
+      "bytes": 2504
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/browser-matrix-http-rerun.log",
+      "sha256": "e99f544012c09b94343df694433f97172b9819bc0c539035225d83d397544b3a",
+      "bytes": 797
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/browser-matrix.json",
+      "sha256": "1706d13bd0f1ab78e6e3e32b304e1d79636c355ab277c6963b95c3217ea6d0c1",
+      "bytes": 191256
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/browser-matrix.mjs",
+      "sha256": "eecfb1f1f82777f9d80e54e0017551ee055afd1b38c5f411a7761ed1377f2c25",
+      "bytes": 6283
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/dependencies.log",
+      "sha256": "f23e825f70fc0549ba82a4395befd33f70ad374bcde619b3154375bef49defea",
+      "bytes": 191
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/frozen-demo.html",
+      "sha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+      "bytes": 108566
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/frozen-spec.md",
+      "sha256": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c",
+      "bytes": 31571
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/frozen-tasks.md",
+      "sha256": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703",
+      "bytes": 6482
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/full-check-failure-review.md",
+      "sha256": "5ea36d26502bcee71f925de03a6b5675326e2ce0369ad6183055f77890f60123",
+      "bytes": 6243
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/independent-core.log",
+      "sha256": "97f812b825fd71c125721c7a41632766d110d965d9195e6ea420834a50a9c597",
+      "bytes": 9571
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/independent-proof.log",
+      "sha256": "301fdd814e3cc102c51cca69ddc4d95f89682aab366961b851e9417f0b8764db",
+      "bytes": 4650
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/official-package-compare.json",
+      "sha256": "5b90cb3186a2f366e943dc2e11edf00a4aa43f6750dc9b1aaf0c41fb1b578bc0",
+      "bytes": 560
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/platform-evidence.jsonl",
+      "sha256": "49dd01215c6643fe2ca57c42d2fca9653febe434579003bc1225b76f0e3814d3",
+      "bytes": 11708
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/platform-mode.txt",
+      "sha256": "977e5a499ee17e89aedc216376ecfb53e9cd0baf20f52b8da12107c97e5ae5d9",
+      "bytes": 13
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/producer-boundary.log",
+      "sha256": "fc8a14c74ffa2e2d32df8c2d80e5b7f098b478ddb4c1c812a24559036d508af9",
+      "bytes": 909
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/producer-boundary.test.ts",
+      "sha256": "261b6e7470073be39796bdebe98a5d987c17a4973b56f976f28e5b82cf04f1c7",
+      "bytes": 2432
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/public-evidence-manifest.json",
+      "sha256": "c74c1fe8a564c5efba3f586b8afebee8f91d819b07a72541cc0fd7186ec92231",
+      "bytes": 9227
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/real-connector-host-rerun.log",
+      "sha256": "d6b501970ec24a41e3e809b4167731a578dc29a2b762b2880f526fa9a041a6cf",
+      "bytes": 198
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/real-connector-ui-host.ts",
+      "sha256": "683996b67933642f045149cfb0c836a876b5e9e4dab04b013eca418a9705bd87",
+      "bytes": 16361
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/real-connector-ui.log",
+      "sha256": "b0e2f8edde63940e4db0c1a5fdcb3c07bcaad0516ecad7cb22e231fbbd0eb01e",
+      "bytes": 38
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/remote-heads.txt",
+      "sha256": "ef21b92be56d1e01d9af70a04b7875298656460b44ba09d79465f2063c61f624",
+      "bytes": 150
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/review.md",
+      "sha256": "36cdff6cf7e03c2f2720a7841eef52e6af48a06039b5b597a04e1d584e93c6cf",
+      "bytes": 17517
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/demo-1024-dark-section.png",
+      "sha256": "5d308be162dd84166c64103549f2acaafe90a88d62972977f7e46a692bbad3ee",
+      "bytes": 121687
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/demo-1024-light-section.png",
+      "sha256": "c1a7b1c02275bd2f92989bdd0e3d9b39efaeb299aaf9f966259f3f48b9673f80",
+      "bytes": 118073
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/demo-1440-dark-section.png",
+      "sha256": "52efd8b1544ecfc4a292b6d52abeaa673709e0cc4af1747ae5dea58295436cc2",
+      "bytes": 122781
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/demo-1440-light-section.png",
+      "sha256": "381b68c98ba2a74fbacf2a86510f1fbee3236892eb8b8771b884e57ea079703a",
+      "bytes": 120714
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/demo-390-dark-section.png",
+      "sha256": "98afa0872e963159d1f700da20962613e4c1f73a76a971e85ca8829a7d9cd7f6",
+      "bytes": 116467
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/demo-390-light-section.png",
+      "sha256": "607ee5a41baec97752dfc62a64b672823bc11291611aef186d449780c49d928c",
+      "bytes": 112388
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/demo-not-enabled-390-dark.png",
+      "sha256": "80204d2ab760912c03124b61379a381312494d63c83f27ed24d26cc76715bd28",
+      "bytes": 104495
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-cached-ready-later-390-dark.png",
+      "sha256": "80c675e0715aefaf9831dd6d8c174a1ce8cb250d177de34c1f5a2e59ee8a52dd",
+      "bytes": 73484
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-cached-ready-later-390-light.png",
+      "sha256": "81856158d4eafede36f888f7c5696b3daff2fa870668dff8f7c17abc5f86d314",
+      "bytes": 71044
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-cached-ready-receiver-1024-dark.png",
+      "sha256": "f7b32e6be4c41cff0824b1c3c5e20525756ffe15ceef7499171051ceddaeb169",
+      "bytes": 156087
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-cached-ready-receiver-1024-light.png",
+      "sha256": "46cecbde9a3712631e6a35ebe8fa3a4e1a44f58442e64b83a53c8230177b6fda",
+      "bytes": 154557
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-cached-ready-receiver-1440-dark.png",
+      "sha256": "0fa21b74c08bacf35abf2256bca0fc1e7e49cd596f8c529e5516d868dec461e4",
+      "bytes": 216724
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-cached-ready-receiver-1440-light.png",
+      "sha256": "26f663986b57e66a5958d2d91fbe3601132a43e4eaf344c8fbc73730b65eeb91",
+      "bytes": 214538
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-cached-ready-receiver-390-dark.png",
+      "sha256": "a5341ad32d2580bdc79f3ca382c9fb59e33352cf38520bf7a48efda66a2dffaf",
+      "bytes": 82591
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-cached-ready-receiver-390-light.png",
+      "sha256": "318aa82b71c1c15ede324ffa55e74bea40cbb6a1af70d1eacb390f3ad5d2221f",
+      "bytes": 81010
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-canonical401-390-dark.png",
+      "sha256": "668998f12f878ee3718e9bf5432f4562484060de91142351d5c286b5acda2d13",
+      "bytes": 90713
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-canonical403-390-dark.png",
+      "sha256": "4780385df2af77a1b0cc87b6a597147b613e7c0f6bbb1995311dc52daae030b8",
+      "bytes": 90712
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-canonical404-390-dark.png",
+      "sha256": "aa6681bc5a21acd505452f9df6df0572ec77a09e3d9dea806142971af9c73c12",
+      "bytes": 88000
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-missing-seal-390-dark.png",
+      "sha256": "9836030ad3057601ae2cd7942fbb1cd8f327108df55660f60f5db2928a7f61bc",
+      "bytes": 90735
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-not-checked-1440-light.png",
+      "sha256": "aecaaa03f329453e33103d83c980e245ddb25f1322df3732761691f20758a817",
+      "bytes": 225922
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-protection403-390-dark.png",
+      "sha256": "6212488981ecf464479382d82a3ff82b410aef1d9fddf5d5e8ed04513c194737",
+      "bytes": 89490
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-unconfigured-1024-dark.png",
+      "sha256": "0d63f51148688794cf9ac4317e4306567edc43d526f8555c0d3b7916b66f9658",
+      "bytes": 162438
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-unconfigured-1024-light.png",
+      "sha256": "2a969339cad8bc1308968d7bc21419fa52e6c50e377130cd86b7510b4a681035",
+      "bytes": 160726
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-unconfigured-1440-dark.png",
+      "sha256": "18f87b0c07be0d5d924d19e6e246ea54cc9aae480e36b5acb833f06821746c1c",
+      "bytes": 226606
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-unconfigured-1440-light.png",
+      "sha256": "65058250a6567987e936fcd4204a1cb5847516fdb61f8c594599cf45f961ebf2",
+      "bytes": 224033
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-unconfigured-390-dark.png",
+      "sha256": "8ab8a5f5425388033e3b33c67d886a88e7ca3e375876a2d1b848cbedc794ea8b",
+      "bytes": 86585
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/screens/product-unconfigured-390-light.png",
+      "sha256": "cfb991a4ebfce2affa1b3edee7c7ef8608a4f52eaeb44026adee92dd3a22b81b",
+      "bytes": 84825
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/source-diff-stat.txt",
+      "sha256": "cc3b93b6d983b33e8221fdaf8358cea9e4a643f8987726e69a460d9ad725b18b",
+      "bytes": 754
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/independent/source-status.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/tested-build.json",
+      "sha256": "e62a6e54b654af2d7039e0ec5a288f62bcf3f1748791256b689e3dbcdbb0d619",
+      "bytes": 859
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/evidence/pm-final/verification-summary.json",
+      "sha256": "1ef0d0952cd63670419e7a74097de02355512c520ea57c708f89937ade387c8c",
+      "bytes": 1585
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/pm-final-review.md",
+      "sha256": "b6dfc5ca1925bceb1cc58e7c5220cefc181108a4626c017437a21685f0fd486c",
+      "bytes": 8199
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/result.md",
+      "sha256": "22206fc4ab1e654a7f4ffa8aaabff181c99b76946cc8acb026dbccd1a809052e",
+      "bytes": 9177
+    },
+    {
+      "path": "openspec/changes/issue-166-cloud-receiver-init/tasks.md",
+      "sha256": "75a7dd7365c2b2588aa7b28925fb84277604383d7d5db2f729f68160d3180b31",
+      "bytes": 2827
+    }
+  ],
+  "manifestIdentical": true,
+  "recordsCount": 25,
+  "recordsMismatch": [],
+  "screenshotsCount": 27,
+  "screenshotsMismatch": [],
+  "failureReviewIdentical": true,
+  "gzipChecks": [
+    {
+      "tag": "first",
+      "rawIdentical": true,
+      "rawHashMatches": true,
+      "gzipHashMatches": true,
+      "lengthsMatch": true,
+      "rawSha256": "3f06a6386040a839970a91551bb185126c0f19d75df8f98adb61a4764a9cecf2",
+      "gzipSha256": "df5eeea6db1f7c45c444e70e7e363424cb3abe297e716ea48ea97f030a818eaf"
+    },
+    {
+      "tag": "repeat",
+      "rawIdentical": true,
+      "rawHashMatches": true,
+      "gzipHashMatches": true,
+      "lengthsMatch": true,
+      "rawSha256": "af3e178c03cfd2fa92af22cac3a154a5a6f90044cb2e3e40e9b2be879538b95f",
+      "gzipSha256": "26875e88b769ee6bc1f11260b5ba4a4b2663d6cad13c983adbfd3e932efafdb9"
+    }
+  ],
+  "stagedSnapshotSha256": "82f4a5ba2870feef99d00e935bab29e02b132b2bc4ec336424f0e245d92d9968",
+  "audit": {
+    "audit.json": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 0,
+      "critical": 3,
+      "total": 4
+    },
+    "audit-final.json": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 0,
+      "critical": 3,
+      "total": 4
+    }
+  },
+  "auditExits": {
+    "audit-exit.txt": "1",
+    "audit-final-exit.txt": "1"
+  },
+  "buildMatchesDist": true,
+  "buildFilesMismatches": []
+}

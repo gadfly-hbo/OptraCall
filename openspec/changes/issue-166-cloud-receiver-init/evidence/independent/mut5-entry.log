@@ -1,0 +1,42 @@
+✔ issue_comment(created) 真实事件形状：调用 E12a handleIssueCommentEvent 完成 register+claim (69.55575ms)
+✔ 缺配置文件/无效配置：失败关闭，零适配器调用 (57.086958ms)
+✔ 运行环境核对：错仓库/错 workflow ref/错代码版本/缺令牌均失败关闭 (2.584584ms)
+✔ 事件文件超上限/结构非法/未知 action：失败关闭 (3.270875ms)
+✔ PR 评论防御性跳过：零写入零确认（workflow 层已排除，入口再兜底） (0.890917ms)
+✔ workflow_dispatch 显式补扫：走 rescanIssue，处理全部未处理评论；输入非法失败关闭 (12.144208ms)
+✔ run 身份证明不可得：失败关闭（非零退出），零写入 (1.445959ms)
+✔ 普通非工单 Issue：register 无效按 skipped 退出 0（不使每次评论都失败） (1.628875ms)
+✖ I166: controlled failures expose only known reason, REST stage and numeric HTTP status (16.614917ms)
+✔ 任意异常只记录受控 reason：错误消息中的敏感文本不进日志 (0.434583ms)
+✔ loadCloudReceiverConfig/readIssueCommentEventFile 直接合同 (1.451667ms)
+✔ external Actions JSON config and checked-out C work when main workflow source W has advanced (12.587209ms)
+✔ the actual checkout fact and numeric repository identity are checked before any adapter effect (10.210167ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 547.073375
+
+✖ failing tests:
+
+test at tests/cloud-work-receiver-entry.test.ts:270:1
+✖ I166: controlled failures expose only known reason, REST stage and numeric HTTP status (16.614917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'https://invalid.example/ghs_entry_token_do_not_log'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-166-cloud-receiver-init/.local/issue-166-independent-review/mutant/tests/cloud-work-receiver-entry.test.ts:294:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'https://invalid.example/ghs_entry_token_do_not_log',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,50 @@
+{
+  "candidate": "715a9c406a38b1b5ceec0b02d8eea3d4076e5469",
+  "command": "npm run check",
+  "environment": "Linux / Node25.9.0",
+  "first": {
+    "exit": 1,
+    "tests": 4368,
+    "pass": 4168,
+    "fail": 1,
+    "skipped": 199,
+    "durationMs": 1572239.125477,
+    "rawSha256": "3f06a6386040a839970a91551bb185126c0f19d75df8f98adb61a4764a9cecf2",
+    "gzipSha256": "df5eeea6db1f7c45c444e70e7e363424cb3abe297e716ea48ea97f030a818eaf",
+    "rawBytes": 542005,
+    "gzipBytes": 183794,
+    "failure": "Test Host startup timed out at tests/fixtures/host-process.ts:24 before Case fixture creation",
+    "startupDelayCause": "UNKNOWN",
+    "manualDiagnosticIntervention": "SIGTERM own hung test file child68603 after failure; parent continued; full-check-intervention.json"
+  },
+  "repeat": {
+    "exit": 0,
+    "tests": 4368,
+    "pass": 4169,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 199,
+    "durationMs": 1471126.626083,
+    "rawSha256": "af3e178c03cfd2fa92af22cac3a154a5a6f90044cb2e3e40e9b2be879538b95f",
+    "gzipSha256": "26875e88b769ee6bc1f11260b5ba4a4b2663d6cad13c983adbfd3e932efafdb9",
+    "rawBytes": 541669,
+    "gzipBytes": 183805,
+    "buildCommit": "715a9c406a38b1b5ceec0b02d8eea3d4076e5469",
+    "buildDirty": false,
+    "completedAt": "2026-12-01T07:56:24.393736+00:00",
+    "originalFailurePreserved": true,
+    "startupDelayRootCause": "UNKNOWN; not claimed fixed"
+  },
+  "auditFinal": {
+    "exit": 1,
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 0,
+      "critical": 3,
+      "total": 4
+    },
+    "trackedBy": 171
+  }
+}
