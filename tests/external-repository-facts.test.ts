@@ -337,6 +337,19 @@ test('R1: an unchanged visibility publishes exactly once; legacy free-form works
   const result = await same.dispatch.publish('project-1', 'task-1', { workId: same.work.workId, revision: 1, action: 'issue-create', body });
   assert.equal(result.attempt.status, 'succeeded');
   assert.equal(same.github.calls.length, 1, 'the same fact still publishes exactly once');
+  const publicSame = await seededV2(t, { visibility: 'public', repositoryFact: async () => ({ visibility: 'public' }) });
+  const publicBody = renderExternalWorkIssue(publicSame.grant, publicSame.work, 1, 'issue-create');
+  const publicResult = await publicSame.dispatch.publish('project-1', 'task-1', { workId: publicSame.work.workId, revision: 1, action: 'issue-create', body: publicBody });
+  assert.equal(publicResult.attempt.status, 'succeeded', 'a public grant against a public fact publishes');
+  assert.equal(publicSame.github.calls.length, 1);
+  const publicToPrivate = await seededV2(t, { visibility: 'public', repositoryFact: async () => ({ visibility: 'private' }) });
+  await assert.rejects(
+    publicToPrivate.dispatch.publish('project-1', 'task-1', { workId: publicToPrivate.work.workId, revision: 1, action: 'issue-create', body: renderExternalWorkIssue(publicToPrivate.grant, publicToPrivate.work, 1, 'issue-create') }),
+    expectCode('external_repository_visibility_changed'),
+    'a public grant cannot publish once the fact reads private',
+  );
+  assert.equal(publicToPrivate.github.calls.length, 0);
+  assert.deepEqual(await publicToPrivate.store.listPublications(publicToPrivate.work.workId), []);
   const legacy = await seededV2(t, { repositoryFact: async () => ({ visibility: 'public' }), legacy: true });
   const legacyResult = await legacy.dispatch.publish('project-1', 'task-1', { workId: legacy.work.workId, revision: 1, action: 'issue-create', body: '旧版自由正文' });
   assert.equal(legacyResult.attempt.status, 'succeeded', 'legacy works keep their pre-v2 free-form contract');

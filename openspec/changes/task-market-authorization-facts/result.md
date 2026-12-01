@@ -214,3 +214,13 @@
 - 依赖审计：`npm audit --audit-level=high` exit 0；仅剩 minimatch（moderate，经 Pi SDK 1.4.0 链路），修复需升级 Pi 到 1.7.0
   （超出声明范围、未获授权），未改 SDK、未改审计阈值。`evidence/red-green/r1/audit-01.log`。
 - 未验证（NOT_RUN）：真实 GitHub 平台元数据读取、真实模型、设备运行采用、用户对真实产品截图的明确确认、独立复核（待主会话）。
+
+
+## 2026-12-01 · R1 独立复核与收口
+
+- R1 独立复核报告：`evidence/independent-r1-final/report.md`（含变异测试 6/6 检出、独立实跑 drift/capability/stable 三模式）。结论：**待验证（无阻断）**，应修 F1 为缺少 public 发布正例/负例的持久测试。
+- F1 已补：`tests/external-repository-facts.test.ts` 新增「public grant + public fact 发布成功一次」与「public grant + fact private 发布拒绝」用例；行为本身此前已由复核者探针验证。
+- 旧连接提示缺口已补：`repositoryFacts` 带 `reason:'repository_metadata_capability_missing'`，抽屉显示「旧连接…重新核验…不会自动扩大权限」。
+- `tests/external-agent-port-v2.test.ts` 夹具例外已接受记录（只补事实 seam，无断言弱化）。
+- 最终完整检查：`npm run check` exit 0 → 4396 项 / 4283 PASS / 0 FAIL / 113 SKIP，构建 stamp `d77d109+local-changes`；日志 `evidence/red-green/r1/full-check-03.log`。
+- `npm audit --audit-level=high` exit 0；仅 minimatch（moderate，经 Pi 1.4.0），#171 cross-spawn 已由合并 main 修复。

@@ -1,0 +1,48 @@
+{
+  "mode": "stable",
+  "capturedAt": "2026-12-01T13:42:03.851Z",
+  "candidate": "d77d1095957f0b3dfe6e62ca5ca286c978db58e1",
+  "steps": [
+    {
+      "step": "preview-visibility",
+      "detail": "可见性：private（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）"
+    },
+    {
+      "step": "capability-hint",
+      "detail": null
+    },
+    {
+      "step": "resource-policy",
+      "detail": "1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。"
+    },
+    {
+      "step": "narrow-visibility",
+      "detail": "可见性：private（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）"
+    },
+    {
+      "step": "narrow-drawer-box",
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "step": "confirm",
+      "detail": "drawer closed after confirmation with the matching private fact"
+    },
+    {
+      "step": "ledger-after-confirm",
+      "detail": {
+        "status": 200,
+        "works": [
+          {
+            "workId": "28fbd83d-8b37-454a-9b1c-3f3e23d61d26",
+            "status": "authorized"
+          }
+        ]
+      }
+    }
+  ]
+}
