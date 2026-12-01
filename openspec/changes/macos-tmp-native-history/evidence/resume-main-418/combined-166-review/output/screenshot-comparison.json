@@ -1,0 +1,44 @@
+[
+  {
+    "file": "05-host-reopened-original-task-390.png",
+    "newSha256": "8d88989468a91d89c0bfa892ee387c00b25abfb332c4a4f8f61bfa9679e91804",
+    "oldExists": true,
+    "samePngBytesAs648": true
+  },
+  {
+    "file": "07-exact-native-restored-original-task-1440.png",
+    "newSha256": "ee7d31ff66e8169a83341a44b347667eca17bbf0764e7e29e5b7dfeeb4a0954a",
+    "oldExists": true,
+    "samePngBytesAs648": true
+  },
+  {
+    "file": "06-invalid-native-fail-closed-1440.png",
+    "newSha256": "a8c14eab1b6773643ecfc2710b51fa0e1b5dde6c0bb89bfaf883f1979e6892a0",
+    "oldExists": true,
+    "samePngBytesAs648": true
+  },
+  {
+    "file": "02-delivery-and-original-task-1440.png",
+    "newSha256": "ee7d31ff66e8169a83341a44b347667eca17bbf0764e7e29e5b7dfeeb4a0954a",
+    "oldExists": true,
+    "samePngBytesAs648": true
+  },
+  {
+    "file": "04-host-reopened-original-task-1024.png",
+    "newSha256": "99cfc6a97690326116c8977512587d6cdb3d029013a0b0b1fd87ff4ad8ca943b",
+    "oldExists": true,
+    "samePngBytesAs648": true
+  },
+  {
+    "file": "03-host-reopened-original-task-1440.png",
+    "newSha256": "ee7d31ff66e8169a83341a44b347667eca17bbf0764e7e29e5b7dfeeb4a0954a",
+    "oldExists": true,
+    "samePngBytesAs648": true
+  },
+  {
+    "file": "01-original-connected-suggestion-1440.png",
+    "newSha256": "590e2920c9bec2157d6c6d3699bd0a08705e4098a2c7741438d61032262cdda0",
+    "oldExists": true,
+    "samePngBytesAs648": true
+  }
+]

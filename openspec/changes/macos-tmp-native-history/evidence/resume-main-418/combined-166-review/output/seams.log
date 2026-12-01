@@ -1,0 +1,52 @@
+✔ E06 host (a): one verified pull preserves exact bytes to the Host path and the Agent reads the real body + file chunk (887.654688ms)
+✔ E06 host (b): a delivery whose served bytes do not match the manifest hash fails with no directory on disk (555.827767ms)
+✔ E06 host (c): product-default missing receiver config keeps the snapshot unproven and preservation skipped (211.741165ms)
+✔ I166: settings exposes the verified repository scope without an implicit GitHub receiver check (105.677527ms)
+{"rootMode":"normal","actual":{"ready":true,"checks":{"config":"pass","workflowFile":"pass","stateRef":"pass","protection":"pass","runRelationship":"pass"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T13:17:15.548Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: normal (167.975666ms)
+{"rootMode":"canonical200","actual":{"ready":true,"checks":{"config":"pass","workflowFile":"pass","stateRef":"pass","protection":"pass","runRelationship":"pass"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T13:17:15.702Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: canonical200 (153.018129ms)
+{"rootMode":"canonical404","actual":{"ready":true,"checks":{"config":"pass","workflowFile":"pass","stateRef":"pass","protection":"pass","runRelationship":"pass"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T13:17:15.912Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: canonical404 (210.769863ms)
+{"rootMode":"other404","actual":{"ready":false,"reason":"run-unproven","checks":{"config":"pass","workflowFile":"unproven","stateRef":"pass","protection":"pass","runRelationship":"unproven"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T13:17:16.041Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: other404 (129.015701ms)
+{"rootMode":"canonical401","actual":{"ready":false,"reason":"run-unproven","checks":{"config":"pass","workflowFile":"unproven","stateRef":"pass","protection":"pass","runRelationship":"unproven"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T13:17:16.164Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: canonical401 (125.08145ms)
+{"rootMode":"canonical403","actual":{"ready":false,"reason":"run-unproven","checks":{"config":"pass","workflowFile":"unproven","stateRef":"pass","protection":"pass","runRelationship":"unproven"},"configured":true,"repositoryId":"synthetic-team/cloud-fixture","checkedAt":"2026-12-01T13:17:16.296Z"}}
+✔ I166 R1 actual Host first sealed seq0 readiness: canonical403 (131.139612ms)
+✔ normal Host receiver check preserves classic protection 404 through the original connector (390.124724ms)
+✔ normal Host receiver check preserves classic protection 403 through the original connector (120.916703ms)
+✔ E09 settings: four frozen sections render from real facts; WB card and 资产工作 MCP copy are gone (144.896844ms)
+✔ E09 settings ②: one-time installation copy, no install/permission controls, workflow details only when ready (82.292853ms)
+✔ E09 settings ③: Host-managed copy, the latest session capabilities, and 尚无会话记录 without one (56.587663ms)
+✔ E09 settings ③: an explicit failure keeps its reason and 重试 only explains the original-task retry (zero outbound) (13.76817ms)
+✔ E09 settings ④: postponed scope lists every frozen item with zero enable controls; remote MCP stays 不可用（本期延期） (13.16325ms)
+✔ E09 settings ①: a verified connection shows the real account and repository scope when the Host provides it (14.260433ms)
+✔ I166 settings ②: trusted repository candidates unlock one explicit bounded check with zero load-time POST (44.136549ms)
+✔ native reply read refuses an old native version without migrating or rewriting its bytes (107.005399ms)
+✔ readonly native adapter refuses duplicate IDs, cycles, missing parents and malformed bytes without altering the source (91.870496ms)
+✔ readonly native adapter never follows a native file link, hardlink or session-directory alias (16.703596ms)
+✔ readonly native adapter rejects user-controlled symlink ancestors on all platforms (15.72816ms)
+✔ isMacOSSystemAlias accepts exact /tmp system alias on darwin (0.278508ms)
+✔ isMacOSSystemAlias accepts exact /var system alias on darwin (0.209645ms)
+✔ isMacOSSystemAlias rejects /tmp on non-darwin platforms (0.1126ms)
+✔ isMacOSSystemAlias rejects incorrect realpath targets (0.108513ms)
+✔ isMacOSSystemAlias rejects user-controlled paths (0.221879ms)
+✔ isMacOSSystemAlias rejects empty or malformed inputs (0.180769ms)
+✔ actual readonly reader accepts exact controlled darwin alias /tmp (1295.339645ms)
+✔ actual readonly reader accepts exact controlled darwin alias /var (776.387745ms)
+✔ actual reader refuses non-darwin aliases before resolving their targets (1845.351746ms)
+✔ actual reader refuses user-controlled ancestors before resolving their targets (977.45944ms)
+✔ actual reader refuses an exact system path with a different resolved target (654.567044ms)
+✔ actual reader preserves its byte budget after accepting a system alias (884.428831ms)
+﹣ real macOS native history remains readable through /tmp after reopening (1.433566ms) # NOT_RUN: requires the actual macOS system alias
+﹣ real macOS native history remains readable through /var after reopening (0.253917ms) # NOT_RUN: requires the actual macOS system alias
+✔ ordinary Task GET re-reads a racing native append and refuses a corrupt original without retrying it (346.387731ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 7922.528706

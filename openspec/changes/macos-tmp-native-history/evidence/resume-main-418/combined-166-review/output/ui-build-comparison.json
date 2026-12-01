@@ -1,0 +1,66 @@
+{
+  "previousBuild": {
+    "schema": 1,
+    "version": "0.1.0-mvp.4",
+    "commit": "6480471dda0b62c8f1ad8012bfe4dc53357abf82",
+    "tree": "eadc26d03c087ebdbabcaf7f2ca64ccb3bd54a07",
+    "builtAt": "2026-12-01T12:59:51.095Z",
+    "dirty": false,
+    "files": [
+      {
+        "path": "assets/favicon-E4MYU2T6.svg",
+        "bytes": 278,
+        "sha256": "95a5a1b4a7f74b683e11655f73fece2a7920dfb0615859cad802513f9acf69c5"
+      },
+      {
+        "path": "assets/main-J3XRLRNB.js",
+        "bytes": 3707673,
+        "sha256": "70f750004a72cf5de088c4dbea326a467a9970516250aa903af8d79f7b2e3f15"
+      },
+      {
+        "path": "assets/main-ZWV7KT4N.css",
+        "bytes": 427868,
+        "sha256": "f5ea77ab1e2ae4104a905638ee1863e5c61ac40f2a859d653ee9f3550e2874a8"
+      },
+      {
+        "path": "index.html",
+        "bytes": 584,
+        "sha256": "cc55595acc5c27959dc650562924162a06f242ec6b928933d4ff0ade204d18a8"
+      }
+    ]
+  },
+  "combinedBuild": {
+    "schema": 1,
+    "version": "0.1.0-mvp.4",
+    "commit": "2096e38847e120e0c3cf6fc6be2fcdf73bd0f0c7",
+    "tree": "3b7af18325f8a4e5f3a467236270528ad2747e54",
+    "builtAt": "2026-12-01T13:17:42.610Z",
+    "dirty": false,
+    "files": [
+      {
+        "path": "assets/favicon-E4MYU2T6.svg",
+        "bytes": 278,
+        "sha256": "95a5a1b4a7f74b683e11655f73fece2a7920dfb0615859cad802513f9acf69c5"
+      },
+      {
+        "path": "assets/main-A7R5O6ZG.js",
+        "bytes": 3707673,
+        "sha256": "70f750004a72cf5de088c4dbea326a467a9970516250aa903af8d79f7b2e3f15"
+      },
+      {
+        "path": "assets/main-ZWV7KT4N.css",
+        "bytes": 427868,
+        "sha256": "f5ea77ab1e2ae4104a905638ee1863e5c61ac40f2a859d653ee9f3550e2874a8"
+      },
+      {
+        "path": "index.html",
+        "bytes": 584,
+        "sha256": "819582e0d39ae85b536e2faef76bf99cf8d4d94e132794643aa49d0f6e36eff4"
+      }
+    ]
+  },
+  "jsCssSvgBytesIdentical": true,
+  "indexOnlyChangedAssetFilename": true,
+  "oldScript": "assets/main-J3XRLRNB.js",
+  "newScript": "assets/main-A7R5O6ZG.js"
+}

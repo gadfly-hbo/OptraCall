@@ -1,0 +1,5 @@
+{
+  "id": 7312308483,
+  "url": "https://github.com/gadfly-hbo/OptraCall/issues/169#issuecomment-7312308483",
+  "body": "PR前真实截图确认记录 · #169 · PM Codex /root\n\n用户在本会话已实际看到固定候选`6480471dda0b62c8f1ad8012bfe4dc53357abf82`的正常恢复1440、原件读取失败/不重发保护1440、窄屏草稿390，并补充展示原Agent建议/工作方式1440及报告与成果1440后，明确回复：**“确认截图，继续开 PR（推荐）”**。\n\n截图均为该候选原Host/官方SDK/loopback合成Provider的真实生产UI，Linux验证，源码与构建6480471、dirty=false。原图与完整运行身份固定在[独立证据归档](https://github.com/gadfly-hbo/OptraCall/blob/f1677b9e6d00c153026f8499f8fe3cd2dc0cb543/openspec/changes/macos-tmp-native-history/evidence/resume-main-418/report.md)及同目录manifest；三宽亮暗完整矩阵由非作者亲自查看。没有用Demo/历史图冒充实际产品，也未将Linux截图冒充Mac实机。\n\n此次是对实际展示候选/范围的截图明确确认，用户本轮合并授权此前已有。Mac专项仍NOT_RUN、工单保持Open的边界已在问题中告知并随回复确认；不记作Mac实机通过/设备采用。按#166→#169顺序集成；若先整合#166新main，须独立核定受影响路径和原截图确认有效性，不自动继承或把旧图写成新提交重新截图。适用门禁齐备后创建PR，actual-head/full CI与merge main push CI另行核对。"
+}
