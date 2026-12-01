@@ -1,0 +1,81 @@
+{
+  "source_base": "07c038dd228deacb35d3be64e1e9dace0f92f959",
+  "environment": "Linux; Node25.9.0 npm11.12.1; fresh npm ci --ignore-scripts; synthetic sessions only",
+  "records": [
+    {
+      "file": "audit-before.json.gz",
+      "raw_sha256": "1087f4948f22fecac73907ebae95ed6de5fc64c22b65cc5cd8747fe8956e25f9",
+      "raw_bytes": 3272
+    },
+    {
+      "file": "audit-before.exit.gz",
+      "raw_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "raw_bytes": 2
+    },
+    {
+      "file": "audit-after.json.gz",
+      "raw_sha256": "6cbb329d63c0ccc6406298e20762bc7a74158fd5157407fec011bacd32c71a10",
+      "raw_bytes": 1761
+    },
+    {
+      "file": "audit-after.exit.gz",
+      "raw_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "raw_bytes": 2
+    },
+    {
+      "file": "npm-ci.log.gz",
+      "raw_sha256": "9f0fb65e9391409028d761c88ff56c0a850ee3ee054313700707a67cd4be3c78",
+      "raw_bytes": 797
+    },
+    {
+      "file": "npm-ci.exit.gz",
+      "raw_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "raw_bytes": 2
+    },
+    {
+      "file": "resolved-after.log.gz",
+      "raw_sha256": "3d1e8b12e7f64b755cde1dc3eea6e0aaf5480c0e939d1430cc3ae25b015debd0",
+      "raw_bytes": 556
+    },
+    {
+      "file": "spawn-compat.log.gz",
+      "raw_sha256": "a73bbd84624057033472a7fa4eb0d476d3268884873c65b7f7393e3090d14b7e",
+      "raw_bytes": 586
+    },
+    {
+      "file": "pi-stdio.log.gz",
+      "raw_sha256": "ff7ac2465fda7456941c48bb980482f5815ea54aa4efd4320c02a24b0e088dce",
+      "raw_bytes": 224
+    },
+    {
+      "file": "affected.log.gz",
+      "raw_sha256": "dc997d44e35537a8a0320a3c751dbfd7b7b432e6ed00178859b6e5a074226281",
+      "raw_bytes": 9394
+    },
+    {
+      "file": "affected.exit.gz",
+      "raw_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "raw_bytes": 2
+    },
+    {
+      "file": "typecheck.log.gz",
+      "raw_sha256": "db5c96b645fff91890872e0b7343c2a3abf00454754bfc578fba7bbce5bbb99d",
+      "raw_bytes": 51
+    },
+    {
+      "file": "boundary.log.gz",
+      "raw_sha256": "107e10d5c225b32308e0748a4172b55923c26b7d460ac459ca5ac310da3f7152",
+      "raw_bytes": 198
+    },
+    {
+      "file": "static-exits.json.gz",
+      "raw_sha256": "cda0ddef4850981644606d70d213ca4269d4ac104c82dce116d650109af400d0",
+      "raw_bytes": 31
+    },
+    {
+      "file": "package-bytes.json.gz",
+      "raw_sha256": "4496eb67224c8f0537bc6fcc5f812ffb0c5e5373d4d1e230dddd7e8a6c3d9944",
+      "raw_bytes": 2081
+    }
+  ]
+}
