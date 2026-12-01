@@ -20,3 +20,5 @@ PM已实际展示#169的正常恢复1440、未知状态拒绝重发1440、窄屏
 证据均为本任务公开源码、官方依赖或明确隔离合成材料。PM为保管责任方；原工作树/复核目录/原始记录不清理。原始.log/.txt按字节保留，格式空白不得美化成不同原文；Markdown/JSON及manifest另行校验。脚本中的独立路径/临时端口属于原复现环境，不是用户设备部署指令。
 
 组合预验另见 [2096增量报告](macos-tmp-native-history/evidence/combined-with-166/report.md) 与其独立manifest：原648已确认的Task范围在2096实际重跑后7张同场景PNG逐字相同，UI/JS/CSS字节不变，可沿用原确认。2096/tree3b7af183是预验身份；最终同步实际main后须核树等价并分别运行最终head/main CI。此子包与原648包平行保存，不修改原648报告或图片。
+
+用户已明确确认648所展示截图并同意开PR（Issue169评论7312308483）。#166 actual-head全量Check46651983504成功并squash到main09220f4120a50588cf2bf58c8a5873d74b05b862；#169最终实际head1ce798fe1e959bd23b981d403f628542b945705e已独立核定全树等于2096，详见[最终映射确认](macos-tmp-native-history/evidence/combined-with-166/final-head-confirmation.md)。原记录中的当时待执行保留历史；实际PR/main CI与当前工单状态由同Issue后续回执记录。

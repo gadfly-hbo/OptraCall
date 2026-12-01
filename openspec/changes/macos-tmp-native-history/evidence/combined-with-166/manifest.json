@@ -9,6 +9,11 @@
       "sha256": "999e91ae207255df17c886f024682b96a2423c38dcb9065dba3387722df26736"
     },
     {
+      "file": "final-head-confirmation.md",
+      "bytes": 2407,
+      "sha256": "dd4c61088e448ae6bebe00b79bb745b4cf03848c5da98d851887f02a2866dded"
+    },
+    {
       "file": "integration-facts.json",
       "bytes": 15937,
       "sha256": "9989407a27eaadc1a8473105327a9408f16c5d670e26709693e4967862c44e8b"
@@ -148,5 +153,7 @@
       "bytes": 10734,
       "sha256": "fa63135b5905d84fde9dc92b122d9d69745c464b65a9ed823f8f503fb4b956b8"
     }
-  ]
+  ],
+  "equivalent_final_head": "1ce798fe1e959bd23b981d403f628542b945705e",
+  "actual_main": "09220f4120a50588cf2bf58c8a5873d74b05b862"
 }
