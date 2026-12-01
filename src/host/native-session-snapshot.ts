@@ -28,9 +28,12 @@ export async function readNativeSessionSnapshot(file: string, directory: string,
   let current = path.resolve(directory);
   while (true) {
     const stat = await fs.lstat(current);
-    // macOS exposes the system /var alias for its own temporary directories.
-    // This exact OS alias is not a project-controlled session link.
-    if (stat.isSymbolicLink() && process.platform === 'darwin' && current === '/var' && await fs.realpath(current) === '/private/var') { current = '/'; continue; }
+    // macOS exposes the system /var and /tmp aliases for its own temporary directories.
+    // These exact OS aliases are not project-controlled session links.
+    if (stat.isSymbolicLink() && process.platform === 'darwin') {
+      if (current === '/var' && await fs.realpath(current) === '/private/var') { current = '/'; continue; }
+      if (current === '/tmp' && await fs.realpath(current) === '/private/tmp') { current = '/'; continue; }
+    }
     if (!stat.isDirectory() || stat.isSymbolicLink()) return bad();
     const parent = path.dirname(current); if (parent === current) break; current = parent;
   }

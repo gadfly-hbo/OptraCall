@@ -80,3 +80,26 @@ test('readonly native adapter never follows a native file link, hardlink or sess
   await assert.rejects(readNativeSessionSnapshot(path.join(alias, 'original.jsonl'), alias, project.rootPath));
   assert.deepEqual(await fs.readFile(original), bytes);
 });
+
+test('readonly native adapter rejects user-controlled symlink ancestors on all platforms', async t => {
+  // Verifies that user-controlled symlinks are rejected regardless of platform.
+  // The macOS /tmp and /var system aliases are exact exceptions only for darwin.
+  // Mac-specific /tmp alias behavior requires real Mac hardware verification (NOT_RUN here).
+  const { project, task } = await fixture(t), sessionId = randomUUID(), timestamp = new Date().toISOString();
+  const bytes = Buffer.from(JSON.stringify({ type: 'session', version: 3, id: sessionId, timestamp, cwd: project.rootPath }) + '\n');
+  const original = path.join(task.sessionDirectory, 'original.jsonl');
+  await fs.writeFile(original, bytes);
+
+  // Create a symlink chain: user-controlled dir -> session dir
+  // This should be rejected on all platforms (not a system alias)
+  const userAlias = path.join(path.dirname(task.sessionDirectory), 'user-controlled-alias');
+  await fs.symlink(task.sessionDirectory, userAlias);
+  t.after(() => fs.unlink(userAlias).catch(() => {}));
+
+  await assert.rejects(
+    readNativeSessionSnapshot(path.join(userAlias, 'original.jsonl'), userAlias, project.rootPath),
+    /session_history_unavailable/,
+    'user-controlled symlink should be rejected on all platforms'
+  );
+  assert.deepEqual(await fs.readFile(original), bytes);
+});
