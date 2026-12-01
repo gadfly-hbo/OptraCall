@@ -1,4 +1,5 @@
 import type { ExternalWorkProposal } from '../external-work-proposal.ts';
+import { ExternalProposalError, parseExternalWorkProposal } from '../external-work-proposal.ts';
 import type { NativeMessage } from './project-types.ts';
 
 /**
@@ -43,6 +44,23 @@ function asProposal(value: unknown): ExternalWorkProposal | undefined {
   return value as unknown as ExternalWorkProposal;
 }
 
+/** Locate a schema failure from the matching native call, never by echoing SDK error text. */
+function nativeProposalError(messages: NativeMessage[], resultIndex: number, requestId: string): ExternalProposalErrorView {
+  const result = messages[resultIndex]!;
+  for (let index = resultIndex - 1; index >= 0; index--) {
+    const message = messages[index]!;
+    if (message.role !== 'assistant' || message.nativeRequestId !== requestId || !Array.isArray(message.content)) continue;
+    const call = message.content.find(part => part.type === 'toolCall' && part.id === result.toolCallId && part.name === 'external_work_propose');
+    if (!call) continue;
+    try { parseExternalWorkProposal(call.arguments as Record<string, unknown>); }
+    catch (error) {
+      if (error instanceof ExternalProposalError) return { code: error.code, ...(error.field ? { field: error.field } : {}), message: error.message };
+    }
+    break;
+  }
+  return { code: 'external_proposal_tool_error', message: '本轮外派建议未准备成功；请查看对话中的原工具错误，让原 Agent 修正参数后重试。' };
+}
+
 export function readExternalProposalState(input: ExternalProposalStateInput): ExternalProposalView {
   const messages = Array.isArray(input.messages) ? input.messages : [];
   for (let index = messages.length - 1; index >= 0; index -= 1) {
@@ -54,7 +72,9 @@ export function readExternalProposalState(input: ExternalProposalStateInput): Ex
     // R6.2: only a result carrying this run's identity may speak for this round. An older failure
     // (previous run) or an identity-less/unreadable payload is skipped, so the search continues to
     // this round's own result; history stays in the original native record.
-    const requestId = typeof record?.requestId === 'string' ? record.requestId : '';
+    const payloadRequestId = typeof record?.requestId === 'string' ? record.requestId : '';
+    const requestId = message.nativeRequestId || payloadRequestId;
+    if (message.nativeRequestId && payloadRequestId && message.nativeRequestId !== payloadRequestId) continue;
     const currentRun = requestId !== '' && requestId === input.lastRunRequestId;
     if (message.isError === true) {
       // Another task's error payload is never this task's failure.
@@ -62,6 +82,7 @@ export function readExternalProposalState(input: ExternalProposalStateInput): Ex
         || (typeof record?.taskId === 'string' && record.taskId !== input.taskId)) continue;
       if (!currentRun) continue;
       const structured = record && record.type === 'optracall.external-work-proposal-error' ? record : undefined;
+      if (!structured && message.nativeRequestId) return { state: 'failed', error: nativeProposalError(messages, index, requestId) };
       return {
         state: 'failed',
         error: {

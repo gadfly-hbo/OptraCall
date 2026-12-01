@@ -87,6 +87,8 @@
 - `tests/external-dispatch-v2*.test.ts`、`tests/external-settings-v2-ui.test.ts`、`tests/external-agent-port-host.test.ts`、`tests/external-work-issue*.test.ts`、`tests/external-publish*.test.ts` 及新增定向测试
 - 本变更目录 `openspec/changes/task-market-authorization-facts/`
 
+PM二审必要适配：`src/agent/context-presentation.ts` 的既有原生只读展示投影、`src/host/ui/project-types.ts` 的可选投影字段，以及直接SDK/投影回归。用于落实原R2/R6.2，不新增会话权威、权限、持久化或用户操作；Interface v3、原project-task owner/profile及生命周期不变。
+
 禁止：官方 SDK 包、`src/host/cloud-work-receiver/**` 的可信门禁、会员包权限、无关模块。
 
 ## 5. 关键边界
@@ -106,3 +108,15 @@
 ## 7. 未决问题
 
 - 可见性未知、建议失败、额度行是否属于“新增实质 UI 状态”需在冻结 Demo 阅读后判断；若属于，先补最小 Demo 并取得用户确认后再编码。
+
+## 8. PM二审：官方SDK预校验失败的原生归属
+
+R6与本节优先于前文R1/R5中已被首审推翻的“覆盖客户端值”表述；早期规格文字作为取舍历史保留，当前确认/发布必须失败关闭。
+
+独立复核在817851c（R1候选整合main5202459）证实：官方Pi会在Host port前拒绝缺summary的参数。此类原native错误没有业务payload requestId，原helper会漏报失败，甚至沿用同轮较早成功。保留原候选、失败和原native，不改写为通过。
+
+- 复用原`optracall.run` started/settled、实际session与assistant/toolResult的准确工具调用关联，在既有只读投影追加可选`nativeRequestId`。缺边界、异会话、错call、settled后迟到或相同字节多义结果不猜归属。
+- helper以该原生归属识别当前SDK失败；从匹配的原assistant工具参数复用既有`parseExternalWorkProposal`定位code/field，保留原错误供Agent正常纠正。不把SDK错误中的参数全文复制到卡片，不补造业务内容。
+- 同轮先成功再SDK失败显示failed，修正成功显示current；新轮未准备时旧失败不冒充当前，原成功仍可标stale。重开历史与实时快照共用原投影；读取不发模型请求、不创建grant/work或占额度。
+- 官方SDK、必填schema、原消息及JSONL字节保持。该投影是原记录展示元数据，不成为运行或授权身份来源；不增加Host分析流程或重试循环。
+- 真实SDK永久回归覆盖上述同轮/跨轮、原件保全、重开与零副作用；共享投影原用户文字/assistant原生引用及受影响消费者分别回归。适用UI须在修正候选重新实跑并独立复核，PR前截图确认仍待用户。
