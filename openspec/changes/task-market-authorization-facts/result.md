@@ -36,10 +36,23 @@
 
 ## 2026-12-01 · 检查结果
 
-- 定向测试：`node --test tests/external-agent-port-host.test.ts tests/external-dispatch-v2.test.ts tests/external-publish.test.ts tests/external-work-issue.test.ts tests/external-repository-facts.test.ts tests/external-proposal-state.test.ts tests/external-dispatch-facts-ui.test.ts tests/external-settings-v2-ui.test.ts` → 78 PASS / 0 FAIL。
-- 完整门禁：`npm run check` → `check:agent-sessions` PASS；`npm test` 4379 项 / 4266 PASS / 0 FAIL / 113 SKIP；`npm run build` 成功（`07c038d+local-changes`）。
-- 依赖审计：`npm audit --audit-level=high` exit 1，命中已知 #171 cross-spawn（critical）经 Pi SDK 链路及 minimatch（moderate）；未改 SDK、未改审计阈值，按总单约定另单跟踪。
-- 未验证：真实 GitHub repository 元数据读取、真实模型/业务数据、PR/CI、设备运行采用。
+- 定向测试：`node --test tests/external-agent-port-host.test.ts tests/external-dispatch-v2.test.ts tests/external-publish.test.ts tests/external-work-issue.test.ts tests/external-repository-facts.test.ts tests/external-proposal-state.test.ts tests/external-dispatch-facts-ui.test.ts tests/external-settings-v2-ui.test.ts` → 78 PASS / 0 FAIL（独立预检修复后 `external-repository-facts.test.ts` 11/11 PASS）。
+- 完整门禁：`npm run check` → `check:agent-sessions` PASS；`npm test` 4380 项 / 4267 PASS / 0 FAIL / 113 SKIP；`npm run build` 成功（最终 SHA 见提交）。完整输出：`evidence/red-green/full-check-03.log`。
+- 依赖审计：`npm audit --audit-level=high` exit 1，命中已知 #171 cross-spawn（critical）经 Pi SDK 链路及 minimatch（moderate）；未改 SDK、未改审计阈值，按总单约定另单跟踪。日志：`evidence/red-green/audit-01.log`。
+- 未验证：真实 GitHub repository 元数据读取（真实平台联调）、真实模型/业务数据、PR/CI、设备运行采用、用户对真实产品截图的明确确认（待 PM 在 PR 前展示）。
+
+## 2026-12-01 · 独立预检（作者侧）与修复
+
+- 「SDD·TDD 独立复核者」全量档预检报告：`evidence/independent-precheck-01/report.md`。结论：**待验证（无阻断）**；规格 R1–R5、TDD 真实性、变异测试、硬约束均通过。
+- 重要 I1（事实 seam 正向链路缺端到端用例）已补：`tests/external-repository-facts.test.ts` 新增「trusted binding → connector read → exact mapping → authorize fact」正向用例。
+- 重要 I2（旧已核验连接不含 `search_repositories` 时可见性记 unknown；真实 public/private 召回 NOT_RUN）记录为外部验证边界：旧连接需重新核验；真实 GitHub 召回仍 NOT_RUN。
+- 建议 S1（文末换行）已修；S2 已保存完整 `full-check-02.log`；S3（逐仓 search 速率）记为后续考量；S4（额度行当前入口用默认常量）按本入口准确，未来新增更低策略入口需改读有效策略。
+
+## 2026-12-01 · 真实产品同视口对照
+
+- 隔离 `createHost` + 合成 GitHub MCP 上游启动真实产品入口，实际操作任务页、工作方式卡、授权抽屉、设置页；三宽 1440/1024/390 × 亮暗截图与 DOM 实测见 `evidence/product-comparison/report.md`。
+- 对照发现生产缺口：`enforceGithubRepository` 未把 `search_repositories` 视为精确仓库查询，真实产品可见性显示 unknown。已修 `src/host/service-connection-mcp.ts` 并在测试后端补同一生产门禁；修复后真实产品显示 `可见性：public` 与真实额度行。
+- 真实产品截图：`product-task-1440-light.png`、`product-drawer-*.png`（6）、`product-settings-*.png`（6）。用户对这些截图的明确确认仍待 PM 在 PR 前展示。
 
 ## 2026-12-01 · 实现轮（SDD·TDD 实现者）
 

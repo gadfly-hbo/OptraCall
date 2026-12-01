@@ -280,6 +280,7 @@ test('R1: the Issue body states the recorded visibility; unknown is written as H
 
 test('R1: the new repository-metadata read stays inside the original binding, exact repository and read scope', async t => {
   const { ServiceConnectionManager } = await import('../src/host/service-connection-manager.ts');
+  const { enforceGithubRepository } = await import('../src/host/service-connection-mcp.ts');
   const root = await mkdtemp(path.join(os.tmpdir(), 'optracall-repo-read-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const calls: Array<{ toolName: string; arguments: Record<string, unknown> }> = [];
@@ -288,7 +289,12 @@ test('R1: the new repository-metadata read stays inside the original binding, ex
   ];
   const manager = new ServiceConnectionManager({ dataRoot: root, invalidate: async () => {}, assertOwner: async () => {}, backend: {
     verify: async () => ({ accountId: '42', accountLabel: 'fixture-account', scopes: ['read'], tools, repositories: ['example-org/work'] }),
-    invoke: async (input: { toolName: string; arguments: Record<string, unknown> }) => { calls.push({ toolName: input.toolName, arguments: input.arguments }); return { structuredContent: { items: [{ full_name: REPOSITORY, visibility: 'public' }] } }; },
+    invoke: async (input: { connection: { repositories?: string[] }; toolName: string; arguments: Record<string, unknown> }) => {
+      // Simulate the production backend's repository gate; the earlier fake backend bypassed it.
+      enforceGithubRepository({ repositories: input.connection.repositories }, input.toolName, input.arguments);
+      calls.push({ toolName: input.toolName, arguments: input.arguments });
+      return { structuredContent: { items: [{ full_name: REPOSITORY, visibility: 'public' }] } };
+    },
     close: async () => {},
   } });
   await manager.init();
@@ -307,4 +313,37 @@ test('R1: the new repository-metadata read stays inside the original binding, ex
   assert.equal(outside.outcome, 'rejected');
   assert.equal(outside.code, 'service_repository_outside_scope');
   assert.equal(calls.length, 1, 'every refusal happens before the connector');
+});
+
+test('R1: the host-route fact chain is positive end-to-end — trusted binding → connector read → exact mapping → authorize fact', async t => {
+  const { ServiceConnectionManager } = await import('../src/host/service-connection-manager.ts');
+  const { enforceGithubRepository } = await import('../src/host/service-connection-mcp.ts');
+  const root = await mkdtemp(path.join(os.tmpdir(), 'optracall-repo-route-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const tools = [
+    { name: 'search_repositories', semanticName: 'search_repositories', scope: 'read' as const, action: 'read' as const, write: false, requiresConfirmation: false, inputSchema: { type: 'object', properties: { query: { type: 'string' } }, required: ['query'], additionalProperties: false } },
+  ];
+  const manager = new ServiceConnectionManager({ dataRoot: root, invalidate: async () => {}, assertOwner: async () => {}, backend: {
+    verify: async () => ({ accountId: '42', accountLabel: 'fixture-account', scopes: ['read'], tools, repositories: [REPOSITORY] }),
+    invoke: async (input: { connection: { repositories?: string[] }; toolName: string; arguments: Record<string, unknown> }) => {
+      enforceGithubRepository({ repositories: input.connection.repositories }, input.toolName, input.arguments);
+      return { structuredContent: { items: [{ full_name: REPOSITORY, visibility: 'public' }] } };
+    },
+    close: async () => {},
+  } });
+  await manager.init();
+  t.after(async () => { await manager.close().catch(() => {}); });
+  const saved = await manager.save('github', { expectedRevision: 0, config: { scopes: ['read'], repositories: [REPOSITORY] }, credentials: { accessToken: 'synthetic-secret-123' } });
+  const verified = await manager.verify('github', saved.connection.revision);
+  const binding = await manager.binding('github', { expectedConnectionRevision: verified.connection.revision, scopes: ['read'], repositories: [REPOSITORY] });
+  // The same composition the host route uses: dispatchHostRead over the real binding, then exact mapping.
+  const repositoryFact = async (_projectId: string, _taskId: string, repositoryId: string) => {
+    const result = await manager.dispatchHostRead(binding, { repositoryId, tool: 'search_repositories', searchText: repositoryId });
+    if (result.outcome !== 'succeeded') return { visibility: 'unknown' as const };
+    const visibility = repositoryVisibilityFromMetadata((result as { value: unknown }).value, repositoryId);
+    return visibility === 'unknown' ? { visibility } : { visibility, checkedAt: iso(T0) };
+  };
+  const { dispatch } = await fixture(t, { repositoryFact });
+  const { grant } = await dispatch.authorize('project-1', 'task-1', v2Input({ repository: { stableId: REPOSITORY, visibility: 'private' } }));
+  assert.equal(grant.repository.visibility, 'public', 'the positive chain records the connector fact, not the client claim');
 });

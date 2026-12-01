@@ -110,6 +110,12 @@ export function catalogServiceTools(connection: Pick<ServiceConnection, 'service
 export function enforceGithubRepository(connection: Pick<ServiceConnection, 'repositories'>, toolName: string, args: Record<string, unknown>): void {
   const allowed = new Set(connection.repositories?.map(repo => repo.toLowerCase()) ?? []);
   if (!allowed.size) throw new ServiceConnectionError('service_repository_required', 403);
+  if (toolName === 'search_repositories') {
+    // Issue #167 R1: repository metadata is read for one exact bound repository only.
+    const query = args.query;
+    if (typeof query !== 'string' || !allowed.has(query.toLowerCase())) throw new ServiceConnectionError('service_repository_outside_scope', 403);
+    return;
+  }
   if (['search_issues', 'search_pull_requests', 'search_code'].includes(toolName)) {
     const query = args.query;
     if (typeof query !== 'string' || query.length > 16000 || /[()\\]/.test(query) || /\b(?:OR|NOT)\b/i.test(query) || /(?:^|\s)(?:user|org|enterprise):/i.test(query)) throw new ServiceConnectionError('service_repository_outside_scope', 403);
