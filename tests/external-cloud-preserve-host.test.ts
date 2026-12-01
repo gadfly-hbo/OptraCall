@@ -53,7 +53,7 @@ type CloudState = {
   tip: string; tree: string; blob: string; runSha: string; reads: number; evidencePaths: string[];
 };
 
-async function startCloudHost(t: TestContext, label: string, opts: { receiverConfig?: boolean; personalProtection?: 403 | 404 } = {}) {
+async function startCloudHost(t: TestContext, label: string, opts: { receiverConfig?: boolean; personalProtection?: 403 | 404; rootMode?: 'canonical200' | 'canonical404' | 'other404' | 'canonical401' | 'canonical403' } = {}) {
   const root = await mkdtemp(path.join(os.tmpdir(), `optracall-e06-host-${label}-`));
   const dataRoot = path.join(root, 'host'), projectsRoot = path.join(root, 'projects');
   const pat = `synthetic-e06-${randomUUID()}`;
@@ -87,6 +87,12 @@ async function startCloudHost(t: TestContext, label: string, opts: { receiverCon
         if (opts.personalProtection && /\/rulesets\/[12]$/.test(route)) {
           const id = Number(route.split('/').at(-1));
           json({ id, target: 'branch', source_type: 'Repository', source: REPO, enforcement: 'active', rules: id === 1 ? [{ type: 'update' }] : [{ type: 'deletion' }, { type: 'non_fast_forward' }], bypass_actors: id === 1 ? [{ actor_id: 77, actor_type: 'Integration', bypass_mode: 'always' }] : [] }); return;
+        }
+        const rootSha = opts.rootMode === 'other404' ? '2'.repeat(40) : '4b825dc642cb6eb9a060e54bf8d69288fbee4904';
+        if (opts.rootMode && route.endsWith(`/commits/${'1'.repeat(40)}`)) { json({ sha: '1'.repeat(40), commit: { message: 'installed empty root', tree: { sha: rootSha } }, parents: [] }); return; }
+        if (opts.rootMode && route.endsWith(`/git/trees/${rootSha}`)) {
+          if (opts.rootMode === 'canonical200') { json({ tree: [], truncated: false }); return; }
+          response.writeHead(opts.rootMode === 'canonical403' ? 403 : opts.rootMode === 'canonical401' ? 401 : 404).end('{}'); return;
         }
         const platform = platformFromState({ stateJson: state.stateJson, tip: state.tip, config: receiverConfig, files: 'deliveryFiles' in state ? state.deliveryFiles : {} });
         const fact = platform.response(endpoint);
@@ -333,6 +339,30 @@ test('E06 host (c): product-default missing receiver config keeps the snapshot u
   assert.equal(out.pull.report.preserve.skipped, 'unproven', 'an unproven snapshot performs zero preservation');
   assert.equal((await f.ledger.listDeliveries(workId)).length, 0);
   assert.equal(await dirExists(path.join(f.dataRoot, 'external-delivery', workId)), false);
+});
+
+test('I166: settings exposes the verified repository scope without an implicit GitHub receiver check', async t => {
+  const f = await startCloudHost(t, 'settings-repository-candidates');
+  const reads = f.state.reads;
+  const evidencePaths = [...f.state.evidencePaths];
+  const view = await (await f.request('/api/external-dispatch/settings')).json();
+  assert.equal(view.core.github.verified, true);
+  assert.deepEqual(view.core.github.repositories, [REPO]);
+  assert.equal(view.cloudReceiver.ready, false);
+  assert.equal(f.state.reads, reads, 'GET settings only uses local connection and cached diagnostic facts');
+  assert.deepEqual(f.state.evidencePaths, evidencePaths, 'GET settings performs zero GitHub evidence reads');
+});
+
+for (const rootMode of ['normal', 'canonical200', 'canonical404', 'other404', 'canonical401', 'canonical403'] as const) test(`I166 R1 actual Host first sealed seq0 readiness: ${rootMode}`, async t => {
+  const f = await startCloudHost(t, `canonical-${rootMode}`, rootMode === 'normal' ? {} : { rootMode });
+  assert.equal(JSON.parse(f.state.stateJson).seq, 0, 'this is the first sealed register state, not a later tip that skips genesis');
+  const check = await (await f.request('/api/external-dispatch/receiver-check', 'POST', { repositoryId: REPO })).json();
+  console.log(JSON.stringify({ rootMode, actual: check.cloudReceiver }));
+  assert.equal(check.cloudReceiver.ready, ['normal', 'canonical200', 'canonical404'].includes(rootMode), 'only the exact canonical empty-tree 404 is compatible through the real Host callback');
+  if (rootMode !== 'normal') {
+    const rootSha = rootMode === 'other404' ? '2'.repeat(40) : '4b825dc642cb6eb9a060e54bf8d69288fbee4904';
+    assert.ok(f.state.evidencePaths.includes(`/repos/${REPO}/git/trees/${rootSha}`), 'the real evidence callback reads the exact configured genesis tree');
+  }
 });
 
 for (const status of [404, 403] as const) test(`normal Host receiver check preserves classic protection ${status} through the original connector`, async t => {

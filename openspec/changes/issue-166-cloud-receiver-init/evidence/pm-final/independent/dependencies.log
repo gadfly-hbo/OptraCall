@@ -1,0 +1,5 @@
+optracall@0.1.0-mvp.4 /workspace/OptraCall-166-r2-review
+├─┬ @earendil-works/pi-coding-agent@1.4.0
+│ └── @earendil-works/pi-ai@1.4.0
+└── @modelcontextprotocol/sdk@1.32.2
+

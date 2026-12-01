@@ -1,0 +1,46 @@
+✔ E05 host (a): zero connector reads after ready/page-open/timer — the old default polling is gone (4414.31525ms)
+✔ E05 host (b): a successful POST pull persists the cloud snapshot projection (547.950667ms)
+✔ E05 host (c): a second pull while one is in flight is refused 409 sync_in_progress (691.76875ms)
+✔ E05 host (d): an account change (grant account ≠ binding account) is refused with zero connector reads (772.546125ms)
+✔ E05 host (e): cancelling an in-flight pull keeps the previous lastSuccess and records lastAttempt=cancelled (1272.156625ms)
+✔ E05 host (f): a superseded (late) round never overwrites the newer round snapshot (658ms)
+✔ PM: standard embedded-resource MCP content is decoded; an isError result never becomes evidence (1.422333ms)
+✔ PM: UNKNOWN initial create resolves only one exact bounded read match (0 matches), with zero resend (133.888125ms)
+✔ PM: UNKNOWN initial create resolves only one exact bounded read match (1 matches), with zero resend (163.556375ms)
+✔ PM: UNKNOWN initial create resolves only one exact bounded read match (2 matches), with zero resend (114.869041ms)
+✔ E06: the preservation report is persisted on the cloud pull record so a later GET still shows failed/unpreserved deliveries (182.513458ms)
+✔ E05 item5: preflight refusals reject with zero connector reads (209.543792ms)
+✔ PM: cancel intent and expired external grant do not revoke historical Task read permission (195.190333ms)
+✔ E05 item5: edited issue body (hash mismatch) fails closed as issue_body_changed (78.500667ms)
+✔ E05 item5: pull request is refused as work-not-pullable (85.879209ms)
+✔ E05 item5: issue author not the registered publisher fails closed as account_changed (136.92225ms)
+✔ E05 item4: default null receiver config yields an unproven snapshot (receiver-config-missing) (210.580709ms)
+✔ E05 item4: a fully proven state verifies with a matching config and run relationship (150.384542ms)
+✔ E05 item4: missing receiver job seal stays unproven even with a real run (actor is not the writer) (185.8795ms)
+✔ E05 item4: an unrelated ACK cannot invalidate or impersonate independently signed platform evidence (145.46325ms)
+✔ E05 item4: untrusted writer keeps the snapshot unproven (never verified) (161.05525ms)
+✔ E05 item4: missing cloud state fails as cloud_state_missing without a snapshot (136.803875ms)
+✔ E05 item4: an invalid cloud read shape fails closed (no guessing) (167.449417ms)
+✔ E05 item6: repeated pull dedupes cloud events and never re-registers inbox facts (250.702667ms)
+✔ E05 item7: a later failure keeps the old lastSuccess and only updates lastAttempt (130.313917ms)
+✔ E05 item8: concurrent pull of the same work is refused sync_in_progress (409) (99.531458ms)
+✔ E05 item8: a cancelled round that is superseded never overwrites the new round (late response discarded) (142.486541ms)
+✔ E05 item8: cancelling an in-flight (current) round records lastAttempt=cancelled without a snapshot (80.207541ms)
+✔ E05 item9: a cloud-accepted on-time delivery pulled 5h later stays late=false with a separate pulledAt (137.183583ms)
+✔ E05 item9: a cloud late-delivery stays late=true in the projection (88.998708ms)
+✔ E05 item10: an epoch/binding change mid-read fails as binding_changed with zero partial writes (83.867959ms)
+✔ E05 item10: an account change detected before persistence refuses with account_changed (82.664333ms)
+✔ E05 item10: an account change at the pre-persistence check leaves zero partial writes (no inbox facts, UNKNOWN stays unknown) (172.134917ms)
+✔ E05 item11: unknown publications are reconciled read-only from this round data with zero writes (143.758167ms)
+✔ E05 item12: onDeliveryPulled is never called in E05 (deliveries stay pending, never preserved) (120.627917ms)
+✔ E05 item2: comment pagination is bounded at 5 pages of 100 (179.732625ms)
+✔ PM: a first pull of another work cannot bypass this instance’s already observed repository history (288.7035ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10570.221708
+pull_exit=0

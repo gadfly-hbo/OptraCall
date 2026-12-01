@@ -19,7 +19,9 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { CloudWorkReceiver } from '../../src/host/cloud-work-receiver/receiver.ts';
-import { createGitHubRestAdapter } from '../../src/host/cloud-work-receiver/github-rest.ts';
+import { createGitHubRestAdapter, GitHubRestError } from '../../src/host/cloud-work-receiver/github-rest.ts';
+import { CloudRefConflictError } from '../../src/host/cloud-work-receiver/types.ts';
+import { ExternalWorkError } from '../../src/host/external-work-types.ts';
 import { createReceiverAppToken } from '../../src/host/cloud-work-receiver/github-app-token.ts';
 import { parseCloudReceiverConfigurationJson } from '../../src/host/cloud-work-receiver/config.ts';
 import type {
@@ -64,6 +66,8 @@ export type CloudReceiverEntryOutcome = {
   status: 'processed' | 'skipped' | 'failed';
   exitCode: 0 | 1;
   reason?: string;
+  stage?: string;
+  httpStatus?: number;
   summary?: {
     issueNumber: number;
     registered: boolean;
@@ -72,6 +76,53 @@ export type CloudReceiverEntryOutcome = {
     stateCommit: string | null;
   };
 };
+
+type ReceiverFailureDiagnostic = { reason: string; stage?: string; httpStatus?: number };
+
+const REST_STAGES = new Set([
+  'user.read', 'git.ref.read', 'git.ref.create', 'git.ref.update', 'git.commit.read', 'git.commit.create',
+  'git.tree.read', 'git.tree.create', 'git.blob.read', 'git.blob.create', 'issue.read',
+  'issue.comments.read', 'issue.comment.create', 'actions.run.read',
+]);
+const EXTERNAL_FAILURES: Record<string, { reason: string; stage?: string }> = {
+  cloud_receiver_rest_payload_invalid: { reason: 'github-payload-invalid' },
+  cloud_receiver_request_aborted: { reason: 'github-request-aborted' },
+  cloud_receiver_response_too_large: { reason: 'github-response-too-large' },
+  cloud_receiver_rest_config_invalid: { reason: 'config-invalid' },
+  cloud_receiver_config_invalid: { reason: 'config-invalid' },
+  cloud_receiver_cas_exhausted: { reason: 'state-cas-exhausted', stage: 'git.ref.update' },
+  cloud_receiver_state_ref_missing: { reason: 'state-ref-missing', stage: 'git.ref.read' },
+  cloud_receiver_state_corrupt: { reason: 'state-corrupt' },
+  cloud_receiver_parent_unproven: { reason: 'state-parent-unproven' },
+  cloud_receiver_created_commit_unproven: { reason: 'created-commit-unproven', stage: 'git.commit.create' },
+  cloud_receiver_finalization_unproven: { reason: 'finalization-unproven' },
+  cloud_receiver_finalization_invalid: { reason: 'finalization-invalid' },
+  cloud_receiver_finalization_not_synchronous: { reason: 'finalization-not-synchronous' },
+  cloud_receiver_proof_unconfigured: { reason: 'proof-unconfigured' },
+  cloud_receiver_writer_untrusted: { reason: 'writer-untrusted' },
+  cloud_receiver_register_failed: { reason: 'register-failed' },
+  cloud_receiver_clock_unproven: { reason: 'clock-unproven' },
+};
+
+function httpStatus(value: number): number | undefined {
+  return Number.isInteger(value) && value >= 400 && value <= 599 ? value : undefined;
+}
+
+function failureDiagnostic(error: unknown): ReceiverFailureDiagnostic {
+  if (error instanceof ReceiverEntryError) return { reason: error.reason };
+  if (error instanceof GitHubRestError) {
+    const reason = error.status === 401 || error.status === 403 ? 'github-permission-denied'
+      : error.status === 404 ? 'github-object-missing'
+        : error.status === 409 || error.status === 422 ? 'github-write-conflict'
+          : error.status === 429 ? 'github-rate-limited' : 'github-http-error';
+    return { reason, ...(REST_STAGES.has(error.endpoint) ? { stage: error.endpoint } : {}), ...(httpStatus(error.status) === undefined ? {} : { httpStatus: httpStatus(error.status)! }) };
+  }
+  if (error instanceof CloudRefConflictError) return { reason: 'state-cas-conflict', stage: 'git.ref.update', httpStatus: 409 };
+  if (error instanceof ExternalWorkError && EXTERNAL_FAILURES[error.code]) {
+    return { ...EXTERNAL_FAILURES[error.code]!, ...(httpStatus(error.status) === undefined ? {} : { httpStatus: httpStatus(error.status)! }) };
+  }
+  return { reason: 'receiver-error' };
+}
 
 export type IssueCommentEventFile = {
   action: 'created' | 'edited' | 'deleted';
@@ -250,13 +301,10 @@ export async function runCloudWorkReceiverEntry(options: {
     }
     return { status: 'processed', exitCode: 0, summary };
   } catch (error) {
-    if (error instanceof ReceiverEntryError) {
-      emit(`failed: ${error.reason}`);
-      return { status: 'failed', exitCode: 1, reason: error.reason };
-    }
-    // 不回显任意错误消息：第三方/网络错误文本可能携带 URL、令牌上下文或正文。
-    emit('failed: receiver-error');
-    return { status: 'failed', exitCode: 1, reason: 'receiver-error' };
+    const diagnostic = failureDiagnostic(error);
+    // 只输出白名单分类、阶段与数字状态；不回显任意错误消息、URL 或正文。
+    emit(`failed: ${diagnostic.reason}${diagnostic.stage ? ` stage=${diagnostic.stage}` : ''}${diagnostic.httpStatus === undefined ? '' : ` http=${diagnostic.httpStatus}`}`);
+    return { status: 'failed', exitCode: 1, reason: diagnostic.reason, ...(diagnostic.stage ? { stage: diagnostic.stage } : {}), ...(diagnostic.httpStatus === undefined ? {} : { httpStatus: diagnostic.httpStatus }) };
   }
 }
 

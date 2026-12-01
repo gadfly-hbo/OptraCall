@@ -1,0 +1,41 @@
+✔ PM: real protection shapes prove exact users/apps and enabled flags; team or admin bypass fails closed (1.317167ms)
+✔ 请求使用官方 REST 头：Accept、X-GitHub-Api-Version=2026-03-10、Bearer 令牌、User-Agent (129.213708ms)
+✔ 凭据脱敏：HTTP 失败错误不携带令牌、URL 查询或响应正文 (0.337583ms)
+✔ updateRef：force=true 直接拒绝且零请求；PATCH 恒 force:false；422/409→CloudRefConflictError (0.67725ms)
+✔ updateRef：runtime refuses a missing ref; only explicit installation may initialize it (11.569833ms)
+✔ git 数据面映射：readRef 404→null、readCommit/readTree/readBlob 参数与解码、truncated 失败关闭 (56.307667ms)
+✖ I166: only the canonical empty tree 404 is empty; every other tree 404 stays a staged REST failure (1.2755ms)
+✔ 写入面参数：createBlob/createTree/createCommit 的 POST 端点与请求体 (7.419209ms)
+✔ readIssue/readComments/createComment：字段映射、PR 标记、404→null (1.462084ms)
+✔ readComments：per_page=100 分页合并、有界页数、字段与 edited 状态派生 (1.332333ms)
+✔ 超时与取消：每请求超时、外部 AbortSignal 生效，中止后不返回部分数据 (44.389167ms)
+✔ 响应字节上限：超限立即中止并失败关闭，不返回内容 (0.477542ms)
+✔ readRun：映射真实 run/event/workflow/headSHA 与受信 writerId；不可得即 null（显示名不是身份） (0.35025ms)
+✔ readRun：/user 解析结果缓存（不重复请求）；解析失败返回 null 不猜测写者 (0.268833ms)
+✔ 集成：register+claim 经 REST 桥完成，先持久后 ACK，force 恒 false，422 冲突重读重算 (117.374583ms)
+✔ I166 integration: a pinned zero-parent canonical empty-tree genesis accepts the first state and becomes ready (19.172875ms)
+✔ production REST restart proves old exact job markers and recovers only the lost ACK after the lease expires (62.702417ms)
+✔ 集成：run 不可读或写者不受信时失败关闭，零状态写入、零评论 (0.279958ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 859.803042
+
+✖ failing tests:
+
+test at tests/cloud-work-receiver-rest.test.ts:190:1
+✖ I166: only the canonical empty tree 404 is empty; every other tree 404 stays a staged REST failure (1.2755ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-166-cloud-receiver-init/.local/issue-166-independent-review/mutant/tests/cloud-work-receiver-rest.test.ts:193:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }

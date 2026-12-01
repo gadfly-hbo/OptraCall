@@ -1,0 +1,41 @@
+✔ unconfigured or incomplete trust domains stay unready with zero reads and zero writes (2.27375ms)
+✔ empty installed genesis remains unready until the maintainer validates a real comment-triggered synthetic Issue (0.23975ms)
+✖ I166: the original Host connector recognizes only the canonical empty-tree absence (0.277166ms)
+✔ I166 negative controls: a materialized placeholder, wrong genesis or non-zero-parent root is never accepted (0.15ms)
+✔ the exact current sealed state proves setup read-only; generic assertions about a run are insufficient (20.888666ms)
+✔ readiness refuses ref-missing without installing or writing (1.736083ms)
+✔ readiness refuses ref-unreadable without installing or writing (0.765208ms)
+✔ readiness refuses protection without installing or writing (0.618375ms)
+✔ readiness refuses workflow without installing or writing (0.654459ms)
+✔ readiness refuses writer without installing or writing (0.624375ms)
+✔ readiness refuses code without installing or writing (0.5275ms)
+✔ readiness refuses repository-id without installing or writing (1.671625ms)
+✔ readiness refuses genesis without installing or writing (1.376792ms)
+✔ dispatch-only setup does not pretend the normal issue_comment trigger was verified (1.621ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 601.194042
+
+✖ failing tests:
+
+test at tests/cloud-work-receiver-readiness.test.ts:35:1
+✖ I166: the original Host connector recognizes only the canonical empty-tree absence (0.277166ms)
+  Error [ExternalWorkError]: 外派业务记录操作未能完成。
+      at file:///Users/bendandebaba/.qoder-cn/worktrees/issue-166-cloud-receiver-init/.local/issue-166-independent-review/mutant/tests/cloud-work-receiver-readiness.test.ts:38:42
+      at evidence (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-166-cloud-receiver-init/.local/issue-166-independent-review/mutant/src/host/cloud-work-receiver/connector-read.ts:23:19)
+      at Object.readTree (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-166-cloud-receiver-init/.local/issue-166-independent-review/mutant/src/host/cloud-work-receiver/connector-read.ts:40:29)
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-166-cloud-receiver-init/.local/issue-166-independent-review/mutant/tests/cloud-work-receiver-readiness.test.ts:41:34)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    code: 'cloud_evidence_missing',
+    status: 404
+  }

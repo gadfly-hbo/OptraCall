@@ -508,7 +508,7 @@ export class ExternalCloudPull {
 }
 
 /** 拒绝码 → 固定失败原因枚举。 */
-function mapRejection(code: string, signal?: AbortSignal): ExternalWorkError {
+export function mapRejection(code: string, signal?: AbortSignal): ExternalWorkError {
   if (code === 'service_evidence_missing') return new ExternalWorkError('cloud_evidence_missing', 404);
   if (code === 'service_binding_changed') return new ExternalWorkError('binding_changed', 409);
   if (code === 'service_dispatch_context_invalid') return new ExternalWorkError(signal?.aborted ? 'cancelled' : 'host_closing', signal?.aborted ? 409 : 503);
