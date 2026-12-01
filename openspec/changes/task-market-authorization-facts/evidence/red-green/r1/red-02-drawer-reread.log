@@ -1,0 +1,36 @@
+✔ R1/R4 drawer: the real Host visibility and the effective quota are shown and submitted, never a hardcoded private (101.517917ms)
+✔ R1 drawer: an unverified repository is disclosed as unknown and submitted as unknown, never guessed private (37.071417ms)
+✖ R6.1 drawer: a refused confirmation re-reads the Host fact and asks for a fresh confirm instead of resubmitting the old value (27.067875ms)
+✔ R3 drawer: the existing connection-changed event re-reads dispatch options locally, and a late old response cannot overwrite the newer fact (12.776958ms)
+✔ R3 settings: both cards stay consistent after a global connection change, with local GETs only (12.533083ms)
+✔ R3 settings: a late response from an older read cannot overwrite the current facts (16.00675ms)
+✔ R2 card: a failed proposal shows a locatable error and a retry, never a success badge (10.593875ms)
+✔ R2 card: an older success is labelled stale and never presented as this round (9.083375ms)
+✔ R2 card: a current suggestion keeps today's presentation and a prepared-none state stays honest (20.562708ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 424.162458
+
+✖ failing tests:
+
+test at tests/external-dispatch-facts-ui.test.ts:158:1
+✖ R6.1 drawer: a refused confirmation re-reads the Host fact and asks for a fresh confirm instead of resubmitting the old value (27.067875ms)
+  AssertionError [ERR_ASSERTION]: the refusal re-reads the Host facts instead of keeping the stale one
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-dispatch-facts-ui.test.ts:184:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

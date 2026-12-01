@@ -10,7 +10,7 @@
  * register 只是发布者登记，不是外部执行者动作；普通 claim/start/renew/release/deliver 评论规则不变。
  */
 import { createHash } from 'node:crypto';
-import { ExternalWorkError, externalAssetRefText } from './external-work-types.ts';
+import { ExternalWorkError, externalAssetRefText, repositoryVisibilityLabel } from './external-work-types.ts';
 import type { ExternalDeliveryRef, ExternalWork, ReviewDecision, WorkGrant } from './external-work-types.ts';
 import { parseOptraCallWorkV2Register, serializeExternalWorkV2Register } from './external-work-v2.ts';
 import type { ExternalWorkV2Register, ExternalWorkV2RegisterDisclosure } from './external-work-v2.ts';
@@ -97,7 +97,9 @@ function authorizationSection(grant: WorkGrant, work: ExternalWork, revision: nu
     `- 禁做：${grant.forbidden}`,
     `- 交付/验收标准：${work.deliveryCriteria}`,
     `- 企业：${grant.enterprise}`,
-    `- 仓库：${grant.repository.stableId}（${grant.repository.visibility}）`,
+    // Issue #167 R1/R5: the recorded Host fact, shown with the frozen display mapping.
+    // private/public keep their original bytes; an unverified repository says so instead of "private".
+    `- 仓库：${grant.repository.stableId}（${repositoryVisibilityLabel(grant.repository.visibility)}）`,
     `- 发布者账户（GitHub 稳定 ID）：${grant.connection.accountId}`,
     `- 允许接单账户（GitHub 稳定 ID）：${grant.allowedGitHubAccounts.join('、')}`,
     `- 有效期：${grant.validFrom} 至 ${grant.validUntil}`,

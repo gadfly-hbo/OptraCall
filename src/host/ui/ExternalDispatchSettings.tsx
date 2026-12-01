@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { checkExternalCloudReceiver, externalDispatchErrorText, localTime, readExternalDispatchSettings, type ExternalDispatchSettings as ExternalDispatchSettingsView } from './external-dispatch-client.ts';
 import './external-dispatch.css';
 
@@ -43,13 +43,23 @@ export function ExternalDispatchSettings() {
   const [nonce, setNonce] = useState(0);
   const [retryHint, setRetryHint] = useState(false);
   const [checking, setChecking] = useState(false), [repository, setRepository] = useState('');
+  // Issue #167 R3：序号保护——迟到或错版的旧响应不得覆盖当前事实。
+  const sequence = useRef(0);
   useEffect(() => {
     const controller = new AbortController();
+    const current = ++sequence.current;
     readExternalDispatchSettings(controller.signal)
-      .then(value => { if (!controller.signal.aborted) { setSettings(value); setError(''); } })
-      .catch(fault => { if (!controller.signal.aborted && (fault as Error).name !== 'AbortError') setError(externalDispatchErrorText(fault)); });
+      .then(value => { if (!controller.signal.aborted && current === sequence.current) { setSettings(value); setError(''); } })
+      .catch(fault => { if (!controller.signal.aborted && current === sequence.current && (fault as Error).name !== 'AbortError') setError(externalDispatchErrorText(fault)); });
     return () => controller.abort();
   }, [nonce]);
+  // Issue #167 R3：沿用既有连接变更事件，仅重新 GET 本机事实（不触发 GitHub 进度读取或自动模型）。
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
+    const refresh = () => setNonce(value => value + 1);
+    window.addEventListener('optracall:service-connections-changed', refresh);
+    return () => window.removeEventListener('optracall:service-connections-changed', refresh);
+  }, []);
   const github = settings ? (githubStatusLabel[settings.core.github.status] ?? githubStatusLabel.disconnected!) : githubStatusLabel.disconnected!;
   const receiver = settings?.cloudReceiver ?? null;
   const receiverLabel = receiver?.ready

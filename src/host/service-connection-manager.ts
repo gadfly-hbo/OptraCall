@@ -146,7 +146,7 @@ export type HostDispatchResult = {
 /** Host-only bounded read (E04, extended by v0.5 E05 manual pull). No foreground session identity is fabricated. */
 export type HostReadRequest = {
   repositoryId: string;
-  tool: 'issue_read' | 'get_file_contents' | 'list_branches' | 'get_commit' | 'get_workflow_run' | 'search_issues' | 'github_evidence';
+  tool: 'issue_read' | 'get_file_contents' | 'list_branches' | 'get_commit' | 'get_workflow_run' | 'search_issues' | 'search_repositories' | 'github_evidence';
   /** An exact work identity, never arbitrary search syntax or an unscoped query. */
   searchText?: string;
   issueNumber?: number;
@@ -583,7 +583,7 @@ export class ServiceConnectionManager {
     if (!/^[a-z0-9][a-z0-9_.-]*\/[a-z0-9_.-]+$/.test(repositoryId) || !allowed.size || !allowed.has(repositoryId)) return refused('service_repository_outside_scope', { repositoryId });
     const owner = repositoryId.split('/')[0]!, repo = repositoryId.split('/')[1] ?? '';
     const toolName = request.tool;
-    const READ_TOOLS = ['issue_read', 'get_file_contents', 'list_branches', 'get_commit', 'get_workflow_run', 'search_issues', 'github_evidence'] as const;
+    const READ_TOOLS = ['issue_read', 'get_file_contents', 'list_branches', 'get_commit', 'get_workflow_run', 'search_issues', 'search_repositories', 'github_evidence'] as const;
     if (!READ_TOOLS.includes(toolName as (typeof READ_TOOLS)[number])) return refused('invalid_service_operation', { repositoryId });
     const evidence = toolName === 'github_evidence';
     const tool = evidence ? { scope: 'read' as const, write: false } : binding.tools.find(item => item.name === toolName);
@@ -598,6 +598,12 @@ export class ServiceConnectionManager {
     } else if (toolName === 'search_issues') {
       if (typeof request.searchText !== 'string' || !/^[a-z0-9_-]{1,100}$/i.test(request.searchText) || !boundedPage(request.page) || !boundedPage(request.perPage)) return refused('invalid_service_operation', { repositoryId });
       args = { query: `repo:${repositoryId} is:issue in:body "${request.searchText}"`, ...(request.page === undefined ? {} : { page: request.page }), ...(request.perPage === undefined ? {} : { perPage: request.perPage }) };
+    } else if (toolName === 'search_repositories') {
+      // Issue #167 R1：仓库可见性事实读取。只接受本绑定的准确 owner/name（不允许任何搜索语法），
+      // 一次请求一次调用；返回值由调用方按精确 full_name 匹配后再取可见性。
+      if (typeof request.searchText !== 'string' || request.searchText.toLowerCase() !== repositoryId) return refused('invalid_service_operation', { repositoryId });
+      if (!boundedPage(request.page) || !boundedPage(request.perPage)) return refused('invalid_service_operation', { repositoryId });
+      args = { query: repositoryId, ...(request.page === undefined ? {} : { page: request.page }), ...(request.perPage === undefined ? {} : { perPage: request.perPage }) };
     } else if (toolName === 'issue_read') {
       const method = request.method;
       if (method !== 'get' && method !== 'get_comments') return refused('invalid_service_operation', { repositoryId });

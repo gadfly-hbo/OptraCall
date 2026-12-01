@@ -93,7 +93,7 @@ async function fixture(t: { after(fn: () => Promise<void>): void }) {
       return { outcome: 'succeeded', repositoryId: request.repositoryId, issueNumber: request.issueNumber };
     },
   };
-  const dispatch = new ExternalDispatch({ store, publisher: new ExternalPublisher({ store, transport, now }), profiles: () => ({ externalDispatchAllowed: true }), qualifyAssets: () => new Set<string>(), now });
+  const dispatch = new ExternalDispatch({ store, publisher: new ExternalPublisher({ store, transport, now }), profiles: () => ({ externalDispatchAllowed: true }), qualifyAssets: () => new Set<string>(), now, repositoryFact: async () => ({ visibility: 'private', checkedAt: iso(clock) }) });
   const port = createExternalAgentPort({ projectId: 'project-1', taskId: 'task-1', store, dispatch, publicationBindingAvailable: async () => true, assertOwner: async () => {}, now });
   const context = (): ExternalAgentToolContext => ({ signal: new AbortController().signal, requestId: 'req-1', sessionId: 'sess-1', toolCallId: 'call-1', assertCurrent: () => {} });
   const payload = (result: ExternalAgentToolResult) => JSON.parse(result.content[0]!.text) as Record<string, any>;

@@ -1,0 +1,148 @@
+/**
+ * Issue #167 RED 探针：在基线（07c038d，未实现修复）上运行，用**既有导出**演示目标行为缺失。
+ * 该文件只用于取 RED 证据，不进入产品分支。
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { createHash, randomUUID } from 'node:crypto';
+import { ExternalDispatch } from '../src/host/external-dispatch.ts';
+import { ExternalPublisher } from '../src/host/external-publish.ts';
+import { ExternalWorkStore } from '../src/host/external-work-store.ts';
+import { ExternalWorkError } from '../src/host/external-work-types.ts';
+import { renderExternalWorkIssue } from '../src/host/external-work-issue.ts';
+import { createExternalAgentPort } from '../src/host/external-agent-port.ts';
+
+const sha256 = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
+const T0 = Date.parse('2026-12-01T08:00:00.000Z');
+const HOUR = 3_600_000;
+const iso = (ms: number) => new Date(ms).toISOString();
+const ACCOUNT = '90210';
+const REPO = 'example-org/work';
+
+async function root(t: { after(fn: () => Promise<void>): void }) {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'oc167-red-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const store = new ExternalWorkStore({ dataRoot: dir, now: () => T0 });
+  await store.init();
+  return store;
+}
+
+test('RED R1: a Host-known public repository cannot be recorded as the client-claimed private', async t => {
+  const store = await root(t);
+  const calls: unknown[] = [];
+  const dispatch = new ExternalDispatch({
+    store, now: () => T0,
+    profiles: () => ({ externalDispatchAllowed: true }), qualifyAssets: () => new Set<string>(),
+    publisher: new ExternalPublisher({ store, transport: { dispatch: async () => { calls.push(1); return { outcome: 'succeeded', repositoryId: REPO, issueNumber: 1 }; } }, now: () => T0 }),
+    enterpriseDirectory: { get: id => ({ id, name: 'ent' }), enterpriseIdForProject: () => 'ent-uuid-1', associateProject: () => ({}) },
+    trustedGithubBinding: async () => ({ connectionId: 'conn', accountId: ACCOUNT, repositories: [REPO] }),
+    cloudReceiverReady: () => ({ ready: true }),
+    // 基线构造器不接受该 seam：运行时被忽略，正是要证的缺陷
+    repositoryFact: async () => ({ visibility: 'public', checkedAt: iso(T0) }),
+  } as never);
+  const { grant } = await dispatch.authorize('project-1', 'task-1', {
+    protocol: 'optracall-work/v2', goal: 'g', scope: 's', forbidden: 'f',
+    allowedExecutors: [ACCOUNT], allowedGitHubAccounts: [ACCOUNT],
+    repository: { stableId: REPO, visibility: 'private' },
+    connection: { stableId: 'conn', accountId: ACCOUNT }, enterpriseId: 'ent-uuid-1',
+    assetRefs: [], inputs: [], disclosures: [], validUntil: iso(T0 + 24 * HOUR),
+    summary: 'sum', deliveryCriteria: 'crit',
+  } as never);
+  assert.equal(grant.repository.visibility, 'public', 'the Host fact must win over the client claim');
+});
+
+test('RED R1: an unverifiable repository records unknown instead of the client-declared private', async t => {
+  const store = await root(t);
+  const dispatch = new ExternalDispatch({
+    store, now: () => T0,
+    profiles: () => ({ externalDispatchAllowed: true }), qualifyAssets: () => new Set<string>(),
+    enterpriseDirectory: { get: id => ({ id, name: 'ent' }), enterpriseIdForProject: () => 'ent-uuid-1', associateProject: () => ({}) },
+    trustedGithubBinding: async () => ({ connectionId: 'conn', accountId: ACCOUNT, repositories: [REPO] }),
+    cloudReceiverReady: () => ({ ready: true }),
+  });
+  const { grant } = await dispatch.authorize('project-1', 'task-1', {
+    protocol: 'optracall-work/v2', goal: 'g', scope: 's', forbidden: 'f',
+    allowedExecutors: [ACCOUNT], allowedGitHubAccounts: [ACCOUNT],
+    repository: { stableId: REPO, visibility: 'private' },
+    connection: { stableId: 'conn', accountId: ACCOUNT }, enterpriseId: 'ent-uuid-1',
+    assetRefs: [], inputs: [], disclosures: [], validUntil: iso(T0 + 24 * HOUR),
+    summary: 'sum', deliveryCriteria: 'crit',
+  } as never);
+  assert.equal(grant.repository.visibility, 'unknown', 'no readable fact means unknown, never private');
+});
+
+test('RED R1: the store refuses to persist an unknown visibility today', async t => {
+  const store = await root(t);
+  const grant = {
+    grantId: randomUUID(), grantVersion: 1, projectId: 'p', taskId: 't',
+    goal: 'g', scope: 's', forbidden: 'f', allowedExecutors: [ACCOUNT],
+    repository: { stableId: REPO, visibility: 'unknown' }, assetRefs: [], enterprise: 'e',
+    validFrom: iso(T0), validUntil: iso(T0 + HOUR), resourcePolicy: { maxWorks: 1, windowHours: 24 },
+    autoResumeAllowed: true, createdAt: iso(T0),
+  };
+  const work = { workId: randomUUID(), projectId: 'p', taskId: 't', revision: 1, summary: 's', deliveryCriteria: 'd', inputs: [], grantId: grant.grantId, grantVersion: 1, status: 'authorized', createdAt: iso(T0), updatedAt: iso(T0) };
+  await store.createGrantWithWork(grant as never, work as never);
+  assert.equal((await store.getGrant(grant.grantId))!.repository.visibility, 'unknown');
+});
+
+test('RED R1: publish refuses a repository whose visibility changed after confirmation', async t => {
+  const store = await root(t);
+  const calls: unknown[] = [];
+  const dispatch = new ExternalDispatch({
+    store, now: () => T0,
+    profiles: () => ({ externalDispatchAllowed: true }), qualifyAssets: () => new Set<string>(),
+    publisher: new ExternalPublisher({ store, transport: { dispatch: async (request: { repositoryId: string }) => { calls.push(1); return { outcome: 'succeeded' as const, repositoryId: request.repositoryId, issueNumber: 1 }; } }, now: () => T0 }),
+    repositoryFact: async () => ({ visibility: 'public' }),
+  } as never);
+  const grant = {
+    grantId: randomUUID(), grantVersion: 1, projectId: 'p', taskId: 't',
+    goal: 'g', scope: 's', forbidden: 'f', allowedExecutors: [ACCOUNT],
+    repository: { stableId: REPO, visibility: 'private' }, assetRefs: [], enterprise: 'e',
+    validFrom: iso(T0), validUntil: iso(T0 + HOUR), resourcePolicy: { maxWorks: 1, windowHours: 24 },
+    autoResumeAllowed: true, createdAt: iso(T0), protocol: 'optracall-work/v2', enterpriseId: 'ent-uuid-1',
+    connection: { stableId: 'conn', accountId: ACCOUNT }, allowedGitHubAccounts: [ACCOUNT], disclosures: [],
+  };
+  const work = { workId: randomUUID(), projectId: 'p', taskId: 't', revision: 1, summary: 's', deliveryCriteria: 'd', inputs: [], grantId: grant.grantId, grantVersion: 1, status: 'authorized', createdAt: iso(T0), updatedAt: iso(T0) };
+  await store.createGrantWithWork(grant as never, work as never);
+  const body = renderExternalWorkIssue(grant as never, work as never, 1, 'issue-create');
+  await assert.rejects(dispatch.publish('p', 't', { workId: work.workId, revision: 1, action: 'issue-create', body }), (error: unknown) => (error as ExternalWorkError).code === 'external_repository_visibility_changed');
+  assert.equal(calls.length, 0, 'zero outbound after a material visibility change');
+});
+
+test('RED R1: the Issue body states an unverified visibility instead of claiming private', async t => {
+  const grant = {
+    grantId: randomUUID(), grantVersion: 1, projectId: 'p', taskId: 't',
+    goal: 'g', scope: 's', forbidden: 'f', allowedExecutors: [ACCOUNT],
+    repository: { stableId: REPO, visibility: 'unknown' }, assetRefs: [], enterprise: 'e',
+    validFrom: iso(T0), validUntil: iso(T0 + HOUR), resourcePolicy: { maxWorks: 1, windowHours: 24 },
+    autoResumeAllowed: true, createdAt: iso(T0), protocol: 'optracall-work/v2', enterpriseId: 'ent-uuid-1',
+    connection: { stableId: 'conn', accountId: ACCOUNT }, allowedGitHubAccounts: [ACCOUNT], disclosures: [],
+  };
+  const work = { workId: randomUUID(), projectId: 'p', taskId: 't', revision: 1, summary: 's', deliveryCriteria: 'd', inputs: [], grantId: grant.grantId, grantVersion: 1, status: 'authorized', createdAt: iso(T0), updatedAt: iso(T0) };
+  let body = '';
+  try { body = renderExternalWorkIssue(grant as never, work as never, 1, 'issue-create'); } catch { body = ''; }
+  assert.ok(body.includes('可见性未知（Host 未能核实）'), 'unknown is disclosed as unverified');
+});
+
+test('RED R2: a proposal without summary returns a structured isError result instead of throwing', async t => {
+  const store = await root(t);
+  const dispatch = new ExternalDispatch({ store, profiles: () => ({ externalDispatchAllowed: true }), qualifyAssets: () => new Set<string>() });
+  const port = createExternalAgentPort({
+    projectId: 'p', taskId: 't', store, dispatch,
+    publicationBindingAvailable: async () => true, assertOwner: async () => {},
+  });
+  const result = await port('propose', { goal: 'g', scope: 's', forbidden: 'f', deliveryCriteria: 'c' }, {
+    signal: new AbortController().signal, requestId: 'r1', sessionId: 's1', toolCallId: 'c1', assertCurrent: () => {},
+  });
+  const isError = (result as { isError?: boolean }).isError === true;
+  const payload = JSON.parse(result.content.map(part => part.text).join(''));
+  assert.equal(isError, true, 'the failure is a real tool error');
+  assert.equal(payload.type, 'optracall.external-work-proposal-error');
+  assert.equal(payload.code, 'external_proposal_missing_summary');
+  assert.equal(payload.field, 'summary');
+});
+
+void sha256;

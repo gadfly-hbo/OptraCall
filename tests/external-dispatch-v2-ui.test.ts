@@ -36,7 +36,10 @@ const CANDIDATES = [
 const dispatchOptions = (overrides: Record<string, unknown> = {}) => ({
   projectId: 'project-a', taskId: 'task-a',
   github: GITHUB_OPTIONS, enterprises: ENTERPRISES, associatedEnterpriseId: 'ent-uuid-1',
-  cloudReceiver: { ready: true }, ...overrides,
+  cloudReceiver: { ready: true },
+  // Issue #167 R1：Host 读到的真实可见性事实（第二个仓未能核实 → unknown）。
+  repositoryFacts: [{ stableId: 'example-org/private-work', visibility: 'private', checkedAt: '2026-12-01T08:00:00.000Z' }, { stableId: 'example-org/second', visibility: 'unknown' }],
+  ...overrides,
 });
 
 type Element = { type: string | ((props: any) => any); props: Record<string, any> };
@@ -451,6 +454,8 @@ test('E03 routes: dispatch-options reports the real binding, enterprise director
   assert.equal(options.taskId, task.id);
   assert.equal(options.github, null, 'a task without a GitHub binding honestly reports none');
   assert.ok(Array.isArray(options.enterprises));
+  // Issue #167 R1：可见性事实是加法字段（无绑定即空），原 repositories 兼容字段保持。
+  assert.deepEqual(options.repositoryFacts, [], 'a task without a binding has no repository facts to report');
   assert.equal(options.cloudReceiver.ready, false, 'the cloud receiver defaults to not ready');
   assert.equal(options.cloudReceiver.reason, 'cloud_receiver_not_configured');
 });
