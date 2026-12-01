@@ -1,0 +1,54 @@
+/**
+ * Issue #167 R2/R5：外派建议的失败事实与 UI 状态。
+ *
+ * 覆盖：
+ * - `external_work_propose` 失败返回 isError 的结构化错误（type/code/field/message），不产生成功 suggestion 状态，
+ *   不写 work/grant/额度；原 Agent 可据 code/field 自行修正后重试。
+ * - 缺 summary → external_proposal_missing_summary（summary 仍必填，Host 不从 scope 猜）；
+ *   其它必填/格式 → external_proposal_invalid 且 field 可定位。
+ * - UI 状态由原 native toolResult 与 snapshot.lastRun.requestId 判定：none/failed/current/stale；
+ *   成功后再失败不得冒充新成功，旧建议如实标 stale。
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { ExternalDispatch } from '../../src/host/external-dispatch.ts';
+import { ExternalWorkStore } from '../../src/host/external-work-store.ts';
+import { createExternalAgentPort } from '../../src/host/external-agent-port.ts';
+import type { ExternalAgentToolContext } from '../../src/host/external-agent-port.ts';
+import { readExternalProposalState } from '../../src/host/ui/external-proposal-state.ts';
+import type { NativeMessage } from '../../src/host/ui/project-types.ts';
+
+const OWNER = { projectId: 'project-a', taskId: 'task-a' };
+const HOUR = 3_600_000;
+const PROPOSAL = { goal: '核对四店会员口径', scope: '只核对字段映射', forbidden: '不修改生产', summary: '字段映射核查', deliveryCriteria: '交回准确差异和未知' };
+
+const context = (requestId = 'run-1'): ExternalAgentToolContext => ({
+  signal: new AbortController().signal, requestId, sessionId: 'session-1', toolCallId: 'call-1', assertCurrent: () => {},
+});
+
+async function portFixture(t: { after(fn: () => Promise<void>): void }) {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'optracall-proposal-state-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const store = new ExternalWorkStore({ dataRoot: root });
+  await store.init();
+  const dispatch = new ExternalDispatch({ store, profiles: () => ({ externalDispatchAllowed: true }), qualifyAssets: () => new Set<string>() });
+  const port = createExternalAgentPort({ projectId: OWNER.projectId, taskId: OWNER.taskId, store, dispatch, publicationBindingAvailable: async () => true, assertOwner: async () => {} });
+  return { store, port };
+}
+
+function payloadOf(result: { content: { text: string }[] }): Record<string, unknown> {
+  return JSON.parse(result.content.map(part => part.text).join('')) as Record<string, unknown>;
+}
+
+
+test('PM R2: a previous-run failure must not label a new run with no proposal as failed', async t => {
+ const {port}=await portFixture(t);
+ const failure=await port('propose',{...PROPOSAL,summary:''},context('previous-run'));
+ const oldMessage:NativeMessage={role:'toolResult',toolName:'external_work_propose',content:failure.content,isError:failure.isError};
+ const view=readExternalProposalState({messages:[oldMessage],projectId:OWNER.projectId,taskId:OWNER.taskId,lastRunRequestId:'new-run-with-no-proposal'});
+ t.diagnostic(JSON.stringify({failedRun:'previous-run',payload:payloadOf(failure),currentRun:'new-run-with-no-proposal',actualView:view}));
+ assert.equal(view.state,'none','the current run has not attempted proposal preparation');
+});
