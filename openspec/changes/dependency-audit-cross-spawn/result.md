@@ -31,3 +31,22 @@ Host环境/权限职责和统一Pi入口不改；Agent工具选择/自主执行�
 中危minimatch公告保留，不在本单擅自升降Pi解决。移除override/回旧锁将恢复已知漏洞与审计阻塞，不能作为正常安全回退。后续若上游Pi采用修复版，须按用户指定版本流程重新核定并考虑移除override。设备运行采用由用户另行安排；其它Issue需整合修好后的main并各自重验，不能从本单推断已可合并。
 
 非作者复核另发现官方Pi1.4.0 CLI/rpc-entry bundle中`dist/bundle/chunks/chunk-BSS6T6KQ.js`内嵌旧cross-spawn；npm override不会重写它，官方包保持原字节。当前产品必经链为`project-runtime.ts:329`的Node spawn → worker → `project-session.ts:25/747–749` → `sdk.ts`公开`.`入口 → 官方`dist/index.js`，Pi MCP调用独立`pi-mcp/dist/transports/stdio.js:84`；SDK自己的`utils/child-process.js`在Windows也解析独立npm依赖。现有产品src/scripts无上述bundle/CLI/rpc-entry调用，因而不阻断本单npm解析与公共审计目标；但Agent授权shell可主动运行Pi CLI等外部命令，仍有保留的Windows CLI/rpc风险，不能把审计绿色写成所有内嵌代码/外部命令已修。后续若需修官方bundle须用户指定官方SDK版本；本单不改包、不禁止Agent正常方法。
+
+## 首轮 PR CI 失败与最小续修（D171-06）
+
+前候选`f504a50030abb38247345e0442e9c85754b20887`经[非作者终审](https://github.com/gadfly-hbo/OptraCall/issues/171#issuecomment-7306656477)独立100/100、原包/四原则/UI N/A核定后创建[PR173](https://github.com/gadfly-hbo/OptraCall/pull/173)。[首轮Check46616190640](https://github.com/gadfly-hbo/OptraCall/actions/runs/46616190640)实际4361项：4160PASS、1FAIL、200SKIP，完整check失败导致audit步骤跳过。本轮不写成audit已过。完整CI原文`pr-first-failure.log.gz`已保全，原FAIL不被后续成功覆盖。
+
+失败为既有`subagent-runtime.test.ts`的RCR03 simultaneous preparations：测试只等第一笔Host准备被hold就release，而第二笔调用还可能未到worker；到达时第一笔已进入委派状态，第二笔合法收到`report_calculation_already_attempted`。产品仍只执行一次review，旧测试却要求必须是`report_calculation_preparing`。该测试与原main相同，不是7.1.0在Linux产生的转义行为变化。
+
+最小修正只在测试：第二笔实际拒绝时通过现有公开write工具写合成marker；测试观察到精确preparing拒绝后才释放第一笔，保留原“只准备首份材料、只派发一次review、精确preparing错误”断言。`finally`释放gate保证检查失败也能收尾；没有接受两种错误、加长timeout或修改产品逻辑/SDK/权限/CI。
+
+| 检查 | 实际结果及证据 |
+| --- | --- |
+| 隔离旧测试，第二笔通过实际bash延迟0.2s再调用 | exit1，复现CI同一already_attempted与preparing不匹配；`race-old-late.log.gz` |
+| 隔离修后测试，相同0.2s迟到 | exit0，marker同步保证第二笔在首笔hold期间被拒绝；`race-fixed-late.log.gz` |
+| 隔离修后测试，故意移除自有产品worker的preparing guard | exit1，测试不能观察到preparing拒绝；变异被杀，`race-fixed-mutant.log.gz`。仅隔离副本变异，固定产品/官方包未改 |
+| 对照身份与唯一修改 | `race-control-patches.diff.gz`、`race-controls.json.gz`；不把测试用延迟说成产品改动或生产timeout |
+| 修后完整subagent-runtime及spawn/network三文件组合 | exit0，44项：38PASS、0FAIL、6SKIP（现有平台保护能力未具备）；`post-race-affected.log.gz`及exit |
+| 新候选类型与边界检查 | 两者exit0，`post-race-typecheck*`、`post-race-boundary*` |
+
+同[Issue回执](https://github.com/gadfly-hbo/OptraCall/issues/171#issuecomment-7307318754)已同步新增最小测试续修范围。前次独立复核不自动覆盖该测试修改；新完整候选需重新独立复核、PR actual-head全量Check、获授权合并及main push Check，仍待实际结果。

@@ -12,7 +12,7 @@
 
 - 官方修复版本为cross-spawn **7.1.0**，来源https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.0.tgz，integrity `sha512-/PHUIV1x/hZLpJN8KmyV2aYkT8pll4RjQ59TmhwkL/9B4HdOtlBQ2pos6iB2cfVRzpGHk3HXlRa8sdVYrPjIYw==`。
 - Pi coding-agent与pi-mcp实际将cross-spawn精确钉在7.0.6；仅更新MCP SDK允许的^7.0.5分支不能消除另两条链。采用显式根级npm override `cross-spawn: 7.1.0`并更新锁闭包，覆盖三条实际消费链。保留原undici override，不新增SDK/官方Pi包替代、私有fork、运行时改写或加载替换。
-- 只允许package.json/package-lock.json、直接兼容性回归及本单规格/任务/结果/证据。没有产品流程、UI/样式、会话接口、权限、数据/状态格式或CI规则变更。
+- 只允许package.json/package-lock.json、直接兼容性回归、下述首轮CI发现的既有回归测试同步修正及本单规格/任务/结果/证据。没有产品流程、UI/样式、会话接口、权限、数据/状态格式或CI规则变更。
 - 官方7.1.0主要修正Windows cmd.exe/batch转义与shebang读取失败时关闭fd。macOS/Linux不走Windows解析分支；仍须实跑字面argv、stdio、ENOENT/退出/取消及Pi/MCP原接缝。
 - 第三方覆盖由本次直接修复授权实施，精确版本/来源/覆盖范围和兼容风险公开记录。Pi/MCP自己的版本与原包文件保持，不能把“未改包”误写为“没有覆盖第三方依赖”。
 
@@ -27,8 +27,11 @@
 | D171-03 | 公共spawn argv/Unicode/空格/元字符、stdio、错误/非零退出/取消及现有Pi/MCP会话与工具接缝回归通过，未改SDK对象/方法/加载器 |
 | D171-04 | 完整npm run check和npm audit --audit-level=high实际通过；跳过/平台未验证范围如实列出，不能用Linux证明真实Windows批处理已运行 |
 | D171-05 | 非作者完整独立复核核定四原则、覆盖兼容及UI截图不适用/适用性；工程PR actual head Check、获授权合并、main push Check均通过才结案 |
+| D171-06 | 首轮CI的RCR03测试FAIL原文保留；测试须等待第二笔实际preparing拒绝再释放第一笔gate，仍断言一次材料准备/一次review；隔离迟到对照旧FAIL/新PASS及去保护变异FAIL，产品逻辑/SDK/阈值不改；新候选重新独立复核与全量CI |
 
 不调用真实模型/账号/业务数据，不操作Mac设备，不修改其它任务分支。先修好独立main基线，再由其它任务按各自授权整合新main；本单不自动代其它任务完成剩余验收或合并。
+
+首轮PR173 actual head `f504a50030abb38247345e0442e9c85754b20887` 的完整Check4361项中1FAIL：既有`subagent-runtime.test.ts`仅观察第一笔Host准备即释放gate，第二笔工具调用可能晚于release才到worker，合法返回already_attempted却被测试要求preparing。该测试同步修正作为解除本单实际CI阻塞的最小必要续修，已在同Issue记录；不将测试失败擅自改为产品并发缺陷，不接受两种错误码来弱化preparing覆盖。
 
 ## UI、职责与回退
 

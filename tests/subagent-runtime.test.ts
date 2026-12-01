@@ -2,6 +2,7 @@ import test, { type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer, type ServerResponse } from 'node:http';
 import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
@@ -350,6 +351,7 @@ test('RCR03 a corrected material selection can prepare again before the one actu
 
 test('RCR03 simultaneous preparations cannot compete for the same foreground delegation', { timeout: 40_000 }, async t => {
   const f = await fixture(t), selections: string[] = [];
+  const rejectedPath = path.join(f.work, 'parallel-preparation-rejected.json');
   let release!: () => void;
   const gate = new Promise<void>(resolve => { release = resolve; });
   const agent = f.create({ taskId: 'rcr-task', reportCalculationReview: async selection => {
@@ -364,7 +366,9 @@ test('RCR03 simultaneous preparations cannot compete for the same foreground del
     if (!result) return respond(response, record.body, undefined, {
       name: 'codemode', id: 'parallel-prepare',
       args: { code: 'const one = tools.review_report_calculations({report:{path:"060_reports/first.md"}}); ' +
-        'const two = tools.review_report_calculations({report:{path:"060_reports/second.md"}}).then(value => value, error => ({error:String(error)})); ' +
+        'const two = tools.review_report_calculations({report:{path:"060_reports/second.md"}}).then(value => value, async error => { ' +
+        'const rejected = {error:String(error)}; ' +
+        `await tools.write({path:${JSON.stringify(rejectedPath)},content:JSON.stringify(rejected)}); return rejected; }); ` +
         'text(await Promise.all([one,two]));' },
     });
     respond(response, record.body, contentText(result.content));
@@ -373,10 +377,17 @@ test('RCR03 simultaneous preparations cannot compete for the same foreground del
     reportCalculationReview: { contract: 'foreground-report-calculation-v1' },
   });
   await pending.accepted;
-  await until(() => selections.length > 0, 'the first preparation is held before model dispatch');
-  assert.deepEqual(selections, ['060_reports/first.md']);
-  assert.equal(f.requests.length, 1);
-  release();
+  try {
+    await until(() => selections.length > 0, 'the first preparation is held before model dispatch');
+    // Wait for the second tool's actual rejection before releasing the first preparation.
+    // Seeing only the first Host request does not prove the second invocation has reached the worker.
+    await until(() => {
+      try { return readFileSync(rejectedPath, 'utf8').includes('report_calculation_preparing'); }
+      catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false; throw error; }
+    }, 'the second preparation is rejected while the first is still held');
+    assert.deepEqual(selections, ['060_reports/first.md']);
+    assert.equal(f.requests.length, 1);
+  } finally { release(); }
   const result = await pending.completion;
   assert.equal(result.outcome, 'completed');
   assert.equal(result.reportCalculationReview.outcome, 'completed');
