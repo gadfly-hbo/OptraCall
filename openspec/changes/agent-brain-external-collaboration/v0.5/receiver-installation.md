@@ -114,6 +114,11 @@ ATTEMPT='替换为实际 attempt'
 JOB='替换为实际 job 数字 ID'
 STATE='替换为实际状态 commit SHA'
 gh api "repos/$REPO/actions/runs/$RUN" --jq '{id,event,run_attempt,path,head_sha}'
+RUN_SHA="$(gh api "repos/$REPO/actions/runs/$RUN" --jq '.head_sha')"
+# 两个摘要必须一致：实际 run 的 W 与受审 C 中同路径原字节。
+for REF in "$C" "$RUN_SHA"; do
+  gh api "repos/$REPO/contents/$WORKFLOW?ref=$REF" --jq '.content' | openssl base64 -d | shasum -a 256
+done
 gh api "repos/$REPO/actions/runs/$RUN/attempts/$ATTEMPT/jobs"
 gh api "repos/$REPO/commits/$STATE" --jq '{sha,author:.author.id,committer:.committer.id,parents:[.parents[].sha],verification:.commit.verification}'
 gh api "repos/$REPO/branches/optracall-work-state/protection"

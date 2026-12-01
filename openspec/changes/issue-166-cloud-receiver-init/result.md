@@ -22,10 +22,32 @@
 | GREEN | 同 settings Host 定向测试 | 1/1 PASS；GET settings 零证据读取 | [green-settings-host.log](evidence/verification/green-settings-host.log) |
 | 受影响回归 | `node --test tests/cloud-work-receiver-*.test.ts tests/external-cloud-preserve-host.test.ts tests/external-cloud-pull.test.ts tests/external-cloud-pull-host.test.ts tests/external-settings-v2-ui.test.ts tests/external-dispatch-ui.test.ts` | 177/177 PASS，0 skipped | [affected-regression.log](evidence/verification/affected-regression.log) |
 | 类型 | `npm run typecheck` | PASS | 本记录命令与退出结果 |
+| 依赖审计 | `npm audit --audit-level=high` | **FAIL（基线既有锁定依赖）**：4 项（1 moderate、3 critical），cross-spawn/minimatch；审计建议会未经批准把 Pi 改为 `0.75.3`，未执行 | [npm-audit.log](evidence/verification/npm-audit.log) |
 
 组件 RED 首次运行还暴露既有测试遍历重复节点（16 个重复 select），已将计数改为存在性断言；该夹具现象不冒充产品 RED。有效 UI 缺陷 RED 来自真实 Host DTO。原始组件日志保留在 [red-settings-ui.log](evidence/verification/red-settings-ui.log)。
 
-完整 `npm run check`、真实产品 UI、非作者预检及真实 GitHub 联调结论尚未取得，后续分别记录。
+真实产品 UI 已完成：[运行身份、显式点击、网络记录、亮暗三宽原图及基线布局差异](evidence/product/receipt.md)。按钮在真实 App 可见；点击前零 POST，点击一次仅新增一次本地 receiver-check POST，响应如实未配置。真实产品沿既有网格，与冻结 Demo 的既有布局差异已单列，未擅自重排。
+
+完整 `npm run check`、非作者预检及真实 GitHub 联调结论尚未取得，后续分别记录。
+
+## 验收矩阵（作者侧，非最终独立复核）
+
+| ID | 当前结论 | 实现与证据 | 保留边界 |
+| --- | --- | --- | --- |
+| I166-01 | PASS（隔离工程） | REST 精确空树、其它 404、负根/占位/非零父；REST register+claim→readiness | 真实 GitHub 首次登记 NOT_RUN |
+| I166-02 | PASS（隔离回归） | 原 connector 测试＋177 项 cloud/Host/pull/settings 回归；CAS/丢 ACK/撤权/保护负例保持 | 未扩大为真实平台全部兼容证明 |
+| I166-03 | PASS（合成真实产品） | Host DTO、组件零自动 POST/单次点击；真实 App 三宽亮暗和一次 POST | 无真实 ready 账号联调；既有网格差异单列 |
+| I166-04 | PASS | CLI 白名单 reason/stage/HTTP、未知端点与任意异常脱敏测试 | 原真实失败 run 保留；真实新 run NOT_RUN |
+| I166-05 | PASS（文档） | 根建立/远端校验、register/claim、C/W/签名/保护/run 证明和诊断表 | 模板未执行，不自动改权限/发单 |
+| I166-06 | 待完成 | 受影响测试、真实产品、依赖版本已记录；完整检查和独立预检另列 | 审计 FAIL、真实平台/模型/设备 NOT_RUN 不改写 |
+
+## 四原则、依赖与回退
+
+- Host 管环境：固定根、真实连接、保护/签名/run 证明、受控诊断和设置 DTO 仍由 Host 管理；没有代 Agent 作专业判断或新增分析步骤。
+- Agent 自主执行与 Pi 复用：本单不触达 Agent 会话、模型、工具编排或 Runtime；IN01–IN07 无受影响接缝。继续复用原 GitHub connector/readiness，不建第二 Runtime。
+- 减少人的操作：正常设置页沿已核验仓库候选，无地址/UUID/证书必填、无自动轮询；只有显式核对产生一次有界读取。维护者初始化命令仅为一次性可复制模板，本次未执行。
+- 官方依赖：`npm ls @earendil-works/pi-coding-agent @modelcontextprotocol/sdk` 实际为 Pi `1.4.0`（pi-ai 同为 `1.4.0`）和 MCP SDK `1.32.2`；`package.json/package-lock.json` 无差异，未改包、覆写或升级。
+- 回退：配置与状态格式未变。旧代码对 canonical 空树 404 会失败关闭为未就绪；不得重建/强推 ref 或覆盖新状态。原真实失败 run 链接保留在接入说明，原 FAIL/UNKNOWN 未改写。
 
 ## 未授权／未验证
 
