@@ -1,0 +1,39 @@
+✔ actual Pi direct short declaration retains the exact original receipt and dispatches one original IR follow-up (11829.222884ms)
+ℹ /workspace/issue169-resume-independent/source/.local/overall-architecture-upgrade/development/delivery-native-repair/direct-short-0FSeo1
+✔ actual Pi nested short declaration retains the exact original receipt and dispatches one original IR follow-up (4321.10485ms)
+ℹ /workspace/issue169-resume-independent/source/.local/overall-architecture-upgrade/development/delivery-native-repair/nested-short-5saGwC
+✔ actual Pi direct 11KB declaration retains the exact original receipt and dispatches one original IR follow-up (4089.528018ms)
+ℹ /workspace/issue169-resume-independent/source/.local/overall-architecture-upgrade/development/delivery-native-repair/direct-long-MZ4ekf
+✔ actual Pi nested 11KB declaration retains the exact original receipt and dispatches one original IR follow-up (4580.879635ms)
+ℹ /workspace/issue169-resume-independent/source/.local/overall-architecture-upgrade/development/delivery-native-repair/nested-long-h33hK6
+✔ a schema-valid over-budget declaration is rejected before saving; repeated rejection and a corrected same-request save leave one bound reusable original (3642.912095ms)
+ℹ /workspace/issue169-resume-independent/source/.local/overall-architecture-upgrade/development/delivery-native-repair/payload-budget-x86RWl
+✔ reviewBasis referencing a nonexistent file returns a safe locatable error; corrected declaration succeeds (3125.907681ms)
+ℹ /workspace/issue169-resume-independent/source/.local/overall-architecture-upgrade/development/delivery-native-repair/basis-unavailable-NxkeD4
+✔ native reply read refuses an old native version without migrating or rewriting its bytes (129.762738ms)
+✔ readonly native adapter refuses duplicate IDs, cycles, missing parents and malformed bytes without altering the source (193.417352ms)
+✔ readonly native adapter never follows a native file link, hardlink or session-directory alias (45.30566ms)
+✔ readonly native adapter rejects user-controlled symlink ancestors on all platforms (84.240211ms)
+✔ isMacOSSystemAlias accepts exact /tmp system alias on darwin (0.337665ms)
+✔ isMacOSSystemAlias accepts exact /var system alias on darwin (0.263206ms)
+✔ isMacOSSystemAlias rejects /tmp on non-darwin platforms (0.175313ms)
+✔ isMacOSSystemAlias rejects incorrect realpath targets (0.151346ms)
+✔ isMacOSSystemAlias rejects user-controlled paths (0.154598ms)
+✔ isMacOSSystemAlias rejects empty or malformed inputs (0.184735ms)
+✔ actual readonly reader accepts exact controlled darwin alias /tmp (3250.792446ms)
+✔ actual readonly reader accepts exact controlled darwin alias /var (2363.761765ms)
+✔ actual reader refuses non-darwin aliases before resolving their targets (4155.769141ms)
+✔ actual reader refuses user-controlled ancestors before resolving their targets (1671.968386ms)
+✔ actual reader refuses an exact system path with a different resolved target (641.603812ms)
+✔ actual reader preserves its byte budget after accepting a system alias (568.459289ms)
+﹣ real macOS native history remains readable through /tmp after reopening (0.235677ms) # NOT_RUN: requires the actual macOS system alias
+﹣ real macOS native history remains readable through /var after reopening (0.101651ms) # NOT_RUN: requires the actual macOS system alias
+✔ ordinary Task GET re-reads a racing native append and refuses a corrupt original without retrying it (800.227734ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 34011.606962

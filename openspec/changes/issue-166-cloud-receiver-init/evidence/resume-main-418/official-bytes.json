@@ -1,0 +1,47 @@
+[
+  {
+    "package": "cross-spawn",
+    "version": "7.1.0",
+    "path": "/workspace/issue166-resume-independent/worktree/node_modules/cross-spawn",
+    "officialFiles": 9,
+    "byteMismatches": [],
+    "extraFiles": [],
+    "integrityMatchesLock": true
+  },
+  {
+    "package": "@earendil-works/pi-mcp",
+    "version": "1.4.0",
+    "path": "/workspace/issue166-resume-independent/worktree/node_modules/@earendil-works/pi-mcp",
+    "officialFiles": 76,
+    "byteMismatches": [],
+    "extraFiles": [],
+    "integrityMatchesLock": true
+  },
+  {
+    "package": "@earendil-works/pi-coding-agent",
+    "version": "1.4.0",
+    "path": "/workspace/issue166-resume-independent/worktree/node_modules/@earendil-works/pi-coding-agent",
+    "officialFiles": 1279,
+    "byteMismatches": [],
+    "extraFiles": [],
+    "integrityMatchesLock": true
+  },
+  {
+    "package": "@earendil-works/pi-ai",
+    "version": "1.4.0",
+    "path": "/workspace/issue166-resume-independent/worktree/node_modules/@earendil-works/pi-ai",
+    "officialFiles": 845,
+    "byteMismatches": [],
+    "extraFiles": [],
+    "integrityMatchesLock": true
+  },
+  {
+    "package": "@modelcontextprotocol/sdk",
+    "version": "1.32.2",
+    "path": "/workspace/issue166-resume-independent/worktree/node_modules/@modelcontextprotocol/sdk",
+    "officialFiles": 701,
+    "byteMismatches": [],
+    "extraFiles": [],
+    "integrityMatchesLock": true
+  }
+]

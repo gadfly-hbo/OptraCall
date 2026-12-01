@@ -1,0 +1,43 @@
+{
+  "scope": "FROZEN_DEMO_NOT_PRODUCT",
+  "source": "v0.5/ui-demo.html",
+  "at": "2026-12-01T13:05:27.969Z",
+  "structure": [
+    {
+      "viewport": 1440,
+      "bodyWidth": 1440,
+      "rail": "180px",
+      "grid": "869px 310px",
+      "tabs": [
+        "任务对话",
+        "报告与成果",
+        "保留的草稿",
+        "外部协作"
+      ]
+    },
+    {
+      "viewport": 1024,
+      "bodyWidth": 1024,
+      "rail": "180px",
+      "grid": "453px 310px",
+      "tabs": [
+        "任务对话",
+        "报告与成果",
+        "保留的草稿",
+        "外部协作"
+      ]
+    },
+    {
+      "viewport": 390,
+      "bodyWidth": 390,
+      "rail": "180px",
+      "grid": "362px",
+      "tabs": [
+        "任务对话",
+        "报告与成果",
+        "保留的草稿",
+        "外部协作"
+      ]
+    }
+  ]
+}

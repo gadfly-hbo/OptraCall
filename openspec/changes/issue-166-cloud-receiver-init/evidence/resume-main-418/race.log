@@ -1,0 +1,10 @@
+✔ RCR03 simultaneous preparations cannot compete for the same foreground delegation (2540.90709ms)
+ℹ Captured requests at /workspace/issue166-resume-independent/worktree/.local/task-agent-capabilities/runtime/subagent-BlWSbc/requests.json
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3586.171447

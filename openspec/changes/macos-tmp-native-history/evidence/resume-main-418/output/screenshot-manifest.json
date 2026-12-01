@@ -1,0 +1,122 @@
+[
+  {
+    "file": "frozen-demo-task-1024.png",
+    "bytes": 180658,
+    "sha256": "702f893f7dda03f5f5078ece30c6acaa873c6d74ba3686892014c3dc0b794b80",
+    "kind": "frozen-demo"
+  },
+  {
+    "file": "11-original-report-workspace-1440.png",
+    "bytes": 154669,
+    "sha256": "999b9bc9f91fa6126c8d54b22ebd2ca234f805e2245d89decea818cdcb37cfe5",
+    "kind": "actual-product"
+  },
+  {
+    "file": "12-restored-task-dark-1024.png",
+    "bytes": 134307,
+    "sha256": "83b34a9b343795f6b9de74b486304982ee016c8797072a2af55d4dc05c2b7bb3",
+    "kind": "actual-product"
+  },
+  {
+    "file": "05-host-reopened-original-task-390.png",
+    "bytes": 66427,
+    "sha256": "8d88989468a91d89c0bfa892ee387c00b25abfb332c4a4f8f61bfa9679e91804",
+    "kind": "actual-product"
+  },
+  {
+    "file": "12-restored-task-dark-1440.png",
+    "bytes": 143886,
+    "sha256": "546b52adce0463a10763d29805753c3a6428747aa468013b6c893021ca97b33a",
+    "kind": "actual-product"
+  },
+  {
+    "file": "07-exact-native-restored-original-task-1440.png",
+    "bytes": 185298,
+    "sha256": "ee7d31ff66e8169a83341a44b347667eca17bbf0764e7e29e5b7dfeeb4a0954a",
+    "kind": "actual-product"
+  },
+  {
+    "file": "12-restored-task-dark-390.png",
+    "bytes": 62589,
+    "sha256": "6512bab435bd19bc89d35b6b9bfb115c2de26004b1e4009e5087f02a559d92dc",
+    "kind": "actual-product"
+  },
+  {
+    "file": "06-invalid-native-fail-closed-1440.png",
+    "bytes": 200508,
+    "sha256": "a8c14eab1b6773643ecfc2710b51fa0e1b5dde6c0bb89bfaf883f1979e6892a0",
+    "kind": "actual-product"
+  },
+  {
+    "file": "09-restored-draft-connected-1024x900.png",
+    "bytes": 132448,
+    "sha256": "6ca6a8f551ddb4c1c03dc9c5f9f92445ca33d90af059f3ff35207d06fe25f2ae",
+    "kind": "actual-product"
+  },
+  {
+    "file": "frozen-demo-task-dark-390.png",
+    "bytes": 86601,
+    "sha256": "cb5a5f1d9552aedda67339f944a31f6dbd2ebe7905029297430292d89e96eeb2",
+    "kind": "frozen-demo"
+  },
+  {
+    "file": "frozen-demo-task-dark-1024.png",
+    "bytes": 158211,
+    "sha256": "25d388c7cf5f92eebf1182afa1eb033e5a9fdb9b9f5d2c8b6bdf882ca3c70c7c",
+    "kind": "frozen-demo"
+  },
+  {
+    "file": "frozen-demo-task-1440.png",
+    "bytes": 204053,
+    "sha256": "b50e0ac1fb85cd179977dafc97f8184a386e81ea91ada5ca790904b6dec0c522",
+    "kind": "frozen-demo"
+  },
+  {
+    "file": "02-delivery-and-original-task-1440.png",
+    "bytes": 185298,
+    "sha256": "ee7d31ff66e8169a83341a44b347667eca17bbf0764e7e29e5b7dfeeb4a0954a",
+    "kind": "actual-product"
+  },
+  {
+    "file": "04-host-reopened-original-task-1024.png",
+    "bytes": 179608,
+    "sha256": "99cfc6a97690326116c8977512587d6cdb3d029013a0b0b1fd87ff4ad8ca943b",
+    "kind": "actual-product"
+  },
+  {
+    "file": "10-restored-draft-connected-390.png",
+    "bytes": 61245,
+    "sha256": "05058dc19789313d2f1bea0078c6f22493703e07ba27e93e766308426e3f3ec5",
+    "kind": "actual-product"
+  },
+  {
+    "file": "frozen-demo-task-390.png",
+    "bytes": 83513,
+    "sha256": "c7dc58b28a873271cf28275c709030e3bcbc810bd53b35e1c0ee4ce512562772",
+    "kind": "frozen-demo"
+  },
+  {
+    "file": "03-host-reopened-original-task-1440.png",
+    "bytes": 185298,
+    "sha256": "ee7d31ff66e8169a83341a44b347667eca17bbf0764e7e29e5b7dfeeb4a0954a",
+    "kind": "actual-product"
+  },
+  {
+    "file": "01-original-connected-suggestion-1440.png",
+    "bytes": 201591,
+    "sha256": "590e2920c9bec2157d6c6d3699bd0a08705e4098a2c7741438d61032262cdda0",
+    "kind": "actual-product"
+  },
+  {
+    "file": "08-restored-draft-connected-1440.png",
+    "bytes": 141800,
+    "sha256": "cbe2003c3047e4e4fa00e760b5bd7ee7e0ce74a1235b2746d2000950b7323ac5",
+    "kind": "actual-product"
+  },
+  {
+    "file": "frozen-demo-task-dark-1440.png",
+    "bytes": 180066,
+    "sha256": "94ef03957cdc4def81f9789c9340b7625dfd92021221440f0c5fe40a5b238568",
+    "kind": "frozen-demo"
+  }
+]

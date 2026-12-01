@@ -1,0 +1,13 @@
+✔ D171 public cross-spawn sync preserves literal arguments without a shell (112.068613ms)
+✔ D171 public cross-spawn async preserves literal arguments without a shell (77.418305ms)
+✔ D171 public cross-spawn preserves ENOENT and a nonzero child exit (80.002465ms)
+✔ D171 public cross-spawn forwards abort and waits for the child to close (64.203133ms)
+✔ D171 MCP SDK public stdio transport starts, exchanges tools and closes with the new dependency (46.955251ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 655.062494

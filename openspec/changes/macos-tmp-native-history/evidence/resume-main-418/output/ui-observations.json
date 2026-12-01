@@ -1,0 +1,385 @@
+{
+  "captures": [
+    {
+      "name": "01-original-connected-suggestion-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T13:01:36.640Z",
+      "url": "http://127.0.0.1:45617/?project=120574ae-c3c3-4dd0-a96b-513a9a5a1c26&task=667a46cc-36f6-4ea7-b17a-4e177b76059c"
+    },
+    {
+      "name": "02-delivery-and-original-task-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T13:01:37.662Z",
+      "url": "http://127.0.0.1:45617/?project=120574ae-c3c3-4dd0-a96b-513a9a5a1c26&task=667a46cc-36f6-4ea7-b17a-4e177b76059c"
+    },
+    {
+      "name": "03-host-reopened-original-task-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T13:01:38.301Z",
+      "url": "http://127.0.0.1:45609/?project=120574ae-c3c3-4dd0-a96b-513a9a5a1c26&task=667a46cc-36f6-4ea7-b17a-4e177b76059c"
+    },
+    {
+      "name": "04-host-reopened-original-task-1024",
+      "viewport": {
+        "width": 1024,
+        "height": 1000
+      },
+      "at": "2026-12-01T13:01:38.393Z",
+      "url": "http://127.0.0.1:45609/?project=120574ae-c3c3-4dd0-a96b-513a9a5a1c26&task=667a46cc-36f6-4ea7-b17a-4e177b76059c"
+    },
+    {
+      "name": "05-host-reopened-original-task-390",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T13:01:38.512Z",
+      "url": "http://127.0.0.1:45609/?project=120574ae-c3c3-4dd0-a96b-513a9a5a1c26&task=667a46cc-36f6-4ea7-b17a-4e177b76059c"
+    },
+    {
+      "name": "06-invalid-native-fail-closed-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T13:01:41.384Z",
+      "url": "http://127.0.0.1:42895/?project=120574ae-c3c3-4dd0-a96b-513a9a5a1c26&task=667a46cc-36f6-4ea7-b17a-4e177b76059c"
+    },
+    {
+      "name": "07-exact-native-restored-original-task-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T13:01:42.068Z",
+      "url": "http://127.0.0.1:42069/?project=120574ae-c3c3-4dd0-a96b-513a9a5a1c26&task=667a46cc-36f6-4ea7-b17a-4e177b76059c"
+    }
+  ],
+  "pageErrors": [],
+  "external": [],
+  "providerRequests": 5,
+  "providerErrors": [],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/events",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/sap-method-extractions",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/draft",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/messages",
+      "status": 202
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/draft",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/messages",
+      "status": 202
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/draft",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/messages",
+      "status": 202
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/events",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/sap-method-extractions",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45617/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45609/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/events",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45609/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45609/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/sap-method-extractions",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45609/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45609/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45609/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45609/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:45609/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:42895/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/events",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:42895/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/sap-method-extractions",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:42895/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:42895/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:42895/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c",
+      "status": 409
+    },
+    {
+      "url": "http://127.0.0.1:42895/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/events",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:42895/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c",
+      "status": 409
+    },
+    {
+      "url": "http://127.0.0.1:42895/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/events",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:42895/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c",
+      "status": 409
+    },
+    {
+      "url": "http://127.0.0.1:42069/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/events",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:42069/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:42069/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/sap-method-extractions",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:42069/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:42069/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:42069/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:42069/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/external-dispatch",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:42069/api/projects/120574ae-c3c3-4dd0-a96b-513a9a5a1c26/tasks/667a46cc-36f6-4ea7-b17a-4e177b76059c/personal-context",
+      "status": 200
+    }
+  ]
+}

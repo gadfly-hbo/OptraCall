@@ -1,0 +1,27 @@
+[
+  {
+    "package": "cross-spawn",
+    "files": 9,
+    "matchesFreshPmNpmCi": true
+  },
+  {
+    "package": "@earendil-works/pi-coding-agent",
+    "files": 1279,
+    "matchesFreshPmNpmCi": true
+  },
+  {
+    "package": "@earendil-works/pi-mcp",
+    "files": 76,
+    "matchesFreshPmNpmCi": true
+  },
+  {
+    "package": "@earendil-works/pi-ai",
+    "files": 845,
+    "matchesFreshPmNpmCi": true
+  },
+  {
+    "package": "@modelcontextprotocol/sdk",
+    "files": 701,
+    "matchesFreshPmNpmCi": true
+  }
+]

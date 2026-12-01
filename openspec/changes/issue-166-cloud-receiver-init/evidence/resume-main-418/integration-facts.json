@@ -1,0 +1,72 @@
+{
+  "candidate": "a9a0e97c50e39e65ca583c9899183f6b99e3a16b",
+  "parents": [
+    "1f7a763efd083a3d9376f3c563f4083275fa3e76",
+    "418e9f4e2a1451172d3b575dec84a13aeea437ba"
+  ],
+  "oldCandidate": "1f7a763efd083a3d9376f3c563f4083275fa3e76",
+  "integratedMain": "418e9f4e2a1451172d3b575dec84a13aeea437ba",
+  "integrationEqualsMainPatch": true,
+  "integrationPatchSha256": "0cedc5386ceec2e80c00c8ef21f2fcdb86df5fabc2ac1058dac2e1bf3c983850",
+  "paths": [
+    "openspec/changes/dependency-audit-cross-spawn/evidence/affected.exit.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/affected.log.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/audit-after.exit.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/audit-after.json.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/audit-before.exit.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/audit-before.json.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/boundary.log.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/manifest.json",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/npm-ci.exit.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/npm-ci.log.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/package-bytes.json.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/parallel-gate.log.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/pi-stdio.log.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/post-race-affected.exit.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/post-race-affected.log.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/post-race-boundary.exit.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/post-race-boundary.log.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/post-race-typecheck.exit.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/post-race-typecheck.log.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/pr-first-failure.log.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/race-control-patches.diff.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/race-controls.json.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/race-fixed-late.exit.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/race-fixed-late.log.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/race-fixed-mutant.exit.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/race-fixed-mutant.log.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/race-old-late.exit.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/race-old-late.log.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/resolved-after.log.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/spawn-compat.log.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/static-exits.json.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/typecheck.log.gz",
+    "openspec/changes/dependency-audit-cross-spawn/evidence/upstream.json",
+    "openspec/changes/dependency-audit-cross-spawn/result.md",
+    "openspec/changes/dependency-audit-cross-spawn/spec.md",
+    "openspec/changes/dependency-audit-cross-spawn/tasks.md",
+    "package-lock.json",
+    "package.json",
+    "tests/cross-spawn-compatibility.test.ts",
+    "tests/fixtures/dependency-stdio-server.mjs",
+    "tests/sdk-network-compat.test.ts",
+    "tests/subagent-runtime.test.ts"
+  ],
+  "pathCount": 42,
+  "sourceImpactFiles": [],
+  "frozen": {
+    "spec.md": {
+      "sha256": "fe868a7fac2199e77d2c2caea7a0b469b1a6b9ca59041250ce22de0f22e88e7c",
+      "frozenBytesMatch": true
+    },
+    "tasks.md": {
+      "sha256": "c9b43e4b09014068441635467b551bcf06aaa7a26251bd8fcc1b315326b44703",
+      "frozenBytesMatch": true
+    },
+    "ui-demo.html": {
+      "sha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+      "frozenBytesMatch": true
+    }
+  },
+  "previousEvidenceMismatch": []
+}
