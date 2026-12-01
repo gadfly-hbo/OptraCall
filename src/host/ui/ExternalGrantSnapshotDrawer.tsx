@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { repositoryVisibilityLabel } from '../external-work-types.ts';
 import type { ExternalAssetRef } from '../external-work-types.ts';
 import { cancelExternalWork, externalDispatchErrorText, readTaskExternalDeliveries, type ExternalDeliveryWorkEntry } from './external-dispatch-client.ts';
 import './external-dispatch.css';
@@ -116,7 +117,7 @@ export function ExternalGrantSnapshotDrawer({ open, projectId, taskId, taskName,
             <div><dt>验收标准</dt><dd>{entry.deliveryCriteria}</dd></div>
             <div><dt>企业</dt><dd>{grant.enterprise}{grant.enterpriseId ? <small className="ed-muted"> · 服务器 ID 绑定 {grant.enterpriseId.slice(0, 8)}…</small> : null}</dd></div>
             <div><dt>渠道</dt><dd>GitHub Issue{issueId ? ` · Issue #${issueId}` : ''}</dd></div>
-            <div><dt>仓库</dt><dd>{grant.repository.stableId} · {grant.repository.visibility}</dd></div>
+            <div><dt>仓库</dt><dd>{grant.repository.stableId} · {repositoryVisibilityLabel(grant.repository.visibility)}{grant.repository.visibility === 'unknown' ? <small className="ed-muted"> · 该次授权未核实可见性；外发前 Host 会重新读取，实质变化须重新确认</small> : null}</dd></div>
             <div><dt>连接/账户</dt><dd>{grant.connection ? `连接 ${grant.connection.stableId.slice(0, 8)}… · 账户 ${grant.connection.accountId}` : '（旧记录无连接身份）'}</dd></div>
             <div><dt>允许 GitHub 账户</dt><dd>{(grant.allowedGitHubAccounts ?? []).join(' · ') || '（无）'}</dd></div>
             <div><dt>期限</dt><dd>{deadline}</dd></div>
@@ -137,7 +138,7 @@ export function ExternalGrantSnapshotDrawer({ open, projectId, taskId, taskName,
             <div><dt>渠道</dt><dd>GitHub Issue{issueId ? ` · Issue #${issueId}` : ''}</dd></div>
             <div><dt>接单方式</dt><dd>{entry.targetExecutor === 'workbuddy' ? 'WorkBuddy 已验证触发（真实联合测试通过后选用）· GitHub Issue 仍为通信与证据' : '通用 Agent 自主领取；不依赖 WorkBuddy'}</dd></div>
             <div><dt>执行者</dt><dd>{grant.allowedExecutors.join(' · ') || '已批准通用 Agent 集合'}</dd></div>
-            <div><dt>仓库</dt><dd>{grant.repository.stableId} · {grant.repository.visibility}</dd></div>
+            <div><dt>仓库</dt><dd>{grant.repository.stableId} · {repositoryVisibilityLabel(grant.repository.visibility)}{grant.repository.visibility === 'unknown' ? <small className="ed-muted"> · 该次授权未核实可见性；外发前 Host 会重新读取，实质变化须重新确认</small> : null}</dd></div>
             <div><dt>只读资产</dt><dd>{grant.assetRefs.length ? grant.assetRefs.map(assetText).join('；') : '不开放资产读取'}</dd></div>
             <div><dt>企业范围</dt><dd>{grant.enterprise}</dd></div>
             <div><dt>期限</dt><dd>{deadline}</dd></div>

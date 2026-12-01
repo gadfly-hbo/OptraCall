@@ -29,6 +29,8 @@ export const REMOTE_SERVICE_TOOL_POLICY: Readonly<Record<RemoteService, Readonly
   github: Object.freeze({
     get_file_contents: read, get_repository_tree: read, list_branches: read, list_tags: read, get_tag: read,
     get_commit: read, list_commits: read, list_issues: read, issue_read: read, search_issues: read,
+    // Issue #167 R1：Host 只读仓库元数据（准入仓可见性事实）；不是新的写权限或搜索入口。
+    search_repositories: read,
     list_pull_requests: read, pull_request_read: read, search_pull_requests: read, search_code: read,
     get_workflow: read, list_workflows: read, list_workflow_runs: read, list_workflow_jobs: read, actions_list: read, actions_get: read,
     get_workflow_run: read, get_workflow_run_logs: read, get_job_logs: read, get_workflow_run_usage: read,

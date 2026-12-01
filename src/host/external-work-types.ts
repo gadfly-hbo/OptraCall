@@ -9,7 +9,16 @@
  * claim / access / delivery / review); no single "success" field.
  */
 export type ExternalAssetRef = { authority: string; id: string; version: string; hash: string };
-export type ExternalRepositoryRef = { stableId: string; visibility: 'private' | 'public' };
+/**
+ * Issue #167 R1/R5：仓库可见性只能取 Host 读到的事实。`unknown` 表示 Host 未能核实
+ * （未配置读取、403、形状不符）；它绝不回退 `private`，也不参与猜测。
+ */
+export type ExternalRepositoryVisibility = 'private' | 'public' | 'unknown';
+export type ExternalRepositoryRef = { stableId: string; visibility: ExternalRepositoryVisibility };
+/** 冻结显示映射（R5）：已知值照写，未核实如实标注。 */
+export function repositoryVisibilityLabel(visibility: ExternalRepositoryVisibility): string {
+  return visibility === 'public' ? 'public' : visibility === 'private' ? 'private' : '可见性未知（Host 未能核实）';
+}
 export type ExternalConnectionRef = { stableId: string; accountId: string };
 export type ExternalDisclosure = { source: ExternalAssetRef; text: string; sha256: string; mediaType?: string };
 export type ExternalResourcePolicy = { maxWorks: number; windowHours: number };
@@ -342,4 +351,36 @@ export function parseExternalAssetRefs(value: unknown): ExternalAssetRef[] {
 }
 export function externalAssetRefText(ref: ExternalAssetRef): string {
   return `${ref.authority}/${ref.id}@${ref.version}#${ref.hash}`;
+}
+
+/**
+ * Issue #167 R1：把一次真实 repository 元数据读取映射成冻结的可见性事实。
+ * 只接受精确形状：精确 full_name 匹配的 repository 对象，`visibility` 为 public/private，
+ * 或 `private` 为布尔值。`internal`（企业内部仓）、缺字段、非布尔、403 正文、别的仓库、
+ * 非对象一律 `unknown` —— 绝不猜 `private`，也不把 `internal` 说成 public/private。
+ */
+export function repositoryVisibilityFromMetadata(value: unknown, repositoryId: string): ExternalRepositoryVisibility {
+  const wanted = repositoryId.toLowerCase();
+  const unwrap = (input: unknown): unknown => externalRecord(input) && input.structuredContent !== undefined ? input.structuredContent : input;
+  const exact = (candidate: unknown): ExternalRepositoryVisibility => {
+    if (!externalRecord(candidate)) return 'unknown';
+    if (typeof candidate.full_name !== 'string' || candidate.full_name.toLowerCase() !== wanted) return 'unknown';
+    if (candidate.visibility === 'public') return 'public';
+    if (candidate.visibility === 'private') return 'private';
+    if (candidate.visibility === undefined) {
+      if (candidate.private === true) return 'private';
+      if (candidate.private === false) return 'public';
+    }
+    return 'unknown';
+  };
+  const body = unwrap(value);
+  if (!externalRecord(body)) return 'unknown';
+  if (Array.isArray(body.items)) {
+    for (const item of body.items) {
+      const mapped = exact(item);
+      if (mapped !== 'unknown') return mapped;
+    }
+    return 'unknown';
+  }
+  return exact(body);
 }

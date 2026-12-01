@@ -1,0 +1,225 @@
+✔ R-U1 facade: a workbuddy mode is refused unless the joint verification says ready, and zero records persist (70.660834ms)
+✔ R-U1 facade: a joint-verified workbuddy mode persists on the work and names the optional executor (121.107125ms)
+✔ R-U1 facade: qualifiedRefs exposes the real qualification seam for candidate reads (69.332875ms)
+✔ R-U1 host: authorize kicks the original Task Agent turn and its real publish advances the ledger past 准备发布 (1848.894083ms)
+✔ R-U1 host: workbuddy mode is refused until the real joint verification marks ready; github mode persists (357.564458ms)
+✔ R-U1 host: asset candidates come from the real qualification seam and are honestly empty without a qualified directory (212.325916ms)
+✔ S6a routes: task external-dispatch summary is read-only GET with zero records and pause state (1768.717792ms)
+✔ S6a routes: authorize validates grant input, explicit enterprise and original asset qualification (1351.452666ms)
+✔ S6a routes: authorize persists grant+work, summary reflects it and choose-internal stays blocked until cancel (1019.039542ms)
+✔ S6a routes: cancel keeps every ledger fact, records the stop request as unsupported without an external seam and is idempotent (923.245333ms)
+✔ S6a routes: pause-resume / resume-resume persist the auto-resume pause for this task only (903.12275ms)
+✔ S6a routes: publish requires the task GitHub binding and records nothing without it (892.406458ms)
+✔ S6a routes: external settings view reports real core connection state and the optional workbuddy gate (860.537167ms)
+✔ S6a client: summary/pause reads are GET, actions keep exact owner paths and bodies (3.966875ms)
+✔ S6a client: another owner summary is refused and backend codes map to typed errors (0.500333ms)
+✔ S6a card: no external work renders the agent suggestion with internal primary and dispatch secondary and zero external note (14.185125ms)
+✔ S6a card: an authorized external work switches the card to the status snapshot with the work shortcut (4.974458ms)
+✔ S6a card: backend refusal on choose-internal is shown, never silently retried (4.42175ms)
+✔ a work whose authorization disables automatic review offers no misleading pause or resume action (14.6145ms)
+✔ a settled cloud work retains its history and offers a separately confirmed next fragment; unproven or old revisions do not (20.411208ms)
+✔ E03 drawer: frozen fields render four editable sections without the WB entry, and confirm posts the v2 grant (8.412667ms)
+✔ S6a drawer: escape closes and focus restore hooks register (5.172333ms)
+✖ E03 drawer: confirm composes the real v2 grant input (four sections/enterprise name/trusted repo+account/exact disclosures/expiry/autoResume) (10.011584ms)
+✔ S6a drawer: missing enterprise or repository blocks confirm with visible reasons (6.0925ms)
+✔ S6a panel: dispatched work renders the frozen v0.5 skeleton (work card, ledger timeline, cloud/local split, receipt) (7.690709ms)
+✔ S6a panel: no work yet renders the hand-off CTA into the authorization drawer (3.008542ms)
+✔ S6a panel: cancel flows through the amber confirmation and shows the honest stop-request state (12.784792ms)
+✔ S6a panel: paused auto-resume offers resume and the pause reason stays visible (3.198042ms)
+✔ S6a status view: ledger facts map to the frozen tone system without inventing success (2.737125ms)
+✔ E03 drawer: loads the exact disclosure candidates from the disclosure-candidates route and posts the shrunk selection (8.963792ms)
+✔ E03 drawer: honest empty candidates never fabricate disclosures (6.336375ms)
+✔ E03 drawer: the WB selection entry is gone even when the legacy settings ledger says verified (6.767875ms)
+✔ R-U1 drawer modal focus: initial focus enters the dialog, background siblings become inert, Tab stays contained, close restores the trigger (3.3485ms)
+✔ R-U1 snapshot drawer modal focus: read-only snapshot also contains keyboard focus and restores the trigger (5.605458ms)
+✔ E03 drawer: no WorkBuddy entry, no enterprise UUID text box; four sections editable; enterprise name select defaults to the original association (95.46425ms)
+✖ E03 drawer: confirm posts exactly one optracall-work/v2 grant with trusted identity, disclosures and zero assetRefs (21.742417ms)
+✔ E03 drawer: shrinking the disclosure selection updates the live preview and the posted grant; zero excerpts is valid (29.28525ms)
+✔ E03 drawer: autoResumeAllowed defaults to true with an explicit label and can be turned off (13.361875ms)
+✔ E03 drawer: candidate read failure shows a locatable error with retry, never a silent empty list (8.901625ms)
+✔ E03 drawer: an honest empty candidate catalog is distinguished from a failure and zero-excerpt confirm stays enabled (12.115167ms)
+✔ E03 drawer: cloud receiver not ready blocks new dispatch honestly while internal completion and cancel stay zero-outbound (11.571208ms)
+✔ E03 drawer: without a trusted GitHub binding confirm is blocked with a visible reason and nothing is posted (15.82975ms)
+✔ E03 drawer: missing goal/scope/forbidden/criteria blocks confirm with visible reasons (23.175167ms)
+✔ E03 snapshot: the read-only drawer shows the complete v2 authorization with exact disclosures and zero form controls (13.601291ms)
+✔ E03 snapshot: a zero-disclosure v2 grant shows the honest empty state and autoResumeAllowed=false (8.411083ms)
+✔ E03 routes: dispatch-options reports the real binding, enterprise directory and the honest default cloud receiver state (1641.336333ms)
+✔ E03 routes: v2 authorize is refused while the cloud receiver is not configured, and the internal path stays open (1384.703042ms)
+✔ E03 routes: disclosure-candidates returns the honest catalog state for a project without enterprise scope (960.059167ms)
+✔ v2 authorize persists the full protocol grant with zero assetRefs/inputs and zero outbound records (66.093209ms)
+✔ v2 enterprise binding: unassociated projects go through the original associateProject entry; a different association is refused (125.287708ms)
+✔ v2 enterprise: an unknown enterpriseId is refused and the client never submits a display name as identity (39.825458ms)
+✔ v2 authorize is gated by the injectable cloudReceiverReady seam; the default and ready:false both block new dispatch while internal stays open (210.886125ms)
+✔ v2 identity: connection/account/repository must match the trusted task binding; generic-agent and self-declared names are refused (71.485083ms)
+✔ v2 disclosures: the Host recomputes UTF-8 hashes, qualifies sources with the original seam, and accepts zero excerpts (104.527584ms)
+✔ v2 forbids smuggling legacy remote-asset qualification: non-empty assetRefs/inputs or empty forbidden are refused (54.855167ms)
+✔ v2 autoResumeAllowed defaults to true and persists an explicit false without touching quota policy (204.882125ms)
+✔ v2 cancel keeps zero outbound and preserves the ledger facts; confirmation and cancel never publish (166.323625ms)
+✔ local cancellation atomically rejects a prepared publication before submission (261.49575ms)
+✔ a verified accepted work permits internal continuation and a fresh authorized work after its real quota window (412.278209ms)
+✔ a verified rejected work permits internal continuation and a fresh authorized work after its real quota window (337.676459ms)
+✔ a verified expired work permits internal continuation and a fresh authorized work after its real quota window (241.021417ms)
+✔ a verified cancelled work permits internal continuation and a fresh authorized work after its real quota window (116.662167ms)
+✔ unproven or unresolved ended work cannot silently free a new external slot (112.788625ms)
+✔ a local accepted business review still waits for verified cloud settlement before another external work (121.878458ms)
+✔ E07 §11: dispatch.publish refuses a cloud-terminated work with external_work_terminated (157.233416ms)
+✔ E07 §11: a non-terminal cloud phase (delivered) never trips the termination gate (116.234833ms)
+✔ E07 §11: no cloud snapshot yet never fabricates a termination (91.700041ms)
+✔ E07 §11: a cancelled work with an UNKNOWN publication is never deleted and keeps occupying the quota window (252.732542ms)
+✔ E07 §11: a cancelled work with executed history still counts toward resourcePolicy.maxWorks (155.146ms)
+✔ E07 §8: recordDelivery full-content idempotency reuses the original; a content change conflicts with no leak (78.018958ms)
+✔ authorize persists the grant snapshot and a revision-1 work without any external record (49.276625ms)
+✔ restricted profiles cannot authorize external work, but the internal path stays open (60.27175ms)
+✔ asset refs are granted only inside the original qualification intersection (68.41825ms)
+✔ missing explicit enterprise never falls back to a legacy default (29.71625ms)
+✔ resource policy snapshots honor lower approved policies and refuse anything above the default ceiling (73.864958ms)
+✔ authorize refuses a second dispatch while an earlier work of the same task is in flight (432.860583ms)
+✔ default 1work/24h rate holds until the window passes or the work is cancelled (389.058458ms)
+✔ grant validity must be explicitly confirmed in the future (40.079625ms)
+✔ chooseInternal records intent with zero external side effects (138.78675ms)
+✔ chooseInternal refuses a silent switch-back while external work is active; cancel unblocks (254.547584ms)
+✔ cancel preserves every fact, revokes the active claim and creates no external record (420.504542ms)
+✔ authorize input integrity: executors, repository identity, target executor and validation errors (65.763917ms)
+✔ summarize exposes separately recorded facts, never a merged success flag (268.154917ms)
+✔ B2 panel: 查看本次授权 opens the read-only grant snapshot drawer, never the editable dispatch drawer (109.979375ms)
+✔ B2 snapshot: the read-only drawer re-renders the persisted grant exactly like the frozen Demo viewAuth (11.863084ms)
+✔ B2 snapshot: a cancelled work shows the revoked snapshot without a second revoke action (8.849458ms)
+✔ B2 snapshot: revoke from the snapshot posts exactly one cancel and reports back (12.115625ms)
+✔ B2 panel: the no-work suggestion CTA still opens the editable dispatch drawer (7.948333ms)
+✔ B3 layout: external-dispatch.css carries the frozen 310px right-rail grid with a stacking breakpoint (1.408ms)
+✔ B3 layout: App wires the work-mode card into the right rail above the retention card, out of the centered tools column (0.8385ms)
+✔ B3 retention card: real task facts render the three retained rows with working return paths (10.30325ms)
+✔ B3 retention card: without a source Case the row stays honest and offers no fake link (5.994834ms)
+✔ E04: a v2 publish accepts only the byte-identical frozen template and dispatches exactly once (203.0815ms)
+✔ E04: a smuggled v2 body (extra source / localhost MCP / internal path) is a disclosure conflict with zero transport and zero reservation (95.976042ms)
+✔ E04: an oversized v2 template is refused before publication, and a v2 issue-comment without a supplement review has no template (275.322875ms)
+✔ PM: publisher controls reuse the same Issue; a local revision template cannot export a private review reason (410.62675ms)
+✔ PM: a known rejected control can retry once per explicit request; UNKNOWN and successful controls never resend (514.78975ms)
+✔ E04: a lost v2 response stays UNKNOWN, is never blindly re-sent and only a read-only probe settles it (307.650625ms)
+✔ E04: legacy works without a protocol keep the original free-form body contract (270.629583ms)
+✔ AB04: the same work revision across turns and restarts publishes exactly once and returns the original attempt (164.457666ms)
+✔ AB04/AB05: a different body under the same publication identity is a conflict, never a second dispatch (165.977209ms)
+✔ AB04: a lost response stays UNKNOWN, is never blindly re-sent, and a unique exact read-only match reconciles it (196.147416ms)
+✔ AB04: multiple exact matches are a conflict and no match stays UNKNOWN; both keep the durable attempt (200.492917ms)
+✔ AB04: reconciliation never touches terminal or unsubmitted attempts and never writes (200.249709ms)
+✔ spec §5: revision 2 appends a versioned comment to the same issue and preserves the original issue and old comments (349.9925ms)
+✔ spec §5: a comment cannot be published without a succeeded issue anchor, and creation is refused once the issue exists (469.406792ms)
+✔ AB05: the outbound body hash is fixed at reservation time and shipped verbatim to the transport (200.40225ms)
+✔ AB02: publishing a cancelled work is refused with zero outbound calls (176.765375ms)
+✔ the publish facade stays owner-bound, requires an injected publisher and honors the profile gate (138.66375ms)
+✔ E09 settings: four frozen sections render from real facts; WB card and 资产工作 MCP copy are gone (81.076292ms)
+✔ E09 settings ②: one-time installation copy, zero buttons in the receiver card, workflow details only when ready (30.247ms)
+✔ E09 settings ③: Host-managed copy, the latest session capabilities, and 尚无会话记录 without one (24.72125ms)
+✔ E09 settings ③: an explicit failure keeps its reason and 重试 only explains the original-task retry (zero outbound) (7.62175ms)
+✔ E09 settings ④: postponed scope lists every frozen item with zero enable controls; remote MCP stays 不可用（本期延期） (8.267334ms)
+✔ E09 settings ①: a verified connection shows the real account and repository scope when the Host provides it (5.852958ms)
+✔ E04: the rendered issue body is deterministic and carries the readable authorization, exact disclosures and the claim rules (4.7185ms)
+✔ E04: the body embeds exactly one register machine block with the full publisher registration and it round-trips (2.16675ms)
+✔ E04: the rendered body never carries localhost MCP entries, internal library addresses, full directories or unconfirmed content (0.611042ms)
+✔ E04: several confirmed disclosures each appear verbatim with their own source and hash (0.475792ms)
+✔ E04: a disclosure containing markdown fences renders safely and stays a single parseable register block (0.4535ms)
+✔ E04: an oversized rendered body is refused before any authorization snapshot can be published (0.784916ms)
+✔ E04: only v2 grants render; a legacy grant or mismatched work/grant pairing is refused (0.11825ms)
+✔ E04: the revision body follows the same work/Issue, quotes the old delivery and never widens the authorization (0.874417ms)
+✔ E04: register is publisher-only — the comment parser still rejects it and keeps every executor rule unchanged (0.913375ms)
+✔ E04: the register parser is strict — one block, exact action, bounded fields and recomputed disclosure hashes (0.822208ms)
+✔ E09 work top: published receipt + manual pull entry + 尚未拉取 + zero auto-pull on mount (94.809584ms)
+✔ E09 work top: last success shows the local time and 仅代表该次记录，非实时; no bare 实时 claim (21.546792ms)
+✔ E09 work top: syncing disables the pull button, offers cancel, and the POST goes to the exact pull route once (48.518542ms)
+✔ E09 work top: a failed attempt maps the reason enum to Chinese, keeps the old snapshot and time, and 重试 pulls once (17.449625ms)
+✔ E09 work top: a cancelled attempt is honest and distinct from failure (6.158875ms)
+✔ E09 work top: a legacy work is labeled 旧版工作，待核对/迁移安排 and offers no pull button (10.012958ms)
+✔ E09 cloud snapshot: claimed reads 已领取，待开工 — never 执行中 — with principal, revision, lease and commit/seq/acceptedAt (6.648125ms)
+✔ E09 cloud snapshot: running phase flips the main state to 执行中 (10.299791ms)
+✔ E09 cloud snapshot: unproven proof is displayed as 证明不可得，待核 and never as ready (6.805417ms)
+✔ E09 cloud snapshot: invalid proof keeps its reason (5.175125ms)
+✔ a failed pull preservation remains visible without a local DeliveryRef and never offers business review (16.384791ms)
+✔ E09 local partition: preservation wording, pulledAt vs cloud acceptedAt, late mark and review conclusion (6.792042ms)
+✔ E09 local partition: the body preview is bounded to the first 200 chars and rendered as plain text (9.855ms)
+✔ E09 local partition: 用原 Agent 核验此交付 posts resume-resume once and shows pending reasons without auto-retry (46.159542ms)
+✔ E09 issue preview: the frozen publicationTemplate renders read-only with the v2 register fields and no HTML injection (14.029041ms)
+✔ E09 issue preview: without a pending template the panel stays honest instead of fabricating a body (5.038375ms)
+✔ E09 work-mode card: unauthorized keeps the internal primary and GitHub secondary buttons (4.8885ms)
+✔ preparing an Agent suggestion waits for the original connection without blocking local work choices (8.809584ms)
+✔ E09 work-mode card: authorized v2 work shows the real cloud state and the last pull time / 尚未拉取 (5.395875ms)
+✔ E09 work-mode card: authorized but never pulled says 尚未拉取 (5.272333ms)
+✔ E09 host routes: summary exposes the additive per-work fields and settings exposes cloudReceiver/localMcp (1589.800292ms)
+✔ E09 css: external-work-grid stays two-column at 1024 and only collapses below 1024 (1.069458ms)
+✔ E09 css: 390 safety (container scrolling, min-width 0) and visible focus for the new controls (0.686459ms)
+✔ schema 1 stays legacy until the first v2 grant, then schema 2 preserves every old fact (152.335625ms)
+✔ schema 2 reader accepts v2 grants and rejects disclosure or principal inconsistencies (167.80625ms)
+✔ unversioned grant extensions are rejected instead of silently changing legacy meaning (56.344709ms)
+✔ v2 claim trusts the GitHub envelope id and treats instance/principal text as audit only (2.197958ms)
+✔ v2 only accepts a new comment with exactly one strict machine block (0.619334ms)
+✔ v2 deliver preserves comment text, facts, fixed files and their hashes (2.253458ms)
+✔ v2 file manifest rejects mutable sources, traversal, bad hashes and every byte/count overflow (1.45375ms)
+✔ v2 request hash covers principal and every material field, not only the request id (1.007166ms)
+✔ v2 comment limit is measured in UTF-8 bytes (0.29825ms)
+✔ PM: scoped UNKNOWN search fixes the repository query and rejects caller search syntax (172.64275ms)
+✔ PM: full evidence reads retain the original scope, epoch, cancel and zero-journal boundary (228.263083ms)
+✔ E04: issue_read get/get_comments reach the connector with the official arguments and never journal a foreground call (144.516875ms)
+✔ E04: page/perPage hard bounds are enforced before any call (136.173042ms)
+✔ E04: get_file_contents only accepts a full 40-hex commit ref and a safe bounded path (105.152458ms)
+✔ E04: repository scope, service, tool kind and read permission are checked against the binding (141.735833ms)
+✔ E04: cancellation fails closed before and during the call (49.776625ms)
+✔ E04: a disconnected or mid-call changed account refuses the read and discards the late value (63.184208ms)
+✔ E04: read results are scrubbed of credential material (47.941291ms)
+✔ E05: list_branches reaches the connector with official bounded pagination arguments (53.752625ms)
+✔ E05: get_commit only accepts a full 40-hex sha and normalizes it to lowercase (57.930958ms)
+✔ E05: get_workflow_run only accepts a positive integer run id (57.858083ms)
+✔ E05: the new read tools keep the original permission, cancellation and epoch gates (226.007ms)
+✔ E05: a mid-call account change on a new tool refuses the read and discards the late value (137.1665ms)
+ℹ tests 171
+ℹ suites 0
+ℹ pass 169
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8080.8015
+
+✖ failing tests:
+
+test at tests/external-dispatch-ui.test.ts:470:1
+✖ E03 drawer: confirm composes the real v2 grant input (four sections/enterprise name/trusted repo+account/exact disclosures/expiry/autoResume) (10.011584ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      stableId: 'example-org/private-work',
+  +   visibility: 'unknown'
+  -   visibility: 'private'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-dispatch-ui.test.ts:503:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { stableId: 'example-org/private-work', visibility: 'unknown' },
+    expected: { stableId: 'example-org/private-work', visibility: 'private' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-v2-ui.test.ts:160:1
+✖ E03 drawer: confirm posts exactly one optracall-work/v2 grant with trusted identity, disclosures and zero assetRefs (21.742417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      stableId: 'example-org/private-work',
+  +   visibility: 'unknown'
+  -   visibility: 'private'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-dispatch-v2-ui.test.ts:181:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { stableId: 'example-org/private-work', visibility: 'unknown' },
+    expected: { stableId: 'example-org/private-work', visibility: 'private' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

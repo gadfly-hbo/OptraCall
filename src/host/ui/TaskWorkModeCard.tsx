@@ -3,6 +3,7 @@ import type { ExternalWorkProposal } from '../external-work-proposal.ts';
 import type { ExternalTaskSummary } from '../external-work-types.ts';
 import { TERMINAL_CLOUD_WORK_PHASES } from '../cloud-work-receiver/types.ts';
 import { chooseInternalCompletion, cloudPhaseView, externalDispatchErrorText, localTime, readTaskExternalDispatch, type ExternalWorkSummaryV2Entry } from './external-dispatch-client.ts';
+import type { ExternalProposalErrorView, ExternalProposalStateKind } from './external-proposal-state.ts';
 import { externalWorkStatusView } from './ExternalWorkPanel.tsx';
 import './external-dispatch.css';
 
@@ -18,6 +19,9 @@ export type TaskWorkModeCardProps = {
   projectId: string;
   taskId: string;
   proposal?: ExternalWorkProposal;
+  /** Issue #167 R2：本轮建议的真实状态；缺省按旧行为（有建议即当作本轮）。 */
+  proposalState?: ExternalProposalStateKind;
+  proposalError?: ExternalProposalErrorView;
   onPrepare?(): void;
   prepareReady?: boolean;
   busy?: boolean;
@@ -55,7 +59,7 @@ export function TaskRetentionCard({ taskName, hasDraft, sourceCase, onOpenReport
   </section>;
 }
 
-export function TaskWorkModeCard({ projectId, taskId, proposal, onPrepare, prepareReady = true, busy, archived, refreshToken, onSummary, onAuthorize, onOpenWork }: TaskWorkModeCardProps) {
+export function TaskWorkModeCard({ projectId, taskId, proposal, proposalState, proposalError, onPrepare, prepareReady = true, busy, archived, refreshToken, onSummary, onAuthorize, onOpenWork }: TaskWorkModeCardProps) {
   const [view, setView] = useState<{ internalChoice: string | null; works: ExternalWorkSummaryV2Entry[] }>();
   const [error, setError] = useState('');
   const [actionError, setActionError] = useState('');
@@ -102,11 +106,25 @@ export function TaskWorkModeCard({ projectId, taskId, proposal, onPrepare, prepa
         <button type="button" className="primary-button section-space" onClick={onOpenWork}>查看协作进展 →</button>
         {settled && <div className="section-space"><p className="ed-muted">这段外派工作已结束，原记录保留。后续工作可继续在本任务内完成；新的外派仍须重新确认范围并核对额度。</p><div className="ed-actions"><button type="button" className="secondary-button" disabled={Boolean(busy) || Boolean(archived) || working} onClick={() => void chooseInternal()}>在 OptraCall 内继续</button><button type="button" className="secondary-button" disabled={Boolean(busy) || Boolean(archived) || working} onClick={onAuthorize}>确认新的外派片段</button></div>{actionError && <p className="ed-notice" data-tone="error" role="alert">{actionError}</p>}</div>}
       </> : <>
-        <div className="eyebrow">{proposal ? '原任务 Agent 的建议' : '工作安排'}</div>
-        <h3>{proposal?.summary ?? '按当前目标选择完成方式'}</h3>
-        {!proposal && <p className="ed-muted">尚无已保存的外派建议，可请原任务 Agent 先准备。</p>}
-        {onPrepare && <button type="button" className="text-button" disabled={!prepareReady || Boolean(busy) || Boolean(archived) || working} onClick={onPrepare}>{proposal ? '请原 Agent 更新建议' : '请原 Agent 准备建议'}</button>}
+        {proposalState === 'failed'
+          ? <>
+              <div className="eyebrow">本轮外派建议未准备成功</div>
+              <h3>本轮建议未成功，不会用旧建议或成功状态顶替</h3>
+              <p className="ed-notice" data-tone="error" role="alert">
+                错误码：{proposalError?.code ?? 'external_proposal_unreadable'}
+                {proposalError?.field ? ` · 字段：${proposalError.field}` : ''}
+                <br />{proposalError?.message ?? '请按原任务真实目标修正参数后重试；Host 不代为推断补造业务内容。'}
+              </p>
+            </>
+          : <>
+              <div className="eyebrow">{proposal ? '原任务 Agent 的建议' : '工作安排'}</div>
+              <h3>{proposal?.summary ?? '按当前目标选择完成方式'}</h3>
+              {proposal && proposalState === 'stale' && <p className="ed-muted" data-testid="ed-proposal-stale">旧建议（非本轮）：这是更早一轮准备的建议，本轮尚未准备成功；确认外派前请先请原 Agent 更新。</p>}
+              {!proposal && <p className="ed-muted">尚无已保存的外派建议，可请原任务 Agent 先准备。</p>}
+            </>}
+        {onPrepare && <button type="button" className="text-button" disabled={!prepareReady || Boolean(busy) || Boolean(archived) || working} onClick={onPrepare}>{proposal || proposalState === 'failed' ? '请原 Agent 更新建议' : '请原 Agent 准备建议'}</button>}
         {onPrepare && !prepareReady && <p className="ed-muted" role="status">原任务连接就绪后可准备建议。</p>}
+        {proposalState === 'failed' && <p className="ed-muted">原任务 Agent 可据上面的错误码与字段自行修正后重试；失败不产生外派授权、工单或额度占用。</p>}
         <p>这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。</p>
         <div className="ed-actions section-space">
           <button type="button" className="primary-button" disabled={Boolean(busy) || Boolean(archived) || working} onClick={() => void chooseInternal()}>在 OptraCall 内完成</button>

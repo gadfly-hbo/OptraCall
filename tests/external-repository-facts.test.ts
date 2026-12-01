@@ -1,0 +1,310 @@
+/**
+ * Issue #167 R1/R5：仓库可见性事实。
+ *
+ * 覆盖：
+ * - `ExternalRepositoryVisibility` 含 unknown；旧 private/public 记录仍可读，非法值仍拒。
+ * - v2 authorize 用 Host 事实覆盖客户端提交的 visibility：伪填 private 不产生假事实。
+ * - 缺少 seam / 读取抛错 / 403 形状 / 形状不符 / 缺字段 → unknown，绝不回退 private。
+ * - repositoryFacts 按准入仓逐条给事实；只有真读到已知可见性才带 checkedAt。
+ * - publish 前复核：可见性实质变化（含 unknown↔已知）以 external_repository_visibility_changed
+ *   拒绝，零出站、零预留；一致时照常出站一次。
+ * - Issue 正文与显示映射一致：public/private 保持原字节，unknown 如实写「可见性未知（Host 未能核实）」。
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { createHash, randomUUID } from 'node:crypto';
+import { ExternalDispatch } from '../src/host/external-dispatch.ts';
+import type { ExternalGrantInput, ExternalRepositoryFact } from '../src/host/external-dispatch.ts';
+import { ExternalPublisher } from '../src/host/external-publish.ts';
+import type { GithubDispatchRequest, GithubDispatchResult } from '../src/host/external-publish.ts';
+import { ExternalWorkStore } from '../src/host/external-work-store.ts';
+import { ExternalWorkError, repositoryVisibilityFromMetadata, repositoryVisibilityLabel } from '../src/host/external-work-types.ts';
+import type { ExternalAssetRef, ExternalWork, WorkGrant } from '../src/host/external-work-types.ts';
+import { renderExternalWorkIssue } from '../src/host/external-work-issue.ts';
+
+const sha256 = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
+const T0 = Date.parse('2026-12-01T08:00:00.000Z');
+const HOUR = 3_600_000;
+const iso = (ms: number) => new Date(ms).toISOString();
+let clock = T0;
+const now = () => clock;
+const CONNECTION_ID = 'conn-uuid-1';
+const ACCOUNT_ID = '90210';
+const REPOSITORY = 'example-org/work';
+const expectCode = (expected: string) => (error: unknown) => {
+  assert.ok(error instanceof ExternalWorkError, `expected ExternalWorkError, got ${String(error)}`);
+  assert.equal((error as ExternalWorkError).code, expected);
+  return true;
+};
+const assetRef = (id: string): ExternalAssetRef => ({ authority: 'studio-source', id, version: 'published-v1', hash: sha256(`asset:${id}`) });
+
+function v2Input(overrides: Partial<ExternalGrantInput> = {}): ExternalGrantInput {
+  return {
+    protocol: 'optracall-work/v2',
+    goal: '合成外派目标', scope: '仅限合成数据范围', forbidden: '禁止读取真实业务数据',
+    allowedExecutors: [ACCOUNT_ID], allowedGitHubAccounts: [ACCOUNT_ID],
+    repository: { stableId: REPOSITORY, visibility: 'private' },
+    connection: { stableId: CONNECTION_ID, accountId: ACCOUNT_ID },
+    enterpriseId: 'ent-uuid-1', assetRefs: [], inputs: [], disclosures: [],
+    validUntil: iso(T0 + 24 * HOUR), summary: '合成工作摘要', deliveryCriteria: '合成交付标准',
+    ...overrides,
+  } as ExternalGrantInput;
+}
+
+const enterprises: Record<string, string> = { 'ent-uuid-1': '合成企业甲' };
+
+type FactSeam = (projectId: string, taskId: string, repositoryId: string) => Promise<ExternalRepositoryFact | undefined>;
+
+function githubTransport() {
+  const calls: GithubDispatchRequest[] = [];
+  return {
+    calls,
+    transport: {
+      dispatch: async (request: GithubDispatchRequest): Promise<GithubDispatchResult> => {
+        calls.push(structuredClone(request));
+        return { outcome: 'succeeded', repositoryId: request.repositoryId, ...(request.action === 'issue-create' ? { issueNumber: 101 } : {}) };
+      },
+    },
+  };
+}
+
+async function fixture(t: { after(fn: () => Promise<void>): void }, options: {
+  repositoryFact?: FactSeam;
+  binding?: { connectionId: string; accountId: string; accountLabel?: string; repositories: readonly string[] } | null;
+} = {}) {
+  clock = T0;
+  const root = await mkdtemp(path.join(os.tmpdir(), 'optracall-repository-facts-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const store = new ExternalWorkStore({ dataRoot: root, now });
+  await store.init();
+  const github = githubTransport();
+  const dispatch = new ExternalDispatch({
+    store,
+    profiles: () => ({ externalDispatchAllowed: true }),
+    qualifyAssets: () => new Set<string>(),
+    now,
+    publisher: new ExternalPublisher({ store, transport: github.transport, now }),
+    enterpriseDirectory: {
+      get: id => (Object.hasOwn(enterprises, id) ? { id, name: enterprises[id]! } : undefined),
+      enterpriseIdForProject: () => 'ent-uuid-1',
+      associateProject: () => ({}),
+    },
+    trustedGithubBinding: async () => options.binding === null ? undefined : (options.binding ?? {
+      connectionId: CONNECTION_ID, accountId: ACCOUNT_ID, accountLabel: 'synthetic-bot',
+      repositories: [REPOSITORY, 'example-org/second'],
+    }),
+    cloudReceiverReady: () => ({ ready: true }),
+    ...(options.repositoryFact ? { repositoryFact: options.repositoryFact } : {}),
+  });
+  return { store, dispatch, github };
+}
+
+function v2Grant(overrides: Partial<WorkGrant> = {}): WorkGrant {
+  return {
+    grantId: randomUUID(), grantVersion: 1, projectId: 'project-1', taskId: 'task-1',
+    goal: '合成外派目标', scope: '仅限合成数据范围', forbidden: '禁止读取真实业务数据',
+    allowedExecutors: [ACCOUNT_ID], repository: { stableId: REPOSITORY, visibility: 'private' },
+    assetRefs: [], enterprise: '合成企业甲', validFrom: iso(T0), validUntil: iso(T0 + 48 * HOUR),
+    resourcePolicy: { maxWorks: 1, windowHours: 24 }, autoResumeAllowed: true, createdAt: iso(T0),
+    protocol: 'optracall-work/v2', enterpriseId: 'ent-uuid-1',
+    connection: { stableId: CONNECTION_ID, accountId: ACCOUNT_ID },
+    allowedGitHubAccounts: [ACCOUNT_ID], disclosures: [],
+    ...overrides,
+  } as WorkGrant;
+}
+function v2Work(grant: WorkGrant, overrides: Partial<ExternalWork> = {}): ExternalWork {
+  return {
+    workId: randomUUID(), projectId: 'project-1', taskId: 'task-1', revision: 1,
+    summary: '合成工作摘要', deliveryCriteria: '合成交付标准', inputs: [],
+    grantId: grant.grantId, grantVersion: 1, status: 'authorized', createdAt: iso(T0), updatedAt: iso(T0),
+    ...overrides,
+  };
+}
+
+// —— 类型、显示映射与记录读取 ——
+
+test('R5: unknown is a first-class visibility, legacy private/public records stay readable, invalid values stay refused', async t => {
+  const { store } = await fixture(t);
+  const unknownGrant = v2Grant({ repository: { stableId: REPOSITORY, visibility: 'unknown' } });
+  const unknownWork = v2Work(unknownGrant);
+  await store.createGrantWithWork(unknownGrant, unknownWork);
+  assert.equal((await store.getGrant(unknownGrant.grantId))!.repository.visibility, 'unknown', 'an unknown fact round-trips through the strict store schema');
+  const privateGrant = v2Grant({ grantId: randomUUID(), repository: { stableId: REPOSITORY, visibility: 'private' } });
+  await store.createGrantWithWork(privateGrant, v2Work(privateGrant, { workId: randomUUID() }));
+  assert.equal((await store.getGrant(privateGrant.grantId))!.repository.visibility, 'private', 'old records keep their recorded value');
+  const bogus = v2Grant({ grantId: randomUUID(), repository: { stableId: REPOSITORY, visibility: 'internal' as 'private' } });
+  await assert.rejects(store.createGrantWithWork(bogus, v2Work(bogus, { workId: randomUUID() })), (error: unknown) => {
+    assert.ok(error instanceof ExternalWorkError);
+    assert.ok(['external_record_invalid', 'external_grant_invalid'].includes((error as ExternalWorkError).code), 'a fourth visibility value stays refused');
+    return true;
+  });
+  assert.equal(repositoryVisibilityLabel('public'), 'public');
+  assert.equal(repositoryVisibilityLabel('private'), 'private');
+  assert.equal(repositoryVisibilityLabel('unknown'), '可见性未知（Host 未能核实）');
+});
+
+test('R1: repository metadata maps only exact facts; item shapes, private flags and internal repositories never guess', () => {
+  const repo = REPOSITORY;
+  assert.equal(repositoryVisibilityFromMetadata({ structuredContent: { visibility: 'public', full_name: repo } }, repo), 'public');
+  assert.equal(repositoryVisibilityFromMetadata({ visibility: 'private', full_name: repo }, repo), 'private');
+  // the official search shape: an item list, exact full_name match required
+  assert.equal(repositoryVisibilityFromMetadata({ items: [{ full_name: 'example-org/other', visibility: 'public' }, { full_name: repo, visibility: 'public' }] }, repo), 'public');
+  assert.equal(repositoryVisibilityFromMetadata({ items: [{ full_name: repo, private: true }] }, repo), 'private');
+  assert.equal(repositoryVisibilityFromMetadata({ items: [{ full_name: repo, private: false }] }, repo), 'public');
+  for (const [label, value] of [
+    ['undefined', undefined], ['string', 'public'], ['missing flags', { items: [{ full_name: repo }] }],
+    ['internal repo', { items: [{ full_name: repo, visibility: 'internal', private: true }] }],
+    ['non-boolean private', { items: [{ full_name: repo, private: 'false' }] }],
+    ['403 body', { message: 'Resource not accessible by integration', status: '403' }],
+  ] as Array<[string, unknown]>) {
+    assert.equal(repositoryVisibilityFromMetadata(value, repo), 'unknown', `${label} stays unknown`);
+  }
+  assert.equal(repositoryVisibilityFromMetadata({ items: [{ full_name: 'example-org/other', visibility: 'public' }] }, repo), 'unknown', 'a different repository is never accepted as the fact');
+});
+
+// —— authorize 覆盖客户端声明 ——
+
+test('R1: v2 authorize records the Host fact, so a client-claimed private cannot become the truth', async t => {
+  const { store, dispatch } = await fixture(t, { repositoryFact: async () => ({ visibility: 'public', checkedAt: iso(T0) }) });
+  const { grant, work } = await dispatch.authorize('project-1', 'task-1', v2Input({ repository: { stableId: REPOSITORY, visibility: 'private' } }));
+  assert.equal(grant.repository.visibility, 'public', 'a public repository is disclosed as public even when the client claims private');
+  assert.equal((await store.getGrant(grant.grantId))!.repository.visibility, 'public', 'the persisted record carries the Host fact');
+  assert.deepEqual(await store.listPublications(work.workId), [], 'recording the fact performs zero outbound');
+  // the client claiming unknown does not hide a known private fact either
+  const { dispatch: known } = await fixture(t, { repositoryFact: async () => ({ visibility: 'private' }) });
+  const second = await known.authorize('project-1', 'task-1', v2Input({ repository: { stableId: REPOSITORY, visibility: 'unknown' } }));
+  assert.equal(second.grant.repository.visibility, 'private');
+});
+
+test('R1: a missing, failing or malformed fact read records unknown and never falls back to private', async t => {
+  const cases: Array<[string, FactSeam | undefined]> = [
+    ['no seam', undefined],
+    ['403 refusal', async () => { throw new ExternalWorkError('service_scope_missing', 403); }],
+    ['unavailable connector', async () => { throw new Error('connector offline'); }],
+    ['empty answer', async () => undefined],
+    ['shape mismatch', async () => ({ visibility: 'internal' } as unknown as ExternalRepositoryFact)],
+  ];
+  for (const [label, seam] of cases) {
+    const { dispatch } = await fixture(t, seam ? { repositoryFact: seam } : {});
+    const { grant } = await dispatch.authorize('project-1', 'task-1', v2Input({ repository: { stableId: REPOSITORY, visibility: 'private' } }));
+    assert.equal(grant.repository.visibility, 'unknown', `${label} must record unknown, never the client claim`);
+  }
+});
+
+test('R1: repositoryFacts reports each bound repository and only stamps checkedAt on a verified known fact', async t => {
+  const { dispatch } = await fixture(t, {
+    repositoryFact: async (_projectId, _taskId, repositoryId) => {
+      if (repositoryId === REPOSITORY) return { visibility: 'public', checkedAt: iso(T0) };
+      throw new ExternalWorkError('service_scope_missing', 403);
+    },
+  });
+  const facts = await dispatch.repositoryFacts('project-1', 'task-1');
+  assert.deepEqual(facts, [
+    { stableId: REPOSITORY, visibility: 'public', checkedAt: iso(T0) },
+    { stableId: 'example-org/second', visibility: 'unknown' },
+  ]);
+  const unbound = await fixture(t, { binding: null, repositoryFact: async () => ({ visibility: 'private' }) });
+  assert.deepEqual(await unbound.dispatch.repositoryFacts('project-1', 'task-1'), [], 'a task without a trusted binding reports no repository facts');
+});
+
+// —— publish 前复核 ——
+
+async function seededV2(t: { after(fn: () => Promise<void>): void }, options: { repositoryFact?: FactSeam; visibility?: 'private' | 'public' | 'unknown'; legacy?: boolean }) {
+  const f = await fixture(t, options.repositoryFact ? { repositoryFact: options.repositoryFact } : {});
+  const grant = options.legacy
+    ? ({ ...v2Grant(), protocol: undefined, enterpriseId: undefined, connection: undefined, allowedGitHubAccounts: undefined, disclosures: undefined, repository: { stableId: REPOSITORY, visibility: options.visibility ?? 'private' } } as WorkGrant)
+    : v2Grant({ repository: { stableId: REPOSITORY, visibility: options.visibility ?? 'private' } });
+  const work = v2Work(grant);
+  await f.store.createGrantWithWork(grant, work);
+  return { ...f, grant, work };
+}
+
+test('R1: publish re-checks the live visibility and refuses a material change with zero outbound and zero reservation', async t => {
+  const { store, dispatch, github, grant, work } = await seededV2(t, { repositoryFact: async () => ({ visibility: 'public' }) });
+  const body = renderExternalWorkIssue(grant, work, 1, 'issue-create');
+  await assert.rejects(
+    dispatch.publish('project-1', 'task-1', { workId: work.workId, revision: 1, action: 'issue-create', body }),
+    expectCode('external_repository_visibility_changed'),
+  );
+  assert.equal(github.calls.length, 0, 'a visibility change never reaches the transport');
+  assert.deepEqual(await store.listPublications(work.workId), [], 'no publication identity is reserved');
+  assert.equal((await store.getGrant(grant.grantId))!.repository.visibility, 'private', 'the frozen grant is never silently rewritten');
+});
+
+test('R1: publish refuses when a previously known visibility can no longer be verified (known↔unknown counts as a change)', async t => {
+  const unknownNow = await seededV2(t, { repositoryFact: async () => ({ visibility: 'unknown' }) });
+  const body = renderExternalWorkIssue(unknownNow.grant, unknownNow.work, 1, 'issue-create');
+  await assert.rejects(
+    unknownNow.dispatch.publish('project-1', 'task-1', { workId: unknownNow.work.workId, revision: 1, action: 'issue-create', body }),
+    expectCode('external_repository_visibility_changed'),
+  );
+  assert.equal(unknownNow.github.calls.length, 0);
+  const knownNow = await seededV2(t, { visibility: 'unknown', repositoryFact: async () => ({ visibility: 'private' }) });
+  const body2 = renderExternalWorkIssue(knownNow.grant, knownNow.work, 1, 'issue-create');
+  await assert.rejects(
+    knownNow.dispatch.publish('project-1', 'task-1', { workId: knownNow.work.workId, revision: 1, action: 'issue-create', body: body2 }),
+    expectCode('external_repository_visibility_changed'),
+    'unknown→known is also a material change that needs a fresh confirmation',
+  );
+  assert.equal(knownNow.github.calls.length, 0);
+});
+
+test('R1: an unchanged visibility publishes exactly once; legacy free-form works keep their original contract', async t => {
+  const same = await seededV2(t, { repositoryFact: async () => ({ visibility: 'private' }) });
+  const body = renderExternalWorkIssue(same.grant, same.work, 1, 'issue-create');
+  const result = await same.dispatch.publish('project-1', 'task-1', { workId: same.work.workId, revision: 1, action: 'issue-create', body });
+  assert.equal(result.attempt.status, 'succeeded');
+  assert.equal(same.github.calls.length, 1, 'the same fact still publishes exactly once');
+  const legacy = await seededV2(t, { repositoryFact: async () => ({ visibility: 'public' }), legacy: true });
+  const legacyResult = await legacy.dispatch.publish('project-1', 'task-1', { workId: legacy.work.workId, revision: 1, action: 'issue-create', body: '旧版自由正文' });
+  assert.equal(legacyResult.attempt.status, 'succeeded', 'legacy works keep their pre-v2 free-form contract');
+  assert.equal(legacy.github.calls.length, 1);
+});
+
+// —— 出站正文与显示一致 ——
+
+test('R1: the Issue body states the recorded visibility; unknown is written as Host-unverified, never as private', async t => {
+  const privateGrant = v2Grant({ repository: { stableId: REPOSITORY, visibility: 'private' } });
+  const publicGrant = v2Grant({ repository: { stableId: REPOSITORY, visibility: 'public' } });
+  const unknownGrant = v2Grant({ repository: { stableId: REPOSITORY, visibility: 'unknown' } });
+  assert.ok(renderExternalWorkIssue(privateGrant, v2Work(privateGrant), 1, 'issue-create').includes(`- 仓库：${REPOSITORY}（private）`));
+  assert.ok(renderExternalWorkIssue(publicGrant, v2Work(publicGrant), 1, 'issue-create').includes(`- 仓库：${REPOSITORY}（public）`));
+  const unknownBody = renderExternalWorkIssue(unknownGrant, v2Work(unknownGrant), 1, 'issue-create');
+  assert.ok(unknownBody.includes(`- 仓库：${REPOSITORY}（可见性未知（Host 未能核实））`), 'unknown is disclosed as unverified');
+  assert.ok(!unknownBody.includes('（private）'), 'an unverified repository is never labelled private');
+});
+// —— 最小只读能力扩展：search_repositories 仍受原连接、仓库范围与 read scope 约束 ——
+
+test('R1: the new repository-metadata read stays inside the original binding, exact repository and read scope', async t => {
+  const { ServiceConnectionManager } = await import('../src/host/service-connection-manager.ts');
+  const root = await mkdtemp(path.join(os.tmpdir(), 'optracall-repo-read-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const calls: Array<{ toolName: string; arguments: Record<string, unknown> }> = [];
+  const tools = [
+    { name: 'search_repositories', semanticName: 'search_repositories', scope: 'read' as const, action: 'read' as const, write: false, requiresConfirmation: false, inputSchema: { type: 'object', properties: { query: { type: 'string' }, page: { type: 'integer' }, perPage: { type: 'integer' } }, required: ['query'], additionalProperties: false } },
+  ];
+  const manager = new ServiceConnectionManager({ dataRoot: root, invalidate: async () => {}, assertOwner: async () => {}, backend: {
+    verify: async () => ({ accountId: '42', accountLabel: 'fixture-account', scopes: ['read'], tools, repositories: ['example-org/work'] }),
+    invoke: async (input: { toolName: string; arguments: Record<string, unknown> }) => { calls.push({ toolName: input.toolName, arguments: input.arguments }); return { structuredContent: { items: [{ full_name: REPOSITORY, visibility: 'public' }] } }; },
+    close: async () => {},
+  } });
+  await manager.init();
+  t.after(async () => { await manager.close().catch(() => {}); });
+  const saved = await manager.save('github', { expectedRevision: 0, config: { scopes: ['read'], repositories: [REPOSITORY] }, credentials: { accessToken: 'synthetic-secret-123' } });
+  const verified = await manager.verify('github', saved.connection.revision);
+  const binding = await manager.binding('github', { expectedConnectionRevision: verified.connection.revision, scopes: ['read'], repositories: [REPOSITORY] });
+  const ok = await manager.dispatchHostRead(binding, { repositoryId: REPOSITORY, tool: 'search_repositories', searchText: REPOSITORY, page: 1, perPage: 10 });
+  assert.equal(ok.outcome, 'succeeded');
+  assert.deepEqual(calls, [{ toolName: 'search_repositories', arguments: { query: REPOSITORY, page: 1, perPage: 10 } }], 'the Host fixes the query to the exact bound repository');
+  assert.equal(repositoryVisibilityFromMetadata((ok as { value: unknown }).value, REPOSITORY), 'public');
+  const smuggled = await manager.dispatchHostRead(binding, { repositoryId: REPOSITORY, tool: 'search_repositories', searchText: `${REPOSITORY} org:someone-else`, page: 1, perPage: 10 });
+  assert.equal(smuggled.outcome, 'rejected');
+  assert.equal(smuggled.code, 'invalid_service_operation');
+  const outside = await manager.dispatchHostRead(binding, { repositoryId: 'example-org/second', tool: 'search_repositories', searchText: 'example-org/second', page: 1, perPage: 10 });
+  assert.equal(outside.outcome, 'rejected');
+  assert.equal(outside.code, 'service_repository_outside_scope');
+  assert.equal(calls.length, 1, 'every refusal happens before the connector');
+});
