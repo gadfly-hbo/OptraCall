@@ -77,6 +77,9 @@ async function fixture(t: { after(fn: () => Promise<void>): void }, options: {
       },
     },
     trustedGithubBinding: async () => options.binding === null ? undefined : (options.binding ?? { connectionId: CONNECTION_ID, accountId: ACCOUNT_ID, accountLabel: 'synthetic-bot', repositories: [REPOSITORY, 'example-org/second'] }),
+    // Issue #167 R6.1: a v2 confirmation is only accepted against a known Host fact identical to
+    // what the client was shown; this fixture reads the synthetic private repository.
+    repositoryFact: async () => ({ visibility: 'private', checkedAt: iso(T0) }),
     ...(options.cloudReceiverReady ? { cloudReceiverReady: options.cloudReceiverReady } : {}),
   });
   return { root, store, dispatch, directoryCalls, assignments };
@@ -276,6 +279,7 @@ function makePublisherDispatch(store: ExternalWorkStore): ExternalDispatch {
   return new ExternalDispatch({
     store, publisher: new ExternalPublisher({ store, transport, now }),
     profiles: () => ({ externalDispatchAllowed: true }), qualifyAssets: () => new Set<string>(), now,
+    repositoryFact: async () => ({ visibility: 'private', checkedAt: iso(clock) }),
   });
 }
 function pullAttempt(): CloudPullAttempt {

@@ -3,7 +3,7 @@ import type { ExternalWorkProposal } from '../external-work-proposal.ts';
 import { DEFAULT_EXTERNAL_RESOURCE_POLICY, repositoryVisibilityLabel } from '../external-work-types.ts';
 import type { ExternalDisclosure, ExternalRepositoryVisibility } from '../external-work-types.ts';
 import {
-  authorizeExternalWork, externalDispatchErrorText, readExternalDisclosureCandidates, readExternalDispatchOptions,
+  authorizeExternalWork, ExternalDispatchRequestError, externalDispatchErrorText, readExternalDisclosureCandidates, readExternalDispatchOptions,
   type ExternalAuthorizeResult, type ExternalDisclosureCandidate, type ExternalDispatchGrantInput, type ExternalDispatchOptions,
 } from './external-dispatch-client.ts';
 import './external-dispatch.css';
@@ -202,7 +202,12 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
       ...(sourceCaseRef ? { sourceCaseRef } : {}),
     };
     try { onAuthorized(await authorizeExternalWork(projectId, taskId, grant)); }
-    catch (fault) { setError(externalDispatchErrorText(fault)); }
+    catch (fault) {
+      setError(externalDispatchErrorText(fault));
+      // Issue #167 R6.1：确认与 Host 事实不一致/无法核实已被拒绝；重新读取本机事实并重新展示，
+      // 让用户对新事实再次确认，而不是拿旧值反复提交。
+      if (fault instanceof ExternalDispatchRequestError && fault.code === 'external_repository_visibility_changed') setFactsNonce(value => value + 1);
+    }
     finally { setWorking(false); }
   };
   const enterpriseName = options?.enterprises.find(item => item.id === enterpriseId)?.name;

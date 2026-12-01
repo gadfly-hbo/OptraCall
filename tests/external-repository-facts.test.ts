@@ -3,11 +3,13 @@
  *
  * 覆盖：
  * - `ExternalRepositoryVisibility` 含 unknown；旧 private/public 记录仍可读，非法值仍拒。
- * - v2 authorize 用 Host 事实覆盖客户端提交的 visibility：伪填 private 不产生假事实。
+ * - v2 authorize 只确认与 Host 事实完全一致的可见性：预览 private→事实 public、public→private、
+ *   unknown↔已知、事实 unknown/读取失败一律以 external_repository_visibility_changed 拒绝，
+ *   零 grant/work/额度，不覆盖、不改记。
  * - 缺少 seam / 读取抛错 / 403 形状 / 形状不符 / 缺字段 → unknown，绝不回退 private。
  * - repositoryFacts 按准入仓逐条给事实；只有真读到已知可见性才带 checkedAt。
- * - publish 前复核：可见性实质变化（含 unknown↔已知）以 external_repository_visibility_changed
- *   拒绝，零出站、零预留；一致时照常出站一次。
+ * - publish 前复核：只有事实已知且与冻结 grant 完全一致才放行；unknown/读取失败/不一致一律以
+ *   external_repository_visibility_changed 拒绝，零出站、零预留。
  * - Issue 正文与显示映射一致：public/private 保持原字节，unknown 如实写「可见性未知（Host 未能核实）」。
  */
 import test from 'node:test';
@@ -165,33 +167,64 @@ test('R1: repository metadata maps only exact facts; item shapes, private flags 
   assert.equal(repositoryVisibilityFromMetadata({ items: [{ full_name: 'example-org/other', visibility: 'public' }] }, repo), 'unknown', 'a different repository is never accepted as the fact');
 });
 
-// —— authorize 覆盖客户端声明 ——
+// —— authorize：只确认用户所见且 Host 可核实的同一事实 ——
 
-test('R1: v2 authorize records the Host fact, so a client-claimed private cannot become the truth', async t => {
+test('R6.1: a private confirmation is refused when the Host reads public — zero grant, work or quota, no rewrite', async t => {
   const { store, dispatch } = await fixture(t, { repositoryFact: async () => ({ visibility: 'public', checkedAt: iso(T0) }) });
-  const { grant, work } = await dispatch.authorize('project-1', 'task-1', v2Input({ repository: { stableId: REPOSITORY, visibility: 'private' } }));
-  assert.equal(grant.repository.visibility, 'public', 'a public repository is disclosed as public even when the client claims private');
-  assert.equal((await store.getGrant(grant.grantId))!.repository.visibility, 'public', 'the persisted record carries the Host fact');
-  assert.deepEqual(await store.listPublications(work.workId), [], 'recording the fact performs zero outbound');
-  // the client claiming unknown does not hide a known private fact either
-  const { dispatch: known } = await fixture(t, { repositoryFact: async () => ({ visibility: 'private' }) });
-  const second = await known.authorize('project-1', 'task-1', v2Input({ repository: { stableId: REPOSITORY, visibility: 'unknown' } }));
-  assert.equal(second.grant.repository.visibility, 'private');
+  await assert.rejects(
+    dispatch.authorize('project-1', 'task-1', v2Input({ repository: { stableId: REPOSITORY, visibility: 'private' } })),
+    expectCode('external_repository_visibility_changed'),
+    'the confirmed private scope does not cover a public repository',
+  );
+  assert.deepEqual(await store.listGrants({ projectId: 'project-1' }), [], 'a mismatched confirmation creates no grant');
+  assert.deepEqual(await store.listWorks({ projectId: 'project-1' }), [], 'a mismatched confirmation creates no work or quota use');
+  // the reverse direction is the same refusal: a public preview meets a private fact
+  const reversed = await fixture(t, { repositoryFact: async () => ({ visibility: 'private' }) });
+  await assert.rejects(
+    reversed.dispatch.authorize('project-1', 'task-1', v2Input({ repository: { stableId: REPOSITORY, visibility: 'public' } })),
+    expectCode('external_repository_visibility_changed'),
+    'the confirmed public scope does not cover a private repository',
+  );
+  assert.deepEqual(await reversed.store.listGrants({ projectId: 'project-1' }), []);
 });
 
-test('R1: a missing, failing or malformed fact read records unknown and never falls back to private', async t => {
+test('R6.1: a client claim of unknown against a known fact is refused instead of being silently resolved', async t => {
+  const { store, dispatch } = await fixture(t, { repositoryFact: async () => ({ visibility: 'private' }) });
+  await assert.rejects(
+    dispatch.authorize('project-1', 'task-1', v2Input({ repository: { stableId: REPOSITORY, visibility: 'unknown' } })),
+    expectCode('external_repository_visibility_changed'),
+    'unknown↔known is a material difference the user never confirmed',
+  );
+  assert.deepEqual(await store.listGrants({ projectId: 'project-1' }), []);
+});
+
+test('R6.1: an unverifiable visibility (no seam, 403, offline, empty, malformed, explicit unknown) refuses the confirmation', async t => {
   const cases: Array<[string, FactSeam | undefined]> = [
     ['no seam', undefined],
     ['403 refusal', async () => { throw new ExternalWorkError('service_scope_missing', 403); }],
     ['unavailable connector', async () => { throw new Error('connector offline'); }],
     ['empty answer', async () => undefined],
+    ['explicit unknown', async () => ({ visibility: 'unknown' })],
     ['shape mismatch', async () => ({ visibility: 'internal' } as unknown as ExternalRepositoryFact)],
   ];
   for (const [label, seam] of cases) {
-    const { dispatch } = await fixture(t, seam ? { repositoryFact: seam } : {});
-    const { grant } = await dispatch.authorize('project-1', 'task-1', v2Input({ repository: { stableId: REPOSITORY, visibility: 'private' } }));
-    assert.equal(grant.repository.visibility, 'unknown', `${label} must record unknown, never the client claim`);
+    const { store, dispatch } = await fixture(t, seam ? { repositoryFact: seam } : {});
+    await assert.rejects(
+      dispatch.authorize('project-1', 'task-1', v2Input({ repository: { stableId: REPOSITORY, visibility: 'private' } })),
+      expectCode('external_repository_visibility_changed'),
+      `${label} cannot be confirmed: the Host never guesses the visibility`,
+    );
+    assert.deepEqual(await store.listGrants({ projectId: 'project-1' }), [], `${label} leaves zero grant/work/quota`);
   }
+});
+
+test('R6.1: an exact known fact still authorizes, and the recorded grant carries the same fact', async t => {
+  const { store, dispatch } = await fixture(t, { repositoryFact: async () => ({ visibility: 'private', checkedAt: iso(T0) }) });
+  const { grant, work } = await dispatch.authorize('project-1', 'task-1', v2Input({ repository: { stableId: REPOSITORY, visibility: 'private' } }));
+  assert.equal(grant.repository.visibility, 'private', 'the confirmation and the fact are the same value');
+  assert.equal((await store.getGrant(grant.grantId))!.repository.visibility, 'private');
+  assert.equal((await store.listWorks({ projectId: 'project-1' }))[0]!.workId, work.workId);
+  assert.deepEqual(await store.listPublications(work.workId), [], 'confirming still performs zero outbound');
 });
 
 test('R1: repositoryFacts reports each bound repository and only stamps checkedAt on a verified known fact', async t => {
@@ -250,6 +283,34 @@ test('R1: publish refuses when a previously known visibility can no longer be ve
     'unknown→known is also a material change that needs a fresh confirmation',
   );
   assert.equal(knownNow.github.calls.length, 0);
+});
+
+test('R6.1: publish refuses whenever the visibility cannot be verified — zero reservation, zero transport', async t => {
+  const cases: Array<[string, FactSeam | undefined]> = [
+    ['no seam', undefined],
+    ['403 refusal', async () => { throw new ExternalWorkError('service_scope_missing', 403); }],
+    ['offline connector', async () => { throw new Error('connector offline'); }],
+    ['empty answer', async () => undefined],
+    ['explicit unknown', async () => ({ visibility: 'unknown' })],
+  ];
+  for (const [label, seam] of cases) {
+    const seeded = await seededV2(t, seam ? { repositoryFact: seam } : {});
+    const body = renderExternalWorkIssue(seeded.grant, seeded.work, 1, 'issue-create');
+    await assert.rejects(
+      seeded.dispatch.publish('project-1', 'task-1', { workId: seeded.work.workId, revision: 1, action: 'issue-create', body }),
+      expectCode('external_repository_visibility_changed'),
+      `${label} must not leave the Host`,
+    );
+    assert.equal(seeded.github.calls.length, 0, `${label} reaches no transport`);
+    assert.deepEqual(await seeded.store.listPublications(seeded.work.workId), [], `${label} reserves no publication identity`);
+  }
+  // a known unusable fact reading is the same refusal, and a known matching fact still publishes once
+  const malformed = await seededV2(t, { repositoryFact: async () => ({ visibility: 'internal' } as unknown as ExternalRepositoryFact) });
+  await assert.rejects(
+    malformed.dispatch.publish('project-1', 'task-1', { workId: malformed.work.workId, revision: 1, action: 'issue-create', body: renderExternalWorkIssue(malformed.grant, malformed.work, 1, 'issue-create') }),
+    expectCode('external_repository_visibility_changed'),
+  );
+  assert.equal(malformed.github.calls.length, 0);
 });
 
 test('R1: an unchanged visibility publishes exactly once; legacy free-form works keep their original contract', async t => {
@@ -361,6 +422,6 @@ test('R1: the host-route fact chain is positive end-to-end — trusted binding �
     return visibility === 'unknown' ? { visibility } : { visibility, checkedAt: iso(T0) };
   };
   const { dispatch } = await fixture(t, { repositoryFact });
-  const { grant } = await dispatch.authorize('project-1', 'task-1', v2Input({ repository: { stableId: REPOSITORY, visibility: 'private' } }));
-  assert.equal(grant.repository.visibility, 'public', 'the positive chain records the connector fact, not the client claim');
+  const { grant } = await dispatch.authorize('project-1', 'task-1', v2Input({ repository: { stableId: REPOSITORY, visibility: 'public' } }));
+  assert.equal(grant.repository.visibility, 'public', 'the positive chain confirms the connector fact the drawer showed');
 });

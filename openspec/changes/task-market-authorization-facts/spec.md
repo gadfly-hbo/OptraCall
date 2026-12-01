@@ -64,6 +64,20 @@
 - `external_work_propose` 错误结果 JSON：`{ type:'optracall.external-work-proposal-error', code, field?, message }` + `isError:true`；缺 summary 用 `external_proposal_missing_summary`，其它必填/格式用 `external_proposal_invalid`。
 - UI proposal 状态由原 native toolResult 与 `snapshot.lastRun.requestId` 判定；helper 放 `src/host/ui/external-proposal-state.ts`，导出可测纯函数。
 
+### R6 首审退回修正（R1）
+
+#### R6.1 确认/发布共用准确可见性门禁（P1）
+
+- v2 authorize：Host 读取事实后，若客户端提交的可见性与事实**不一致**（含 `unknown`↔已知、`private`↔`public`），或事实为 `unknown`/读取失败，则以 `external_repository_visibility_changed` 拒绝；不覆盖、不改记、不创建 grant/work/额度，要求重新展示并确认。
+- v2 publish：仅当事实**已知**且与冻结 grant 可见性完全一致时才允许出站；事实 `unknown`/读取失败或与 grant 不一致，一律以 `external_repository_visibility_changed` 拒绝，零 publication 预留、零 transport。
+- 旧 legacy（无 protocol）契约不变；旧台账记录保持可读。
+
+#### R6.2 旧失败不冒充本轮失败（P2）
+
+- `external_work_propose` 结构化错误结果必须携带原 `requestId`；UI helper 只把 `requestId === snapshot.lastRun.requestId` 的失败判为本轮 `failed`。
+- 非本轮的旧失败不返回 `failed`，继续向后查找本轮结果；本轮未准备即 `none`，历史失败保留在原 native 记录。
+- 成功/失败按同一 requestId 归属：本轮成功后失败为 `failed`，失败后修正成功为 `current`，旧成功仍为 `stale`。
+
 ## 4. 允许修改路径
 
 - `src/host/external-work-types.ts`、`external-work-store.ts`、`external-dispatch.ts`、`external-publish.ts`、`external-work-issue.ts`、`external-work-proposal.ts`、`external-agent-port.ts`

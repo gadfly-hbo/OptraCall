@@ -1,0 +1,208 @@
+✖ R2: a proposal without summary returns an isError structured result and records no suggestion, work or grant (29.201959ms)
+✔ R2: other required fields and formats fail as external_proposal_invalid with a locatable field (14.362459ms)
+✔ R2: a valid proposal keeps the exact success payload (owner, requestId, session, toolCall) and stays zero-outbound (20.094541ms)
+✔ R5: proposal state is none/failed/current/stale from the native tool result and the current run identity (0.2665ms)
+✔ R2/R5: a failure after an earlier success is failed, never the old success dressed as this round (0.079083ms)
+✖ R6.2: an old failure never masquerades as this round's failure when this round prepared nothing (0.717ms)
+✔ R6.2: failure and success are attributed by the same requestId, including a later correction (0.108458ms)
+✖ R6.2: a late or foreign-run payload never overwrites this round's result (0.15ms)
+✖ R3/R5: other tasks, other tools and unreadable results never become this task's suggestion (0.168584ms)
+✔ R5: unknown is a first-class visibility, legacy private/public records stay readable, invalid values stay refused (49.648667ms)
+✔ R1: repository metadata maps only exact facts; item shapes, private flags and internal repositories never guess (0.166ms)
+✖ R6.1: a private confirmation is refused when the Host reads public — zero grant, work or quota, no rewrite (33.510542ms)
+✖ R6.1: a client claim of unknown against a known fact is refused instead of being silently resolved (17.682875ms)
+✖ R6.1: an unverifiable visibility (no seam, 403, offline, empty, malformed, explicit unknown) refuses the confirmation (18.994584ms)
+✔ R6.1: an exact known fact still authorizes, and the recorded grant carries the same fact (18.678166ms)
+✔ R1: repositoryFacts reports each bound repository and only stamps checkedAt on a verified known fact (21.478125ms)
+✔ R1: publish re-checks the live visibility and refuses a material change with zero outbound and zero reservation (20.418541ms)
+✔ R1: publish refuses when a previously known visibility can no longer be verified (known↔unknown counts as a change) (39.760042ms)
+✖ R6.1: publish refuses whenever the visibility cannot be verified — zero reservation, zero transport (55.235792ms)
+✔ R1: an unchanged visibility publishes exactly once; legacy free-form works keep their original contract (115.507041ms)
+✔ R1: the Issue body states the recorded visibility; unknown is written as Host-unverified, never as private (0.939125ms)
+✔ R1: the new repository-metadata read stays inside the original binding, exact repository and read scope (326.224584ms)
+✔ R1: repository metadata read is an exact bound-repository query, never a search syntax escape (0.145291ms)
+✔ R1: the host-route fact chain is positive end-to-end — trusted binding → connector read → exact mapping → authorize fact (49.256542ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 16
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 877.071625
+
+✖ failing tests:
+
+test at tests/external-proposal-state.test.ts:50:1
+✖ R2: a proposal without summary returns an isError structured result and records no suggestion, work or grant (29.201959ms)
+  AssertionError [ERR_ASSERTION]: the failure carries the original request identity so the UI can attribute it
+  + actual - expected
+  
+  + undefined
+  - 'run-1'
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-proposal-state.test.ts:62:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'run-1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-proposal-state.test.ts:161:1
+✖ R6.2: an old failure never masquerades as this round's failure when this round prepared nothing (0.717ms)
+  AssertionError [ERR_ASSERTION]: the previous run failed; this run has not prepared a suggestion yet
+  + actual - expected
+  
+    {
+  +   error: {
+  +     code: 'external_proposal_missing_summary',
+  +     field: 'summary',
+  +     message: '缺少必填字段 summary。'
+  +   },
+  +   state: 'failed'
+  -   state: 'none'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-proposal-state.test.ts:162:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { state: 'failed', error: { code: 'external_proposal_missing_summary', field: 'summary', message: '缺少必填字段 summary。' } },
+    expected: { state: 'none' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-proposal-state.test.ts:197:1
+✖ R6.2: a late or foreign-run payload never overwrites this round's result (0.15ms)
+  AssertionError [ERR_ASSERTION]: a failure carrying another run's identity is not this round
+  + actual - expected
+  
+    {
+  +   error: {
+  +     code: 'external_proposal_missing_summary',
+  +     field: 'summary',
+  +     message: '缺少必填字段 summary。'
+  -   proposal: {
+  -     deliveryCriteria: '交回准确差异和未知',
+  -     forbidden: '不修改生产',
+  -     goal: '核对四店会员口径',
+  -     scope: '只核对字段映射',
+  -     summary: '字段映射核查'
+      },
+  +   state: 'failed'
+  -   requestId: 'run-2',
+  -   state: 'current'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-proposal-state.test.ts:198:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { state: 'failed', error: { code: 'external_proposal_missing_summary', field: 'summary', message: '缺少必填字段 summary。' } },
+    expected: { state: 'current', proposal: { goal: '核对四店会员口径', scope: '只核对字段映射', forbidden: '不修改生产', summary: '字段映射核查', deliveryCriteria: '交回准确差异和未知' }, requestId: 'run-2' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-proposal-state.test.ts:210:1
+✖ R3/R5: other tasks, other tools and unreadable results never become this task's suggestion (0.168584ms)
+  AssertionError [ERR_ASSERTION]: without an identity the unreadable result cannot overwrite the attributable current result
+  + actual - expected
+  
+    {
+  +   error: {
+  +     code: 'external_proposal_unreadable',
+  +     message: '本轮外派建议回执无法读取；请让原 Agent 重新准备，Host 不猜测其内容。'
+  -   proposal: {
+  -     deliveryCriteria: '交回准确差异和未知',
+  -     forbidden: '不修改生产',
+  -     goal: '核对四店会员口径',
+  -     scope: '只核对字段映射',
+  -     summary: '字段映射核查'
+      },
+  +   state: 'failed'
+  -   requestId: 'run-1',
+  -   state: 'current'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-proposal-state.test.ts:223:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { state: 'failed', error: { code: 'external_proposal_unreadable', message: '本轮外派建议回执无法读取；请让原 Agent 重新准备，Host 不猜测其内容。' } },
+    expected: { state: 'current', proposal: { goal: '核对四店会员口径', scope: '只核对字段映射', forbidden: '不修改生产', summary: '字段映射核查', deliveryCriteria: '交回准确差异和未知' }, requestId: 'run-1' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-repository-facts.test.ts:172:1
+✖ R6.1: a private confirmation is refused when the Host reads public — zero grant, work or quota, no rewrite (33.510542ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection: the confirmed private scope does not cover a public repository
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-repository-facts.test.ts:174:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/external-repository-facts.test.ts:191:1
+✖ R6.1: a client claim of unknown against a known fact is refused instead of being silently resolved (17.682875ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection: unknown↔known is a material difference the user never confirmed
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-repository-facts.test.ts:193:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/external-repository-facts.test.ts:201:1
+✖ R6.1: an unverifiable visibility (no seam, 403, offline, empty, malformed, explicit unknown) refuses the confirmation (18.994584ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection: no seam cannot be confirmed: the Host never guesses the visibility
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-repository-facts.test.ts:212:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/external-repository-facts.test.ts:288:1
+✖ R6.1: publish refuses whenever the visibility cannot be verified — zero reservation, zero transport (55.235792ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection: no seam must not leave the Host
+      at async TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-repository-facts.test.ts:299:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }

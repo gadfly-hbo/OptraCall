@@ -148,3 +148,68 @@
 4. **seam 缺省语义**：进程未注入 `repositoryFact` 时 authorize 记 `unknown`、publish 不做复核（Host 无读取能力即无事实可断，
    不虚构变化）；生产 `server.ts` 始终注入，行为完整。
    → **接受并限定**：仅限无 seam 的隔离测试环境；生产路径始终注入 seam。此边界在独立复核中再核。
+   → **R1 首审已推翻**：本项判定与 R6.1 冲突，见下节「R1 首审退回修正」；现为 v2 全程失败关闭（无 seam 即不可确认、不可发布）。
+
+## 2026-12-01 · R1 首审退回修正（SDD·TDD 实现者）
+
+### 退回项与本轮规格
+
+- P1（确认范围可被扩大）：用户确认 private 后 Host 可改记 public 并继续发布；visible unknown 也能授权/发布。反例：
+  `displayed=private, submitted=private, recorded=public, publish=succeeded, outbound=1`。
+- P2（旧失败冒充本轮失败）：上一轮失败 + 本轮未准备建议时，卡片仍显示 `failed`。
+- 规格依据：`spec.md` R6.1／R6.2（主会话已加入并确认；本轮未改规格措辞）。
+
+### 因果复现（RED）
+
+- `evidence/red-green/r1/red-01.log`：在未改产品代码上运行 `node --test tests/external-repository-facts.test.ts tests/external-proposal-state.test.ts`
+  → 24 tests / 16 pass / 8 fail，失败用例逐条对应缺陷：确认 private→事实 public 未被拒绝（改记后成功）、unknown↔已知未拒绝、
+  事实 unknown/读取失败仍可授权、publish 在无 seam/403/离线/unknown/形状不符时仍出站、失败结果无 `requestId`、旧失败被当成本轮 `failed`。
+- `evidence/red-green/r1/red-02-drawer-reread.log`：抽屉「不一致后重读 Host 事实并要求重新确认」断言的因果 RED
+  （临时禁用该行时仅这 1 项失败，恢复后 9/9 绿）。
+- `evidence/red-green/r1/targeted-01.log`：实现后受影响定向 71/71 PASS。
+
+### 最小修正（GREEN）
+
+- `src/host/external-dispatch.ts`：
+  - `authorize`（v2）在读取事实后**不再覆盖**客户端值：事实 `unknown`/读取失败，或与客户端提交值不一致（含 unknown↔已知、private↔public）
+    一律 `external_repository_visibility_changed`（409）；不创建 grant/work/额度。企业关联（真实副作用）移到该门禁之后。
+  - `#assertRepositoryVisibility`（v2 publish）失败关闭：只有事实**已知且与冻结 grant 完全一致**才放行；无 seam/403/离线/形状不符/
+    unknown/不一致一律拒绝，零 publication 预留、零 transport；冻结 grant 不改写。legacy（无 protocol）行为不变。
+  - 旧台账中已记录 `unknown` 的 v2 grant 从此不可发布，必须重新确认（与「unknown 不得外发」一致）。
+- `src/host/external-agent-port.ts`：`external_work_propose` 两处结构化错误结果都携带 `requestId: context.requestId`。
+- `src/host/ui/external-proposal-state.ts`：只把 `requestId === snapshot.lastRun.requestId` 的失败判为本轮 `failed`；旧 run 的失败、
+  身份不可读/不可归属的失败不再返回 `failed`，继续向后查找本轮结果；本轮未准备即 `none`，历史失败保留在原 native。
+  成功/失败按同一 requestId 归属（本轮成功后失败→`failed`，失败后修正成功→`current`，旧成功→`stale`）。
+- `src/host/ui/ExternalDispatchDrawer.tsx`：确认被 `external_repository_visibility_changed` 拒绝后重读 `dispatch-options`，
+  重新展示新的可见性并要求再次确认，避免用旧值反复提交（R6.1「要求重新展示并确认」）。
+
+### 测试改动说明（非断言弱化）
+
+- 旧的「authorize 用事实覆盖客户端声明」断言按 R6.1 改为「不一致即拒绝」，这是规格变更而非放宽：正例仍要求确认值与事实一致时成功且
+  记录同一事实；`tests/external-repository-facts.test.ts` 新增 4 组 R6.1 正负例（private→public 与 public→private、unknown↔已知、
+  6 种不可核实读法之授权拒绝、同 6 种读法之发布拒绝、一致时授权/发布各一次、legacy 不变）。
+- 「身份不可读的最新结果」由 `failed` 改为「不冒充本轮」：R6.2 要求失败必须可归属；该用例在 `tests/external-proposal-state.test.ts`
+  改为验证「无身份不可读结果不覆盖可归属的本轮结果」，另补「本轮可归属但内容不完整的失败仍为 failed」。
+- 夹具补充（Host 事实 seam）：`tests/external-dispatch-v2.test.ts`（fixture + `makePublisherDispatch`）、
+  `tests/external-agent-port-host.test.ts`（v2 e2e fixture）各补 `repositoryFact`（与所种子 grant 一致的 private）。
+- **允许路径外 1 行夹具**：`tests/external-agent-port-v2.test.ts` 的 fixture 补 `repositoryFact`。理由：v2 publish 现为失败关闭，
+  该文件若干发布/复核用例若不提供 seam 必然全部失败；未改任何断言。需主 Agent 确认接受（否则请改判该文件为「无事实即不可发布」的负例）。
+- 未搬入模拟数据、未改 SDK/依赖、未触碰 `cloud-work-receiver/**` 与会员包权限。
+
+### 待决与边界（需主 Agent 决定）
+
+1. `ExternalDispatch.control`（复核触发的 issue-comment control）不过 `#assertRepositoryVisibility`，R6.1 只点名 publish；
+   若要也按事实门禁需另行授权（会影响 review→control 的既有行为）。→ **接受**：control 评论是发布者控制（review/supplement/cancel），不是新增披露正文；若也因可见性变化阻断会卡住取消等安全动作。本轮按 R6.1 只门禁 `publish`，control 保留原行为。
+2. 真实产品可见性读取（真实 GitHub 元数据）仍 NOT_RUN；本轮未执行真实模型/真实 GitHub 写操作。
+3. 真实产品截图（错误/恢复/重新确认路径）已完成：`evidence/product-r1/report.md`（private 预览、不一致拒绝、重读 public、重新确认）；独立复核与推送随后执行。
+
+### 检查
+
+- 定向：`node --test tests/external-repository-facts.test.ts tests/external-proposal-state.test.ts tests/external-dispatch-v2.test.ts tests/external-dispatch-facts-ui.test.ts tests/external-agent-port-host.test.ts tests/external-agent-port-v2.test.ts`
+  → 71 PASS / 0 FAIL（`evidence/red-green/r1/targeted-01.log`）。
+- 类型：`npx tsc --noEmit` exit 0（`evidence/red-green/r1/typecheck-01.log`）。
+- 完整：`npm run check` exit 0 → `check:agent-sessions` PASS；全量测试 4394 项 / 4281 PASS / 0 FAIL / 113 SKIP（duration 462s）；
+  `build`（tsc + 前端打包 + stamp）成功，stamp 记为 `0.1.0-mvp.4 d91561f+local-changes`。日志 `evidence/red-green/r1/full-check-01.log`。
+- 依赖审计：`npm audit --audit-level=high` exit 0；仅剩 minimatch（moderate，经 Pi SDK 1.4.0 链路），修复需升级 Pi 到 1.7.0
+  （超出声明范围、未获授权），未改 SDK、未改审计阈值。`evidence/red-green/r1/audit-01.log`。
+- 未验证（NOT_RUN）：真实 GitHub 平台元数据读取、真实模型、设备运行采用、用户对真实产品截图的明确确认、独立复核（待主会话）。

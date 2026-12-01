@@ -155,6 +155,42 @@ test('R1 drawer: an unverified repository is disclosed as unknown and submitted 
   } finally { ui2.close(); }
 });
 
+test('R6.1 drawer: a refused confirmation re-reads the Host fact and asks for a fresh confirm instead of resubmitting the old value', async t => {
+  let optionsReads = 0;
+  const bodies: unknown[] = [];
+  const facts = [
+    [{ stableId: 'example-org/public-work', visibility: 'private' as const }],
+    [{ stableId: 'example-org/public-work', visibility: 'public' as const, checkedAt: '2026-12-01T09:00:00.000Z' }],
+  ];
+  const h = await harness(async (url: string, init?: RequestInit) => {
+    const target = String(url);
+    if (target.endsWith('/dispatch-options')) { optionsReads += 1; return Response.json(dispatchOptions({ repositoryFacts: facts[Math.min(optionsReads - 1, 1)] })); }
+    if (target.endsWith('/disclosure-candidates')) return Response.json({ projectId: 'project-a', taskId: 'task-a', candidates: [], faults: [], catalog: 'empty' });
+    if (target.endsWith('/authorize')) {
+      bodies.push(JSON.parse(String(init?.body)));
+      return Response.json({ code: 'external_repository_visibility_changed' }, { status: 409 });
+    }
+    return Response.json({});
+  });
+  const ui = h.mount(h.ExternalDispatchDrawer, drawerProps());
+  try {
+    await ui.settle();
+    assert.match(ui.text(), /可见性：private/, 'the user first sees the private fact');
+    await fillFourSections(ui);
+    click(ui.tree(), node => node.type === 'button' && text(node).includes('确认外派'));
+    await ui.settle();
+    assert.equal(bodies.length, 1);
+    assert.deepEqual((bodies[0] as Record<string, any>).repository, { stableId: 'example-org/public-work', visibility: 'private' }, 'the first confirmation submits what was shown');
+    assert.equal(optionsReads, 2, 'the refusal re-reads the Host facts instead of keeping the stale one');
+    assert.match(ui.text(), /可见性已变化/, 'the refusal is shown as a visibility change');
+    assert.match(ui.text(), /可见性：public/, 'the fresh fact is displayed for a new confirmation');
+    await fillFourSections(ui);
+    click(ui.tree(), node => node.type === 'button' && text(node).includes('确认外派'));
+    await ui.settle();
+    assert.deepEqual((bodies[1] as Record<string, any>).repository, { stableId: 'example-org/public-work', visibility: 'public' }, 'the second confirmation submits the re-displayed fact');
+  } finally { ui.close(); }
+});
+
 test('R3 drawer: the existing connection-changed event re-reads dispatch options locally, and a late old response cannot overwrite the newer fact', async t => {
   let optionsReads = 0;
   let releaseFirst: ((value: Response) => void) | undefined;

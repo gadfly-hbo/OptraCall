@@ -31,3 +31,13 @@
 - [x] D03 冻结 Demo 与真实产品三宽亮暗、焦点／返回同视口对照截图。
 - [x] D04 调用「SDD·TDD 独立复核者」做作者侧预检，阻断项修复后重验。（预检无阻断；I1 正向链路已补并重验。）
 - [x] D05 推送完整候选、回读远端 SHA、Issue 回执并停止写入；不开 PR、不合并。
+
+## R1 · 首审退回修正（2026-12-01）
+
+- [x] R01 返工领取回执、从原候选 `eb013967` 续修、整合最新 `origin/main`（含 #171）。
+- [x] R02 P1 因果复现：确认 private→事实 public 被改记并发布；unknown 可发布。证据 `evidence/red-green/r1/red-01.log`（8 项断言在新代码前失败：mismatch 未拒绝、unknown 授权未拒绝、不可核实仍发布）。
+- [x] R03 P1 最小修正：authorize 不一致/unknown 拒绝；publish 仅已知且一致放行；零 grant/work/额度/transport。实现：`authorize` 事实门禁（`external_repository_visibility_changed`）+ 企业关联移到门禁之后；`#assertRepositoryVisibility` 对 v2 失败关闭（含无 seam/403/离线/形状不符）。
+- [x] R04 P2 因果复现：旧失败被标为本轮失败。证据 `evidence/red-green/r1/red-01.log`（旧失败 + 本轮未准备仍返回 `failed`；失败结果无 `requestId`）。
+- [x] R05 P2 最小修正：错误带 requestId；helper 按本轮身份判定，旧失败不冒充。实现：`external-agent-port.ts` 两处失败结果带 `context.requestId`；`external-proposal-state.ts` 只认 `requestId === lastRunRequestId` 的失败，未归属即继续向后查找。
+- [x] R06 补正负例：预览→确认、确认→发布的 private/public/unknown；旧失败→新轮未准备、同轮成功后失败、失败后修正成功、跨任务/迟到。（`tests/external-repository-facts.test.ts`、`tests/external-proposal-state.test.ts`、`tests/external-dispatch-facts-ui.test.ts`；legacy 正例保持。）
+- [ ] R07 定向/完整检查、真实产品对照截图（错误/恢复/重新确认路径）、独立复核、推送回执并停写。（定向与 `npm run check` 本轮已跑；真实产品截图、独立复核、推送由主会话执行。）

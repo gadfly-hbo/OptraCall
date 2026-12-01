@@ -2,13 +2,16 @@ import type { ExternalWorkProposal } from '../external-work-proposal.ts';
 import type { NativeMessage } from './project-types.ts';
 
 /**
- * Issue #167 R2/R5：外派建议状态由原 native toolResult 与本次运行身份共同判定。
+ * Issue #167 R2/R5/R6.2：外派建议状态由原 native toolResult 与本次运行身份共同判定。
  *
  * - `none`：本轮尚未准备；
- * - `failed`：最近一次准备失败（含结构化错误），可定位、可由原 Agent 修正重试；
+ * - `failed`：本轮（requestId === snapshot.lastRun.requestId）最近一次准备失败（含结构化错误），
+ *   可定位、可由原 Agent 修正重试；
  * - `current`：本轮成功的建议（toolResult.requestId === snapshot.lastRun.requestId）；
  * - `stale`：更早一轮的成功建议，如实标注，绝不当成本轮成功。
  *
+ * R6.2：只有 requestId 与本轮一致的失败才是本轮失败。旧失败或身份不可读的失败不冒充本轮，
+ * 继续向后查找本轮结果；本轮未准备即 `none`，历史失败保留在原 native 记录里。
  * 只读 native 消息：不产生调用、不改台账；其它任务/其它工具的载荷一律忽略。
  */
 export type ExternalProposalStateKind = 'none' | 'failed' | 'current' | 'stale';
@@ -48,7 +51,16 @@ export function readExternalProposalState(input: ExternalProposalStateInput): Ex
     let payload: unknown;
     try { payload = JSON.parse(messageText(message)); } catch { payload = undefined; }
     const record = isRecord(payload) ? payload : undefined;
+    // R6.2: only a result carrying this run's identity may speak for this round. An older failure
+    // (previous run) or an identity-less/unreadable payload is skipped, so the search continues to
+    // this round's own result; history stays in the original native record.
+    const requestId = typeof record?.requestId === 'string' ? record.requestId : '';
+    const currentRun = requestId !== '' && requestId === input.lastRunRequestId;
     if (message.isError === true) {
+      // Another task's error payload is never this task's failure.
+      if ((typeof record?.projectId === 'string' && record.projectId !== input.projectId)
+        || (typeof record?.taskId === 'string' && record.taskId !== input.taskId)) continue;
+      if (!currentRun) continue;
       const structured = record && record.type === 'optracall.external-work-proposal-error' ? record : undefined;
       return {
         state: 'failed',
@@ -62,17 +74,19 @@ export function readExternalProposalState(input: ExternalProposalStateInput): Ex
       };
     }
     if (!record || record.type !== 'optracall.external-work-proposal') {
+      if (!currentRun) continue;
       return { state: 'failed', error: { code: 'external_proposal_unreadable', message: '本轮外派建议回执无法读取；请让原 Agent 重新准备，Host 不猜测其内容。' } };
     }
     // Another task's payload never overwrites this task's suggestion; keep looking further back.
     if ((typeof record.projectId === 'string' && record.projectId !== input.projectId)
       || (typeof record.taskId === 'string' && record.taskId !== input.taskId)) continue;
+    if (!requestId) continue;
     const proposal = asProposal(record.proposal);
-    const requestId = typeof record.requestId === 'string' ? record.requestId : '';
-    if (!proposal || !requestId) {
+    if (!proposal) {
+      if (!currentRun) continue;
       return { state: 'failed', error: { code: 'external_proposal_unreadable', message: '本轮外派建议内容不完整；请让原 Agent 重新准备，Host 不补造缺少的字段。' } };
     }
-    return requestId === input.lastRunRequestId ? { state: 'current', proposal, requestId } : { state: 'stale', proposal, requestId };
+    return currentRun ? { state: 'current', proposal, requestId } : { state: 'stale', proposal, requestId };
   }
   return { state: 'none' };
 }

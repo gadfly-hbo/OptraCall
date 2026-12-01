@@ -404,9 +404,12 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
           const code = error instanceof ExternalProposalError ? error.code
             : error.code === 'external_proposal_too_large' ? error.code
               : 'external_proposal_invalid';
+          // Issue #167 R6.2: the failure carries the same request identity as a success, so the UI
+          // can attribute it to this run and an older failure never masquerades as this round's.
           const failure = {
             type: 'optracall.external-work-proposal-error', code,
             ...(field === undefined ? {} : { field }),
+            requestId: context.requestId,
             message: error.code === 'external_proposal_too_large'
               ? '外派建议内容过大（超过单次工具结果上限）；请缩小 goal/scope/forbidden/deliveryCriteria 或摘录数量后重试。'
               : error.message,
@@ -415,7 +418,7 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
         }
         const payload = { type: 'optracall.external-work-proposal', projectId, taskId, proposal, requestId: context.requestId, sessionId: context.sessionId, toolCallId: context.toolCallId };
         if (JSON.stringify(payload).length > MAX_TEXT_CHARS) {
-          const failure = { type: 'optracall.external-work-proposal-error', code: 'external_proposal_too_large', message: '外派建议内容过大（超过单次工具结果上限）；请缩小 goal/scope/forbidden/deliveryCriteria 或摘录数量后重试。' };
+          const failure = { type: 'optracall.external-work-proposal-error', code: 'external_proposal_too_large', requestId: context.requestId, message: '外派建议内容过大（超过单次工具结果上限）；请缩小 goal/scope/forbidden/deliveryCriteria 或摘录数量后重试。' };
           return { content: [{ type: 'text', text: JSON.stringify(failure) }], details: failure, isError: true };
         }
         return { content: [{ type: 'text', text: JSON.stringify(payload) }], details: payload };

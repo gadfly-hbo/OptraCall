@@ -190,9 +190,9 @@ export class ExternalDispatch {
     const text = (value: unknown, max: number, code = 'external_grant_invalid'): string => { try { return externalText(value, max); } catch { return fail(code); } };
     const allowedExecutors = Array.isArray(input.allowedExecutors) ? input.allowedExecutors.map(item => text(item, 200)) : fail('external_grant_invalid');
     if (!allowedExecutors.length || allowedExecutors.length > 50 || new Set(allowedExecutors).size !== allowedExecutors.length) fail('external_grant_invalid');
-    // Issue #167 R1: the submitted visibility is only a client claim; a v2 authorize overwrites it
-    // with the Host fact below. The three known values are accepted so an honest client can pass
-    // through what it was shown, but none of them is ever recorded as fact from the client.
+    // Issue #167 R6.1: the submitted visibility is only what the client was shown. A v2 authorize
+    // treats it as the confirmed scope and refuses unless the Host fact is known and identical; it
+    // is never overwritten with a different fact and never becomes truth by itself.
     const repository = typeof input.repository === 'object' && input.repository !== null
       && (input.repository.visibility === 'private' || input.repository.visibility === 'public' || input.repository.visibility === 'unknown')
       ? { stableId: text(input.repository.stableId, 300), visibility: input.repository.visibility }
@@ -373,15 +373,19 @@ export class ExternalDispatch {
       const readiness = this.#cloudReceiverReady ? await this.#cloudReceiverReady({ ...owner, repositoryId: normalized.repository.stableId, check: true }) : { ready: false, reason: 'cloud_receiver_not_configured' };
       if (!readiness?.ready) throw new ExternalWorkError('external_cloud_receiver_not_ready', 409);
       if (this.#profiles(owner.projectId, owner.taskId)?.externalDispatchAllowed !== true) throw new ExternalWorkError('external_profile_forbidden', 403);
+      // Issue #167 R6.1: the confirmation only covers the visibility the user was shown. The Host
+      // re-reads the fact and refuses whenever the submitted value is not exactly that fact, or the
+      // fact cannot be verified: no overwrite, no re-labelling, no grant/work/quota. The enterprise
+      // association below is a real side effect, so it runs only after this gate.
+      const fact = await this.#readRepositoryFact(owner.projectId, owner.taskId, normalized.repository.stableId);
+      if (fact.visibility === 'unknown' || fact.visibility !== normalized.repository.visibility) {
+        throw new ExternalWorkError('external_repository_visibility_changed', 409);
+      }
+      normalized.repository = { stableId: normalized.repository.stableId, visibility: fact.visibility };
       if (associated === undefined) {
         try { await this.#enterpriseDirectory.associateProject(owner.projectId, normalized.enterpriseId!); }
         catch { throw new ExternalWorkError('external_enterprise_mismatch', 409); }
       }
-      // Issue #167 R1/R5: the visibility recorded in a v2 grant is the Host fact read over the
-      // original trusted connector. The client value is discarded here, so a fabricated `private`
-      // can neither create a false ledger fact nor unblock a later disclosure.
-      const fact = await this.#readRepositoryFact(owner.projectId, owner.taskId, normalized.repository.stableId);
-      normalized.repository = { stableId: normalized.repository.stableId, visibility: fact.visibility };
     }
     const combined = [...normalized.assetRefs, ...normalized.inputs, ...(normalized.disclosures?.map(disclosure => disclosure.source) ?? [])];
     if (combined.length) {
@@ -563,17 +567,17 @@ export class ExternalDispatch {
   }
 
   /**
-   * Issue #167 R1: the last gate before any outbound. A v2 grant froze one visibility; if the
-   * repository now reads differently — including known→unknown and unknown→known — the frozen
-   * confirmation no longer covers what would leave, so the publish is refused with zero outbound
-   * and the user must confirm again. The frozen grant is never silently rewritten or replayed.
+   * Issue #167 R6.1: the last gate before any outbound. A v2 grant froze one known visibility; the
+   * publish may leave only when the repository still reads exactly that known value. A different
+   * value, unknown↔known, or any unverifiable read (no seam, 403, offline, malformed) refuses with
+   * zero reservation and zero transport: the frozen confirmation no longer covers what would leave,
+   * so the user must confirm again. The frozen grant is never silently rewritten or replayed.
    */
   async #assertRepositoryVisibility(work: ExternalWork): Promise<void> {
-    if (!this.#repositoryFact) return;
     const grant = await this.#store.getGrant(work.grantId);
     if (!grant || grant.grantVersion !== work.grantVersion || grant.protocol !== 'optracall-work/v2') return;
     const fact = await this.#readRepositoryFact(work.projectId, work.taskId, grant.repository.stableId);
-    if (fact.visibility !== grant.repository.visibility) throw new ExternalWorkError('external_repository_visibility_changed', 409);
+    if (fact.visibility === 'unknown' || fact.visibility !== grant.repository.visibility) throw new ExternalWorkError('external_repository_visibility_changed', 409);
   }
 
   async control(projectId: string, taskId: string, input: { workId: string; reviewId?: string }): Promise<PublishResult> {

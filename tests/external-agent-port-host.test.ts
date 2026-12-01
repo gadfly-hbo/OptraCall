@@ -309,7 +309,7 @@ async function e2eAgentFixture(t: TestContext, grant: WorkGrant, work: ExternalW
       return { outcome: result.outcome, ...(result.repositoryId !== undefined ? { repositoryId: result.repositoryId } : {}), ...(result.issueNumber !== undefined ? { issueNumber: result.issueNumber } : {}), ...(result.resultId !== undefined ? { serviceRef: result.resultId } : {}) };
     },
   };
-  const dispatch = new ExternalDispatch({ store, publisher: new ExternalPublisher({ store, transport }), profiles: () => ({ externalDispatchAllowed: true }), qualifyAssets: () => new Set<string>() });
+  const dispatch = new ExternalDispatch({ store, publisher: new ExternalPublisher({ store, transport }), profiles: () => ({ externalDispatchAllowed: true }), qualifyAssets: () => new Set<string>(), repositoryFact: async () => ({ visibility: 'private' }) });
   const port = createExternalAgentPort({ projectId: grant.projectId, taskId: grant.taskId, store, dispatch, publicationBindingAvailable: async () => true, assertOwner: async () => {} });
   const agents: ProjectAgent[] = [];
   const baseOptions: ProjectAgentOptions = {

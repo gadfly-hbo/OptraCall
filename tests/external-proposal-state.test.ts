@@ -8,6 +8,8 @@
  *   其它必填/格式 → external_proposal_invalid 且 field 可定位。
  * - UI 状态由原 native toolResult 与 snapshot.lastRun.requestId 判定：none/failed/current/stale；
  *   成功后再失败不得冒充新成功，旧建议如实标 stale。
+ * - R6.2：失败结果携带原 requestId；只有 requestId === lastRun.requestId 的失败才是本轮 failed，
+ *   旧失败不冒充本轮（继续向后查找，本轮未准备即 none），成功/失败按同一 requestId 归属。
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -57,6 +59,7 @@ test('R2: a proposal without summary returns an isError structured result and re
   assert.equal(payload.field, 'summary');
   assert.equal(typeof payload.message, 'string');
   assert.ok((payload.message as string).includes('summary'), 'the message names the missing field so the Agent can self-correct');
+  assert.equal(payload.requestId, 'run-1', 'the failure carries the original request identity so the UI can attribute it');
   assert.equal(payload.proposal, undefined, 'no success proposal state is produced');
   assert.deepEqual(await store.listWorks(OWNER), [], 'a failed proposal creates no work');
   assert.deepEqual(await store.listGrants({ projectId: OWNER.projectId }), [], 'a failed proposal creates no grant or quota usage');
@@ -116,8 +119,8 @@ const resultMessage = (payload: Record<string, unknown>, options: { isError?: bo
 });
 const successMessage = (requestId: string, projectId = OWNER.projectId, taskId = OWNER.taskId): NativeMessage =>
   resultMessage({ type: 'optracall.external-work-proposal', projectId, taskId, proposal: PROPOSAL, requestId, sessionId: 'session-1', toolCallId: 'call-1' });
-const failureMessage = (code = 'external_proposal_missing_summary', field: string | undefined = 'summary'): NativeMessage =>
-  resultMessage({ type: 'optracall.external-work-proposal-error', code, ...(field ? { field } : {}), message: '缺少必填字段 summary。' }, { isError: true });
+const failureMessage = (requestId: string, code = 'external_proposal_missing_summary', field: string | undefined = 'summary'): NativeMessage =>
+  resultMessage({ type: 'optracall.external-work-proposal-error', requestId, code, ...(field ? { field } : {}), message: '缺少必填字段 summary。' }, { isError: true });
 
 test('R5: proposal state is none/failed/current/stale from the native tool result and the current run identity', () => {
   assert.deepEqual(readExternalProposalState({ messages: [], projectId: OWNER.projectId, taskId: OWNER.taskId }), { state: 'none' });
@@ -136,23 +139,72 @@ test('R5: proposal state is none/failed/current/stale from the native tool resul
     'without a current run identity the suggestion cannot claim to be this round',
   );
   assert.deepEqual(
-    readExternalProposalState({ messages: [failureMessage()], projectId: OWNER.projectId, taskId: OWNER.taskId, lastRunRequestId: 'run-2' }),
+    readExternalProposalState({ messages: [failureMessage('run-2')], projectId: OWNER.projectId, taskId: OWNER.taskId, lastRunRequestId: 'run-2' }),
     { state: 'failed', error: { code: 'external_proposal_missing_summary', field: 'summary', message: '缺少必填字段 summary。' } },
   );
 });
 
 test('R2/R5: a failure after an earlier success is failed, never the old success dressed as this round', () => {
   const view = readExternalProposalState({
-    messages: [successMessage('run-1'), failureMessage('external_proposal_invalid', 'goal')],
+    messages: [successMessage('run-1'), failureMessage('run-2', 'external_proposal_invalid', 'goal')],
     projectId: OWNER.projectId, taskId: OWNER.taskId, lastRunRequestId: 'run-2',
   });
   assert.deepEqual(view, { state: 'failed', error: { code: 'external_proposal_invalid', field: 'goal', message: '缺少必填字段 summary。' } });
   // the history itself is untouched and a newer success becomes current again
   const recovered = readExternalProposalState({
-    messages: [successMessage('run-1'), failureMessage(), successMessage('run-3')],
+    messages: [successMessage('run-1'), failureMessage('run-2'), successMessage('run-3')],
     projectId: OWNER.projectId, taskId: OWNER.taskId, lastRunRequestId: 'run-3',
   });
   assert.deepEqual(recovered, { state: 'current', proposal: PROPOSAL, requestId: 'run-3' });
+});
+
+test('R6.2: an old failure never masquerades as this round\'s failure when this round prepared nothing', () => {
+  assert.deepEqual(
+    readExternalProposalState({ messages: [failureMessage('run-1')], projectId: OWNER.projectId, taskId: OWNER.taskId, lastRunRequestId: 'run-2' }),
+    { state: 'none' },
+    'the previous run failed; this run has not prepared a suggestion yet',
+  );
+  assert.deepEqual(
+    readExternalProposalState({ messages: [successMessage('run-0'), failureMessage('run-1')], projectId: OWNER.projectId, taskId: OWNER.taskId, lastRunRequestId: 'run-2' }),
+    { state: 'stale', proposal: PROPOSAL, requestId: 'run-0' },
+    'the old failure is skipped and the older success is honestly reported as not this round',
+  );
+  assert.deepEqual(
+    readExternalProposalState({ messages: [failureMessage('run-1')], projectId: OWNER.projectId, taskId: OWNER.taskId }),
+    { state: 'none' },
+    'without a current run identity no failure can claim to be this round',
+  );
+});
+
+test('R6.2: failure and success are attributed by the same requestId, including a later correction', () => {
+  assert.deepEqual(
+    readExternalProposalState({ messages: [successMessage('run-2'), failureMessage('run-2', 'external_proposal_invalid', 'scope')], projectId: OWNER.projectId, taskId: OWNER.taskId, lastRunRequestId: 'run-2' }),
+    { state: 'failed', error: { code: 'external_proposal_invalid', field: 'scope', message: '缺少必填字段 summary。' } },
+    'the failure of this run wins over its earlier success',
+  );
+  assert.deepEqual(
+    readExternalProposalState({ messages: [failureMessage('run-2'), successMessage('run-2')], projectId: OWNER.projectId, taskId: OWNER.taskId, lastRunRequestId: 'run-2' }),
+    { state: 'current', proposal: PROPOSAL, requestId: 'run-2' },
+    'a corrected success inside the same run becomes current',
+  );
+  assert.deepEqual(
+    readExternalProposalState({ messages: [failureMessage('run-2', 'external_proposal_invalid', 'goal')], projectId: OWNER.projectId, taskId: OWNER.taskId, lastRunRequestId: 'run-2' }),
+    { state: 'failed', error: { code: 'external_proposal_invalid', field: 'goal', message: '缺少必填字段 summary。' } },
+    'this run\'s own failure stays locatable and retryable',
+  );
+});
+
+test('R6.2: a late or foreign-run payload never overwrites this round\'s result', () => {
+  assert.deepEqual(
+    readExternalProposalState({ messages: [successMessage('run-2'), failureMessage('run-9')], projectId: OWNER.projectId, taskId: OWNER.taskId, lastRunRequestId: 'run-2' }),
+    { state: 'current', proposal: PROPOSAL, requestId: 'run-2' },
+    'a failure carrying another run\'s identity is not this round',
+  );
+  assert.deepEqual(
+    readExternalProposalState({ messages: [successMessage('run-1', 'project-other', 'task-other'), failureMessage('run-1')], projectId: OWNER.projectId, taskId: OWNER.taskId, lastRunRequestId: 'run-2' }),
+    { state: 'none' },
+    'another task\'s payload and an old failure both stay out of this task',
+  );
 });
 
 test('R3/R5: other tasks, other tools and unreadable results never become this task\'s suggestion', () => {
@@ -163,9 +215,17 @@ test('R3/R5: other tasks, other tools and unreadable results never become this t
   ];
   assert.deepEqual(readExternalProposalState({ messages, projectId: OWNER.projectId, taskId: OWNER.taskId, lastRunRequestId: 'run-1' }), { state: 'none' },
     'a proposal payload belonging to another task never overwrites the current task');
+  // an identity-less unreadable result cannot claim to belong to the current run; it never hides a real one
   const unreadable = readExternalProposalState({
     messages: [successMessage('run-1'), { role: 'toolResult', toolName: 'external_work_propose', content: [{ type: 'text', text: 'not json' }] }],
     projectId: OWNER.projectId, taskId: OWNER.taskId, lastRunRequestId: 'run-1',
   });
-  assert.equal(unreadable.state, 'failed', 'the latest unreadable result is a failure, not an older success');
+  assert.deepEqual(unreadable, { state: 'current', proposal: PROPOSAL, requestId: 'run-1' },
+    'without an identity the unreadable result cannot overwrite the attributable current result');
+  const currentUnreadable = readExternalProposalState({
+    messages: [resultMessage({ type: 'optracall.external-work-proposal-error', requestId: 'run-1' }, { isError: true })],
+    projectId: OWNER.projectId, taskId: OWNER.taskId, lastRunRequestId: 'run-1',
+  });
+  assert.equal(currentUnreadable.state, 'failed', 'this run\'s identifiable failure stays a failure');
+  assert.equal((currentUnreadable as { error: { code: string } }).error.code, 'external_proposal_unreadable');
 });
