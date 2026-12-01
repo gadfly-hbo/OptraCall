@@ -1,0 +1,36 @@
+{
+  "oldCI": {
+    "run": 46682367426,
+    "head": "74d824716cbca5f3066a55773d825473469578ab",
+    "logs": [
+      {
+        "path": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/pr175-attempt1.log",
+        "bytes": 735349,
+        "sha256": "c241ee8e0803e1c5471b4687a81af78fcebabb1c963f48ba9ac06cc2e5c33891",
+        "prefix": "b'\\xef\\xbb\\xbf2026-12-0'"
+      },
+      {
+        "path": "/workspace/issue167-r2-independent/ci175-diagnosis/logs/pr175-attempt1-original.log",
+        "bytes": 735350,
+        "sha256": "0003ec3730541c0dc546ae691bddf0f801715ba1b4f6c0f8ed76019145f0c658",
+        "prefix": "b'\\xef\\xbb\\xbf2026-12-0'"
+      }
+    ],
+    "bomNormalizedIdentical": false,
+    "counts": {
+      "tests": 4429,
+      "pass": 4226,
+      "fail": 1,
+      "skipped": 202
+    },
+    "audit": "not_run",
+    "historicalCopyHasOneAdditionalFinalNewline": true
+  },
+  "merge": {
+    "sha": "c6372fcf1ea80d151ec98c5cd17cb216de7d3f92",
+    "tree": "be7c1bec4980e7cafd5ccdb56b2d3b49f95f193d",
+    "candidateTree": "be7c1bec4980e7cafd5ccdb56b2d3b49f95f193d",
+    "parent": "52024598549d400f12a2d693ab17897dd76f7edb",
+    "diffBytes": 0
+  }
+}

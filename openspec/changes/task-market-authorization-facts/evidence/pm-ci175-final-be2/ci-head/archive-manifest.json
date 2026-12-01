@@ -1,0 +1,65 @@
+{
+  "kind": "PR head CI factual increment; earlier originals unchanged",
+  "files": [
+    {
+      "path": "connector-0.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-head/connector-0.json",
+      "bytes": 407,
+      "sha256": "28a1c610e88ae89386a782c848760c14d958a97737c097ada21b7f65dc39a8ed"
+    },
+    {
+      "path": "connector-1.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-head/connector-1.json",
+      "bytes": 1930,
+      "sha256": "01fa68a820861f65dc9a9b3d6d10557cfe9e45de3fdc87b40d92756b6a0ea328"
+    },
+    {
+      "path": "connector-2.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-head/connector-2.json",
+      "bytes": 1492,
+      "sha256": "6ede1d0f765c6098c9cae09af4ca86457746217f9a92ba199e1ad0f9771c3d63"
+    },
+    {
+      "path": "connector-3.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-head/connector-3.json",
+      "bytes": 741756,
+      "sha256": "fad31870a559bba4c3497d8aeac18b645ecb1d68909775203c484532c4053fda"
+    },
+    {
+      "path": "decoded.log",
+      "source": "/workspace/issue167-ci-final-independent/ci-head/decoded.log",
+      "bytes": 735032,
+      "sha256": "31b8e4808f3d69f421ef90afce620533309250a367498248ccf002508963e2d4"
+    },
+    {
+      "path": "old-failure-and-merge-map.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-head/old-failure-and-merge-map.json",
+      "bytes": 1150,
+      "sha256": "6f1fbc2f1e6cb40096bd4c1a29fdfd6df5527650d8e902eb86d276585eec73a3"
+    },
+    {
+      "path": "pm-original-ci.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-head/pm-original-ci.json",
+      "bytes": 757130,
+      "sha256": "13412b0a732326efbe0566f7d467665d36a6229cd5358ecd81e2bcf9908a5392"
+    },
+    {
+      "path": "pr-175-after-merge.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-head/pr-175-after-merge.json",
+      "bytes": 4707,
+      "sha256": "5c1209f616a6892e8a1e998d02c94740478750ccca8248de0aac62decac0911d"
+    },
+    {
+      "path": "report.md",
+      "source": "/workspace/issue167-ci-final-independent/ci-head/report.md",
+      "bytes": 4346,
+      "sha256": "6e2b34c43a4abd3aa73a090e6013939e7dc67de961818629bb57f6c351ebf986"
+    },
+    {
+      "path": "verification.json",
+      "source": "/workspace/issue167-ci-final-independent/ci-head/verification.json",
+      "bytes": 1713,
+      "sha256": "a67f488f4faae7e2495a02291f3b02d4bee08b853fb43907d8ad2efca6182b58"
+    }
+  ]
+}
