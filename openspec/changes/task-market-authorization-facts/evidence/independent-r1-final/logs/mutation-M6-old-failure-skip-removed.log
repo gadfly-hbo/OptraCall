@@ -1,0 +1,112 @@
+✔ R1/R4 drawer: the real Host visibility and the effective quota are shown and submitted, never a hardcoded private (89.091209ms)
+✔ R1 drawer: an unverified repository is disclosed as unknown and submitted as unknown, never guessed private (30.204291ms)
+✔ R1 drawer: an old connection without repository metadata capability gets an exact re-verify hint (14.252291ms)
+✔ R6.1 drawer: a refused confirmation re-reads the Host fact and asks for a fresh confirm instead of resubmitting the old value (26.33975ms)
+✔ R3 drawer: the existing connection-changed event re-reads dispatch options locally, and a late old response cannot overwrite the newer fact (7.693625ms)
+✔ R3 settings: both cards stay consistent after a global connection change, with local GETs only (12.650584ms)
+✔ R3 settings: a late response from an older read cannot overwrite the current facts (10.977625ms)
+✔ R2 card: a failed proposal shows a locatable error and a retry, never a success badge (12.148959ms)
+✔ R2 card: an older success is labelled stale and never presented as this round (13.990333ms)
+✔ R2 card: a current suggestion keeps today's presentation and a prepared-none state stays honest (11.017958ms)
+✔ R2: a proposal without summary returns an isError structured result and records no suggestion, work or grant (50.473042ms)
+✔ R2: other required fields and formats fail as external_proposal_invalid with a locatable field (49.198125ms)
+✔ R2: a valid proposal keeps the exact success payload (owner, requestId, session, toolCall) and stays zero-outbound (51.840833ms)
+✔ R5: proposal state is none/failed/current/stale from the native tool result and the current run identity (0.757584ms)
+✔ R2/R5: a failure after an earlier success is failed, never the old success dressed as this round (0.507333ms)
+✖ R6.2: an old failure never masquerades as this round's failure when this round prepared nothing (9.967125ms)
+✔ R6.2: failure and success are attributed by the same requestId, including a later correction (0.166292ms)
+✖ R6.2: a late or foreign-run payload never overwrites this round's result (0.184875ms)
+✔ R3/R5: other tasks, other tools and unreadable results never become this task's suggestion (0.11875ms)
+✔ R5: unknown is a first-class visibility, legacy private/public records stay readable, invalid values stay refused (136.886167ms)
+✔ R1: repository metadata maps only exact facts; item shapes, private flags and internal repositories never guess (0.207542ms)
+✔ R6.1: a private confirmation is refused when the Host reads public — zero grant, work or quota, no rewrite (98.285333ms)
+✔ R6.1: a client claim of unknown against a known fact is refused instead of being silently resolved (38.872458ms)
+✔ R6.1: an unverifiable visibility (no seam, 403, offline, empty, malformed, explicit unknown) refuses the confirmation (245.468917ms)
+✔ R6.1: an exact known fact still authorizes, and the recorded grant carries the same fact (50.234125ms)
+✔ R6.1: unknown↔unknown is still an unverified scope and never authorizes or publishes (61.7865ms)
+✔ R1: repositoryFacts reports each bound repository and only stamps checkedAt on a verified known fact (32.620041ms)
+✔ R1: publish re-checks the live visibility and refuses a material change with zero outbound and zero reservation (29.159292ms)
+✔ R1: publish refuses when a previously known visibility can no longer be verified (known↔unknown counts as a change) (59.580833ms)
+✔ R6.1: publish refuses whenever the visibility cannot be verified — zero reservation, zero transport (235.204083ms)
+✔ R1: an unchanged visibility publishes exactly once; legacy free-form works keep their original contract (390.233333ms)
+✔ R1: the Issue body states the recorded visibility; unknown is written as Host-unverified, never as private (0.294458ms)
+✔ R1: the new repository-metadata read stays inside the original binding, exact repository and read scope (759.386416ms)
+✔ R1: repository metadata read is an exact bound-repository query, never a search syntax escape (0.95775ms)
+✔ R1: the host-route fact chain is positive end-to-end — trusted binding → connector read → exact mapping → authorize fact (86.074791ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 33
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2414.030042
+
+✖ failing tests:
+
+test at tests/external-proposal-state.test.ts:161:1
+✖ R6.2: an old failure never masquerades as this round's failure when this round prepared nothing (9.967125ms)
+  AssertionError [ERR_ASSERTION]: the previous run failed; this run has not prepared a suggestion yet
+  + actual - expected
+  
+    {
+  +   error: {
+  +     code: 'external_proposal_missing_summary',
+  +     field: 'summary',
+  +     message: '缺少必填字段 summary。'
+  +   },
+  +   state: 'failed'
+  -   state: 'none'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/.local/r1-final/mutation/tests/external-proposal-state.test.ts:162:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { state: 'failed', error: { code: 'external_proposal_missing_summary', field: 'summary', message: '缺少必填字段 summary。' } },
+    expected: { state: 'none' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-proposal-state.test.ts:197:1
+✖ R6.2: a late or foreign-run payload never overwrites this round's result (0.184875ms)
+  AssertionError [ERR_ASSERTION]: a failure carrying another run's identity is not this round
+  + actual - expected
+  
+    {
+  +   error: {
+  +     code: 'external_proposal_missing_summary',
+  +     field: 'summary',
+  +     message: '缺少必填字段 summary。'
+  -   proposal: {
+  -     deliveryCriteria: '交回准确差异和未知',
+  -     forbidden: '不修改生产',
+  -     goal: '核对四店会员口径',
+  -     scope: '只核对字段映射',
+  -     summary: '字段映射核查'
+      },
+  +   state: 'failed'
+  -   requestId: 'run-2',
+  -   state: 'current'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/.local/r1-final/mutation/tests/external-proposal-state.test.ts:198:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { state: 'failed', error: { code: 'external_proposal_missing_summary', field: 'summary', message: '缺少必填字段 summary。' } },
+    expected: { state: 'current', proposal: { goal: '核对四店会员口径', scope: '只核对字段映射', forbidden: '不修改生产', summary: '字段映射核查', deliveryCriteria: '交回准确差异和未知' }, requestId: 'run-2' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,51 @@
+✔ S6a routes: task external-dispatch summary is read-only GET with zero records and pause state (2291.989917ms)
+✔ S6a routes: authorize validates grant input, explicit enterprise and original asset qualification (2349.606917ms)
+✔ S6a routes: authorize persists grant+work, summary reflects it and choose-internal stays blocked until cancel (2628.46625ms)
+✔ S6a routes: cancel keeps every ledger fact, records the stop request as unsupported without an external seam and is idempotent (2340.490833ms)
+✔ S6a routes: pause-resume / resume-resume persist the auto-resume pause for this task only (2061.664625ms)
+✔ S6a routes: publish requires the task GitHub binding and records nothing without it (2045.249875ms)
+✔ S6a routes: external settings view reports real core connection state and the optional workbuddy gate (2098.919041ms)
+✔ S6a client: summary/pause reads are GET, actions keep exact owner paths and bodies (6.36325ms)
+✔ S6a client: another owner summary is refused and backend codes map to typed errors (2.031375ms)
+✔ S6a card: no external work renders the agent suggestion with internal primary and dispatch secondary and zero external note (25.819167ms)
+✔ S6a card: an authorized external work switches the card to the status snapshot with the work shortcut (11.923083ms)
+✔ S6a card: backend refusal on choose-internal is shown, never silently retried (8.475083ms)
+✔ a work whose authorization disables automatic review offers no misleading pause or resume action (34.678542ms)
+✔ a settled cloud work retains its history and offers a separately confirmed next fragment; unproven or old revisions do not (70.441167ms)
+✔ E03 drawer: frozen fields render four editable sections without the WB entry, and confirm posts the v2 grant (76.527208ms)
+✔ S6a drawer: escape closes and focus restore hooks register (10.911791ms)
+✔ E03 drawer: confirm composes the real v2 grant input (four sections/enterprise name/trusted repo+account/exact disclosures/expiry/autoResume) (38.281416ms)
+✔ S6a drawer: missing enterprise or repository blocks confirm with visible reasons (14.153333ms)
+✔ S6a panel: dispatched work renders the frozen v0.5 skeleton (work card, ledger timeline, cloud/local split, receipt) (16.617417ms)
+✔ S6a panel: no work yet renders the hand-off CTA into the authorization drawer (9.159167ms)
+✔ S6a panel: cancel flows through the amber confirmation and shows the honest stop-request state (25.04375ms)
+✔ S6a panel: paused auto-resume offers resume and the pause reason stays visible (11.754083ms)
+✔ S6a status view: ledger facts map to the frozen tone system without inventing success (10.005083ms)
+✔ E03 drawer: loads the exact disclosure candidates from the disclosure-candidates route and posts the shrunk selection (22.163167ms)
+✔ E03 drawer: honest empty candidates never fabricate disclosures (26.283083ms)
+✔ E03 drawer: the WB selection entry is gone even when the legacy settings ledger says verified (27.649417ms)
+✔ R-U1 drawer modal focus: initial focus enters the dialog, background siblings become inert, Tab stays contained, close restores the trigger (11.860833ms)
+✔ R-U1 snapshot drawer modal focus: read-only snapshot also contains keyboard focus and restores the trigger (11.61675ms)
+✔ E03 drawer: no WorkBuddy entry, no enterprise UUID text box; four sections editable; enterprise name select defaults to the original association (65.00025ms)
+✔ E03 drawer: confirm posts exactly one optracall-work/v2 grant with trusted identity, disclosures and zero assetRefs (30.43775ms)
+✔ E03 drawer: shrinking the disclosure selection updates the live preview and the posted grant; zero excerpts is valid (39.349ms)
+✔ E03 drawer: autoResumeAllowed defaults to true with an explicit label and can be turned off (20.187042ms)
+✔ E03 drawer: candidate read failure shows a locatable error with retry, never a silent empty list (24.672625ms)
+✔ E03 drawer: an honest empty candidate catalog is distinguished from a failure and zero-excerpt confirm stays enabled (28.236ms)
+✔ E03 drawer: cloud receiver not ready blocks new dispatch honestly while internal completion and cancel stay zero-outbound (18.353875ms)
+✔ E03 drawer: without a trusted GitHub binding confirm is blocked with a visible reason and nothing is posted (15.413834ms)
+✔ E03 drawer: missing goal/scope/forbidden/criteria blocks confirm with visible reasons (23.3975ms)
+✔ E03 snapshot: the read-only drawer shows the complete v2 authorization with exact disclosures and zero form controls (16.920417ms)
+✔ E03 snapshot: a zero-disclosure v2 grant shows the honest empty state and autoResumeAllowed=false (19.915375ms)
+✔ E03 routes: dispatch-options reports the real binding, enterprise directory and the honest default cloud receiver state (2186.078833ms)
+✔ E03 routes: v2 authorize is refused while the cloud receiver is not configured, and the internal path stays open (2377.681958ms)
+✔ E03 routes: disclosure-candidates returns the honest catalog state for a project without enterprise scope (2624.566584ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16473.689917
+ui exit=0

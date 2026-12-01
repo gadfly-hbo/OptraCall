@@ -1,0 +1,165 @@
+✖ R1/R4 drawer: the real Host visibility and the effective quota are shown and submitted, never a hardcoded private (41.533ms)
+✖ R1 drawer: an unverified repository is disclosed as unknown and submitted as unknown, never guessed private (5.369375ms)
+✖ R3 drawer: the existing connection-changed event re-reads dispatch options locally, and a late old response cannot overwrite the newer fact (4.705292ms)
+✖ R3 settings: both cards stay consistent after a global connection change, with local GETs only (5.015625ms)
+✖ R3 settings: a late response from an older read cannot overwrite the current facts (3.948083ms)
+✖ R2 card: a failed proposal shows a locatable error and a retry, never a success badge (4.298959ms)
+✖ R2 card: an older success is labelled stale and never presented as this round (4.043375ms)
+✔ R2 card: a current suggestion keeps today's presentation and a prepared-none state stays honest (3.592208ms)
+node:internal/modules/esm/resolve:271
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/src/host/ui/external-proposal-state.ts' imported from /Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-proposal-state.test.ts
+    at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    at moduleResolve (node:internal/modules/esm/resolve:861:10)
+    at defaultResolve (node:internal/modules/esm/resolve:988:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:697:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:714:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:746:52)
+    at #resolve (node:internal/modules/esm/loader:679:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:599:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:162:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:252:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/src/host/ui/external-proposal-state.ts'
+}
+
+Node.js v25.9.0
+✖ tests/external-proposal-state.test.ts (129.490833ms)
+file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-repository-facts.test.ts:24
+import { ExternalWorkError, repositoryVisibilityFromMetadata, repositoryVisibilityLabel } from '../src/host/external-work-types.ts';
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: The requested module '../src/host/external-work-types.ts' does not provide an export named 'repositoryVisibilityFromMetadata'
+    at #asyncInstantiate (node:internal/modules/esm/module_job:326:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:429:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:639:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v25.9.0
+✖ tests/external-repository-facts.test.ts (128.903459ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 1
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176.000208
+
+✖ failing tests:
+
+test at tests/external-dispatch-facts-ui.test.ts:113:1
+✖ R1/R4 drawer: the real Host visibility and the effective quota are shown and submitted, never a hardcoded private (41.533ms)
+  AssertionError [ERR_ASSERTION]: the public repository is disclosed as public
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-dispatch-facts-ui.test.ts:119:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '确认 GitHub 外派范围由获准 GitHub 账户认证领取，成果交回原任务核验。×确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。业务目标工作片段（scope）只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。禁做事项验收标准企业范围请选择企业合成企业甲（当前项目关联）名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。GitHub 仓库（来自任务可信连接）example-org/public-workexample-org/second允许账户：synthetic-bot · 90210（可信连接绑定，不接受自报名称）可外发披露候选 · 可缩小，零摘录有效当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。期限24 小时或工作结束，以先到为准8 小时或工作结束，以先到为准2 小时或工作结束，以先到为准拉取新交付后允许原任务自动核验关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。确切内容快照业务目标（尚未填写）工作片段核查四店会员字段映射与重复记录禁做事项（尚未填写，v2 授权必须显式）验收标准列出准确差异位置、采用依据及版本、已做/未做/失败/未知事项，并交回可读取的报告正文或固定提交文件。企业合成企业甲仓库example-org/public-work · private允许账户90210期限24 小时或工作结束，以先到为准自动核验拉取新交付后允许原任务自动核验确切外发内容预览（0 条）零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。在 OptraCall 内完成取消确认外派，范围内自主推进',
+    expected: /可见性：public/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-facts-ui.test.ts:135:1
+✖ R1 drawer: an unverified repository is disclosed as unknown and submitted as unknown, never guessed private (5.369375ms)
+  AssertionError [ERR_ASSERTION]: the unverified state is labelled exactly as frozen
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-dispatch-facts-ui.test.ts:141:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '确认 GitHub 外派范围由获准 GitHub 账户认证领取，成果交回原任务核验。×确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。业务目标工作片段（scope）只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。禁做事项验收标准企业范围请选择企业合成企业甲（当前项目关联）名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。GitHub 仓库（来自任务可信连接）example-org/second允许账户：synthetic-bot · 90210（可信连接绑定，不接受自报名称）可外发披露候选 · 可缩小，零摘录有效当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。期限24 小时或工作结束，以先到为准8 小时或工作结束，以先到为准2 小时或工作结束，以先到为准拉取新交付后允许原任务自动核验关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。确切内容快照业务目标（尚未填写）工作片段核查四店会员字段映射与重复记录禁做事项（尚未填写，v2 授权必须显式）验收标准列出准确差异位置、采用依据及版本、已做/未做/失败/未知事项，并交回可读取的报告正文或固定提交文件。企业合成企业甲仓库example-org/second · private允许账户90210期限24 小时或工作结束，以先到为准自动核验拉取新交付后允许原任务自动核验确切外发内容预览（0 条）零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。在 OptraCall 内完成取消确认外派，范围内自主推进',
+    expected: /可见性未知（Host 未能核实）/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-facts-ui.test.ts:158:1
+✖ R3 drawer: the existing connection-changed event re-reads dispatch options locally, and a late old response cannot overwrite the newer fact (4.705292ms)
+  AssertionError [ERR_ASSERTION]: the event re-reads the local facts once
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-dispatch-facts-ui.test.ts:176:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-facts-ui.test.ts:201:1
+✖ R3 settings: both cards stay consistent after a global connection change, with local GETs only (5.015625ms)
+  AssertionError [ERR_ASSERTION]: the event triggers exactly one local re-read
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-dispatch-facts-ui.test.ts:226:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-facts-ui.test.ts:233:1
+✖ R3 settings: a late response from an older read cannot overwrite the current facts (3.948083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-dispatch-facts-ui.test.ts:250:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-facts-ui.test.ts:274:1
+✖ R2 card: a failed proposal shows a locatable error and a retry, never a success badge (4.298959ms)
+  AssertionError [ERR_ASSERTION]: the failure code stays locatable
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-dispatch-facts-ui.test.ts:280:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '工作方式可自主选择返回的外派台账属于其他任务或项目；已拒绝显示。请刷新核对归属。重新读取工作安排按当前目标选择完成方式尚无已保存的外派建议，可请原任务 Agent 先准备。请原 Agent 准备建议这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。在 OptraCall 内完成通过 GitHub 外派未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。',
+    expected: /external_proposal_missing_summary/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-dispatch-facts-ui.test.ts:290:1
+✖ R2 card: an older success is labelled stale and never presented as this round (4.043375ms)
+  AssertionError [ERR_ASSERTION]: the stale suggestion is labelled
+      at TestContext.<anonymous> (file:///Users/bendandebaba/.qoder-cn/worktrees/issue-167-dispatch-facts/tests/external-dispatch-facts-ui.test.ts:295:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '工作方式可自主选择返回的外派台账属于其他任务或项目；已拒绝显示。请刷新核对归属。重新读取原任务 Agent 的建议字段映射核查请原 Agent 更新建议这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。在 OptraCall 内完成通过 GitHub 外派未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。',
+    expected: /旧建议/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/external-proposal-state.test.ts:1:1
+✖ tests/external-proposal-state.test.ts (129.490833ms)
+  'test failed'
+
+test at tests/external-repository-facts.test.ts:1:1
+✖ tests/external-repository-facts.test.ts (128.903459ms)
+  'test failed'

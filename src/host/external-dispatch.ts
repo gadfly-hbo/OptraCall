@@ -4,7 +4,7 @@ import {
   externalAssetRefText, externalDate, externalHash, externalText, parseExternalAssetRef,
 } from './external-work-types.ts';
 import type {
-  ExternalAssetRef, ExternalConnectionRef, ExternalDisclosure, ExternalRepositoryRef, ExternalResourcePolicy,
+  ExternalAssetRef, ExternalConnectionRef, ExternalDisclosure, ExternalRepositoryRef, ExternalRepositoryVisibility, ExternalResourcePolicy,
   ExternalTaskSummary, ExternalWork, ExternalWorkSummaryEntry, InternalChoice, WorkGrant,
 } from './external-work-types.ts';
 import type { ExternalStopRequestRecord, ExternalStopRequestStatus, ExecutorAttempt, ExternalWorkStore } from './external-work-store.ts';
@@ -36,6 +36,14 @@ export type ExternalAssetQualification = (projectId: string, refs: ExternalAsset
 export type CloudReceiverReadiness = { ready: boolean; reason?: string; configured?: boolean; checkedAt?: string };
 /** The task's trusted GitHub binding, projected from `dispatchOwner.task.serviceConnections.github`; never a self-declared identity. */
 export type ExternalTrustedGithubBinding = { connectionId: string; accountId: string; accountLabel?: string; repositories: readonly string[] };
+/**
+ * Issue #167 R1/R5: the Host repository-fact seam. It reads the real repository metadata over the
+ * original trusted read-only connector; `checkedAt` is stamped only when a known fact was verified.
+ * Missing/absent/403/shape-mismatch answers are "unknown" — the caller never guesses `private`.
+ */
+export type ExternalRepositoryFact = { visibility: ExternalRepositoryVisibility; checkedAt?: string; reason?: 'repository_metadata_capability_missing' | 'read_failed' };
+export type ExternalRepositoryFactLookup = (projectId: string, taskId: string, repositoryId: string) => Promise<ExternalRepositoryFact | undefined>;
+export type ExternalRepositoryFactRow = { stableId: string; visibility: ExternalRepositoryVisibility; checkedAt?: string; reason?: 'repository_metadata_capability_missing' | 'read_failed' };
 /** Original enterprise directory seam (EnterpriseScopeStore): the name is back-filled by the Host, association goes through the original entry. */
 export type ExternalEnterpriseDirectory = {
   get(enterpriseId: string): { id: string; name: string } | undefined;
@@ -115,9 +123,10 @@ export class ExternalDispatch {
   readonly #workbuddyReady?: () => Promise<boolean>;
   readonly #cloudReceiverReady?: (context?: CloudReceiverContext) => Promise<CloudReceiverReadiness> | CloudReceiverReadiness;
   readonly #trustedGithubBinding?: (projectId: string, taskId: string) => Promise<ExternalTrustedGithubBinding | undefined>;
+  readonly #repositoryFact?: ExternalRepositoryFactLookup;
   readonly #enterpriseDirectory?: ExternalEnterpriseDirectory;
   readonly #now: () => number;
-  constructor(options: { store: ExternalWorkStore; profiles: ExternalProfileLookup; qualifyAssets: ExternalAssetQualification; now?: () => number; publisher?: ExternalPublisher; requestExternalStop?: (input: { workId: string; reason: string }) => Promise<{ outcome: 'confirmed' | 'unknown' | 'failed' | 'unsupported'; detail?: string }>; workbuddy?: WorkBuddyTriggerPort; workbuddyReady?: () => Promise<boolean>; cloudReceiverReady?: (context?: CloudReceiverContext) => Promise<CloudReceiverReadiness> | CloudReceiverReadiness; trustedGithubBinding?: (projectId: string, taskId: string) => Promise<ExternalTrustedGithubBinding | undefined>; enterpriseDirectory?: ExternalEnterpriseDirectory }) {
+  constructor(options: { store: ExternalWorkStore; profiles: ExternalProfileLookup; qualifyAssets: ExternalAssetQualification; now?: () => number; publisher?: ExternalPublisher; requestExternalStop?: (input: { workId: string; reason: string }) => Promise<{ outcome: 'confirmed' | 'unknown' | 'failed' | 'unsupported'; detail?: string }>; workbuddy?: WorkBuddyTriggerPort; workbuddyReady?: () => Promise<boolean>; cloudReceiverReady?: (context?: CloudReceiverContext) => Promise<CloudReceiverReadiness> | CloudReceiverReadiness; trustedGithubBinding?: (projectId: string, taskId: string) => Promise<ExternalTrustedGithubBinding | undefined>; repositoryFact?: ExternalRepositoryFactLookup; enterpriseDirectory?: ExternalEnterpriseDirectory }) {
     this.#store = options.store;
     this.#profiles = options.profiles;
     this.#qualifyAssets = options.qualifyAssets;
@@ -127,8 +136,41 @@ export class ExternalDispatch {
     this.#workbuddyReady = options.workbuddyReady;
     this.#cloudReceiverReady = options.cloudReceiverReady;
     this.#trustedGithubBinding = options.trustedGithubBinding;
+    this.#repositoryFact = options.repositoryFact;
     this.#enterpriseDirectory = options.enterpriseDirectory;
     this.#now = options.now ?? (() => Date.now());
+  }
+
+  /**
+   * Issue #167 R1: read one repository fact. Any missing seam, thrown error (403/offline/…) or
+   * unexpected answer is `unknown`; the client claim and the old default are never substituted.
+   */
+  async #readRepositoryFact(projectId: string, taskId: string, repositoryId: string): Promise<ExternalRepositoryFact> {
+    if (!this.#repositoryFact) return { visibility: 'unknown', reason: 'read_failed' };
+    try {
+      const fact = await this.#repositoryFact(projectId, taskId, repositoryId);
+      if (!fact) return { visibility: 'unknown', reason: 'read_failed' };
+      const visibility = fact.visibility;
+      const reason = fact.reason === 'repository_metadata_capability_missing' ? 'repository_metadata_capability_missing' : 'read_failed';
+      if (visibility !== 'public' && visibility !== 'private' && visibility !== 'unknown') return { visibility: 'unknown', reason };
+      if (visibility === 'unknown') return { visibility, reason };
+      const checkedAt = typeof fact.checkedAt === 'string' && Number.isFinite(Date.parse(fact.checkedAt)) ? fact.checkedAt : new Date(this.#now()).toISOString();
+      return { visibility, checkedAt };
+    } catch { return { visibility: 'unknown', reason: 'read_failed' }; }
+  }
+
+  /** Issue #167 R1/R3: per-repository facts for the authorization drawer; no binding means no facts. */
+  async repositoryFacts(projectId: string, taskId: string): Promise<ExternalRepositoryFactRow[]> {
+    const owner = this.#owner(projectId, taskId);
+    if (!this.#trustedGithubBinding) return [];
+    const binding = await this.#trustedGithubBinding(owner.projectId, owner.taskId).catch(() => undefined);
+    if (!binding) return [];
+    const rows: ExternalRepositoryFactRow[] = [];
+    for (const stableId of binding.repositories) {
+      const fact = await this.#readRepositoryFact(owner.projectId, owner.taskId, stableId);
+      rows.push({ stableId, visibility: fact.visibility, ...(fact.checkedAt === undefined ? {} : { checkedAt: fact.checkedAt }), ...(fact.visibility === 'unknown' && fact.reason !== undefined ? { reason: fact.reason } : {}) });
+    }
+    return rows;
   }
 
   /** R-U1: the real qualification seam, exposed read-only so the UI candidate list is exactly what authorize would accept. */
@@ -149,8 +191,11 @@ export class ExternalDispatch {
     const text = (value: unknown, max: number, code = 'external_grant_invalid'): string => { try { return externalText(value, max); } catch { return fail(code); } };
     const allowedExecutors = Array.isArray(input.allowedExecutors) ? input.allowedExecutors.map(item => text(item, 200)) : fail('external_grant_invalid');
     if (!allowedExecutors.length || allowedExecutors.length > 50 || new Set(allowedExecutors).size !== allowedExecutors.length) fail('external_grant_invalid');
+    // Issue #167 R6.1: the submitted visibility is only what the client was shown. A v2 authorize
+    // treats it as the confirmed scope and refuses unless the Host fact is known and identical; it
+    // is never overwritten with a different fact and never becomes truth by itself.
     const repository = typeof input.repository === 'object' && input.repository !== null
-      && (input.repository.visibility === 'private' || input.repository.visibility === 'public')
+      && (input.repository.visibility === 'private' || input.repository.visibility === 'public' || input.repository.visibility === 'unknown')
       ? { stableId: text(input.repository.stableId, 300), visibility: input.repository.visibility }
       : fail('external_grant_invalid');
     const assetRef = (value: unknown): ExternalAssetRef => { try { return parseExternalAssetRef(value); } catch { return fail('external_grant_invalid'); } };
@@ -329,11 +374,19 @@ export class ExternalDispatch {
       const readiness = this.#cloudReceiverReady ? await this.#cloudReceiverReady({ ...owner, repositoryId: normalized.repository.stableId, check: true }) : { ready: false, reason: 'cloud_receiver_not_configured' };
       if (!readiness?.ready) throw new ExternalWorkError('external_cloud_receiver_not_ready', 409);
       if (this.#profiles(owner.projectId, owner.taskId)?.externalDispatchAllowed !== true) throw new ExternalWorkError('external_profile_forbidden', 403);
+      // Issue #167 R6.1: the confirmation only covers the visibility the user was shown. The Host
+      // re-reads the fact and refuses whenever the submitted value is not exactly that fact, or the
+      // fact cannot be verified: no overwrite, no re-labelling, no grant/work/quota. The enterprise
+      // association below is a real side effect, so it runs only after this gate.
+      const fact = await this.#readRepositoryFact(owner.projectId, owner.taskId, normalized.repository.stableId);
+      if (fact.visibility === 'unknown' || fact.visibility !== normalized.repository.visibility) {
+        throw new ExternalWorkError('external_repository_visibility_changed', 409);
+      }
+      normalized.repository = { stableId: normalized.repository.stableId, visibility: fact.visibility };
       if (associated === undefined) {
         try { await this.#enterpriseDirectory.associateProject(owner.projectId, normalized.enterpriseId!); }
         catch { throw new ExternalWorkError('external_enterprise_mismatch', 409); }
       }
-
     }
     const combined = [...normalized.assetRefs, ...normalized.inputs, ...(normalized.disclosures?.map(disclosure => disclosure.source) ?? [])];
     if (combined.length) {
@@ -510,7 +563,22 @@ export class ExternalDispatch {
     const cloudPull = await this.#store.getCloudPull(workId);
     const cloudPhase = cloudPull?.lastSuccess?.phase;
     if (cloudPull?.lastSuccess?.proofStatus === 'verified' && cloudPhase !== undefined && (TERMINAL_CLOUD_WORK_PHASES as readonly string[]).includes(cloudPhase)) throw new ExternalWorkError('external_work_terminated', 409);
+    await this.#assertRepositoryVisibility(work);
     return this.#publisher.publish({ workId: work.workId, revision: input.revision, action: input.action, body: input.body });
+  }
+
+  /**
+   * Issue #167 R6.1: the last gate before any outbound. A v2 grant froze one known visibility; the
+   * publish may leave only when the repository still reads exactly that known value. A different
+   * value, unknown↔known, or any unverifiable read (no seam, 403, offline, malformed) refuses with
+   * zero reservation and zero transport: the frozen confirmation no longer covers what would leave,
+   * so the user must confirm again. The frozen grant is never silently rewritten or replayed.
+   */
+  async #assertRepositoryVisibility(work: ExternalWork): Promise<void> {
+    const grant = await this.#store.getGrant(work.grantId);
+    if (!grant || grant.grantVersion !== work.grantVersion || grant.protocol !== 'optracall-work/v2') return;
+    const fact = await this.#readRepositoryFact(work.projectId, work.taskId, grant.repository.stableId);
+    if (fact.visibility === 'unknown' || fact.visibility !== grant.repository.visibility) throw new ExternalWorkError('external_repository_visibility_changed', 409);
   }
 
   async control(projectId: string, taskId: string, input: { workId: string; reviewId?: string }): Promise<PublishResult> {

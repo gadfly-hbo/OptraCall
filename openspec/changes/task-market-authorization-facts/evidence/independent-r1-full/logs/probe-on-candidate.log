@@ -1,0 +1,26 @@
+✔ R5: unknown is a first-class visibility, legacy private/public records stay readable, invalid values stay refused (116.301167ms)
+✔ R1: repository metadata maps only exact facts; item shapes, private flags and internal repositories never guess (0.190458ms)
+✔ R6.1: a private confirmation is refused when the Host reads public — zero grant, work or quota, no rewrite (78.761041ms)
+✔ R6.1: a client claim of unknown against a known fact is refused instead of being silently resolved (38.3715ms)
+✔ R6.1: an unverifiable visibility (no seam, 403, offline, empty, malformed, explicit unknown) refuses the confirmation (296.781042ms)
+✔ R6.1: an exact known fact still authorizes, and the recorded grant carries the same fact (102.7305ms)
+✔ R1: repositoryFacts reports each bound repository and only stamps checkedAt on a verified known fact (124.706708ms)
+✔ R1: publish re-checks the live visibility and refuses a material change with zero outbound and zero reservation (127.529791ms)
+✔ R1: publish refuses when a previously known visibility can no longer be verified (known↔unknown counts as a change) (103.443875ms)
+✔ R6.1: publish refuses whenever the visibility cannot be verified — zero reservation, zero transport (459.886916ms)
+✔ R1: an unchanged visibility publishes exactly once; legacy free-form works keep their original contract (456.386458ms)
+✔ R1: the Issue body states the recorded visibility; unknown is written as Host-unverified, never as private (0.324541ms)
+✔ R1: the new repository-metadata read stays inside the original binding, exact repository and read scope (556.427833ms)
+✔ R1: repository metadata read is an exact bound-repository query, never a search syntax escape (0.433667ms)
+✔ R1: the host-route fact chain is positive end-to-end — trusted binding → connector read → exact mapping → authorize fact (262.978792ms)
+✔ PROBE R6.1: unknown submission against an unknown fact is refused (authorize) (58.046666ms)
+✔ PROBE R6.1: an unknown ledger grant never publishes even when the fact stays unknown (115.109917ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3044.08225
+probe exit=0
