@@ -1,0 +1,28 @@
+✔ R-W1: a real Pi task registers the four external tools and their calls publish and review through runtime-provided tool context (2688.400905ms)
+✔ R-W1: restricted profiles never receive the external tools while an ordinary task does (6960.864949ms)
+✔ R-W1/AB03+AB12: the real Host task agent reads the ledger and records a supplement review that promotes the revision (6685.766866ms)
+✔ E04 e2e: the real Pi original Agent reads the frozen template and publishes exactly one Issue through the original connector (2714.14965ms)
+✔ E04 e2e: a needs-supplement review sends a safe consumable control through the same Issue connector and waits for cloud confirmation (2231.785031ms)
+✔ PM: original Pi native persists a local proposal without authorization, publication or quota records (3283.519036ms)
+✔ actual Pi schema failures remain current failures after a success and after native history reopens (8786.631416ms)
+✔ SDK errors inherit only an exact native run and tool-call association in the read projection (9.815482ms)
+✔ missing boundaries, foreign sessions, unmatched calls and settled late results never gain a current identity (0.708281ms)
+✔ native identity keeps a previous SDK failure out of a later run without a proposal (0.274259ms)
+✔ ambiguous duplicate native messages never acquire a guessed request identity (0.326441ms)
+✔ R2: a proposal without summary returns an isError structured result and records no suggestion, work or grant (180.661547ms)
+✔ R2: other required fields and formats fail as external_proposal_invalid with a locatable field (204.887502ms)
+✔ R2: a valid proposal keeps the exact success payload (owner, requestId, session, toolCall) and stays zero-outbound (16.937826ms)
+✔ R5: proposal state is none/failed/current/stale from the native tool result and the current run identity (1.78571ms)
+✔ R2/R5: a failure after an earlier success is failed, never the old success dressed as this round (0.352414ms)
+✔ R6.2: an old failure never masquerades as this round's failure when this round prepared nothing (0.461629ms)
+✔ R6.2: failure and success are attributed by the same requestId, including a later correction (0.489157ms)
+✔ R6.2: a late or foreign-run payload never overwrites this round's result (0.494554ms)
+✔ R3/R5: other tasks, other tools and unreadable results never become this task's suggestion (3.81422ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35578.763906

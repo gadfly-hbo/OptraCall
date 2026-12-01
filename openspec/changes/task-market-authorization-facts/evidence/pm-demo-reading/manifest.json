@@ -1,0 +1,106 @@
+{
+  "kind": "Frozen Demo reading only, NOT product screenshots or user screenshot confirmation",
+  "frozen_commit": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+  "frozen_sha256": "702fcc05759dfee86fc21a84079e9429900177be5a8b25b8fefedfdd1e199c25",
+  "read_at": "2026-12-01T14:51:45.486Z",
+  "browser": "system Chromium headless, real HTTP rendering via installed Playwright",
+  "actions": "Task entry, authorization, Tab/Escape, theme and 1440/390 viewport; drawer images actually viewed by PM",
+  "failures": "Initial default browser executable missing; two mistaken accessible-name selectors timed out. These are harness failures, preserved, not product RED. Final script succeeded with installed Chromium and actual aria-label.",
+  "files": [
+    {
+      "file": "demo-dialog-facts.json",
+      "bytes": 2849,
+      "sha256": "f22a3db78e8fc27bb3c45a727285841b4d9137be81eb7a8f38a42beaa7c84b18"
+    },
+    {
+      "file": "demo-drawer-1440.png",
+      "bytes": 211164,
+      "sha256": "084ca4a077935e0e0cd02a9db4bffd3a2e88e58995cb1c360bdd9f7bc9f9cfbd"
+    },
+    {
+      "file": "demo-drawer-390-dark.png",
+      "bytes": 60255,
+      "sha256": "116e28bce7ea2c071f10dba1b49b36a457e41035ebcd6eaaf159047efd531fc0"
+    },
+    {
+      "file": "demo-initial.png",
+      "bytes": 104039,
+      "sha256": "1bcd0f47c53f55a2a608c0e1f8bb450028d225f8949d8fef8d3c4c026f016253"
+    },
+    {
+      "file": "demo-read-02.log",
+      "bytes": 2146,
+      "sha256": "1d81cdec5117ca75344e6162f603c4d1428f313cfde56cfb4564785abee4f9c7"
+    },
+    {
+      "file": "demo-read-03.log",
+      "bytes": 323,
+      "sha256": "0b5fc95bec2890800174f036b18fb1bcb34982620c3047fd7fbe22d8d515cfef"
+    },
+    {
+      "file": "demo-read-04.log",
+      "bytes": 3178,
+      "sha256": "3e9d8135778065c2cd5b3275dd672497fec623cc75c1296c9fe8e5ff4b8a844f"
+    },
+    {
+      "file": "demo-read-05.log",
+      "bytes": 324,
+      "sha256": "5079fee626b7c4f2f1e5148b3bfa8595a0dcbb457a1953dd0644cea0ea3f3d82"
+    },
+    {
+      "file": "demo-read-06.log",
+      "bytes": 4366,
+      "sha256": "2312a0e5b129aa558b24b9fa5a4b8041a30fa6af3e6d91595849f6ddfc62b76e"
+    },
+    {
+      "file": "demo-read-initial-failed.log",
+      "bytes": 1277,
+      "sha256": "37713a5501f3c4d8a06afb7a51b9e71c7254db167076b4ad078bb0cd70f12649"
+    },
+    {
+      "file": "demo-read-initial.json",
+      "bytes": 4465,
+      "sha256": "72b10a3826d52173c096ba9e9e345af34cff21bccea570c1e5fa7c22ad26b4c8"
+    },
+    {
+      "file": "demo-read.log",
+      "bytes": 1277,
+      "sha256": "37713a5501f3c4d8a06afb7a51b9e71c7254db167076b4ad078bb0cd70f12649"
+    },
+    {
+      "file": "demo-task.png",
+      "bytes": 204053,
+      "sha256": "b50e0ac1fb85cd179977dafc97f8184a386e81ea91ada5ca790904b6dec0c522"
+    },
+    {
+      "file": "read-demo-initial.mjs.txt",
+      "bytes": 1076,
+      "sha256": "77e2781747ecb73e4dcb5d5e7ebc2d07125ade6bc55c77160f0d38fedd298b69"
+    },
+    {
+      "file": "read-demo-step1.mjs.txt",
+      "bytes": 1133,
+      "sha256": "a051529323d4f49e81c310c2166ff740c5a70eab81a0e035b44208f7eb9a8744"
+    },
+    {
+      "file": "read-demo-step2.mjs.txt",
+      "bytes": 1265,
+      "sha256": "8146cf0c914c6a2c9399fef421286aff836d94620a450b505fbbe227b74d61cc"
+    },
+    {
+      "file": "read-demo-step3.mjs.txt",
+      "bytes": 1282,
+      "sha256": "675acfb3952c44c2172a63e06b50c86f639ca3953a0664607106653963842e5a"
+    },
+    {
+      "file": "read-demo-step4.mjs.txt",
+      "bytes": 2127,
+      "sha256": "e16e50561157400047466b80309c57b261da8b20fd25274b2afe19fcbd0f9b78"
+    },
+    {
+      "file": "read-demo.mjs",
+      "bytes": 2136,
+      "sha256": "ce7832c904f61897d28d432193bdb40a374976765202903ee83342abc9e39e73"
+    }
+  ]
+}

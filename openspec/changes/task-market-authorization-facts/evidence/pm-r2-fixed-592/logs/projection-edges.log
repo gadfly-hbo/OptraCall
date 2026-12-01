@@ -1,0 +1,13 @@
+✔ independent: malformed/new run boundaries discard uncompleted call identity (0.990176ms)
+✔ independent: mismatch consumes call without granting a later guessed identity (0.174268ms)
+✔ independent: payload conflicts with native run are ignored rather than relabelled current (0.326035ms)
+✔ independent: original user text and exact old assistant native references survive projection (1.183263ms)
+✔ independent: precise invalid input yields fixed locatable card error without SDK/source parameters (0.622227ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.245881

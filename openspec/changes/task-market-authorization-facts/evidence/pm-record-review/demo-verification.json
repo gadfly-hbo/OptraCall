@@ -1,0 +1,121 @@
+{
+  "count": 19,
+  "kind": "Frozen Demo reading only, NOT product screenshots or user screenshot confirmation",
+  "frozenCommit": "7cc59ea57d16848667d3f743d37c743dfb5650d1",
+  "rows": [
+    {
+      "file": "demo-dialog-facts.json",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/demo-dialog-facts.json",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "demo-drawer-1440.png",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/demo-drawer-1440.png",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "demo-drawer-390-dark.png",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/demo-drawer-390-dark.png",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "demo-initial.png",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/demo-initial.png",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "demo-read-02.log",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/demo-read-02.log",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "demo-read-03.log",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/demo-read-03.log",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "demo-read-04.log",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/demo-read-04.log",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "demo-read-05.log",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/demo-read-05.log",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "demo-read-06.log",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/demo-read-06.log",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "demo-read-initial-failed.log",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/demo-read-initial-failed.log",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "demo-read-initial.json",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/demo-read-initial.json",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "demo-read.log",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/demo-read.log",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "demo-task.png",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/demo-task.png",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "read-demo-initial.mjs.txt",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/read-demo-initial.mjs.txt",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "read-demo-step1.mjs.txt",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/read-demo-step1.mjs.txt",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "read-demo-step2.mjs.txt",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/read-demo-step2.mjs.txt",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "read-demo-step3.mjs.txt",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/read-demo-step3.mjs.txt",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "read-demo-step4.mjs.txt",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/read-demo-step4.mjs.txt",
+      "matchesSource": true,
+      "matchesManifest": true
+    },
+    {
+      "file": "read-demo.mjs",
+      "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/read-demo.mjs",
+      "matchesSource": true,
+      "matchesManifest": true
+    }
+  ]
+}

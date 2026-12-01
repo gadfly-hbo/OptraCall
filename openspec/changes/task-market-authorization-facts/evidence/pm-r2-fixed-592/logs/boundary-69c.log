@@ -1,0 +1,7 @@
+
+> optracall@0.1.0-mvp.4 check:agent-sessions
+> node scripts/check-agent-session-boundary.mjs
+
+tests/external-proposal-sdk-errors.test.ts:6: features use an injected session port, not ProjectAgent
+tests/external-proposal-sdk-errors.test.ts:29: ProjectAgent construction belongs to the shared lifecycle implementation
+tests/external-proposal-sdk-errors.test.ts:54: ProjectAgent construction belongs to the shared lifecycle implementation

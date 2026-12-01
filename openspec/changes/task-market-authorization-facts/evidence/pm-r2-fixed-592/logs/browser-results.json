@@ -1,0 +1,2211 @@
+{
+  "candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+  "build": {
+    "schema": 1,
+    "version": "0.1.0-mvp.4",
+    "commit": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+    "tree": "41c99366dd7e2a45e4ce940f27e83e0153dbb341",
+    "builtAt": "2026-12-01T15:03:59.889Z",
+    "dirty": false,
+    "files": [
+      {
+        "path": "assets/favicon-E4MYU2T6.svg",
+        "bytes": 278,
+        "sha256": "95a5a1b4a7f74b683e11655f73fece2a7920dfb0615859cad802513f9acf69c5"
+      },
+      {
+        "path": "assets/main-3Z5AM3GI.js",
+        "bytes": 3719375,
+        "sha256": "8162be990880bf9c8b266db56a8cfab5987e2386ee4a54ed006c612ada1870e7"
+      },
+      {
+        "path": "assets/main-ZWV7KT4N.css",
+        "bytes": 427868,
+        "sha256": "f5ea77ab1e2ae4104a905638ee1863e5c61ac40f2a859d653ee9f3550e2874a8"
+      },
+      {
+        "path": "index.html",
+        "bytes": 584,
+        "sha256": "ef2fc04a60426ca141b4b69e2148ef785fd776b4a36054a69bed9de5d78691b7"
+      }
+    ]
+  },
+  "base": "http://127.0.0.1:38687",
+  "checks": [
+    {
+      "name": "SDK missing fails with located summary",
+      "card": "工作方式\n可自主选择\n本轮外派建议未准备成功\n本轮建议未成功，不会用旧建议或成功状态顶替\n\n错误码：external_proposal_missing_summary · 字段：summary\n缺少必填字段 summary：它是本工作片段对被外派内容的摘要（也是 Issue 标题来源）。请按原任务真实目标自行补齐后重试；Host 不从 scope 或其他字段推断补造。\n\n请原 Agent 更新建议\n\n原任务 Agent 可据上面的错误码与字段自行修正后重试；失败不产生外派授权、工单或额度占用。\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。"
+    },
+    {
+      "name": "reopen identity/original bytes/draft",
+      "native": "/workspace/issue167-r2-independent/pm-fix-review/product-data/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/sessions/2026-12-01T15-04-53-398Z_01a23223-2395-72d1-a2ce-65bd79244945.jsonl",
+      "providerBefore": 2,
+      "providerAfter": 2,
+      "bytesUnchanged": true,
+      "mtimeUnchanged": true
+    },
+    "all proposal/reading/history paths keep zero works",
+    "newhead old capability remains failed closed with zero works"
+  ],
+  "captures": [
+    {
+      "name": "sdk-missing-failed-1440-light",
+      "url": "http://127.0.0.1:43987/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:04:55.821Z",
+      "dom": {
+        "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nIssue167 独立复核合成项目\n＋\n⋯\n原任务 · 授权事实独立复核\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存全局设置\n审查与修订全局设置\nIR 方法提炼全局设置\nCase 反馈全局设置\n资产沉淀全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n本轮外派建议未准备成功\n本轮建议未成功，不会用旧建议或成功状态顶替\n\n错误码：external_proposal_missing_summary · 字段：summary\n缺少必填字段 summary：它是本工作片段对被外派内容的摘要（也是 Issue 标题来源）。请按原任务真实目标自行补齐后重试；Host 不从 scope 或其他字段推断补造。\n\n请原 Agent 更新建议\n\n原任务 Agent 可据上面的错误码与字段自行修正后重试；失败不产生外派授权、工单或额度占用。\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "css": {
+          "display": "block",
+          "width": "1440px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "\n    跳到主内容OptraCall持续做出更好的决策当当前工作区Case 与项目工作空间新建项目主导航⌄日常工作工作台首页Decision Case基础建设",
+        "overflow": false
+      }
+    },
+    {
+      "name": "sdk-missing-failed-1440-dark",
+      "url": "http://127.0.0.1:43987/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:04:56.291Z",
+      "dom": {
+        "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nIssue167 独立复核合成项目\n＋\n⋯\n原任务 · 授权事实独立复核\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存全局设置\n审查与修订全局设置\nIR 方法提炼全局设置\nCase 反馈全局设置\n资产沉淀全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n本轮外派建议未准备成功\n本轮建议未成功，不会用旧建议或成功状态顶替\n\n错误码：external_proposal_missing_summary · 字段：summary\n缺少必填字段 summary：它是本工作片段对被外派内容的摘要（也是 Issue 标题来源）。请按原任务真实目标自行补齐后重试；Host 不从 scope 或其他字段推断补造。\n\n请原 Agent 更新建议\n\n原任务 Agent 可据上面的错误码与字段自行修正后重试；失败不产生外派授权、工单或额度占用。\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "css": {
+          "display": "block",
+          "width": "1440px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "sdk-missing-failed-390-light",
+      "url": "http://127.0.0.1:43987/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:04:56.736Z",
+      "dom": {
+        "text": "跳到主内容\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存\n全局设置\n审查与修订\n全局设置\nIR 方法提炼\n全局设置\nCase 反馈\n全局设置\n资产沉淀\n全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n本轮外派建议未准备成功\n本轮建议未成功，不会用旧建议或成功状态顶替\n\n错误码：external_proposal_missing_summary · 字段：summary\n缺少必填字段 summary：它是本工作片段对被外派内容的摘要（也是 Issue 标题来源）。请按原任务真实目标自行补齐后重试；Host 不从 scope 或其他字段推断补造。\n\n请原 Agent 更新建议\n\n原任务 Agent 可据上面的错误码与字段自行修正后重试；失败不产生外派授权、工单或额度占用。\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "block",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "sdk-missing-failed-390-dark",
+      "url": "http://127.0.0.1:43987/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:04:57.157Z",
+      "dom": {
+        "text": "跳到主内容\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存\n全局设置\n审查与修订\n全局设置\nIR 方法提炼\n全局设置\nCase 反馈\n全局设置\n资产沉淀\n全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n本轮外派建议未准备成功\n本轮建议未成功，不会用旧建议或成功状态顶替\n\n错误码：external_proposal_missing_summary · 字段：summary\n缺少必填字段 summary：它是本工作片段对被外派内容的摘要（也是 Issue 标题来源）。请按原任务真实目标自行补齐后重试；Host 不从 scope 或其他字段推断补造。\n\n请原 Agent 更新建议\n\n原任务 Agent 可据上面的错误码与字段自行修正后重试；失败不产生外派授权、工单或额度占用。\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "block",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "sdk-failure-reopened-draft-1440-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:04:59.891Z",
+      "dom": {
+        "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nIssue167 独立复核合成项目\n＋\n⋯\n原任务 · 授权事实独立复核\n草稿\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存全局设置\n审查与修订全局设置\nIR 方法提炼全局设置\nCase 反馈全局设置\n资产沉淀全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n本轮外派建议未准备成功\n本轮建议未成功，不会用旧建议或成功状态顶替\n\n错误码：external_proposal_missing_summary · 字段：summary\n缺少必填字段 summary：它是本工作片段对被外派内容的摘要（也是 Issue 标题来源）。请按原任务真实目标自行补齐后重试；Host 不从 scope 或其他字段推断补造。\n\n请原 Agent 更新建议\n\n原任务 Agent 可据上面的错误码与字段自行修正后重试；失败不产生外派授权、工单或额度占用。\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n草稿已随任务保留；未发送不发布\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "css": {
+          "display": "block",
+          "width": "1440px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "\n    跳到主内容OptraCall持续做出更好的决策当当前工作区Case 与项目工作空间新建项目主导航⌄日常工作工作台首页Decision Case基础建设",
+        "overflow": false
+      }
+    },
+    {
+      "name": "sdk-failure-reopened-draft-1440-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:00.319Z",
+      "dom": {
+        "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nIssue167 独立复核合成项目\n＋\n⋯\n原任务 · 授权事实独立复核\n草稿\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存全局设置\n审查与修订全局设置\nIR 方法提炼全局设置\nCase 反馈全局设置\n资产沉淀全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n本轮外派建议未准备成功\n本轮建议未成功，不会用旧建议或成功状态顶替\n\n错误码：external_proposal_missing_summary · 字段：summary\n缺少必填字段 summary：它是本工作片段对被外派内容的摘要（也是 Issue 标题来源）。请按原任务真实目标自行补齐后重试；Host 不从 scope 或其他字段推断补造。\n\n请原 Agent 更新建议\n\n原任务 Agent 可据上面的错误码与字段自行修正后重试；失败不产生外派授权、工单或额度占用。\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n草稿已随任务保留；未发送不发布\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "css": {
+          "display": "block",
+          "width": "1440px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "sdk-failure-reopened-draft-390-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:00.813Z",
+      "dom": {
+        "text": "跳到主内容\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存\n全局设置\n审查与修订\n全局设置\nIR 方法提炼\n全局设置\nCase 反馈\n全局设置\n资产沉淀\n全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n本轮外派建议未准备成功\n本轮建议未成功，不会用旧建议或成功状态顶替\n\n错误码：external_proposal_missing_summary · 字段：summary\n缺少必填字段 summary：它是本工作片段对被外派内容的摘要（也是 Issue 标题来源）。请按原任务真实目标自行补齐后重试；Host 不从 scope 或其他字段推断补造。\n\n请原 Agent 更新建议\n\n原任务 Agent 可据上面的错误码与字段自行修正后重试；失败不产生外派授权、工单或额度占用。\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n草稿已随任务保留；未发送不发布\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "block",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "sdk-failure-reopened-draft-390-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:01.102Z",
+      "dom": {
+        "text": "跳到主内容\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存\n全局设置\n审查与修订\n全局设置\nIR 方法提炼\n全局设置\nCase 反馈\n全局设置\n资产沉淀\n全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n本轮外派建议未准备成功\n本轮建议未成功，不会用旧建议或成功状态顶替\n\n错误码：external_proposal_missing_summary · 字段：summary\n缺少必填字段 summary：它是本工作片段对被外派内容的摘要（也是 Issue 标题来源）。请按原任务真实目标自行补齐后重试；Host 不从 scope 或其他字段推断补造。\n\n请原 Agent 更新建议\n\n原任务 Agent 可据上面的错误码与字段自行修正后重试；失败不产生外派授权、工单或额度占用。\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n草稿已随任务保留；未发送不发布\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "block",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "new-run-no-proposal-after-old-failure-1440-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:04.556Z",
+      "dom": {
+        "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nIssue167 独立复核合成项目\n＋\n⋯\n原任务 · 授权事实独立复核\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存全局设置\n审查与修订全局设置\nIR 方法提炼全局设置\nCase 反馈全局设置\n资产沉淀全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n工作安排\n按当前目标选择完成方式\n\n尚无已保存的外派建议，可请原任务 Agent 先准备。\n\n请原 Agent 准备建议\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "css": {
+          "display": "block",
+          "width": "1440px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "new-run-no-proposal-after-old-failure-1440-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:04.822Z",
+      "dom": {
+        "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nIssue167 独立复核合成项目\n＋\n⋯\n原任务 · 授权事实独立复核\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存全局设置\n审查与修订全局设置\nIR 方法提炼全局设置\nCase 反馈全局设置\n资产沉淀全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n工作安排\n按当前目标选择完成方式\n\n尚无已保存的外派建议，可请原任务 Agent 先准备。\n\n请原 Agent 准备建议\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "css": {
+          "display": "block",
+          "width": "1440px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "new-run-no-proposal-after-old-failure-390-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:05.067Z",
+      "dom": {
+        "text": "跳到主内容\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存\n全局设置\n审查与修订\n全局设置\nIR 方法提炼\n全局设置\nCase 反馈\n全局设置\n资产沉淀\n全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n工作安排\n按当前目标选择完成方式\n\n尚无已保存的外派建议，可请原任务 Agent 先准备。\n\n请原 Agent 准备建议\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "block",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "new-run-no-proposal-after-old-failure-390-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:05.680Z",
+      "dom": {
+        "text": "跳到主内容\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存\n全局设置\n审查与修订\n全局设置\nIR 方法提炼\n全局设置\nCase 反馈\n全局设置\n资产沉淀\n全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n工作安排\n按当前目标选择完成方式\n\n尚无已保存的外派建议，可请原任务 Agent 先准备。\n\n请原 Agent 准备建议\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "block",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "same-run-success-then-sdk-failed-1440-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:07.899Z",
+      "dom": {
+        "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nIssue167 独立复核合成项目\n＋\n⋯\n原任务 · 授权事实独立复核\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 same\n随问题发送的完整上下文\n推理过程\n· 2 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存全局设置\n审查与修订全局设置\nIR 方法提炼全局设置\nCase 反馈全局设置\n资产沉淀全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n本轮外派建议未准备成功\n本轮建议未成功，不会用旧建议或成功状态顶替\n\n错误码：external_proposal_missing_summary · 字段：summary\n缺少必填字段 summary：它是本工作片段对被外派内容的摘要（也是 Issue 标题来源）。请按原任务真实目标自行补齐后重试；Host 不从 scope 或其他字段推断补造。\n\n请原 Agent 更新建议\n\n原任务 Agent 可据上面的错误码与字段自行修正后重试；失败不产生外派授权、工单或额度占用。\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "css": {
+          "display": "block",
+          "width": "1440px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "same-run-success-then-sdk-failed-1440-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:08.307Z",
+      "dom": {
+        "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nIssue167 独立复核合成项目\n＋\n⋯\n原任务 · 授权事实独立复核\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 same\n随问题发送的完整上下文\n推理过程\n· 2 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存全局设置\n审查与修订全局设置\nIR 方法提炼全局设置\nCase 反馈全局设置\n资产沉淀全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n本轮外派建议未准备成功\n本轮建议未成功，不会用旧建议或成功状态顶替\n\n错误码：external_proposal_missing_summary · 字段：summary\n缺少必填字段 summary：它是本工作片段对被外派内容的摘要（也是 Issue 标题来源）。请按原任务真实目标自行补齐后重试；Host 不从 scope 或其他字段推断补造。\n\n请原 Agent 更新建议\n\n原任务 Agent 可据上面的错误码与字段自行修正后重试；失败不产生外派授权、工单或额度占用。\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "css": {
+          "display": "block",
+          "width": "1440px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "same-run-success-then-sdk-failed-390-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:08.508Z",
+      "dom": {
+        "text": "跳到主内容\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 same\n随问题发送的完整上下文\n推理过程\n· 2 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存\n全局设置\n审查与修订\n全局设置\nIR 方法提炼\n全局设置\nCase 反馈\n全局设置\n资产沉淀\n全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n本轮外派建议未准备成功\n本轮建议未成功，不会用旧建议或成功状态顶替\n\n错误码：external_proposal_missing_summary · 字段：summary\n缺少必填字段 summary：它是本工作片段对被外派内容的摘要（也是 Issue 标题来源）。请按原任务真实目标自行补齐后重试；Host 不从 scope 或其他字段推断补造。\n\n请原 Agent 更新建议\n\n原任务 Agent 可据上面的错误码与字段自行修正后重试；失败不产生外派授权、工单或额度占用。\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "block",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "same-run-success-then-sdk-failed-390-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:08.675Z",
+      "dom": {
+        "text": "跳到主内容\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 same\n随问题发送的完整上下文\n推理过程\n· 2 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存\n全局设置\n审查与修订\n全局设置\nIR 方法提炼\n全局设置\nCase 反馈\n全局设置\n资产沉淀\n全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n本轮外派建议未准备成功\n本轮建议未成功，不会用旧建议或成功状态顶替\n\n错误码：external_proposal_missing_summary · 字段：summary\n缺少必填字段 summary：它是本工作片段对被外派内容的摘要（也是 Issue 标题来源）。请按原任务真实目标自行补齐后重试；Host 不从 scope 或其他字段推断补造。\n\n请原 Agent 更新建议\n\n原任务 Agent 可据上面的错误码与字段自行修正后重试；失败不产生外派授权、工单或额度占用。\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "block",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "corrected-current-proposal-1440-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:09.687Z",
+      "dom": {
+        "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nIssue167 独立复核合成项目\n＋\n⋯\n原任务 · 授权事实独立复核\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 same\n随问题发送的完整上下文\n推理过程\n· 2 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 corrected\n随问题发送的完整上下文\n推理过程\n· 1 步\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存全局设置\n审查与修订全局设置\nIR 方法提炼全局设置\nCase 反馈全局设置\n资产沉淀全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n原任务 AGENT 的建议\n合成字段核查建议\n请原 Agent 更新建议\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "css": {
+          "display": "block",
+          "width": "1440px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "corrected-current-proposal-1440-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:10.197Z",
+      "dom": {
+        "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nIssue167 独立复核合成项目\n＋\n⋯\n原任务 · 授权事实独立复核\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 same\n随问题发送的完整上下文\n推理过程\n· 2 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 corrected\n随问题发送的完整上下文\n推理过程\n· 1 步\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存全局设置\n审查与修订全局设置\nIR 方法提炼全局设置\nCase 反馈全局设置\n资产沉淀全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n原任务 AGENT 的建议\n合成字段核查建议\n请原 Agent 更新建议\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "css": {
+          "display": "block",
+          "width": "1440px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "corrected-current-proposal-390-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:10.433Z",
+      "dom": {
+        "text": "跳到主内容\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 same\n随问题发送的完整上下文\n推理过程\n· 2 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 corrected\n随问题发送的完整上下文\n推理过程\n· 1 步\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存\n全局设置\n审查与修订\n全局设置\nIR 方法提炼\n全局设置\nCase 反馈\n全局设置\n资产沉淀\n全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n原任务 AGENT 的建议\n合成字段核查建议\n请原 Agent 更新建议\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "block",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "corrected-current-proposal-390-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:10.628Z",
+      "dom": {
+        "text": "跳到主内容\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 same\n随问题发送的完整上下文\n推理过程\n· 2 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 corrected\n随问题发送的完整上下文\n推理过程\n· 1 步\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存\n全局设置\n审查与修订\n全局设置\nIR 方法提炼\n全局设置\nCase 反馈\n全局设置\n资产沉淀\n全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n原任务 AGENT 的建议\n合成字段核查建议\n请原 Agent 更新建议\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "block",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "old-success-stale-after-new-run-1440-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:11.553Z",
+      "dom": {
+        "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nIssue167 独立复核合成项目\n＋\n⋯\n原任务 · 授权事实独立复核\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 same\n随问题发送的完整上下文\n推理过程\n· 2 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 corrected\n随问题发送的完整上下文\n推理过程\n· 1 步\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存全局设置\n审查与修订全局设置\nIR 方法提炼全局设置\nCase 反馈全局设置\n资产沉淀全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n原任务 AGENT 的建议\n合成字段核查建议\n\n旧建议（非本轮）：这是更早一轮准备的建议，本轮尚未准备成功；确认外派前请先请原 Agent 更新。\n\n请原 Agent 更新建议\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "css": {
+          "display": "block",
+          "width": "1440px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "old-success-stale-after-new-run-1440-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:11.757Z",
+      "dom": {
+        "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nIssue167 独立复核合成项目\n＋\n⋯\n原任务 · 授权事实独立复核\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 same\n随问题发送的完整上下文\n推理过程\n· 2 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 corrected\n随问题发送的完整上下文\n推理过程\n· 1 步\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存全局设置\n审查与修订全局设置\nIR 方法提炼全局设置\nCase 反馈全局设置\n资产沉淀全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n原任务 AGENT 的建议\n合成字段核查建议\n\n旧建议（非本轮）：这是更早一轮准备的建议，本轮尚未准备成功；确认外派前请先请原 Agent 更新。\n\n请原 Agent 更新建议\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1000
+        },
+        "css": {
+          "display": "block",
+          "width": "1440px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "old-success-stale-after-new-run-390-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:11.949Z",
+      "dom": {
+        "text": "跳到主内容\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 same\n随问题发送的完整上下文\n推理过程\n· 2 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 corrected\n随问题发送的完整上下文\n推理过程\n· 1 步\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存\n全局设置\n审查与修订\n全局设置\nIR 方法提炼\n全局设置\nCase 反馈\n全局设置\n资产沉淀\n全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n原任务 AGENT 的建议\n合成字段核查建议\n\n旧建议（非本轮）：这是更早一轮准备的建议，本轮尚未准备成功；确认外派前请先请原 Agent 更新。\n\n请原 Agent 更新建议\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "block",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "old-success-stale-after-new-run-390-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:12.101Z",
+      "dom": {
+        "text": "跳到主内容\nIssue167 独立复核合成项目 / 原任务 · 授权事实独立复核\n分析\n决策\n帮助\n\nTASK / 通用\n\n原任务 · 授权事实独立复核\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n← 原项目\n原归属：通用 Task项目 · Issue167 独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n本任务的用途与目标背景\n任务步骤 · 资料准备／需求梳理／分析对话／结果审查（按需展开）\n报告、方案比较与专业能力\n放大对话\n你\n你\n合成独立复核：请原Agent准备建议 missing\n随问题发送的完整上下文\n推理过程\n· 1 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 same\n随问题发送的完整上下文\n推理过程\n· 2 步\n· 1 步失败\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 corrected\n随问题发送的完整上下文\n推理过程\n· 1 步\n⌄\nOptraCall\nsynthetic-independent-167\n\n合成Agent按实际工具结果收尾，未授权、未创建工单。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n你\n你\n合成独立复核：请原Agent准备建议 none\n随问题发送的完整上下文\nOptraCall\nsynthetic-independent-167\n\n本轮继续原任务，未准备外派建议。\n\n本次依据\n整理为知识\n整理为经验\n反馈到资产体系\n带这条原回复核对目标\n本次分析背景按需选择\n消息\nsynthetic-independent-167\n⌄\n＋ 文件\nEnter 发送 · Shift + Enter 换行\n任务和历史已保存在本机\n将最新回复保存为最终报告\n任务账号连接\nPi 能力与命令\n旧任务 · 未分类 · 交接与依据\n结果与审查\n报告保存\n全局设置\n审查与修订\n全局设置\nIR 方法提炼\n全局设置\nCase 反馈\n全局设置\n资产沉淀\n全局设置\n项目需求与任务方案\n报告计算复核 · 本次未委派\n把这次分析留下来\n\n任务结束后，可提炼方法、流程与判断依据，保存到 SAP 分析方法。提取不会自动发布，也不影响原分析交付。\n\n本次分析已结束，提取方法\n整理未完成的材料\n查看报告与依据\n审查结论与建议\n准备增量验证带着本任务去核对新增 Case\n工作方式\n可自主选择\n原任务 AGENT 的建议\n合成字段核查建议\n\n旧建议（非本轮）：这是更早一轮准备的建议，本轮尚未准备成功；确认外派前请先请原 Agent 更新。\n\n请原 Agent 更新建议\n\n这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。\n\n在 OptraCall 内完成\n通过 GitHub 外派\n\n未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。\n\n本任务保留\n原报告 · 结论与依据\n沿原任务保存，不被外派覆盖\n打开报告 ↗\n业务草稿\n本任务尚无草稿\n查看草稿\n语义与分析依据\n本地 MCP · 原任务按需查用\n查看依据\n关联 Case\n未关联 Case；任务仍属于原项目\n本机持久项目 · 任务独立对话 · 020_clean 分析与过程 · 060_reports 最终报告 · 请勿上传敏感数据",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "block",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "focus": "",
+        "overflow": false
+      }
+    },
+    {
+      "name": "public-drawer-1440-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:13.107Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：public（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · public\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 900,
+          "y": 0,
+          "width": 540,
+          "height": 1000
+        },
+        "css": {
+          "display": "flex",
+          "width": "540px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(31, 30, 40)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "public-preview-1440-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:13.271Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：public（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · public\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 900,
+          "y": 0,
+          "width": 540,
+          "height": 1000
+        },
+        "css": {
+          "display": "flex",
+          "width": "540px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(31, 30, 40)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "public-drawer-1440-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:13.924Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：public（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · public\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 900,
+          "y": 0,
+          "width": 540,
+          "height": 1000
+        },
+        "css": {
+          "display": "flex",
+          "width": "540px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(32, 31, 42)",
+          "color": "rgb(239, 239, 245)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "public-preview-1440-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:14.162Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：public（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · public\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 900,
+          "y": 0,
+          "width": 540,
+          "height": 1000
+        },
+        "css": {
+          "display": "flex",
+          "width": "540px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(32, 31, 42)",
+          "color": "rgb(239, 239, 245)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "public-drawer-390-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:15.240Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：public（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · public\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "flex",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(31, 30, 40)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "public-preview-390-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:15.351Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：public（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · public\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "flex",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(31, 30, 40)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "public-drawer-390-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:15.827Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：public（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · public\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "flex",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(32, 31, 42)",
+          "color": "rgb(239, 239, 245)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "public-preview-390-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:15.927Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：public（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · public\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "flex",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(32, 31, 42)",
+          "color": "rgb(239, 239, 245)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "old-capability-hint-1440-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=95aa2656-cb0f-40c1-a19d-c243b75b00d2",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:17.719Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 900,
+          "y": 0,
+          "width": 540,
+          "height": 1000
+        },
+        "css": {
+          "display": "flex",
+          "width": "540px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(31, 30, 40)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "old-capability-refused-1440-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=95aa2656-cb0f-40c1-a19d-c243b75b00d2",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:18.028Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n仓库可见性已变化（或本次无法核实）：本次未发布任何内容，原确认不再覆盖当前披露范围；请重新核对仓库可见性并确认新的外派范围。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 900,
+          "y": 0,
+          "width": 540,
+          "height": 1000
+        },
+        "css": {
+          "display": "flex",
+          "width": "540px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(31, 30, 40)"
+        },
+        "focus": "\n    跳到主内容OptraCall持续做出更好的决策当当前工作区Case 与项目工作空间新建项目主导航⌄日常工作工作台首页Decision Case基础建设",
+        "overflow": false
+      }
+    },
+    {
+      "name": "old-capability-hint-1440-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=95aa2656-cb0f-40c1-a19d-c243b75b00d2",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:18.756Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 900,
+          "y": 0,
+          "width": 540,
+          "height": 1000
+        },
+        "css": {
+          "display": "flex",
+          "width": "540px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(32, 31, 42)",
+          "color": "rgb(239, 239, 245)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "old-capability-refused-1440-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=95aa2656-cb0f-40c1-a19d-c243b75b00d2",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "at": "2026-12-01T15:05:19.088Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n仓库可见性已变化（或本次无法核实）：本次未发布任何内容，原确认不再覆盖当前披露范围；请重新核对仓库可见性并确认新的外派范围。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 900,
+          "y": 0,
+          "width": 540,
+          "height": 1000
+        },
+        "css": {
+          "display": "flex",
+          "width": "540px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(32, 31, 42)",
+          "color": "rgb(239, 239, 245)"
+        },
+        "focus": "\n    跳到主内容OptraCall持续做出更好的决策当当前工作区Case 与项目工作空间新建项目主导航⌄日常工作工作台首页Decision Case基础建设",
+        "overflow": false
+      }
+    },
+    {
+      "name": "old-capability-hint-390-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=95aa2656-cb0f-40c1-a19d-c243b75b00d2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:19.834Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "flex",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(31, 30, 40)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "old-capability-refused-390-light",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=95aa2656-cb0f-40c1-a19d-c243b75b00d2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:20.018Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n仓库可见性已变化（或本次无法核实）：本次未发布任何内容，原确认不再覆盖当前披露范围；请重新核对仓库可见性并确认新的外派范围。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "flex",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(31, 30, 40)"
+        },
+        "focus": "\n    跳到主内容Issue167 独立复核合成项目 / 592旧连接提示合成任务分析决策搜索工作区/帮助确认 GitHub 外派范围由获准 GitHub 账",
+        "overflow": false
+      }
+    },
+    {
+      "name": "old-capability-hint-390-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=95aa2656-cb0f-40c1-a19d-c243b75b00d2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:20.408Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "flex",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(32, 31, 42)",
+          "color": "rgb(239, 239, 245)"
+        },
+        "focus": "ed-criteria",
+        "overflow": false
+      }
+    },
+    {
+      "name": "old-capability-refused-390-dark",
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=95aa2656-cb0f-40c1-a19d-c243b75b00d2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "at": "2026-12-01T15:05:20.627Z",
+      "dom": {
+        "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立复核合成企业（当前项目关联）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-team/visibility-review\n\n可见性：可见性未知（Host 未能核实）（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n当前已核验连接不包含仓库元数据读取能力（旧连接）；请在连接配置中重新核验后再确认外派，产品不会自动扩大权限。\n\n允许账户：synthetic-independent-review · 9001（可信连接绑定，不接受自报名称）\n\n可外发披露候选 · 可缩小，零摘录有效\n\n当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\n核对合成资料的字段一致性\n工作片段\n仅核对合成字段映射与重复记录\n禁做事项\n不读取真实业务资料，不联系客户，不发布真实工单\n验收标准\n交回准确差异与未核事项\n企业\n独立复核合成企业\n仓库\nsynthetic-team/visibility-review · 可见性未知（Host 未能核实）\n允许账户\n9001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n仓库可见性已变化（或本次无法核实）：本次未发布任何内容，原确认不再覆盖当前披露范围；请重新核对仓库可见性并确认新的外派范围。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "css": {
+          "display": "flex",
+          "width": "390px",
+          "padding": "0px",
+          "fontSize": "14px",
+          "background": "rgb(32, 31, 42)",
+          "color": "rgb(239, 239, 245)"
+        },
+        "focus": "\n    跳到主内容Issue167 独立复核合成项目 / 592旧连接提示合成任务分析决策搜索工作区/帮助确认 GitHub 外派范围由获准 GitHub 账",
+        "overflow": false
+      }
+    }
+  ],
+  "remoteCalls": [
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "initialize",
+      "at": "2026-12-01T15:04:43.359Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "notifications/initialized",
+      "at": "2026-12-01T15:04:43.389Z"
+    },
+    {
+      "endpoint": "https://api.github.com/user",
+      "method": "GET",
+      "at": "2026-12-01T15:04:43.393Z"
+    },
+    {
+      "endpoint": "https://api.github.com/repos/synthetic-team/visibility-review",
+      "method": "GET",
+      "at": "2026-12-01T15:04:43.397Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "tools/list",
+      "at": "2026-12-01T15:04:43.400Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "DELETE",
+      "at": "2026-12-01T15:04:43.406Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "initialize",
+      "at": "2026-12-01T15:05:12.718Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "notifications/initialized",
+      "at": "2026-12-01T15:05:12.721Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "tools/list",
+      "at": "2026-12-01T15:05:12.724Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "tools/call",
+      "tool": "search_repositories",
+      "args": {
+        "query": "synthetic-team/visibility-review"
+      },
+      "at": "2026-12-01T15:05:12.728Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "DELETE",
+      "at": "2026-12-01T15:05:12.730Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "initialize",
+      "at": "2026-12-01T15:05:13.522Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "notifications/initialized",
+      "at": "2026-12-01T15:05:13.524Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "tools/list",
+      "at": "2026-12-01T15:05:13.527Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "tools/call",
+      "tool": "search_repositories",
+      "args": {
+        "query": "synthetic-team/visibility-review"
+      },
+      "at": "2026-12-01T15:05:13.529Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "DELETE",
+      "at": "2026-12-01T15:05:13.531Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "initialize",
+      "at": "2026-12-01T15:05:14.493Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "notifications/initialized",
+      "at": "2026-12-01T15:05:14.505Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "tools/list",
+      "at": "2026-12-01T15:05:14.514Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "tools/call",
+      "tool": "search_repositories",
+      "args": {
+        "query": "synthetic-team/visibility-review"
+      },
+      "at": "2026-12-01T15:05:14.522Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "DELETE",
+      "at": "2026-12-01T15:05:14.529Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "initialize",
+      "at": "2026-12-01T15:05:15.620Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "notifications/initialized",
+      "at": "2026-12-01T15:05:15.622Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "tools/list",
+      "at": "2026-12-01T15:05:15.624Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "tools/call",
+      "tool": "search_repositories",
+      "args": {
+        "query": "synthetic-team/visibility-review"
+      },
+      "at": "2026-12-01T15:05:15.627Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "DELETE",
+      "at": "2026-12-01T15:05:15.629Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "initialize",
+      "at": "2026-12-01T15:05:16.101Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "notifications/initialized",
+      "at": "2026-12-01T15:05:16.103Z"
+    },
+    {
+      "endpoint": "https://api.github.com/user",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.104Z"
+    },
+    {
+      "endpoint": "https://api.github.com/repos/synthetic-team/visibility-review",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.105Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "POST",
+      "rpcMethod": "tools/list",
+      "at": "2026-12-01T15:05:16.107Z"
+    },
+    {
+      "endpoint": "https://api.githubcopilot.com/mcp/",
+      "method": "DELETE",
+      "at": "2026-12-01T15:05:16.109Z"
+    }
+  ],
+  "browserRequests": [
+    {
+      "url": "http://127.0.0.1:43987/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "method": "GET",
+      "at": "2026-12-01T15:04:45.829Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/assets/main-ZWV7KT4N.css",
+      "method": "GET",
+      "at": "2026-12-01T15:04:45.948Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/assets/main-3Z5AM3GI.js",
+      "method": "GET",
+      "at": "2026-12-01T15:04:45.951Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/configurations",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.484Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.485Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/assets/favicon-E4MYU2T6.svg",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.506Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/enterprise-materials",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.739Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.741Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/service-connections",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.750Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/connectors/trade-area",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.751Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.752Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.753Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.754Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.755Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.778Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/sap-method-extractions",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.780Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.786Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.788Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/events",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.789Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "method": "GET",
+      "at": "2026-12-01T15:04:47.942Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:04:48.041Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:04:48.042Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "method": "GET",
+      "at": "2026-12-01T15:04:48.047Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/draft",
+      "method": "PATCH",
+      "at": "2026-12-01T15:04:48.179Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:04:48.215Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/messages",
+      "method": "POST",
+      "at": "2026-12-01T15:04:48.233Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:04:53.902Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:04:53.903Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:04:53.953Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:04:54.714Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:04:54.921Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:04:54.928Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:04:54.932Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "method": "GET",
+      "at": "2026-12-01T15:04:54.980Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:04:54.996Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:04:54.997Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:04:55.053Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:04:55.054Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/draft",
+      "method": "PATCH",
+      "at": "2026-12-01T15:04:57.238Z"
+    },
+    {
+      "url": "http://127.0.0.1:43987/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "method": "GET",
+      "at": "2026-12-01T15:04:57.901Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "method": "GET",
+      "at": "2026-12-01T15:04:58.010Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/assets/main-ZWV7KT4N.css",
+      "method": "GET",
+      "at": "2026-12-01T15:04:58.102Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/assets/main-3Z5AM3GI.js",
+      "method": "GET",
+      "at": "2026-12-01T15:04:58.114Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/assets/favicon-E4MYU2T6.svg",
+      "method": "GET",
+      "at": "2026-12-01T15:04:58.812Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/configurations",
+      "method": "GET",
+      "at": "2026-12-01T15:04:58.887Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects",
+      "method": "GET",
+      "at": "2026-12-01T15:04:58.890Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/enterprise-materials",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.042Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.043Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/service-connections",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.043Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/connectors/trade-area",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.054Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.054Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.055Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.078Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.078Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.078Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/sap-method-extractions",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.079Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.079Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.079Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/events",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.079Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.298Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.298Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.400Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:04:59.400Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/draft",
+      "method": "PATCH",
+      "at": "2026-12-01T15:05:01.142Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:01.196Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/messages",
+      "method": "POST",
+      "at": "2026-12-01T15:05:01.225Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:03.558Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:03.585Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:03.678Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:03.978Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "method": "GET",
+      "at": "2026-12-01T15:05:04.037Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:04.048Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:04.049Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:04.121Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:04.127Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/draft",
+      "method": "PATCH",
+      "at": "2026-12-01T15:05:05.746Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:05.795Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/messages",
+      "method": "POST",
+      "at": "2026-12-01T15:05:05.846Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:06.088Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:06.088Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:06.203Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:06.426Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:06.498Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:06.655Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:06.714Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:06.724Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:06.747Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "method": "GET",
+      "at": "2026-12-01T15:05:06.824Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:06.847Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:06.849Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:06.909Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:06.912Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/draft",
+      "method": "PATCH",
+      "at": "2026-12-01T15:05:08.706Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:08.753Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/messages",
+      "method": "POST",
+      "at": "2026-12-01T15:05:08.767Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:08.922Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:08.922Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:08.951Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:09.096Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:09.102Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:09.133Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:09.146Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "method": "GET",
+      "at": "2026-12-01T15:05:09.215Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:09.221Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:09.221Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:09.266Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:09.279Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/draft",
+      "method": "PATCH",
+      "at": "2026-12-01T15:05:10.665Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:10.704Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/messages",
+      "method": "POST",
+      "at": "2026-12-01T15:05:10.739Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:10.915Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:10.915Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:10.980Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:11.032Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:11.042Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba",
+      "method": "GET",
+      "at": "2026-12-01T15:05:11.123Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:11.135Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:11.137Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:11.170Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:11.171Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T15:05:12.681Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch/disclosure-candidates",
+      "method": "GET",
+      "at": "2026-12-01T15:05:12.684Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T15:05:13.506Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch/disclosure-candidates",
+      "method": "GET",
+      "at": "2026-12-01T15:05:13.506Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T15:05:14.429Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch/disclosure-candidates",
+      "method": "GET",
+      "at": "2026-12-01T15:05:14.441Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T15:05:15.591Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/external-dispatch/disclosure-candidates",
+      "method": "GET",
+      "at": "2026-12-01T15:05:15.592Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/?project=6326060b-42d7-4f3d-ab47-09a78c26797b&task=95aa2656-cb0f-40c1-a19d-c243b75b00d2",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.151Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/assets/main-ZWV7KT4N.css",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.212Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/assets/main-3Z5AM3GI.js",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.224Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/configurations",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.527Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.528Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/assets/favicon-E4MYU2T6.svg",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.529Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/enterprise-materials",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.603Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.604Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/service-connections",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.607Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/connectors/trade-area",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.609Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.610Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.618Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.618Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.626Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/automatic-actions/settings",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.627Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/sap-method-extractions",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.628Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.630Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.630Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/events",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.631Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.790Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/personal-context",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.814Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.819Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.820Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.936Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch/disclosure-candidates",
+      "method": "GET",
+      "at": "2026-12-01T15:05:16.938Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch/authorize",
+      "method": "POST",
+      "at": "2026-12-01T15:05:17.779Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T15:05:17.813Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T15:05:18.207Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch/disclosure-candidates",
+      "method": "GET",
+      "at": "2026-12-01T15:05:18.208Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch/authorize",
+      "method": "POST",
+      "at": "2026-12-01T15:05:18.806Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T15:05:18.836Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T15:05:19.423Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch/disclosure-candidates",
+      "method": "GET",
+      "at": "2026-12-01T15:05:19.445Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch/authorize",
+      "method": "POST",
+      "at": "2026-12-01T15:05:19.895Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T15:05:19.930Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T15:05:20.160Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch/disclosure-candidates",
+      "method": "GET",
+      "at": "2026-12-01T15:05:20.161Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch/authorize",
+      "method": "POST",
+      "at": "2026-12-01T15:05:20.462Z"
+    },
+    {
+      "url": "http://127.0.0.1:38687/api/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/95aa2656-cb0f-40c1-a19d-c243b75b00d2/external-dispatch/dispatch-options",
+      "method": "GET",
+      "at": "2026-12-01T15:05:20.501Z"
+    }
+  ],
+  "pageErrors": [],
+  "providerRequests": 9
+}

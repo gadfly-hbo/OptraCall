@@ -1,0 +1,17 @@
+file:///workspace/issue167-r2-independent/pm-fix-review/browser.mjs:33
+await page.locator('#message-input').fill('592原任务未发送草稿：历史重开后仍保留');await page.waitForTimeout(500);const saved=await api(taskRoute);const native=saved.snapshot.sessionFile||saved.task.sessionFile;const original=await fs.readFile(native);const originalStat=await fs.stat(native);const requestsBefore=provider.requests.length;await host.close();host=undefined;host=createHost({cwd:codeRoot,dataRoot,projectsRoot,staticUiRoot:path.join(codeRoot,'dist'),uiPorts:[5187],transportVersion:'independent-167-59236f6-reopened',externalCloudReceiverReady:()=>({ready:true,configured:true})});await host.ready;await new Promise(r=>host.server.listen(0,'127.0.0.1',r));base='http://127.0.0.1:'+host.server.address().port;await visit();await page.waitForFunction(()=>document.querySelector('.task-work-mode-card')?.innerText.includes('external_proposal_missing_summary'));assert.equal(provider.requests.length,requestsBefore);assert.deepEqual(await fs.readFile(native),original);assert.equal((await fs.stat(native)).mtimeMs,originalStat.mtimeMs);assert.equal(await page.locator('#message-input').inputValue(),'592原任务未发送草稿：历史重开后仍保留');await cardShot('sdk-failure-reopened-draft');checks.push({name:'reopen identity/original bytes/draft',native,providerBefore:requestsBefore,providerAfter:provider.requests.length,bytesUnchanged:true,mtimeUnchanged:true});
+                                                                                                       ^
+
+SyntaxError: Identifier 'saved' has already been declared
+    at compileSourceTextModule (node:internal/modules/esm/utils:354:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:91:18)
+    at #translate (node:internal/modules/esm/loader:451:20)
+    at afterLoad (node:internal/modules/esm/loader:507:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:512:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:555:36)
+    at afterResolve (node:internal/modules/esm/loader:603:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:609:12)
+    at node:internal/modules/esm/loader:628:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+
+Node.js v25.9.0

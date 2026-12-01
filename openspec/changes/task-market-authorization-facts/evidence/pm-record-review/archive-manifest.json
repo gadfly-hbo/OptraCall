@@ -1,0 +1,45 @@
+{
+  "scope": "Original copy/record review and final exact592 full/audit/build completion delta; all reports/JSON/scripts byte-for-byte",
+  "files": [
+    {
+      "file": "delta-verification.json",
+      "bytes": 5047,
+      "sha256": "45aa2b71def0cd282378542bc619f2476da45724020e4a2f8607c5fd31cb9a1c"
+    },
+    {
+      "file": "demo-verification.json",
+      "bytes": 3928,
+      "sha256": "3520891223d9b34c8e5a79c66018efc6a110ff0e9ad7e5dfbc20edca42c08c1f"
+    },
+    {
+      "file": "full817-failure-headers.json",
+      "bytes": 1652,
+      "sha256": "7fbcda1a6d7f419188f7e354229d78930d94bdd2bd187ea8f29caddc755c7b84"
+    },
+    {
+      "file": "report.md",
+      "bytes": 6479,
+      "sha256": "0af61754aea829f2b3dedb3318d1dbd6945d63c43385a0d9881253c404f93c42"
+    },
+    {
+      "file": "verification.json",
+      "bytes": 27972,
+      "sha256": "e02cba7e159cc44755d50bb00dfe47f8681c285842b6684281ef81565a1c58d7"
+    },
+    {
+      "file": "verify-records.py",
+      "bytes": 3446,
+      "sha256": "c2412acb3f8abaea432bee59d2652d4d12d768c2451133c776e8080de0f963d3"
+    },
+    {
+      "file": "final-ready-review.md",
+      "bytes": 3619,
+      "sha256": "05a2a5c0accf8d0b536f72d7d544df216dfb97fea5d15e2cc889448740de08c9"
+    },
+    {
+      "file": "final-ready-verification.json",
+      "bytes": 4463,
+      "sha256": "cbce73e4cbc4f968eee70ae29ff3141c66e5140d13a6a1db0c4ad4b0aaa9ed70"
+    }
+  ]
+}

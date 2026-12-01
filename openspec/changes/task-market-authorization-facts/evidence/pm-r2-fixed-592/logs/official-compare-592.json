@@ -1,0 +1,66 @@
+[
+  {
+    "name": "@earendil-works/pi-coding-agent",
+    "version": "1.4.0",
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/source/node_modules/@earendil-works/pi-coding-agent",
+    "filesCompared": 1279,
+    "mismatches": [],
+    "integrityMatches": true
+  },
+  {
+    "name": "@modelcontextprotocol/sdk",
+    "version": "1.32.2",
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/source/node_modules/@modelcontextprotocol/sdk",
+    "filesCompared": 701,
+    "mismatches": [],
+    "integrityMatches": true
+  },
+  {
+    "name": "@earendil-works/pi-agent-core",
+    "version": "1.4.0",
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/source/node_modules/@earendil-works/pi-agent-core",
+    "filesCompared": 26,
+    "mismatches": [],
+    "integrityMatches": true
+  },
+  {
+    "name": "@earendil-works/pi-ai",
+    "version": "1.4.0",
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/source/node_modules/@earendil-works/pi-ai",
+    "filesCompared": 845,
+    "mismatches": [],
+    "integrityMatches": true
+  },
+  {
+    "name": "@earendil-works/pi-codemode",
+    "version": "1.4.0",
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/source/node_modules/@earendil-works/pi-codemode",
+    "filesCompared": 66,
+    "mismatches": [],
+    "integrityMatches": true
+  },
+  {
+    "name": "@earendil-works/pi-mcp",
+    "version": "1.4.0",
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/source/node_modules/@earendil-works/pi-mcp",
+    "filesCompared": 76,
+    "mismatches": [],
+    "integrityMatches": true
+  },
+  {
+    "name": "@earendil-works/pi-telemetry",
+    "version": "1.4.0",
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/source/node_modules/@earendil-works/pi-telemetry",
+    "filesCompared": 34,
+    "mismatches": [],
+    "integrityMatches": true
+  },
+  {
+    "name": "@earendil-works/pi-tui",
+    "version": "1.4.0",
+    "path": "/workspace/issue167-r2-independent/pm-fix-review/source/node_modules/@earendil-works/pi-tui",
+    "filesCompared": 204,
+    "mismatches": [],
+    "integrityMatches": true
+  }
+]

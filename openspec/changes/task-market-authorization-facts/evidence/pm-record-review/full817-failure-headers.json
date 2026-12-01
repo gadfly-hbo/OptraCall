@@ -1,0 +1,37 @@
+{
+  "headers": [
+    {
+      "line": 2035,
+      "text": "✖ SDK-04: an initial non-model command is durably accepted before any assistant message exists (10080.445593ms)"
+    },
+    {
+      "line": 2036,
+      "text": "✖ SDK-04: startup extension UI reaches SSE and can be answered before SDK open completes (10372.673741ms)"
+    },
+    {
+      "line": 2045,
+      "text": "✖ Item 01 · Restricted member-pack task with default data-analysis Skill actually reads pinned SKILL.md body (Linux read_task_skill & macOS read/symlink), and preserves cancel/collision/ordinary contrasts (10086.606644ms)"
+    },
+    {
+      "line": 2047,
+      "text": "✖ Item 04 · pack-upsert-purpose returns safe field diagnostics, rejects plural evidenceNotes, guarantees zero write on invalid input, and supports excluding erroneous draft U-02 from preview/publication (10071.64199ms)"
+    },
+    {
+      "line": 2048,
+      "text": "✖ Item 03 · Pre-acceptance 409 returns accepted:false keeping draft intact; acceptance atomically clears matching draft without wiping newer drafts (10067.937536ms)"
+    },
+    {
+      "line": 2051,
+      "text": "✖ A1/R2: original Host user carryover unlocks native Pi merge without relaxing upstream review or losing the old draft (10038.343759ms)"
+    },
+    {
+      "line": 2052,
+      "text": "✖ A1/R2: another client current draft remains the merge baseline, normal CAS and exact native receipt checks still hold (10087.252601ms)"
+    },
+    {
+      "line": 2053,
+      "text": "✖ A1: G/S 跨目标版本后可准确承接旧拆解草稿（覆盖五种情形与门禁） (10195.005765ms)"
+    }
+  ],
+  "count": 8
+}

@@ -1,0 +1,610 @@
+{
+  "pm-r2-baseline-817": {
+    "candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+    "count": 247,
+    "errors": [],
+    "extras": [
+      "README.md",
+      "archive-manifest.json"
+    ],
+    "missing": [],
+    "conclusion": "FAIL F1/P2 SDK validation attribution; preserved unchanged",
+    "excluded": "Regenerable source snapshot/node_modules, downloaded official package archives (registry/integrity recorded), temporary synthetic server DBs; original workspace preserved. All evidence copies are byte-identical; no SDK/native/image rewriting. Historical v0.5 preparation evidence is already fixed in GitHub at7cc59ea; only original top-level frozen inputs are recopied, redundant copied preparation directory moved intact to.local/pm-final/duplicate-frozen-archive."
+  },
+  "pm-r2-fixed-592": {
+    "candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+    "count": 143,
+    "errors": [],
+    "extras": [
+      "archive-manifest.json"
+    ],
+    "missing": [],
+    "conclusion": "Independent scope PASS; F1 corrected. PM full check/user confirmation/PR/main CI tracked separately.",
+    "excluded": "Regenerable source/node_modules/private synthetic server configuration/DBs; raw original native files explicitly preserved from native-manifest; original workspace retained. Copies byte-identical."
+  },
+  "checks": {
+    "count": 39,
+    "errors": [],
+    "rows": [
+      {
+        "file": "baseline-817/affected-01.exit.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/affected-01.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/audit.exit.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/audit.json.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/baseline-timeout-control.exit.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/baseline-timeout-control.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/counterexamples-r2.exit.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/counterexamples-r2.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/full-check-01-interruption.json.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/full-check-01.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/merge-main.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/npm-ci.exit.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/npm-ci.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/original-counterexamples.exit.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/original-counterexamples.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/boundary-02.exit.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "69cbac4 + test-only move to approved suite (product bytes equal592)",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/boundary-02.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "69cbac4 + test-only move to approved suite (product bytes equal592)",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/code-commit.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "precommit 817851c + PM local changes; historical run, not final committed-head verification",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/external-proposal-sdk-errors.test.ts.original.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "precommit 817851c + PM local changes; historical run, not final committed-head verification",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/full-check-01.exit.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "69cbac4 clean, standard boundary FAIL before test suite",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/full-check-01.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "69cbac4 clean, standard boundary FAIL before test suite",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/npm-ci.exit.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "precommit 817851c + PM local changes; historical run, not final committed-head verification",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/npm-ci.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "precommit 817851c + PM local changes; historical run, not final committed-head verification",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/sdk-and-projection-04.exit.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "69cbac4 + test-only move to approved suite (product bytes equal592)",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/sdk-and-projection-04.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "69cbac4 + test-only move to approved suite (product bytes equal592)",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/sdk-green-01.exit.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "precommit 817851c + PM local changes; historical run, not final committed-head verification",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/sdk-green-01.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "precommit 817851c + PM local changes; historical run, not final committed-head verification",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/sdk-green-02.exit.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "precommit 817851c + PM local changes; historical run, not final committed-head verification",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/sdk-green-02.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "precommit 817851c + PM local changes; historical run, not final committed-head verification",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/sdk-green-03.exit.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "precommit 817851c + PM local changes; historical run, not final committed-head verification",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/sdk-green-03.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "precommit 817851c + PM local changes; historical run, not final committed-head verification",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/sdk-red-01.exit.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "817851c + added regression tests; product still unfixed",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/sdk-red-01.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "817851c + added regression tests; product still unfixed",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/test-owner-commit.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "precommit 817851c + PM local changes; historical run, not final committed-head verification",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/typecheck.exit.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "precommit 817851c + PM local changes; historical run, not final committed-head verification",
+        "gzipMtime": 0
+      },
+      {
+        "file": "sdk-fix-592/typecheck.log.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+        "run_identity": "precommit 817851c + PM local changes; historical run, not final committed-head verification",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/probes/old-failure-state.test.ts.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/probes/privacy-confirmation-r2.test.ts.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      },
+      {
+        "file": "baseline-817/probes/privacy-confirmation.test.ts.gz",
+        "rawMatches": true,
+        "manifestMatches": true,
+        "associated_candidate": "817851c221076579a324286b4cef8bb69128e4d9",
+        "run_identity": "817851c unchanged product; diagnostic probes in ignored directory",
+        "gzipMtime": 0
+      }
+    ],
+    "phase": "592 full-check-02 still running, deliberately excluded until completion",
+    "fullCheck02Archived": false
+  },
+  "links": {
+    "count": 42,
+    "missing": [],
+    "all": [
+      {
+        "document": "report.md",
+        "href": "pm-r2-baseline-817/report.md",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/report.md",
+        "exists": true
+      },
+      {
+        "document": "report.md",
+        "href": "pm-r2-fixed-592/report.md",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/report.md",
+        "exists": true
+      },
+      {
+        "document": "report.md",
+        "href": "pm-r2-checks/README.md",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-checks/README.md",
+        "exists": true
+      },
+      {
+        "document": "matrix.md",
+        "href": "pm-r2-baseline-817/matrix.md",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/matrix.md",
+        "exists": true
+      },
+      {
+        "document": "matrix.md",
+        "href": "pm-r2-fixed-592/matrix.md",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/matrix.md",
+        "exists": true
+      },
+      {
+        "document": "matrix.md",
+        "href": "report.md",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/report.md",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "manifest.json",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/manifest.json",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "logs/source-files.json",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/logs/source-files.json",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "issue.json",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/issue.json",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "issue-comments.json",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/issue-comments.json",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "expectations.md",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/expectations.md",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "matrix.md",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/matrix.md",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "source/.local/sdk-missing-summary.mjs",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/source/.local/sdk-missing-summary.mjs",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "source/.local/sdk-success-then-missing.mjs",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/source/.local/sdk-success-then-missing.mjs",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "logs/sdk-missing-summary.log",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/logs/sdk-missing-summary.log",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "logs/sdk-success-then-missing.log",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/logs/sdk-success-then-missing.log",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "logs/native-manifest.json",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/logs/native-manifest.json",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "shots/product-sdk-missing-summary-1440-light.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/shots/product-sdk-missing-summary-1440-light.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "shots/product-sdk-missing-summary-1440-light.json",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/shots/product-sdk-missing-summary-1440-light.json",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "shots/product-structured-failure-1440-light.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/shots/product-structured-failure-1440-light.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "logs/independent-privacy-02.log",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/logs/independent-privacy-02.log",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "shots/product-drift-refused-reread-public.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/shots/product-drift-refused-reread-public.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "shots/product-connection-event-actually-disconnected.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/shots/product-connection-event-actually-disconnected.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "shots/product-connection-event-verified-account-change.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/shots/product-connection-event-verified-account-change.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-baseline-817/report.md",
+        "href": "logs/screenshot-manifest.json",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-baseline-817/logs/screenshot-manifest.json",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/report.md",
+        "href": "../report.md",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/report.md",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/report.md",
+        "href": "manifest.json",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/manifest.json",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/report.md",
+        "href": "matrix.md",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/matrix.md",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/report.md",
+        "href": "shots/sdk-missing-failed-1440-light.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/shots/sdk-missing-failed-1440-light.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/report.md",
+        "href": "shots/sdk-missing-failed-390-dark.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/shots/sdk-missing-failed-390-dark.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/report.md",
+        "href": "shots/same-run-success-then-sdk-failed-1440-dark.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/shots/same-run-success-then-sdk-failed-1440-dark.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/report.md",
+        "href": "shots/corrected-current-proposal-1440-light.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/shots/corrected-current-proposal-1440-light.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/report.md",
+        "href": "shots/sdk-failure-reopened-draft-1440-light.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/shots/sdk-failure-reopened-draft-1440-light.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/report.md",
+        "href": "shots/old-success-stale-after-new-run-390-light.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/shots/old-success-stale-after-new-run-390-light.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/report.md",
+        "href": "shots/public-drawer-1440-light.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/shots/public-drawer-1440-light.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/report.md",
+        "href": "shots/public-preview-390-dark.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/shots/public-preview-390-dark.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/report.md",
+        "href": "shots/old-capability-hint-1440-dark.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/shots/old-capability-hint-1440-dark.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/report.md",
+        "href": "shots/old-capability-refused-390-light.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/shots/old-capability-refused-390-light.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/report.md",
+        "href": "shots/settings-1440-light.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/shots/settings-1440-light.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/report.md",
+        "href": "shots/connections-390-light.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/shots/connections-390-light.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/report.md",
+        "href": "shots/settings-disconnected-1440-light.png",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/shots/settings-disconnected-1440-light.png",
+        "exists": true
+      },
+      {
+        "document": "pm-r2-fixed-592/matrix.md",
+        "href": "../matrix.md",
+        "resolved": "/workspace/OptraCall-167-pm-evidence/openspec/changes/task-market-authorization-facts/evidence/matrix.md",
+        "exists": true
+      }
+    ]
+  },
+  "state": {
+    "at": "2026-12-01T15:21:48.148705+00:00",
+    "evidenceHead": "c5a0a11c1f9445f93247559ba1b5f4e4f2caa47c",
+    "evidenceStatus": "?? openspec/changes/task-market-authorization-facts/evidence/matrix.md\n?? openspec/changes/task-market-authorization-facts/evidence/pm-demo-reading/\n?? openspec/changes/task-market-authorization-facts/evidence/pm-r2-checks/\n?? openspec/changes/task-market-authorization-facts/evidence/pm-r2-fixed-592/\n?? openspec/changes/task-market-authorization-facts/evidence/report.md\n",
+    "productHead": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+    "productStatus": ""
+  }
+}

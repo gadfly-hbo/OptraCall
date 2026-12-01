@@ -1,0 +1,723 @@
+{
+  "candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+  "conclusion": "Independent scope PASS; F1 corrected. PM full check/user confirmation/PR/main CI tracked separately.",
+  "source": "/workspace/issue167-r2-independent/pm-fix-review",
+  "files": [
+    {
+      "file": "matrix.md",
+      "bytes": 6214,
+      "sha256": "0d699f60c2574dad990142db0ef8a4d0d627bdca1fe289faf8e37943254151df"
+    },
+    {
+      "file": "report.md",
+      "bytes": 11311,
+      "sha256": "827d5f34e29848d4ccaa44c5e574af8ba2f7cb5c53f75d1fe7fe23ac9f8074c3"
+    },
+    {
+      "file": "settings-browser.mjs",
+      "bytes": 10829,
+      "sha256": "09a6aee4417523bc4848ce26923026173fbb7629ba70a781e5ddefcddc152e16"
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 2414,
+      "sha256": "e089040c037474a0f468b2030c98f8fad723ab9a73bca342e24833967d0027b8"
+    },
+    {
+      "file": "browser.mjs",
+      "bytes": 15941,
+      "sha256": "a8c2c9f1808c86e0554f1f978e8103e25cffab73ee479d74f43106097f3ac8f8"
+    },
+    {
+      "file": "logs/original-missing-green.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "logs/browser-592-01.log",
+      "bytes": 2353,
+      "sha256": "9d55b31a099d536d16b93914fdeaa25ef58eb5bb806a1ca72abbbd405ba31f16"
+    },
+    {
+      "file": "logs/boundary-592.log",
+      "bytes": 198,
+      "sha256": "107e10d5c225b32308e0748a4172b55923c26b7d460ac459ca5ac310da3f7152"
+    },
+    {
+      "file": "logs/official-compare-592.json",
+      "bytes": 2098,
+      "sha256": "edc4993cdf71770e4dde5794bbf61c61a8a9fd12a913d9bb94aad3ed7acaa8af"
+    },
+    {
+      "file": "logs/browser-results.json",
+      "bytes": 202016,
+      "sha256": "919ed880cd0680a54589690d80c940b59d5b317482482c32fa14a73ce79d6008"
+    },
+    {
+      "file": "logs/original-missing-green.log",
+      "bytes": 925,
+      "sha256": "01f7244cdbf7390bb23e435f4188cc74289fb3c3934c85d23e214c41599a89e9"
+    },
+    {
+      "file": "logs/browser-592-01.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "file": "logs/moved-tests-592.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "logs/native-manifest.json",
+      "bytes": 864,
+      "sha256": "b6ba039ba3c3638d383be6066a2fa2b3150f66746a7f2187e1bef2eb3b7fe733"
+    },
+    {
+      "file": "logs/boundary-592.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "logs/boundary-69c.log",
+      "bytes": 437,
+      "sha256": "4597ecd512c582f2b40d8679aa3b444dba5a65834b28d6470aaae3b8a2596ff4"
+    },
+    {
+      "file": "logs/targeted-69c.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "logs/sdk-missing-summary.json",
+      "bytes": 52663,
+      "sha256": "fd566c7e5c735b78565123bc89ba041052337c3671f759393bfbb3c214d0e417"
+    },
+    {
+      "file": "logs/boundary-69c.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "file": "logs/source-files.json",
+      "bytes": 258942,
+      "sha256": "bb93f7726b8750d47b9330837c95875ff43558c0d9855a9b41570e53108e4dc5"
+    },
+    {
+      "file": "logs/projection-edges.log",
+      "bytes": 636,
+      "sha256": "8cbaf133c219db2be069a5c9b37ad0a4b89ea3d94b8e979bca21090b40ffd364"
+    },
+    {
+      "file": "logs/targeted-69c.log",
+      "bytes": 4919,
+      "sha256": "6adc9ebe7e650f2e2ef48346fb1959b039d0b55a45325d1042d73f35b29e1fe1"
+    },
+    {
+      "file": "logs/typecheck-592.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "logs/moved-test-equivalence.json",
+      "bytes": 99,
+      "sha256": "54c715cd5194e3237c726d5c1983e6f4b63de3fe75f336fc1463cd9777833a45"
+    },
+    {
+      "file": "logs/sdk-success-then-missing.json",
+      "bytes": 55163,
+      "sha256": "57a390fca0dd097589b4777b089a9330d2fb4270f6071a7f00a20656450345a8"
+    },
+    {
+      "file": "logs/projection-edges.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "logs/settings-browser-592.log",
+      "bytes": 2397,
+      "sha256": "d83ec594425c2bbf5b1d4da47f2acd0fbacab8334e3b7669c670491bfd4aa6bd"
+    },
+    {
+      "file": "logs/typecheck-592.log",
+      "bytes": 51,
+      "sha256": "db5c96b645fff91890872e0b7343c2a3abf00454754bfc578fba7bbce5bbb99d"
+    },
+    {
+      "file": "logs/browser-592-02.log",
+      "bytes": 1486,
+      "sha256": "ec3667f506da6de2d13964c341325ec3fe2ff36af86de747063b350aca7073e1"
+    },
+    {
+      "file": "logs/moved-tests-592.log",
+      "bytes": 2508,
+      "sha256": "1b7c5b84da8e8fb30bb3b5d4cc5cf9440daf51ef56a1c3cbd51aa087398568d1"
+    },
+    {
+      "file": "logs/original-success-then-missing-green.log",
+      "bytes": 1916,
+      "sha256": "d0eb7b902d7f8cdb4a978dcaefac0d94fa8c82d9fa3709d8803e319511181b5a"
+    },
+    {
+      "file": "logs/settings-browser-592.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "logs/settings-results.json",
+      "bytes": 65542,
+      "sha256": "492a975ed57e05bbd1393f13585195502f94bb85acbbe65ea02eeb9e8c5e6c72"
+    },
+    {
+      "file": "logs/screenshot-manifest.json",
+      "bytes": 8403,
+      "sha256": "d0d32180fc1a89522ccb9e65465439e813eefe1e12057e2d9310f9ca17df3b4e"
+    },
+    {
+      "file": "logs/browser-592-02.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "logs/original-success-then-missing-green.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "shots/connections-1440-light.png",
+      "bytes": 187941,
+      "sha256": "506f57ecfdbb707c41eefa7918b1ef7807470531f97bfecac25790b7b7f0c3a6"
+    },
+    {
+      "file": "shots/old-capability-refused-1440-dark.json",
+      "bytes": 3455,
+      "sha256": "c4175c0aa32dad9a6fd5e3f7516e5640ca51f2e84915f149c67bc8792c73ae16"
+    },
+    {
+      "file": "shots/settings-1440-dark.png",
+      "bytes": 235566,
+      "sha256": "f04613fa822e04eaebdb742d0fa7f4ebd30044f3e629417aaad89f67360a9eb9"
+    },
+    {
+      "file": "shots/settings-disconnected-1440-light.json",
+      "bytes": 5994,
+      "sha256": "fba35edb469e9a7ddcb91104cdaf7fe42d7f35507ae243ec4f436bfbfa104957"
+    },
+    {
+      "file": "shots/public-preview-1440-light.png",
+      "bytes": 228168,
+      "sha256": "62560613317022a660d3b0b7b35ab31e1284811e34bbc5ae37ad3f0a584afcbb"
+    },
+    {
+      "file": "shots/corrected-current-proposal-1440-light.json",
+      "bytes": 4818,
+      "sha256": "cd2c2772fb5b9a4722109c25c9baa306f4e73a480d65b31093aa8dd7b03410f0"
+    },
+    {
+      "file": "shots/public-preview-1440-dark.json",
+      "bytes": 2861,
+      "sha256": "595ef2a2cc7d3aa3f540e517179b5780bd72bf97e0aecc956aab512cf63cc2f3"
+    },
+    {
+      "file": "shots/sdk-failure-reopened-draft-390-dark.json",
+      "bytes": 3858,
+      "sha256": "011f3d1e12a2f21b4bdfcf80cf4af56b07db940d6f702a30cd3f2b687cd24295"
+    },
+    {
+      "file": "shots/old-success-stale-after-new-run-390-dark.png",
+      "bytes": 78025,
+      "sha256": "97d0948cafc563aebf4e9d78764b33867ca1fbb072639aba5e81465eba6e9e8c"
+    },
+    {
+      "file": "shots/old-success-stale-after-new-run-1440-light.png",
+      "bytes": 187081,
+      "sha256": "d7c3f74dc091d18ae57e0a4d84b218c554a1f5cea34f32c4aabb5eabbb5bd2de"
+    },
+    {
+      "file": "shots/corrected-current-proposal-390-light.png",
+      "bytes": 69650,
+      "sha256": "5ab67464938c13444b29f55dbb150f3049d06ffe323d7ffaf7570fcc07558462"
+    },
+    {
+      "file": "shots/public-drawer-1440-dark.png",
+      "bytes": 194739,
+      "sha256": "dd4677dd46c674a2bede8f5e7e7a5cd0093636340c0493fdad7c4382c17b8b73"
+    },
+    {
+      "file": "shots/corrected-current-proposal-390-dark.json",
+      "bytes": 4371,
+      "sha256": "2c8a8c257eb877fcfaa51c7973d753cc0100a599499074f2bb6f6bed43e5763b"
+    },
+    {
+      "file": "shots/sdk-missing-failed-390-dark.json",
+      "bytes": 3826,
+      "sha256": "3347ab18cdfb9bf56311db329e97e6022c3ee48f9b79268cf710ca56009ea6f5"
+    },
+    {
+      "file": "shots/sdk-failure-reopened-draft-390-dark.png",
+      "bytes": 85999,
+      "sha256": "89a47a3c0e84a247d7751f291470512fe8196334e27778949c33bed1bcd4da47"
+    },
+    {
+      "file": "shots/same-run-success-then-sdk-failed-1440-dark.json",
+      "bytes": 4936,
+      "sha256": "100d91e5d64dce8499b1d0b7f8f9d499c7b6e729c4fd37b48b7c9043570f0859"
+    },
+    {
+      "file": "shots/connections-390-light.json",
+      "bytes": 5211,
+      "sha256": "03fecb0a5f7b8af02bd631f092d706755dc1d4ae270a9c17d2149d987bade8e9"
+    },
+    {
+      "file": "shots/connections-1440-light.json",
+      "bytes": 5777,
+      "sha256": "bdea24ce29019108ef4e87ee9477a37d076c73cce75bc9f46ae79d80c7989386"
+    },
+    {
+      "file": "shots/new-run-no-proposal-after-old-failure-1440-light.json",
+      "bytes": 4191,
+      "sha256": "205611a2c36f884aa83717629c94f376b3d195d98b5955c6919e6ba7869b2f1b"
+    },
+    {
+      "file": "shots/corrected-current-proposal-1440-dark.json",
+      "bytes": 4817,
+      "sha256": "59e9a68274444ddf0b1aa3c6d2f22cefa5a5e2e6b47a70580f4bc4a901c50219"
+    },
+    {
+      "file": "shots/settings-1440-light.png",
+      "bytes": 232984,
+      "sha256": "975afc6cb82d5ecace9491ba683d7323606d58874c6c459a842e5cb7039f163c"
+    },
+    {
+      "file": "shots/sdk-missing-failed-1440-light.json",
+      "bytes": 4450,
+      "sha256": "d196eba1123b47798a3b929f3b1437dd71395721f201ff4e668c41b64ac9c766"
+    },
+    {
+      "file": "shots/new-run-no-proposal-after-old-failure-390-light.json",
+      "bytes": 3745,
+      "sha256": "c0698ae870fa4a692ebefad07e70462c0012e6f0a6f835f19c7ad28e2b0c2805"
+    },
+    {
+      "file": "shots/old-success-stale-after-new-run-390-dark.json",
+      "bytes": 4806,
+      "sha256": "f2f1609ff1fb1f3d8c956716eb6f2813c1e4ff075b24fb5f36641de90ff48418"
+    },
+    {
+      "file": "shots/connections-390-dark.png",
+      "bytes": 67008,
+      "sha256": "379b24db72414bc6d65ae7f974cf2009c08e69737047368774a6b9ab4ecaafff"
+    },
+    {
+      "file": "shots/connections-390-dark.json",
+      "bytes": 5210,
+      "sha256": "7dfb9d86bb52c033109c888dc2e69dd3cb19c289ed459b5a0573a5a83acf933a"
+    },
+    {
+      "file": "shots/settings-390-light.json",
+      "bytes": 5208,
+      "sha256": "9d22babff802149d948e166215fc0d2c3d7041ceff530b54bdd4be3dfa003011"
+    },
+    {
+      "file": "shots/sdk-missing-failed-390-light.png",
+      "bytes": 84026,
+      "sha256": "ee1067554ffbdcbb52006247d1f3e041e64700e23c5c2ce4f210164a64bfa5c0"
+    },
+    {
+      "file": "shots/old-capability-refused-1440-light.png",
+      "bytes": 241254,
+      "sha256": "0d48895f82884796efe6afd3c9c50d52947cc23d374c974e9e720f072bf79bd1"
+    },
+    {
+      "file": "shots/old-capability-hint-390-dark.json",
+      "bytes": 3090,
+      "sha256": "d33fab001b65567bcace45e3f068316b37612bd00d9f6e098ea0a8c3b2a4f04f"
+    },
+    {
+      "file": "shots/sdk-failure-reopened-draft-1440-light.json",
+      "bytes": 4490,
+      "sha256": "9b77c96a9a2d00487d9e478a759678812989912c7cbe38d59198491a3bd845d3"
+    },
+    {
+      "file": "shots/old-success-stale-after-new-run-1440-dark.png",
+      "bytes": 189737,
+      "sha256": "a8698ba9fd114c9d7b0202950b4bb5ef7b8503d8f0e8ff2243fb8b939600cc75"
+    },
+    {
+      "file": "shots/public-preview-1440-dark.png",
+      "bytes": 230075,
+      "sha256": "1f77c8aa6e0275631913078c388f79cd076be21b78c7289ede0cf05194c94f75"
+    },
+    {
+      "file": "shots/old-capability-hint-390-dark.png",
+      "bytes": 90961,
+      "sha256": "02efbceecc21a74fbd2fe73d5bc6aa0c44211bd1a0143c31b4fae27549008781"
+    },
+    {
+      "file": "shots/public-drawer-390-light.png",
+      "bytes": 83871,
+      "sha256": "75f1f101637b027355d826714451311a5c71608548164bcab4663a42b466091c"
+    },
+    {
+      "file": "shots/settings-390-dark.png",
+      "bytes": 83713,
+      "sha256": "b67fed796a7a2c6b06406351830d2ed907bfa94f581c52a66d7c2b69b54d7a3a"
+    },
+    {
+      "file": "shots/old-capability-refused-390-dark.json",
+      "bytes": 3439,
+      "sha256": "4f222d2dbc8a384344d7f0024b8ed9476e860a77f2c8751fcacace8bd3322164"
+    },
+    {
+      "file": "shots/sdk-missing-failed-390-dark.png",
+      "bytes": 85999,
+      "sha256": "89a47a3c0e84a247d7751f291470512fe8196334e27778949c33bed1bcd4da47"
+    },
+    {
+      "file": "shots/corrected-current-proposal-1440-dark.png",
+      "bytes": 177397,
+      "sha256": "509d2043cf69168b70e19e70a692af0347ac6e8fa766d2c5bc7e9b41241db43d"
+    },
+    {
+      "file": "shots/public-preview-1440-light.json",
+      "bytes": 2862,
+      "sha256": "5e2d37b33cb1ba64914f92eb7cdad1600010894aab7b1bb1f022b85337889af4"
+    },
+    {
+      "file": "shots/settings-1440-dark.json",
+      "bytes": 5761,
+      "sha256": "f3a1b364bdfca4aeb82ca6d28bde1192c0fb6d9027a2d8e1b6bdac6fb17d4049"
+    },
+    {
+      "file": "shots/new-run-no-proposal-after-old-failure-1440-dark.json",
+      "bytes": 4190,
+      "sha256": "42c512c052ce32e1be9b9572f9eea041d7c723ed1a2ed8c0b33b637be18542a6"
+    },
+    {
+      "file": "shots/public-drawer-1440-dark.json",
+      "bytes": 2860,
+      "sha256": "22785e5ab446fa8879a1258ed6181160d00a48d1a47f103c5fe82687b765d904"
+    },
+    {
+      "file": "shots/new-run-no-proposal-after-old-failure-1440-light.png",
+      "bytes": 180748,
+      "sha256": "1af4128eb75858786016aa017f0f5e9eed37679a1d0d4ade4bf579c7177a2a39"
+    },
+    {
+      "file": "shots/corrected-current-proposal-1440-light.png",
+      "bytes": 174998,
+      "sha256": "8ce0c2f6496fe4e1891edf057185eb2d14533dd3b98542309cbcb3d20748ade6"
+    },
+    {
+      "file": "shots/connections-1440-dark.json",
+      "bytes": 5764,
+      "sha256": "5f661816cb4a69bac5f193642f8ae52057e7ef5f0b7a46a929c0ed7fcd1aa336"
+    },
+    {
+      "file": "shots/connections-disconnected-1440-light.png",
+      "bytes": 192676,
+      "sha256": "27f9d136db6bb63eecee8d26512169afed68cc6eed36c929b8144e5ded33f617"
+    },
+    {
+      "file": "shots/sdk-missing-failed-390-light.json",
+      "bytes": 3827,
+      "sha256": "7cf7637357cf47dd6ca7fe8b609da462f8b5933eec949adc6e72b0df37728b9b"
+    },
+    {
+      "file": "shots/sdk-failure-reopened-draft-1440-light.png",
+      "bytes": 209847,
+      "sha256": "005b4ae4180c3580429b60b6d55dbed25afc9b18b60d24ee26494bfae6d1960a"
+    },
+    {
+      "file": "shots/public-drawer-390-light.json",
+      "bytes": 2855,
+      "sha256": "10a38f964df0c5e289b8eee1a04e02c797991f7ecbaa244eb82b32f06fb648ee"
+    },
+    {
+      "file": "shots/old-capability-refused-390-dark.png",
+      "bytes": 85848,
+      "sha256": "13c7aeab9b82ec07ef5d57302022533e667110621595568cb712dd2bc37f3dfc"
+    },
+    {
+      "file": "shots/new-run-no-proposal-after-old-failure-390-dark.png",
+      "bytes": 74150,
+      "sha256": "960eeeab19ec3824dcc7c6ae6823a20a795643d813d9576f8f80b77b151020df"
+    },
+    {
+      "file": "shots/same-run-success-then-sdk-failed-390-light.json",
+      "bytes": 4491,
+      "sha256": "5996e4dfb122c4009cd522afa34f7d3f524d033f9230428fce3b23689f4dc4e4"
+    },
+    {
+      "file": "shots/old-success-stale-after-new-run-390-light.png",
+      "bytes": 75948,
+      "sha256": "e46aa60fd2389c31fc277efaf4be8b42cfd82fc7741e3fbbd8ac3f2353b4174d"
+    },
+    {
+      "file": "shots/connections-1440-dark.png",
+      "bytes": 191002,
+      "sha256": "beb496ccc65714853acaa7aa3973ccf667578e06e9c7b0ccecad48b5ea3ec42d"
+    },
+    {
+      "file": "shots/same-run-success-then-sdk-failed-390-dark.png",
+      "bytes": 85945,
+      "sha256": "0028da606e7f0bb11ae32a3da07d866b60b6b8ac70d7bbf2bd126b356357a177"
+    },
+    {
+      "file": "shots/old-capability-refused-390-light.png",
+      "bytes": 85182,
+      "sha256": "2b295dba012f8590b325b545b8ac1600dc03cbbcc81924f34e5eeddaf5d2ea62"
+    },
+    {
+      "file": "shots/settings-390-dark.json",
+      "bytes": 5207,
+      "sha256": "7a2baae3b52dd124426a83af3b0d2ea8d7a015949c6dc478260683ab98a796ce"
+    },
+    {
+      "file": "shots/old-success-stale-after-new-run-390-light.json",
+      "bytes": 4807,
+      "sha256": "8e1c65017dbb1815e635fbd4a8d5194086d6c35b37cd7ac657e1be466a0794b2"
+    },
+    {
+      "file": "shots/public-drawer-390-dark.png",
+      "bytes": 86411,
+      "sha256": "a7ecd84e96072469ebe2f8c4ff3074b529c58401949671c719027125ed534696"
+    },
+    {
+      "file": "shots/same-run-success-then-sdk-failed-1440-light.json",
+      "bytes": 4937,
+      "sha256": "e8b049e664ddf1fdd4c65d256b601e3cf33dc44341431a0bffe9a616ad6ade30"
+    },
+    {
+      "file": "shots/old-capability-hint-1440-light.png",
+      "bytes": 206266,
+      "sha256": "4e13a9509d87f98524c41068d0c5c33ab6b722b2f19f65a070ecb2dbe2c20e13"
+    },
+    {
+      "file": "shots/new-run-no-proposal-after-old-failure-390-dark.json",
+      "bytes": 3744,
+      "sha256": "15ada827e8f62591e6529158a3a5da398416ebc9ace8d35746b6060f32e389af"
+    },
+    {
+      "file": "shots/sdk-missing-failed-1440-dark.json",
+      "bytes": 4272,
+      "sha256": "2d1d87f3a358c8a8515e6abc60479ebe1777e6719e9b4a7318cb66917859b4bd"
+    },
+    {
+      "file": "shots/settings-disconnected-1440-light.png",
+      "bytes": 223990,
+      "sha256": "26ccde78012ac8fece093b03cac9ae4f613e2ee5c8608dbd8159f7385931d709"
+    },
+    {
+      "file": "shots/sdk-failure-reopened-draft-390-light.json",
+      "bytes": 3859,
+      "sha256": "8b9e5795df4c31f5450361811a7e5dba24420f0ba04adb91de4c68f6055b4779"
+    },
+    {
+      "file": "shots/old-capability-hint-1440-light.json",
+      "bytes": 3097,
+      "sha256": "0209f5c9f4c6d9ae3de76b902d3218919c3041605ffa6e5dfefee3cd73ba40e0"
+    },
+    {
+      "file": "shots/new-run-no-proposal-after-old-failure-1440-dark.png",
+      "bytes": 183650,
+      "sha256": "85b3ab4f16305a223847f3edf7cadbba220968800b39b52bb5ee1f5591640b48"
+    },
+    {
+      "file": "shots/public-drawer-1440-light.json",
+      "bytes": 2861,
+      "sha256": "366d6bd71e2e114cc45a9437caac8c27d626ea42d3a0c794d1da91cb7b772305"
+    },
+    {
+      "file": "shots/settings-390-light.png",
+      "bytes": 81692,
+      "sha256": "b5b0222b6b23f19567dd8ee514cc836ed482cfb0b7ccf468ca21d14cf811fe43"
+    },
+    {
+      "file": "shots/public-drawer-1440-light.png",
+      "bytes": 192937,
+      "sha256": "5aa884994740a146c02e01b91d43c878f2418fd491803518204bf3ce060ca631"
+    },
+    {
+      "file": "shots/same-run-success-then-sdk-failed-1440-dark.png",
+      "bytes": 204033,
+      "sha256": "a72a08a23d33d3a4de1e742add94187108901b0eb0b9e0fc74f3b8f3efdc7cbc"
+    },
+    {
+      "file": "shots/old-capability-refused-1440-dark.png",
+      "bytes": 242018,
+      "sha256": "c0cd2595831f1a7c3eba4cb8430a1904ddd97ca802a7d610523487b47168af1f"
+    },
+    {
+      "file": "shots/old-success-stale-after-new-run-1440-dark.json",
+      "bytes": 5252,
+      "sha256": "0438f2ae84b5d642a96683d99d0385ad32f2b2463cd314fe12b65cf883841815"
+    },
+    {
+      "file": "shots/same-run-success-then-sdk-failed-1440-light.png",
+      "bytes": 201176,
+      "sha256": "c292855001150dd91735c8fb8b5f0d05f1447ede4dfc0768c7536c0f694913a5"
+    },
+    {
+      "file": "shots/connections-390-light.png",
+      "bytes": 64649,
+      "sha256": "7dd66cb4ba47ea75c570f445375f737250d7e0b8083c2cd133d5445260415ecb"
+    },
+    {
+      "file": "shots/same-run-success-then-sdk-failed-390-dark.json",
+      "bytes": 4490,
+      "sha256": "c3c139b56d57d5af1f6062d735be7e5d877b3fbf98166e1a21687d16eac1a637"
+    },
+    {
+      "file": "shots/new-run-no-proposal-after-old-failure-390-light.png",
+      "bytes": 72300,
+      "sha256": "a4dda63eca562114f8c510d2b9c0008b7c3b7c9e7f0d64ace4557ab77c0fda64"
+    },
+    {
+      "file": "shots/old-success-stale-after-new-run-1440-light.json",
+      "bytes": 5253,
+      "sha256": "9839dbb57753b387b62a4b998ca40a663d06ba27e419c701e6a9d4cde5960845"
+    },
+    {
+      "file": "shots/public-preview-390-dark.png",
+      "bytes": 85188,
+      "sha256": "ed7ba9b0e98be3b08901f17f50877b3828df31b99f8cd87260c684922f320075"
+    },
+    {
+      "file": "shots/corrected-current-proposal-390-dark.png",
+      "bytes": 71369,
+      "sha256": "82241af51139fae60032f97bc81aad984fd906f90351a803f61a1b83120b996c"
+    },
+    {
+      "file": "shots/settings-1440-light.json",
+      "bytes": 5774,
+      "sha256": "78629f4a767e6afd84e2bb5102c2da0c1f4050f6224300e8bcc83cc43ab90331"
+    },
+    {
+      "file": "shots/sdk-missing-failed-1440-light.png",
+      "bytes": 210166,
+      "sha256": "91f64ce1ab34a2a107cb7cb1fe7fd580e93d528658b199a88a3500a44f0c75e2"
+    },
+    {
+      "file": "shots/sdk-failure-reopened-draft-1440-dark.json",
+      "bytes": 4312,
+      "sha256": "1a3cebb5da90e35ddd44a38285e919242bb120e981bc3cc105ca6c4964aac986"
+    },
+    {
+      "file": "shots/sdk-failure-reopened-draft-1440-dark.png",
+      "bytes": 212703,
+      "sha256": "86a71da1b5ac905bafd9e9a57c59313f7f488cb8652ed29e290d290a4239cf07"
+    },
+    {
+      "file": "shots/old-capability-hint-1440-dark.json",
+      "bytes": 3096,
+      "sha256": "c93d3c2e48ff909ca70048f11253ec62518a52f9986aab36fec031251ddf0a64"
+    },
+    {
+      "file": "shots/old-capability-refused-1440-light.json",
+      "bytes": 3456,
+      "sha256": "eb07a9f06950f68c6a5a502eef7a25b44535e747bf6dff92dffc9bbbb4564251"
+    },
+    {
+      "file": "shots/old-capability-hint-390-light.json",
+      "bytes": 3091,
+      "sha256": "6c0026705923adad13fe489b2711ada4365d9d07960ddb654818b5524e849423"
+    },
+    {
+      "file": "shots/public-preview-390-light.png",
+      "bytes": 84303,
+      "sha256": "1e26dc0707fe377ab1e0d236a8a09520f0effccaa2828ac79a89ca1df19e31d4"
+    },
+    {
+      "file": "shots/old-capability-refused-390-light.json",
+      "bytes": 3440,
+      "sha256": "6ca9bc7799fa1ac2a8035c856e04f96f8a25d69057a3dd24739833a9e1904ba4"
+    },
+    {
+      "file": "shots/connections-disconnected-1440-light.json",
+      "bytes": 5997,
+      "sha256": "d81a5f9e3eed8c84b903d2bffbc210abb326d567d7b78c69561b31caa7faf4a8"
+    },
+    {
+      "file": "shots/same-run-success-then-sdk-failed-390-light.png",
+      "bytes": 83996,
+      "sha256": "da650247f005ee7bdbacecc72d622d9a2cd485bfa28ffda405254182e80f9110"
+    },
+    {
+      "file": "shots/public-preview-390-dark.json",
+      "bytes": 2855,
+      "sha256": "2f0aae63913ec3233a88678b136ace2ef4bec2bbf9a39d64073e93c361898101"
+    },
+    {
+      "file": "shots/public-preview-390-light.json",
+      "bytes": 2856,
+      "sha256": "70f753584de953b7575a9b463a67faa4d4a0c646f9c5e2907427e60e5a0e2770"
+    },
+    {
+      "file": "shots/old-capability-hint-390-light.png",
+      "bytes": 87845,
+      "sha256": "06ef23889ce9da586a1d038241eb772aa3884143071e3d907754fc7c67de37fa"
+    },
+    {
+      "file": "shots/sdk-failure-reopened-draft-390-light.png",
+      "bytes": 84026,
+      "sha256": "ee1067554ffbdcbb52006247d1f3e041e64700e23c5c2ce4f210164a64bfa5c0"
+    },
+    {
+      "file": "shots/public-drawer-390-dark.json",
+      "bytes": 2854,
+      "sha256": "4e1acff03cc5cbee7c36d4fcded218e680701e59ba178f9efcc8eee4598b2655"
+    },
+    {
+      "file": "shots/old-capability-hint-1440-dark.png",
+      "bytes": 207301,
+      "sha256": "d2bccf49044472455761bb5e2ebf9eb94b64b4c1d202bb621e014ac67800fe8c"
+    },
+    {
+      "file": "shots/corrected-current-proposal-390-light.json",
+      "bytes": 4372,
+      "sha256": "0f5b8e1572d73dc0646b811b05a99682910b78ba58a13de80e318d9be465a2d2"
+    },
+    {
+      "file": "shots/sdk-missing-failed-1440-dark.png",
+      "bytes": 212997,
+      "sha256": "b7773ed317b55345884f3d2be49fd1c07d9face5fb1163bbf567fbc1c2aee678"
+    },
+    {
+      "file": "probes/sdk-missing-summary.mjs",
+      "bytes": 2838,
+      "sha256": "7a903fa067d7ff9e69f872437e730962e79243f75ea34c6ceb141aceee2d2332"
+    },
+    {
+      "file": "probes/projection-edges.test.ts",
+      "bytes": 3412,
+      "sha256": "06a3f7eb9b12170e53829cbd604983dd6a89a2ce0747800b23e65649a7f9a86a"
+    },
+    {
+      "file": "probes/sdk-success-then-missing.mjs",
+      "bytes": 3051,
+      "sha256": "c181fa3bb65f246af4eff2b0d9357884bfe3f0c1c76a78a511e0633564b28f96"
+    },
+    {
+      "file": "sdk-missing-summary/sessions/2026-12-01T15-01-05-845Z_01a2321f-aab3-7770-9f52-7c0d104ff5d1.jsonl",
+      "bytes": 35370,
+      "sha256": "6694ea5410003ceda15f156b0482f1f34d10085574b8fd483baf5448088f4412"
+    },
+    {
+      "file": "sdk-success-then-missing/sessions/2026-12-01T15-01-07-787Z_01a2321f-b24a-769e-84cb-004fbdb79d2d.jsonl",
+      "bytes": 37764,
+      "sha256": "180cf279d71909389507a07d87947dbbbf81ce3f05089af4f57bcd62d1424ca7"
+    },
+    {
+      "file": "product-data/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/sessions/2026-12-01T15-04-53-398Z_01a23223-2395-72d1-a2ce-65bd79244945.jsonl",
+      "bytes": 125301,
+      "sha256": "5814fb9bce13c6aee02c42c24215db4ec02c41b79a1d215c17c682740a80dce1"
+    },
+    {
+      "file": "source/dist/optracall-build.json",
+      "bytes": 859,
+      "sha256": "f35b21268eacf84ba88626101e2b27eae48ebcbc0ba37be721a6d2f9fb49841e"
+    }
+  ],
+  "excluded": "Regenerable source/node_modules/private synthetic server configuration/DBs; raw original native files explicitly preserved from native-manifest; original workspace retained. Copies byte-identical."
+}

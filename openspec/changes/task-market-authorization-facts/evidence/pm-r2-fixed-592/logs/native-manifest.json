@@ -1,0 +1,20 @@
+[
+  {
+    "file": "sdk-missing-summary/sessions/2026-12-01T15-01-05-845Z_01a2321f-aab3-7770-9f52-7c0d104ff5d1.jsonl",
+    "bytes": 35370,
+    "mtimeNs": 1796137266202145478,
+    "sha256": "6694ea5410003ceda15f156b0482f1f34d10085574b8fd483baf5448088f4412"
+  },
+  {
+    "file": "sdk-success-then-missing/sessions/2026-12-01T15-01-07-787Z_01a2321f-b24a-769e-84cb-004fbdb79d2d.jsonl",
+    "bytes": 37764,
+    "mtimeNs": 1796137268106126154,
+    "sha256": "180cf279d71909389507a07d87947dbbbf81ce3f05089af4f57bcd62d1424ca7"
+  },
+  {
+    "file": "product-data/projects/6326060b-42d7-4f3d-ab47-09a78c26797b/tasks/e183fb69-c632-42f3-b0e6-b8bb9d838eba/sessions/2026-12-01T15-04-53-398Z_01a23223-2395-72d1-a2ce-65bd79244945.jsonl",
+    "bytes": 125301,
+    "mtimeNs": 1796137510943414534,
+    "sha256": "5814fb9bce13c6aee02c42c24215db4ec02c41b79a1d215c17c682740a80dce1"
+  }
+]

@@ -1,0 +1,108 @@
+{
+  "at": "2026-12-01T15:23:55.427654+00:00",
+  "scope": "record-only delta; no product execution",
+  "gzipCount": 40,
+  "allGzipRawAndManifestMatch": true,
+  "clarification": {
+    "file": "sdk-fix-592/baseline-eight-failures-clarification.json.gz",
+    "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/baseline-eight-failures-clarification.json",
+    "associated_candidate": "59236f6e13d89fd56ed346326fd68ab1e6e7bf32",
+    "run_identity": "Read-only clarification of complete817 interrupted log and observed592 per-case results; not a full-run conclusion",
+    "raw_bytes": 2328,
+    "raw_sha256": "f54e5da453bf6a77d024e0ed0e35ccc6b34181e51d55caeab96e8a9649995327",
+    "gzip_bytes": 1165,
+    "gzip_sha256": "101fd53bcd0f0646bb6651f374340eff4c738479dfa3bdc8740e009550ccdbe3"
+  },
+  "eightCasesAllMatchOldAndCurrent": [
+    {
+      "oldLine": 2035,
+      "oldHeader": "✖ SDK-04: an initial non-model command is durably accepted before any assistant message exists (10080.445593ms)",
+      "currentPasses": [
+        {
+          "line": 2040,
+          "text": "✔ SDK-04: an initial non-model command is durably accepted before any assistant message exists (6271.252253ms)"
+        }
+      ]
+    },
+    {
+      "oldLine": 2036,
+      "oldHeader": "✖ SDK-04: startup extension UI reaches SSE and can be answered before SDK open completes (10372.673741ms)",
+      "currentPasses": [
+        {
+          "line": 2041,
+          "text": "✔ SDK-04: startup extension UI reaches SSE and can be answered before SDK open completes (4203.658603ms)"
+        }
+      ]
+    },
+    {
+      "oldLine": 2045,
+      "oldHeader": "✖ Item 01 · Restricted member-pack task with default data-analysis Skill actually reads pinned SKILL.md body (Linux read_task_skill & macOS read/symlink), and preserves cancel/collision/ordinary contrasts (10086.606644ms)",
+      "currentPasses": [
+        {
+          "line": 2050,
+          "text": "✔ Item 01 · Restricted member-pack task with default data-analysis Skill actually reads pinned SKILL.md body (Linux read_task_skill & macOS read/symlink), and preserves cancel/collision/ordinary contrasts (7920.269269ms)"
+        }
+      ]
+    },
+    {
+      "oldLine": 2047,
+      "oldHeader": "✖ Item 04 · pack-upsert-purpose returns safe field diagnostics, rejects plural evidenceNotes, guarantees zero write on invalid input, and supports excluding erroneous draft U-02 from preview/publication (10071.64199ms)",
+      "currentPasses": [
+        {
+          "line": 2052,
+          "text": "✔ Item 04 · pack-upsert-purpose returns safe field diagnostics, rejects plural evidenceNotes, guarantees zero write on invalid input, and supports excluding erroneous draft U-02 from preview/publication (8266.893905ms)"
+        }
+      ]
+    },
+    {
+      "oldLine": 2048,
+      "oldHeader": "✖ Item 03 · Pre-acceptance 409 returns accepted:false keeping draft intact; acceptance atomically clears matching draft without wiping newer drafts (10067.937536ms)",
+      "currentPasses": [
+        {
+          "line": 2053,
+          "text": "✔ Item 03 · Pre-acceptance 409 returns accepted:false keeping draft intact; acceptance atomically clears matching draft without wiping newer drafts (7132.286784ms)"
+        }
+      ]
+    },
+    {
+      "oldLine": 2051,
+      "oldHeader": "✖ A1/R2: original Host user carryover unlocks native Pi merge without relaxing upstream review or losing the old draft (10038.343759ms)",
+      "currentPasses": [
+        {
+          "line": 2056,
+          "text": "✔ A1/R2: original Host user carryover unlocks native Pi merge without relaxing upstream review or losing the old draft (4438.184275ms)"
+        }
+      ]
+    },
+    {
+      "oldLine": 2052,
+      "oldHeader": "✖ A1/R2: another client current draft remains the merge baseline, normal CAS and exact native receipt checks still hold (10087.252601ms)",
+      "currentPasses": [
+        {
+          "line": 2058,
+          "text": "✔ A1/R2: another client current draft remains the merge baseline, normal CAS and exact native receipt checks still hold (4869.038957ms)"
+        }
+      ]
+    },
+    {
+      "oldLine": 2053,
+      "oldHeader": "✖ A1: G/S 跨目标版本后可准确承接旧拆解草稿（覆盖五种情形与门禁） (10195.005765ms)",
+      "currentPasses": [
+        {
+          "line": 2060,
+          "text": "✔ A1: G/S 跨目标版本后可准确承接旧拆解草稿（覆盖五种情形与门禁） (2764.941386ms)"
+        }
+      ]
+    }
+  ],
+  "observedCurrentLog": {
+    "source": "/workspace/OptraCall-167-pm-sdk/.local/pm-final/full-check-02.log",
+    "bytes": 460587,
+    "sha256": "5a7080a30d42e02d8d1ad40bfa0af8680e4d0b4fc87e61421816625a38938116",
+    "interpretation": "per-case observed PASS only; current complete check still pending"
+  },
+  "fullCheck02Archived": false,
+  "oldRootCause": "UNKNOWN for all8",
+  "controlScope": "6PASS only issue121 file",
+  "summaryGap": "CLOSED by updated README, appended manifest note, and separate clarification artifact"
+}
