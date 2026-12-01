@@ -1,0 +1,42 @@
+{
+  "source_head": "1ce798fe1e959bd23b981d403f628542b945705e",
+  "merge_main": "52024598549d400f12a2d693ab17897dd76f7edb",
+  "logs": [
+    {
+      "file": "pr-46658168466.log.gz",
+      "run": 46658168466,
+      "job": 142680171385,
+      "head": "1ce798fe1e959bd23b981d403f628542b945705e",
+      "event": "pull_request",
+      "conclusion": "success",
+      "scope": "full",
+      "tests": 4389,
+      "pass": 4187,
+      "fail": 0,
+      "skipped": 202,
+      "raw_bytes": 729270,
+      "raw_sha256": "22bab768dd824ed370031deb6ebfbcb1c27e579c1c32498b01fcb7a53534c8d1",
+      "gzip_bytes": 225583,
+      "gzip_sha256": "94e21ee47dc19df798343236677a372da688d99da3b1bacba5d52e84740f1fcd"
+    },
+    {
+      "file": "main-46662654450.log.gz",
+      "run": 46662654450,
+      "job": 142696064074,
+      "head": "52024598549d400f12a2d693ab17897dd76f7edb",
+      "event": "push",
+      "conclusion": "success",
+      "scope": "full",
+      "tests": 4389,
+      "pass": 4187,
+      "fail": 0,
+      "skipped": 202,
+      "raw_bytes": 729276,
+      "raw_sha256": "0ca0b1ffeedd5affde4b1bb5998e1bd3d867c4fab506176b5e2e38643134b3e0",
+      "gzip_bytes": 225076,
+      "gzip_sha256": "ba59c60367f514a636051ba5f298ac200459352c2bf36b053ffab72287b0e598"
+    }
+  ],
+  "stage": "PRfullPASS; exactmainFullPASS; realMacNOTRUN",
+  "log_format": "GitHub decoded logs, CRLF normalized to LF and exactly one terminal newline; gzip mtime=0; no other edits"
+}
