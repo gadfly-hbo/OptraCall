@@ -54,6 +54,13 @@
 - 对照发现生产缺口：`enforceGithubRepository` 未把 `search_repositories` 视为精确仓库查询，真实产品可见性显示 unknown。已修 `src/host/service-connection-mcp.ts` 并在测试后端补同一生产门禁；修复后真实产品显示 `可见性：public` 与真实额度行。
 - 真实产品截图：`product-task-1440-light.png`、`product-drawer-*.png`（6）、`product-settings-*.png`（6）。用户对这些截图的明确确认仍待 PM 在 PR 前展示。
 
+## 2026-12-01 · 独立预检 02（轻量档）与证据补强
+
+- 轻量复核报告：`evidence/independent-precheck-02/report.md`。结论：待验证（无阻断），两项重要：F1 修复效果证据未持久化；F2 门禁改动需收口前全量档复核。
+- F1 已补持久工件：`evidence/product-comparison/product-drawer-facts.json`、`product-drawer-facts-1440-light.png`（修复后 `public` + 真实额度行）、`pre-fix-observation.md`（修复前 `unknown` 因果对照）。
+- 门禁拒绝分支已补直接单测 `R1: repository metadata read is an exact bound-repository query, never a search syntax escape`；测试后端继续走同一生产门禁函数。
+- F2 按要求将在最终候选上执行全量档独立复核（含变异测试）；此前全量预检报告不覆盖该门禁改动。
+
 ## 2026-12-01 · 实现轮（SDD·TDD 实现者）
 
 ### 本轮目标与范围

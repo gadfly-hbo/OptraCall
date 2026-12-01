@@ -315,6 +315,23 @@ test('R1: the new repository-metadata read stays inside the original binding, ex
   assert.equal(calls.length, 1, 'every refusal happens before the connector');
 });
 
+test('R1: repository metadata read is an exact bound-repository query, never a search syntax escape', async () => {
+  const { enforceGithubRepository } = await import('../src/host/service-connection-mcp.ts');
+  const connection = { repositories: [REPOSITORY] };
+  enforceGithubRepository(connection, 'search_repositories', { query: REPOSITORY });
+  for (const [label, args] of [
+    ['different repo', { query: 'example-org/other' }],
+    ['search syntax', { query: `${REPOSITORY} org:someone-else` }],
+    ['missing query', {}],
+  ] as Array<[string, Record<string, unknown>]>) {
+    assert.throws(() => enforceGithubRepository(connection, 'search_repositories', args), (error: unknown) => {
+      assert.ok(error instanceof Error && 'code' in error);
+      assert.ok(['service_repository_outside_scope', 'service_repository_required'].includes((error as { code: string }).code), `${label} is refused`);
+      return true;
+    });
+  }
+});
+
 test('R1: the host-route fact chain is positive end-to-end — trusted binding → connector read → exact mapping → authorize fact', async t => {
   const { ServiceConnectionManager } = await import('../src/host/service-connection-manager.ts');
   const { enforceGithubRepository } = await import('../src/host/service-connection-mcp.ts');

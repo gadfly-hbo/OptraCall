@@ -1,0 +1,6 @@
+### Result
+"{\n  \"url\": \"http://127.0.0.1:55199/?project=78733314-98d3-4551-bddf-f21982851598&task=3dc3879e-7c0d-4ee4-9a18-ec310eeb42f1\",\n  \"visibility\": \"可见性：public（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\",\n  \"quota\": \"1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\",\n  \"repositorySnapshot\": \"synthetic-team/product-shots · public\"\n}"
+### Ran Playwright code
+```js
+await page.evaluate('() => ((() => { const text=document.body.innerText; const vis=document.querySelector("[data-testid=ed-repository-visibility]")?.textContent?.trim()||null; const quota=document.querySelector("[data-testid=ed-resource-policy]")?.textContent?.trim()||null; const repo=Array.from(document.querySelectorAll(".ed-auth-preview dt")).find(x=>x.textContent.trim()==="仓库")?.nextElementSibling?.textContent?.trim()||null; return JSON.stringify({url:location.href,visibility:vis,quota,repositorySnapshot:repo}, null, 2); })())');
+```

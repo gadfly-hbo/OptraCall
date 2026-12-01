@@ -26,4 +26,10 @@
 
 ## 截图
 
-见本目录 `product-task-1440-light.png`、`product-drawer-*.png`（6 张）、`product-settings-*.png`（6 张）。原 Playwright 时间戳原件在 `.playwright-cli/`（忽略目录）。
+见本目录 `product-task-1440-light.png`、`product-drawer-*.png`（7 张，含 `product-drawer-facts-1440-light.png`）、`product-settings-*.png`（6 张）。原 Playwright 时间戳原件在 `.playwright-cli/`（忽略目录）。
+
+## 持久事实工件
+
+- `product-drawer-facts.json`：修复后 DOM 实测 `可见性：public…`、`1 个工作片段 / 24 小时窗口…`、快照 `synthetic-team/product-shots · public`。
+- `product-drawer-facts-1440-light.png`：抽屉滚动到可见性/额度行的真实产品截图。
+- `pre-fix-observation.md`：修复前真实产品 `可见性未知` 的 DOM 观察记录（因果对照）。
