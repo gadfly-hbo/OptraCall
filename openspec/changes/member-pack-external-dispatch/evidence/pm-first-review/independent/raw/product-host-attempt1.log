@@ -1,0 +1,19 @@
+file:///workspace/OptraCall-176-independent/src/host/service-connection-types.ts:214
+    if (!/^[a-zA-Z0-9_.:-]+$/.test(name) || !/^[a-zA-Z0-9_.:-]+$/.test(semanticName) || !SERVICE_SCOPES[service].includes(value.scope                ) || !SERVICE_SCOPES[service].includes(value.action                ) || value.action !== value.scope || typeof value.write !== 'boolean' || value.write !== (value.scope !== 'read') || typeof value.requiresConfirmation !== 'boolean') throw new ServiceConnectionError('invalid_service_tools');
+                                                                                                                                                                                                                                                                                                                                                                                                    ^
+
+ServiceConnectionError: 服务连接请求未能完成。
+    at file:///workspace/OptraCall-176-independent/src/host/service-connection-types.ts:214:389
+    at Array.map (<anonymous>)
+    at parseServiceTools (file:///workspace/OptraCall-176-independent/src/host/service-connection-types.ts:210:24)
+    at verification (file:///workspace/OptraCall-176-independent/src/host/service-connection-store.ts:46:207)
+    at #verifiedMetadata (file:///workspace/OptraCall-176-independent/src/host/service-connection-store.ts:248:21)
+    at file:///workspace/OptraCall-176-independent/src/host/service-connection-store.ts:259:50
+    at file:///workspace/OptraCall-176-independent/src/host/service-connection-store.ts:207:27
+    at async #locked (file:///workspace/OptraCall-176-independent/src/host/service-connection-store.ts:190:109)
+    at async file:///workspace/issue176-first-independent/product-host.mjs:27:16 {
+  code: 'invalid_service_tools',
+  status: 400
+}
+
+Node.js v25.9.0

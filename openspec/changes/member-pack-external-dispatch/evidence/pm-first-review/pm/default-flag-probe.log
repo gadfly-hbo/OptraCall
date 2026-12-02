@@ -1,0 +1,20 @@
+{"candidate":"5c0c8d24ed06bbf7531e759fa9ecffe8bcc597e6","outputs":[{"option":"omitted","status":200,"restricted":true,"allowed":true,"reason":"eligible"},{"option":false,"status":200,"restricted":true,"allowed":false,"reason":"member_pack_external_dispatch_disabled"},{"option":true,"status":200,"restricted":true,"allowed":true,"reason":"eligible"}],"models":0,"githubCalls":0}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Frozen spec8 requires feature off by default, not opt-out
+
+true !== false
+
+    at file:///workspace/issue176-first-pm/default-flag-probe.ts:15:8
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v25.9.0

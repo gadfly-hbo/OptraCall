@@ -1,0 +1,19 @@
+{"source":"5c0c8d24ed06bbf7531e759fa9ecffe8bcc597e6","fixtureRoot":"/workspace/issue176-first-pm/host-fixture-KYs6cC","status":200,"policy":{"restricted":true,"isConstructionOwner":false,"allowed":true,"reason":"eligible","scopeMode":"deny-detail","enterpriseId":"2398ddb4-3bff-4cd9-b18e-d5533c312c5b","effectiveValidUntil":null,"permissionDigest":"4331c3755a3cf716081d1dd0cb585187fa20b03269264851392bb1f661f30030","zeroExcerptOnly":true,"hasHostBinding":false,"bindingAccountId":null,"bindingRepositories":[]},"masked":true,"withheldSummaryReturned":false,"withheldFilenameReturned":true,"ledgerUnchanged":true,"modelCalls":0,"network":"loopback only; no GitHub transport configured"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: AC06: masked old history must not return content-bearing file names
+
+true !== false
+
+    at file:///workspace/issue176-first-pm/host-dto-probe.ts:40:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v25.9.0

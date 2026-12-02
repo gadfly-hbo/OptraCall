@@ -1,0 +1,9 @@
+file:///workspace/issue176-first-independent/product-host.mjs:30
+async function api(route,method='GET',body,expected){const res=await nativeFetch(origin+route,{method,headers:{'content-type':'application/json','x-optracall-client':'1',origin,...(cookie?{cookie}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});const text=await res.text();let json;try{json=JSON.parse(text);}catch{json=text;}const set=res.headers.get('set-cookie');if(set?.includes('optracall_op_ctx='))cookie=set.split(';')[0];httpLog.push({route,method,body,status:res.status,json});await fs.writeFile(path.join(root,'bootstrap-http.json'),JSON.stringify(httpLog,null,2));if(expected&&res.status!==expected)throw Error(`${method} ${route} ${res.status}: ${text}`);return json;}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^
+
+Error: POST /api/studio/enterprise-packs 403: {"code":"member_pack_construction_authority_required","message":"member_pack_construction_authority_required"}
+    at api (file:///workspace/issue176-first-independent/product-host.mjs:30:629)
+    at async file:///workspace/issue176-first-independent/product-host.mjs:37:14
+
+Node.js v25.9.0

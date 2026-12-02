@@ -1,0 +1,3 @@
+Error: migration fixture idle timeout
+    at idle (file:///workspace/issue176-first-independent/migration-probe.mjs:12:372)
+    at async file:///workspace/issue176-first-independent/migration-probe.mjs:13:184

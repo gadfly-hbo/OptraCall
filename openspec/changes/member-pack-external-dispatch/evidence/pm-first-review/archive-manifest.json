@@ -5,6 +5,11 @@
   "independentManifestSha256": "2cf42bba6bca3c7ac620d03dc9022452c7ec157a679ddc730aa1e8b1f66b61e3",
   "files": [
     {
+      "path": "archive-correction.md",
+      "bytes": 1036,
+      "sha256": "ece77db6100381f52dcaec6dbe6177fca99c3d0e37b5350dc88b8c5a5d84b9a5"
+    },
+    {
       "path": "independent/audit-probe.mjs",
       "bytes": 5198,
       "sha256": "4a14d49f91ba49ebce31f49da7c40fbd9609887db696876e45aa1d890d9e79cd"
@@ -1854,5 +1859,6 @@
       "bytes": 9114,
       "sha256": "f6ab3bb361202755abd728abe3f9b511c56bf568ac8e2d1866bdb05e8f3adc3a"
     }
-  ]
+  ],
+  "gitArchiveCorrection": "See archive-correction.md; original independent manifest unchanged."
 }

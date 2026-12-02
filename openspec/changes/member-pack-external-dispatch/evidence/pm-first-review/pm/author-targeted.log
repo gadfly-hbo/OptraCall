@@ -1,0 +1,12 @@
+✔ AC02: ResourceGrantStore & evaluateResourceAccess strictly isolate external-work-zero-excerpt and fail-closed on unknown ops (18.162827ms)
+✔ AC03/AC04/AC05/AC06/AC07/AC08/AC10/AC11: End-to-end memberPackPolicy freeze, masking, zero-excerpt, finite cancel, audit-only pull & rollback (170.294961ms)
+✔ AC10/AC11: Publish-UNKNOWN + revocation -> audit-only pull reconciles anchor & triggers finite cancel without preserving delivery or resuming Agent (114.454149ms)
+✔ AC03/AC11: ProjectStore persists Host-only externalDispatchBinding separately from personal serviceConnections and Host rollback flag blocks new restricted dispatch (94.497397ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3275.623834

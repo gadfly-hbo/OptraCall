@@ -1,0 +1,47 @@
+{"test":"positive","currentPolicyAllowed":true,"source":"5c0c8d2"}
+✔ positive control: current same-policy work remains readable (38.153706ms)
+{"test":"revoke-during-io","currentPolicyAllowed":false,"returned":{"workId":"e7c871b2-92cf-49f4-8f25-56b7194fcd52","revision":1,"status":"authorized","summary":"SYNTHETIC_CONFIRMED_SUMMARY","grantId":"b3916e35-c762-423a-977a-6cdd4ed62ec8","grantVersion":1,"createdAt":"2026-12-02T06:36:48.369Z","publications":[],"claim":null,"deliveryCount":0,"reviewCount":0,"latestReview":null,"contentMasked":false,"policyMatched":true},"source":"5c0c8d2"}
+✖ AC08: revoke during store I/O must not return content from the captured old policy (20.536868ms)
+{"test":"binding-selection-changed","before":{"connectionId":"synthetic-connection","accountId":"401","revision":1,"repositories":["synthetic/work"]},"after":{"connectionId":"synthetic-connection","accountId":"401","revision":1,"repositories":["synthetic/work","synthetic/new-target"]},"result":{"readable":true,"restricted":true},"source":"5c0c8d2"}
+✖ AC07/AC09: changed task binding must retire previously frozen policy even when the connection revision is unchanged (18.591287ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 347.040352
+
+✖ failing tests:
+
+test at ../issue176-first-pm/read-policy-probes.test.ts:23:1
+✖ AC08: revoke during store I/O must not return content from the captured old policy (20.536868ms)
+  AssertionError [ERR_ASSERTION]: response must re-admit after I/O rather than use stale true
+      at TestContext.<anonymous> (file:///workspace/issue176-first-pm/read-policy-probes.test.ts:23:380)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'SYNTHETIC_CONFIRMED_SUMMARY',
+    expected: 'SYNTHETIC_CONFIRMED_SUMMARY',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../issue176-first-pm/read-policy-probes.test.ts:24:1
+✖ AC07/AC09: changed task binding must retire previously frozen policy even when the connection revision is unchanged (18.591287ms)
+  AssertionError [ERR_ASSERTION]: task binding changed but frozen policy has no task-binding identity/revision
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/issue176-first-pm/read-policy-probes.test.ts:24:498)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
