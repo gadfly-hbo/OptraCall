@@ -1,0 +1,679 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>受控外派 · v0.2 设计确认 Demo</title><style>:root{font:14px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;--bg:#f7f5fa;--card:#fff;--ink:#292636;--muted:#6d627a;--line:#e6dff0;--soft:#f0eaf9;--accent:#7850d0;--rail:#1e1928;--good:#24734e;--bad:#a52f46;--on-accent:#fff;color:var(--ink);background:var(--bg)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#201b2a;--card:#282232;--ink:#f2edf8;--muted:#c4b5d3;--line:#4a3b5b;--soft:#382b4a;--accent:#b79af0;--good:#90d2ac;--bad:#ff9fae;--on-accent:#24182f}
+*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,pre:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button,select,input,textarea{border:1px solid var(--line);border-radius:9px;background:var(--card);padding:9px 12px;max-width:100%}button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}button.danger{color:var(--bad)}a{color:var(--accent)}h1{font-size:25px;line-height:1.4;margin:6px 0 14px}h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:0 0 10px}p{margin:8px 0}small,.muted{color:var(--muted)}.rail{width:180px;height:100vh;position:fixed;top:0;left:0;background:var(--rail);color:#e9e0f2;padding:24px 14px;display:flex;flex-direction:column;gap:12px}.brand{font-size:22px;font-weight:750;line-height:1.3}.rail button{text-align:left;background:transparent;color:inherit;border-color:#4a3b5b}.rail button.active{background:#453354}.rail footer{margin-top:auto;font-size:11px;color:#c3b4d0}.shell{margin-left:180px}.top{min-height:58px;padding:10px 28px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.simulate{padding:12px 28px;background:var(--soft);border-bottom:1px solid var(--line)}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}.main{padding:25px 28px;max-width:1550px;margin:auto}.grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:20px;min-width:0;margin-bottom:16px}.pill{display:inline-block;border:1px solid var(--line);background:var(--soft);border-radius:20px;padding:3px 10px;font-size:12px}.good{color:var(--good)}.bad{color:var(--bad)}.notice{border-left:3px solid var(--accent);background:var(--soft);padding:12px;border-radius:7px;margin:12px 0;overflow-wrap:anywhere}.tabs{display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}.tabs button{border:0;background:transparent;padding:5px;color:var(--muted)}.tabs button.active{color:var(--accent);border-bottom:2px solid var(--accent);border-radius:0}.stack>*+*{margin-top:12px}dl{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px;margin:8px 0}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}.full{width:100%}textarea{width:100%;min-height:80px;resize:vertical}label{display:block;margin:14px 0 5px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6;padding:12px;border:1px solid var(--line);border-radius:8px;max-height:330px;overflow:auto;background:var(--bg)}details{margin:12px 0}summary{cursor:pointer;color:var(--accent)}.table{overflow-x:auto}table{border-collapse:collapse;min-width:620px;width:100%}td,th{text-align:left;border:1px solid var(--line);padding:10px;vertical-align:top}dialog{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;max-width:100vw}dialog::backdrop{background:#18102088;backdrop-filter:blur(2px)}dialog.drawer{width:540px;height:100dvh;max-height:100dvh;margin:0 0 0 auto;padding:0;border-radius:0;position:fixed;inset:0 0 0 auto}.dhead{height:78px;padding:15px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}.dbody{height:calc(100% - 165px);overflow-y:auto;padding:16px 20px}.dfoot{height:87px;border-top:1px solid var(--line);padding:14px;display:flex;gap:8px;justify-content:flex-end;align-items:center}.mobile{display:none}#notice:empty{display:none}.badge{font-size:11px;font-weight:bold;color:var(--accent)}.wrap{overflow-wrap:anywhere}.checkbox{display:flex;gap:8px;align-items:flex-start}.checkbox input{margin-top:6px}
+@media(max-width:1100px){.top,.simulate{padding-left:18px;padding-right:18px}.main{padding:20px 18px}.grid{grid-template-columns:minmax(0,1fr) 290px}.card{padding:16px}}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+@media(max-width:760px){.rail{display:none}.shell{margin-left:0}.mobile{display:inline-block}.top,.simulate{padding:10px 14px}.main{padding:18px 14px}h1{font-size:22px}.top .muted{font-size:12px}.simulate select{width:100%}.row>button{max-width:100%}.dhead{height:85px;padding:12px}.dbody{height:calc(100% - 230px);padding:12px}.dfoot{height:145px;flex-wrap:wrap}.dfoot button{width:100%;padding:6px}dialog.drawer{width:100vw}.card{padding:15px}}
+</style></head><body><div id="app"></div><script>/* Design-only browser adapters: UTF-8 byte length and SHA-256; production source/SDK unchanged. */
+var Buffer={byteLength:s=>new TextEncoder().encode(s).length};
+"use strict";
+var DemoTemplates = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // openspec/changes/member-pack-external-dispatch-design/v0.2/demo-src/templates.ts
+  var templates_exports = {};
+  __export(templates_exports, {
+    fixture: () => fixture,
+    parseOptraCallWorkV2Register: () => parseOptraCallWorkV2Register,
+    renderExternalWorkControl: () => renderExternalWorkControl,
+    renderExternalWorkIssue: () => renderExternalWorkIssue,
+    sha256Hex: () => sha256Hex
+  });
+
+  // openspec/changes/member-pack-external-dispatch-design/v0.2/demo-src/crypto.js
+  function sha256Hex(str) {
+    const bytes = new TextEncoder().encode(str);
+    const k = new Uint32Array([
+      1116352408,
+      1899447441,
+      3049323471,
+      3921009573,
+      961987163,
+      1508970993,
+      2453635748,
+      2870763221,
+      3624381080,
+      310598401,
+      607225278,
+      1426881987,
+      1925078388,
+      2162078206,
+      2614888103,
+      3248222580,
+      3835390401,
+      4022224774,
+      264347078,
+      604807628,
+      770255983,
+      1249150122,
+      1555081692,
+      1996064986,
+      2554220882,
+      2821834349,
+      2952996808,
+      3210313671,
+      3336571891,
+      3584528711,
+      113926993,
+      338241895,
+      666307205,
+      773529912,
+      1294757372,
+      1396182291,
+      1695183700,
+      1986661051,
+      2177026350,
+      2456956037,
+      2730485921,
+      2820302411,
+      3259730800,
+      3345764771,
+      3516065817,
+      3600352804,
+      4094571909,
+      275423344,
+      430227734,
+      506948616,
+      659060556,
+      883997877,
+      958139571,
+      1322822218,
+      1537002063,
+      1747873779,
+      1955562222,
+      2024104815,
+      2227730452,
+      2361852424,
+      2428436474,
+      2756734187,
+      3204031479,
+      3329325298
+    ]);
+    const h = new Uint32Array([
+      1779033703,
+      3144134277,
+      1013904242,
+      2773480762,
+      1359893119,
+      2600822924,
+      528734635,
+      1541459225
+    ]);
+    const bitLen = bytes.length * 8;
+    const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+    const buf = new Uint8Array(paddedLen);
+    buf.set(bytes);
+    buf[bytes.length] = 128;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(paddedLen - 8, Math.floor(bitLen / 4294967296), false);
+    dv.setUint32(paddedLen - 4, bitLen >>> 0, false);
+    const w = new Uint32Array(64);
+    for (let off = 0; off < paddedLen; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = (w[i - 15] >>> 7 | w[i - 15] << 25) ^ (w[i - 15] >>> 18 | w[i - 15] << 14) ^ w[i - 15] >>> 3;
+        const s1 = (w[i - 2] >>> 17 | w[i - 2] << 15) ^ (w[i - 2] >>> 19 | w[i - 2] << 13) ^ w[i - 2] >>> 10;
+        w[i] = w[i - 16] + s0 + w[i - 7] + s1 >>> 0;
+      }
+      let [a, b, c, d, e, f, g, hh] = h;
+      for (let i = 0; i < 64; i++) {
+        const S1 = (e >>> 6 | e << 26) ^ (e >>> 11 | e << 21) ^ (e >>> 25 | e << 7);
+        const ch = e & f ^ ~e & g;
+        const t1 = hh + S1 + ch + k[i] + w[i] >>> 0;
+        const S0 = (a >>> 2 | a << 30) ^ (a >>> 13 | a << 19) ^ (a >>> 22 | a << 10);
+        const maj = a & b ^ a & c ^ b & c;
+        const t2 = S0 + maj >>> 0;
+        hh = g;
+        g = f;
+        f = e;
+        e = d + t1 >>> 0;
+        d = c;
+        c = b;
+        b = a;
+        a = t1 + t2 >>> 0;
+      }
+      h[0] = h[0] + a >>> 0;
+      h[1] = h[1] + b >>> 0;
+      h[2] = h[2] + c >>> 0;
+      h[3] = h[3] + d >>> 0;
+      h[4] = h[4] + e >>> 0;
+      h[5] = h[5] + f >>> 0;
+      h[6] = h[6] + g >>> 0;
+      h[7] = h[7] + hh >>> 0;
+    }
+    return Array.from(h).map((v) => v.toString(16).padStart(8, "0")).join("");
+  }
+  function createHash() {
+    let value = "";
+    return { update(v) {
+      value += typeof v === "string" ? v : new TextDecoder().decode(v);
+      return this;
+    }, digest(format) {
+      if (format !== "hex") throw Error("demo hash only supports hex");
+      return sha256Hex(value);
+    } };
+  }
+
+  // src/host/external-work-types.ts
+  function repositoryVisibilityLabel(visibility) {
+    return visibility === "public" ? "public" : visibility === "private" ? "private" : "\u53EF\u89C1\u6027\u672A\u77E5\uFF08Host \u672A\u80FD\u6838\u5B9E\uFF09";
+  }
+  var DEFAULT_EXTERNAL_RESOURCE_POLICY = Object.freeze({ maxWorks: 1, windowHours: 24 });
+  var ExternalWorkError = class extends Error {
+    code;
+    status;
+    constructor(code, status = 400) {
+      super("\u5916\u6D3E\u4E1A\u52A1\u8BB0\u5F55\u64CD\u4F5C\u672A\u80FD\u5B8C\u6210\u3002");
+      this.name = "ExternalWorkError";
+      this.code = code;
+      this.status = status;
+    }
+  };
+  function externalAssetRefText(ref) {
+    return `${ref.authority}/${ref.id}@${ref.version}#${ref.hash}`;
+  }
+
+  // src/host/external-work-v2.ts
+  var ACTIONS = ["claim", "start", "progress", "renew", "release", "question", "deliver", "supplement", "review", "cancel"];
+  var COMMON_KEYS = ["protocol", "action", "workId", "revision", "requestId", "principal", "agentInstance", "claimId", "epoch", "deliveryId", "decision", "facts", "files"];
+  var MAX_COMMENT_BYTES = 64 * 1024;
+  var MAX_FILE_BYTES = 20 * 1024 * 1024;
+  var MAX_TOTAL_BYTES = 50 * 1024 * 1024;
+  var invalid = () => new ExternalWorkError("external_v2_protocol_invalid", 400);
+  var isRecord = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+  var sha256 = (value) => createHash("sha256").update(value).digest("hex");
+  function text(value, max) {
+    if (typeof value !== "string" || !value.length || value !== value.trim() || value.length > max || /[\u0000-\u001f\u007f]/.test(value)) throw invalid();
+    return value;
+  }
+  function positive(value) {
+    if (!Number.isSafeInteger(value) || Number(value) < 1) throw invalid();
+    return Number(value);
+  }
+  function optionalText(value, max) {
+    return value === void 0 ? void 0 : text(value, max);
+  }
+  function keys(value) {
+    if (Object.keys(value).some((key) => !COMMON_KEYS.includes(key))) throw invalid();
+  }
+  function stringList(value) {
+    if (!Array.isArray(value) || value.length > 50) throw invalid();
+    return value.map((item) => text(item, 1e3));
+  }
+  function facts(value) {
+    if (!isRecord(value) || Object.keys(value).some((key) => !["done", "notDone", "failed", "unknown"].includes(key))) throw invalid();
+    return { done: stringList(value.done), notDone: stringList(value.notDone), failed: stringList(value.failed), unknown: stringList(value.unknown) };
+  }
+  function file(value) {
+    if (!isRecord(value) || Object.keys(value).some((key) => !["repo", "commit", "path", "bytes", "sha256", "mediaType"].includes(key))) throw invalid();
+    const repo = text(value.repo, 300);
+    const commit = text(value.commit, 40);
+    const path = text(value.path, 300);
+    const hash = text(value.sha256, 64);
+    if (!/^[a-z0-9][a-z0-9_.-]*\/[a-z0-9_.-]+$/i.test(repo) || !/^[a-f0-9]{40}$/.test(commit) || !/^[a-f0-9]{64}$/.test(hash)) throw invalid();
+    if (path.startsWith("/") || path.includes("\\") || path.includes(":") || path.split("/").some((part) => !part.length || part === "." || part === "..")) throw invalid();
+    if (!Number.isSafeInteger(value.bytes) || Number(value.bytes) < 0 || Number(value.bytes) > MAX_FILE_BYTES) throw invalid();
+    return { repo, commit, path, bytes: Number(value.bytes), sha256: hash, mediaType: text(value.mediaType, 100) };
+  }
+  function files(value) {
+    if (value === void 0) return void 0;
+    if (!Array.isArray(value) || value.length > 20) throw invalid();
+    const entries = value.map(file);
+    if (entries.reduce((sum, entry) => sum + entry.bytes, 0) > MAX_TOTAL_BYTES) throw invalid();
+    const identities = new Set(entries.map((entry) => `${entry.repo}\0${entry.commit}\0${entry.path}`));
+    if (identities.size !== entries.length) throw invalid();
+    return entries;
+  }
+  function canonical(value) {
+    if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
+    if (isRecord(value)) return `{${Object.keys(value).filter((key) => value[key] !== void 0).sort().map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`).join(",")}}`;
+    return JSON.stringify(value);
+  }
+  function parseOptraCallWorkV2Comment(input) {
+    if (input.envelope !== "created") throw new ExternalWorkError("external_v2_comment_not_new", 409);
+    if (typeof input.body !== "string" || Buffer.byteLength(input.body, "utf8") > MAX_COMMENT_BYTES) throw invalid();
+    const principal = typeof input.authorId === "number" ? String(positive(input.authorId)) : text(input.authorId, 100);
+    const blocks = [...input.body.matchAll(/```optracall-work\/v2\s*\n([\s\S]*?)\n```/g)];
+    if (blocks.length !== 1) throw invalid();
+    let raw;
+    try {
+      raw = JSON.parse(blocks[0][1]);
+    } catch {
+      throw invalid();
+    }
+    if (!isRecord(raw)) throw invalid();
+    keys(raw);
+    if (raw.protocol !== "optracall-work/v2" || typeof raw.action !== "string" || !ACTIONS.includes(raw.action)) throw invalid();
+    const action = raw.action;
+    const request = {
+      protocol: "optracall-work/v2",
+      action,
+      workId: text(raw.workId, 100),
+      revision: positive(raw.revision),
+      requestId: text(raw.requestId, 200),
+      principal,
+      commentText: input.body.replace(blocks[0][0], "").trim(),
+      commentTextSha256: ""
+    };
+    request.commentTextSha256 = sha256(request.commentText);
+    if (raw.agentInstance !== void 0) request.agentInstance = optionalText(raw.agentInstance, 300);
+    if (raw.claimId !== void 0) request.claimId = text(raw.claimId, 100);
+    if (raw.epoch !== void 0) request.epoch = positive(raw.epoch);
+    if (raw.deliveryId !== void 0) request.deliveryId = text(raw.deliveryId, 100);
+    if (raw.decision !== void 0) {
+      if (action !== "review" || raw.decision !== "accepted" && raw.decision !== "rejected") throw invalid();
+      request.decision = raw.decision;
+    }
+    if (["start", "progress", "renew", "release", "deliver"].includes(action) && (!request.claimId || !request.epoch)) throw invalid();
+    if (action === "claim" && (raw.claimId !== void 0 || raw.epoch !== void 0 || raw.deliveryId !== void 0 || raw.decision !== void 0 || raw.facts !== void 0 || raw.files !== void 0)) throw invalid();
+    if (action === "deliver" || action === "review") {
+      if (!request.deliveryId) throw invalid();
+    } else if (action !== "supplement" && raw.deliveryId !== void 0) throw invalid();
+    if (action === "review" && !request.decision) throw invalid();
+    if (action === "deliver") {
+      if (raw.facts !== void 0) request.facts = facts(raw.facts);
+      request.files = files(raw.files);
+      if (!request.commentText && !request.files?.length) throw invalid();
+    } else if (raw.facts !== void 0 || raw.files !== void 0) throw invalid();
+    return request;
+  }
+  function externalWorkV2RequestHash(request) {
+    return sha256(canonical(request));
+  }
+  var REGISTER_KEYS = ["protocol", "action", "workId", "revision", "projectId", "taskId", "repository", "publisherAccountId", "allowedGitHubAccounts", "goal", "scope", "forbidden", "criteria", "validFrom", "validUntil", "resourcePolicy", "disclosures"];
+  var registerDisclosureHashMismatch = () => new ExternalWorkError("external_v2_disclosure_hash_mismatch", 400);
+  function serializeExternalWorkV2Register(register) {
+    const canonicalRegister = {
+      protocol: "optracall-work/v2",
+      action: "register",
+      workId: register.workId,
+      revision: register.revision,
+      projectId: register.projectId,
+      taskId: register.taskId,
+      repository: register.repository,
+      publisherAccountId: register.publisherAccountId,
+      allowedGitHubAccounts: register.allowedGitHubAccounts,
+      goal: register.goal,
+      scope: register.scope,
+      forbidden: register.forbidden,
+      criteria: register.criteria,
+      validFrom: register.validFrom,
+      validUntil: register.validUntil,
+      resourcePolicy: { maxWorks: register.resourcePolicy.maxWorks, windowHours: register.resourcePolicy.windowHours },
+      disclosures: register.disclosures.map((disclosure) => ({
+        source: { authority: disclosure.source.authority, id: disclosure.source.id, version: disclosure.source.version, hash: disclosure.source.hash },
+        text: disclosure.text,
+        sha256: disclosure.sha256,
+        ...disclosure.mediaType === void 0 ? {} : { mediaType: disclosure.mediaType }
+      }))
+    };
+    return `\`\`\`optracall-work/v2
+${JSON.stringify(canonicalRegister)}
+\`\`\``;
+  }
+  function registerDate(value) {
+    const text2 = registerText(value, 40);
+    if (!Number.isFinite(Date.parse(text2)) || new Date(text2).toISOString() !== text2) throw invalid();
+    return text2;
+  }
+  function registerText(value, max) {
+    if (typeof value !== "string" || !value.length || value !== value.trim() || value.length > max || /[\u0000-\u001f\u007f]/.test(value)) throw invalid();
+    return value;
+  }
+  function registerDisclosureText(value) {
+    if (typeof value !== "string" || !value.length || value !== value.trim() || value.includes("\0") || Buffer.byteLength(value, "utf8") > 64 * 1024) throw invalid();
+    return value;
+  }
+  function registerDisclosure(value) {
+    if (!isRecord(value) || Object.keys(value).some((key) => !["source", "text", "sha256", "mediaType"].includes(key))) throw invalid();
+    const source = value.source;
+    if (!isRecord(source) || Object.keys(source).some((key) => !["authority", "id", "version", "hash"].includes(key))) throw invalid();
+    const parsedSource = { authority: registerText(source.authority, 200), id: registerText(source.id, 300), version: registerText(source.version, 200), hash: registerText(source.hash, 64) };
+    if (!/^[a-f0-9]{64}$/.test(parsedSource.hash)) throw invalid();
+    const text2 = registerDisclosureText(value.text);
+    const hash = registerText(value.sha256, 64);
+    if (!/^[a-f0-9]{64}$/.test(hash)) throw invalid();
+    if (sha256(text2) !== hash) throw registerDisclosureHashMismatch();
+    return { source: parsedSource, text: text2, sha256: hash, ...value.mediaType === void 0 ? {} : { mediaType: registerText(value.mediaType, 100) } };
+  }
+  function parseOptraCallWorkV2Register(body) {
+    if (typeof body !== "string") throw invalid();
+    const blocks = [...body.matchAll(/```optracall-work\/v2\s*\n([\s\S]*?)\n```/g)];
+    if (blocks.length !== 1) throw invalid();
+    let raw;
+    try {
+      raw = JSON.parse(blocks[0][1]);
+    } catch {
+      throw invalid();
+    }
+    if (!isRecord(raw) || Object.keys(raw).some((key) => !REGISTER_KEYS.includes(key))) throw invalid();
+    if (raw.protocol !== "optracall-work/v2" || raw.action !== "register") throw invalid();
+    const accounts = raw.allowedGitHubAccounts;
+    if (!Array.isArray(accounts) || !accounts.length || accounts.length > 50) throw invalid();
+    const allowedGitHubAccounts = accounts.map((account) => registerText(account, 100));
+    if (new Set(allowedGitHubAccounts).size !== allowedGitHubAccounts.length) throw invalid();
+    const publisherAccountId = registerText(raw.publisherAccountId, 100);
+    if (!allowedGitHubAccounts.includes(publisherAccountId)) throw invalid();
+    const repository = registerText(raw.repository, 300);
+    if (!/^[a-z0-9][a-z0-9_.-]*\/[a-z0-9_.-]+$/i.test(repository)) throw invalid();
+    const disclosures = raw.disclosures;
+    if (!Array.isArray(disclosures) || disclosures.length > 50) throw invalid();
+    const policy = raw.resourcePolicy;
+    if (!isRecord(policy) || Object.keys(policy).some((key) => !["maxWorks", "windowHours"].includes(key))) throw invalid();
+    return {
+      protocol: "optracall-work/v2",
+      action: "register",
+      workId: registerText(raw.workId, 100),
+      revision: positive(raw.revision),
+      projectId: registerText(raw.projectId, 100),
+      taskId: registerText(raw.taskId, 100),
+      repository,
+      publisherAccountId,
+      allowedGitHubAccounts,
+      goal: registerText(raw.goal, 4e3),
+      scope: registerText(raw.scope, 4e3),
+      forbidden: registerText(raw.forbidden, 4e3),
+      criteria: registerText(raw.criteria, 4e3),
+      disclosures: disclosures.map(registerDisclosure),
+      validFrom: registerDate(raw.validFrom),
+      validUntil: registerDate(raw.validUntil),
+      resourcePolicy: { maxWorks: positive(policy.maxWorks), windowHours: positive(policy.windowHours) }
+    };
+  }
+
+  // src/host/external-work-issue.ts
+  var MAX_EXTERNAL_ISSUE_BODY_CHARS = 2e5;
+  var invalid2 = () => new ExternalWorkError("external_publication_invalid", 400);
+  var isRecord2 = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+  function fenceFor(text2) {
+    let longest = 0;
+    for (const match of text2.matchAll(/`+/g)) longest = Math.max(longest, match[0].length);
+    return "`".repeat(Math.max(3, longest + 1));
+  }
+  function boundedText(value, max) {
+    if (typeof value !== "string" || !value.length || value.length > max) throw invalid2();
+    return value;
+  }
+  function assertV2(grant) {
+    if (grant.protocol !== "optracall-work/v2" || !isRecord2(grant.connection) || !Array.isArray(grant.allowedGitHubAccounts) || !Array.isArray(grant.disclosures)) throw invalid2();
+  }
+  function registerOf(grant, work, revision) {
+    assertV2(grant);
+    const publisherAccountId = grant.connection.accountId;
+    if (!grant.allowedGitHubAccounts.includes(publisherAccountId)) throw invalid2();
+    const disclosures = grant.disclosures.map((disclosure) => ({
+      source: { authority: disclosure.source.authority, id: disclosure.source.id, version: disclosure.source.version, hash: disclosure.source.hash },
+      text: disclosure.text,
+      sha256: disclosure.sha256,
+      ...disclosure.mediaType === void 0 ? {} : { mediaType: disclosure.mediaType }
+    }));
+    return {
+      protocol: "optracall-work/v2",
+      action: "register",
+      workId: work.workId,
+      revision,
+      projectId: grant.projectId,
+      taskId: grant.taskId,
+      repository: grant.repository.stableId,
+      publisherAccountId,
+      allowedGitHubAccounts: [...grant.allowedGitHubAccounts],
+      goal: grant.goal,
+      scope: grant.scope,
+      forbidden: grant.forbidden,
+      criteria: work.deliveryCriteria,
+      disclosures,
+      validFrom: grant.validFrom,
+      validUntil: grant.validUntil,
+      resourcePolicy: { maxWorks: grant.resourcePolicy.maxWorks, windowHours: grant.resourcePolicy.windowHours }
+    };
+  }
+  function authorizationSection(grant, work, revision) {
+    assertV2(grant);
+    return [
+      "## \u6388\u6743\uFF08\u7528\u6237\u5DF2\u786E\u8BA4\uFF0C\u53EA\u8BFB\uFF0C\u4E0D\u968F\u672C\u8F6E\u6269\u5927\uFF09",
+      "",
+      `- \u4E1A\u52A1\u76EE\u6807\uFF1A${grant.goal}`,
+      `- \u5DE5\u4F5C\u7247\u6BB5\uFF1A${work.summary}`,
+      `- \u8303\u56F4\uFF1A${grant.scope}`,
+      `- \u7981\u505A\uFF1A${grant.forbidden}`,
+      `- \u4EA4\u4ED8/\u9A8C\u6536\u6807\u51C6\uFF1A${work.deliveryCriteria}`,
+      `- \u4F01\u4E1A\uFF1A${grant.enterprise}`,
+      // Issue #167 R1/R5: the recorded Host fact, shown with the frozen display mapping.
+      // private/public keep their original bytes; an unverified repository says so instead of "private".
+      `- \u4ED3\u5E93\uFF1A${grant.repository.stableId}\uFF08${repositoryVisibilityLabel(grant.repository.visibility)}\uFF09`,
+      `- \u53D1\u5E03\u8005\u8D26\u6237\uFF08GitHub \u7A33\u5B9A ID\uFF09\uFF1A${grant.connection.accountId}`,
+      `- \u5141\u8BB8\u63A5\u5355\u8D26\u6237\uFF08GitHub \u7A33\u5B9A ID\uFF09\uFF1A${grant.allowedGitHubAccounts.join("\u3001")}`,
+      `- \u6709\u6548\u671F\uFF1A${grant.validFrom} \u81F3 ${grant.validUntil}`,
+      `- \u8D44\u6E90\u989D\u5EA6\uFF1A${grant.resourcePolicy.windowHours} \u5C0F\u65F6\u5185\u6700\u591A ${grant.resourcePolicy.maxWorks} \u9879\u5DE5\u4F5C`,
+      `- \u5F53\u524D\u4FEE\u8BA2\uFF1A${revision}`,
+      `- \u6388\u6743\u8EAB\u4EFD\uFF1AgrantId ${grant.grantId} \xB7 grantVersion ${grant.grantVersion} \xB7 workId ${work.workId}`
+    ];
+  }
+  function disclosureSection(grant) {
+    assertV2(grant);
+    const disclosures = grant.disclosures;
+    const lines = [`## \u6388\u6743\u5916\u53D1\u6458\u5F55\uFF08${disclosures.length} \u6761\uFF09`, ""];
+    if (!disclosures.length) {
+      lines.push("\u672C\u6B21\u6388\u6743\u4E3A\u96F6\u6458\u5F55\uFF1A\u6CA1\u6709\u989D\u5916\u6B63\u6587\u88AB\u6279\u51C6\u5916\u53D1\uFF0C\u6267\u884C\u8005\u53EA\u80FD\u4F9D\u636E\u672C\u5DE5\u5355\u53EF\u8BFB\u6388\u6743\u5DE5\u4F5C\u3002");
+      return lines;
+    }
+    lines.push("\u4EE5\u4E0B\u6BCF\u6761\u6458\u5F55\u90FD\u662F\u7528\u6237\u786E\u8BA4\u3001\u5141\u8BB8\u9010\u5B57\u8282\u53D1\u5230 GitHub \u7684\u786E\u5207\u5185\u5BB9\uFF0C\u9644\u51C6\u786E\u6765\u6E90/\u7248\u672C/hash\uFF1B\u672A\u5217\u51FA\u7684\u5185\u5BB9\u4E00\u5F8B\u672A\u83B7\u6388\u6743\u5916\u53D1\u3002");
+    disclosures.forEach((disclosure, index) => {
+      const fence = fenceFor(disclosure.text);
+      lines.push(
+        "",
+        `### \u6458\u5F55 ${index + 1}/${disclosures.length}`,
+        `- \u6765\u6E90\uFF1A${externalAssetRefText(disclosure.source)}`,
+        `- \u7248\u672C\uFF1A${disclosure.source.version}`,
+        `- \u6765\u6E90 hash\uFF1A${disclosure.source.hash}`,
+        `- \u6B63\u6587 sha256\uFF1A${disclosure.sha256}`,
+        ...disclosure.mediaType === void 0 ? [] : [`- \u5A92\u4F53\u7C7B\u578B\uFF1A${disclosure.mediaType}`],
+        "- \u786E\u5207\u6B63\u6587\uFF1A",
+        "",
+        `${fence}text`,
+        disclosure.text,
+        fence
+      );
+    });
+    return lines;
+  }
+  function rulesSection(workId, revision) {
+    return [
+      "## \u9886\u53D6\u4E0E\u4EA4\u4ED8\u89C4\u5219\uFF08optracall-work/v2\uFF09",
+      "",
+      "1. \u4E3B\u4F53\u8EAB\u4EFD\u53D6\u81EA GitHub API envelope \u7684\u7A33\u5B9A\u8D26\u6237 ID\uFF0C\u6B63\u6587\u81EA\u62A5\u7684 principal \u65E0\u6548\uFF1B\u53EA\u6709\u5141\u8BB8\u63A5\u5355\u8D26\u6237\u53EF\u9886\u53D6\u3002",
+      `2. claim\uFF1A\u65B0\u5EFA\u4E00\u6761\u8BC4\u8BBA\uFF0C\u6B63\u6587\u542B\u4E14\u4EC5\u542B\u4E00\u4E2A\u4EE5 optracall-work/v2 \u6807\u6CE8\u7684\u673A\u5668\u6BB5\uFF0Caction=claim\uFF0C\u643A\u5E26 workId\u3001revision=${revision}\u3001\u552F\u4E00 requestId\uFF1B\u53EF\u9644\u4EC5\u4F5C\u5BA1\u8BA1\u7684 agentInstance\u3002\u4E91\u7AEF\u88C1\u5B9A\u552F\u4E00\u6709\u6548\u9886\u53D6\u5E76\u56DE claimId/epoch/leaseDeadline\u3002`,
+      '3. start/progress\uFF1A\u9886\u53D6\u786E\u8BA4\u540E\u540C\u4E00 claim/epoch \u4E0B\u65B0\u5EFA\u8BC4\u8BBA\u4E0A\u62A5\uFF1B\u9886\u53D6\u53EA\u8868\u793A"\u5DF2\u9886\u53D6\uFF0C\u5F85\u5F00\u5DE5"\uFF0C\u660E\u786E\u5F00\u5DE5\u56DE\u6267\u540E\u624D\u663E\u793A\u6267\u884C\u4E2D\u3002',
+      "4. renew/release\uFF1A\u9ED8\u8BA4 30 \u5206\u949F lease\uFF0C\u53EF\u7EED\u4F46\u4E0D\u8D85\u8FC7\u6388\u6743\u6709\u6548\u671F\uFF1Brelease \u7ED3\u675F\u5360\u7528\u5E76\u4FDD\u7559\u5DF2\u53D1\u751F/UNKNOWN \u4E8B\u5B9E\uFF0C\u4E0D\u81EA\u52A8\u91CD\u6D3E\u3002",
+      "5. question\uFF1A\u5141\u8BB8\u8D26\u6237\u53EF\u6709\u754C\u8BE2\u95EE\uFF1B\u4E91\u7AEF\u53EA\u6536\u4EF6\uFF0C\u7531\u539F Agent \u5728\u65E2\u6709\u786E\u5207\u62AB\u9732\u8303\u56F4\u5185\u56DE\u590D\u3002",
+      "6. deliver\uFF1A\u540C\u4E00 claim/epoch \u4E0B\u65B0\u5EFA\u8BC4\u8BBA\uFF0C\u643A\u5E26 deliveryId\u3001facts(done/notDone/failed/unknown) \u53CA\u6587\u4EF6\u6E05\u5355\uFF08repo/commit(\u5B8C\u657440\u4F4Dhex)/path/bytes/sha256/mediaType\uFF09\u6216\u8BC4\u8BBA\u6B63\u6587\u6765\u6E90\uFF1B\u6309\u65F6\u63D0\u4EA4\u4EE5\u4E91\u7AEF\u53EF\u4FE1 acceptedAt \u4E3A\u51C6\u3002",
+      "7. \u6BCF\u4E2A\u65B0\u8BF7\u6C42\u5FC5\u987B\u662F\u65B0\u5EFA\u8BC4\u8BBA\uFF1B\u4FEE\u6539/\u5220\u9664\u5DF2\u6709\u8BC4\u8BBA\u53EA\u7559\u75D5\u6216\u51B2\u7A81\uFF0C\u4E0D\u6388\u65B0\u6743\u3001\u4E0D\u8FFD\u6EAF\u66FF\u6362\u65E2\u6709\u786E\u8BA4\u3002\u540C requestId \u540C\u5B8C\u6574\u5185\u5BB9\u56DE\u539F\u56DE\u6267\uFF0C\u4EFB\u4E00\u5B9E\u8D28\u5185\u5BB9\u4E0D\u540C\u5373\u51B2\u7A81\u3002",
+      "8. \u672C\u5DE5\u5355\u4E0D\u63D0\u4F9B\u3001\u4E5F\u4E0D\u8981\u6C42\u4EFB\u4F55 OptraCall \u672C\u5730/\u8FDC\u7AEF\u8D44\u4EA7 MCP\u3001\u672C\u673A\u670D\u52A1\u5165\u53E3\u6216\u539F\u9879\u76EE\u76EE\u5F55\u8BBF\u95EE\uFF1B\u6267\u884C\u8005\u4EC5\u4F9D\u636E\u672C\u5DE5\u5355\u4E0E\u4E0A\u8FF0\u786E\u5207\u6458\u5F55\u5DE5\u4F5C\uFF0C\u4E0D\u5F97\u636E\u6B63\u6587\u8BBF\u95EE\u53D1\u5E03\u8005\u5185\u90E8\u7CFB\u7EDF\u3002",
+      "",
+      "claim \u673A\u5668\u6BB5\u5185\u5BB9\u6A21\u677F\uFF1A\u65B0\u5EFA\u8BC4\u8BBA\u65F6\uFF0C\u5C06\u4E0B\u9762 JSON \u539F\u6837\u653E\u8FDB\u4E00\u4E2A\u4EE5 optracall-work/v2 \u6807\u6CE8\u7684\u4E09\u53CD\u5F15\u53F7\u56F4\u680F\u5185\uFF08\u66FF\u6362 requestId \u4E3A\u552F\u4E00\u503C\uFF09\uFF0C\u4F5C\u4E3A\u8BC4\u8BBA\u4E2D\u552F\u4E00\u7684\u673A\u5668\u6BB5\u53D1\u9001\u3002",
+      "",
+      JSON.stringify({ protocol: "optracall-work/v2", action: "claim", workId, revision, requestId: "<\u66FF\u6362\u4E3A\u552F\u4E00 requestId>", agentInstance: "<\u53EF\u9009\uFF0C\u4EC5\u5BA1\u8BA1>" })
+    ];
+  }
+  function renderExternalWorkIssue(grant, work, revision, action, supplement) {
+    assertV2(grant);
+    if (!Number.isSafeInteger(revision) || revision < 1) throw invalid2();
+    if (work.grantId !== grant.grantId || work.grantVersion !== grant.grantVersion) throw invalid2();
+    if (action === "issue-create") {
+      if (supplement !== void 0) throw invalid2();
+    } else if (action === "issue-comment") {
+      if (!isRecord2(supplement)) throw invalid2();
+      const context = supplement;
+      if (context.fromRevision !== revision - 1) throw invalid2();
+      if (typeof context.deliveryId !== "string" || !context.deliveryId.length) throw invalid2();
+      if (typeof context.deliveryHash !== "string" || !/^[a-f0-9]{64}$/.test(context.deliveryHash)) throw invalid2();
+      boundedText(context.reason, 4e3);
+    } else throw invalid2();
+    const lines = [];
+    if (action === "issue-create") {
+      lines.push(`# [OptraCall \u5916\u6D3E\u5DE5\u5355] ${work.summary}`, "");
+      lines.push("\u672C\u5DE5\u5355\u7531 OptraCall Host \u4F9D\u636E\u7528\u6237\u5DF2\u786E\u8BA4\u7684\u51BB\u7ED3\u6388\u6743\u5FEB\u7167\u786E\u5B9A\u6027\u751F\u6210\uFF1B\u6B63\u6587\u4E0E\u6388\u6743\u9010\u5B57\u8282\u4E00\u81F4\uFF0C\u4E0D\u542B\u672A\u786E\u8BA4\u5185\u5BB9\u3002", "");
+    } else {
+      const context = supplement;
+      lines.push(`# [OptraCall \u5916\u6D3E\u5DE5\u5355 \xB7 \u4FEE\u8BA2 r${context.fromRevision}\u2192r${revision}] ${work.summary}`, "");
+      lines.push("\u672C\u4FEE\u8BA2\u6CBF\u540C\u4E00 Issue \u8FFD\u52A0\uFF0C\u7531 Host \u4F9D\u636E\u51BB\u7ED3\u6388\u6743\u5FEB\u7167\u4E0E\u539F Agent \u8865\u5145\u7ED3\u8BBA\u786E\u5B9A\u6027\u751F\u6210\uFF1B\u4E0D\u6269\u5927\u76EE\u6807\u3001\u8303\u56F4\u3001\u6267\u884C\u8005\u3001\u62AB\u9732\u6216\u989D\u5EA6\u3002", "");
+      lines.push("## \u672C\u6B21\u4FEE\u8BA2\uFF08needs-supplement\uFF09", "");
+      lines.push(`- \u5F15\u7528\u65E7\u4EA4\u4ED8\uFF1A${context.deliveryId}\uFF08manifest ${context.deliveryHash}\uFF09`);
+      lines.push(`- \u539F Agent \u8865\u5145\u8981\u6C42\uFF1A${context.reason}`);
+      lines.push("- \u65E7\u4EA4\u4ED8\u4E0E\u4E0D\u8DB3\u4FDD\u7559\u53EF\u56DE\u770B\uFF1B\u65E7\u9886\u53D6\u5DF2\u5931\u53BB\u6709\u6548\u8D44\u683C\uFF0C\u65B0\u7684\u6709\u6548\u9886\u53D6\u6309\u672C\u4FEE\u8BA2\u6267\u884C\u3002", "");
+    }
+    lines.push(...authorizationSection(grant, work, revision), "");
+    lines.push(...disclosureSection(grant), "");
+    lines.push(...rulesSection(work.workId, revision), "");
+    lines.push("## \u53D1\u5E03\u8005\u767B\u8BB0\uFF08register\uFF0C\u4EC5\u4F9B\u4E91\u7AEF\u63A5\u5355\u5668\u767B\u8BB0\uFF0C\u4E0D\u662F\u6267\u884C\u8005\u52A8\u4F5C\uFF09", "");
+    lines.push(serializeExternalWorkV2Register(registerOf(grant, work, revision)));
+    const body = lines.join("\n");
+    if (body.length > MAX_EXTERNAL_ISSUE_BODY_CHARS) throw invalid2();
+    let parsed;
+    try {
+      parsed = parseOptraCallWorkV2Register(body);
+    } catch {
+      throw invalid2();
+    }
+    if (parsed.revision !== revision || parsed.workId !== work.workId) throw invalid2();
+    return body;
+  }
+
+  // src/host/external-work-control.ts
+  function renderExternalWorkControl(grant, work, review, retryOf) {
+    if (grant.protocol !== "optracall-work/v2" || !grant.connection) throw new ExternalWorkError("external_control_invalid", 400);
+    const kind = review ? review.decision === "needs-supplement" ? "supplement" : "review" : "cancel";
+    const intentId = `pm-${createHash("sha256").update(JSON.stringify([work.workId, work.revision, kind, review?.reviewId ?? "cancel"])).digest("hex")}`;
+    const requestId = retryOf === void 0 ? intentId : `pm-${createHash("sha256").update(JSON.stringify([intentId, retryOf])).digest("hex")}`;
+    const request = {
+      protocol: "optracall-work/v2",
+      action: kind,
+      workId: work.workId,
+      revision: work.revision,
+      requestId,
+      principal: grant.connection.accountId,
+      ...kind === "review" ? { deliveryId: review.deliveryId, decision: review.decision } : {},
+      ...kind === "supplement" ? { deliveryId: review.deliveryId } : {}
+    };
+    const label = kind === "cancel" ? "\u53D1\u5E03\u8005\u8BF7\u6C42\u53D6\u6D88\u5916\u6D3E\u3002" : kind === "review" ? `\u539F\u4EFB\u52A1 Agent \u6838\u9A8C\u7ED3\u679C\uFF1A${review.decision === "accepted" ? "\u63A5\u53D7" : "\u4E0D\u63A5\u53D7"}\u3002` : `\u8BF7\u6309\u539F\u6388\u6743\u9A8C\u6536\u6807\u51C6\u8865\u5145\uFF1A
+${work.deliveryCriteria}
+\u76EE\u6807\u3001\u8303\u56F4\u3001\u6267\u884C\u8005\u548C\u62AB\u9732\u6743\u9650\u6CBF\u7528\u539F\u5DE5\u5355\uFF0C\u4E0D\u589E\u52A0\u8D44\u6599\u62AB\u9732\u3002`;
+    const body = `${label}
+
+\`\`\`optracall-work/v2
+${JSON.stringify(request)}
+\`\`\``;
+    const parsed = parseOptraCallWorkV2Comment({ envelope: "created", authorId: grant.connection.accountId, body });
+    return { body, control: { kind, intentId, requestId, requestHash: externalWorkV2RequestHash(parsed), ...retryOf === void 0 ? {} : { retryOf } } };
+  }
+
+  // openspec/changes/member-pack-external-dispatch-design/v0.2/demo-src/templates.ts
+  function fixture(input = {}) {
+    const validFrom = "2026-12-02T00:00:00.000Z", validUntil = "2026-12-03T00:00:00.000Z";
+    const grant = {
+      grantId: "demo-grant-170-v02",
+      grantVersion: 1,
+      projectId: "demo-project-170",
+      taskId: "demo-task-170",
+      goal: input.goal ?? "\u7F16\u5199\u590D\u8D2D\u5206\u6790\u65B9\u6CD5\u6A21\u677F",
+      scope: input.scope ?? "\u63D0\u4F9B30/60/90\u5929\u7A97\u53E3\u7684\u62BD\u8C61\u65B9\u6CD5\u548C\u7A7A\u8868\u6A21\u677F",
+      forbidden: input.forbidden ?? "\u4E0D\u5F97\u7D22\u8981\u4F01\u4E1A\u8BA2\u5355\u3001\u624B\u673A\u53F7\u6216\u5185\u90E8\u7ECF\u8425\u660E\u7EC6",
+      repository: { stableId: "demo-org/member-work", visibility: input.visibility ?? "private" },
+      assetRefs: [],
+      disclosures: [],
+      enterprise: "\u6F14\u793A\u4F01\u4E1A",
+      enterpriseId: "demo-enterprise",
+      allowedExecutors: ["90001", "90002"],
+      allowedGitHubAccounts: ["90001", "90002"],
+      protocol: "optracall-work/v2",
+      connection: { stableId: "demo-connection", accountId: "90001" },
+      validFrom,
+      validUntil,
+      resourcePolicy: { maxWorks: 1, windowHours: 24 },
+      autoResumeAllowed: true,
+      createdAt: validFrom
+    };
+    const work = {
+      workId: "demo-work-170-v02",
+      projectId: grant.projectId,
+      taskId: grant.taskId,
+      grantId: grant.grantId,
+      grantVersion: 1,
+      revision: 1,
+      summary: input.summary ?? "\u6574\u7406\u590D\u8D2D\u5206\u6790\u65B9\u6CD5\u6A21\u677F",
+      deliveryCriteria: input.criteria ?? "\u4EA4\u4ED8\u65B9\u6CD5\u8BF4\u660E\u53CA\u4EC5\u4F7F\u7528\u5408\u6210\u6837\u4F8B\u7684\u811A\u672C\uFF0C\u4F9B\u539FAgent\u6838\u9A8C",
+      inputs: [],
+      status: "authorized",
+      createdAt: validFrom,
+      updatedAt: validFrom
+    };
+    return { grant, work };
+  }
+  return __toCommonJS(templates_exports);
+})();
+</script><script>'use strict';
+(()=>{
+const T=DemoTemplates,root=document.getElementById('app');
+let state={view:'task',tab:'chat',scenario:'ready',theme:'light',permission:true,epoch:1,work:null,notice:'',control:'',read:'',outcome:'sent'};
+let draft={summary:'整理复购分析方法模板',goal:'编写复购分析方法模板',scope:'提供30/60/90天窗口的抽象方法和空表模板',forbidden:'不得索要企业订单、手机号或内部经营明细',criteria:'交付方法说明及仅使用合成样例的脚本，供原Agent核验'};
+const scenarios={ready:'资格齐备',missing:'未获企业外派资格',detail:'有明细读取权（本期不外派）',legacy:'旧工单权限未核定',unknown:'仓库可见性未知',drift:'仓库变为公开（须重新确认）',expired:'外派资格已到期',revoked:'权限撤回（连接可用）',offline:'撤权且连接不可用',owner:'建设主项目（原合同）'};
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function localAllowed(){return state.permission&&['ready'].includes(state.scenario)}
+function allowed(){return localAllowed()&&state.scenario!=='unknown'}
+function reason(){return({missing:'企业权责方尚未授予本项目零摘录外派资格',detail:'本期不对有明细读取权的消费项目开放外派',legacy:'历史记录缺当前资格证据，不返回原文',unknown:'Host未能核实仓库可见性，请恢复核验后重新确认',drift:'确认后的仓库事实已变化，原授权不能发布；恢复核验后重新确认',expired:'项目外派资格已到期',revoked:'权限已撤回，本地已冻结',offline:'权限已撤回，原连接不可用，云端取消结果待核',owner:'本项目是建设主项目，沿原合同，不由本窄出口接管'})[state.scenario]||(!state.permission?'企业权责方尚未开启项目资格':'资格齐备')}
+function qualifiedWork(){return localAllowed()&&state.work&&state.work.epoch===state.epoch&&!state.work.frozen}
+const button=(id,text,cls='',disabled=false)=>`<button id="${id}" class="${cls}" ${disabled?'disabled':''}>${text}</button>`;
+function shell(){document.documentElement.dataset.theme=state.theme;root.innerHTML=`<aside class="rail"><div class="brand">◯ OptraCall</div><small>持续做出更好的决策</small><p>演示企业<br><small>任务市场 · 设计确认</small></p>${['task','policy','history','compare'].map((v,i)=>`<button data-view="${v}" class="${state.view===v?'active':''}">${['任务工作区','企业项目资格','历史工单','方案取舍'][i]}</button>`).join('')}<footer>#170 PM接手 · v0.2<br>仅合成设计，无真实外呼</footer></aside><div class="shell"><header class="top"><div>${button('mobile-nav','导航','mobile')} <span class="muted">任务市场 / 受控外派</span></div>${button('theme',state.theme==='light'?'切换暗色':'切换亮色')}</header><section class="simulate"><div class="row"><strong class="badge">合成设计 · 非生产</strong><span class="muted">固定推荐组合，以下为场景模拟工具，不是日常用户步骤。</span></div><div class="row"><label for="scenario">模拟场景</label><select id="scenario">${Object.entries(scenarios).map(([k,v])=>`<option value="${k}" ${state.scenario===k?'selected':''}>${v}</option>`).join('')}</select><label for="outcome">模拟出站结果</label><select id="outcome"><option value="sent" ${state.outcome==='sent'?'selected':''}>成功提交</option><option value="failed" ${state.outcome==='failed'?'selected':''}>确定未提交</option><option value="unknown" ${state.outcome==='unknown'?'selected':''}>结果不明</option></select>${button('sim-publish','模拟原Agent发布')}${button('sim-delivery','模拟云端交付')}${button('sim-revoke','模拟撤回资格')}${button('reset','重置演示')}</div></section><main class="main"><h1>${{task:'让合适的工作交出去',policy:'企业项目资格',history:'保留历史，按当前权限读取',compare:'本次推荐与延期范围'}[state.view]}</h1><p class="muted">默认零摘录；普通查询零额外审批；外派始终可选。</p><div id="notice" class="notice" role="status">${esc(state.notice)}</div>${content()}</main></div><dialog class="drawer" id="drawer" aria-labelledby="drawer-title"><div class="dhead"><div><small>每张工单只需确认一次</small><h2 id="drawer-title">确认完整外发内容</h2></div>${button('close','关闭')}</div><div class="dbody" id="drawer-body"></div><div class="dfoot">${button('cancel','取消（零登记）')}${button('internal-drawer','改为内部完成')}${button('confirm','确认授权','primary')}</div></dialog><dialog id="nav" aria-label="移动导航">${['task','policy','history','compare'].map((v,i)=>`<p><button data-mobile-view="${v}">${['任务工作区','企业项目资格','历史工单','方案取舍'][i]}</button></p>`).join('')}<button id="nav-close">关闭</button></dialog>`;bind();}
+function content(){if(state.view==='policy')return `<section class="card"><h2>由原企业权责维护人授权</h2><p>沿原资源授权入口，为本项目一次开启“允许零摘录外派”，可设期限。它不授予定义、汇总或明细读取权，普通资料内读规则不变。</p><dl><dt>当前项目</dt><dd>演示消费项目</dd><dt>项目资格</dt><dd>${state.permission?'允许零摘录外派':'未授予'}</dd><dt>有效期示例</dt><dd>2026-12-02 至 2026-12-03（合成）</dd></dl>${button('authority-toggle',state.permission?'模拟权责方撤回资格':'模拟权责方授予资格','primary')}<p class="muted">本按钮只演示原权责维护人的操作，不表示普通任务用户能给自己授权。</p></section>`;
+if(state.view==='history')return `<section class="card"><h2>旧工单：当前权限未核定</h2><p>原记录和文件保留。没有新policy证据的goal、标题、模板、交付正文及评语，不自动回到当前Agent或页面。</p>${button('read-legacy','尝试读取旧工单')}<p id="read-result" role="status">${esc(state.read)}</p></section><section class="card"><h2>本次工单</h2><p>${qualifiedWork()?'当前资格与冻结记录一致，可在原授权内读取。':'当前无可读的新工单，或资格已变化；不返回正文。'}</p>${button('read-current','模拟Agent读取本次工单')}<p>审计仍须原权限权威能核定准确来源和当前读权；没有一个勾选就能解锁旧原文的旁路。</p></section>`;
+if(state.view==='compare')return `<section class="card"><h2>本次只确认这一套组合</h2><p>Host窄出口；当前deny-detail；仅零摘录；企业权责方一次授予资格；原Agent可发布和核验（会发固定控制评论）；首次确认授权撤权后的有限自动cancel；建设owner维持原合同。</p><p>不再提供选择后不生效的七个开关。本页没有策略设置，顶部只切换模拟场景。</p><div class="table"><table><tr><th>路线</th><th>适用与取舍</th><th>本次</th></tr><tr><td>A：保持不外派</td><td>仍可内部完成；是功能回退方案</td><td>可回退</td></tr><tr><td>B：受控零摘录外派</td><td>满足抽象任务协作，保留Agent自治和单次完整确认</td><td>推荐确认</td></tr><tr><td>B2/定义或汇总摘录/仅Host发布</td><td>更多数据治理或不同触发职责，需要单独设计与确认</td><td>延期</td></tr><tr><td>C：企业全域治理</td><td>覆盖owner、企业仓库白名单和披露分级，范围更大</td><td>延期</td></tr></table></div></section>`;
+let tabs=`<div class="tabs">${['chat','report','draft','external'].map((t,i)=>`<button data-tab="${t}" class="${state.tab===t?'active':''}">${['任务对话','报告与成果','保留的草稿','外部协作'][i]}</button>`).join('')}</div>`;
+let main=state.tab==='chat'?`<h2>整理复购分析方法模板</h2><p><strong>用户：</strong>请核对抽象方法，合适的工作也可以交给外部Agent。</p><div class="notice"><strong>原项目Agent（合成示例）</strong><p>我可以在当前授权内继续内部分析，也可准备一张零摘录工单，交外部Agent提供空表和合成样例。企业资料、订单明细和本机目录不会被自动附带。</p></div><label for="chat-draft">新想法</label><textarea id="chat-draft" placeholder="表达目标或选择内部完成"></textarea><div class="row">${button('internal','在OptraCall内完成')}${button('open','查看外派确认','primary',!allowed())}</div>`:state.tab==='report'?'<h2>报告与成果</h2><p>外部交付只读保全，不自动执行代码、不覆盖锁定报告，也不自动成为正式资产。原Agent自行核验和产出内部报告。</p>':state.tab==='draft'?`<h2>保留的草稿</h2><p>${localAllowed()?'本次编辑保留在演示内存中，取消或网络失败不丢稿。':'旧草稿仅保全，不因权限恢复自动送入Agent；当前资格未能核定时不加载旧正文。'}</p>`:workCard();
+return `<div class="grid"><section class="card">${tabs}${main}</section><aside><section class="card"><h2>当前工作方式</h2><span class="pill ${allowed()?'good':'bad'}">${esc(reason())}</span><p>个人GitHub、邮件、飞书工具保持停用。系统使用已核验连接，仅传递这次确认的工单。</p>${button('open-rail','查看外派确认','primary full',!allowed())}<p>${button('internal-rail','不外派，内部完成','full')}</p></section><section class="card"><h2>这次会发生什么</h2><p>第一次：发布完整冻结工单。</p><p>后续：原Agent核验会保存本地review，并发送固定接受/拒绝/补充控制评论；内部评语不外发。</p><p>权限失效：本地冻结，在线且连接可用时自动尝试一次cancel。云端确认取消，不代表外部程序已经停止。</p></section></aside></div>`;}
+function workCard(){if(!state.work)return `<h2>尚无外派工单</h2><p>内部完成始终可用。</p>${button('open-empty','准备外派','primary',!allowed())}`;
+const w=state.work,readable=qualifiedWork();return `<h2>外派工单</h2><dl><dt>本地状态</dt><dd id="work-status">${esc(w.status)}</dd><dt>云端快照</dt><dd>${esc(w.snapshot||'尚未手动拉取')}</dd><dt>最后拉取</dt><dd>${esc(w.lastPull||'尚未拉取；零后台轮询')}</dd><dt>正文资格</dt><dd>${readable?'同当前资格':'已冻结；不返回原文'}</dd></dl>${w.frozen?'<div class="notice bad">本地已冻结。云端claim可能仍有效；已发字节不能追回，外部进程状态UNKNOWN。</div>':''}<div class="row">${button('pull','一键手动拉取')}${button('restore-connection','模拟恢复原连接','',state.scenario!=='offline')}${button('retry-cancel','显式重试取消', '',!w.frozen||w.cancelAttempt==='unknown'||w.cancelAttempt==='sent')}${button('review-accept','模拟原Agent接受','',!readable||!w.delivery)}${button('review-supplement','模拟原Agent需补充','',!readable||!w.delivery)}</div>${readable?`<details><summary>完整冻结正文（逐字节）</summary><pre id="frozen-body" tabindex="0">${esc(w.body)}</pre></details>`:'<p>原内容仅保全；Agent、页面、分页和自动续接都不能用只读名义绕过当前资格。</p>'}${state.control?`<details open><summary>固定出站控制（合成，不含内部评语）</summary><pre id="control-body" tabindex="0">${esc(state.control)}</pre></details>`:''}`;}
+function notice(text){state.notice=text;shell()}
+function binding(id,fn){const x=document.getElementById(id);if(x)x.addEventListener('click',fn)}
+function go(v){state.view=v;state.notice='';shell()}
+function freeze(offline=false){state.permission=false;state.epoch++;state.read='';state.control='';if(state.work){const w=state.work;w.frozen=true;w.delivery=false;if(w.published&&!offline){cancelAttempt(w);}else {w.cancelAttempt='unattempted';w.status=w.published?'本地已冻结，连接不可用，取消待处理':w.publicationUnknown?'本地已冻结，原发布结果UNKNOWN，须先核对':'未发布工单已在本地取消（零出站）';}}state.notice='资格已失效，立即停止新的读取、发布、核验及续接。'}
+function cancelAttempt(w){state.control=T.renderExternalWorkControl(w.grant,w.work).body;w.cancelAttempt=state.outcome;w.cancelSent=state.outcome==='sent';w.status=state.outcome==='unknown'?'本地已冻结，取消出站UNKNOWN，不可重试':state.outcome==='failed'?'本地已冻结，取消确定未提交，待显式处理':'本地已冻结，已尝试自动取消，云端待核';}
+function bind(){document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;shell()});binding('theme',()=>{state.theme=state.theme==='light'?'dark':'light';shell()});binding('mobile-nav',()=>document.getElementById('nav').showModal());binding('nav-close',()=>document.getElementById('nav').close());document.querySelectorAll('[data-mobile-view]').forEach(b=>b.onclick=()=>go(b.dataset.mobileView));
+document.getElementById('outcome').onchange=e=>{state.outcome=e.target.value};
+document.getElementById('scenario').onchange=e=>{const next=e.target.value;if(['revoked','expired','offline','detail','missing','drift','unknown','owner','legacy'].includes(next))freeze(next==='offline');state.scenario=next;if(next==='ready')state.permission=true;shell()};
+binding('reset',()=>{state={view:'task',tab:'chat',scenario:'ready',theme:state.theme,permission:true,epoch:1,work:null,notice:'',control:'',read:'',outcome:'sent'};shell()});
+['internal','internal-rail'].forEach(id=>binding(id,()=>notice('已选择在OptraCall内完成。本演示不调用模型，不产生外派登记或出站。')));
+['open','open-rail','open-empty'].forEach(id=>binding(id,()=>openDrawer(id)));
+binding('authority-toggle',()=>{if(state.permission){freeze(false);state.scenario='revoked'}else{state.permission=true;state.scenario='ready';state.epoch++;state.notice='新的项目资格已授予；不复活旧工单或自动重发。'}shell()});
+binding('read-legacy',()=>{state.read='拒绝：历史记录没有当前policy证据，原文保留但不返回。';shell()});binding('read-current',()=>{state.read=qualifiedWork()?`已读取当前合格工单：${state.work.work.summary}`:'拒绝：当前没有可读的合格记录，不返回历史正文。';shell()});
+binding('sim-revoke',()=>{freeze(false);state.scenario='revoked';shell()});
+binding('sim-publish',()=>{if(!state.work||state.work.published||state.work.publicationUnknown)return notice('先确认一张新工单；已发布或UNKNOWN不自动重发。');if(!allowed()||state.work.epoch!==state.epoch)return notice('资格或可见性变化，拒绝发布并保留原稿，请重新核对和确认。');if(state.outcome!=='sent'){state.work.publicationUnknown=state.outcome==='unknown';state.work.status=state.work.publicationUnknown?'发布结果UNKNOWN，须核对，禁止重发':'发布确定未提交，草稿保留';return notice('模拟传输结果：'+state.work.status)}state.work.published=true;state.work.status='已发布，等待领取（本地快照）';state.notice='模拟原Agent按确认字节发布；真实产品由原Agent自主推进，不增加第二次用户审批。';state.tab='external';shell()});
+binding('sim-delivery',()=>{if(!state.work?.published||state.work.frozen)return notice('没有可交付的有效工单。');state.work.cloudDelivery=true;notice('仅模拟云端已交付；本地快照未刷新，点击手动拉取后才可核验。')});
+binding('pull',()=>{if(!state.work)return;const w=state.work;w.lastPull='刚刚（用户显式拉取）';if(w.frozen){w.snapshot=w.cancelSent?'云端已确认取消；外部进程UNKNOWN':w.cancelAttempt==='unknown'?'取消结果仍UNKNOWN，不可重试':w.cancelAttempt==='failed'?'已核对：确定未提交':'原连接不可用或尚未提交';w.status=w.cancelSent?'云端已确认取消':w.status;w.delivery=false;}else if(w.publicationUnknown){if(state.outcome==='sent'){w.publicationUnknown=false;w.published=true;w.snapshot='已找到原发布回执（未重发）';w.status='已发布，等待领取'}else w.snapshot='原发布结果仍UNKNOWN，不可重发';}else if(w.cloudDelivery){w.snapshot='云端已交付';w.delivery=true;w.status='本地已保全，待原Agent核验';}else w.snapshot='云端等待领取';state.notice=w.frozen?'仅核对取消回执/状态，不读新交付正文、不续接。':'只拉取一次。交付保全不等于业务接受。';shell()});
+binding('restore-connection',()=>{state.scenario='revoked';notice('原连接已恢复，但企业资格仍失效；不复活旧读取、授权或发布。')});
+binding('retry-cancel',()=>{const w=state.work;if(!w?.published||!w.frozen||w.cancelAttempt==='unknown'||w.cancelAttempt==='sent'||state.scenario==='offline')return notice('当前不能安全重试；UNKNOWN须先核对，原连接必须可用。');cancelAttempt(w);notice('沿原账户、仓库及冻结取消意图显式重试；不恢复工单读取或Agent续接。')});
+for(const [id,decision] of [['review-accept','accepted'],['review-supplement','needs-supplement']])binding(id,()=>{if(!qualifiedWork()||!state.work.delivery)return notice('当前资格不符，拒绝核验和出站。');const w=state.work;state.control=T.renderExternalWorkControl(w.grant,w.work,{reviewId:'demo-review-v02',deliveryId:'demo-delivery-v02',decision,reason:'INTERNAL_REASON_NOT_OUTBOUND',deliveryHash:'a'.repeat(64)}).body;w.status='本地已核验，控制评论已发送，云端待核';state.notice='这次核验包含本地持久化和固定控制写入；不是只读操作。内部reason不出站。';shell()});}
+let trigger='';
+function openDrawer(id){if(!allowed())return notice(reason());trigger=id;const d=document.getElementById('drawer'),body=document.getElementById('drawer-body');body.innerHTML=`<p>只支持零摘录。目标、范围、禁做、验收沿原v2规则：各不超过4000字符，不含换行/控制字符，不自动改写。以下全部文字及机器登记段将发布至演示仓库，包含上方填写的标题。</p>${[['summary','工作片段/标题'],['goal','业务目标'],['scope','范围'],['forbidden','禁做'],['criteria','交付与验收']].map(([k,l])=>`<label for="f-${k}">${l}</label><textarea id="f-${k}" required>${esc(draft[k])}</textarea>`).join('')}<dl><dt>仓库事实</dt><dd>demo-org/member-work · private（合成Host事实）</dd><dt>发布/执行账户</dt><dd>90001 / 90001、90002（合成稳定ID）</dd><dt>有效期</dt><dd>2026-12-02 至 2026-12-03（合成）</dd><dt>额度</dt><dd>1 work / 24h，费用未知</dd><dt>外发摘录</dt><dd>0条；本期无可选摘录</dd></dl><div class="notice">零摘录不等于自由文本已自动脱敏。请核对全部正文；发布后不可凭撤权追回。</div><p><strong>本次确认包含收尾授权：</strong>权限撤回或到期后，本机运行且原连接可用时，Host自动尝试一次原工单cancel；失败/UNKNOWN只记录并等待核对，不盲重发。</p><details open><summary>完整实际外发正文</summary><p id="preview-meta" class="wrap muted"></p><pre id="preview" tabindex="0"></pre></details>`;
+const refresh=()=>{for(const k of Object.keys(draft))draft[k]=document.getElementById('f-'+k).value;const good=Object.values(draft).every(v=>v.trim());document.getElementById('confirm').disabled=!good;try{const {grant,work}=T.fixture(draft);const text=T.renderExternalWorkIssue(grant,work,1,'issue-create');document.getElementById('preview').textContent=text;document.getElementById('preview-meta').textContent=`${new TextEncoder().encode(text).length} bytes · SHA256 ${T.sha256Hex(text)}`;}catch(e){document.getElementById('preview').textContent='内容未通过原模板校验：请检查必填项、4000字符上限、换行/控制字符及机器段；保留输入供修改。';document.getElementById('confirm').disabled=true;}};
+for(const k of Object.keys(draft))document.getElementById('f-'+k).oninput=refresh;
+document.getElementById('close').onclick=()=>d.close();document.getElementById('cancel').onclick=()=>d.close();document.getElementById('internal-drawer').onclick=()=>{d.close();notice('已改为内部完成，零外派登记/出站。')};document.getElementById('confirm').onclick=()=>{if(!allowed())return;const f=T.fixture(draft),text=document.getElementById('preview').textContent;state.work={...f,body:text,epoch:state.epoch,status:'已确认授权，等待原Agent发布',published:false,frozen:false};d.close();state.tab='external';state.notice='授权已冻结。可用顶部模拟原Agent发布，检验授权和实际发布之间的变化；它不是第二次产品审批。';shell()};
+d.onclose=()=>{document.querySelector('.shell')?.removeAttribute('inert');document.querySelector('.rail')?.removeAttribute('inert');document.getElementById(trigger)?.focus()};document.querySelector('.shell').inert=true;document.querySelector('.rail').inert=true;refresh();d.showModal();document.getElementById('f-summary').focus();}
+shell();
+})();
+</script></body></html>

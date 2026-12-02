@@ -1,0 +1,14 @@
+{
+  "scope": "Synthetic design Demo only; not product permission/security/platform proof",
+  "node": "v25.9.0",
+  "checks": [
+    {
+      "name": "canonical default and edited Unicode preview equal actual Node renderer byte/hash/register",
+      "result": "FAIL",
+      "error": "ExternalWorkError: 外派业务记录操作未能完成。"
+    }
+  ],
+  "layouts": 0,
+  "pageErrors": [],
+  "outsideRequests": []
+}

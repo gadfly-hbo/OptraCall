@@ -1,0 +1,23 @@
+{
+  "role": "synthetic design only; no runtime changes",
+  "base": "c6372fcf1ea80d151ec98c5cd17cb216de7d3f92",
+  "sources": [
+    {
+      "path": "src/host/external-work-issue.ts",
+      "sha256": "134f162f14cd7be3d0683f7a705f8605170dc3ceb0450fbe7fefe9228ac76f12"
+    },
+    {
+      "path": "src/host/external-work-control.ts",
+      "sha256": "ea89fc9ff654edd2537a4574c8222d4a5e55e897b324e28ea749d74211cc3b16"
+    },
+    {
+      "path": "src/host/external-work-v2.ts",
+      "sha256": "a677ba136c22bc66f5c7deecebf0cc23e8d516b4f16a227d758b3b87bd60c274"
+    },
+    {
+      "path": "src/host/external-work-types.ts",
+      "sha256": "e9beb72fd55d2aa55bacb5ab1518727945c7f264e499f811cc2949f3737b8099"
+    }
+  ],
+  "htmlSha256": "2858713a330b2297ec487929eaada3c8fdd19d2b7b0fa0944381d464fdcc0a7a"
+}

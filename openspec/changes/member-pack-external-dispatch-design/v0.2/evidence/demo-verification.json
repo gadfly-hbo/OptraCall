@@ -1,0 +1,49 @@
+{
+  "scope": "Synthetic design Demo only; not product permission/security/platform proof",
+  "node": "v25.9.0",
+  "checks": [
+    {
+      "name": "canonical default and edited Unicode preview equal actual Node renderer byte/hash/register",
+      "result": "PASS"
+    },
+    {
+      "name": "cancel/internal/Escape preserve draft and create no work; focus returns",
+      "result": "PASS"
+    },
+    {
+      "name": "qualification failures block entry; original owner shown as outside narrow scope",
+      "result": "PASS"
+    },
+    {
+      "name": "post-confirm visibility drift/unknown refuses original publication; no silent mutation",
+      "result": "PASS"
+    },
+    {
+      "name": "cloud delivery requires manual pull; review and supplement are writes without local reason",
+      "result": "PASS"
+    },
+    {
+      "name": "revocation hides read bodies, auto-cancel only, audit pull never admits delivery, no revival",
+      "result": "PASS"
+    },
+    {
+      "name": "offline cancellation waits for original connection and explicit action",
+      "result": "PASS"
+    },
+    {
+      "name": "UNKNOWN cancel blocks retry; definite no-submit can explicitly retry",
+      "result": "PASS"
+    },
+    {
+      "name": "UNKNOWN publication cannot repeat; pull can find original receipt without resend",
+      "result": "PASS"
+    },
+    {
+      "name": "three widths x two themes x all pages/drawer have no document overflow",
+      "result": "PASS"
+    }
+  ],
+  "layouts": 30,
+  "pageErrors": [],
+  "outsideRequests": []
+}
