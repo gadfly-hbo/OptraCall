@@ -1,0 +1,17 @@
+{
+  "candidate": {
+    "instanceId": "34d4f98b-9875-4fc5-a087-4af6491d8b76",
+    "pid": 491864,
+    "codeRoot": "/workspace/ui181-independent/checkout-c3",
+    "version": "0.1.0-mvp.4",
+    "commit": "6670ed4537af3b37f0e5849921e1e64a3249748c",
+    "tree": "69d799ccb79960449a6fa33c61ffdbed1bd90448",
+    "builtAt": "2026-12-02T12:31:55.651Z",
+    "dirty": false
+  },
+  "comparedTo": "9cb05ba732b55413fbdb3fff095860de95cb93d0",
+  "states": 100,
+  "failures": [],
+  "pageerrors": [],
+  "overflows": []
+}

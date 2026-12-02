@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "phase": "candidate-c3",
+      "width": 1440,
+      "theme": "light",
+      "primary": {
+        "foreground": "rgb(246, 245, 250)",
+        "background": "rgb(101, 80, 201)",
+        "text": "保存候选、明确采纳 G/S 并创建 Case",
+        "disabled": false
+      },
+      "draftRestored": true,
+      "value": "合成草稿复核-candidate-c3-1440-light"
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1440,
+      "theme": "dark",
+      "primary": {
+        "foreground": "rgb(23, 22, 30)",
+        "background": "rgb(183, 167, 255)",
+        "text": "保存候选、明确采纳 G/S 并创建 Case",
+        "disabled": false
+      },
+      "draftRestored": true,
+      "value": "合成草稿复核-candidate-c3-1440-dark"
+    }
+  ]
+}

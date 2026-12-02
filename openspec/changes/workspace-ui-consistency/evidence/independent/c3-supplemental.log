@@ -1,0 +1,13 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('combobox', { name: '项目页事项范围' })[22m
+
+    at /workspace/ui181-independent/supplemental-c3.mjs:13:140 {
+  name: 'TimeoutError'
+}
+
+Node.js v25.9.0

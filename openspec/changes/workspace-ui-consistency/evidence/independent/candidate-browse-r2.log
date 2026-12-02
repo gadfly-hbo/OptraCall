@@ -1,0 +1,316 @@
+{
+  "phase": "candidate",
+  "pages": 100,
+  "errors": [],
+  "overflows": [],
+  "httpAssets": [
+    {
+      "path": "assets/favicon-E4MYU2T6.svg",
+      "status": 200,
+      "match": true
+    },
+    {
+      "path": "assets/main-VMBCVREA.js",
+      "status": 200,
+      "match": true
+    },
+    {
+      "path": "assets/main-Z5XKQLGI.css",
+      "status": 200,
+      "match": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "match": true
+    }
+  ],
+  "interactions": [
+    {
+      "check": "fresh-default",
+      "width": 1440,
+      "requestedTheme": "light",
+      "actual": "light"
+    },
+    {
+      "check": "case-project-scope",
+      "width": 1440,
+      "theme": "light",
+      "containsA": false,
+      "containsB": false
+    },
+    {
+      "check": "project-search",
+      "visibleA": "合成项目B：独立数据范围\n独立项目 · 无关联 Case",
+      "rows": 1
+    },
+    {
+      "check": "project-independent-filter",
+      "rows": 1,
+      "text": [
+        "合成项目B：独立数据范围独立项目 · 无关联 Case"
+      ]
+    },
+    {
+      "check": "prepare-return-draft",
+      "width": 1440,
+      "theme": "light",
+      "value": "合成独立复核草稿：保留原输入与目标范围"
+    },
+    {
+      "check": "task-actions",
+      "labels": [
+        "新建项目",
+        "主导航⌄",
+        "工作台首页",
+        "Decision Case",
+        "基础建设总览›",
+        "战略选择",
+        "目标管理",
+        "语义资产",
+        "分析资产",
+        "项目空间 (2)⌄",
+        "›",
+        "合成项目B：独立数据范围",
+        "＋",
+        "重命名",
+        "归档项目",
+        "合成任务B：独立项目归属",
+        "⌄",
+        "合成项目A：工作区统一",
+        "＋",
+        "重命名",
+        "归档项目",
+        "合成任务A：保留工作区操作",
+        "已归档项目 (0)›",
+        "设置",
+        "中／EN",
+        "",
+        "分析",
+        "决策",
+        "搜索工作区/",
+        "",
+        "帮助",
+        "",
+        "返回原页面",
+        "01快速开始",
+        "02从战略讨论到具体目标与 Case",
+        "03设置与选择模型",
+        "04网络检索",
+        "05Case、项目与任务怎么用",
+        "06上传资料与查看文件",
+        "07任务、背景与结果检查",
+        "08需求梳理与 RAP 契约",
+        "09起草、审核和启用指标体系",
+        "10关联报告，记录决定与本地模拟",
+        "11提供后续反馈，形成经验草案",
+        "12跟读六店零售合成案例",
+        "13停止、保存、归档和恢复",
+        "14当前能力与未接入范围",
+        "15常见问题与反馈",
+        "← 上一章",
+        "下一章 →",
+        "← 原项目",
+        "任务对话",
+        "报告与成果",
+        "保留的草稿",
+        "外部协作",
+        "1资料准备上传或查看项目文件",
+        "2需求梳理可选 · 整理分析目标",
+        "3分析对话可直接开始",
+        "4结果与审查查看报告与审查记录",
+        "归档此任务",
+        "查看项目共用约定",
+        "局部需求与 RAP",
+        "报告与 PPT 生成",
+        "PPT 精修与原版本",
+        "方案比较与经营推演",
+        "预测模型与原注册表",
+        "任务能力与显式启用",
+        "项目资料与连接授权",
+        "放大对话",
+        "刷新可检索目录",
+        "清空本轮企业材料",
+        "刷新历史来源记录",
+        "刷新项目数据提供历史",
+        "synthetic-no-model⌄",
+        "＋ 文件",
+        "",
+        "收起对话",
+        "管理 GitHub 连接",
+        "管理 Gmail 连接",
+        "管理 腾讯邮箱 连接",
+        "管理 飞书 连接",
+        "/tools",
+        "/skills",
+        "/session",
+        "/tree",
+        "/compact",
+        "/reload",
+        "交给下一 Task",
+        "项目需求与任务方案",
+        "本次分析已结束，提取方法",
+        "仅整理本次已有材料",
+        "查看报告与依据",
+        "审查结论与建议",
+        "准备增量验证",
+        "带着本任务去核对新增 Case",
+        "请原 Agent 准备建议",
+        "在 OptraCall 内完成",
+        "通过 GitHub 外派",
+        "打开报告 ↗",
+        "查看草稿",
+        "查看依据"
+      ]
+    },
+    {
+      "check": "reload-default",
+      "width": 1440,
+      "previousTheme": "light",
+      "actual": "light"
+    },
+    {
+      "check": "fresh-default",
+      "width": 1440,
+      "requestedTheme": "dark",
+      "actual": "light"
+    },
+    {
+      "check": "case-project-scope",
+      "width": 1440,
+      "theme": "dark",
+      "containsA": false,
+      "containsB": false
+    },
+    {
+      "check": "prepare-return-draft",
+      "width": 1440,
+      "theme": "dark",
+      "value": "合成独立复核草稿：保留原输入与目标范围"
+    },
+    {
+      "check": "reload-default",
+      "width": 1440,
+      "previousTheme": "dark",
+      "actual": "light"
+    },
+    {
+      "check": "fresh-default",
+      "width": 1024,
+      "requestedTheme": "light",
+      "actual": "light"
+    },
+    {
+      "check": "case-project-scope",
+      "width": 1024,
+      "theme": "light",
+      "containsA": false,
+      "containsB": false
+    },
+    {
+      "check": "prepare-return-draft",
+      "width": 1024,
+      "theme": "light",
+      "value": ""
+    },
+    {
+      "check": "reload-default",
+      "width": 1024,
+      "previousTheme": "light",
+      "actual": "light"
+    },
+    {
+      "check": "fresh-default",
+      "width": 1024,
+      "requestedTheme": "dark",
+      "actual": "light"
+    },
+    {
+      "check": "case-project-scope",
+      "width": 1024,
+      "theme": "dark",
+      "containsA": false,
+      "containsB": false
+    },
+    {
+      "check": "prepare-return-draft",
+      "width": 1024,
+      "theme": "dark",
+      "value": "合成独立复核草稿：保留原输入与目标范围"
+    },
+    {
+      "check": "reload-default",
+      "width": 1024,
+      "previousTheme": "dark",
+      "actual": "light"
+    },
+    {
+      "check": "fresh-default",
+      "width": 390,
+      "requestedTheme": "light",
+      "actual": "light"
+    },
+    {
+      "check": "case-project-scope",
+      "width": 390,
+      "theme": "light",
+      "containsA": false,
+      "containsB": false
+    },
+    {
+      "check": "prepare-return-draft",
+      "width": 390,
+      "theme": "light",
+      "value": ""
+    },
+    {
+      "check": "mobile-focus-escape",
+      "width": 390,
+      "theme": "light",
+      "focusInside": true,
+      "tabInside": true,
+      "dialogOpen": 0,
+      "focusReturn": true
+    },
+    {
+      "check": "reload-default",
+      "width": 390,
+      "previousTheme": "light",
+      "actual": "light"
+    },
+    {
+      "check": "fresh-default",
+      "width": 390,
+      "requestedTheme": "dark",
+      "actual": "light"
+    },
+    {
+      "check": "case-project-scope",
+      "width": 390,
+      "theme": "dark",
+      "containsA": false,
+      "containsB": false
+    },
+    {
+      "check": "prepare-return-draft",
+      "width": 390,
+      "theme": "dark",
+      "value": ""
+    },
+    {
+      "check": "mobile-focus-escape",
+      "width": 390,
+      "theme": "dark",
+      "focusInside": true,
+      "tabInside": true,
+      "dialogOpen": 0,
+      "focusReturn": true
+    },
+    {
+      "check": "reload-default",
+      "width": 390,
+      "previousTheme": "dark",
+      "actual": "light"
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "results": [
+    {
+      "phase": "candidate-c3",
+      "width": 1440,
+      "theme": "light",
+      "scope": "issue-a",
+      "names": [
+        "合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题"
+      ],
+      "expected": 1,
+      "file": "bound-issue-a-1440-light.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1440,
+      "theme": "light",
+      "scope": "issue-b",
+      "names": [
+        "合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围"
+      ],
+      "expected": 1,
+      "file": "bound-issue-b-1440-light.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1440,
+      "theme": "light",
+      "scope": "whole",
+      "names": [
+        "合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题",
+        "合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围"
+      ],
+      "expected": 2,
+      "file": "bound-whole-1440-light.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1440,
+      "theme": "dark",
+      "scope": "issue-a",
+      "names": [
+        "合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题"
+      ],
+      "expected": 1,
+      "file": "bound-issue-a-1440-dark.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1440,
+      "theme": "dark",
+      "scope": "issue-b",
+      "names": [
+        "合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围"
+      ],
+      "expected": 1,
+      "file": "bound-issue-b-1440-dark.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1440,
+      "theme": "dark",
+      "scope": "whole",
+      "names": [
+        "合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题",
+        "合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围"
+      ],
+      "expected": 2,
+      "file": "bound-whole-1440-dark.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1024,
+      "theme": "light",
+      "scope": "issue-a",
+      "names": [
+        "合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题"
+      ],
+      "expected": 1,
+      "file": "bound-issue-a-1024-light.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1024,
+      "theme": "light",
+      "scope": "issue-b",
+      "names": [
+        "合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围"
+      ],
+      "expected": 1,
+      "file": "bound-issue-b-1024-light.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1024,
+      "theme": "light",
+      "scope": "whole",
+      "names": [
+        "合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题",
+        "合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围"
+      ],
+      "expected": 2,
+      "file": "bound-whole-1024-light.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1024,
+      "theme": "dark",
+      "scope": "issue-a",
+      "names": [
+        "合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题"
+      ],
+      "expected": 1,
+      "file": "bound-issue-a-1024-dark.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1024,
+      "theme": "dark",
+      "scope": "issue-b",
+      "names": [
+        "合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围"
+      ],
+      "expected": 1,
+      "file": "bound-issue-b-1024-dark.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1024,
+      "theme": "dark",
+      "scope": "whole",
+      "names": [
+        "合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题",
+        "合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围"
+      ],
+      "expected": 2,
+      "file": "bound-whole-1024-dark.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 390,
+      "theme": "light",
+      "scope": "issue-a",
+      "names": [
+        "合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题"
+      ],
+      "expected": 1,
+      "file": "bound-issue-a-390-light.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 390,
+      "theme": "light",
+      "scope": "issue-b",
+      "names": [
+        "合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围"
+      ],
+      "expected": 1,
+      "file": "bound-issue-b-390-light.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 390,
+      "theme": "light",
+      "scope": "whole",
+      "names": [
+        "合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题",
+        "合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围"
+      ],
+      "expected": 2,
+      "file": "bound-whole-390-light.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 390,
+      "theme": "dark",
+      "scope": "issue-a",
+      "names": [
+        "合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题"
+      ],
+      "expected": 1,
+      "file": "bound-issue-a-390-dark.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 390,
+      "theme": "dark",
+      "scope": "issue-b",
+      "names": [
+        "合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围"
+      ],
+      "expected": 1,
+      "file": "bound-issue-b-390-dark.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 390,
+      "theme": "dark",
+      "scope": "whole",
+      "names": [
+        "合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题",
+        "合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围"
+      ],
+      "expected": 2,
+      "file": "bound-whole-390-dark.png",
+      "noUnbound": true,
+      "noOtherProject": true,
+      "overflow": false
+    }
+  ],
+  "errors": []
+}

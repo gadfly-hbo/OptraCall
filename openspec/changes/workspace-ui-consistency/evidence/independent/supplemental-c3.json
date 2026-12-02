@@ -1,0 +1,1009 @@
+{
+  "results": [
+    {
+      "phase": "candidate-c3",
+      "check": "case-search-none",
+      "cards": 0
+    },
+    {
+      "phase": "candidate-c3",
+      "check": "case-status-filter",
+      "cards": 0
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "case-graph",
+      "width": 1440,
+      "theme": "light",
+      "file": "supp-case-graph-1440-light.png",
+      "main": {
+        "width": 1188,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "saved-history",
+      "width": 1440,
+      "theme": "light",
+      "file": "supp-saved-history-1440-light.png",
+      "main": {
+        "width": 1188,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [
+        {
+          "current": true,
+          "background": "rgb(101, 80, 201)"
+        },
+        {
+          "current": false,
+          "background": "rgb(206, 203, 224)"
+        },
+        {
+          "current": false,
+          "background": "rgb(206, 203, 224)"
+        }
+      ],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "saved-round",
+      "width": 1440,
+      "theme": "light",
+      "file": "supp-saved-round-1440-light.png",
+      "main": {
+        "width": 1188,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "case-projects-all",
+      "width": 1440,
+      "theme": "light",
+      "file": "supp-case-projects-all-1440-light.png",
+      "main": {
+        "width": 1188,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null,
+      "scope": "项目与任务在共享项目里做具体工作，保留任务原来的会话与成果。合成Case：统一公共UI项目范围全部当前 Case当前事项：合成事项A：公共框架与主题其他事项：合成事项B：原数据范围所选范围内明确关联的项目与任务合成项目A：工作区统一原项目 · 查看全局工作2 个任务原任务用途当前记录继续工作合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 项目共用信息与管理4 个原任务 · 1 个 Case 共用 · 工作状态未设置承接人未设置工作范围未设置下一步未设置打开原项目（全部任务） ＋ 在项目中新建任务编辑工作信息解除关联带着此 Case 继续协作（明确选择后进入原任务）合成绑定任务1：事项1范围按此 Case 继续合成绑定任务2：事项2范围按此 Case 继续六类任务分别用来做什么？按需要选用，可以重复，也可以缺少需求 Requirement待决问题、范围、判断标准和资料缺口分析 Analysis可核对的发现、证据、备选解释及改判条件计划 Plan具体行动方案、备选、负责人、资源、时间、观察指标及退出条件决策 Decision对照标准比较准确方案、风险，提交负责人取舍执行 Do按实际授权记录行动、偏差、未执行原因和观察反馈 Teach对照当时预期与实际观察，提出改判、下一步或结轮理由项目由多个事项共享。打开原任务只是查看已有内容；带着此 Case 继续协作需要明确选择。最近运行完成不等于目标已经达成。关联项目项目业务信息全局共享，任务与文件仍属于原项目；共享项目不代表其中全部资料自动属于此 Case。＋ 关联项目"
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1440,
+      "theme": "light",
+      "check": "case-whole-scope",
+      "containsA": true,
+      "containsB": false,
+      "containsTaskA": false
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "task-statuses",
+      "width": 1440,
+      "theme": "light",
+      "file": "supp-task-statuses-1440-light.png",
+      "main": {
+        "width": 1188,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [
+        {
+          "color": "rgb(36, 112, 74)",
+          "background": "rgb(232, 245, 239)",
+          "text": "最近运行完成"
+        },
+        {
+          "color": "rgb(143, 86, 10)",
+          "background": "rgb(255, 246, 229)",
+          "text": "尚无运行记录"
+        },
+        {
+          "color": "rgb(143, 86, 10)",
+          "background": "rgb(255, 246, 229)",
+          "text": "尚无运行记录"
+        },
+        {
+          "color": "rgb(143, 86, 10)",
+          "background": "rgb(255, 246, 229)",
+          "text": "尚无运行记录"
+        }
+      ],
+      "marks": [],
+      "rail": null,
+      "drawer": null,
+      "scope": "项目与任务在共享项目里做具体工作，保留任务原来的会话与成果。合成Case：统一公共UI项目范围全部当前 Case当前事项：合成事项A：公共框架与主题其他事项：合成事项B：原数据范围所选范围内明确关联的项目与任务合成项目A：工作区统一原项目 · 查看全局工作2 个任务原任务用途当前记录继续工作合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 项目共用信息与管理4 个原任务 · 1 个 Case 共用 · 工作状态未设置承接人未设置工作范围未设置下一步未设置打开原项目（全部任务） ＋ 在项目中新建任务编辑工作信息解除关联带着此 Case 继续协作（明确选择后进入原任务）合成绑定任务1：事项1范围按此 Case 继续合成绑定任务2：事项2范围按此 Case 继续六类任务分别用来做什么？按需要选用，可以重复，也可以缺少需求 Requirement待决问题、范围、判断标准和资料缺口分析 Analysis可核对的发现、证据、备选解释及改判条件计划 Plan具体行动方案、备选、负责人、资源、时间、观察指标及退出条件决策 Decision对照标准比较准确方案、风险，提交负责人取舍执行 Do按实际授权记录行动、偏差、未执行原因和观察反馈 Teach对照当时预期与实际观察，提出改判、下一步或结轮理由项目由多个事项共享。打开原任务只是查看已有内容；带着此 Case 继续协作需要明确选择。最近运行完成不等于目标已经达成。关联项目项目业务信息全局共享，任务与文件仍属于原项目；共享项目不代表其中全部资料自动属于此 Case。＋ 关联项目"
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "external-drawer",
+      "width": 1440,
+      "theme": "light",
+      "file": "supp-external-drawer-1440-light.png",
+      "main": {
+        "width": 1188,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": {
+        "width": 310,
+        "x": 1106
+      },
+      "drawer": {
+        "width": 540,
+        "x": 900
+      }
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1440,
+      "theme": "light",
+      "check": "drawer-escape",
+      "open": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1440,
+      "theme": "light",
+      "check": "case-collapse",
+      "mainX": 0
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1440,
+      "theme": "light",
+      "check": "task-draft-reload",
+      "restored": true
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "case-graph",
+      "width": 1440,
+      "theme": "dark",
+      "file": "supp-case-graph-1440-dark.png",
+      "main": {
+        "width": 1188,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "saved-history",
+      "width": 1440,
+      "theme": "dark",
+      "file": "supp-saved-history-1440-dark.png",
+      "main": {
+        "width": 1188,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [
+        {
+          "current": true,
+          "background": "rgb(183, 167, 255)"
+        },
+        {
+          "current": false,
+          "background": "rgb(70, 67, 91)"
+        },
+        {
+          "current": false,
+          "background": "rgb(70, 67, 91)"
+        }
+      ],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "saved-round",
+      "width": 1440,
+      "theme": "dark",
+      "file": "supp-saved-round-1440-dark.png",
+      "main": {
+        "width": 1188,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "case-projects-all",
+      "width": 1440,
+      "theme": "dark",
+      "file": "supp-case-projects-all-1440-dark.png",
+      "main": {
+        "width": 1188,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null,
+      "scope": "项目与任务在共享项目里做具体工作，保留任务原来的会话与成果。合成Case：统一公共UI项目范围全部当前 Case当前事项：合成事项A：公共框架与主题其他事项：合成事项B：原数据范围所选范围内明确关联的项目与任务合成项目A：工作区统一原项目 · 查看全局工作2 个任务原任务用途当前记录继续工作合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 项目共用信息与管理4 个原任务 · 1 个 Case 共用 · 工作状态未设置承接人未设置工作范围未设置下一步未设置打开原项目（全部任务） ＋ 在项目中新建任务编辑工作信息解除关联带着此 Case 继续协作（明确选择后进入原任务）合成绑定任务1：事项1范围按此 Case 继续合成绑定任务2：事项2范围按此 Case 继续六类任务分别用来做什么？按需要选用，可以重复，也可以缺少需求 Requirement待决问题、范围、判断标准和资料缺口分析 Analysis可核对的发现、证据、备选解释及改判条件计划 Plan具体行动方案、备选、负责人、资源、时间、观察指标及退出条件决策 Decision对照标准比较准确方案、风险，提交负责人取舍执行 Do按实际授权记录行动、偏差、未执行原因和观察反馈 Teach对照当时预期与实际观察，提出改判、下一步或结轮理由项目由多个事项共享。打开原任务只是查看已有内容；带着此 Case 继续协作需要明确选择。最近运行完成不等于目标已经达成。关联项目项目业务信息全局共享，任务与文件仍属于原项目；共享项目不代表其中全部资料自动属于此 Case。＋ 关联项目"
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1440,
+      "theme": "dark",
+      "check": "case-whole-scope",
+      "containsA": true,
+      "containsB": false,
+      "containsTaskA": false
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "task-statuses",
+      "width": 1440,
+      "theme": "dark",
+      "file": "supp-task-statuses-1440-dark.png",
+      "main": {
+        "width": 1188,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [
+        {
+          "color": "rgb(158, 212, 189)",
+          "background": "rgb(32, 58, 50)",
+          "text": "最近运行完成"
+        },
+        {
+          "color": "rgb(241, 199, 125)",
+          "background": "rgb(51, 39, 20)",
+          "text": "尚无运行记录"
+        },
+        {
+          "color": "rgb(241, 199, 125)",
+          "background": "rgb(51, 39, 20)",
+          "text": "尚无运行记录"
+        },
+        {
+          "color": "rgb(241, 199, 125)",
+          "background": "rgb(51, 39, 20)",
+          "text": "尚无运行记录"
+        }
+      ],
+      "marks": [],
+      "rail": null,
+      "drawer": null,
+      "scope": "项目与任务在共享项目里做具体工作，保留任务原来的会话与成果。合成Case：统一公共UI项目范围全部当前 Case当前事项：合成事项A：公共框架与主题其他事项：合成事项B：原数据范围所选范围内明确关联的项目与任务合成项目A：工作区统一原项目 · 查看全局工作2 个任务原任务用途当前记录继续工作合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 项目共用信息与管理4 个原任务 · 1 个 Case 共用 · 工作状态未设置承接人未设置工作范围未设置下一步未设置打开原项目（全部任务） ＋ 在项目中新建任务编辑工作信息解除关联带着此 Case 继续协作（明确选择后进入原任务）合成绑定任务1：事项1范围按此 Case 继续合成绑定任务2：事项2范围按此 Case 继续六类任务分别用来做什么？按需要选用，可以重复，也可以缺少需求 Requirement待决问题、范围、判断标准和资料缺口分析 Analysis可核对的发现、证据、备选解释及改判条件计划 Plan具体行动方案、备选、负责人、资源、时间、观察指标及退出条件决策 Decision对照标准比较准确方案、风险，提交负责人取舍执行 Do按实际授权记录行动、偏差、未执行原因和观察反馈 Teach对照当时预期与实际观察，提出改判、下一步或结轮理由项目由多个事项共享。打开原任务只是查看已有内容；带着此 Case 继续协作需要明确选择。最近运行完成不等于目标已经达成。关联项目项目业务信息全局共享，任务与文件仍属于原项目；共享项目不代表其中全部资料自动属于此 Case。＋ 关联项目"
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "external-drawer",
+      "width": 1440,
+      "theme": "dark",
+      "file": "supp-external-drawer-1440-dark.png",
+      "main": {
+        "width": 1188,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": {
+        "width": 310,
+        "x": 1106
+      },
+      "drawer": {
+        "width": 540,
+        "x": 900
+      }
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1440,
+      "theme": "dark",
+      "check": "drawer-escape",
+      "open": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1440,
+      "theme": "dark",
+      "check": "case-collapse",
+      "mainX": 0
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1440,
+      "theme": "dark",
+      "check": "task-draft-reload",
+      "restored": true
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "case-graph",
+      "width": 1024,
+      "theme": "light",
+      "file": "supp-case-graph-1024-light.png",
+      "main": {
+        "width": 772,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "saved-history",
+      "width": 1024,
+      "theme": "light",
+      "file": "supp-saved-history-1024-light.png",
+      "main": {
+        "width": 772,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [
+        {
+          "current": true,
+          "background": "rgb(101, 80, 201)"
+        },
+        {
+          "current": false,
+          "background": "rgb(206, 203, 224)"
+        },
+        {
+          "current": false,
+          "background": "rgb(206, 203, 224)"
+        }
+      ],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "saved-round",
+      "width": 1024,
+      "theme": "light",
+      "file": "supp-saved-round-1024-light.png",
+      "main": {
+        "width": 772,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "case-projects-all",
+      "width": 1024,
+      "theme": "light",
+      "file": "supp-case-projects-all-1024-light.png",
+      "main": {
+        "width": 772,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null,
+      "scope": "项目与任务在共享项目里做具体工作，保留任务原来的会话与成果。合成Case：统一公共UI项目范围全部当前 Case当前事项：合成事项A：公共框架与主题其他事项：合成事项B：原数据范围所选范围内明确关联的项目与任务合成项目A：工作区统一原项目 · 查看全局工作2 个任务原任务用途当前记录继续工作合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 项目共用信息与管理4 个原任务 · 1 个 Case 共用 · 工作状态未设置承接人未设置工作范围未设置下一步未设置打开原项目（全部任务） ＋ 在项目中新建任务编辑工作信息解除关联带着此 Case 继续协作（明确选择后进入原任务）合成绑定任务1：事项1范围按此 Case 继续合成绑定任务2：事项2范围按此 Case 继续六类任务分别用来做什么？按需要选用，可以重复，也可以缺少需求 Requirement待决问题、范围、判断标准和资料缺口分析 Analysis可核对的发现、证据、备选解释及改判条件计划 Plan具体行动方案、备选、负责人、资源、时间、观察指标及退出条件决策 Decision对照标准比较准确方案、风险，提交负责人取舍执行 Do按实际授权记录行动、偏差、未执行原因和观察反馈 Teach对照当时预期与实际观察，提出改判、下一步或结轮理由项目由多个事项共享。打开原任务只是查看已有内容；带着此 Case 继续协作需要明确选择。最近运行完成不等于目标已经达成。关联项目项目业务信息全局共享，任务与文件仍属于原项目；共享项目不代表其中全部资料自动属于此 Case。＋ 关联项目"
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1024,
+      "theme": "light",
+      "check": "case-whole-scope",
+      "containsA": true,
+      "containsB": false,
+      "containsTaskA": false
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "task-statuses",
+      "width": 1024,
+      "theme": "light",
+      "file": "supp-task-statuses-1024-light.png",
+      "main": {
+        "width": 772,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [
+        {
+          "color": "rgb(36, 112, 74)",
+          "background": "rgb(232, 245, 239)",
+          "text": "最近运行完成"
+        },
+        {
+          "color": "rgb(143, 86, 10)",
+          "background": "rgb(255, 246, 229)",
+          "text": "尚无运行记录"
+        },
+        {
+          "color": "rgb(143, 86, 10)",
+          "background": "rgb(255, 246, 229)",
+          "text": "尚无运行记录"
+        },
+        {
+          "color": "rgb(143, 86, 10)",
+          "background": "rgb(255, 246, 229)",
+          "text": "尚无运行记录"
+        }
+      ],
+      "marks": [],
+      "rail": null,
+      "drawer": null,
+      "scope": "项目与任务在共享项目里做具体工作，保留任务原来的会话与成果。合成Case：统一公共UI项目范围全部当前 Case当前事项：合成事项A：公共框架与主题其他事项：合成事项B：原数据范围所选范围内明确关联的项目与任务合成项目A：工作区统一原项目 · 查看全局工作2 个任务原任务用途当前记录继续工作合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 项目共用信息与管理4 个原任务 · 1 个 Case 共用 · 工作状态未设置承接人未设置工作范围未设置下一步未设置打开原项目（全部任务） ＋ 在项目中新建任务编辑工作信息解除关联带着此 Case 继续协作（明确选择后进入原任务）合成绑定任务1：事项1范围按此 Case 继续合成绑定任务2：事项2范围按此 Case 继续六类任务分别用来做什么？按需要选用，可以重复，也可以缺少需求 Requirement待决问题、范围、判断标准和资料缺口分析 Analysis可核对的发现、证据、备选解释及改判条件计划 Plan具体行动方案、备选、负责人、资源、时间、观察指标及退出条件决策 Decision对照标准比较准确方案、风险，提交负责人取舍执行 Do按实际授权记录行动、偏差、未执行原因和观察反馈 Teach对照当时预期与实际观察，提出改判、下一步或结轮理由项目由多个事项共享。打开原任务只是查看已有内容；带着此 Case 继续协作需要明确选择。最近运行完成不等于目标已经达成。关联项目项目业务信息全局共享，任务与文件仍属于原项目；共享项目不代表其中全部资料自动属于此 Case。＋ 关联项目"
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "external-drawer",
+      "width": 1024,
+      "theme": "light",
+      "file": "supp-external-drawer-1024-light.png",
+      "main": {
+        "width": 772,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": {
+        "width": 310,
+        "x": 690
+      },
+      "drawer": {
+        "width": 540,
+        "x": 484
+      }
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1024,
+      "theme": "light",
+      "check": "drawer-escape",
+      "open": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1024,
+      "theme": "light",
+      "check": "case-collapse",
+      "mainX": 0
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1024,
+      "theme": "light",
+      "check": "task-draft-reload",
+      "restored": true
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "case-graph",
+      "width": 1024,
+      "theme": "dark",
+      "file": "supp-case-graph-1024-dark.png",
+      "main": {
+        "width": 772,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "saved-history",
+      "width": 1024,
+      "theme": "dark",
+      "file": "supp-saved-history-1024-dark.png",
+      "main": {
+        "width": 772,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [
+        {
+          "current": true,
+          "background": "rgb(183, 167, 255)"
+        },
+        {
+          "current": false,
+          "background": "rgb(70, 67, 91)"
+        },
+        {
+          "current": false,
+          "background": "rgb(70, 67, 91)"
+        }
+      ],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "saved-round",
+      "width": 1024,
+      "theme": "dark",
+      "file": "supp-saved-round-1024-dark.png",
+      "main": {
+        "width": 772,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "case-projects-all",
+      "width": 1024,
+      "theme": "dark",
+      "file": "supp-case-projects-all-1024-dark.png",
+      "main": {
+        "width": 772,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null,
+      "scope": "项目与任务在共享项目里做具体工作，保留任务原来的会话与成果。合成Case：统一公共UI项目范围全部当前 Case当前事项：合成事项A：公共框架与主题其他事项：合成事项B：原数据范围所选范围内明确关联的项目与任务合成项目A：工作区统一原项目 · 查看全局工作2 个任务原任务用途当前记录继续工作合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 项目共用信息与管理4 个原任务 · 1 个 Case 共用 · 工作状态未设置承接人未设置工作范围未设置下一步未设置打开原项目（全部任务） ＋ 在项目中新建任务编辑工作信息解除关联带着此 Case 继续协作（明确选择后进入原任务）合成绑定任务1：事项1范围按此 Case 继续合成绑定任务2：事项2范围按此 Case 继续六类任务分别用来做什么？按需要选用，可以重复，也可以缺少需求 Requirement待决问题、范围、判断标准和资料缺口分析 Analysis可核对的发现、证据、备选解释及改判条件计划 Plan具体行动方案、备选、负责人、资源、时间、观察指标及退出条件决策 Decision对照标准比较准确方案、风险，提交负责人取舍执行 Do按实际授权记录行动、偏差、未执行原因和观察反馈 Teach对照当时预期与实际观察，提出改判、下一步或结轮理由项目由多个事项共享。打开原任务只是查看已有内容；带着此 Case 继续协作需要明确选择。最近运行完成不等于目标已经达成。关联项目项目业务信息全局共享，任务与文件仍属于原项目；共享项目不代表其中全部资料自动属于此 Case。＋ 关联项目"
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1024,
+      "theme": "dark",
+      "check": "case-whole-scope",
+      "containsA": true,
+      "containsB": false,
+      "containsTaskA": false
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "task-statuses",
+      "width": 1024,
+      "theme": "dark",
+      "file": "supp-task-statuses-1024-dark.png",
+      "main": {
+        "width": 772,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [
+        {
+          "color": "rgb(158, 212, 189)",
+          "background": "rgb(32, 58, 50)",
+          "text": "最近运行完成"
+        },
+        {
+          "color": "rgb(241, 199, 125)",
+          "background": "rgb(51, 39, 20)",
+          "text": "尚无运行记录"
+        },
+        {
+          "color": "rgb(241, 199, 125)",
+          "background": "rgb(51, 39, 20)",
+          "text": "尚无运行记录"
+        },
+        {
+          "color": "rgb(241, 199, 125)",
+          "background": "rgb(51, 39, 20)",
+          "text": "尚无运行记录"
+        }
+      ],
+      "marks": [],
+      "rail": null,
+      "drawer": null,
+      "scope": "项目与任务在共享项目里做具体工作，保留任务原来的会话与成果。合成Case：统一公共UI项目范围全部当前 Case当前事项：合成事项A：公共框架与主题其他事项：合成事项B：原数据范围所选范围内明确关联的项目与任务合成项目A：工作区统一原项目 · 查看全局工作2 个任务原任务用途当前记录继续工作合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 项目共用信息与管理4 个原任务 · 1 个 Case 共用 · 工作状态未设置承接人未设置工作范围未设置下一步未设置打开原项目（全部任务） ＋ 在项目中新建任务编辑工作信息解除关联带着此 Case 继续协作（明确选择后进入原任务）合成绑定任务1：事项1范围按此 Case 继续合成绑定任务2：事项2范围按此 Case 继续六类任务分别用来做什么？按需要选用，可以重复，也可以缺少需求 Requirement待决问题、范围、判断标准和资料缺口分析 Analysis可核对的发现、证据、备选解释及改判条件计划 Plan具体行动方案、备选、负责人、资源、时间、观察指标及退出条件决策 Decision对照标准比较准确方案、风险，提交负责人取舍执行 Do按实际授权记录行动、偏差、未执行原因和观察反馈 Teach对照当时预期与实际观察，提出改判、下一步或结轮理由项目由多个事项共享。打开原任务只是查看已有内容；带着此 Case 继续协作需要明确选择。最近运行完成不等于目标已经达成。关联项目项目业务信息全局共享，任务与文件仍属于原项目；共享项目不代表其中全部资料自动属于此 Case。＋ 关联项目"
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "external-drawer",
+      "width": 1024,
+      "theme": "dark",
+      "file": "supp-external-drawer-1024-dark.png",
+      "main": {
+        "width": 772,
+        "x": 252
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": {
+        "width": 310,
+        "x": 690
+      },
+      "drawer": {
+        "width": 540,
+        "x": 484
+      }
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1024,
+      "theme": "dark",
+      "check": "drawer-escape",
+      "open": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1024,
+      "theme": "dark",
+      "check": "case-collapse",
+      "mainX": 0
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 1024,
+      "theme": "dark",
+      "check": "task-draft-reload",
+      "restored": true
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "case-graph",
+      "width": 390,
+      "theme": "light",
+      "file": "supp-case-graph-390-light.png",
+      "main": {
+        "width": 390,
+        "x": 0
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "saved-history",
+      "width": 390,
+      "theme": "light",
+      "file": "supp-saved-history-390-light.png",
+      "main": {
+        "width": 390,
+        "x": 0
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [
+        {
+          "current": true,
+          "background": "rgb(101, 80, 201)"
+        },
+        {
+          "current": false,
+          "background": "rgb(206, 203, 224)"
+        },
+        {
+          "current": false,
+          "background": "rgb(206, 203, 224)"
+        }
+      ],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "saved-round",
+      "width": 390,
+      "theme": "light",
+      "file": "supp-saved-round-390-light.png",
+      "main": {
+        "width": 390,
+        "x": 0
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "case-projects-all",
+      "width": 390,
+      "theme": "light",
+      "file": "supp-case-projects-all-390-light.png",
+      "main": {
+        "width": 390,
+        "x": 0
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null,
+      "scope": "项目与任务在共享项目里做具体工作，保留任务原来的会话与成果。合成Case：统一公共UI项目范围全部当前 Case当前事项：合成事项A：公共框架与主题其他事项：合成事项B：原数据范围所选范围内明确关联的项目与任务合成项目A：工作区统一原项目 · 查看全局工作2 个任务原任务用途当前记录继续工作合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 项目共用信息与管理4 个原任务 · 1 个 Case 共用 · 工作状态未设置承接人未设置工作范围未设置下一步未设置打开原项目（全部任务） ＋ 在项目中新建任务编辑工作信息解除关联带着此 Case 继续协作（明确选择后进入原任务）合成绑定任务1：事项1范围按此 Case 继续合成绑定任务2：事项2范围按此 Case 继续六类任务分别用来做什么？按需要选用，可以重复，也可以缺少需求 Requirement待决问题、范围、判断标准和资料缺口分析 Analysis可核对的发现、证据、备选解释及改判条件计划 Plan具体行动方案、备选、负责人、资源、时间、观察指标及退出条件决策 Decision对照标准比较准确方案、风险，提交负责人取舍执行 Do按实际授权记录行动、偏差、未执行原因和观察反馈 Teach对照当时预期与实际观察，提出改判、下一步或结轮理由项目由多个事项共享。打开原任务只是查看已有内容；带着此 Case 继续协作需要明确选择。最近运行完成不等于目标已经达成。关联项目项目业务信息全局共享，任务与文件仍属于原项目；共享项目不代表其中全部资料自动属于此 Case。＋ 关联项目"
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 390,
+      "theme": "light",
+      "check": "case-whole-scope",
+      "containsA": true,
+      "containsB": false,
+      "containsTaskA": false
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "task-statuses",
+      "width": 390,
+      "theme": "light",
+      "file": "supp-task-statuses-390-light.png",
+      "main": {
+        "width": 390,
+        "x": 0
+      },
+      "overflow": false,
+      "statuses": [
+        {
+          "color": "rgb(36, 112, 74)",
+          "background": "rgb(232, 245, 239)",
+          "text": "最近运行完成"
+        },
+        {
+          "color": "rgb(143, 86, 10)",
+          "background": "rgb(255, 246, 229)",
+          "text": "尚无运行记录"
+        },
+        {
+          "color": "rgb(143, 86, 10)",
+          "background": "rgb(255, 246, 229)",
+          "text": "尚无运行记录"
+        },
+        {
+          "color": "rgb(143, 86, 10)",
+          "background": "rgb(255, 246, 229)",
+          "text": "尚无运行记录"
+        }
+      ],
+      "marks": [],
+      "rail": null,
+      "drawer": null,
+      "scope": "项目与任务在共享项目里做具体工作，保留任务原来的会话与成果。合成Case：统一公共UI项目范围全部当前 Case当前事项：合成事项A：公共框架与主题其他事项：合成事项B：原数据范围所选范围内明确关联的项目与任务合成项目A：工作区统一原项目 · 查看全局工作2 个任务原任务用途当前记录继续工作合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 项目共用信息与管理4 个原任务 · 1 个 Case 共用 · 工作状态未设置承接人未设置工作范围未设置下一步未设置打开原项目（全部任务） ＋ 在项目中新建任务编辑工作信息解除关联带着此 Case 继续协作（明确选择后进入原任务）合成绑定任务1：事项1范围按此 Case 继续合成绑定任务2：事项2范围按此 Case 继续六类任务分别用来做什么？按需要选用，可以重复，也可以缺少需求 Requirement待决问题、范围、判断标准和资料缺口分析 Analysis可核对的发现、证据、备选解释及改判条件计划 Plan具体行动方案、备选、负责人、资源、时间、观察指标及退出条件决策 Decision对照标准比较准确方案、风险，提交负责人取舍执行 Do按实际授权记录行动、偏差、未执行原因和观察反馈 Teach对照当时预期与实际观察，提出改判、下一步或结轮理由项目由多个事项共享。打开原任务只是查看已有内容；带着此 Case 继续协作需要明确选择。最近运行完成不等于目标已经达成。关联项目项目业务信息全局共享，任务与文件仍属于原项目；共享项目不代表其中全部资料自动属于此 Case。＋ 关联项目"
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "external-drawer",
+      "width": 390,
+      "theme": "light",
+      "file": "supp-external-drawer-390-light.png",
+      "main": {
+        "width": 390,
+        "x": 0
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": {
+        "width": 362,
+        "x": 0
+      },
+      "drawer": {
+        "width": 390,
+        "x": 0
+      }
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 390,
+      "theme": "light",
+      "check": "drawer-escape",
+      "open": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 390,
+      "theme": "light",
+      "check": "task-draft-reload",
+      "restored": true
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "case-graph",
+      "width": 390,
+      "theme": "dark",
+      "file": "supp-case-graph-390-dark.png",
+      "main": {
+        "width": 390,
+        "x": 0
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "saved-history",
+      "width": 390,
+      "theme": "dark",
+      "file": "supp-saved-history-390-dark.png",
+      "main": {
+        "width": 390,
+        "x": 0
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [
+        {
+          "current": true,
+          "background": "rgb(183, 167, 255)"
+        },
+        {
+          "current": false,
+          "background": "rgb(70, 67, 91)"
+        },
+        {
+          "current": false,
+          "background": "rgb(70, 67, 91)"
+        }
+      ],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "saved-round",
+      "width": 390,
+      "theme": "dark",
+      "file": "supp-saved-round-390-dark.png",
+      "main": {
+        "width": 390,
+        "x": 0
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "case-projects-all",
+      "width": 390,
+      "theme": "dark",
+      "file": "supp-case-projects-all-390-dark.png",
+      "main": {
+        "width": 390,
+        "x": 0
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": null,
+      "drawer": null,
+      "scope": "项目与任务在共享项目里做具体工作，保留任务原来的会话与成果。合成Case：统一公共UI项目范围全部当前 Case当前事项：合成事项A：公共框架与主题其他事项：合成事项B：原数据范围所选范围内明确关联的项目与任务合成项目A：工作区统一原项目 · 查看全局工作2 个任务原任务用途当前记录继续工作合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 项目共用信息与管理4 个原任务 · 1 个 Case 共用 · 工作状态未设置承接人未设置工作范围未设置下一步未设置打开原项目（全部任务） ＋ 在项目中新建任务编辑工作信息解除关联带着此 Case 继续协作（明确选择后进入原任务）合成绑定任务1：事项1范围按此 Case 继续合成绑定任务2：事项2范围按此 Case 继续六类任务分别用来做什么？按需要选用，可以重复，也可以缺少需求 Requirement待决问题、范围、判断标准和资料缺口分析 Analysis可核对的发现、证据、备选解释及改判条件计划 Plan具体行动方案、备选、负责人、资源、时间、观察指标及退出条件决策 Decision对照标准比较准确方案、风险，提交负责人取舍执行 Do按实际授权记录行动、偏差、未执行原因和观察反馈 Teach对照当时预期与实际观察，提出改判、下一步或结轮理由项目由多个事项共享。打开原任务只是查看已有内容；带着此 Case 继续协作需要明确选择。最近运行完成不等于目标已经达成。关联项目项目业务信息全局共享，任务与文件仍属于原项目；共享项目不代表其中全部资料自动属于此 Case。＋ 关联项目"
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 390,
+      "theme": "dark",
+      "check": "case-whole-scope",
+      "containsA": true,
+      "containsB": false,
+      "containsTaskA": false
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "task-statuses",
+      "width": 390,
+      "theme": "dark",
+      "file": "supp-task-statuses-390-dark.png",
+      "main": {
+        "width": 390,
+        "x": 0
+      },
+      "overflow": false,
+      "statuses": [
+        {
+          "color": "rgb(158, 212, 189)",
+          "background": "rgb(32, 58, 50)",
+          "text": "最近运行完成"
+        },
+        {
+          "color": "rgb(241, 199, 125)",
+          "background": "rgb(51, 39, 20)",
+          "text": "尚无运行记录"
+        },
+        {
+          "color": "rgb(241, 199, 125)",
+          "background": "rgb(51, 39, 20)",
+          "text": "尚无运行记录"
+        },
+        {
+          "color": "rgb(241, 199, 125)",
+          "background": "rgb(51, 39, 20)",
+          "text": "尚无运行记录"
+        }
+      ],
+      "marks": [],
+      "rail": null,
+      "drawer": null,
+      "scope": "项目与任务在共享项目里做具体工作，保留任务原来的会话与成果。合成Case：统一公共UI项目范围全部当前 Case当前事项：合成事项A：公共框架与主题其他事项：合成事项B：原数据范围所选范围内明确关联的项目与任务合成项目A：工作区统一原项目 · 查看全局工作2 个任务原任务用途当前记录继续工作合成绑定任务1：事项1范围原关联：合成Case：统一公共UI / 合成事项A：公共框架与主题分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 合成绑定任务2：事项2范围原关联：合成Case：统一公共UI / 合成事项B：原数据范围分析 Analysis尚无运行记录更新于 12/2 20:30打开原任务 项目共用信息与管理4 个原任务 · 1 个 Case 共用 · 工作状态未设置承接人未设置工作范围未设置下一步未设置打开原项目（全部任务） ＋ 在项目中新建任务编辑工作信息解除关联带着此 Case 继续协作（明确选择后进入原任务）合成绑定任务1：事项1范围按此 Case 继续合成绑定任务2：事项2范围按此 Case 继续六类任务分别用来做什么？按需要选用，可以重复，也可以缺少需求 Requirement待决问题、范围、判断标准和资料缺口分析 Analysis可核对的发现、证据、备选解释及改判条件计划 Plan具体行动方案、备选、负责人、资源、时间、观察指标及退出条件决策 Decision对照标准比较准确方案、风险，提交负责人取舍执行 Do按实际授权记录行动、偏差、未执行原因和观察反馈 Teach对照当时预期与实际观察，提出改判、下一步或结轮理由项目由多个事项共享。打开原任务只是查看已有内容；带着此 Case 继续协作需要明确选择。最近运行完成不等于目标已经达成。关联项目项目业务信息全局共享，任务与文件仍属于原项目；共享项目不代表其中全部资料自动属于此 Case。＋ 关联项目"
+    },
+    {
+      "phase": "candidate-c3",
+      "view": "external-drawer",
+      "width": 390,
+      "theme": "dark",
+      "file": "supp-external-drawer-390-dark.png",
+      "main": {
+        "width": 390,
+        "x": 0
+      },
+      "overflow": false,
+      "statuses": [],
+      "marks": [],
+      "rail": {
+        "width": 362,
+        "x": 0
+      },
+      "drawer": {
+        "width": 390,
+        "x": 0
+      }
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 390,
+      "theme": "dark",
+      "check": "drawer-escape",
+      "open": false
+    },
+    {
+      "phase": "candidate-c3",
+      "width": 390,
+      "theme": "dark",
+      "check": "task-draft-reload",
+      "restored": true
+    }
+  ],
+  "errors": []
+}

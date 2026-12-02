@@ -1,0 +1,25 @@
+{
+  "description": "Additional synthetic saved states through existing Store public methods after stopping isolated Host. Initial project, Case, goals, issues, links created through normal Host HTTP. No actual model/runtime result is claimed.",
+  "results": [
+    {
+      "phase": "baseline",
+      "syntheticStoreFixture": true,
+      "noModel": true,
+      "completedTaskId": "06c474d1-8687-425a-a61a-5fe03aeca4a8",
+      "pendingTaskId": "580ea6fe-73f2-49bb-a387-28ef72b07aa2",
+      "caseId": "0fcc6242-6bdd-41be-aaa0-26e846ee6d3f",
+      "firstChoiceId": "a360a3a5-1fee-4430-8092-35f1e7b8c040",
+      "secondChoiceId": "eb980735-4984-4ece-bd5a-b14eb7f0367e"
+    },
+    {
+      "phase": "candidate",
+      "syntheticStoreFixture": true,
+      "noModel": true,
+      "completedTaskId": "0e6333f8-a5b1-4606-99ae-9f07b58a1bde",
+      "pendingTaskId": "3d9ca124-d510-4768-9685-6c7e047717e7",
+      "caseId": "747c1c76-5771-432d-a5ce-9d33da94e973",
+      "firstChoiceId": "f645ef91-23a2-4653-8006-6a5fd3635653",
+      "secondChoiceId": "f29e67cf-c694-4b87-b22d-fedb4b687017"
+    }
+  ]
+}

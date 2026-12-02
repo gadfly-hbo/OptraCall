@@ -1,0 +1,11 @@
+file:///workspace/ui-consistency-evidence/host.mjs:20
+ if(!response.ok)throw Error(`${method} ${route}: ${response.status} ${copied}`);
+                       ^
+
+Error: PUT /api/projects/e138681c-8136-44c5-87b8-76185b986b97/tasks/7a96af39-fc3c-42ea-845e-d638b6367c7d/draft: 404 {"code":"not_found","message":"请求未完成，请检查输入或本地服务后重试。"}
+    at request (file:///workspace/ui-consistency-evidence/host.mjs:20:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async api (file:///workspace/ui-consistency-evidence/host.mjs:23:28)
+    at async file:///workspace/ui-consistency-evidence/host.mjs:27:1
+
+Node.js v25.9.0

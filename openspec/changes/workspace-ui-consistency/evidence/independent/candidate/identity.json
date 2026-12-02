@@ -1,0 +1,101 @@
+{
+  "phase": "candidate",
+  "origin": "http://127.0.0.1:52613",
+  "synthetic": true,
+  "projectId": "2b65c233-b485-447e-b541-c4a642b83806",
+  "otherProjectId": "2f225ded-8de1-4721-9074-52b7a906f059",
+  "taskId": "0e6333f8-a5b1-4606-99ae-9f07b58a1bde",
+  "otherTaskId": "69f15a90-9cb0-4799-a334-7ad8e2fbcef4",
+  "caseId": "747c1c76-5771-432d-a5ce-9d33da94e973",
+  "issues": [
+    {
+      "id": "e924c161-6a56-489b-abeb-ee7cd541c0bc",
+      "title": "合成事项A：公共框架与主题"
+    },
+    {
+      "id": "3149ab1f-d2aa-46c0-98a5-24e87a31e111",
+      "title": "合成事项B：原数据范围"
+    }
+  ],
+  "build": {
+    "code": "not_found",
+    "message": "请求未完成，请检查输入或本地服务后重试。"
+  },
+  "calls": [
+    {
+      "route": "/api/configuration",
+      "method": "PUT",
+      "status": 200
+    },
+    {
+      "route": "/api/projects",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/projects",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/projects/2b65c233-b485-447e-b541-c4a642b83806/tasks",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/projects/2f225ded-8de1-4721-9074-52b7a906f059/tasks",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/cases/storage/initialize",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "route": "/api/strategy/goals",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/strategy/goals",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/strategy/goals/04b1fef4-42fd-4186-8ee5-145fa7df7473/adopt",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "route": "/api/cases",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/cases/747c1c76-5771-432d-a5ce-9d33da94e973/projects",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "route": "/api/cases/747c1c76-5771-432d-a5ce-9d33da94e973",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/cases/747c1c76-5771-432d-a5ce-9d33da94e973/decisions/issues",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/cases/747c1c76-5771-432d-a5ce-9d33da94e973",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/cases/747c1c76-5771-432d-a5ce-9d33da94e973/decisions/issues",
+      "method": "POST",
+      "status": 201
+    }
+  ]
+}

@@ -20,8 +20,7 @@ dialog.workspace-panel[open],
 
 .workspace-panel-navigation { flex: 0 0 252px; }
 
-/* R-U2（Issue #155 返工）：冻结 Demo v0.2 shell 在任务视图同样使用 180px 侧栏；窄屏抽屉形态不变。 */
-.app[data-task-workspace="true"] .workspace-panel-navigation { flex: 0 0 180px; }
+/* Public navigation uses the same shell in every workspace (Issue #181). */
 .workspace-panel-inspector { flex: 0 0 356px; }
 
 dialog.workspace-panel {
