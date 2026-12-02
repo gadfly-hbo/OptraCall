@@ -9,6 +9,7 @@ import {
   type ExternalOutboundPreviewResult,
 } from './external-dispatch-client.ts';
 import './external-dispatch.css';
+import { externalProposalContextCurrent } from './external-proposal-state.ts';
 
 /**
  * 外派授权抽屉（v0.5 冻结 Demo 授权抽屉的生产实现，E03 重构 + Issue #176 R1 收口）：右侧 540px（≤620px 全宽）。
@@ -27,6 +28,7 @@ export type ExternalDispatchDrawerProps = {
   taskName: string;
   piece: string;
   proposal?: ExternalWorkProposal;
+  proposalPreparedAt?: number;
   /** 仅作 dispatch-options 不可得时的仓库展示回退；可信身份始终来自 Host binding。 */
   repositories?: string[];
   sourceCaseRef?: { caseId: string; issueId: string };
@@ -62,7 +64,7 @@ function containTab(dialog: HTMLElement, event: KeyboardEvent) {
   else if (!event.shiftKey && focused === last) { event.preventDefault?.(); first.focus?.(); }
 }
 
-export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piece, proposal, repositories, sourceCaseRef, busy, factsVersion, onClose, onChooseInternal, onAuthorized }: ExternalDispatchDrawerProps) {
+export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piece, proposal, proposalPreparedAt, repositories, sourceCaseRef, busy, factsVersion, onClose, onChooseInternal, onAuthorized }: ExternalDispatchDrawerProps) {
   const [summary, setSummary] = useState(proposal?.summary ?? piece);
   const [goal, setGoal] = useState(proposal?.goal ?? '');
   const [scope, setScope] = useState(proposal?.scope ?? piece);
@@ -147,7 +149,9 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
         if (controller.signal.aborted || sequence !== factsSequence.current) return;
         const epochKey = value.memberPackPolicy?.restricted
           ? `${value.memberPackPolicy.permissionDigest}|${value.memberPackPolicy.bindingSelectionDigest ?? ''}` : 'ordinary';
-        if (lastEpochKey.current !== null && lastEpochKey.current !== epochKey) {
+        const initialProposalUnverified = lastEpochKey.current === null && value.memberPackPolicy?.restricted && proposal
+          && !externalProposalContextCurrent(proposalPreparedAt, value.memberPackPolicy.contextStartAt);
+        if (initialProposalUnverified || lastEpochKey.current !== null && lastEpochKey.current !== epochKey) {
           retiredDraftRef.current = { summary, goal, scope, forbidden, criteria, expiry, autoResume, selected: [...selected] };
           setRetiredDraftNotice('先前草稿已在本次会话中保留并退役；权限或绑定已变化，旧内容不会回填，请按当前权限重新填写。');
           setSummary(''); setGoal(''); setScope(''); setForbidden(''); setCriteria(DEFAULT_CRITERIA);

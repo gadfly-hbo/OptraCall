@@ -69,6 +69,8 @@ export type MemberPackDispatchPolicyView = {
   effectiveValidUntil: string | null;
   permissionDigest: string;
   bindingSelectionDigest?: string | null;
+  /** Original Task context floor, not a new permission authority. Unknown stays closed. */
+  contextStartAt?: number | null;
   zeroExcerptOnly: boolean;
   hasHostBinding: boolean;
   bindingAccountId: string | null;

@@ -4,6 +4,7 @@ import type { ExternalTaskSummary } from '../external-work-types.ts';
 import { TERMINAL_CLOUD_WORK_PHASES } from '../cloud-work-receiver/types.ts';
 import { chooseInternalCompletion, cloudPhaseView, externalDispatchErrorText, localTime, memberPackPolicyReasonText, readTaskExternalDispatch, type ExternalWorkSummaryV2Entry, type MemberPackDispatchPolicyView } from './external-dispatch-client.ts';
 import type { ExternalProposalErrorView, ExternalProposalStateKind } from './external-proposal-state.ts';
+import { externalProposalContextCurrent } from './external-proposal-state.ts';
 import { externalWorkStatusView } from './ExternalWorkPanel.tsx';
 import './external-dispatch.css';
 
@@ -21,6 +22,7 @@ export type TaskWorkModeCardProps = {
   projectId: string;
   taskId: string;
   proposal?: ExternalWorkProposal;
+  proposalPreparedAt?: number;
   /** Issue #167 R2：本轮建议的真实状态；缺省按旧行为（有建议即当作本轮）。 */
   proposalState?: ExternalProposalStateKind;
   proposalError?: ExternalProposalErrorView;
@@ -61,7 +63,7 @@ export function TaskRetentionCard({ taskName, hasDraft, sourceCase, onOpenReport
   </section>;
 }
 
-export function TaskWorkModeCard({ projectId, taskId, proposal, proposalState, proposalError, onPrepare, prepareReady = true, busy, archived, refreshToken, onSummary, onAuthorize, onOpenWork }: TaskWorkModeCardProps) {
+export function TaskWorkModeCard({ projectId, taskId, proposal, proposalPreparedAt, proposalState, proposalError, onPrepare, prepareReady = true, busy, archived, refreshToken, onSummary, onAuthorize, onOpenWork }: TaskWorkModeCardProps) {
   const [view, setView] = useState<{ internalChoice: string | null; works: ExternalWorkSummaryV2Entry[] }>();
   const [memberPackPolicy, setMemberPackPolicy] = useState<MemberPackDispatchPolicyView | undefined>();
   const [error, setError] = useState('');
@@ -85,6 +87,11 @@ export function TaskWorkModeCard({ projectId, taskId, proposal, proposalState, p
   const activeWorks = view?.works.filter(work => work.status !== 'cancelled') ?? [];
   const latest = activeWorks[activeWorks.length - 1];
   const restrictedMemberPack = memberPackPolicy?.restricted === true;
+  if (restrictedMemberPack && proposal && !externalProposalContextCurrent(proposalPreparedAt, memberPackPolicy.contextStartAt)) {
+    proposal = undefined;
+    proposalState = 'none';
+    proposalError = undefined;
+  }
   const restrictedDisallowed = restrictedMemberPack && !memberPackPolicy.allowed;
   // v0.5 E09：v2 工作显示云端可信主状态（仅代表上次拉取）；legacy/未拉取回落到台账状态视图。
   const snapshot = latest?.protocol === 'optracall-work/v2' ? latest.cloudPull?.lastSuccess ?? null : null;

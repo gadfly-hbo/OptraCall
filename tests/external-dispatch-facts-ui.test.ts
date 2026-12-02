@@ -365,3 +365,25 @@ test('R2 card: a current suggestion keeps today\'s presentation and a prepared-n
     assert.match(none.text(), /尚无已保存的外派建议/);
   } finally { none.close(); }
 });
+
+test('restricted proposal views retire before a new mount or binding floor, while fresh native proposals and ordinary history remain', async () => {
+  for (const [preparedAt, floor, restricted, expected] of [[1000, 2000, true, false], [2001, 2000, true, true],
+    [undefined, 2000, true, false], [1000, null, true, false], [1000, 2000, false, true]] as const) {
+    const policy = { restricted, allowed: true, reason: 'eligible', zeroExcerptOnly: restricted, contextStartAt: floor, permissionDigest: 'a'.repeat(64),
+      bindingSelectionDigest: 'b'.repeat(64), hasHostBinding: true, bindingRepositories: GITHUB.repositories };
+    const h = await harness(async url => String(url).endsWith('/dispatch-options')
+      ? Response.json(dispatchOptions({ memberPackPolicy: policy, zeroExcerptOnly: restricted }))
+      : String(url).endsWith('/external-dispatch')
+        ? Response.json({ summary: { projectId: 'project-a', taskId: 'task-a', internalChoice: null, works: [] }, pause: null, memberPackPolicy: policy })
+        : Response.json({ candidates: [], faults: [], catalog: 'empty' }));
+    const card = h.mount(h.TaskWorkModeCard, cardProps({ proposal: PROPOSAL, proposalPreparedAt: preparedAt, proposalState: 'current' }));
+    const drawer = h.mount(h.ExternalDispatchDrawer, drawerProps({ proposal: PROPOSAL, proposalPreparedAt: preparedAt }));
+    try {
+      await card.settle(); await drawer.settle();
+      assert.equal(card.text().includes(PROPOSAL.summary), expected);
+      const title = findAll(drawer.tree(), node => node.props.id === 'ed-summary').at(-1)!;
+      assert.equal(title.props.value, expected ? PROPOSAL.summary : '');
+      assert.equal(drawer.text().includes('标题：' + PROPOSAL.summary), false, 'retirement notice never echoes old text');
+    } finally { card.close(); drawer.close(); }
+  }
+});

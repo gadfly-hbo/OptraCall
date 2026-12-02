@@ -20,8 +20,13 @@ export type ExternalProposalErrorView = { code: string; field?: string; message:
 export type ExternalProposalView =
   | { state: 'none' }
   | { state: 'failed'; error: ExternalProposalErrorView }
-  | { state: 'current'; proposal: ExternalWorkProposal; requestId: string }
-  | { state: 'stale'; proposal: ExternalWorkProposal; requestId: string };
+  | { state: 'current'; proposal: ExternalWorkProposal; requestId: string; preparedAt?: number }
+  | { state: 'stale'; proposal: ExternalWorkProposal; requestId: string; preparedAt?: number };
+
+export function externalProposalContextCurrent(preparedAt: number | undefined, contextStartAt: number | null | undefined): boolean {
+  return typeof preparedAt === 'number' && Number.isFinite(preparedAt)
+    && typeof contextStartAt === 'number' && Number.isFinite(contextStartAt) && contextStartAt > 0 && preparedAt >= contextStartAt;
+}
 
 export type ExternalProposalStateInput = {
   messages: NativeMessage[] | undefined;
@@ -107,7 +112,9 @@ export function readExternalProposalState(input: ExternalProposalStateInput): Ex
       if (!currentRun) continue;
       return { state: 'failed', error: { code: 'external_proposal_unreadable', message: '本轮外派建议内容不完整；请让原 Agent 重新准备，Host 不补造缺少的字段。' } };
     }
-    return currentRun ? { state: 'current', proposal, requestId } : { state: 'stale', proposal, requestId };
+    const time = message.timestamp;
+    const prepared = typeof time === 'number' && Number.isFinite(time) ? { preparedAt: time } : {};
+    return currentRun ? { state: 'current', proposal, requestId, ...prepared } : { state: 'stale', proposal, requestId, ...prepared };
   }
   return { state: 'none' };
 }

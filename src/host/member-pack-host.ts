@@ -381,6 +381,17 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
     return undefined;
   }
 
+  /** Retire only this Task's derived context receipt; the native original stays immutable. */
+  function retireTaskWorkspaceContext(projectId: string, taskId: string) {
+    if (!getProjectToolScope(projectId)) return;
+    const root = path.resolve(options.dataRoot, 'member-pack-workspaces', uuid(projectId), uuid(taskId));
+    const policy = path.join(root, '.policy');
+    if (!fs.existsSync(policy)) return;
+    const retired = path.join(root, 'retired', randomUUID());
+    ensurePrivateDir(retired);
+    fs.renameSync(policy, path.join(retired, '.policy'));
+  }
+
   function presentTaskHistory(projectId: string, taskId: string, snapshot: ProjectSnapshot): ProjectSnapshot {
     if (!getProjectToolScope(projectId) || !snapshot.messages.length) return snapshot;
     const since = currentTaskPolicyStart(projectId, taskId);
@@ -4847,6 +4858,8 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
     readPreservedReportBytes,
     isReportLockedByUseOrFeedback,
     projectPermissionFingerprint,
+    currentTaskPolicyStart,
+    retireTaskWorkspaceContext,
     presentTaskHistory,
     recordBoundReportPublication,
     assertCurrentReportFile,

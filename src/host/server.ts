@@ -4547,6 +4547,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                 effectiveValidUntil: policyCtx.effectiveValidUntil,
                 permissionDigest: policyCtx.permissionDigest,
                 bindingSelectionDigest: policyCtx.binding?.selectionDigest ?? null,
+                contextStartAt: studio.memberPack.currentTaskPolicyStart(projectId, taskId) ?? null,
                 zeroExcerptOnly: policyCtx.restricted,
                 hasHostBinding: Boolean(policyCtx.binding),
                 bindingAccountId: policyCtx.binding?.accountId ?? null,
@@ -4567,9 +4568,12 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                 const binding = input.enabled ? await serviceConnections.binding('github', { expectedConnectionRevision: input.expectedConnectionRevision, scopes: input.scopes, repositories: input.repositories }) : undefined;
                 await projectSessions.close(ref);
                 externalProfileByTask.delete(`${projectId}/${taskId}`);
+                studio.memberPack.retireTaskWorkspaceContext(projectId, taskId);
                 return projects.setTaskExternalDispatchBinding(projectId, taskId, binding);
               });
               void retireProjectExternalDispatch(projectId).catch(() => {});
+              publish(projectId, taskId, { type: 'permission.changed' });
+              endStreams(`${projectId}/${taskId}`);
               json(response, 200, { task, memberPackPolicy: await buildMemberPackPolicySummary() });
               return;
             }
