@@ -329,3 +329,48 @@ test('I168 settings ③: distinguishes historical/closed lifecycle from live, se
   } finally { ui.close(); }
 });
 
+test('I168 R1 F3 settings ③: incomplete bounded scan renders unknown state honestly instead of 尚无会话记录, and partial historical record displays scan coverage caveat', async () => {
+  const unknownState = baseSettings({
+    localMcp: {
+      observedAt: '2026-12-01T16:00:00.000Z',
+      lifecycle: 'unknown',
+      source: 'native-history',
+      scanCoverage: { complete: false, scannedSessions: 20, totalSessions: 22, unscannedSessions: 2, truncatedReason: 'file_budget_exhausted' },
+    },
+  });
+  const h1 = await harness(async () => Response.json(unknownState));
+  const ui1 = h1.mount(h1.ExternalDispatchSettings, {});
+  try {
+    await ui1.settle();
+    const body = ui1.text();
+    assert.match(body, /历史范围未扫全（状态未知）/);
+    assert.match(body, /已核查 20 \/ 22 个历史会话/);
+    assert.match(body, /尚余 2 个未扫描/);
+    assert.ok(!body.includes('尚无会话记录'), 'incomplete scan must never claim globally empty');
+    assert.ok(!body.includes('运行中（最近任务会话）'), 'incomplete scan must never claim live');
+  } finally { ui1.close(); }
+
+  const partialHistorical = baseSettings({
+    localMcp: {
+      observedAt: '2026-12-01T16:00:00.000Z',
+      projectId: 'proj-f3',
+      taskId: 'task-f3',
+      lifecycle: 'historical',
+      source: 'native-history',
+      scanCoverage: { complete: false, scannedSessions: 20, totalSessions: 21, unscannedSessions: 1, truncatedReason: 'file_budget_exhausted' },
+      tools: ['semantic_context'],
+      clientCalls: 1,
+      serverHandlerCalls: 1,
+    },
+  });
+  const h2 = await harness(async () => Response.json(partialHistorical));
+  const ui2 = h2.mount(h2.ExternalDispatchSettings, {});
+  try {
+    await ui2.settle();
+    const body = ui2.text();
+    assert.match(body, /历史记录（当前未运行）/);
+    assert.match(body, /已核查 20 \/ 21 个历史会话（余 1 个未扫，仅代表已扫范围内最近记录）/);
+  } finally { ui2.close(); }
+});
+
+

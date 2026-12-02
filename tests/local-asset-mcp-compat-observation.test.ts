@@ -31,7 +31,7 @@ test('#168 T1 wire unit: semanticContextProviderPayload projects openai-completi
     assert.ok(projectedComp);
     const pComp = projectedComp.tools[0]!.function.parameters as Record<string, unknown>;
     assert.equal(pComp.type, 'object');
-    assert.equal(pComp.anyOf, undefined);
+    assert.ok(Array.isArray(pComp.anyOf) && pComp.anyOf.length > 0, 'F1: wire schema must preserve anyOf branch constraints');
     assert.equal(pComp.additionalProperties, false);
     const propsComp = pComp.properties as Record<string, Record<string, unknown>>;
     assert.equal('target' in propsComp, parameters !== semanticGraphParameters, 'graph-only gains no legacy target');
@@ -222,3 +222,116 @@ test('#168 T4/T5: Host settings localMcp survives session close and Host restart
     await host2.close();
   }
 });
+
+test('#168 R1 F3: 20 newer empty opened tasks do not hide older proven MCP history on Host restart, and budget exhaustion reports incomplete/unknown honestly', { timeout: 180_000 }, async t => {
+  const { findLatestLocalAssetMcpObservation } = await import('../src/host/local-asset-mcp-observation.ts');
+  const { mkdir, writeFile } = await import('node:fs/promises');
+
+  // 1. Unit check: 22 tasks that ALL have lastRun (MCP record on the oldest 22nd task) ->
+  // bounded 20-file scan must NOT return null; must return lifecycle='unknown' with scanCoverage.
+  const unitRoot = await mkdtemp(path.join(os.tmpdir(), 'optracall-168-f3-unit-'));
+  t.after(() => rm(unitRoot, { recursive: true, force: true }));
+  const projRoot = path.join(unitRoot, 'proj');
+  await mkdir(path.join(projRoot, '020_clean'), { recursive: true });
+  const tasks: any[] = [];
+  const baseMs = Date.parse('2026-12-01T00:00:00.000Z');
+  for (let i = 0; i < 22; i++) {
+    const taskId = `task-${String(i).padStart(2, '0')}`;
+    const sessDir = path.join(unitRoot, 'sessions', taskId);
+    await mkdir(sessDir, { recursive: true });
+    const sessFile = path.join(sessDir, 'session.jsonl');
+    const ts = new Date(baseMs + i * 60_000).toISOString();
+    const lines = [JSON.stringify({ type: 'session', version: 3, id: `sess-${i}`, timestamp: ts, cwd: path.join(projRoot, '020_clean') })];
+    if (i === 0) {
+      lines.push(JSON.stringify({
+        type: 'custom', id: 'e-mcp', parentId: null, timestamp: ts,
+        customType: 'optracall.local-asset-mcp',
+        data: { schemaVersion: 1, type: 'optracall.local-asset-mcp', observedAt: ts, projectId: 'proj-f3', taskId, sessionId: `sess-${i}`, tools: ['semantic_context'], clientCalls: 1, serverHandlerCalls: 1 },
+      }));
+    }
+    await writeFile(sessFile, lines.join('\n') + '\n');
+    tasks.push({
+      id: taskId, name: taskId, sessionDirectory: sessDir, sessionFile: sessFile,
+      createdAt: ts, updatedAt: ts,
+      lastRun: { id: `run-${i}`, status: 'completed', startedAt: ts, settledAt: ts },
+    });
+  }
+  const truncatedByFiles = await findLatestLocalAssetMcpObservation([{ id: 'proj-f3', name: 'F3', rootPath: projRoot, tasks } as any]);
+  assert.ok(truncatedByFiles, 'F3: incomplete file-budget scan must not return null as if globally empty');
+  assert.equal(truncatedByFiles.lifecycle, 'unknown');
+  assert.equal((truncatedByFiles as any).scanCoverage?.complete, false);
+  assert.equal((truncatedByFiles as any).scanCoverage?.truncatedReason, 'file_budget_exhausted');
+  assert.equal((truncatedByFiles as any).scanCoverage?.scannedSessions, 20);
+  assert.equal((truncatedByFiles as any).scanCoverage?.totalSessions, 22);
+  assert.equal((truncatedByFiles as any).scanCoverage?.unscannedSessions, 2);
+
+  // 2. Unit check: tight byte budget -> must return lifecycle='unknown' with truncatedReason='byte_budget_exhausted'.
+  const truncatedByBytes = await findLatestLocalAssetMcpObservation(
+    [{ id: 'proj-f3', name: 'F3', rootPath: projRoot, tasks: [tasks[0]] } as any],
+    { budget: { files: 20, bytes: 32 } } as any,
+  );
+  assert.ok(truncatedByBytes, 'F3: byte-budget exhaustion must not return null');
+  assert.equal(truncatedByBytes.lifecycle, 'unknown');
+  assert.equal((truncatedByBytes as any).scanCoverage?.complete, false);
+  assert.equal((truncatedByBytes as any).scanCoverage?.truncatedReason, 'byte_budget_exhausted');
+
+  // 3. Real Host restart: 1 older proven MCP task + 20 newer empty opened tasks ->
+  // Host restart MUST still recover the older proven MCP observation (not null!) and report scanCoverage.complete=false.
+  const scratch = await mkdtemp(path.join(os.tmpdir(), 'optracall-168-f3-host-'));
+  const dataRoot = path.join(scratch, 'host');
+  const projectsRoot = path.join(scratch, 'projects');
+  const provider = await startToolProvider();
+  t.after(async () => { await provider.close(); await rm(scratch, { recursive: true, force: true }); });
+
+  const host1 = await startTestHost({ dataRoot, projectsRoot });
+  let projectId = '';
+  let olderTaskId = '';
+  try {
+    await readJson(await host1.request('/api/configuration', 'PUT', {
+      name: '168 F3 Host', provider: 'openai-compatible',
+      baseUrl: provider.baseUrl, model: 'synthetic-168-f3', apiKey: 'synthetic-168-f3-key',
+    }));
+    const { project } = await readJson(await host1.request('/api/projects', 'POST', { name: '168 F3 项目' }), 201);
+    projectId = project.id;
+    const { task: olderTask } = await readJson(await host1.request(`/api/projects/${projectId}/tasks`, 'POST', {
+      name: '168 F3 旧任务', assignment: { type: 'analysis', skill: { ...approvedTaskSkills.analysis! } },
+    }), 201);
+    olderTaskId = olderTask.id;
+
+    provider.setResponder(({ requestNumber }) => requestNumber === 1
+      ? { calls: [{ name: 'read_semantic_context', arguments: { action: 'find', query: 'f3' } }] }
+      : { text: 'F3 旧任务完成。' });
+    const stream = await sessionEvents(host1, projectId, olderTaskId);
+    try {
+      await readJson(await host1.request(`/api/projects/${projectId}/tasks/${olderTaskId}/messages`, 'POST', { requestId: randomUUID(), text: 'F3 查询' }), 202);
+      const terminal = await stream.terminal;
+      assert.equal(terminal.type, 'run.settled');
+      if (terminal.type === 'run.settled') assert.equal(terminal.outcome, 'completed', JSON.stringify(terminal));
+    } finally { await stream.close(); }
+
+    // Create and open 20 newer empty tasks (matching PM's exact 21/20 reproduction!).
+    for (let i = 0; i < 20; i++) {
+      const { task: emptyTask } = await readJson(await host1.request(`/api/projects/${projectId}/tasks`, 'POST', { name: `空任务-${i}` }), 201);
+      const opened = await readJson(await host1.request(`/api/projects/${projectId}/tasks/${emptyTask.id}/open`, 'POST', {}));
+      assert.ok(opened.task.sessionFile, 'opened empty task must persist its native sessionFile');
+    }
+  } finally {
+    await host1.close();
+  }
+
+  const host2 = await startTestHost({ dataRoot, projectsRoot });
+  try {
+    const settings = await readJson(await host2.request('/api/external-dispatch/settings'));
+    assert.ok(settings.localMcp, 'F3: 20 newer empty opened tasks must not hide the older proven MCP observation after restart');
+    assert.equal(settings.localMcp.lifecycle, 'historical');
+    assert.equal(settings.localMcp.taskId, olderTaskId);
+    assert.equal(settings.localMcp.clientCalls, 1);
+    assert.equal(settings.localMcp.serverHandlerCalls, 1);
+    assert.equal(settings.localMcp.scanCoverage?.complete, false, 'partial scan must honestly report incomplete coverage');
+    assert.equal(settings.localMcp.scanCoverage?.totalSessions, 21);
+    assert.equal(settings.localMcp.scanCoverage?.unscannedSessions, 1);
+  } finally {
+    await host2.close();
+  }
+});
+

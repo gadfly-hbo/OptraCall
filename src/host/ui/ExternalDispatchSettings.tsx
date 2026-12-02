@@ -79,11 +79,13 @@ export function ExternalDispatchSettings() {
   const localMcpState = localMcp
     ? localMcp.failure
       ? { label: '未就绪', tone: 'red' as const }
-      : localMcp.lifecycle === 'closed'
-        ? { label: '会话已关闭（保留历史记录）', tone: 'gray' as const }
-        : localMcp.lifecycle === 'historical'
-          ? { label: '历史记录（当前未运行）', tone: 'gray' as const }
-          : { label: '运行中（最近任务会话）', tone: 'green' as const }
+      : localMcp.lifecycle === 'unknown'
+        ? { label: '历史范围未扫全（状态未知）', tone: 'amber' as const }
+        : localMcp.lifecycle === 'closed'
+          ? { label: '会话已关闭（保留历史记录）', tone: 'gray' as const }
+          : localMcp.lifecycle === 'historical'
+            ? { label: '历史记录（当前未运行）', tone: 'gray' as const }
+            : { label: '运行中（最近任务会话）', tone: 'green' as const }
     : { label: '尚无会话记录', tone: 'gray' as const };
   const localMcpSourceText = localMcp
     ? localMcp.source === 'native-history'
@@ -92,6 +94,7 @@ export function ExternalDispatchSettings() {
         ? '本进程已关闭会话（保留最近记录）'
         : '当前活跃任务会话'
     : '';
+  const scanBudgetText = (reason?: string) => reason === 'byte_budget_exhausted' ? '字节读取预算' : '文件数量读取预算';
   return <section className="ed-settings" aria-label="外派与执行方式">
     <header className="ed-settings-intro">
       <h3>外派与执行方式</h3>
@@ -143,18 +146,26 @@ export function ExternalDispatchSettings() {
                   </div>
                   {retryHint && <p className="ed-muted section-space">请在原任务重新发起会话以重试；本地 MCP 由 Host 随原任务会话管理，产品不代替原任务伪造重启。</p>}
                 </>
-              : <>
-                  <dl className="ed-meta section-space">
-                    <div><dt>工具</dt><dd>{localMcp.tools?.length ? localMcp.tools.join(' · ') : '本次会话未登记工具'}</dd></div>
-                    <div><dt>调用</dt><dd>客户端调用 {localMcp.clientCalls ?? 0} 次 · 服务端处理 {localMcp.serverHandlerCalls ?? 0} 次</dd></div>
-                    {(localMcp.failedCalls !== undefined || localMcp.cancelledCalls !== undefined) && <div><dt>异常与取消</dt><dd>失败请求 {localMcp.failedCalls ?? 0} 次 · 已取消 {localMcp.cancelledCalls ?? 0} 次</dd></div>}
-                    {localMcp.validationFailures !== undefined && <div><dt>参数校验</dt><dd>校验失败 {localMcp.validationFailures} 次（未进入本地 MCP）</dd></div>}
-                    {(localMcp.directCalls !== undefined || localMcp.codemodeCalls !== undefined) && <div><dt>调用方式</dt><dd>直接调用 {localMcp.directCalls ?? 0} 次 · codemode {localMcp.codemodeCalls ?? 0} 次</dd></div>}
-                    <div><dt>来源</dt><dd>{localMcpSourceText}</dd></div>
-                    <div><dt>最近记录</dt><dd>{localTime(localMcp.observedAt)}</dd></div>
-                  </dl>
-                  <button type="button" className="text-button section-space" onClick={() => setNonce(value => value + 1)}>刷新状态</button>
-                </>
+              : localMcp.lifecycle === 'unknown'
+                ? <>
+                    <p className="ed-callout amber section-space" data-tone="amber" role="status">
+                      本次有界只读扫描已核查 {localMcp.scanCoverage?.scannedSessions ?? 0} / {localMcp.scanCoverage?.totalSessions ?? 0} 个历史会话，因达到{scanBudgetText(localMcp.scanCoverage?.truncatedReason)}尚余 {localMcp.scanCoverage?.unscannedSessions ?? 0} 个未扫描，不能断定全局无本地 MCP 记录；未自动放宽读取预算。
+                    </p>
+                    <button type="button" className="text-button section-space" onClick={() => setNonce(value => value + 1)}>刷新状态</button>
+                  </>
+                : <>
+                    <dl className="ed-meta section-space">
+                      <div><dt>工具</dt><dd>{localMcp.tools?.length ? localMcp.tools.join(' · ') : '本次会话未登记工具'}</dd></div>
+                      <div><dt>调用</dt><dd>客户端调用 {localMcp.clientCalls ?? 0} 次 · 服务端处理 {localMcp.serverHandlerCalls ?? 0} 次</dd></div>
+                      {(localMcp.failedCalls !== undefined || localMcp.cancelledCalls !== undefined) && <div><dt>异常与取消</dt><dd>失败请求 {localMcp.failedCalls ?? 0} 次 · 已取消 {localMcp.cancelledCalls ?? 0} 次</dd></div>}
+                      {localMcp.validationFailures !== undefined && <div><dt>参数校验</dt><dd>校验失败 {localMcp.validationFailures} 次（未进入本地 MCP）</dd></div>}
+                      {(localMcp.directCalls !== undefined || localMcp.codemodeCalls !== undefined) && <div><dt>调用方式</dt><dd>直接调用 {localMcp.directCalls ?? 0} 次 · codemode {localMcp.codemodeCalls ?? 0} 次</dd></div>}
+                      <div><dt>来源</dt><dd>{localMcpSourceText}</dd></div>
+                      {localMcp.scanCoverage && !localMcp.scanCoverage.complete && <div><dt>扫描范围</dt><dd>已核查 {localMcp.scanCoverage.scannedSessions} / {localMcp.scanCoverage.totalSessions} 个历史会话（余 {localMcp.scanCoverage.unscannedSessions} 个未扫，仅代表已扫范围内最近记录）</dd></div>}
+                      <div><dt>最近记录</dt><dd>{localTime(localMcp.observedAt)}</dd></div>
+                    </dl>
+                    <button type="button" className="text-button section-space" onClick={() => setNonce(value => value + 1)}>刷新状态</button>
+                  </>
             : <>
                 <p className="ed-muted section-space">尚无会话记录；打开一个原任务会话后，这里显示该会话的真实本地 MCP 状态。</p>
                 <button type="button" className="text-button section-space" onClick={() => setNonce(value => value + 1)}>刷新状态</button>

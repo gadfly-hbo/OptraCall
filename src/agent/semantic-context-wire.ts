@@ -64,13 +64,15 @@ export function semanticContextAnthropicPayload(payload: unknown, parameters: un
 
 function projectOpenAIParameters(existing: Record<string, unknown>, parameters: unknown): Record<string, unknown> | undefined {
   const projected = projectUnionObject(parameters, true); if (!projected) return;
-  const { anyOf: _droppedAnyOf, ...rest } = existing;
+  if (!object(parameters) || !Array.isArray(parameters.anyOf)) return;
+  const { anyOf: _existingAnyOf, ...rest } = existing;
   return JSON.parse(JSON.stringify({
     ...rest,
     type: 'object',
     properties: projected.properties,
     required: projected.required,
     ...(projected.additionalPropertiesFalse ? { additionalProperties: false } : {}),
+    anyOf: parameters.anyOf,
   })) as Record<string, unknown>;
 }
 

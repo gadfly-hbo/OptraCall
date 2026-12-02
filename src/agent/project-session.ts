@@ -136,6 +136,7 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
   let localAssetMcpValidationFailures = 0;
   let localAssetMcpDirectCalls = 0;
   let localAssetMcpCodemodeCalls = 0;
+  let localAssetMcpTurnSeq = 0;
   const localAssetMcpCallModes = new Map<string, 'direct' | 'codemode'>();
   const localAssetMcpCountedValidationIds = new Set<string>();
   const LOCAL_ASSET_MCP_COMPAT_TOOLS = new Set(['read_semantic_context', 'studio_assets', 'sap_method_source', 'read_task_skill']);
@@ -156,12 +157,13 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
     if (!localAssetMcp && !localAssetMcpFailure) return;
     if (isError !== true || typeof toolName !== 'string' || !LOCAL_ASSET_MCP_COMPAT_TOOLS.has(toolName)) return;
     const callId = typeof toolCallId === 'string' && toolCallId ? toolCallId : undefined;
-    if (callId && localAssetMcpCountedValidationIds.has(callId)) return;
+    const dedupKey = callId ? `${manager?.getSessionId() ?? ''}\0${run?.id ?? ''}\0${localAssetMcpTurnSeq}\0${callId}` : undefined;
+    if (dedupKey && localAssetMcpCountedValidationIds.has(dedupKey)) return;
     const text = Array.isArray(content)
       ? content.filter((part): part is { type: string; text: string } => Boolean(part && typeof part === 'object' && (part as { type?: unknown }).type === 'text' && typeof (part as { text?: unknown }).text === 'string')).map(part => part.text).join('\n')
       : typeof content === 'string' ? content : '';
     if (!text.includes(`Validation failed for tool "${toolName}"`)) return;
-    if (callId) localAssetMcpCountedValidationIds.add(callId);
+    if (dedupKey) localAssetMcpCountedValidationIds.add(dedupKey);
     localAssetMcpValidationFailures += 1;
   };
   let unavailableSkills: string[] = [];
@@ -377,6 +379,7 @@ export async function runProjectSession(transport: { close: () => Promise<void>;
     };
     // MCP waits for direct servers before this observation; this is not a model-turn gate.
     pi.on('before_agent_start', () => { for (const connector of connectors) checkDirectory(connector); });
+    pi.on('turn_start', () => { localAssetMcpTurnSeq += 1; localAssetMcpCountedValidationIds.clear(); });
     pi.on('tool_call', async event => {
       if (LOCAL_ASSET_MCP_COMPAT_TOOLS.has(event.toolName) && typeof event.toolCallId === 'string' && event.toolCallId) {
         localAssetMcpCallModes.set(event.toolCallId, event.parentToolCallId ? 'codemode' : 'direct');

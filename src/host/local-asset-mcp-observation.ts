@@ -1,18 +1,28 @@
 import path from 'node:path';
 import type { ProjectRecord, TaskRecord } from './project-store.ts';
-import { createNativeSnapshotReadBudget, readNativeSessionSnapshot } from './native-session-snapshot.ts';
+import { createNativeSnapshotReadBudget, NativeSnapshotError, readNativeSessionSnapshot, type NativeSnapshotReadBudget } from './native-session-snapshot.ts';
 
-export type LocalAssetMcpLifecycle = 'live' | 'closed' | 'historical';
+export type LocalAssetMcpLifecycle = 'live' | 'closed' | 'historical' | 'unknown';
 export type LocalAssetMcpObservationSource = 'live-session' | 'native-history';
+export type LocalAssetMcpScanTruncatedReason = 'file_budget_exhausted' | 'byte_budget_exhausted';
+
+export type LocalAssetMcpScanCoverage = {
+  complete: boolean;
+  scannedSessions: number;
+  totalSessions: number;
+  unscannedSessions: number;
+  truncatedReason?: LocalAssetMcpScanTruncatedReason;
+};
 
 export type LocalAssetMcpObservation = {
   observedAt: string;
-  projectId: string;
-  taskId: string;
+  projectId?: string;
+  taskId?: string;
   sessionId?: string;
   requestId?: string;
   lifecycle: LocalAssetMcpLifecycle;
   source: LocalAssetMcpObservationSource;
+  scanCoverage?: LocalAssetMcpScanCoverage;
   tools?: string[];
   clientCalls?: number;
   serverHandlerCalls?: number;
@@ -139,25 +149,47 @@ const taskSortTime = (task: TaskRecord): number => {
  * Reconstruct the latest proven local-asset MCP observation across projects/tasks
  * strictly from existing native JSONL files via `readNativeSessionSnapshot` (bounded,
  * read-only, zero model/GitHub/worker side effects).
+ *
+ * Tasks that have actually executed at least one run (`task.lastRun`) are prioritized
+ * ahead of empty opened-only sessions so newly opened idle sessions do not crowd out
+ * older proven MCP records. Whenever the bounded file/byte budget is exhausted before
+ * every candidate session is scanned, `scanCoverage.complete` is reported as `false`:
+ * - If no record was found in the scanned slice, returns `lifecycle: 'unknown'` with
+ *   exact `scanCoverage` instead of `null` (never falsely claiming globally empty).
+ * - If a record was found in the scanned slice, attaches `scanCoverage` so callers know
+ *   the record is the latest within the scanned range rather than guaranteed global.
  */
 export async function findLatestLocalAssetMcpObservation(
   projects: readonly ProjectRecord[],
-  options: { signal?: AbortSignal } = {},
+  options: { signal?: AbortSignal; budget?: NativeSnapshotReadBudget } = {},
 ): Promise<LocalAssetMcpObservation | null> {
-  const candidates: Array<{ project: ProjectRecord; task: TaskRecord; sortTime: number }> = [];
+  const candidates: Array<{ project: ProjectRecord; task: TaskRecord; hasRun: boolean; sortTime: number }> = [];
   for (const project of projects) {
     for (const task of project.tasks) {
       if (!task.sessionFile) continue;
-      candidates.push({ project, task, sortTime: taskSortTime(task) });
+      candidates.push({ project, task, hasRun: Boolean(task.lastRun), sortTime: taskSortTime(task) });
     }
   }
-  candidates.sort((a, b) => b.sortTime - a.sortTime);
-  const budget = createNativeSnapshotReadBudget();
+  candidates.sort((a, b) => {
+    if (a.hasRun !== b.hasRun) return a.hasRun ? -1 : 1;
+    return b.sortTime - a.sortTime;
+  });
+
+  const budget: NativeSnapshotReadBudget = options.budget
+    ? { files: options.budget.files, bytes: options.budget.bytes }
+    : createNativeSnapshotReadBudget();
   let latest: LocalAssetMcpObservation | null = null;
   let latestTime = -Infinity;
+  let scannedSessions = 0;
+  let truncatedReason: LocalAssetMcpScanTruncatedReason | undefined;
+
   for (const { project, task } of candidates) {
     options.signal?.throwIfAborted();
-    if (budget.files < 1) break;
+    if (budget.files < 1) {
+      truncatedReason ??= 'file_budget_exhausted';
+      break;
+    }
+    const filesBefore = budget.files;
     let snapshot;
     try {
       snapshot = await readNativeSessionSnapshot(
@@ -167,9 +199,16 @@ export async function findLatestLocalAssetMcpObservation(
         budget.bytes,
         { signal: options.signal, budget },
       );
-    } catch {
+    } catch (error) {
+      if (error instanceof NativeSnapshotError && (error.code === 'native_snapshot_budget_exhausted' || error.code === 'native_snapshot_too_large')) {
+        // readNativeSessionSnapshot decrements budget.files before checking file size against budget.bytes.
+        truncatedReason ??= filesBefore < 1 ? 'file_budget_exhausted' : 'byte_budget_exhausted';
+        continue;
+      }
+      scannedSessions += 1;
       continue;
     }
+    scannedSessions += 1;
     const found = extractLocalAssetMcpObservation(snapshot.entries, project.id, task.id);
     if (!found) continue;
     const ms = Date.parse(found.observedAt);
@@ -178,5 +217,28 @@ export async function findLatestLocalAssetMcpObservation(
       latestTime = ms;
     }
   }
-  return latest;
+
+  const totalSessions = candidates.length;
+  const unscannedSessions = Math.max(0, totalSessions - scannedSessions);
+  const complete = unscannedSessions === 0 && !truncatedReason;
+  const scanCoverage: LocalAssetMcpScanCoverage = {
+    complete,
+    scannedSessions,
+    totalSessions,
+    unscannedSessions,
+    ...(truncatedReason ? { truncatedReason } : {}),
+  };
+
+  if (latest) {
+    return complete ? latest : { ...latest, scanCoverage };
+  }
+  if (!complete) {
+    return {
+      observedAt: new Date().toISOString(),
+      lifecycle: 'unknown',
+      source: 'native-history',
+      scanCoverage,
+    };
+  }
+  return null;
 }

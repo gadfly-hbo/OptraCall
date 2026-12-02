@@ -2577,7 +2577,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
   let lastLocalAssetMcpObservation: LocalAssetMcpObservation | null = null;
   async function resolveLocalAssetMcpObservation(): Promise<LocalAssetMcpObservation | null> {
     const allProjects = await projects.list();
-    if (lastLocalAssetMcpObservation) {
+    if (lastLocalAssetMcpObservation && lastLocalAssetMcpObservation.lifecycle !== 'unknown' && lastLocalAssetMcpObservation.projectId && lastLocalAssetMcpObservation.taskId) {
       const targetProject = allProjects.find(item => item.id === lastLocalAssetMcpObservation!.projectId);
       const targetTask = targetProject?.tasks.find(item => item.id === lastLocalAssetMcpObservation!.taskId);
       if (!targetProject || !targetTask) {
@@ -2607,7 +2607,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       }
     }
     const reconstructed = await findLatestLocalAssetMcpObservation(allProjects);
-    if (reconstructed) lastLocalAssetMcpObservation = reconstructed;
+    if (reconstructed && reconstructed.lifecycle !== 'unknown') lastLocalAssetMcpObservation = reconstructed;
     return reconstructed;
   }
   async function taskState(projectId: string, taskId: string, activate = false, inMutation = false) {

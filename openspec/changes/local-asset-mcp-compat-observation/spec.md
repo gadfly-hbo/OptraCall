@@ -6,16 +6,19 @@
 - 允许修改路径：`src/agent/semantic-context-wire.ts`、`src/agent/local-asset-mcp.ts`、`src/agent/project-session.ts`、`src/host/local-asset-mcp-observation.ts`、`src/host/server.ts`、`src/host/ui/external-dispatch-client.ts`、`src/host/ui/ExternalDispatchSettings.tsx`、`src/host/ui/ExternalAssetAccessPanel.tsx` 及对应测试/变更记录。
 - UI Demo 适用性说明：沿用已冻结 v0.5 `#setup` 设置第三卡与任务资产只读页骨架，不新增页面、弹窗、必填字段或逐条审批，仅修正状态口径、计数分离与轻量刷新；仍保留 PR 前真实产品截图用户确认门禁。
 
-## 1. 根因定位结论（合成确定性证据 + 未证边界）
+## 1. 参数兼容诊断边界（R1 收窄说明）
 
-1. **已证自有适配缺口**：
-   - `read_semantic_context` 注册参数（`legacyReadSemanticContextParameters` / `readSemanticContextParameters` / `semanticGraphParameters`）均为 `Type.Union([...])`，JSON Schema 根键仅 `{ anyOf: [...] }`，无根级 `type: "object"`、`properties`、`required`。其余本地资产 MCP 工具（`studio_assets`、`sap_method_source`、`read_task_skill`）均为根级 `Type.Object`。
-   - Pi 1.4.0 内置 `zai/glm-5.3-flash` 使用 `api: "openai-completions"`（`compat.supportsStrictMode: true`）。由于 `makeStrictJsonSchema` 不支持对象联合，Pi 回落到非 strict 并原样发送 `{ anyOf: [...] }`。
-   - `src/agent/project-session.ts` 的 `before_provider_request` 此前仅在 `ctx.model?.api === 'anthropic-messages'` 时调用 `semanticContextAnthropicPayload` 补全根级 `type: "object"` 与 `properties`，对 `openai-completions` / `openai-responses` 未做同源 wire 投影。
-   - 相比之下，`pi-codemode` 的 `renderToolSample` 将 `anyOf` 展开为显式 TypeScript 联合类型声明，因此模型在 `codemode` 中可见完整字段。
-   - 模型调用 `read_semantic_context({})` 时，失败发生在 Pi `validateToolArguments` 阶段（`execute()` 未执行，本地 MCP `clientCalls=0`、`serverHandlerCalls=0`）。
-2. **未证边界**：
-   - 无真实模型授权、无原 Mac 私有 JSONL，因此 `GLM-5.3-Flash[zai]` 真实线上调用是否仅由该 wire schema 缺口引起保持 `NOT_RUN`，不得以合成模型通过宣称 GLM 已修好。
+1. **可复现的确定性事实**：
+   - `read_semantic_context` 注册参数（`legacyReadSemanticContextParameters` / `readSemanticContextParameters` / `semanticGraphParameters`）均为 `Type.Union([...])`，JSON Schema 根键仅 `{ anyOf: [...] }`（根 `anyOf` 本身是合法 JSON Schema）。其余本地资产 MCP 工具（`studio_assets`、`sap_method_source`、`read_task_skill`）均为根级 `Type.Object`。
+   - Pi 1.4.0 内置 `zai/glm-5.3-flash` 使用 `api: "openai-completions"`（`compat.supportsStrictMode: true`）。`makeStrictJsonSchema` 不支持对象联合时回落到 `strict: false`，这是官方 SDK 正常行为，**本身不证明**真实 `GLM-5.3-Flash[zai]` 线上发送空 `{}` 的原因。
+   - `src/agent/project-session.ts` 的 `before_provider_request` 此前仅在 `anthropic-messages` 做 wire-only 投影；R1 对非 strict 的 `openai-completions` / `openai-responses` 补充同源 wire-only 投影时，**完整保留原 `anyOf` 分支约束**，确保模型看到的 JSON Schema 与 Pi 注册的 TypeBox 校验接受集合严格一致（缺 `target` 的 `read`/`trace`、混分支、缺 `operation` 的 `graph` 均同时被广告 schema 与 SDK 拒绝）。
+   - `pi-codemode` 的 `renderToolSample` 将 `anyOf` 展开为显式 TypeScript 联合声明；模型调用 `read_semantic_context({})` 时在 Pi `validateToolArguments` 阶段即被拒绝，`execute()` 未执行，本地 MCP `clientCalls=0`、`serverHandlerCalls=0`。
+2. **未证边界（保留 `NOT_RUN`）**：
+   - 无真实模型授权、无原 Mac 私有 JSONL，`GLM-5.3-Flash[zai]` 真实线上表现与空参数归因保持 `NOT_RUN`，不得以合成模型或 strict fallback 宣称已证明或已修好 GLM。
+3. **R1 补充约束（对应 PM 首审 F1 / F2 / F3）**：
+   - **F1**：wire 投影不得丢弃 `anyOf` 分支契约；用最终 Provider 请求 + 原 SDK 正反例矩阵双向验证。
+   - **F2**：参数校验失败防重必须绑定真实 `(sessionId, runId, turnSeq, toolCallId)`，避免跨轮/跨 run 复用调用编号漏记，同时保留单次事件多入口防重。
+   - **F3**：有界原生历史扫描优先扫描执行过 run（`task.lastRun`）的任务，且绝不把因文件/字节预算截断的不完整扫描伪装成全局 `null`（`尚无会话记录`）或全局最近：未命中时返回 `lifecycle: 'unknown'` + `scanCoverage`，部分范围命中时附带 `scanCoverage.complete = false`。
 
 ## 2. 目标与验收映射
 

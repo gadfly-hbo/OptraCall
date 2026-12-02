@@ -179,12 +179,19 @@ export type ExternalDispatchSettings = {
   /** v0.5 E09 加法：最近一次任务会话观察到的本地资产 MCP 能力；null＝尚无会话记录。 */
   localMcp?: {
     observedAt: string;
-    projectId: string;
-    taskId: string;
+    projectId?: string;
+    taskId?: string;
     sessionId?: string;
     requestId?: string;
-    lifecycle?: 'live' | 'closed' | 'historical';
+    lifecycle?: 'live' | 'closed' | 'historical' | 'unknown';
     source?: 'live-session' | 'native-history';
+    scanCoverage?: {
+      complete: boolean;
+      scannedSessions: number;
+      totalSessions: number;
+      unscannedSessions: number;
+      truncatedReason?: 'file_budget_exhausted' | 'byte_budget_exhausted';
+    };
     tools?: string[];
     clientCalls?: number;
     serverHandlerCalls?: number;

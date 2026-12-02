@@ -77,3 +77,31 @@
   - 真实 `GLM-5.3-Flash[zai]` 线上模型验证（缺真实模型调用授权与原 Mac 私有 JSONL）。
   - `tests/local-asset-mcp-graph-host.test.ts` 中需独立 S3/S2 Python 环境的 2 项及 macOS 专有受管执行 1 项条件 `SKIP`。
   - PR 前真实产品截图用户确认（交回 PM 后按流程组织，本轮暂不开 PR、不合并）。
+
+---
+
+## 6. R1 返工记录（续接候选 `618786714696a65cdb1b834339efc4d9e4e50766`）
+
+- **PM 首审结论保全**：首审 FAIL（[7317298827](https://github.com/gadfly-hbo/OptraCall/issues/168#issuecomment-7317298827)），证据归档提交 `1e1b9dbd6bd5ff999286b2932633db853cc4ce99`（分支 `codex/issue-168-pm-review-r1`）。
+- **R1 领取回执**：[7329948968](https://github.com/gadfly-hbo/OptraCall/issues/168#issuecomment-7329948968)（唯一有效领取）。
+- **整合最新 `origin/main`**：从原候选 `618786714696a65cdb1b834339efc4d9e4e50766` 保留续接点，零冲突合并包含 #167（PR #175）的最新 `origin/main`（`c6372fcf1ea80d151ec98c5cd17cb216de7d3f92`）。
+- **因果表述收窄（F1）**：根 `anyOf` 本身是合法 JSON Schema，`pi-ai` `strict` 回落不证明真实 `GLM-5.3-Flash[zai]` 线上发送 `{}` 的原因；真实 GLM 线上验证仍为 **`NOT_RUN`**。
+
+### R1 修前 RED 与修后 GREEN
+
+- **R1 修前 RED（原日志 [`evidence/r1/red-r1.log`](evidence/r1/red-r1.log)）**：3/3 FAIL
+  - **F1 RED**：最终 OpenAI wire schema 接受了缺 `target` 的 `{"action":"read"}`（`true !== false`），与原 SDK TypeBox 校验不一致。
+  - **F2 RED**：两个真实 run 复用同一 `toolCallId`（`call_reused_168`）均触发参数校验失败，累计却为 `1 !== 2`。
+  - **F3 RED**：22 个含 `lastRun` 的历史会话（第 22 个含 MCP 观测）超出 20 文件预算时返回 `null` 而非 `unknown`。
+- **R1 逐项修正**：
+  - **F1**：[`src/agent/semantic-context-wire.ts`](../../../src/agent/semantic-context-wire.ts) 的 `projectOpenAIParameters` 保留原 `parameters.anyOf` 分支契约，确保广告给模型的 JSON Schema 与 Pi 注册的 TypeBox 校验接受集合逐项一致。
+  - **F2**：[`src/agent/project-session.ts`](../../../src/agent/project-session.ts) 将参数校验失败防重键改为 `(sessionId, runId, turnSeq, toolCallId)`，并在 `turn_start` 递增 `turnSeq`、清理单轮防重集，既防止同一事件多入口重复计数，又确保跨轮/跨 run 复用编号准确累计。
+  - **F3**：[`src/host/local-asset-mcp-observation.ts`](../../../src/host/local-asset-mcp-observation.ts) 保持有界读取（20 文件 / 50 MiB），优先扫描执行过 `lastRun` 的任务，并在文件或字节预算耗尽时诚实返回 `scanCoverage`（`complete: false`、`scannedSessions`、`totalSessions`、`unscannedSessions`、`truncatedReason`）；未命中返回 `lifecycle: 'unknown'`（绝不伪装成 `null`），命中则附带部分范围说明。[`ExternalDispatchSettings.tsx`](../../../src/host/ui/ExternalDispatchSettings.tsx) 第三卡同步展示未知状态与部分扫描范围说明。
+- **R1 修后 GREEN 与受影响回归（含 #167 共享接缝）**：
+  - R1 定向 GREEN（[`evidence/r1/green-r1.log`](evidence/r1/green-r1.log)）：**4 PASS / 0 FAIL**（exit `0`）。
+  - R1 + #167 共享接缝回归（[`evidence/r1/regression-r1.log`](evidence/r1/regression-r1.log)，12 个测试文件）：**170 项，169 PASS / 0 FAIL / 1 条件 SKIP**（exit `0`）。
+  - `npm run check:agent-sessions` → **PASS**（exit `0`，未扩白名单）。
+  - `npm run build` → **PASS**（exit `0`）。
+  - `npm audit --audit-level=high` → **exit `1`（范围外既有锁文件新增上游公告）**：`ws 8.0.0 - 8.22.2`（`GHSA-37g9-w4hg-h9qr`，高危）为既有锁文件传递依赖的新增公告；本单未改动 `package.json` / `package-lock.json`，按规范不擅自升降依赖或改写 overrides，如实上报 PM。
+  - 官方依赖：`@earendil-works/pi-coding-agent@1.4.0`、`@modelcontextprotocol/sdk@1.32.2` 原包未改。
+- **真实产品截图证据**：见 [`evidence/r1/shots/`](evidence/r1/shots/)（真实编译产物 + 隔离 loopback Host，覆盖 1440 / 1024 / 390 亮暗模式下的 `unknown` 不完整扫描态与 `historical-partial` 部分扫描历史态）；PR 前用户截图确认仍待 PM 复核后组织。
