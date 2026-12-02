@@ -1,0 +1,697 @@
+{
+  "candidate": "a36040c460ee4e95e3837a5ef899da3cc466452d",
+  "functional": "d11d21485689c168c622b3eb923df7413bbd736c",
+  "startedAt": "2026-12-02T02:21:45.813Z",
+  "fixture": "real Host/API with explicitly synthetic native history, no model requests or real past MCP calls",
+  "captures": [
+    {
+      "state": "unreadable-unknown",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "time": "2026-12-02T02:22:02.152Z",
+      "text": "本地语义与分析资产 MCP\n历史记录未完整核查（状态未知）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n本次有界只读扫描已核查 0 / 3 个历史会话，尚有 3 个未完成核查，其中 3 个未能可靠读取；不能断定全局无本地 MCP 记录，未自动修复原文件或放宽安全限制。\n\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "className": "settings-layout",
+            "columns": "216px 894px",
+            "rect": {
+              "x": 280,
+              "y": -742.125,
+              "width": 1132,
+              "height": 2481.59375,
+              "top": -742.125,
+              "right": 1412,
+              "bottom": 1739.46875,
+              "left": 280
+            }
+          },
+          {
+            "className": "ed-settings-grid",
+            "columns": "360px 360px",
+            "rect": {
+              "x": 539,
+              "y": 20.578125,
+              "width": 738,
+              "height": 857,
+              "top": 20.578125,
+              "right": 1277,
+              "bottom": 877.578125,
+              "left": 539
+            }
+          }
+        ]
+      }
+    },
+    {
+      "state": "unreadable-unknown",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "time": "2026-12-02T02:22:02.634Z",
+      "text": "本地语义与分析资产 MCP\n历史记录未完整核查（状态未知）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n本次有界只读扫描已核查 0 / 3 个历史会话，尚有 3 个未完成核查，其中 3 个未能可靠读取；不能断定全局无本地 MCP 记录，未自动修复原文件或放宽安全限制。\n\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "className": "settings-layout",
+            "columns": "216px 894px",
+            "rect": {
+              "x": 280,
+              "y": -742.125,
+              "width": 1132,
+              "height": 2481.59375,
+              "top": -742.125,
+              "right": 1412,
+              "bottom": 1739.46875,
+              "left": 280
+            }
+          },
+          {
+            "className": "ed-settings-grid",
+            "columns": "360px 360px",
+            "rect": {
+              "x": 539,
+              "y": 20.578125,
+              "width": 738,
+              "height": 857,
+              "top": 20.578125,
+              "right": 1277,
+              "bottom": 877.578125,
+              "left": 539
+            }
+          }
+        ]
+      }
+    },
+    {
+      "state": "unreadable-unknown",
+      "width": 1024,
+      "height": 900,
+      "theme": "light",
+      "time": "2026-12-02T02:22:03.284Z",
+      "text": "本地语义与分析资产 MCP\n历史记录未完整核查（状态未知）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n本次有界只读扫描已核查 0 / 3 个历史会话，尚有 3 个未完成核查，其中 3 个未能可靠读取；不能断定全局无本地 MCP 记录，未自动修复原文件或放宽安全限制。\n\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "className": "settings-layout",
+            "columns": "216px 478px",
+            "rect": {
+              "x": 280,
+              "y": -886.125,
+              "width": 716,
+              "height": 3241.34375,
+              "top": -886.125,
+              "right": 996,
+              "bottom": 2355.21875,
+              "left": 280
+            }
+          },
+          {
+            "className": "ed-settings-grid",
+            "columns": "436px",
+            "rect": {
+              "x": 539,
+              "y": 19.921875,
+              "width": 436,
+              "height": 1344.75,
+              "top": 19.921875,
+              "right": 975,
+              "bottom": 1364.671875,
+              "left": 539
+            }
+          }
+        ]
+      }
+    },
+    {
+      "state": "unreadable-unknown",
+      "width": 1024,
+      "height": 900,
+      "theme": "dark",
+      "time": "2026-12-02T02:22:03.633Z",
+      "text": "本地语义与分析资产 MCP\n历史记录未完整核查（状态未知）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n本次有界只读扫描已核查 0 / 3 个历史会话，尚有 3 个未完成核查，其中 3 个未能可靠读取；不能断定全局无本地 MCP 记录，未自动修复原文件或放宽安全限制。\n\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "className": "settings-layout",
+            "columns": "216px 478px",
+            "rect": {
+              "x": 280,
+              "y": -886.125,
+              "width": 716,
+              "height": 3241.34375,
+              "top": -886.125,
+              "right": 996,
+              "bottom": 2355.21875,
+              "left": 280
+            }
+          },
+          {
+            "className": "ed-settings-grid",
+            "columns": "436px",
+            "rect": {
+              "x": 539,
+              "y": 19.921875,
+              "width": 436,
+              "height": 1344.75,
+              "top": 19.921875,
+              "right": 975,
+              "bottom": 1364.671875,
+              "left": 539
+            }
+          }
+        ]
+      }
+    },
+    {
+      "state": "unreadable-unknown",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "time": "2026-12-02T02:22:04.049Z",
+      "text": "本地语义与分析资产 MCP\n历史记录未完整核查（状态未知）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n本次有界只读扫描已核查 0 / 3 个历史会话，尚有 3 个未完成核查，其中 3 个未能可靠读取；不能断定全局无本地 MCP 记录，未自动修复原文件或放宽安全限制。\n\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "className": "settings-layout",
+            "columns": "358px",
+            "rect": {
+              "x": 16,
+              "y": -1757.171875,
+              "width": 358,
+              "height": 4020.609375,
+              "top": -1757.171875,
+              "right": 374,
+              "bottom": 2263.4375,
+              "left": 16
+            }
+          },
+          {
+            "className": "ed-settings-grid",
+            "columns": "328px",
+            "rect": {
+              "x": 31,
+              "y": -295.34375,
+              "width": 328,
+              "height": 1545.5,
+              "top": -295.34375,
+              "right": 359,
+              "bottom": 1250.15625,
+              "left": 31
+            }
+          }
+        ]
+      }
+    },
+    {
+      "state": "unreadable-unknown",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "time": "2026-12-02T02:22:04.326Z",
+      "text": "本地语义与分析资产 MCP\n历史记录未完整核查（状态未知）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n本次有界只读扫描已核查 0 / 3 个历史会话，尚有 3 个未完成核查，其中 3 个未能可靠读取；不能断定全局无本地 MCP 记录，未自动修复原文件或放宽安全限制。\n\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "className": "settings-layout",
+            "columns": "358px",
+            "rect": {
+              "x": 16,
+              "y": -1757.171875,
+              "width": 358,
+              "height": 4020.609375,
+              "top": -1757.171875,
+              "right": 374,
+              "bottom": 2263.4375,
+              "left": 16
+            }
+          },
+          {
+            "className": "ed-settings-grid",
+            "columns": "328px",
+            "rect": {
+              "x": 31,
+              "y": -295.34375,
+              "width": 328,
+              "height": 1545.5,
+              "top": -295.34375,
+              "right": 359,
+              "bottom": 1250.15625,
+              "left": 31
+            }
+          }
+        ]
+      }
+    },
+    {
+      "state": "unreadable-partial",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "time": "2026-12-02T02:22:05.080Z",
+      "text": "本地语义与分析资产 MCP\n历史记录（当前未运行）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n工具\nsemantic_context\n调用\n客户端调用 1 次 · 服务端处理 1 次\n异常与取消\n失败请求 0 次 · 已取消 0 次\n参数校验\n校验失败 0 次（未进入本地 MCP）\n调用方式\n直接调用 1 次 · codemode 0 次\n来源\n原任务原生记录（只读重建 · 当前未运行）\n扫描范围\n已核查 1 / 3 个历史会话（余 2 个未完成核查，其中 2 个未能可靠读取，仅代表已核查范围内最近记录）\n最近记录\n2026/12/2 08:00:00\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "className": "settings-layout",
+            "columns": "216px 894px",
+            "rect": {
+              "x": 280,
+              "y": -1021.125,
+              "width": 1132,
+              "height": 2481.59375,
+              "top": -1021.125,
+              "right": 1412,
+              "bottom": 1460.46875,
+              "left": 280
+            }
+          },
+          {
+            "className": "ed-settings-grid",
+            "columns": "360px 360px",
+            "rect": {
+              "x": 539,
+              "y": -258.421875,
+              "width": 738,
+              "height": 857,
+              "top": -258.421875,
+              "right": 1277,
+              "bottom": 598.578125,
+              "left": 539
+            }
+          }
+        ]
+      }
+    },
+    {
+      "state": "unreadable-partial",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "time": "2026-12-02T02:22:05.554Z",
+      "text": "本地语义与分析资产 MCP\n历史记录（当前未运行）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n工具\nsemantic_context\n调用\n客户端调用 1 次 · 服务端处理 1 次\n异常与取消\n失败请求 0 次 · 已取消 0 次\n参数校验\n校验失败 0 次（未进入本地 MCP）\n调用方式\n直接调用 1 次 · codemode 0 次\n来源\n原任务原生记录（只读重建 · 当前未运行）\n扫描范围\n已核查 1 / 3 个历史会话（余 2 个未完成核查，其中 2 个未能可靠读取，仅代表已核查范围内最近记录）\n最近记录\n2026/12/2 08:00:00\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "className": "settings-layout",
+            "columns": "216px 894px",
+            "rect": {
+              "x": 280,
+              "y": -1021.125,
+              "width": 1132,
+              "height": 2481.59375,
+              "top": -1021.125,
+              "right": 1412,
+              "bottom": 1460.46875,
+              "left": 280
+            }
+          },
+          {
+            "className": "ed-settings-grid",
+            "columns": "360px 360px",
+            "rect": {
+              "x": 539,
+              "y": -258.421875,
+              "width": 738,
+              "height": 857,
+              "top": -258.421875,
+              "right": 1277,
+              "bottom": 598.578125,
+              "left": 539
+            }
+          }
+        ]
+      }
+    },
+    {
+      "state": "unreadable-partial",
+      "width": 1024,
+      "height": 900,
+      "theme": "light",
+      "time": "2026-12-02T02:22:05.980Z",
+      "text": "本地语义与分析资产 MCP\n历史记录（当前未运行）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n工具\nsemantic_context\n调用\n客户端调用 1 次 · 服务端处理 1 次\n异常与取消\n失败请求 0 次 · 已取消 0 次\n参数校验\n校验失败 0 次（未进入本地 MCP）\n调用方式\n直接调用 1 次 · codemode 0 次\n来源\n原任务原生记录（只读重建 · 当前未运行）\n扫描范围\n已核查 1 / 3 个历史会话（余 2 个未完成核查，其中 2 个未能可靠读取，仅代表已核查范围内最近记录）\n最近记录\n2026/12/2 08:00:00\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "className": "settings-layout",
+            "columns": "216px 478px",
+            "rect": {
+              "x": 280,
+              "y": -1313.125,
+              "width": 716,
+              "height": 3372.40625,
+              "top": -1313.125,
+              "right": 996,
+              "bottom": 2059.28125,
+              "left": 280
+            }
+          },
+          {
+            "className": "ed-settings-grid",
+            "columns": "436px",
+            "rect": {
+              "x": 539,
+              "y": -407.078125,
+              "width": 436,
+              "height": 1475.8125,
+              "top": -407.078125,
+              "right": 975,
+              "bottom": 1068.734375,
+              "left": 539
+            }
+          }
+        ]
+      }
+    },
+    {
+      "state": "unreadable-partial",
+      "width": 1024,
+      "height": 900,
+      "theme": "dark",
+      "time": "2026-12-02T02:22:06.308Z",
+      "text": "本地语义与分析资产 MCP\n历史记录（当前未运行）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n工具\nsemantic_context\n调用\n客户端调用 1 次 · 服务端处理 1 次\n异常与取消\n失败请求 0 次 · 已取消 0 次\n参数校验\n校验失败 0 次（未进入本地 MCP）\n调用方式\n直接调用 1 次 · codemode 0 次\n来源\n原任务原生记录（只读重建 · 当前未运行）\n扫描范围\n已核查 1 / 3 个历史会话（余 2 个未完成核查，其中 2 个未能可靠读取，仅代表已核查范围内最近记录）\n最近记录\n2026/12/2 08:00:00\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "className": "settings-layout",
+            "columns": "216px 478px",
+            "rect": {
+              "x": 280,
+              "y": -1313.125,
+              "width": 716,
+              "height": 3372.40625,
+              "top": -1313.125,
+              "right": 996,
+              "bottom": 2059.28125,
+              "left": 280
+            }
+          },
+          {
+            "className": "ed-settings-grid",
+            "columns": "436px",
+            "rect": {
+              "x": 539,
+              "y": -407.078125,
+              "width": 436,
+              "height": 1475.8125,
+              "top": -407.078125,
+              "right": 975,
+              "bottom": 1068.734375,
+              "left": 539
+            }
+          }
+        ]
+      }
+    },
+    {
+      "state": "unreadable-partial",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "time": "2026-12-02T02:22:06.753Z",
+      "text": "本地语义与分析资产 MCP\n历史记录（当前未运行）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n工具\nsemantic_context\n调用\n客户端调用 1 次 · 服务端处理 1 次\n异常与取消\n失败请求 0 次 · 已取消 0 次\n参数校验\n校验失败 0 次（未进入本地 MCP）\n调用方式\n直接调用 1 次 · codemode 0 次\n来源\n原任务原生记录（只读重建 · 当前未运行）\n扫描范围\n已核查 1 / 3 个历史会话（余 2 个未完成核查，其中 2 个未能可靠读取，仅代表已核查范围内最近记录）\n最近记录\n2026/12/2 08:00:00\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "className": "settings-layout",
+            "columns": "358px",
+            "rect": {
+              "x": 16,
+              "y": -1819.171875,
+              "width": 358,
+              "height": 4143.515625,
+              "top": -1819.171875,
+              "right": 374,
+              "bottom": 2324.34375,
+              "left": 16
+            }
+          },
+          {
+            "className": "ed-settings-grid",
+            "columns": "328px",
+            "rect": {
+              "x": 31,
+              "y": -357.34375,
+              "width": 328,
+              "height": 1668.40625,
+              "top": -357.34375,
+              "right": 359,
+              "bottom": 1311.0625,
+              "left": 31
+            }
+          }
+        ]
+      }
+    },
+    {
+      "state": "unreadable-partial",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "time": "2026-12-02T02:22:07.073Z",
+      "text": "本地语义与分析资产 MCP\n历史记录（当前未运行）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n工具\nsemantic_context\n调用\n客户端调用 1 次 · 服务端处理 1 次\n异常与取消\n失败请求 0 次 · 已取消 0 次\n参数校验\n校验失败 0 次（未进入本地 MCP）\n调用方式\n直接调用 1 次 · codemode 0 次\n来源\n原任务原生记录（只读重建 · 当前未运行）\n扫描范围\n已核查 1 / 3 个历史会话（余 2 个未完成核查，其中 2 个未能可靠读取，仅代表已核查范围内最近记录）\n最近记录\n2026/12/2 08:00:00\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "className": "settings-layout",
+            "columns": "358px",
+            "rect": {
+              "x": 16,
+              "y": -1819.171875,
+              "width": 358,
+              "height": 4143.515625,
+              "top": -1819.171875,
+              "right": 374,
+              "bottom": 2324.34375,
+              "left": 16
+            }
+          },
+          {
+            "className": "ed-settings-grid",
+            "columns": "328px",
+            "rect": {
+              "x": 31,
+              "y": -357.34375,
+              "width": 328,
+              "height": 1668.40625,
+              "top": -357.34375,
+              "right": 359,
+              "bottom": 1311.0625,
+              "left": 31
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "api": {
+    "unknown": {
+      "core": {
+        "github": {
+          "status": "disconnected",
+          "verified": false
+        },
+        "protectedMcp": {
+          "available": false,
+          "reason": "protected_mcp_endpoint_not_mounted"
+        },
+        "executorClosedLoop": {
+          "verified": false,
+          "reason": "executor_closed_loop_not_exercised"
+        }
+      },
+      "optional": {
+        "optional": true,
+        "defaultState": "integration_unverified",
+        "connection": "local-workbuddy",
+        "ready": false,
+        "verification": {
+          "apiOnline": "unverified",
+          "connector": "unverified",
+          "joint": "unverified"
+        },
+        "quota": {
+          "limit": 3
+        }
+      },
+      "cloudReceiver": {
+        "ready": false,
+        "configured": false,
+        "reason": "cloud_receiver_not_configured"
+      },
+      "localMcp": {
+        "observedAt": "2026-12-02T02:22:01.842Z",
+        "lifecycle": "unknown",
+        "source": "native-history",
+        "scanCoverage": {
+          "complete": false,
+          "scannedSessions": 0,
+          "totalSessions": 3,
+          "unscannedSessions": 3,
+          "unreadableSessions": 3
+        }
+      }
+    },
+    "partial": {
+      "core": {
+        "github": {
+          "status": "disconnected",
+          "verified": false
+        },
+        "protectedMcp": {
+          "available": false,
+          "reason": "protected_mcp_endpoint_not_mounted"
+        },
+        "executorClosedLoop": {
+          "verified": false,
+          "reason": "executor_closed_loop_not_exercised"
+        }
+      },
+      "optional": {
+        "optional": true,
+        "defaultState": "integration_unverified",
+        "connection": "local-workbuddy",
+        "ready": false,
+        "verification": {
+          "apiOnline": "unverified",
+          "connector": "unverified",
+          "joint": "unverified"
+        },
+        "quota": {
+          "limit": 3
+        }
+      },
+      "cloudReceiver": {
+        "ready": false,
+        "configured": false,
+        "reason": "cloud_receiver_not_configured"
+      },
+      "localMcp": {
+        "observedAt": "2026-12-02T00:00:00.000Z",
+        "projectId": "01f0a19a-c577-4715-bead-ae3c015ea369",
+        "taskId": "a92d89a0-bf97-426f-b1c3-7de840b93318",
+        "sessionId": "01a2348e-e249-77b0-8844-18a2f4cfdf72",
+        "requestId": "synthetic-history-0",
+        "lifecycle": "historical",
+        "source": "native-history",
+        "tools": [
+          "semantic_context"
+        ],
+        "clientCalls": 1,
+        "serverHandlerCalls": 1,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 1,
+        "codemodeCalls": 0,
+        "scanCoverage": {
+          "complete": false,
+          "scannedSessions": 1,
+          "totalSessions": 3,
+          "unscannedSessions": 2,
+          "unreadableSessions": 2
+        }
+      }
+    },
+    "recovered": {
+      "core": {
+        "github": {
+          "status": "disconnected",
+          "verified": false
+        },
+        "protectedMcp": {
+          "available": false,
+          "reason": "protected_mcp_endpoint_not_mounted"
+        },
+        "executorClosedLoop": {
+          "verified": false,
+          "reason": "executor_closed_loop_not_exercised"
+        }
+      },
+      "optional": {
+        "optional": true,
+        "defaultState": "integration_unverified",
+        "connection": "local-workbuddy",
+        "ready": false,
+        "verification": {
+          "apiOnline": "unverified",
+          "connector": "unverified",
+          "joint": "unverified"
+        },
+        "quota": {
+          "limit": 3
+        }
+      },
+      "cloudReceiver": {
+        "ready": false,
+        "configured": false,
+        "reason": "cloud_receiver_not_configured"
+      },
+      "localMcp": {
+        "observedAt": "2026-12-02T00:02:00.000Z",
+        "projectId": "01f0a19a-c577-4715-bead-ae3c015ea369",
+        "taskId": "11df81c6-f332-4b1b-9139-3ed08fdd81f2",
+        "sessionId": "01a2348e-fa07-74f9-afcb-defef9f980dd",
+        "requestId": "synthetic-history-2",
+        "lifecycle": "historical",
+        "source": "native-history",
+        "tools": [
+          "semantic_context"
+        ],
+        "clientCalls": 3,
+        "serverHandlerCalls": 3,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 3,
+        "codemodeCalls": 0
+      }
+    }
+  },
+  "errors": [],
+  "recoveredText": "本地语义与分析资产 MCP\n历史记录（当前未运行）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n工具\nsemantic_context\n调用\n客户端调用 3 次 · 服务端处理 3 次\n异常与取消\n失败请求 0 次 · 已取消 0 次\n参数校验\n校验失败 0 次（未进入本地 MCP）\n调用方式\n直接调用 3 次 · codemode 0 次\n来源\n原任务原生记录（只读重建 · 当前未运行）\n最近记录\n2026/12/2 08:02:00\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。",
+  "build": {
+    "schema": 1,
+    "version": "0.1.0-mvp.4",
+    "commit": "a36040c460ee4e95e3837a5ef899da3cc466452d",
+    "tree": "cc1d2cf193e715c211527761657fe450bfe2d9bf",
+    "builtAt": "2026-12-02T02:21:26.538Z",
+    "dirty": false,
+    "files": [
+      {
+        "path": "assets/favicon-E4MYU2T6.svg",
+        "bytes": 278,
+        "sha256": "95a5a1b4a7f74b683e11655f73fece2a7920dfb0615859cad802513f9acf69c5"
+      },
+      {
+        "path": "assets/main-QXYKBF4L.js",
+        "bytes": 3724223,
+        "sha256": "db826e0eecafb5da91244f826bb0cf893fd5eea727452bd44857f16c2f3c3700"
+      },
+      {
+        "path": "assets/main-ZWV7KT4N.css",
+        "bytes": 427868,
+        "sha256": "f5ea77ab1e2ae4104a905638ee1863e5c61ac40f2a859d653ee9f3550e2874a8"
+      },
+      {
+        "path": "index.html",
+        "bytes": 584,
+        "sha256": "a46ab45561ec1b1cc4233caaa9c9ae692c02d8e689d14a9cc5436f44a4960476"
+      }
+    ]
+  },
+  "endedAt": "2026-12-02T02:22:07.800Z"
+}

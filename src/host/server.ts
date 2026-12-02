@@ -164,6 +164,7 @@ import { createPptRefinerSessions } from './ppt-refiner-sessions.ts';
 import { createPptRefinerAccess } from './ppt-refiner-access.ts';
 import { createAgentSessionDomain, type AgentSessionDomain, type SessionContext } from './agent-sessions.ts';
 import { checkTeachObservationHistory, savedTaskHistory, priorTaskRequest, taskContextReceipts, readSavedTaskReply, ProjectHistoryError } from './project-history.ts';
+import { findLatestLocalAssetMcpObservation, observationFromSnapshotCapabilities, type LocalAssetMcpObservation } from './local-asset-mcp-observation.ts';
 import { readRunDiagnostic, runtimeDiagnostic, taskSkillVersionChangedMessage } from '../agent/run-diagnostics.ts';
 import { createVerificationFeature, parseVerificationSelection } from './verification-host.ts';
 import { VerificationStoreError } from './verification-store.ts';
@@ -2569,10 +2570,51 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
   const externalMcpStart = protectedMcp ? ready.then(() => protectedMcp.start()) : undefined;
   let externalMcpFailure: unknown;
   externalMcpStart?.catch(error => { externalMcpFailure = error; });
-  // v0.5 E09（加法）：最近一次任务会话快照里观察到的 capabilities.localAssetMcp（设置页第③区的真实状态）。
-  // 观察点在 taskState（打开任务/SSE 快照都会经过）；Host 重启后尚无会话经过时保持 null＝「尚无会话记录」，
-  // 绝不伪造运行状态。字段只含工具名与调用计数/失败枚举，不含路径、令牌或正文。
-  let lastLocalAssetMcpObservation: { observedAt: string; projectId: string; taskId: string; tools?: string[]; clientCalls?: number; serverHandlerCalls?: number; failure?: string } | null = null;
+  // Issue #168: 最近一次任务会话的本地资产 MCP 已证观测缓存（derived cache）。
+  // 来源为当前活会话 snapshot 或只读 native JSONL 重建（optracall.local-asset-mcp）；
+  // 读取时按真实 projectSessions.read(ref).live 实时判定 lifecycle（live/closed/historical），
+  // 若目标任务已删除则失效缓存并重建。绝不保存凭据、路径或正文，不新建第二资产库。
+  let lastLocalAssetMcpObservation: LocalAssetMcpObservation | null = null;
+  async function resolveLocalAssetMcpObservation(): Promise<LocalAssetMcpObservation | null> {
+    const allProjects = await projects.list();
+    if (lastLocalAssetMcpObservation && lastLocalAssetMcpObservation.lifecycle !== 'unknown' && lastLocalAssetMcpObservation.projectId && lastLocalAssetMcpObservation.taskId) {
+      const targetProject = allProjects.find(item => item.id === lastLocalAssetMcpObservation!.projectId);
+      const targetTask = targetProject?.tasks.find(item => item.id === lastLocalAssetMcpObservation!.taskId);
+      if (!targetProject || !targetTask) {
+        lastLocalAssetMcpObservation = null;
+      } else {
+        const ref = projectSessions.ref({ project: targetProject, task: targetTask });
+        const current = await projectSessions.read(ref);
+        if (current.live) {
+          const liveCaps = (current.snapshot?.capabilities as Record<string, unknown> | undefined)?.localAssetMcp;
+          const refreshed = observationFromSnapshotCapabilities(liveCaps, {
+            projectId: targetProject.id,
+            taskId: targetTask.id,
+            sessionId: current.snapshot?.sessionId ?? lastLocalAssetMcpObservation.sessionId,
+            requestId: targetTask.lastRun?.id ?? lastLocalAssetMcpObservation.requestId,
+            live: true,
+          });
+          if (refreshed) {
+            lastLocalAssetMcpObservation = refreshed;
+            return refreshed;
+          }
+          return { ...lastLocalAssetMcpObservation, lifecycle: 'live' };
+        }
+        if (lastLocalAssetMcpObservation.scanCoverage?.complete !== false) {
+          return {
+            ...lastLocalAssetMcpObservation,
+            lifecycle: lastLocalAssetMcpObservation.source === 'native-history' ? 'historical' : 'closed',
+          };
+        }
+        // A partial historical hit is not a completed reconstruction. An
+        // explicit settings refresh rechecks that range with the same budget;
+        // keep the proven observation cached until a newer one is verified.
+      }
+    }
+    const reconstructed = await findLatestLocalAssetMcpObservation(allProjects);
+    if (reconstructed && reconstructed.lifecycle !== 'unknown') lastLocalAssetMcpObservation = reconstructed;
+    return reconstructed;
+  }
   async function taskState(projectId: string, taskId: string, activate = false, inMutation = false) {
     let { project, task } = await pair(projectId, taskId);
     await checkReceivedHistory({ project, task }, { signal: AbortSignal.timeout(30000), assertCurrent() { if (closing) throw new RequestFault(409, 'host_closing'); } });
@@ -2609,19 +2651,16 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     const execution = projectSessions.executionState(ref);
     snapshot.capabilities = { ...snapshot.capabilities, serviceConnections: await taskServiceEligibility(projectId, taskId) };
     snapshot = await presentFrameworkHistory(projectId, taskId, { ...snapshot, status: execution.busy ? 'running' : 'idle', ...(execution.cleanupRequestId ? { cleanupRequestId: execution.cleanupRequestId } : {}) });
-    // v0.5 E09（加法）：记录最近一次任务会话的本地资产 MCP 能力，供设置页第③区如实显示。
-    // 只观察 project-session 已经计算出的 capabilities，绝不新启会话、不改 src/agent；无该能力时保持不动。
+    // 记录最近一次任务会话的本地资产 MCP 能力，供设置页第③区如实显示。
+    // 只观察 project-session 已经计算出的 capabilities，绝不新启会话；无该能力时保持不动。
     const observedMcp = (snapshot.capabilities as Record<string, unknown> | undefined)?.localAssetMcp;
-    if (observedMcp && typeof observedMcp === 'object') {
-      const caps = observedMcp as { tools?: string[]; clientCalls?: number; serverHandlerCalls?: number; failure?: string };
-      lastLocalAssetMcpObservation = {
-        observedAt: new Date().toISOString(), projectId, taskId,
-        ...(caps.tools ? { tools: [...caps.tools] } : {}),
-        ...(typeof caps.clientCalls === 'number' ? { clientCalls: caps.clientCalls } : {}),
-        ...(typeof caps.serverHandlerCalls === 'number' ? { serverHandlerCalls: caps.serverHandlerCalls } : {}),
-        ...(caps.failure ? { failure: caps.failure } : {}),
-      };
-    }
+    const parsedMcp = observationFromSnapshotCapabilities(observedMcp, {
+      projectId, taskId,
+      sessionId: snapshot.sessionId,
+      requestId: task.lastRun?.id,
+      live: current.live,
+    });
+    if (parsedMcp) lastLocalAssetMcpObservation = parsedMcp;
     return { project: decorateProject(project), task, snapshot };
   }
   async function settleProjectRun(owner: ProjectOwner, context: SessionContext<ProjectOwner>, requestId: string, startedAt: string, result?: Record<string, any>) {
@@ -2643,6 +2682,14 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       // of treating the completed delivery as still-accepted and skipping wrongly.
       const resumeReceipts = await externalWorkStore.listResumeReceipts(project.id, task.id);
       if (resumeReceipts.some(receipt => receipt.requestId === requestId && receipt.status !== 'settled')) await externalResume.markSettled(project.id, task.id, requestId);
+      const settledMcp = observationFromSnapshotCapabilities(result?.snapshot?.capabilities?.localAssetMcp, {
+        projectId: project.id,
+        taskId: task.id,
+        sessionId: typeof result?.snapshot?.sessionId === 'string' ? result.snapshot.sessionId : undefined,
+        requestId,
+        live: true,
+      });
+      if (settledMcp) lastLocalAssetMcpObservation = settledMcp;
     });
   }
   const stableActionId = (value: unknown) => { const hash = createHash('sha256').update(JSON.stringify(value)).digest('hex'); return `${hash.slice(0,8)}-${hash.slice(8,12)}-8${hash.slice(13,16)}-${((parseInt(hash[16]!,16)&3)|8).toString(16)}${hash.slice(17,20)}-${hash.slice(20,32)}`; };
@@ -3648,7 +3695,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
           optional: await externalWorkbuddy.settingsView(),
           // v0.5 E09（加法）：云端接单器与本地资产 MCP 的真实状态（第②③区）。localMcp=null 表示尚无会话记录。
           cloudReceiver,
-          localMcp: lastLocalAssetMcpObservation,
+          localMcp: await resolveLocalAssetMcpObservation(),
         });
         return;
       }

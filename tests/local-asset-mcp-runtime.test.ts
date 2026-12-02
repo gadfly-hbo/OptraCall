@@ -371,3 +371,125 @@ test('#155 E02: sealed fixed-input profiles create no internal MCP and perform z
   assert.equal((await run.completion).outcome, 'completed');
   assert.equal(await localMcp(agent), undefined, 'fixed-draft/text-only profiles never create the internal asset MCP');
 });
+
+test('#168 T1/T2/T3: openai-completions advertises object properties for read_semantic_context; empty {} fails at Pi validation with zero MCP calls; direct & codemode both succeed via MCP', async t => {
+  const f = await fixture(t);
+  const bodyToken = 'SYNTHETIC_168_EXACT_SAP_BODY_V1';
+  const hostCalls: Array<{ action: string; input: Record<string, unknown> }> = [];
+  f.drive([
+    { name: 'read_semantic_context', arguments: {} },
+    { name: 'read_semantic_context', arguments: { action: 'find', query: 'repurchase_rate' } },
+    { name: 'codemode', arguments: { code: `return await tools.read_semantic_context(${JSON.stringify({ action: 'read', target })});` } },
+  ]);
+  const agent = f.create({
+    semanticContext: async (action, input, context) => {
+      context.assertCurrent();
+      hostCalls.push({ action, input });
+      return queryResult(action, action === 'find' ? JSON.stringify({ items: [{ target, title: '复购率口径' }] }) : bodyToken);
+    },
+  });
+  await agent.open();
+  const settled = await agent.start('请核对复购率口径', 'req-168-compat').completion;
+  assert.equal(settled.outcome, 'completed', JSON.stringify(settled.diagnostic));
+
+  type WireTool = { type?: string; function?: { name?: string; parameters?: Record<string, unknown> } };
+  const firstBody = f.provider.requests[0]?.body as { tools?: WireTool[] } | undefined;
+  const advertised = firstBody?.tools?.find(item => item.type === 'function' && item.function?.name === 'read_semantic_context');
+  assert.ok(advertised?.function?.parameters, 'read_semantic_context must be advertised on openai-completions');
+  const wireParams = advertised!.function!.parameters!;
+  assert.equal(wireParams.type, 'object', 'wire schema must declare root type=object for openai-completions');
+  assert.ok(Array.isArray(wireParams.anyOf) && wireParams.anyOf.length > 0, 'F1: wire schema must preserve anyOf branch constraints');
+  const wireProps = wireParams.properties as Record<string, unknown> | undefined;
+  assert.ok(wireProps && 'action' in wireProps && 'query' in wireProps && 'target' in wireProps, 'wire schema must expose explicit properties');
+  assert.deepEqual(wireParams.required, ['action']);
+  assert.equal(wireParams.additionalProperties, false);
+
+  assert.equal(hostCalls.length, 2, 'only valid direct find and valid codemode read should reach Host');
+  assert.equal(hostCalls[0]!.action, 'find');
+  assert.equal(hostCalls[1]!.action, 'read');
+  assert.ok(transcript(f).includes('Validation failed for tool'), 'empty {} must fail at Pi validation');
+  assert.ok(transcript(f).includes(bodyToken), 'codemode read must return exact published body');
+
+  const caps = await localMcp(agent) as {
+    tools: string[]; clientCalls: number; serverHandlerCalls: number;
+    failedCalls?: number; cancelledCalls?: number; validationFailures?: number;
+    directCalls?: number; codemodeCalls?: number;
+  };
+  assert.equal(caps.clientCalls, 2);
+  assert.equal(caps.serverHandlerCalls, 2);
+  assert.equal(caps.failedCalls, 0);
+  assert.equal(caps.cancelledCalls, 0);
+  assert.equal(caps.validationFailures, 1);
+  assert.equal(caps.directCalls, 1);
+  assert.equal(caps.codemodeCalls, 1);
+});
+
+test('#168 R1 F1: final openai-completions wire schema rejects missing target/operation and mixed branches identically to SDK TypeBox validation', async t => {
+  const { Check } = await import('typebox/value');
+  const { legacyReadSemanticContextParameters } = await import('../src/agent/semantic-context.ts');
+  const f = await fixture(t);
+  f.drive([
+    { name: 'read_semantic_context', arguments: { action: 'read' } },
+    { name: 'read_semantic_context', arguments: { action: 'find', query: 'ok' } },
+  ]);
+  const agent = f.create({
+    semanticContext: async (action, _input, context) => {
+      context.assertCurrent();
+      return queryResult(action, 'SYNTHETIC_F1_OK');
+    },
+  });
+  await agent.open();
+  const settled = await agent.start('核对 F1 契约', 'req-168-f1').completion;
+  assert.equal(settled.outcome, 'completed', JSON.stringify(settled.diagnostic));
+
+  type WireTool = { type?: string; function?: { name?: string; parameters?: Record<string, unknown> } };
+  const firstBody = f.provider.requests[0]?.body as { tools?: WireTool[] } | undefined;
+  const wireParams = firstBody?.tools?.find(item => item.type === 'function' && item.function?.name === 'read_semantic_context')?.function?.parameters;
+  assert.ok(wireParams, 'wire schema must be present');
+
+  const matrix = [
+    { val: {}, expected: false },
+    { val: { action: 'read' }, expected: false },
+    { val: { action: 'trace' }, expected: false },
+    { val: { action: 'find', target }, expected: false },
+    { val: { action: 'find', query: 'ok', extra: 1 }, expected: false },
+    { val: { action: 'find', query: 'ok' }, expected: true },
+    { val: { action: 'read', target }, expected: true },
+  ];
+  for (const { val, expected } of matrix) {
+    const sdkOk: boolean = Check(legacyReadSemanticContextParameters, val);
+    const wireOk: boolean = Check(wireParams as Parameters<typeof Check>[0], val);
+    assert.equal(sdkOk, expected, `SDK check mismatch for ${JSON.stringify(val)}`);
+    assert.equal(wireOk, sdkOk, `F1: wire schema must match SDK validation for ${JSON.stringify(val)}`);
+  }
+  const caps = await localMcp(agent) as { clientCalls: number; serverHandlerCalls: number; validationFailures?: number };
+  assert.equal(caps.clientCalls, 1, 'missing-target read must not reach MCP');
+  assert.equal(caps.serverHandlerCalls, 1);
+  assert.equal(caps.validationFailures, 1);
+});
+
+test('#168 R1 F2: reusing the same toolCallId across two separate runs counts both validation failures with zero MCP calls', async t => {
+  const f = await fixture(t);
+  // Both runs emit the exact same toolCallId ('call_reused_168') with invalid {}.
+  f.provider.setResponder(({ requestNumber }) => {
+    if (requestNumber === 1 || requestNumber === 3) {
+      return { calls: [{ id: 'call_reused_168', name: 'read_semantic_context', arguments: {} }] };
+    }
+    return { text: `Run done at request ${requestNumber}` };
+  });
+  const agent = f.create({
+    semanticContext: async () => { throw new Error('invalid {} must never reach Host'); },
+  });
+  await agent.open();
+  const r1 = await agent.start('第一轮', 'req-168-f2-run1').completion;
+  assert.equal(r1.outcome, 'completed', JSON.stringify(r1.diagnostic));
+  const r2 = await agent.start('第二轮', 'req-168-f2-run2').completion;
+  assert.equal(r2.outcome, 'completed', JSON.stringify(r2.diagnostic));
+
+  const caps = await localMcp(agent) as { clientCalls: number; serverHandlerCalls: number; validationFailures?: number };
+  assert.equal(caps.clientCalls, 0, 'validation failures must never reach MCP client');
+  assert.equal(caps.serverHandlerCalls, 0, 'validation failures must never reach MCP server');
+  assert.equal(caps.validationFailures, 2, 'F2: two separate runs reusing the same toolCallId must both be counted');
+});
+
+

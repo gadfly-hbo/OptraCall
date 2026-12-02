@@ -1,0 +1,131 @@
+{
+  "candidate": "a36040c460ee4e95e3837a5ef899da3cc466452d",
+  "files": [
+    {
+      "path": "ui/shots/recovered-1440-light-card.png",
+      "bytes": 49088,
+      "sha256": "ff5d9159ff25018eb34d2e3a9b57f7da4e05d0a8e0ebc713987d29617f83ff0d"
+    },
+    {
+      "path": "ui/shots/unreadable-partial-1024-dark-card.png",
+      "bytes": 60595,
+      "sha256": "b80d87fec62ad048f85f684c8ff48e07ab3fc240a89928b257dc8daf5280aa6b"
+    },
+    {
+      "path": "ui/shots/unreadable-partial-1024-dark-viewport.png",
+      "bytes": 166484,
+      "sha256": "b3f752769fd8eb4333899569c48103ccf7d5b06b2e71c3a54e5f53022118c60f"
+    },
+    {
+      "path": "ui/shots/unreadable-partial-1024-light-card.png",
+      "bytes": 59453,
+      "sha256": "8288d95e6d78fa9cc0eab612d39d071803bd252e62746d69bdc2e0a1a3255822"
+    },
+    {
+      "path": "ui/shots/unreadable-partial-1024-light-viewport.png",
+      "bytes": 164610,
+      "sha256": "b32718902429addb7793334692a9b6b17760035fe32d77084b71d8fa9fbd32ec"
+    },
+    {
+      "path": "ui/shots/unreadable-partial-1440-dark-card.png",
+      "bytes": 59259,
+      "sha256": "28f615c8dd27590f6fab3d32e49de2eab0fce65c9fee10f03bf46021c7ca1a3c"
+    },
+    {
+      "path": "ui/shots/unreadable-partial-1440-dark-viewport.png",
+      "bytes": 225218,
+      "sha256": "d820cdc243a76a8b2227b7924e1b4d2d4f79204d47095309dcd0e7be1d15f7a4"
+    },
+    {
+      "path": "ui/shots/unreadable-partial-1440-light-card.png",
+      "bytes": 58103,
+      "sha256": "043a17dc59e6b4923a27220c41fd8079c68d05b861714686aeb011f49cdbb876"
+    },
+    {
+      "path": "ui/shots/unreadable-partial-1440-light-viewport.png",
+      "bytes": 222732,
+      "sha256": "b7d8e8037df92a72b1a37a8b3869dbe5a4ebe8de7fb9f73a8463e3699893fc7c"
+    },
+    {
+      "path": "ui/shots/unreadable-partial-390-dark-card.png",
+      "bytes": 59650,
+      "sha256": "a87f7725312184a6824b76cbc4731247e6417f8d574ad0ba48ce23a7a2ec1313"
+    },
+    {
+      "path": "ui/shots/unreadable-partial-390-dark-viewport.png",
+      "bytes": 82040,
+      "sha256": "438b759f735d86ef97f7782f1ca0c7fcedf4128fcca0d5be4dd223c838df2be8"
+    },
+    {
+      "path": "ui/shots/unreadable-partial-390-light-card.png",
+      "bytes": 58441,
+      "sha256": "d1c25ace46dc692423365291f6ac25d4d819140bd9d1bb2582809620725cc492"
+    },
+    {
+      "path": "ui/shots/unreadable-partial-390-light-viewport.png",
+      "bytes": 80851,
+      "sha256": "e281210c9d5070334a9587387897ea2ebb5283cab44ae6fbb616f2472e53e68d"
+    },
+    {
+      "path": "ui/shots/unreadable-unknown-1024-dark-card.png",
+      "bytes": 41790,
+      "sha256": "580571784ee394d31f415cf03d7e4b8b6b948383dba32e8fe8469c619a171c35"
+    },
+    {
+      "path": "ui/shots/unreadable-unknown-1024-dark-viewport.png",
+      "bytes": 166070,
+      "sha256": "fff06417e3a64a9ad59c89e55662297a928fd5755f9dce8605b8ddbf062cb0fb"
+    },
+    {
+      "path": "ui/shots/unreadable-unknown-1024-light-card.png",
+      "bytes": 41281,
+      "sha256": "9f0f9ece2ff2a08d8c77d37ee7f09ab3f1b95de7378457a5a899f40141a4bfa0"
+    },
+    {
+      "path": "ui/shots/unreadable-unknown-1024-light-viewport.png",
+      "bytes": 164924,
+      "sha256": "4b01b1b4db10f35f8724abe7a47e27dd8bc221099dd97b89e2a630388e90d2ae"
+    },
+    {
+      "path": "ui/shots/unreadable-unknown-1440-dark-card.png",
+      "bytes": 42318,
+      "sha256": "d39152203079282509ecff994de6241e4a866e890fdeacdeb34f87fb92ae4f0b"
+    },
+    {
+      "path": "ui/shots/unreadable-unknown-1440-dark-viewport.png",
+      "bytes": 230945,
+      "sha256": "2f50065442712c2a64a1dcf571dc4d20dc54dbfc18e9666c79994d397a7d56a5"
+    },
+    {
+      "path": "ui/shots/unreadable-unknown-1440-light-card.png",
+      "bytes": 41899,
+      "sha256": "326da38eca27ff40ccc5e3ec4aff672e0d6290fe166a372daeeb07a6cf785734"
+    },
+    {
+      "path": "ui/shots/unreadable-unknown-1440-light-viewport.png",
+      "bytes": 228801,
+      "sha256": "e7f298ad27dd45af92383b5cb624c49af22af7da90a4e851dd9ef62568810ea3"
+    },
+    {
+      "path": "ui/shots/unreadable-unknown-390-dark-card.png",
+      "bytes": 41814,
+      "sha256": "d28e0010a8fbe2ff676e66ced5146e2017f50f199a98c3db47863006b2e9a4f5"
+    },
+    {
+      "path": "ui/shots/unreadable-unknown-390-dark-viewport.png",
+      "bytes": 80347,
+      "sha256": "2e7dbcb8e20cd9f83ca5a206379f9199728a0a9b7493dc46539d945e08e4e1ef"
+    },
+    {
+      "path": "ui/shots/unreadable-unknown-390-light-card.png",
+      "bytes": 41284,
+      "sha256": "5d7f186059d97e6824bff430bcca860d3880ba7b370be065600b267df2519b5d"
+    },
+    {
+      "path": "ui/shots/unreadable-unknown-390-light-viewport.png",
+      "bytes": 79126,
+      "sha256": "f01aedbb313ee170063d5b26d009a151a71854dab7400e0cf6038f608ae34d2e"
+    }
+  ],
+  "count": 25
+}

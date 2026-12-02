@@ -1,0 +1,12 @@
+{
+  "status": "PARTIAL_CANCELLED",
+  "completedSuccessLines": 2446,
+  "completedFailureLines": [
+    "✖ AV07 changing settings during an active automatic cold check pauses that chain without another stage or replay (10033.039098ms)",
+    "✖ CD05/07 human HTTP choice binds an exact strategy and replays the same original choice after Case closure (13434.687256ms)",
+    "✖ DW16: credential change revokes late Case declaration before COMMIT and stops the stale Pi turn (10017.52022ms)",
+    "✖ DW-PI-SECOND-01: official Pi reads exact declaration identities, saves parallel edge/request, then revises both using returned CAS (17059.472257ms)"
+  ],
+  "skipLines": 117,
+  "note": "Reporter lines include nested subtests; these are not a complete test count or all-file result. Exact executed assertions remain in original log."
+}

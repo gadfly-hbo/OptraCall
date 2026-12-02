@@ -1,0 +1,17 @@
+{
+  "observedAt": "2026-12-02T02:27:11.262367+00:00",
+  "sourceHead": "a36040c460ee4e95e3837a5ef899da3cc466452d",
+  "functionalSource": "d11d21485689c168c622b3eb923df7413bbd736c",
+  "command": "original npm run check, process CPU affinity [0,1,2,3] per log",
+  "status": "RUNNING_NOT_COMPLETE",
+  "snapshotBytes": 243116,
+  "snapshotSha256": "ff4100f016ee2f5841e3be9e78790984e0444c089492da932a5d39832962a789",
+  "failureLines": [],
+  "lastLines": [
+    "ℹ /workspace/OptraCall-168-pm-final/.local/overall-architecture-product-r-fixes/r01/host-pi-0ASvRv",
+    "✔ R01: an explicit goal-only Plan and Case with different exact goal versions are rejected before Pi dispatch (3339.854852ms)",
+    "ℹ /workspace/OptraCall-168-pm-final/.local/overall-architecture-product-r-fixes/r01/host-pi-RAoPQV",
+    "✔ R01: a compatible Plan without Case still supplies every exact goal of the explicitly selected Case (5553.941824ms)",
+    "ℹ /workspace/OptraCall-168-pm-final/.local/overall-architecture-product-r-fixes/r01/host-pi-ll01ti"
+  ]
+}

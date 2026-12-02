@@ -1,0 +1,25 @@
+✔ E09 settings: four frozen sections render from real facts; WB card and 资产工作 MCP copy are gone (176.100627ms)
+✔ E09 settings ②: one-time installation copy, no install/permission controls, workflow details only when ready (51.481164ms)
+✔ E09 settings ③: Host-managed copy, the latest session capabilities, and 尚无会话记录 without one (46.777837ms)
+✔ E09 settings ③: an explicit failure keeps its reason and 重试 only explains the original-task retry (zero outbound) (18.188062ms)
+✔ E09 settings ④: postponed scope lists every frozen item with zero enable controls; remote MCP stays 不可用（本期延期） (13.178557ms)
+✔ E09 settings ①: a verified connection shows the real account and repository scope when the Host provides it (20.700187ms)
+✔ I166 settings ②: trusted repository candidates unlock one explicit bounded check with zero load-time POST (48.074758ms)
+✔ I168 settings ③: distinguishes historical/closed lifecycle from live, separates validation/failed/cancelled/codemode counters, and refreshes read-only (18.788084ms)
+✔ I168 R1 F3 settings ③: incomplete bounded scan renders unknown state honestly instead of 尚无会话记录, and partial historical record displays scan coverage caveat (74.928379ms)
+✔ I168 PM F3 settings ③: unreadable history is unknown, with no invented budget exhaustion (9.107691ms)
+✔ #168 PM: incomplete native tail is unknown, keeps original bytes and recovers on next complete snapshot (81.471828ms)
+✔ #168 PM: damaged JSON and UTF8 are unreadable, not proof of empty history (14.213989ms)
+✔ #168 PM: missing file and unsafe links stay rejected without claiming a complete scan (9.079845ms)
+✔ #168 PM: valid observation plus unreadable session is only the latest in verified range (8.380268ms)
+✔ #168 PM: paths rejected before native read still consume the bounded attempt budget (3.871707ms)
+✔ #168 PM: complete safe empty scan stays null and cancellation stays cancellation (8.357123ms)
+✔ #168 PM: explicit Host refresh retries partial historical coverage after a native fixture recovers (9850.84564ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11850.728132

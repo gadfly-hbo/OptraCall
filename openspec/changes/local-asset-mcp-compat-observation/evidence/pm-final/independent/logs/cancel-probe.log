@@ -1,0 +1,5 @@
+{
+  "rejected": "AbortError: independent mid-IO cancellation",
+  "sameReason": true,
+  "signalAborted": true
+}

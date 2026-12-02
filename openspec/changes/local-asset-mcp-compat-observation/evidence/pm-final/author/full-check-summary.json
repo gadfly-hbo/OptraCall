@@ -1,0 +1,24 @@
+{
+  "command": "npm run check",
+  "exit": 0,
+  "cpuAffinityCount": 4,
+  "testCounts": {
+    "tests": 4446,
+    "suites": 0,
+    "pass": 4245,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 201,
+    "todo": 0
+  },
+  "durationMs": 1750515.770941,
+  "initialFunctionalSource": "d11d21485689c168c622b3eb923df7413bbd736c",
+  "finalBuildSource": "6827650ac33824baead5e0c1e71548fd17b55160",
+  "relevantInputsUnchangedAcrossArchiveCommits": true,
+  "observedBuildLine": "Trial build: 0.1.0-mvp.4 6827650",
+  "installedWsForThisLocalRun": "8.22.0",
+  "securityGate": "Common original ws high separate #177; this full check is not final audit/CI acceptance",
+  "rawBytes": 550847,
+  "rawSha256": "46996a17229778fcbe25ce65b2e406a2d086abb3625e716d741d9dc5c22be8d1",
+  "gzip": "full-check.txt.gz"
+}

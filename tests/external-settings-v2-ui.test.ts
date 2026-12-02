@@ -258,3 +258,137 @@ test('I166 settings ②: trusted repository candidates unlock one explicit bound
     assert.equal(emptyCalls.filter(call => call.method !== 'GET').length, 0);
   } finally { second.close(); }
 });
+
+test('I168 settings ③: distinguishes historical/closed lifecycle from live, separates validation/failed/cancelled/codemode counters, and refreshes read-only', async () => {
+  let reads = 0;
+  const posts: string[] = [];
+  let currentSettings = baseSettings({
+    localMcp: {
+      observedAt: '2026-12-01T10:00:00.000Z',
+      projectId: 'proj-168',
+      taskId: 'task-168',
+      lifecycle: 'historical',
+      source: 'native-history',
+      tools: ['semantic_context', 'task_skill'],
+      clientCalls: 2,
+      serverHandlerCalls: 2,
+      failedCalls: 1,
+      cancelledCalls: 1,
+      validationFailures: 3,
+      directCalls: 1,
+      codemodeCalls: 1,
+    },
+  });
+  const h = await harness(async (url, init) => {
+    const method = init?.method ?? 'GET';
+    if (method !== 'GET') { posts.push(`${method} ${url}`); throw new Error('unexpected write'); }
+    reads += 1;
+    return Response.json(currentSettings);
+  });
+  const ui = h.mount(h.ExternalDispatchSettings, {});
+  try {
+    await ui.settle();
+    assert.equal(reads, 1);
+    const body = ui.text();
+    assert.match(body, /历史记录（当前未运行）/, 'reconstructed native history must not claim live');
+    assert.ok(!body.includes('运行中（最近任务会话）'), 'historical observation must not display as running');
+    assert.ok(!body.includes('尚无会话记录'), 'historical observation must not display as never used');
+    assert.match(body, /客户端调用 2 次 · 服务端处理 2 次/);
+    assert.match(body, /失败请求 1 次 · 已取消 1 次/);
+    assert.match(body, /校验失败 3 次（未进入本地 MCP）/);
+    assert.match(body, /直接调用 1 次 · codemode 1 次/);
+    assert.match(body, /原任务原生记录（只读重建 · 当前未运行）/);
+
+    // Switch backend state to closed and click 刷新状态 (read-only GET).
+    currentSettings = baseSettings({
+      localMcp: {
+        observedAt: '2026-12-01T10:05:00.000Z',
+        projectId: 'proj-168',
+        taskId: 'task-168',
+        lifecycle: 'closed',
+        source: 'live-session',
+        tools: ['semantic_context'],
+        clientCalls: 0,
+        serverHandlerCalls: 0,
+        failedCalls: 0,
+        cancelledCalls: 0,
+        validationFailures: 0,
+        directCalls: 0,
+        codemodeCalls: 0,
+      },
+    });
+    const card = cardByHeading(ui, '本地语义与分析资产 MCP');
+    const refresh = findAll([card], node => node.type === 'button' && text(node).includes('刷新状态')).at(-1);
+    assert.ok(refresh, 'card 3 exposes a read-only refresh button');
+    refresh!.props.onClick?.({ preventScroll: true, currentTarget: {} });
+    await ui.settle();
+    assert.equal(reads, 2);
+    assert.deepEqual(posts, [], 'refresh performs zero POST/write requests');
+    assert.match(ui.text(), /会话已关闭（保留历史记录）/);
+    assert.match(ui.text(), /本进程已关闭会话（保留最近记录）/);
+  } finally { ui.close(); }
+});
+
+test('I168 R1 F3 settings ③: incomplete bounded scan renders unknown state honestly instead of 尚无会话记录, and partial historical record displays scan coverage caveat', async () => {
+  const unknownState = baseSettings({
+    localMcp: {
+      observedAt: '2026-12-01T16:00:00.000Z',
+      lifecycle: 'unknown',
+      source: 'native-history',
+      scanCoverage: { complete: false, scannedSessions: 20, totalSessions: 22, unscannedSessions: 2, truncatedReason: 'file_budget_exhausted' },
+    },
+  });
+  const h1 = await harness(async () => Response.json(unknownState));
+  const ui1 = h1.mount(h1.ExternalDispatchSettings, {});
+  try {
+    await ui1.settle();
+    const body = ui1.text();
+    assert.match(body, /历史范围未扫全（状态未知）/);
+    assert.match(body, /已核查 20 \/ 22 个历史会话/);
+    assert.match(body, /尚余 2 个未扫描/);
+    assert.ok(!body.includes('尚无会话记录'), 'incomplete scan must never claim globally empty');
+    assert.ok(!body.includes('运行中（最近任务会话）'), 'incomplete scan must never claim live');
+  } finally { ui1.close(); }
+
+  const partialHistorical = baseSettings({
+    localMcp: {
+      observedAt: '2026-12-01T16:00:00.000Z',
+      projectId: 'proj-f3',
+      taskId: 'task-f3',
+      lifecycle: 'historical',
+      source: 'native-history',
+      scanCoverage: { complete: false, scannedSessions: 20, totalSessions: 21, unscannedSessions: 1, truncatedReason: 'file_budget_exhausted' },
+      tools: ['semantic_context'],
+      clientCalls: 1,
+      serverHandlerCalls: 1,
+    },
+  });
+  const h2 = await harness(async () => Response.json(partialHistorical));
+  const ui2 = h2.mount(h2.ExternalDispatchSettings, {});
+  try {
+    await ui2.settle();
+    const body = ui2.text();
+    assert.match(body, /历史记录（当前未运行）/);
+    assert.match(body, /已核查 20 \/ 21 个历史会话（余 1 个未扫，仅代表已扫范围内最近记录）/);
+  } finally { ui2.close(); }
+});
+
+test('I168 PM F3 settings ③: unreadable history is unknown, with no invented budget exhaustion', async () => {
+  const settings = baseSettings({ localMcp: {
+    observedAt: '2026-12-02T00:00:00.000Z', lifecycle: 'unknown', source: 'native-history',
+    scanCoverage: { complete: false, scannedSessions: 0, totalSessions: 1, unscannedSessions: 1, unreadableSessions: 1 },
+  } });
+  const h = await harness(async () => Response.json(settings));
+  const ui = h.mount(h.ExternalDispatchSettings, {});
+  try {
+    await ui.settle();
+    const body = ui.text();
+    assert.match(body, /状态未知/);
+    assert.match(body, /1 个未能可靠读取/);
+    assert.ok(!body.includes('尚无会话记录'));
+    assert.ok(!body.includes('因达到'));
+    assert.ok(!body.includes('运行中（最近任务会话）'));
+  } finally { ui.close(); }
+});
+
+

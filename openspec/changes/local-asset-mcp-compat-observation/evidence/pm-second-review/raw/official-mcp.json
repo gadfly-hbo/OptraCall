@@ -1,0 +1,13 @@
+{
+  "package": "@modelcontextprotocol/sdk",
+  "version": "1.32.2",
+  "resolved": "https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.2.tgz",
+  "archiveSource": "preserved official registry archive from first review, integrity independently checked against identical lock",
+  "integrityMatches": true,
+  "filesCompared": 701,
+  "changed": [],
+  "missing": [],
+  "extraNonDependencyFiles": [],
+  "symlinks": [],
+  "ok": true
+}

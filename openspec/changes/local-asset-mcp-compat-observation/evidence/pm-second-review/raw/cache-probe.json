@@ -1,0 +1,210 @@
+{
+  "kind": "real Host API with synthetic native-history fixtures, no model calls",
+  "states": {
+    "partial": {
+      "core": {
+        "github": {
+          "status": "disconnected",
+          "verified": false
+        },
+        "protectedMcp": {
+          "available": false,
+          "reason": "protected_mcp_endpoint_not_mounted"
+        },
+        "executorClosedLoop": {
+          "verified": false,
+          "reason": "executor_closed_loop_not_exercised"
+        }
+      },
+      "optional": {
+        "optional": true,
+        "defaultState": "integration_unverified",
+        "connection": "local-workbuddy",
+        "ready": false,
+        "verification": {
+          "apiOnline": "unverified",
+          "connector": "unverified",
+          "joint": "unverified"
+        },
+        "quota": {
+          "limit": 3
+        }
+      },
+      "cloudReceiver": {
+        "ready": false,
+        "configured": false,
+        "reason": "cloud_receiver_not_configured"
+      },
+      "localMcp": {
+        "observedAt": "2026-12-01T00:00:00.000Z",
+        "projectId": "d5811479-45b1-48a4-9f0e-4d167e445b17",
+        "taskId": "3936a249-ea6c-4cf7-a791-6db3b94bf0d4",
+        "sessionId": "01a2347f-63db-71c9-a475-84871bd8a0c4",
+        "requestId": "synthetic-native-fixture-0",
+        "lifecycle": "historical",
+        "source": "native-history",
+        "tools": [
+          "semantic_context"
+        ],
+        "clientCalls": 1,
+        "serverHandlerCalls": 1,
+        "scanCoverage": {
+          "complete": false,
+          "scannedSessions": 1,
+          "totalSessions": 2,
+          "unscannedSessions": 1,
+          "truncatedReason": "byte_budget_exhausted"
+        }
+      }
+    },
+    "refreshAfterRecovery": {
+      "core": {
+        "github": {
+          "status": "disconnected",
+          "verified": false
+        },
+        "protectedMcp": {
+          "available": false,
+          "reason": "protected_mcp_endpoint_not_mounted"
+        },
+        "executorClosedLoop": {
+          "verified": false,
+          "reason": "executor_closed_loop_not_exercised"
+        }
+      },
+      "optional": {
+        "optional": true,
+        "defaultState": "integration_unverified",
+        "connection": "local-workbuddy",
+        "ready": false,
+        "verification": {
+          "apiOnline": "unverified",
+          "connector": "unverified",
+          "joint": "unverified"
+        },
+        "quota": {
+          "limit": 3
+        }
+      },
+      "cloudReceiver": {
+        "ready": false,
+        "configured": false,
+        "reason": "cloud_receiver_not_configured"
+      },
+      "localMcp": {
+        "observedAt": "2026-12-01T00:00:00.000Z",
+        "projectId": "d5811479-45b1-48a4-9f0e-4d167e445b17",
+        "taskId": "3936a249-ea6c-4cf7-a791-6db3b94bf0d4",
+        "sessionId": "01a2347f-63db-71c9-a475-84871bd8a0c4",
+        "requestId": "synthetic-native-fixture-0",
+        "lifecycle": "historical",
+        "source": "native-history",
+        "tools": [
+          "semantic_context"
+        ],
+        "clientCalls": 1,
+        "serverHandlerCalls": 1,
+        "scanCoverage": {
+          "complete": false,
+          "scannedSessions": 1,
+          "totalSessions": 2,
+          "unscannedSessions": 1,
+          "truncatedReason": "byte_budget_exhausted"
+        }
+      }
+    },
+    "restartAfterRecovery": {
+      "core": {
+        "github": {
+          "status": "disconnected",
+          "verified": false
+        },
+        "protectedMcp": {
+          "available": false,
+          "reason": "protected_mcp_endpoint_not_mounted"
+        },
+        "executorClosedLoop": {
+          "verified": false,
+          "reason": "executor_closed_loop_not_exercised"
+        }
+      },
+      "optional": {
+        "optional": true,
+        "defaultState": "integration_unverified",
+        "connection": "local-workbuddy",
+        "ready": false,
+        "verification": {
+          "apiOnline": "unverified",
+          "connector": "unverified",
+          "joint": "unverified"
+        },
+        "quota": {
+          "limit": 3
+        }
+      },
+      "cloudReceiver": {
+        "ready": false,
+        "configured": false,
+        "reason": "cloud_receiver_not_configured"
+      },
+      "localMcp": {
+        "observedAt": "2026-12-01T00:01:00.000Z",
+        "projectId": "d5811479-45b1-48a4-9f0e-4d167e445b17",
+        "taskId": "25b60e30-1588-428c-9cc0-0256f2904c3c",
+        "sessionId": "01a2347f-6c10-7124-b2c4-da27672bfbe3",
+        "requestId": "synthetic-native-fixture-1",
+        "lifecycle": "historical",
+        "source": "native-history",
+        "tools": [
+          "semantic_context"
+        ],
+        "clientCalls": 2,
+        "serverHandlerCalls": 2
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "3936a249-ea6c-4cf7-a791-6db3b94bf0d4",
+      "name": "cache task 0",
+      "createdAt": "2026-12-02T02:04:50.993Z",
+      "updatedAt": "2026-12-02T02:04:53.680Z",
+      "draft": "",
+      "configuration": {
+        "id": "eeb952ea-1751-4194-a1d2-92bccecfaaf3",
+        "name": "Synthetic no model",
+        "provider": "custom-eeb952ea-1751-4194-a1d2-92bccecfaaf3",
+        "model": "synthetic",
+        "baseUrl": "http://127.0.0.1:9/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-r1-second-independent/cache/data/projects/d5811479-45b1-48a4-9f0e-4d167e445b17/tasks/3936a249-ea6c-4cf7-a791-6db3b94bf0d4/sessions/2026-12-02T02-04-53-596Z_01a2347f-63db-71c9-a475-84871bd8a0c4.jsonl",
+      "sessionDirectory": "/workspace/issue168-r1-second-independent/cache/data/projects/d5811479-45b1-48a4-9f0e-4d167e445b17/tasks/3936a249-ea6c-4cf7-a791-6db3b94bf0d4/sessions"
+    },
+    {
+      "id": "25b60e30-1588-428c-9cc0-0256f2904c3c",
+      "name": "cache task 1",
+      "createdAt": "2026-12-02T02:04:53.710Z",
+      "updatedAt": "2026-12-02T02:04:55.789Z",
+      "draft": "",
+      "configuration": {
+        "id": "eeb952ea-1751-4194-a1d2-92bccecfaaf3",
+        "name": "Synthetic no model",
+        "provider": "custom-eeb952ea-1751-4194-a1d2-92bccecfaaf3",
+        "model": "synthetic",
+        "baseUrl": "http://127.0.0.1:9/v1",
+        "revision": 1,
+        "api": "openai-completions"
+      },
+      "sessionStorage": "task",
+      "sessionFile": "/workspace/issue168-r1-second-independent/cache/data/projects/d5811479-45b1-48a4-9f0e-4d167e445b17/tasks/25b60e30-1588-428c-9cc0-0256f2904c3c/sessions/2026-12-02T02-04-55-697Z_01a2347f-6c10-7124-b2c4-da27672bfbe3.jsonl",
+      "sessionDirectory": "/workspace/issue168-r1-second-independent/cache/data/projects/d5811479-45b1-48a4-9f0e-4d167e445b17/tasks/25b60e30-1588-428c-9cc0-0256f2904c3c/sessions"
+    }
+  ],
+  "nativeFixtures": [
+    "{\"type\":\"session\",\"version\":3,\"id\":\"01a2347f-63db-71c9-a475-84871bd8a0c4\",\"timestamp\":\"2026-12-02T02:04:53.596Z\",\"cwd\":\"/workspace/issue168-r1-second-independent/cache/projects/d5811479-45b1-48a4-9f0e-4d167e445b17/020_clean\"}\n{\"type\":\"custom\",\"id\":\"cache-observation-0\",\"parentId\":null,\"timestamp\":\"2026-12-01T00:00:00.000Z\",\"customType\":\"optracall.local-asset-mcp\",\"data\":{\"observedAt\":\"2026-12-01T00:00:00.000Z\",\"projectId\":\"d5811479-45b1-48a4-9f0e-4d167e445b17\",\"taskId\":\"3936a249-ea6c-4cf7-a791-6db3b94bf0d4\",\"sessionId\":\"01a2347f-63db-71c9-a475-84871bd8a0c4\",\"requestId\":\"synthetic-native-fixture-0\",\"tools\":[\"semantic_context\"],\"clientCalls\":1,\"serverHandlerCalls\":1}}\n",
+    "{\"type\":\"session\",\"version\":3,\"id\":\"01a2347f-6c10-7124-b2c4-da27672bfbe3\",\"timestamp\":\"2026-12-02T02:04:55.697Z\",\"cwd\":\"/workspace/issue168-r1-second-independent/cache/projects/d5811479-45b1-48a4-9f0e-4d167e445b17/020_clean\"}\n{\"type\":\"custom\",\"id\":\"cache-observation-1\",\"parentId\":null,\"timestamp\":\"2026-12-01T00:01:00.000Z\",\"customType\":\"optracall.local-asset-mcp\",\"data\":{\"observedAt\":\"2026-12-01T00:01:00.000Z\",\"projectId\":\"d5811479-45b1-48a4-9f0e-4d167e445b17\",\"taskId\":\"25b60e30-1588-428c-9cc0-0256f2904c3c\",\"sessionId\":\"01a2347f-6c10-7124-b2c4-da27672bfbe3\",\"requestId\":\"synthetic-native-fixture-1\",\"tools\":[\"semantic_context\"],\"clientCalls\":2,\"serverHandlerCalls\":2}}\n"
+  ]
+}

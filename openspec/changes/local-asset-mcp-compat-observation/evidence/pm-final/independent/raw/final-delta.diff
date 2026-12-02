@@ -1,0 +1,343 @@
+diff --git a/openspec/changes/local-asset-mcp-compat-observation/result.md b/openspec/changes/local-asset-mcp-compat-observation/result.md
+index 4118b91..1671a51 100644
+--- a/openspec/changes/local-asset-mcp-compat-observation/result.md
++++ b/openspec/changes/local-asset-mcp-compat-observation/result.md
+@@ -105,3 +105,20 @@
+   - `npm audit --audit-level=high` → **exit `1`（范围外既有锁文件新增上游公告）**：`ws 8.0.0 - 8.22.2`（`GHSA-37g9-w4hg-h9qr`，高危）为既有锁文件传递依赖的新增公告；本单未改动 `package.json` / `package-lock.json`，按规范不擅自升降依赖或改写 overrides，如实上报 PM。
+   - 官方依赖：`@earendil-works/pi-coding-agent@1.4.0`、`@modelcontextprotocol/sdk@1.32.2` 原包未改。
+ - **真实产品截图证据**：见 [`evidence/r1/shots/`](evidence/r1/shots/)（真实编译产物 + 隔离 loopback Host，覆盖 1440 / 1024 / 390 亮暗模式下的 `unknown` 不完整扫描态与 `historical-partial` 部分扫描历史态）；PR 前用户截图确认仍待 PM 复核后组织。
++
++
++## 7. PM二审接手与收口（进行中）
++
++用户已要求二审及接手修复；PM按[7332386073](https://github.com/gadfly-hbo/OptraCall/issues/168#issuecomment-7332386073)从完整R1 `ec141eceec0eb4433a479d086fcd3b3e1a8f9297`另树`codex/issue-168-pm-final`续接，原作者停写，不再第三次领取。非作者二审确认F1 wire/SDK接受集合与F2真实run/turn重号计数符合预期；F3尚有两项因果反例，原R1和首审记录保留：
++
++- F3a：同native原有client/server=1，追加不完整尾部后安全快照拒绝，扫描却返回null。PM新增永久coverage测试保留5FAIL/1PASS RED，并保留设置UI错误预算文案的RED。现将拒读归未可靠核查，保留原保护/预算和取消，增加缺失/坏JSON/UTF8/链接拒绝/部分成功/提前路径拒绝预算等回归。
++- F3b：真实Host GET对部分历史命中缓存不重核，源文件恢复后刷新仍旧值，重启才更新。PM永久Host测试保留1→2断言RED；只让partial历史在已有GET同预算重核，未新增后台工作或第二Store。测试为真实Host入口＋合成native元数据，无真实模型调用，不把合成计数当真实业务调用。
++- PM现有GREEN：7个coverage/Host测试＋10个设置测试共17PASS/0FAIL，typecheck PASS；正式日志在`evidence/pm-final/author/`归档。四原则、官方Pi1.4.0/MCP1.32.2、Interface v3、原owner/profile及真实GLM NOT_RUN不变。
++- 全量/最终独立复核/真实产品新状态三宽亮暗与用户截图确认仍待执行；不把旧原图或定向PASS当新候选完整验收。新的公共ws高危审计已分[维护#177](https://github.com/gadfly-hbo/OptraCall/issues/177)，本功能单不混锁文件修正。
++
++
++### 二审原件与PM验证身份
++
++二审ec141完整FAIL报告/矩阵/命令及191份载荷已按原manifest逐字节归档[`evidence/pm-second-review/`](evidence/pm-second-review/)，只复制获准清单，未纳入运行Host auth/settings/config根。原full check按PM指令在已证FAIL后取消，属于PARTIAL/CANCELLED而非PASS；早期4项FAIL及隔离3PASS/1既定Linux条件SKIP保留，不能把已完成报告行数当完整测试总数。继承U01设置2×2/全局导航与冻结Demo差异、U02旧缺次数仍显示0的限制均不追改为全面PASS，须向用户如实展示当前实际产品。
++
++PM功能修正提交`d11d21485689c168c622b3eb923df7413bbd736c`已build PASS，实际运行身份需由后续截图/独立复核固定；之后归档提交若仅日志/进度变化，核源码及bundle等价再沿用。原始RED日志包含Node reporter空白尾，完整diff格式检查会如实报告；原件不为格式GREEN而改写，实际源/测试差异另做diff --check。最终全量npm run check正在以4个CPU亲和性运行（原脚本/断言未改），新候选终审与用户截图确认待完成。
+diff --git a/openspec/changes/local-asset-mcp-compat-observation/spec.md b/openspec/changes/local-asset-mcp-compat-observation/spec.md
+index 23e9286..ba9dec5 100644
+--- a/openspec/changes/local-asset-mcp-compat-observation/spec.md
++++ b/openspec/changes/local-asset-mcp-compat-observation/spec.md
+@@ -36,3 +36,10 @@
+ - **Agent 自主执行**：不强迫直调或禁用 `codemode`，不代 Agent 猜 `action`/`target`/`version`，将清晰校验与 MCP 错误返回给原 Pi 由 Agent 自主修正。
+ - **优先复用 Pi 已有能力**：复用官方 `before_provider_request`、`tool_call`/`tool_result` 钩子、`appendCustomEntry` 与 `McpClient`/`McpServer`，不修改官方包。
+ - **减少人的操作**：不新增技术必填项、不新增逐条失败审批，设置页第三卡提供只读刷新查看最新状态。
++
++
++## PM二审F3收口（从R1候选ec141续接）
++
++保持原T1–T5与已冻结设置骨架，不新增权限/页面/审批。安全快照拒绝、损坏/未完整写入/缺失native均不能计为成功扫描：`scannedSessions`只计可靠读完的会话，`unreadableSessions`是`unscannedSessions`内的未能可靠核查子集；无已证观测返回unknown，已证命中附partial，不宣称全局最近。路径验证提前拒绝也消耗一次文件尝试，默认20次/50MiB不放宽，Abort继续传播，原文件不修补或改写。UI区分未能可靠读取与真实预算耗尽，不泄漏路径/正文。
++
++部分native历史命中不视作重建完成；用户已有“刷新状态”GET在同一预算内重新核查partial范围，文件恢复后无需重启Host即可更新观测。完整历史与活会话仍复用原缓存/生命周期，保留已证原件，不后台轮询或调用模型。
+diff --git a/src/host/local-asset-mcp-observation.ts b/src/host/local-asset-mcp-observation.ts
+index e2f335b..8240b0f 100644
+--- a/src/host/local-asset-mcp-observation.ts
++++ b/src/host/local-asset-mcp-observation.ts
+@@ -11,6 +11,8 @@ export type LocalAssetMcpScanCoverage = {
+   scannedSessions: number;
+   totalSessions: number;
+   unscannedSessions: number;
++  /** Included in unscannedSessions: attempted, but not safely verified. */
++  unreadableSessions?: number;
+   truncatedReason?: LocalAssetMcpScanTruncatedReason;
+ };
+ 
+@@ -181,6 +183,7 @@ export async function findLatestLocalAssetMcpObservation(
+   let latest: LocalAssetMcpObservation | null = null;
+   let latestTime = -Infinity;
+   let scannedSessions = 0;
++  let unreadableSessions = 0;
+   let truncatedReason: LocalAssetMcpScanTruncatedReason | undefined;
+ 
+   for (const { project, task } of candidates) {
+@@ -200,13 +203,21 @@ export async function findLatestLocalAssetMcpObservation(
+         { signal: options.signal, budget },
+       );
+     } catch (error) {
++      options.signal?.throwIfAborted();
++      if (error instanceof Error && error.name === 'AbortError') throw error;
+       if (error instanceof NativeSnapshotError && (error.code === 'native_snapshot_budget_exhausted' || error.code === 'native_snapshot_too_large')) {
+         // readNativeSessionSnapshot decrements budget.files before checking file size against budget.bytes.
+         truncatedReason ??= filesBefore < 1 ? 'file_budget_exhausted' : 'byte_budget_exhausted';
+         continue;
+       }
+-      scannedSessions += 1;
++      // A rejected, changing, damaged or missing native file is not an empty
++      // verified session. Keep the reader's safety refusal and expose the gap.
++      unreadableSessions += 1;
+       continue;
++    } finally {
++      // Path validation can reject before the reader spends its file slot.
++      // Such attempts must remain bounded too, without charging twice.
++      budget.files = Math.min(budget.files, filesBefore - 1);
+     }
+     scannedSessions += 1;
+     const found = extractLocalAssetMcpObservation(snapshot.entries, project.id, task.id);
+@@ -226,6 +237,7 @@ export async function findLatestLocalAssetMcpObservation(
+     scannedSessions,
+     totalSessions,
+     unscannedSessions,
++    ...(unreadableSessions ? { unreadableSessions } : {}),
+     ...(truncatedReason ? { truncatedReason } : {}),
+   };
+ 
+diff --git a/src/host/server.ts b/src/host/server.ts
+index 985547e..881c21f 100644
+--- a/src/host/server.ts
++++ b/src/host/server.ts
+@@ -2600,10 +2600,15 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
+           }
+           return { ...lastLocalAssetMcpObservation, lifecycle: 'live' };
+         }
+-        return {
+-          ...lastLocalAssetMcpObservation,
+-          lifecycle: lastLocalAssetMcpObservation.source === 'native-history' ? 'historical' : 'closed',
+-        };
++        if (lastLocalAssetMcpObservation.scanCoverage?.complete !== false) {
++          return {
++            ...lastLocalAssetMcpObservation,
++            lifecycle: lastLocalAssetMcpObservation.source === 'native-history' ? 'historical' : 'closed',
++          };
++        }
++        // A partial historical hit is not a completed reconstruction. An
++        // explicit settings refresh rechecks that range with the same budget;
++        // keep the proven observation cached until a newer one is verified.
+       }
+     }
+     const reconstructed = await findLatestLocalAssetMcpObservation(allProjects);
+diff --git a/src/host/ui/ExternalDispatchSettings.tsx b/src/host/ui/ExternalDispatchSettings.tsx
+index 6620420..190d0fb 100644
+--- a/src/host/ui/ExternalDispatchSettings.tsx
++++ b/src/host/ui/ExternalDispatchSettings.tsx
+@@ -80,7 +80,7 @@ export function ExternalDispatchSettings() {
+     ? localMcp.failure
+       ? { label: '未就绪', tone: 'red' as const }
+       : localMcp.lifecycle === 'unknown'
+-        ? { label: '历史范围未扫全（状态未知）', tone: 'amber' as const }
++        ? { label: localMcp.scanCoverage?.unreadableSessions ? '历史记录未完整核查（状态未知）' : '历史范围未扫全（状态未知）', tone: 'amber' as const }
+         : localMcp.lifecycle === 'closed'
+           ? { label: '会话已关闭（保留历史记录）', tone: 'gray' as const }
+           : localMcp.lifecycle === 'historical'
+@@ -149,7 +149,9 @@ export function ExternalDispatchSettings() {
+               : localMcp.lifecycle === 'unknown'
+                 ? <>
+                     <p className="ed-callout amber section-space" data-tone="amber" role="status">
+-                      本次有界只读扫描已核查 {localMcp.scanCoverage?.scannedSessions ?? 0} / {localMcp.scanCoverage?.totalSessions ?? 0} 个历史会话，因达到{scanBudgetText(localMcp.scanCoverage?.truncatedReason)}尚余 {localMcp.scanCoverage?.unscannedSessions ?? 0} 个未扫描，不能断定全局无本地 MCP 记录；未自动放宽读取预算。
++                      {localMcp.scanCoverage?.unreadableSessions
++                        ? <>本次有界只读扫描已核查 {localMcp.scanCoverage.scannedSessions} / {localMcp.scanCoverage.totalSessions} 个历史会话，尚有 {localMcp.scanCoverage.unscannedSessions} 个未完成核查，其中 {localMcp.scanCoverage.unreadableSessions} 个未能可靠读取{localMcp.scanCoverage.truncatedReason ? `，其余范围受${scanBudgetText(localMcp.scanCoverage.truncatedReason)}限制` : ''}；不能断定全局无本地 MCP 记录，未自动修复原文件或放宽安全限制。</>
++                        : <>本次有界只读扫描已核查 {localMcp.scanCoverage?.scannedSessions ?? 0} / {localMcp.scanCoverage?.totalSessions ?? 0} 个历史会话，因达到{scanBudgetText(localMcp.scanCoverage?.truncatedReason)}尚余 {localMcp.scanCoverage?.unscannedSessions ?? 0} 个未扫描，不能断定全局无本地 MCP 记录；未自动放宽读取预算。</>}
+                     </p>
+                     <button type="button" className="text-button section-space" onClick={() => setNonce(value => value + 1)}>刷新状态</button>
+                   </>
+@@ -161,7 +163,7 @@ export function ExternalDispatchSettings() {
+                       {localMcp.validationFailures !== undefined && <div><dt>参数校验</dt><dd>校验失败 {localMcp.validationFailures} 次（未进入本地 MCP）</dd></div>}
+                       {(localMcp.directCalls !== undefined || localMcp.codemodeCalls !== undefined) && <div><dt>调用方式</dt><dd>直接调用 {localMcp.directCalls ?? 0} 次 · codemode {localMcp.codemodeCalls ?? 0} 次</dd></div>}
+                       <div><dt>来源</dt><dd>{localMcpSourceText}</dd></div>
+-                      {localMcp.scanCoverage && !localMcp.scanCoverage.complete && <div><dt>扫描范围</dt><dd>已核查 {localMcp.scanCoverage.scannedSessions} / {localMcp.scanCoverage.totalSessions} 个历史会话（余 {localMcp.scanCoverage.unscannedSessions} 个未扫，仅代表已扫范围内最近记录）</dd></div>}
++                      {localMcp.scanCoverage && !localMcp.scanCoverage.complete && <div><dt>扫描范围</dt><dd>已核查 {localMcp.scanCoverage.scannedSessions} / {localMcp.scanCoverage.totalSessions} 个历史会话（{localMcp.scanCoverage.unreadableSessions ? <>余 {localMcp.scanCoverage.unscannedSessions} 个未完成核查，其中 {localMcp.scanCoverage.unreadableSessions} 个未能可靠读取，仅代表已核查范围内最近记录</> : <>余 {localMcp.scanCoverage.unscannedSessions} 个未扫，仅代表已扫范围内最近记录</>}）</dd></div>}
+                       <div><dt>最近记录</dt><dd>{localTime(localMcp.observedAt)}</dd></div>
+                     </dl>
+                     <button type="button" className="text-button section-space" onClick={() => setNonce(value => value + 1)}>刷新状态</button>
+diff --git a/src/host/ui/external-dispatch-client.ts b/src/host/ui/external-dispatch-client.ts
+index 33242c7..a34e3ce 100644
+--- a/src/host/ui/external-dispatch-client.ts
++++ b/src/host/ui/external-dispatch-client.ts
+@@ -190,6 +190,7 @@ export type ExternalDispatchSettings = {
+       scannedSessions: number;
+       totalSessions: number;
+       unscannedSessions: number;
++      unreadableSessions?: number;
+       truncatedReason?: 'file_budget_exhausted' | 'byte_budget_exhausted';
+     };
+     tools?: string[];
+diff --git a/tests/external-settings-v2-ui.test.ts b/tests/external-settings-v2-ui.test.ts
+index 6e872e4..3f27ecc 100644
+--- a/tests/external-settings-v2-ui.test.ts
++++ b/tests/external-settings-v2-ui.test.ts
+@@ -373,4 +373,22 @@ test('I168 R1 F3 settings ③: incomplete bounded scan renders unknown state hon
+   } finally { ui2.close(); }
+ });
+ 
++test('I168 PM F3 settings ③: unreadable history is unknown, with no invented budget exhaustion', async () => {
++  const settings = baseSettings({ localMcp: {
++    observedAt: '2026-12-02T00:00:00.000Z', lifecycle: 'unknown', source: 'native-history',
++    scanCoverage: { complete: false, scannedSessions: 0, totalSessions: 1, unscannedSessions: 1, unreadableSessions: 1 },
++  } });
++  const h = await harness(async () => Response.json(settings));
++  const ui = h.mount(h.ExternalDispatchSettings, {});
++  try {
++    await ui.settle();
++    const body = ui.text();
++    assert.match(body, /状态未知/);
++    assert.match(body, /1 个未能可靠读取/);
++    assert.ok(!body.includes('尚无会话记录'));
++    assert.ok(!body.includes('因达到'));
++    assert.ok(!body.includes('运行中（最近任务会话）'));
++  } finally { ui.close(); }
++});
++
+ 
+diff --git a/tests/local-asset-mcp-observation-coverage.test.ts b/tests/local-asset-mcp-observation-coverage.test.ts
+new file mode 100644
+index 0000000..089cffb
+--- /dev/null
++++ b/tests/local-asset-mcp-observation-coverage.test.ts
+@@ -0,0 +1,149 @@
++import assert from 'node:assert/strict';
++import { mkdtemp, mkdir, readFile, writeFile, rm, symlink, link, unlink } from 'node:fs/promises';
++import path from 'node:path';
++import os from 'node:os';
++import test, { type TestContext } from 'node:test';
++import { findLatestLocalAssetMcpObservation } from '../src/host/local-asset-mcp-observation.ts';
++import type { ProjectRecord } from '../src/host/project-store.ts';
++import { startTestHost } from './fixtures/host-process.ts';
++import { readJson } from './fixtures/joint-context.ts';
++
++async function fixture(t: TestContext) {
++  const root = await mkdtemp(path.join(os.tmpdir(), 'optracall-168-coverage-'));
++  t.after(() => rm(root, { recursive: true, force: true }));
++  const native = path.join(root, 'native'), projectRoot = path.join(root, 'project');
++  await mkdir(native); await mkdir(path.join(projectRoot, '020_clean'), { recursive: true });
++  const timestamp = '2026-12-02T00:00:00.000Z';
++  const file = path.join(native, 'session.jsonl');
++  const bytes = [
++    { type: 'session', version: 3, id: 'session', timestamp, cwd: path.join(projectRoot, '020_clean') },
++    { type: 'custom', id: 'observation', parentId: null, timestamp, customType: 'optracall.local-asset-mcp',
++      data: { projectId: 'project', taskId: 'task', observedAt: timestamp, clientCalls: 1, serverHandlerCalls: 1, tools: ['semantic_context'] } },
++  ].map(value => JSON.stringify(value)).join('\n') + '\n';
++  await writeFile(file, bytes);
++  const task = { id: 'task', sessionFile: file, sessionDirectory: native, createdAt: timestamp, updatedAt: timestamp, lastRun: { startedAt: timestamp, settledAt: timestamp } };
++  const projects = (tasks = [task]) => [{ id: 'project', rootPath: projectRoot, tasks }] as unknown as ProjectRecord[];
++  return { root, native, file, bytes, task, projects };
++}
++
++test('#168 PM: incomplete native tail is unknown, keeps original bytes and recovers on next complete snapshot', async t => {
++  const f = await fixture(t);
++  assert.equal((await findLatestLocalAssetMcpObservation(f.projects()))?.clientCalls, 1);
++  const incomplete = f.bytes + '{"type":"custom"';
++  await writeFile(f.file, incomplete);
++  const value = await findLatestLocalAssetMcpObservation(f.projects());
++  assert.equal(value?.lifecycle, 'unknown');
++  assert.equal(value?.scanCoverage?.complete, false);
++  assert.equal(value?.scanCoverage?.scannedSessions, 0);
++  assert.equal(value?.scanCoverage?.unreadableSessions, 1);
++  assert.equal(value?.clientCalls, undefined);
++  assert.equal(await readFile(f.file, 'utf8'), incomplete);
++  await writeFile(f.file, f.bytes);
++  const restored = await findLatestLocalAssetMcpObservation(f.projects());
++  assert.equal(restored?.clientCalls, 1);
++  assert.equal(restored?.scanCoverage, undefined);
++});
++
++test('#168 PM: damaged JSON and UTF8 are unreadable, not proof of empty history', async t => {
++  const f = await fixture(t);
++  for (const bytes of [Buffer.from(f.bytes + '{bad-json}\n'), Buffer.concat([Buffer.from(f.bytes), Buffer.from([0xff, 0x0a])])]) {
++    await writeFile(f.file, bytes);
++    const value = await findLatestLocalAssetMcpObservation(f.projects());
++    assert.equal(value?.lifecycle, 'unknown');
++    assert.equal(value?.scanCoverage?.unreadableSessions, 1);
++    assert.equal(value?.scanCoverage?.scannedSessions, 0);
++    assert.deepEqual(await readFile(f.file), bytes);
++  }
++});
++
++test('#168 PM: missing file and unsafe links stay rejected without claiming a complete scan', async t => {
++  const f = await fixture(t);
++  const alias = path.join(f.native, 'alias.jsonl');
++  const tasks = [{ ...f.task, sessionFile: alias }];
++  for (const kind of ['missing', 'symlink', 'hardlink']) {
++    if (kind === 'symlink') await symlink(f.file, alias);
++    if (kind === 'hardlink') await link(f.file, alias);
++    const value = await findLatestLocalAssetMcpObservation(f.projects(tasks));
++    assert.equal(value?.lifecycle, 'unknown', kind);
++    assert.equal(value?.scanCoverage?.unreadableSessions, 1, kind);
++    assert.equal(value?.scanCoverage?.scannedSessions, 0, kind);
++    assert.equal(value?.clientCalls, undefined, kind);
++    if (kind !== 'missing') await unlink(alias);
++  }
++  assert.equal(await readFile(f.file, 'utf8'), f.bytes);
++});
++
++test('#168 PM: valid observation plus unreadable session is only the latest in verified range', async t => {
++  const f = await fixture(t);
++  const value = await findLatestLocalAssetMcpObservation(f.projects([
++    { ...f.task, id: 'newer', updatedAt: '2026-12-03T00:00:00.000Z', sessionFile: path.join(f.native, 'missing.jsonl') }, f.task,
++  ]));
++  assert.equal(value?.lifecycle, 'historical');
++  assert.equal(value?.clientCalls, 1);
++  assert.equal(value?.scanCoverage?.complete, false);
++  assert.equal(value?.scanCoverage?.scannedSessions, 1);
++  assert.equal(value?.scanCoverage?.totalSessions, 2);
++  assert.equal(value?.scanCoverage?.unreadableSessions, 1);
++});
++
++test('#168 PM: paths rejected before native read still consume the bounded attempt budget', async t => {
++  const f = await fixture(t);
++  const tasks = Array.from({ length: 24 }, (_, i) => ({ ...f.task, id: `bad-${i}`, sessionFile: path.join(f.native, `wrong-${i}.log`) }));
++  const value = await findLatestLocalAssetMcpObservation(f.projects(tasks));
++  assert.equal(value?.lifecycle, 'unknown');
++  assert.equal(value?.scanCoverage?.scannedSessions, 0);
++  assert.equal(value?.scanCoverage?.unreadableSessions, 20);
++  assert.equal(value?.scanCoverage?.totalSessions, 24);
++  assert.equal(value?.scanCoverage?.truncatedReason, 'file_budget_exhausted');
++});
++
++test('#168 PM: complete safe empty scan stays null and cancellation stays cancellation', async t => {
++  const f = await fixture(t);
++  await writeFile(f.file, f.bytes.split('\n')[0] + '\n');
++  assert.equal(await findLatestLocalAssetMcpObservation(f.projects()), null);
++  const controller = new AbortController();
++  const reason = new DOMException('synthetic cancellation', 'AbortError');
++  controller.abort(reason);
++  await assert.rejects(findLatestLocalAssetMcpObservation(f.projects(), { signal: controller.signal }), error => error === reason);
++});
++
++test('#168 PM: explicit Host refresh retries partial historical coverage after a native fixture recovers', async t => {
++  const f = await fixture(t);
++  const dataRoot = path.join(f.root, 'host'), projectsRoot = path.join(f.root, 'projects');
++  let host = await startTestHost({ dataRoot, projectsRoot });
++  try {
++    // No model request: the test only opens sessions and seeds clearly synthetic
++    // native observations to exercise the real settings/cache projection.
++    await readJson(await host.request('/api/configuration', 'PUT', {
++      name: 'Synthetic metadata only', provider: 'openai-compatible', baseUrl: 'http://127.0.0.1:9/v1', model: 'synthetic', apiKey: 'synthetic-key',
++    }));
++    const { project } = await readJson(await host.request('/api/projects', 'POST', { name: 'Synthetic history refresh' }), 201);
++    const tasks: Array<{ id: string; sessionFile: string }> = [];
++    for (let i = 0; i < 2; i++) {
++      const { task } = await readJson(await host.request(`/api/projects/${project.id}/tasks`, 'POST', { name: `Synthetic task ${i}` }), 201);
++      const opened = await readJson(await host.request(`/api/projects/${project.id}/tasks/${task.id}/open`, 'POST', {}));
++      tasks.push(opened.task);
++    }
++    await host.close();
++    const originals: string[] = [];
++    for (let i = 0; i < tasks.length; i++) {
++      const task = tasks[i]!;
++      const header = JSON.parse((await readFile(task.sessionFile, 'utf8')).split('\n')[0]!);
++      const timestamp = `2026-12-02T00:0${i}:00.000Z`;
++      const entry = { type: 'custom', id: `synthetic-${i}`, parentId: null, timestamp, customType: 'optracall.local-asset-mcp',
++        data: { observedAt: timestamp, projectId: project.id, taskId: task.id, clientCalls: i + 1, serverHandlerCalls: i + 1, tools: ['semantic_context'] } };
++      const bytes = JSON.stringify(header) + '\n' + JSON.stringify(entry) + '\n';
++      originals.push(bytes); await writeFile(task.sessionFile, bytes);
++    }
++    await writeFile(tasks[1]!.sessionFile, originals[1]! + '{"incomplete":');
++    host = await startTestHost({ dataRoot, projectsRoot });
++    const first = await readJson(await host.request('/api/external-dispatch/settings'));
++    assert.equal(first.localMcp.clientCalls, 1);
++    assert.equal(first.localMcp.scanCoverage.complete, false);
++    await writeFile(tasks[1]!.sessionFile, originals[1]!);
++    const refreshed = await readJson(await host.request('/api/external-dispatch/settings'));
++    assert.equal(refreshed.localMcp.clientCalls, 2, 'explicit refresh must reconsider partial coverage without requiring Host restart');
++    assert.equal(refreshed.localMcp.scanCoverage, undefined);
++    assert.equal(await readFile(tasks[1]!.sessionFile, 'utf8'), originals[1]);
++  } finally { await host.close(); }
++});

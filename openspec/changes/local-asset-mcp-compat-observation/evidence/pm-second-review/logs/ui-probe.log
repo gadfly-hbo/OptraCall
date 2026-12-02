@@ -1,0 +1,101 @@
+{
+  "captures": 42,
+  "api": {
+    "unknown": {
+      "observedAt": "2026-12-02T02:02:21.825Z",
+      "lifecycle": "unknown",
+      "source": "native-history",
+      "scanCoverage": {
+        "complete": false,
+        "scannedSessions": 20,
+        "totalSessions": 22,
+        "unscannedSessions": 2,
+        "truncatedReason": "file_budget_exhausted"
+      }
+    },
+    "live": {
+      "observedAt": "2026-12-02T02:02:28.065Z",
+      "projectId": "743c586a-693e-4a1c-90c4-6208bad9bfae",
+      "taskId": "794d4ed8-b676-4cf8-94db-388ecc950170",
+      "sessionId": "01a2347c-18bb-7595-a0fc-641b96594fde",
+      "requestId": "ef886fa2-6427-46b8-9960-52a1cb1474bf",
+      "lifecycle": "live",
+      "source": "live-session",
+      "tools": [
+        "semantic_context",
+        "studio_assets"
+      ],
+      "clientCalls": 1,
+      "serverHandlerCalls": 1,
+      "failedCalls": 0,
+      "cancelledCalls": 0,
+      "validationFailures": 0,
+      "directCalls": 1,
+      "codemodeCalls": 0
+    },
+    "closed": {
+      "observedAt": "2026-12-02T02:02:28.734Z",
+      "projectId": "743c586a-693e-4a1c-90c4-6208bad9bfae",
+      "taskId": "794d4ed8-b676-4cf8-94db-388ecc950170",
+      "sessionId": "01a2347c-18bb-7595-a0fc-641b96594fde",
+      "requestId": "ef886fa2-6427-46b8-9960-52a1cb1474bf",
+      "lifecycle": "closed",
+      "source": "live-session",
+      "tools": [
+        "semantic_context",
+        "studio_assets"
+      ],
+      "clientCalls": 1,
+      "serverHandlerCalls": 1,
+      "failedCalls": 0,
+      "cancelledCalls": 0,
+      "validationFailures": 0,
+      "directCalls": 1,
+      "codemodeCalls": 0
+    },
+    "partial": {
+      "observedAt": "2026-12-02T02:02:27.954Z",
+      "projectId": "743c586a-693e-4a1c-90c4-6208bad9bfae",
+      "taskId": "794d4ed8-b676-4cf8-94db-388ecc950170",
+      "sessionId": "01a2347c-18bb-7595-a0fc-641b96594fde",
+      "requestId": "ef886fa2-6427-46b8-9960-52a1cb1474bf",
+      "lifecycle": "historical",
+      "source": "native-history",
+      "tools": [
+        "semantic_context",
+        "studio_assets"
+      ],
+      "clientCalls": 1,
+      "serverHandlerCalls": 1,
+      "failedCalls": 0,
+      "cancelledCalls": 0,
+      "validationFailures": 0,
+      "directCalls": 1,
+      "codemodeCalls": 0,
+      "scanCoverage": {
+        "complete": false,
+        "scannedSessions": 20,
+        "totalSessions": 22,
+        "unscannedSessions": 2,
+        "truncatedReason": "file_budget_exhausted"
+      }
+    },
+    "incomplete": {
+      "observedAt": "2026-12-02T02:02:41.950Z",
+      "lifecycle": "unknown",
+      "source": "native-history",
+      "scanCoverage": {
+        "complete": false,
+        "scannedSessions": 20,
+        "totalSessions": 22,
+        "unscannedSessions": 2,
+        "truncatedReason": "file_budget_exhausted"
+      }
+    }
+  },
+  "refresh": {
+    "requestsBefore": 2,
+    "requestsAfter": 2
+  },
+  "errors": []
+}

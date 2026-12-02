@@ -1,0 +1,127 @@
+✔ read and subscribe do not construct resources; refs are restricted to their domain (6.638538ms)
+✔ Host scope busy reads the existing operation through preparation and finalization without opening or blocking other scopes (4.681364ms)
+✔ Host scope busy includes matching resource retirement until actual close completion (28.481903ms)
+✔ accepted preserves busy until completion; newer operation invalidates captured callbacks (1.783746ms)
+✔ three profiles use one implementation with separate owners, events and cancellation (6.168529ms)
+✔ a domain waiting for startup UI does not block unrelated domains (15.020013ms)
+✔ concurrent explicit opens share transport and startup cancellation prevents a prompt (6.045682ms)
+✔ provider close can cancel ownership waiting behind the Host mutation gate (26.390616ms)
+✔ lease fixes configuration across turns, owns the gap and cannot escape its callback (1.340254ms)
+✔ one lease rejects concurrent turns and preserves its first run identity (1.125047ms)
+✔ gap cancellation prevents a second turn without releasing somebody else’s operation (1.348408ms)
+✔ abandoned in-flight lease drains before becoming idle and preserves callback failure (5.111605ms)
+✔ return during native opening closes the opening and never dispatches the abandoned run (1.161211ms)
+✔ closing old provider A keeps replacement B opening and late A callbacks isolated (3.820185ms)
+✔ explicit close permits replacement while its old generation is still draining (1.244352ms)
+✔ closing an accepted run retains busy until its resource has safely closed (0.598841ms)
+✔ failed resource close remains busy and is available to a later explicit close (4.286797ms)
+✔ R2: an MCP loader opening failure releases its owner only after actual cleanup succeeds (7.420382ms)
+▶ R2: failed or unknown cleanup after an MCP loader opening failure quarantines only the original owner
+  ✔ synthetic_cleanup_failed (1.208617ms)
+  ✔ protected_cleanup_unknown (0.748326ms)
+✔ R2: failed or unknown cleanup after an MCP loader opening failure quarantines only the original owner (2.76428ms)
+✔ failed close of idle A preserves an already admitted replacement B and retries only A (5.351796ms)
+✔ UI works during opening, expired answers reject, and commands need declared capabilities (8.261962ms)
+✔ configuration identity includes model and thinking settings even with unchanged credentials (0.413637ms)
+✔ business-only lease preflight can return without creating a worker (0.448417ms)
+✔ explicit open rechecks business admission even when reusing an idle transport (5.636666ms)
+✔ one close failure does not skip other resources and is not reported as success (0.442312ms)
+✔ ER01: owner cancellation overrides stale failure diagnostics while preserving native retry count (0.786512ms)
+✔ V020 exact stop observes the original request atomically; a stale preparation id cannot cancel a newer owned run (1.235916ms)
+✔ V020 automatic receipt uses the original idle lease and cannot append after cancellation (1.914032ms)
+✔ memberPackExecutionScope drains and retires Turn 1 resource so Turn 2 spawns a fresh executor without protected_executor_draining (7.632208ms)
+✔ policyFingerprint change retires cached idle session and spawns a fresh session with updated permissions (R2 Round-6) (2.929618ms)
+✔ legacy transition waits for live idle resources and their original public close promise (2.748287ms)
+✔ closing resources in another owner or the new review contract do not become legacy occupancy (24.766953ms)
+✔ SDK errors inherit only an exact native run and tool-call association in the read projection (26.406912ms)
+✔ missing boundaries, foreign sessions, unmatched calls and settled late results never gain a current identity (0.737113ms)
+✔ native identity keeps a previous SDK failure out of a later run without a proposal (0.260153ms)
+✔ ambiguous duplicate native messages never acquire a guessed request identity (0.329496ms)
+✔ R5: unknown is a first-class visibility, legacy private/public records stay readable, invalid values stay refused (113.786726ms)
+✔ R1: repository metadata maps only exact facts; item shapes, private flags and internal repositories never guess (0.496864ms)
+✔ R6.1: a private confirmation is refused when the Host reads public — zero grant, work or quota, no rewrite (79.063734ms)
+✔ R6.1: a client claim of unknown against a known fact is refused instead of being silently resolved (21.432152ms)
+✔ R6.1: an unverifiable visibility (no seam, 403, offline, empty, malformed, explicit unknown) refuses the confirmation (225.346979ms)
+✔ R6.1: an exact known fact still authorizes, and the recorded grant carries the same fact (50.048818ms)
+✔ R6.1: unknown↔unknown is still an unverified scope and never authorizes or publishes (53.027627ms)
+✔ R1: repositoryFacts reports each bound repository and only stamps checkedAt on a verified known fact (69.241397ms)
+✔ R1: publish re-checks the live visibility and refuses a material change with zero outbound and zero reservation (24.016326ms)
+✔ R1: publish refuses when a previously known visibility can no longer be verified (known↔unknown counts as a change) (105.545989ms)
+✔ R6.1: publish refuses whenever the visibility cannot be verified — zero reservation, zero transport (707.68456ms)
+✔ R1: an unchanged visibility publishes exactly once; legacy free-form works keep their original contract (716.295578ms)
+✔ R1: the Issue body states the recorded visibility; unknown is written as Host-unverified, never as private (0.957397ms)
+✔ R1: the new repository-metadata read stays inside the original binding, exact repository and read scope (3032.517848ms)
+✔ R1: repository metadata read is an exact bound-repository query, never a search syntax escape (0.652058ms)
+✔ R1: the host-route fact chain is positive end-to-end — trusted binding → connector read → exact mapping → authorize fact (121.03646ms)
+✔ E09 settings: four frozen sections render from real facts; WB card and 资产工作 MCP copy are gone (337.805016ms)
+✔ E09 settings ②: one-time installation copy, no install/permission controls, workflow details only when ready (137.930522ms)
+✔ E09 settings ③: Host-managed copy, the latest session capabilities, and 尚无会话记录 without one (155.61582ms)
+✔ E09 settings ③: an explicit failure keeps its reason and 重试 only explains the original-task retry (zero outbound) (38.25984ms)
+✔ E09 settings ④: postponed scope lists every frozen item with zero enable controls; remote MCP stays 不可用（本期延期） (75.320854ms)
+✔ E09 settings ①: a verified connection shows the real account and repository scope when the Host provides it (44.292166ms)
+✔ I166 settings ②: trusted repository candidates unlock one explicit bounded check with zero load-time POST (77.046757ms)
+✔ I168 settings ③: distinguishes historical/closed lifecycle from live, separates validation/failed/cancelled/codemode counters, and refreshes read-only (62.542206ms)
+✔ I168 R1 F3 settings ③: incomplete bounded scan renders unknown state honestly instead of 尚无会话记录, and partial historical record displays scan coverage caveat (64.230117ms)
+✔ I168 PM F3 settings ③: unreadable history is unknown, with no invented budget exhaustion (30.13564ms)
+✔ #155 E02/AB02/AB03: an ordinary Host task reads the real published SAP metric, SAP method, enterprise material and the fixed Skill package through the local asset MCP (15412.127798ms)
+✔ #155 E02/AB03: an ordinary analysis task reads the real published formal Studio body through the local asset MCP (18846.783321ms)
+✔ #155 E02/AB03: the real SAP method-extraction source-reader session reads the bound session record through the local asset MCP (16838.29926ms)
+✔ #168 PM: incomplete native tail is unknown, keeps original bytes and recovers on next complete snapshot (141.765816ms)
+✔ #168 PM: damaged JSON and UTF8 are unreadable, not proof of empty history (92.356691ms)
+✔ #168 PM: missing file and unsafe links stay rejected without claiming a complete scan (48.759938ms)
+✔ #168 PM: valid observation plus unreadable session is only the latest in verified range (23.359984ms)
+✔ #168 PM: paths rejected before native read still consume the bounded attempt budget (12.408168ms)
+✔ #168 PM: complete safe empty scan stays null and cancellation stays cancellation (82.632134ms)
+✔ #168 PM: explicit Host refresh retries partial historical coverage after a native fixture recovers (17372.430743ms)
+✔ L1 L107/L110: an ordinary project task with the Host capability advertises explicit query and source-save tools (2960.936895ms)
+▶ L1 L101/L102/L107: direct and SDK nested calls keep exact query/save arguments, real run identity, hooks and native results
+  ✔ direct (11618.746451ms)
+  ✔ nested (8321.735938ms)
+✔ L1 L101/L102/L107: direct and SDK nested calls keep exact query/save arguments, real run identity, hooks and native results (19941.675516ms)
+✔ L1 L109/L110/L113: callback-free and forbidden profiles keep original tools; no-query work performs zero semantic IO (20273.95185ms)
+ℹ ordinary without SAP query port: SAP hint occurrences 0; original question preserved
+ℹ without project owner: SAP hint occurrences 0; original question preserved
+ℹ without task owner: SAP hint occurrences 0; original question preserved
+ℹ dedicated workspace: SAP hint occurrences 0; original question preserved
+ℹ fixed-draft: SAP hint occurrences 0; original question preserved
+ℹ text-only: SAP hint occurrences 0; original question preserved
+ℹ ordinary with SAP query port: remaining system prompt and tool declarations sha256 c7447bee86b96e7cd9abb373a666c7207703f09bcb73689cd1e636a78419eff7
+ℹ ordinary with SAP query port: SAP hint occurrences 1; original question preserved
+ℹ ordinary follow-up with SAP query port: remaining system prompt and tool declarations sha256 c7447bee86b96e7cd9abb373a666c7207703f09bcb73689cd1e636a78419eff7
+ℹ ordinary follow-up with SAP query port: SAP hint occurrences 1; original question preserved
+▶ L1 L113: absent/empty/error queries and rejected/unknown saves do not block actual original Python analysis
+  ✔ no-query (3085.448684ms)
+  ✔ empty (3433.056585ms)
+  ✔ query-error (3615.789419ms)
+  ✔ save-rejected (2261.224068ms)
+  ✔ save-unknown (2475.531276ms)
+✔ L1 L113: absent/empty/error queries and rejected/unknown saves do not block actual original Python analysis (14872.762975ms)
+▶ L1 L107/L110: stop revokes direct/nested query and save callbacks; late results cannot enter a new request
+  ✔ direct read (2207.746267ms)
+  ✔ direct save (2492.860087ms)
+  ✔ nested read (2897.268773ms)
+  ✔ nested save (2511.307001ms)
+✔ L1 L107/L110: stop revokes direct/nested query and save callbacks; late results cannot enter a new request (10111.288188ms)
+▶ L1 L101/L107/L110: SDK rejects incomplete exact targets and forged save identity before Host IO
+  ✔ direct (2604.790514ms)
+  ✔ nested (2797.618182ms)
+✔ L1 L101/L107/L110: SDK rejects incomplete exact targets and forged save identity before Host IO (5403.232933ms)
+▶ L1 L110: original SDK permission hooks can deny direct/nested semantic reads and writes before Host IO
+  ✔ direct (2435.345934ms)
+  ✔ nested (3006.670306ms)
+✔ L1 L110: original SDK permission hooks can deny direct/nested semantic reads and writes before Host IO (5442.53177ms)
+✔ L1 L110: a settled SDK caller cannot reuse its captured executeTool in a subsequent run (2392.182865ms)
+▶ L1 wire: semantic Union fields reach the original Anthropic SDK without changing argument conversion
+  ✔ L1 capability (2390.644739ms)
+  ✔ L2 capability (2302.484371ms)
+✔ L1 wire: semantic Union fields reach the original Anthropic SDK without changing argument conversion (4694.175528ms)
+✔ L1 wire: serialization projection preserves original schema identity and does not inject absent or restricted capabilities (17.951016ms)
+✔ RAF-A1: Pi requirement source workspace can call only the authorized read tool with its actual run identity (2355.063008ms)
+ℹ tests 102
+ℹ suites 0
+ℹ pass 102
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 116272.501174

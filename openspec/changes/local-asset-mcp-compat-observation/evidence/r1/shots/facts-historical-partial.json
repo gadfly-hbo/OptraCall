@@ -1,0 +1,43 @@
+{
+  "scenario": "historical-partial",
+  "base": "http://127.0.0.1:39273",
+  "capturedAt": "2026-12-02T00:10:05Z",
+  "shots": [
+    {
+      "file": "card3-historical-partial-1440-light.png",
+      "viewport": "1440x1000",
+      "scheme": "light",
+      "cardText": "本地语义与分析资产 MCP\n历史记录（当前未运行）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n工具\nsemantic_context · studio_assets · task_skill\n调用\n客户端调用 2 次 · 服务端处理 2 次\n异常与取消\n失败请求 0 次 · 已取消 0 次\n参数校验\n校验失败 1 次（未进入本地 MCP）\n调用方式\n直接调用 1 次 · codemode 1 次\n来源\n原任务原生记录（只读重建 · 当前未运行）\n扫描范围\n已核查 20 / 21 个历史会话（余 1 个未扫，仅代表已扫范围内最近记录）\n最近记录\n2026/12/1 08:00:00\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。"
+    },
+    {
+      "file": "card3-historical-partial-1440-dark.png",
+      "viewport": "1440x1000",
+      "scheme": "dark",
+      "cardText": "本地语义与分析资产 MCP\n历史记录（当前未运行）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n工具\nsemantic_context · studio_assets · task_skill\n调用\n客户端调用 2 次 · 服务端处理 2 次\n异常与取消\n失败请求 0 次 · 已取消 0 次\n参数校验\n校验失败 1 次（未进入本地 MCP）\n调用方式\n直接调用 1 次 · codemode 1 次\n来源\n原任务原生记录（只读重建 · 当前未运行）\n扫描范围\n已核查 20 / 21 个历史会话（余 1 个未扫，仅代表已扫范围内最近记录）\n最近记录\n2026/12/1 08:00:00\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。"
+    },
+    {
+      "file": "card3-historical-partial-1024-light.png",
+      "viewport": "1024x900",
+      "scheme": "light",
+      "cardText": "本地语义与分析资产 MCP\n历史记录（当前未运行）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n工具\nsemantic_context · studio_assets · task_skill\n调用\n客户端调用 2 次 · 服务端处理 2 次\n异常与取消\n失败请求 0 次 · 已取消 0 次\n参数校验\n校验失败 1 次（未进入本地 MCP）\n调用方式\n直接调用 1 次 · codemode 1 次\n来源\n原任务原生记录（只读重建 · 当前未运行）\n扫描范围\n已核查 20 / 21 个历史会话（余 1 个未扫，仅代表已扫范围内最近记录）\n最近记录\n2026/12/1 08:00:00\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。"
+    },
+    {
+      "file": "card3-historical-partial-1024-dark.png",
+      "viewport": "1024x900",
+      "scheme": "dark",
+      "cardText": "本地语义与分析资产 MCP\n历史记录（当前未运行）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n工具\nsemantic_context · studio_assets · task_skill\n调用\n客户端调用 2 次 · 服务端处理 2 次\n异常与取消\n失败请求 0 次 · 已取消 0 次\n参数校验\n校验失败 1 次（未进入本地 MCP）\n调用方式\n直接调用 1 次 · codemode 1 次\n来源\n原任务原生记录（只读重建 · 当前未运行）\n扫描范围\n已核查 20 / 21 个历史会话（余 1 个未扫，仅代表已扫范围内最近记录）\n最近记录\n2026/12/1 08:00:00\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。"
+    },
+    {
+      "file": "card3-historical-partial-390-light.png",
+      "viewport": "390x844",
+      "scheme": "light",
+      "cardText": "本地语义与分析资产 MCP\n历史记录（当前未运行）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n工具\nsemantic_context · studio_assets · task_skill\n调用\n客户端调用 2 次 · 服务端处理 2 次\n异常与取消\n失败请求 0 次 · 已取消 0 次\n参数校验\n校验失败 1 次（未进入本地 MCP）\n调用方式\n直接调用 1 次 · codemode 1 次\n来源\n原任务原生记录（只读重建 · 当前未运行）\n扫描范围\n已核查 20 / 21 个历史会话（余 1 个未扫，仅代表已扫范围内最近记录）\n最近记录\n2026/12/1 08:00:00\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。"
+    },
+    {
+      "file": "card3-historical-partial-390-dark.png",
+      "viewport": "390x844",
+      "scheme": "dark",
+      "cardText": "本地语义与分析资产 MCP\n历史记录（当前未运行）\n\nHost 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。\n\n工具\nsemantic_context · studio_assets · task_skill\n调用\n客户端调用 2 次 · 服务端处理 2 次\n异常与取消\n失败请求 0 次 · 已取消 0 次\n参数校验\n校验失败 1 次（未进入本地 MCP）\n调用方式\n直接调用 1 次 · codemode 1 次\n来源\n原任务原生记录（只读重建 · 当前未运行）\n扫描范围\n已核查 20 / 21 个历史会话（余 1 个未扫，仅代表已扫范围内最近记录）\n最近记录\n2026/12/1 08:00:00\n刷新状态\n\n创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。"
+    }
+  ]
+}

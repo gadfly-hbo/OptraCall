@@ -3,7 +3,7 @@ import { createServer, type ServerResponse } from 'node:http';
 export interface ToolProviderMessage { role: string; content?: unknown; tool_call_id?: string; tool_calls?: unknown[] }
 export interface ToolProviderBody { model?: string; messages?: ToolProviderMessage[]; tools?: { function?: { name?: string; parameters?: unknown } }[] }
 export interface ToolProviderRequest { path: string; authorization?: string; body: ToolProviderBody; closedEarly: boolean }
-export interface SyntheticToolCall { name: string; arguments: Record<string, unknown> }
+export interface SyntheticToolCall { id?: string; name: string; arguments: Record<string, unknown> }
 export interface ToolProviderReply { text?: string; calls?: SyntheticToolCall[]; hold?: boolean; status?: number }
 export interface ToolProviderContext { request: ToolProviderRequest; requestNumber: number; messages: ToolProviderMessage[]; recentToolResults: ToolProviderMessage[]; availableTools: string[] }
 export type ToolProviderResponder = (context: ToolProviderContext) => ToolProviderReply | Promise<ToolProviderReply>;
@@ -41,7 +41,7 @@ export async function startToolProvider() {
       if (reply.hold) return;
       if (reply.calls?.length) {
         for (const [index, call] of reply.calls.entries()) {
-          send({ tool_calls: [{ index, id: `call_${requests.length}_${index}`, type: 'function', function: { name: call.name, arguments: '' } }] });
+          send({ tool_calls: [{ index, id: call.id ?? `call_${requests.length}_${index}`, type: 'function', function: { name: call.name, arguments: '' } }] });
           const argumentsText = JSON.stringify(call.arguments), cut = Math.floor(argumentsText.length / 2);
           send({ tool_calls: [{ index, function: { arguments: argumentsText.slice(0, cut) } }] });
           send({ tool_calls: [{ index, function: { arguments: argumentsText.slice(cut) } }] });

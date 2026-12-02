@@ -1,0 +1,11 @@
+openspec/changes/local-asset-mcp-compat-observation/evidence/r1/red-r1.log:32: trailing whitespace.
++  
+openspec/changes/local-asset-mcp-compat-observation/evidence/r1/red-r1.log:34: trailing whitespace.
++  
+openspec/changes/local-asset-mcp-compat-observation/evidence/r1/red-r1.log:50: trailing whitespace.
++  
+openspec/changes/local-asset-mcp-compat-observation/evidence/r1/red-r1.log:52: trailing whitespace.
++  
+tests/external-settings-v2-ui.test.ts:375: new blank line at EOF.
+tests/local-asset-mcp-compat-observation.test.ts:337: new blank line at EOF.
+tests/local-asset-mcp-runtime.test.ts:494: new blank line at EOF.

@@ -177,7 +177,32 @@ export type ExternalDispatchSettings = {
   /** v0.5 E09 加法：云端接单器的真实就绪状态；workflow 细节只在 ready 且 Host 提供时出现。 */
   cloudReceiver?: { ready: boolean; configured?: boolean; checkedAt?: string; reason?: string; workflow?: { path: string; stateRef?: string; reviewedCodeSha?: string } };
   /** v0.5 E09 加法：最近一次任务会话观察到的本地资产 MCP 能力；null＝尚无会话记录。 */
-  localMcp?: { observedAt: string; projectId: string; taskId: string; tools?: string[]; clientCalls?: number; serverHandlerCalls?: number; failure?: string } | null;
+  localMcp?: {
+    observedAt: string;
+    projectId?: string;
+    taskId?: string;
+    sessionId?: string;
+    requestId?: string;
+    lifecycle?: 'live' | 'closed' | 'historical' | 'unknown';
+    source?: 'live-session' | 'native-history';
+    scanCoverage?: {
+      complete: boolean;
+      scannedSessions: number;
+      totalSessions: number;
+      unscannedSessions: number;
+      unreadableSessions?: number;
+      truncatedReason?: 'file_budget_exhausted' | 'byte_budget_exhausted';
+    };
+    tools?: string[];
+    clientCalls?: number;
+    serverHandlerCalls?: number;
+    failedCalls?: number;
+    cancelledCalls?: number;
+    validationFailures?: number;
+    directCalls?: number;
+    codemodeCalls?: number;
+    failure?: string;
+  } | null;
 };
 
 const errorMessages: Record<string, string> = {
