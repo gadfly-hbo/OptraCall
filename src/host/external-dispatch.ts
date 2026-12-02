@@ -555,7 +555,25 @@ export class ExternalDispatch {
       const publications = await this.#store.listPublications(work.workId);
       const attempts = await this.#store.listExecutorAttempts(work.workId);
       const stopRequests = await this.#store.listStopRequests(work.workId);
-      const unverifiedAction = publications.some(publication => publication.status === 'submitted' || publication.status === 'unknown')
+      const settledCancels = new Set<string>();
+      if (work.status === 'cancelled' && publications.some(item => item.control?.kind === 'cancel' && ['submitted', 'unknown'].includes(item.status))) {
+        const [priorGrant, pull] = await Promise.all([this.#store.getGrant(work.grantId), this.#store.getCloudPull(work.workId)]);
+        const snapshot = pull?.lastSuccess;
+        if (priorGrant?.protocol === 'optracall-work/v2' && priorGrant.grantVersion === work.grantVersion && priorGrant.connection
+          && snapshot?.proofStatus === 'verified' && snapshot.trustDomain && snapshot.phase === 'cancelled' && snapshot.revision === work.revision) {
+          for (const publication of publications) {
+            const control = publication.control;
+            if (publication.action === 'issue-comment' && control?.kind === 'cancel'
+              && snapshot.controlReceipts?.some(receipt => receipt.requestId === control.requestId && receipt.requestHash === control.requestHash
+                && receipt.principal === priorGrant.connection!.accountId && receipt.outcome === 'accepted' && receipt.revision === publication.revision)) {
+              settledCancels.add(publication.operationId);
+            }
+          }
+        }
+      }
+      // An exact verified cancel ACK settles its execution slot, not its byte-level publication
+      // receipt. Preserve UNKNOWN and the real quota history; all other uncertain actions still block.
+      const unverifiedAction = publications.some(publication => (publication.status === 'submitted' || publication.status === 'unknown') && !settledCancels.has(publication.operationId))
         || attempts.some(attempt => attempt.status === 'submitted' || attempt.status === 'unknown')
         || stopRequests.some(stop => stop.status === 'requested' || stop.status === 'unknown' || stop.status === 'failed');
       if (unverifiedAction) throw new ExternalWorkError('external_work_pending_verification', 409);
