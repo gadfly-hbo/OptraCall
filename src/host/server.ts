@@ -89,7 +89,7 @@ import { isTaskCapability } from './task-capabilities.ts';
 import { ServiceConnectionManager } from './service-connection-manager.ts';
 import { ExternalWorkStore } from './external-work-store.ts';
 import { createExternalResumeCoordinator, parseExternalResumeIdentity } from './external-resume.ts';
-import { ExternalDispatch, type ExternalGrantInput, type ExternalTaskProfile, type CloudReceiverReadiness } from './external-dispatch.ts';
+import { ExternalDispatch, type ExternalGrantInput, type ExternalTaskProfile, type CloudReceiverReadiness, type MemberPackDispatchPolicyContext } from './external-dispatch.ts';
 import { createDisclosureCandidateReader } from './external-disclosures.ts';
 import { ExternalPublisher, type PublicationProbe } from './external-publish.ts';
 import { createExternalAgentPort } from './external-agent-port.ts';
@@ -234,7 +234,8 @@ function heartbeat(response: ServerResponse, intervalMs: number) {
   response.once('close', clear); response.once('finish', clear);
 }
 
-export function createHost(options: { cwd: string; uiPorts: number[]; transportVersion: string; connectionTimeoutMs?: number; dataRoot?: string; projectsRoot?: string; staticUiRoot?: string; webSearchFetch?: typeof fetch; instanceId?: string; heartbeatIntervalMs?: number; caseDecisionsEnabled?: boolean; caseRelationsEnabled?: boolean; experienceLearningEnabled?: boolean; sapMethodsEnabled?: boolean; memberPackEnabled?: boolean; goalDecompositionEnabled?: boolean; goalDecompositionPreCommitFault?: (goalId: string, operationId: string) => void; memberPackPublishHook?: import('./member-pack-host.ts').MemberPackHostOptions['publishAuthorityDependency']; resolveOperator?: (request: IncomingMessage) => import('./member-pack-host.ts').TrustedHostOperator; studioPython?: string; reviewAdmission?: ReviewAdmissionContract; externalMcp?: ExternalMcpHostConfig; externalCloudReceiverConfig?: (context?: CloudReceiverContext) => Promise<CloudWorkReceiverConfig | null>; externalCloudReceiverConfigured?: boolean; externalCloudReceiverConfigurationIssue?: string; externalPublicationProbe?: PublicationProbe; externalMaintenance?: { stagingCleanupIntervalMs?: number }; externalCloudReceiverReady?: (context?: CloudReceiverContext) => Promise<CloudReceiverReadiness> | CloudReceiverReadiness; semanticGraph?: { bindingFor: (projectId: string, taskId: string) => SemanticGraphBinding | undefined; configuration?: { enabled: boolean; configurationSha256: string; assets: readonly { projectId: string; snapshotId: string }[] } } }) {
+export function createHost(options: { cwd: string; uiPorts: number[]; transportVersion: string; connectionTimeoutMs?: number; dataRoot?: string; projectsRoot?: string; staticUiRoot?: string; webSearchFetch?: typeof fetch; instanceId?: string; heartbeatIntervalMs?: number; caseDecisionsEnabled?: boolean; caseRelationsEnabled?: boolean; experienceLearningEnabled?: boolean; sapMethodsEnabled?: boolean; memberPackEnabled?: boolean; memberPackExternalDispatchEnabled?: boolean; goalDecompositionEnabled?: boolean; goalDecompositionPreCommitFault?: (goalId: string, operationId: string) => void; memberPackPublishHook?: import('./member-pack-host.ts').MemberPackHostOptions['publishAuthorityDependency']; resolveOperator?: (request: IncomingMessage) => import('./member-pack-host.ts').TrustedHostOperator; studioPython?: string; reviewAdmission?: ReviewAdmissionContract; externalMcp?: ExternalMcpHostConfig; externalCloudReceiverConfig?: (context?: CloudReceiverContext) => Promise<CloudWorkReceiverConfig | null>; externalCloudReceiverConfigured?: boolean; externalCloudReceiverConfigurationIssue?: string; externalPublicationProbe?: PublicationProbe; externalMaintenance?: { stagingCleanupIntervalMs?: number }; externalCloudReceiverReady?: (context?: CloudReceiverContext) => Promise<CloudReceiverReadiness> | CloudReceiverReadiness; semanticGraph?: { bindingFor: (projectId: string, taskId: string) => SemanticGraphBinding | undefined; configuration?: { enabled: boolean; configurationSha256: string; assets: readonly { projectId: string; snapshotId: string }[] } } }) {
+  const memberPackExternalDispatchEnabled = options.memberPackExternalDispatchEnabled !== false;
   const dataRoot = options.dataRoot ?? path.join(os.homedir(), '.optracall'), projectsRoot = options.projectsRoot ?? path.join(os.homedir(), 'OptraCallProjects');
   // v0.5 E06（spec §7、AB12、R2-02）：Host-only 保全文件读取接缝。只在 dataRoot/external-delivery 之下按
   // 台账内部 relativePath 读取精确字节（O_NOFOLLOW、路径穿越防护）；relativePath/dataRoot 绝不跨越 agent port。
@@ -250,8 +251,19 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
   const configuration = new ConfigurationStore({ dataRoot }), projects = new ProjectStore({ dataRoot, projectsRoot }), cases = new CaseStore({ dataRoot, decisionsEnabled: options.caseDecisionsEnabled !== false, relationsEnabled: options.caseRelationsEnabled !== false });
   const serviceConnections = new ServiceConnectionManager({
     dataRoot,
-    invalidate: service => projectSessions.closeAll({}, owner => Boolean(owner.task.serviceConnections?.[service])),
-    affectedTasks: async service => (await projects.list()).flatMap(project => project.tasks.filter(task => task.serviceConnections?.[service]).map(task => `${project.name} / ${task.name}`)),
+    invalidate: async service => {
+      if (service === 'github') externalProfileByTask.clear();
+      await projectSessions.closeAll({}, owner => Boolean(owner.task.serviceConnections?.[service] || (service === 'github' && owner.task.externalDispatchBinding?.service === 'github')));
+      if (service === 'github' && studioForGuard) {
+        const list = await projects.list().catch(() => []);
+        for (const proj of list) {
+          if (proj.tasks.some(task => task.externalDispatchBinding?.service === 'github') && studioForGuard.memberPack.getProjectToolScope(proj.id)) {
+            void retireProjectExternalDispatch(proj.id).catch(() => {});
+          }
+        }
+      }
+    },
+    affectedTasks: async service => (await projects.list()).flatMap(project => project.tasks.filter(task => Boolean(task.serviceConnections?.[service] || (service === 'github' && task.externalDispatchBinding?.service === 'github'))).map(task => `${project.name} / ${task.name}`)),
     assertOwner: async (projectId, taskId, bindings) => {
       if (closing) throw new ServiceConnectionError('service_host_closing', 503);
       const owner = await pair(projectId, taskId, true);
@@ -723,12 +735,40 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     },
   });
   const projectGrantExpiry = new Map<string, { expiresAt: number; timer: ReturnType<typeof setTimeout> }>();
+  async function retireProjectExternalDispatch(projectId: string): Promise<void> {
+    if (closing) return;
+    let project: ProjectRecord;
+    try { project = await projects.get(projectId); } catch { return; }
+    for (const task of project.tasks) {
+      externalProfileByTask.delete(`${projectId}/${task.id}`);
+      const works = await externalWorkStore.listWorks({ projectId, taskId: task.id }).catch(() => []);
+      if (!works.length) continue;
+      const policyCtx = await evaluateMemberPackDispatchPolicy(projectId, task.id);
+      if (!policyCtx.restricted) continue;
+      let needsPause = false;
+      for (const work of works) {
+        if (work.status === 'cancelled') continue;
+        const readability = await externalDispatch.evaluateWorkReadability(projectId, task.id, work.workId);
+        if (!readability.readable) {
+          needsPause = true;
+          await externalDispatch.cancelWork(work.workId, 'member_pack_permission_revoked', { projectId, taskId: task.id, autoRevoke: true }).catch(() => {});
+        }
+      }
+      if (needsPause || !policyCtx.allowed) {
+        await externalWorkStore.pauseResume({ projectId, taskId: task.id, reason: 'member_pack_permission_revoked' }).catch(() => {});
+      }
+    }
+  }
   function retireProjectPermission(projectId: string) {
     // closeAll invalidates all matching leases synchronously before it awaits cleanup.
+    for (const key of [...externalProfileByTask.keys()]) {
+      if (key.startsWith(`${projectId}/`)) externalProfileByTask.delete(key);
+    }
     void projectSessions.closeAll({ projectId }).catch(() => { /* Public lifecycle retains unknown cleanup. */ });
     studio.memberPack.retireRestrictedWorkspaceInputs(projectId);
     for (const key of streams.keys()) if (key.startsWith(projectId + '/')) endStreams(key);
     scheduleProjectPermissionExpiry(projectId);
+    void retireProjectExternalDispatch(projectId).catch(() => {});
   }
   function scheduleProjectPermissionExpiry(projectId: string) {
     const current = projectGrantExpiry.get(projectId);
@@ -752,8 +792,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       key: owner => keyOf(owner.project.id, owner.task.id),
       projectId: owner => owner.project.id,
       configuration: owner => availableConfiguration(owner.task.configuration.id, owner.task.configuration.revision),
-      policyFingerprint: owner => JSON.stringify([studio.memberPack.projectPermissionFingerprint(owner.project.id), serviceConnections.policyFingerprint(owner.task.serviceConnections)]),
-      policyCurrent: (owner, captured) => captured === JSON.stringify([studio.memberPack.projectPermissionFingerprint(owner.project.id), serviceConnections.policyFingerprint(owner.task.serviceConnections)]),
+      policyFingerprint: owner => JSON.stringify([studio.memberPack.projectPermissionFingerprint(owner.project.id), serviceConnections.policyFingerprint(owner.task.serviceConnections), owner.task.externalDispatchBinding ? serviceConnections.policyFingerprint({ github: owner.task.externalDispatchBinding }) : '']),
+      policyCurrent: (owner, captured) => captured === JSON.stringify([studio.memberPack.projectPermissionFingerprint(owner.project.id), serviceConnections.policyFingerprint(owner.task.serviceConnections), owner.task.externalDispatchBinding ? serviceConnections.policyFingerprint({ github: owner.task.externalDispatchBinding }) : '']),
       executionMode: async owner => {
         const memberScope = studio.memberPack.getProjectToolScope(owner.project.id);
         if (memberScope) return memberScope.osSandboxAvailable ? 'ordinary' : 'unmanaged';
@@ -858,7 +898,30 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
           await pair(project.id, task.id, true);
           context.signal.throwIfAborted();
           return { content: [{ type: 'text', text: result.text }], details: result.details };
-        }, semanticContext: semanticPort, externalWork: isRestrictedMemberPack ? undefined : createExternalAgentPort({ projectId: project.id, taskId: task.id, store: externalWorkStore, dispatch: externalDispatch, readPreservedFile, publicationBindingAvailable: async () => Boolean((await pair(project.id, task.id)).task.serviceConnections?.github), assertOwner: async (writable) => { if (closing) throw new RequestFault(409, 'host_closing'); await pair(project.id, task.id, writable); } }), caseSources: options.experienceLearningEnabled === false ? undefined : async (action, input, context) => {
+        }, semanticContext: semanticPort, externalWork: (!isRestrictedMemberPack || (memberPackExternalDispatchEnabled && studio.memberPack.evaluateExternalDispatchEligibility(project.id).allowed)) ? createExternalAgentPort({
+          projectId: project.id,
+          taskId: task.id,
+          store: externalWorkStore,
+          dispatch: externalDispatch,
+          readPreservedFile,
+          ...(isRestrictedMemberPack ? {
+            restrictedZeroExcerpt: true,
+            evaluateWorkReadable: workId => externalDispatch.evaluateWorkReadability(project.id, task.id, workId),
+          } : {}),
+          publicationBindingAvailable: async () => {
+            const current = await pair(project.id, task.id);
+            const binding = resolveTaskExternalGithubBinding(current.project, current.task);
+            if (!binding) return false;
+            return (await serviceConnections.store.validateBinding(binding)).available;
+          },
+          assertOwner: async (writable) => {
+            if (closing) throw new RequestFault(409, 'host_closing');
+            await pair(project.id, task.id, writable);
+            if (isRestrictedMemberPack && (!memberPackExternalDispatchEnabled || !studio.memberPack.evaluateExternalDispatchEligibility(project.id).allowed)) {
+              throw new ExternalWorkError('external_profile_forbidden', 403);
+            }
+          },
+        }) : undefined, caseSources: options.experienceLearningEnabled === false ? undefined : async (action, input, context) => {
           context.assertCurrent();
           const assertCurrent = () => { context.assertCurrent(); if (closing) throw new RequestFault(409, 'case_sources_run_unavailable'); };
           const authority = { projectId: project.id, taskId: task.id, signal: context.signal, assertCurrent };
@@ -1874,7 +1937,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       projectEnterpriseId: projectId => studio.enterpriseScopes.enterpriseIdForProject(projectId),
       defaultEnterpriseId: () => { const values = studio.enterpriseScopes.list().enterprises; return values.length === 1 ? values[0]!.id : undefined; },
       assignCase: (caseId, enterpriseId) => { studio.enterpriseScopes.associateCase(caseId, enterpriseId); },
-      assignProject: (projectId, enterpriseId) => { studio.enterpriseScopes.associateProject(projectId, enterpriseId); },
+      assignProject: (projectId, enterpriseId) => { studio.enterpriseScopes.associateProject(projectId, enterpriseId); retireProjectPermission(projectId); },
     },
   });
   const decisionFeedback = createDecisionFeedbackFeature({
@@ -2204,6 +2267,45 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
   // R-W2: product-owned timer registry so host.close cancels every queued timer (staging sweep,
   // kickoff retries). v0.5 E08: the resume coordinator itself never schedules idle retries — a
   // busy/paused delivery stays pending until the next explicit trigger.
+  function resolveTaskExternalGithubBinding(project: ProjectRecord, task: TaskRecord): import('./service-connection-types.ts').TaskServiceBinding | undefined {
+    if (studio.memberPack.getProjectToolScope(project.id)) {
+      return task.externalDispatchBinding?.service === 'github' ? task.externalDispatchBinding : undefined;
+    }
+    return task.serviceConnections?.github;
+  }
+  async function evaluateMemberPackDispatchPolicy(projectId: string, taskId: string): Promise<MemberPackDispatchPolicyContext> {
+    const eligibility = studio.memberPack.evaluateExternalDispatchEligibility(projectId);
+    let bindingView: MemberPackDispatchPolicyContext['binding'] = null;
+    try {
+      const owner = await pair(projectId, taskId);
+      const binding = resolveTaskExternalGithubBinding(owner.project, owner.task);
+      if (binding && (await serviceConnections.store.validateBinding(binding)).available) {
+        bindingView = {
+          connectionId: binding.connectionId,
+          accountId: binding.accountId,
+          revision: binding.revision,
+          repositories: [...(binding.repositories ?? [])],
+        };
+      }
+    } catch { bindingView = null; }
+    const allowed = eligibility.restrictedMemberPack
+      ? memberPackExternalDispatchEnabled && eligibility.allowed
+      : true;
+    const reason = eligibility.restrictedMemberPack && !memberPackExternalDispatchEnabled
+      ? 'member_pack_external_dispatch_disabled'
+      : eligibility.reason;
+    return {
+      restricted: eligibility.restrictedMemberPack,
+      allowed,
+      reason,
+      enterpriseId: eligibility.enterpriseId,
+      scopeMode: eligibility.scopeMode,
+      permissionDigest: eligibility.permissionDigest,
+      grantIds: eligibility.activeExternalGrants.map(g => g.id),
+      effectiveValidUntil: eligibility.effectiveValidUntil,
+      binding: bindingView,
+    };
+  }
   const externalResumeTimers = createResumeTimerRegistry();
   const externalResume = createExternalResumeCoordinator({
     store: externalWorkStore,
@@ -2215,6 +2317,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     taskAvailable: async (projectId, taskId) => {
       const owner = await pair(projectId, taskId);
       if (owner.project.archivedAt !== null || owner.task.archivedAt) return { available: false, reason: 'archived' };
+      const profile = await externalDispatchProfile(projectId, taskId);
+      if (!profile.externalDispatchAllowed) return { available: false, reason: profile.reason ?? 'external_profile_forbidden' };
       return availableConfiguration(owner.task.configuration.id, owner.task.configuration.revision) ? { available: true } : { available: false, reason: 'configuration_required' };
     },
     nativeStatus: async (projectId, taskId, requestId) => {
@@ -2269,7 +2373,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
         const work = await externalWorkStore.getWork(request.workId);
         if (!work) return { outcome: 'rejected' };
         const owner = await pair(work.projectId, work.taskId);
-        const binding = owner.task.serviceConnections?.github;
+        const binding = resolveTaskExternalGithubBinding(owner.project, owner.task);
         if (!binding) return { outcome: 'rejected' };
         const grant = await externalWorkStore.getGrant(work.grantId);
         if (grant?.protocol === 'optracall-work/v2' && (!grant.connection || grant.connection.stableId !== binding.connectionId || grant.connection.accountId !== binding.accountId || grant.repository.stableId.toLowerCase() !== request.repositoryId.toLowerCase() || !binding.repositories?.some(repository => repository.toLowerCase() === request.repositoryId.toLowerCase()))) return { outcome: 'rejected' };
@@ -2303,7 +2407,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     if (!context.check) {
       if (context.projectId && context.taskId) {
         const current = await pair(context.projectId, context.taskId);
-        if (!current.task.serviceConnections?.github || !(await serviceConnections.store.validateBinding(current.task.serviceConnections.github)).available) return { ...pendingView, reason: 'cloud_receiver_check_unavailable' };
+        const own = resolveTaskExternalGithubBinding(current.project, current.task);
+        if (!own || !(await serviceConnections.store.validateBinding(own)).available) return { ...pendingView, reason: 'cloud_receiver_check_unavailable' };
       }
       const connection = (await serviceConnections.list()).find(item => item.service === 'github');
       if (!connection?.accountId) return pendingView;
@@ -2317,7 +2422,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
         await pair(context.projectId, context.taskId, true);
         if (!(await externalDispatchProfile(context.projectId, context.taskId)).externalDispatchAllowed) throw new Error('owner-unavailable');
         const current = await pair(context.projectId, context.taskId);
-        const own = current.task.serviceConnections?.github;
+        const own = resolveTaskExternalGithubBinding(current.project, current.task);
         if (!own) throw new Error('binding-unavailable');
         binding = own;
       } else {
@@ -2343,7 +2448,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       if (!(await serviceConnections.store.validateBinding(binding)).available) throw new Error('binding-changed');
       if (context.projectId && context.taskId) {
         const fresh = await pair(context.projectId, context.taskId, true);
-        if (JSON.stringify(fresh.task.serviceConnections?.github) !== JSON.stringify(binding) || !(await externalDispatchProfile(context.projectId, context.taskId)).externalDispatchAllowed) throw new Error('owner-changed');
+        if (JSON.stringify(resolveTaskExternalGithubBinding(fresh.project, fresh.task)) !== JSON.stringify(binding) || !(await externalDispatchProfile(context.projectId, context.taskId)).externalDispatchAllowed) throw new Error('owner-changed');
       }
       const view = { ...result, configured: true, repositoryId, checkedAt: new Date().toISOString() };
       const key = diagnosticKey;
@@ -2357,8 +2462,15 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
   });
   const externalDispatch = new ExternalDispatch({
     store: externalWorkStore,
-    profiles: (projectId, taskId) => externalProfileByTask.get(`${projectId}/${taskId}`)
-      ?? (studio.memberPack.getProjectToolScope(projectId) ? { externalDispatchAllowed: false, reason: 'member_pack_scope' } : { externalDispatchAllowed: true }),
+    profiles: (projectId, taskId) => {
+      if (studio.memberPack.getProjectToolScope(projectId)) {
+        if (!memberPackExternalDispatchEnabled) return { externalDispatchAllowed: false, reason: 'member_pack_external_dispatch_disabled' };
+        const eligibility = studio.memberPack.evaluateExternalDispatchEligibility(projectId);
+        return { externalDispatchAllowed: eligibility.allowed, ...(eligibility.allowed ? {} : { reason: eligibility.reason }) };
+      }
+      return externalProfileByTask.get(`${projectId}/${taskId}`) ?? { externalDispatchAllowed: true };
+    },
+    memberPackPolicy: (projectId, taskId) => evaluateMemberPackDispatchPolicy(projectId, taskId),
     qualifyAssets: async (projectId, refs) => {
       const qualified = new Set<string>();
       // 旧项目无企业或内部 legacy 默认放行不能成为远端授权（spec §7）：共享 Studio 资产
@@ -2381,8 +2493,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     // and the original enterprise directory (name back-fill + original associateProject entry).
     cloudReceiverReady: externalCloudReceiverReadiness,
     trustedGithubBinding: async (projectId, taskId) => {
-      const { task } = await pair(projectId, taskId);
-      const binding = task.serviceConnections?.github;
+      const { project, task } = await pair(projectId, taskId);
+      const binding = resolveTaskExternalGithubBinding(project, task);
       if (!binding) return undefined;
       return { connectionId: binding.connectionId, accountId: binding.accountId, accountLabel: binding.accountLabel, repositories: [...(binding.repositories ?? [])] };
     },
@@ -2390,8 +2502,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     // repository 元数据，再按精确 full_name 映射可见性。读取不到/403/形状不符/超限一律 unknown，
     // 绝不回退 private；checkedAt 只在真读到已知事实时打。
     repositoryFact: async (projectId, taskId, repositoryId) => {
-      const { task } = await pair(projectId, taskId);
-      const binding = task.serviceConnections?.github;
+      const { project, task } = await pair(projectId, taskId);
+      const binding = resolveTaskExternalGithubBinding(project, task);
       if (!binding) return { visibility: 'unknown' };
       try {
         const result = await serviceConnections.dispatchHostRead(binding, {
@@ -2412,11 +2524,15 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     enterpriseDirectory: {
       get: id => { try { const record = studio.enterpriseScopes.get(id); return { id: record.id, name: record.name }; } catch { return undefined; } },
       enterpriseIdForProject: projectId => studio.enterpriseScopes.enterpriseIdForProject(projectId),
-      associateProject: (projectId, enterpriseId) => studio.enterpriseScopes.associateProject(projectId, enterpriseId),
+      associateProject: (projectId, enterpriseId) => {
+        const res = studio.enterpriseScopes.associateProject(projectId, enterpriseId);
+        retireProjectPermission(projectId);
+        return res;
+      },
     },
   });
   // v0.5 E05 (spec §6.3/§6.4, AB08/AB10/AB15/AB16)：一键有界手动拉取。零默认轮询；只经原
-  // connector 的 Host-only 有界读（dispatchHostRead），绑定来源与发布路径相同（pair → task.serviceConnections.github）。
+  // connector 的 Host-only 有界读（dispatchHostRead），绑定来源与发布路径相同（resolveTaskExternalGithubBinding）。
   // 可信 receiver 配置由维护者一次性接入（产品默认 null → 快照 proofStatus='unproven'）。UNKNOWN 发布只读核定
   // 复用 externalPublisher.reconcile，probe 由本轮读到的 Issue/评论数据构造。拉取本身不调用模型；v0.5 E08 起
   // 新保全的交付经 onDeliveryPulled 登记收件事实，仅在原授权 autoResumeAllowed=true 时才通知原 owner 自动核验。
@@ -2425,18 +2541,22 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
   const externalCloudPull = new ExternalCloudPull({
     store: externalWorkStore,
     read: async (owner, request) => {
-      const { task } = await pair(owner.projectId, owner.taskId);
-      const binding = task.serviceConnections?.github;
+      const { project, task } = await pair(owner.projectId, owner.taskId);
+      const binding = resolveTaskExternalGithubBinding(project, task);
       if (!binding) return { outcome: 'rejected', code: 'service_binding_changed', repositoryId: request.repositoryId };
       return serviceConnections.dispatchHostRead(binding, request);
     },
     resolveBinding: async (projectId, taskId): Promise<CloudPullBinding | undefined> => {
-      const { task } = await pair(projectId, taskId);
-      const binding = task.serviceConnections?.github;
+      const { project, task } = await pair(projectId, taskId);
+      const binding = resolveTaskExternalGithubBinding(project, task);
       if (!binding) return undefined;
       return { connectionId: binding.connectionId, accountId: binding.accountId, repositories: [...(binding.repositories ?? [])] };
     },
     receiverConfig: externalCloudReceiverConfig,
+    auditOnly: (projectId, taskId, workId) => externalDispatch.isWorkAuditOnly(projectId, taskId, workId),
+    onAnchorReconciledWhileAuditOnly: async ({ projectId, taskId, workId }) => {
+      await externalDispatch.cancelWork(workId, 'member_pack_permission_revoked', { projectId, taskId, autoRevoke: true });
+    },
     // 快照 finish 成功后、同一次点击内做本地保全（状态分离）；保全成功的交付经 onDeliveryPulled
     // 登记收件事实并按授权决定是否通知原 owner（见下）。
     preserve: input => externalCloudPreserve.preserve(input),
@@ -2450,6 +2570,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       try {
         const work = await externalWorkStore.getWork(workId);
         if (!work) return;
+        const readability = await externalDispatch.evaluateWorkReadability(work.projectId, work.taskId, workId);
+        if (!readability.readable) return;
         const { idempotent } = await externalWorkStore.recordInboxEvent({
           eventKey: `cloud-delivery:${workId}:${deliveryId}`,
           projectId: work.projectId, taskId: work.taskId, workId, deliveryId,
@@ -2503,7 +2625,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       if (owner.project.archivedAt !== null || owner.task.archivedAt) return;
       // A kickoff without the task's verified GitHub binding could never publish; the real
       // outbound gate stays publish itself, so the turn is not started and nothing is faked.
-      if (!owner.task.serviceConnections?.github) return;
+      if (!resolveTaskExternalGithubBinding(owner.project, owner.task)) return;
+      if (!(await externalDispatch.evaluateWorkReadability(projectId, taskId, work.workId)).readable) return;
       if (!availableConfiguration(owner.task.configuration.id, owner.task.configuration.revision)) { scheduleRetry(); return; }
       const requestId = externalKickoffRequestId(work.workId);
       if (await priorRequest(owner.project, owner.task, requestId, undefined)) return;
@@ -2536,7 +2659,11 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     }
   }
   async function externalDispatchProfile(projectId: string, taskId: string): Promise<ExternalTaskProfile> {
-    if (studio.memberPack.getProjectToolScope(projectId)) return { externalDispatchAllowed: false, reason: 'member_pack_scope' };
+    if (studio.memberPack.getProjectToolScope(projectId)) {
+      if (!memberPackExternalDispatchEnabled) return { externalDispatchAllowed: false, reason: 'member_pack_external_dispatch_disabled' };
+      const eligibility = studio.memberPack.evaluateExternalDispatchEligibility(projectId);
+      return { externalDispatchAllowed: eligibility.allowed, ...(eligibility.allowed ? {} : { reason: eligibility.reason }) };
+    }
     const eligibility = await taskServiceEligibility(projectId, taskId);
     const profile: ExternalTaskProfile = { externalDispatchAllowed: eligibility.supported, ...(eligibility.supported ? {} : { reason: eligibility.reason }) };
     externalProfileByTask.set(`${projectId}/${taskId}`, profile);
@@ -4356,23 +4483,67 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
             const delivery = await externalWorkStore.getDelivery(decodeURIComponent(preservedFileRoute[1]!));
             const work = delivery ? await externalWorkStore.getWork(delivery.workId) : null;
             if (!work || work.projectId !== projectId || work.taskId !== taskId || !delivery) throw new RequestFault(404, 'external_delivery_not_found');
+            await externalDispatch.assertWorkReadable(projectId, taskId, work.workId);
             const entry = delivery.storage?.find(item => item.logicalPath === url.searchParams.get('logicalPath'));
             if (!entry) throw new RequestFault(404, 'external_delivery_file_not_found');
             const bytes = await readVerifiedDeliveryFile(entry, readPreservedFile);
             if (!bytes) throw new RequestFault(404, 'external_delivery_file_unavailable');
             await pair(projectId, taskId);
+            await externalDispatch.assertWorkReadable(projectId, taskId, work.workId);
             const offset = Number(url.searchParams.get('offset') ?? 0);
             if (!Number.isSafeInteger(offset) || offset < 0) throw new RequestFault(400, 'external_delivery_read_invalid');
             const text = deliveryFileText(bytes, entry.mediaType);
             if (text !== null && offset > text.length) throw new RequestFault(400, 'external_delivery_read_invalid');
             json(response, 200, { deliveryId: delivery.deliveryId, logicalPath: entry.logicalPath, sha256: entry.sha256, bytes: entry.bytes, binary: text === null, text: text === null ? null : text.slice(offset, offset + 16000), offset, nextOffset: text !== null && offset + 16000 < text.length ? offset + 16000 : null }); return;
           }
-          const externalDispatchRoute = /^external-dispatch(?:\/(authorize|choose-internal|pause-resume|resume-resume|deliveries|assets|asset-candidates|dispatch-options|disclosure-candidates|works\/([a-f0-9-]{36})\/(cancel|publish|reconcile|pull)))?$/.exec(operation ?? '');
+          const externalDispatchRoute = /^external-dispatch(?:\/(binding|authorize|choose-internal|pause-resume|resume-resume|deliveries|assets|asset-candidates|dispatch-options|disclosure-candidates|works\/([a-f0-9-]{36})\/(cancel|publish|reconcile|pull)))?$/.exec(operation ?? '');
           if (externalDispatchRoute) {
             const dispatchOwner = await pair(projectId, taskId, request.method !== 'GET');
-            const summaryRoute = `/api/projects/${projectId}/tasks/${taskId}/external-dispatch`;
+            const isRestrictedScope = Boolean(studio.memberPack.getProjectToolScope(projectId));
+            const buildMemberPackPolicySummary = async () => {
+              const eligibility = studio.memberPack.evaluateExternalDispatchEligibility(projectId);
+              const policyCtx = await evaluateMemberPackDispatchPolicy(projectId, taskId);
+              return {
+                restricted: policyCtx.restricted,
+                isConstructionOwner: eligibility.isConstructionOwner,
+                allowed: policyCtx.allowed,
+                reason: policyCtx.reason,
+                scopeMode: policyCtx.scopeMode,
+                enterpriseId: policyCtx.enterpriseId,
+                effectiveValidUntil: policyCtx.effectiveValidUntil,
+                permissionDigest: policyCtx.permissionDigest,
+                zeroExcerptOnly: policyCtx.restricted,
+                hasHostBinding: Boolean(policyCtx.binding),
+                bindingAccountId: policyCtx.binding?.accountId ?? null,
+                bindingRepositories: policyCtx.binding ? [...policyCtx.binding.repositories] : [],
+              };
+            };
+            if (externalDispatchRoute[1] === 'binding' && request.method === 'PUT') {
+              const input = await body(request);
+              serviceKeys(input, ['enabled', 'scopes', 'repositories', 'expectedConnectionRevision']);
+              if (typeof input.enabled !== 'boolean') throw new ServiceConnectionError('invalid_service_binding');
+              const task = await mutate(async () => {
+                const owner = await pair(projectId, taskId, true);
+                if (!studio.memberPack.getProjectToolScope(projectId)) {
+                  throw new ServiceConnectionError('service_binding_host_only_for_member_pack', 400);
+                }
+                const ref = projectSessions.ref(owner);
+                if (projectSessions.busy(ref) || await verification.revisionBusy(projectId, taskId)) throw new RequestFault(409, 'session_busy');
+                const binding = input.enabled ? await serviceConnections.binding('github', { expectedConnectionRevision: input.expectedConnectionRevision, scopes: input.scopes, repositories: input.repositories }) : undefined;
+                await projectSessions.close(ref);
+                externalProfileByTask.delete(`${projectId}/${taskId}`);
+                return projects.setTaskExternalDispatchBinding(projectId, taskId, binding);
+              });
+              void retireProjectExternalDispatch(projectId).catch(() => {});
+              json(response, 200, { task, memberPackPolicy: await buildMemberPackPolicySummary() });
+              return;
+            }
             if (!externalDispatchRoute[1] && request.method === 'GET') {
-              const [summary, pause] = await Promise.all([externalDispatch.summarize(projectId, taskId), externalWorkStore.getResumePause(projectId, taskId)]);
+              const [summary, pause, memberPackPolicy] = await Promise.all([
+                externalDispatch.summarize(projectId, taskId),
+                externalWorkStore.getResumePause(projectId, taskId),
+                buildMemberPackPolicySummary(),
+              ]);
               // v0.5 E05：零默认轮询；摘要携带每个 work 的云端拉取投影（供 E09 UI 显示"尚未拉取/上次成功时间/仅代表该次记录"）。
               const pulls = await externalWorkStore.listCloudPulls({ projectId, taskId });
               const pullByWork = new Map(pulls.map(pull => [pull.workId, pull]));
@@ -4380,6 +4551,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
               // 只出保全状态与逻辑计数，绝不出 Host 私有 relativePath/dataRoot。
               const works = [];
               for (const work of summary.works) {
+                const masked = work.contentMasked === true;
                 const pull = pullByWork.get(work.workId);
                 const deliveries = await externalWorkStore.listDeliveries(work.workId);
                 const reviews = await externalWorkStore.listReviews(work.workId);
@@ -4393,10 +4565,10 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                     ...(delivery.preservationReason === undefined ? {} : { preservationReason: delivery.preservationReason }),
                     ...(delivery.pulledAt === undefined ? {} : { pulledAt: delivery.pulledAt }),
                     ...(delivery.cloud === undefined ? {} : { cloudAcceptedAt: delivery.cloud.acceptedAt }),
-                    review: latestReview ? { decision: latestReview.decision, reason: latestReview.reason } : null,
-                    bodyPreview: delivery.body ? delivery.body.text.slice(0, 200) : null,
+                    review: latestReview ? { decision: latestReview.decision, reason: masked ? '' : latestReview.reason } : null,
+                    bodyPreview: masked ? null : (delivery.body ? delivery.body.text.slice(0, 200) : null),
                     files: (delivery.storage ?? []).map(entry => ({ logicalPath: entry.logicalPath, sha256: entry.sha256, bytes: entry.bytes })),
-                    links: delivery.links ?? [],
+                    links: masked ? [] : (delivery.links ?? []),
                   };
                 });
                 // v0.5 E09：Issue 预览与 v2 机器段来自 external_work_read 的同源渲染（不手工搬运）。
@@ -4405,11 +4577,11 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                 const grant = await externalWorkStore.getGrant(work.grantId);
                 const matchedGrant = grant && grant.grantVersion === work.grantVersion && grant.projectId === projectId && grant.taskId === taskId ? grant : null;
                 const protocol = matchedGrant?.protocol;
-                const publicationTemplate = fullWork ? await externalWorkPublicationTemplate(externalWorkStore, matchedGrant, fullWork) : null;
+                const publicationTemplate = !masked && fullWork ? await externalWorkPublicationTemplate(externalWorkStore, matchedGrant, fullWork) : null;
                 // 已发布修订没有待发布模板；只有用同一确定性渲染器逐字节复现出与发布回执 bodyHash 一致的
                 // 正文时才暴露只读回放（sha256 不匹配一律 null，绝不用相近内容冒充已发布正文）。
                 let issuePreview: { revision: number; body: string; bodySha256: string } | null = null;
-                if (!publicationTemplate && protocol === 'optracall-work/v2' && matchedGrant && fullWork) {
+                if (!masked && !publicationTemplate && protocol === 'optracall-work/v2' && matchedGrant && fullWork) {
                   const publications = await externalWorkStore.listPublications(work.workId);
                   const created = publications.find(item => item.action === 'issue-create' && item.status === 'succeeded');
                   if (created) {
@@ -4431,7 +4603,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                   ...(issuePreview ? { issuePreview } : {}),
                 });
               }
-              json(response, 200, { summary: { ...summary, works }, pause, pull: { mode: 'manual', polling: false } });
+              json(response, 200, { summary: { ...summary, works }, pause, pull: { mode: 'manual', polling: false }, memberPackPolicy });
               return;
             }
             // v0.5 E05：一键有界拉取（POST 触发一轮；GET 返回只读视图 { lastSuccess, lastAttempt }）。
@@ -4468,6 +4640,10 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
             // with the same qualification seam authorize applies below. Without a qualified
             // directory the list is honestly empty; nothing is fabricated and nothing is fixed.
             if (request.method === 'GET' && externalDispatchRoute[1] === 'asset-candidates') {
+              if (isRestrictedScope) {
+                json(response, 200, { projectId, taskId, candidates: [] });
+                return;
+              }
               const enterpriseId = studio.enterpriseScope.enterpriseIdForProject(projectId);
               const candidates: Array<{ authority: string; id: string; version: string; hash: string; title: string; scope: string }> = [];
               if (enterpriseId) {
@@ -4486,9 +4662,10 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
             // GitHub binding (never a self-declared identity), the original enterprise directory as
             // names (no UUID typing) and the honest cloud-receiver readiness. Read-only.
             if (request.method === 'GET' && externalDispatchRoute[1] === 'dispatch-options') {
-              const binding = dispatchOwner.task.serviceConnections?.github;
+              const binding = resolveTaskExternalGithubBinding(dispatchOwner.project, dispatchOwner.task);
               const enterprises = studio.enterpriseScopes.list().enterprises.map(record => ({ id: record.id, name: record.name }));
               const associatedEnterpriseId = studio.enterpriseScopes.enterpriseIdForProject(projectId) ?? null;
+              const memberPackPolicy = await buildMemberPackPolicySummary();
               json(response, 200, {
                 projectId, taskId,
                 github: binding ? { connectionId: binding.connectionId, accountId: binding.accountId, accountLabel: binding.accountLabel, repositories: [...(binding.repositories ?? [])] } : null,
@@ -4497,6 +4674,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                 enterprises,
                 associatedEnterpriseId,
                 cloudReceiver: await externalCloudReceiverReadiness({ projectId, taskId, repositoryId: url.searchParams.get('repositoryId') ?? binding?.repositories?.[0] }),
+                zeroExcerptOnly: isRestrictedScope,
+                memberPackPolicy,
               });
               return;
             }
@@ -4504,6 +4683,10 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
             // read through the original ports and the same qualification seam authorize applies.
             // Failures/withdrawals stay locatable; a truly empty catalog is reported as empty.
             if (request.method === 'GET' && externalDispatchRoute[1] === 'disclosure-candidates') {
+              if (isRestrictedScope) {
+                json(response, 200, { projectId, taskId, candidates: [], skipped: [] });
+                return;
+              }
               json(response, 200, { projectId, taskId, ...(await disclosureCandidateReader.candidates(projectId, taskId)) });
               return;
             }
@@ -4514,8 +4697,10 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
               const pullByWork = new Map(pulls.map(pull => [pull.workId, pull]));
               const entries = [];
               for (const work of works) {
-                const grant = await externalWorkStore.getGrant(work.grantId);
-                const grantView = grant && grant.grantVersion === work.grantVersion && grant.projectId === projectId && grant.taskId === taskId
+                const readability = await externalDispatch.evaluateWorkReadability(projectId, taskId, work.workId);
+                const masked = readability.restricted && !readability.readable;
+                const grant = masked ? null : await externalWorkStore.getGrant(work.grantId);
+                const grantView = !masked && grant && grant.grantVersion === work.grantVersion && grant.projectId === projectId && grant.taskId === taskId
                   ? {
                       grantId: grant.grantId, grantVersion: grant.grantVersion, goal: grant.goal, scope: grant.scope, enterprise: grant.enterprise,
                       allowedExecutors: grant.allowedExecutors, repository: grant.repository, validFrom: grant.validFrom, validUntil: grant.validUntil, assetRefs: grant.assetRefs,
@@ -4532,14 +4717,18 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                   const [publications, claims, deliveries, reviews] = await Promise.all([
                     externalWorkStore.listPublications(work.workId),
                     externalWorkStore.listClaims(work.workId),
-                    externalWorkStore.listDeliveries(work.workId),
-                    externalWorkStore.listReviews(work.workId),
+                    masked ? Promise.resolve([]) : externalWorkStore.listDeliveries(work.workId),
+                    masked ? Promise.resolve([]) : externalWorkStore.listReviews(work.workId),
                   ]);
                   const activeClaim = claims.find(claim => claim.status === 'active' && claim.revision === work.revision);
                   const pull = pullByWork.get(work.workId);
                   entries.push({
-                    workId: work.workId, revision: work.revision, status: work.status, summary: work.summary, deliveryCriteria: work.deliveryCriteria, createdAt: work.createdAt,
+                    workId: work.workId, revision: work.revision, status: work.status,
+                    summary: masked ? '历史工单，当前权限未核定' : work.summary,
+                    deliveryCriteria: masked ? '' : work.deliveryCriteria,
+                    createdAt: work.createdAt,
                     targetExecutor: work.targetExecutor ?? null,
+                    ...(readability.restricted ? { contentMasked: masked, ...(masked && readability.reason ? { maskReason: readability.reason } : {}) } : {}),
                     publications: publications.map(publication => ({ operationId: publication.operationId, action: publication.action, status: publication.status, ...(publication.issueId === undefined ? {} : { issueId: publication.issueId }) })),
                     claim: activeClaim ? { claimId: activeClaim.claimId, principal: activeClaim.principal, epoch: activeClaim.epoch, leaseDeadline: activeClaim.leaseDeadline, status: activeClaim.status } : null,
                     grant: grantView, deliveries, reviews,
@@ -4547,9 +4736,12 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                     stopRequests: await externalWorkStore.listStopRequests(work.workId),
                   });
                 } else {
-                  const deliveries = await externalWorkStore.listDeliveries(work.workId);
+                  const deliveries = masked ? [] : await externalWorkStore.listDeliveries(work.workId);
                   entries.push({
-                    workId: work.workId, revision: work.revision, status: work.status, summary: work.summary, grant: grantView,
+                    workId: work.workId, revision: work.revision, status: work.status,
+                    summary: masked ? '历史工单，当前权限未核定' : work.summary,
+                    ...(readability.restricted ? { contentMasked: masked, ...(masked && readability.reason ? { maskReason: readability.reason } : {}) } : {}),
+                    grant: grantView,
                     references: deliveries.map(delivery => ({ deliveryId: delivery.deliveryId, revision: delivery.revision, createdAt: delivery.createdAt, preservation: delivery.preservation, assetsUsed: delivery.assetsUsed })),
                   });
                 }
@@ -4575,6 +4767,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                 json(response, 200, { pause: await externalResume.pauseResume(projectId, taskId, reason) });
                 return;
               }
+              const profile = await externalDispatchProfile(projectId, taskId);
+              if (!profile.externalDispatchAllowed) throw new RequestFault(403, 'external_profile_forbidden');
               const resumed = await externalResume.resumeResume(projectId, taskId);
               // R-W3 (spec §9/AB13): clearing the pause must also drive the coordinator.
               // v0.5 E08（spec §5 L78，AB15）：本路由同时是用户"请原 Agent 核验此交付"的手动单次核验
@@ -4613,7 +4807,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
               const input = await body(request);
               const profile = await externalDispatchProfile(projectId, taskId);
               if (!profile.externalDispatchAllowed) throw new RequestFault(403, 'external_profile_forbidden');
-              if (!dispatchOwner.task.serviceConnections?.github) throw new RequestFault(409, 'external_publish_binding_missing');
+              if (!resolveTaskExternalGithubBinding(dispatchOwner.project, dispatchOwner.task)) throw new RequestFault(409, 'external_publish_binding_missing');
               if (!Number.isSafeInteger(input.revision) || (input.revision as number) < 1 || !['issue-create', 'issue-comment'].includes(String(input.action)) || typeof input.body !== 'string' || !input.body.length) throw new RequestFault(400, 'external_publication_invalid');
               json(response, 200, await externalDispatch.publish(projectId, taskId, { workId, revision: input.revision as number, action: input.action as 'issue-create' | 'issue-comment', body: input.body }));
               return;

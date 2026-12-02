@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { ExternalWorkProposal } from '../external-work-proposal.ts';
 import type { ExternalTaskSummary } from '../external-work-types.ts';
 import { TERMINAL_CLOUD_WORK_PHASES } from '../cloud-work-receiver/types.ts';
-import { chooseInternalCompletion, cloudPhaseView, externalDispatchErrorText, localTime, readTaskExternalDispatch, type ExternalWorkSummaryV2Entry } from './external-dispatch-client.ts';
+import { chooseInternalCompletion, cloudPhaseView, externalDispatchErrorText, localTime, memberPackPolicyReasonText, readTaskExternalDispatch, type ExternalWorkSummaryV2Entry, type MemberPackDispatchPolicyView } from './external-dispatch-client.ts';
 import type { ExternalProposalErrorView, ExternalProposalStateKind } from './external-proposal-state.ts';
 import { externalWorkStatusView } from './ExternalWorkPanel.tsx';
 import './external-dispatch.css';
@@ -13,6 +13,8 @@ import './external-dispatch.css';
  * 已外派时改为真实台账状态摘要 + 查看协作进展。内部选择仅记录意图，零出站动作。
  * v0.5 E09：已授权 v2 工作显示真实云端主状态（claimed=已领取，待开工 与 running=执行中 分开）
  * 与上次拉取时间（未拉取则「尚未拉取」；本地记录，非实时）；legacy 工作只标注待核对，不拉取。
+ * Issue #176 v0.2：受限会员包消费项目清晰呈现资格/被拒原因、个人账号工具禁用与 Host 已核验连接分离、
+ * 内部完成常驻，不循环引导去启用个人账号连接。
  */
 
 export type TaskWorkModeCardProps = {
@@ -61,6 +63,7 @@ export function TaskRetentionCard({ taskName, hasDraft, sourceCase, onOpenReport
 
 export function TaskWorkModeCard({ projectId, taskId, proposal, proposalState, proposalError, onPrepare, prepareReady = true, busy, archived, refreshToken, onSummary, onAuthorize, onOpenWork }: TaskWorkModeCardProps) {
   const [view, setView] = useState<{ internalChoice: string | null; works: ExternalWorkSummaryV2Entry[] }>();
+  const [memberPackPolicy, setMemberPackPolicy] = useState<MemberPackDispatchPolicyView | undefined>();
   const [error, setError] = useState('');
   const [actionError, setActionError] = useState('');
   const [working, setWorking] = useState(false);
@@ -68,13 +71,15 @@ export function TaskWorkModeCard({ projectId, taskId, proposal, proposalState, p
   useEffect(() => {
     const controller = new AbortController();
     readTaskExternalDispatch(projectId, taskId, controller.signal)
-      .then(value => { if (!controller.signal.aborted) { setView(value.summary); setError(''); onSummary(value.summary); } })
+      .then(value => { if (!controller.signal.aborted) { setView(value.summary); setMemberPackPolicy(value.memberPackPolicy); setError(''); onSummary(value.summary); } })
       .catch(fault => { if (!controller.signal.aborted && (fault as Error).name !== 'AbortError') setError(externalDispatchErrorText(fault)); });
     return () => controller.abort();
     // onSummary is a state setter from the parent; it stays stable across renders.
   }, [projectId, taskId, nonce, refreshToken]);
   const activeWorks = view?.works.filter(work => work.status !== 'cancelled') ?? [];
   const latest = activeWorks[activeWorks.length - 1];
+  const restrictedMemberPack = memberPackPolicy?.restricted === true;
+  const restrictedDisallowed = restrictedMemberPack && !memberPackPolicy.allowed;
   // v0.5 E09：v2 工作显示云端可信主状态（仅代表上次拉取）；legacy/未拉取回落到台账状态视图。
   const snapshot = latest?.protocol === 'optracall-work/v2' ? latest.cloudPull?.lastSuccess ?? null : null;
   const status = latest ? externalWorkStatusView(latest) : undefined;
@@ -89,13 +94,25 @@ export function TaskWorkModeCard({ projectId, taskId, proposal, proposalState, p
   };
   return <section className="ed-card task-work-mode-card" aria-label="工作方式">
     <div className="ed-card-head">
-      <h2>工作方式</h2>
-      {status ? <span className="ed-pill" data-tone={status.tone}>{status.label}</span> : view?.internalChoice ? <span className="ed-pill" data-tone="gray">内部继续</span> : <span className="ed-pill" data-tone="gray">可自主选择</span>}
+      <h2>{restrictedMemberPack ? '当前工作方式' : '工作方式'}</h2>
+      {status
+        ? <span className="ed-pill" data-tone={status.tone}>{status.label}</span>
+        : restrictedMemberPack
+          ? <span className="ed-pill" data-tone={memberPackPolicy.allowed ? 'green' : 'red'}>{memberPackPolicyReasonText(memberPackPolicy)}</span>
+          : view?.internalChoice
+            ? <span className="ed-pill" data-tone="gray">内部继续</span>
+            : <span className="ed-pill" data-tone="gray">可自主选择</span>}
     </div>
     <div className="ed-card-body">
       {error && <div className="ed-notice" data-tone="error" role="alert">{error}<button type="button" className="text-button" onClick={() => setNonce(value => value + 1)}>重新读取</button></div>}
+      {restrictedMemberPack && (
+        <p className="ed-muted" data-testid="ed-member-pack-policy-note">
+          个人 GitHub、邮件、飞书工具保持停用。系统仅使用 Host 已核验连接，传递这次确认的零摘录工单。
+        </p>
+      )}
       {status && latest ? <>
         <h3>{latest.summary}</h3>
+        {latest.contentMasked && <p className="ed-notice" data-tone="amber" role="status">本地已冻结或权限未核定：原记录保留，不返回未核正文。</p>}
         {latest.protocol !== 'optracall-work/v2' && <p className="ed-muted">旧版工作，待核对/迁移安排；不提供一键拉取。</p>}
         <dl className="ed-meta section-space">
           <div><dt>外派渠道</dt><dd>GitHub Issue{latest.publications.some(item => item.action === 'issue-create' && item.issueId) ? ` · Issue #${latest.publications.find(item => item.action === 'issue-create')!.issueId!}` : ''}</dd></div>
@@ -104,7 +121,7 @@ export function TaskWorkModeCard({ projectId, taskId, proposal, proposalState, p
         </dl>
         {lastPullLine && <p className="ed-muted section-space">{lastPullLine}</p>}
         <button type="button" className="primary-button section-space" onClick={onOpenWork}>查看协作进展 →</button>
-        {settled && <div className="section-space"><p className="ed-muted">这段外派工作已结束，原记录保留。后续工作可继续在本任务内完成；新的外派仍须重新确认范围并核对额度。</p><div className="ed-actions"><button type="button" className="secondary-button" disabled={Boolean(busy) || Boolean(archived) || working} onClick={() => void chooseInternal()}>在 OptraCall 内继续</button><button type="button" className="secondary-button" disabled={Boolean(busy) || Boolean(archived) || working} onClick={onAuthorize}>确认新的外派片段</button></div>{actionError && <p className="ed-notice" data-tone="error" role="alert">{actionError}</p>}</div>}
+        {settled && <div className="section-space"><p className="ed-muted">这段外派工作已结束，原记录保留。后续工作可继续在本任务内完成；新的外派仍须重新确认范围并核对额度。</p><div className="ed-actions"><button type="button" className="secondary-button" disabled={Boolean(busy) || Boolean(archived) || working} onClick={() => void chooseInternal()}>在 OptraCall 内继续</button><button type="button" className="secondary-button" disabled={Boolean(busy) || Boolean(archived) || working || restrictedDisallowed} onClick={onAuthorize}>确认新的外派片段</button></div>{actionError && <p className="ed-notice" data-tone="error" role="alert">{actionError}</p>}</div>}
       </> : <>
         {proposalState === 'failed'
           ? <>
@@ -122,17 +139,22 @@ export function TaskWorkModeCard({ projectId, taskId, proposal, proposalState, p
               {proposal && proposalState === 'stale' && <p className="ed-muted" data-testid="ed-proposal-stale">旧建议（非本轮）：这是更早一轮准备的建议，本轮尚未准备成功；确认外派前请先请原 Agent 更新。</p>}
               {!proposal && <p className="ed-muted">尚无已保存的外派建议，可请原任务 Agent 先准备。</p>}
             </>}
-        {onPrepare && <button type="button" className="text-button" disabled={!prepareReady || Boolean(busy) || Boolean(archived) || working} onClick={onPrepare}>{proposal || proposalState === 'failed' ? '请原 Agent 更新建议' : '请原 Agent 准备建议'}</button>}
+        {onPrepare && <button type="button" className="text-button" disabled={!prepareReady || Boolean(busy) || Boolean(archived) || working || restrictedDisallowed} onClick={onPrepare}>{proposal || proposalState === 'failed' ? '请原 Agent 更新建议' : '请原 Agent 准备建议'}</button>}
         {onPrepare && !prepareReady && <p className="ed-muted" role="status">原任务连接就绪后可准备建议。</p>}
         {proposalState === 'failed' && <p className="ed-muted">原任务 Agent 可据上面的错误码与字段自行修正后重试；失败不产生外派授权、工单或额度占用。</p>}
+        {restrictedDisallowed && (
+          <p className="ed-callout amber" data-tone="amber" data-testid="ed-member-pack-blocked-reason" role="status">
+            {memberPackPolicyReasonText(memberPackPolicy)}。可继续在 OptraCall 内完成，无需启用个人账号连接。
+          </p>
+        )}
         <p>这段工作可借助外部能力。你也可以选择在 OptraCall 内完成；若现有能力不足，我会说明并由你决定。</p>
         <div className="ed-actions section-space">
           <button type="button" className="primary-button" disabled={Boolean(busy) || Boolean(archived) || working} onClick={() => void chooseInternal()}>在 OptraCall 内完成</button>
-          <button type="button" className="secondary-button" disabled={Boolean(busy) || Boolean(archived) || working} onClick={onAuthorize}>通过 GitHub 外派</button>
+          <button type="button" className="secondary-button" disabled={Boolean(busy) || Boolean(archived) || working || restrictedDisallowed} onClick={onAuthorize}>{restrictedMemberPack ? '查看外派确认' : '通过 GitHub 外派'}</button>
         </div>
         {view?.internalChoice && <p className="ed-muted section-space">已记录按内部方式继续；这条选择不触发任何外部动作。</p>}
         {actionError && <p className="ed-notice" data-tone="error" role="alert">{actionError}</p>}
-        <p className="ed-muted section-space">未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。</p>
+        <p className="ed-muted section-space">{restrictedMemberPack ? '第一次发布完整冻结零摘录工单；后续核验保存本地 review 并发送固定控制评论（内部评语不出站）；权限失效时本地冻结并在原连接可用时自动尝试一次 cancel。' : '未授权不发单、不触发外部执行者、不开放外部资产。内部工作沿原权限继续，无需配置任何外派连接。'}</p>
       </>}
     </div>
   </section>;

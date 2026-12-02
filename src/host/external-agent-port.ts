@@ -66,6 +66,10 @@ export type ExternalAgentPortOptions = {
    * port 只把 logicalPath 与内容块交给 Agent，relativePath/dataRoot 绝不跨越 port。缺省时文件块不可读。
    */
   readPreservedFile?: (input: { relativePath: string }) => Promise<Buffer | null>;
+  /** Restricted member-pack consumer project: enforces zero-excerpt propose, issue-create-only publish, and policy re-admission on every read/review. */
+  restrictedZeroExcerpt?: boolean;
+  /** Re-checks current member-pack policy readability for one work before & after I/O. */
+  evaluateWorkReadable?: (workId: string) => Promise<{ readable: boolean; reason?: string }>;
   isClosing?: () => boolean;
   now?: () => number;
 };
@@ -129,17 +133,27 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
     });
   }
 
+  async function assertReadable(workId: string): Promise<void> {
+    if (!options.evaluateWorkReadable) return;
+    const verdict = await options.evaluateWorkReadable(workId);
+    if (!verdict.readable) throw new ExternalWorkError('external_work_policy_unverified', 403);
+  }
+
   /**
    * v0.5 E04: a focused read of one work's frozen publicationTemplate, handed back in bounded chunks
    * (workId + templateOffset). The body is byte-stable, so the Agent can reassemble the exact bytes to
    * publish. A missing/legacy/already-published work reports publicationTemplate: null.
    */
-  async function readPublicationTemplate(workId: string, offset: number): Promise<ExternalAgentToolResult> {
+  async function readPublicationTemplate(workId: string, offset: number, context: ExternalAgentToolContext): Promise<ExternalAgentToolResult> {
+    await options.assertOwner(false);
+    await assertReadable(workId);
     const work = await store.getWork(workId);
     if (!work || work.projectId !== projectId || work.taskId !== taskId) throw new ExternalWorkError('external_work_not_found', 404);
     const grant = await store.getGrant(work.grantId);
     const matched = grant && grant.grantVersion === work.grantVersion ? grant : null;
     const template: ExternalWorkPublicationTemplate | null = matched ? await externalWorkPublicationTemplate(store, matched, work) : null;
+    live(context);
+    await assertReadable(workId);
     if (!template) {
       const payload = { projectId, taskId, workId: work.workId, publicationTemplate: null };
       return { content: [{ type: 'text', text: JSON.stringify(payload) }], details: { type: 'optracall.external-work-read', workId: work.workId, template: false } };
@@ -152,12 +166,13 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
     return { content: [{ type: 'text', text: JSON.stringify(payload) }], details: { type: 'optracall.external-work-read', workId: work.workId, template: true, action: template.action, offset, ...(nextOffset === null ? {} : { nextOffset }) } };
   }
 
-  async function readWorks(input: Record<string, unknown>): Promise<ExternalAgentToolResult> {
+  async function readWorks(input: Record<string, unknown>, context: ExternalAgentToolContext): Promise<ExternalAgentToolResult> {
+    await options.assertOwner(false);
     if (input.templateOffset !== undefined && input.workId === undefined) throw inputInvalid();
     if (input.workId !== undefined) {
       const workId = requiredText(input.workId, 100);
       if (input.templateOffset !== undefined && !Number.isSafeInteger(input.templateOffset)) throw inputInvalid();
-      return readPublicationTemplate(workId, input.templateOffset === undefined ? 0 : Number(input.templateOffset));
+      return readPublicationTemplate(workId, input.templateOffset === undefined ? 0 : Number(input.templateOffset), context);
     }
     const [summary, works] = await Promise.all([
       dispatch.summarize(projectId, taskId),
@@ -166,11 +181,24 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
     const entries: Array<Record<string, unknown>> = [];
     for (const entry of summary.works) {
       const work = works.find(item => item.workId === entry.workId);
+      const readability = options.evaluateWorkReadable ? await options.evaluateWorkReadable(entry.workId) : { readable: true };
+      if (!readability.readable || entry.contentMasked) {
+        entries.push({
+          workId: entry.workId,
+          revision: entry.revision,
+          status: entry.status,
+          contentMasked: true,
+          notice: '历史工单，当前权限未核定',
+        });
+        continue;
+      }
       const grant = work ? await store.getGrant(work.grantId) : null;
       const matched = grant && work && grant.grantVersion === work.grantVersion ? grant : null;
       // v0.5 E04: a v2 work carries the frozen publicationTemplate for its current revision so the
       // original Agent publishes byte-exactly; legacy works carry none and keep the free-form contract.
       const template = matched && work ? await externalWorkPublicationTemplate(store, matched, work) : null;
+      live(context);
+      await assertReadable(entry.workId);
       entries.push({
         ...entry,
         deliveryCriteria: work?.deliveryCriteria ?? null,
@@ -195,7 +223,9 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
     if (slimText.length <= MAX_TEXT_CHARS) return { content: [{ type: 'text', text: slimText }], details };
     const fallback = {
       ...base, truncated: true,
-      works: slim.map(item => ({ workId: item.workId, revision: item.revision, status: item.status, deliveryCount: item.deliveryCount, reviewCount: item.reviewCount, latestReview: item.latestReview, ...(item.publicationTemplate ? { publicationTemplate: item.publicationTemplate } : {}) })),
+      works: slim.map(item => item.contentMasked
+        ? { workId: item.workId, revision: item.revision, status: item.status, contentMasked: true, notice: item.notice }
+        : { workId: item.workId, revision: item.revision, status: item.status, deliveryCount: item.deliveryCount, reviewCount: item.reviewCount, latestReview: item.latestReview, ...(item.publicationTemplate ? { publicationTemplate: item.publicationTemplate } : {}) }),
     };
     return { content: [{ type: 'text', text: JSON.stringify(fallback) }], details };
   }
@@ -207,9 +237,11 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
     const revision = Number(input.revision);
     const action = input.action;
     if (typeof action !== 'string' || !PUBLISH_ACTIONS.includes(action as typeof PUBLISH_ACTIONS[number])) throw inputInvalid();
+    if (options.restrictedZeroExcerpt && action !== 'issue-create') throw new ExternalWorkError('external_comment_publish_forbidden', 403);
     if (typeof input.body !== 'string' || !input.body.length || input.body.includes('\u0000') || input.body.length > 200_000) throw inputInvalid();
     const work = await store.getWork(workId);
     if (!work || work.projectId !== projectId || work.taskId !== taskId) throw new ExternalWorkError('external_work_not_found', 404);
+    await assertReadable(workId);
     if (work.status === 'cancelled') throw new ExternalWorkError('external_work_cancelled', 409);
     if (revision !== work.revision) throw new ExternalWorkError('external_publish_revision_stale', 409);
     if (await store.getInternalChoice(projectId, taskId)) throw new ExternalWorkError('external_internal_choice', 409);
@@ -218,6 +250,7 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
     if (!grantWindow(grant, work.grantVersion)) throw new ExternalWorkError('external_grant_not_valid', 409);
     if (!await options.publicationBindingAvailable()) throw new ExternalWorkError('external_publish_binding_missing', 409);
     context.assertCurrent();
+    await assertReadable(workId);
     // From here the publisher owns the durable attempt identity; a late run
     // revocation must not hide or replay an already-outbound fact.
     const result = await dispatch.publish(projectId, taskId, { workId, revision, action: action as 'issue-create' | 'issue-comment', body: input.body });
@@ -228,14 +261,17 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
     };
   }
 
-  async function readDelivery(input: Record<string, unknown>): Promise<ExternalAgentToolResult> {
+  async function readDelivery(input: Record<string, unknown>, context: ExternalAgentToolContext): Promise<ExternalAgentToolResult> {
     await options.assertOwner(false);
     const deliveryId = requiredText(input.deliveryId, 100);
     const delivery = await store.getDelivery(deliveryId);
     const work = delivery ? await store.getWork(delivery.workId) : null;
     if (!delivery || !work || work.projectId !== projectId || work.taskId !== taskId) throw new ExternalWorkError('external_delivery_not_found', 404);
+    await assertReadable(work.workId);
     const claim = await store.getClaim(delivery.claimId);
     const reviews = (await store.listReviews(delivery.workId)).filter(item => item.deliveryId === delivery.deliveryId);
+    live(context);
+    await assertReadable(work.workId);
     // 元数据：本机保全条目只出逻辑路径与 hash/字节数/mediaType；Host 内部存储路径（relativePath/dataRoot）
     // 绝不跨越 port（spec §7/§8、AB12、R2-02）。云端来源坐标 cloud 只含 GitHub 事实，不含本机路径。
     const meta = {
@@ -287,6 +323,8 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
       const fileOffset = input.fileOffset === undefined ? 0 : Number(input.fileOffset);
       if (!Number.isSafeInteger(fileOffset) || fileOffset < 0) throw inputInvalid();
       const bytes = await readVerifiedDeliveryFile(entry, options.readPreservedFile);
+      live(context);
+      await assertReadable(work.workId);
       if (bytes === null) {
         const payload = { ...responseMeta, file: { logicalPath, sha256: entry.sha256, bytes: entry.bytes, available: false } };
         return { content: [{ type: 'text', text: boundedText(payload, fallback) }], details: { ...details, logicalPath, available: false } };
@@ -329,6 +367,7 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
     try { deliveryHash = externalHash(input.deliveryHash); } catch { throw inputInvalid(); }
     const work = await store.getWork(workId);
     if (!work || work.projectId !== projectId || work.taskId !== taskId) throw new ExternalWorkError('external_work_not_found', 404);
+    await assertReadable(workId);
     context.assertCurrent();
     // The review itself is a durable business fact of this owner; hash binding
     // and delivery/work association are re-checked inside the store atomically.
@@ -340,6 +379,7 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
       else {
         context.assertCurrent();
         try {
+          await assertReadable(workId);
           const result = await dispatch.control(projectId, taskId, { workId, reviewId: review.reviewId });
           publication = { status: result.attempt.status, operationId: result.attempt.operationId };
         } catch (error) { publication = { status: 'failed', reason: error instanceof ExternalWorkError ? error.code : 'external_publish_failed' }; }
@@ -348,6 +388,9 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
         publication, cloudConfirmation: 'pending-manual-pull',
         promotion: decision === 'needs-supplement' ? { promoted: false, revision: work.revision, append: `published:${publication.status}` } : null };
       return { content: [{ type: 'text', text: JSON.stringify(receipt) }], details: { type: 'optracall.external-delivery-review', ...receipt } };
+    }
+    if (options.restrictedZeroExcerpt) {
+      throw new ExternalWorkError('external_v2_protocol_required', 403);
     }
     let promotion: { promoted: boolean; revision: number; append?: string } | undefined;
     if (decision === 'needs-supplement') {
@@ -416,6 +459,15 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
           };
           return { content: [{ type: 'text', text: JSON.stringify(failure) }], details: failure, isError: true };
         }
+        if (options.restrictedZeroExcerpt && (proposal.disclosureRefs?.length ?? 0) > 0) {
+          const failure = {
+            type: 'optracall.external-work-proposal-error',
+            code: 'external_zero_excerpt_required',
+            requestId: context.requestId,
+            message: '受限会员包消费项目仅支持零摘录外派，不能附带任何资料摘录或资产引用；请改为抽象任务描述后重试。',
+          };
+          return { content: [{ type: 'text', text: JSON.stringify(failure) }], details: failure, isError: true };
+        }
         const payload = { type: 'optracall.external-work-proposal', projectId, taskId, proposal, requestId: context.requestId, sessionId: context.sessionId, toolCallId: context.toolCallId };
         if (JSON.stringify(payload).length > MAX_TEXT_CHARS) {
           const failure = { type: 'optracall.external-work-proposal-error', code: 'external_proposal_too_large', requestId: context.requestId, message: '外派建议内容过大（超过单次工具结果上限）；请缩小 goal/scope/forbidden/deliveryCriteria 或摘录数量后重试。' };
@@ -423,9 +475,9 @@ export function createExternalAgentPort(options: ExternalAgentPortOptions): Exte
         }
         return { content: [{ type: 'text', text: JSON.stringify(payload) }], details: payload };
       }
-      case 'work-read': return readWorks(input);
+      case 'work-read': return readWorks(input, context);
       case 'publish': return publish(input, context);
-      case 'delivery-read': return readDelivery(input);
+      case 'delivery-read': return readDelivery(input, context);
       case 'review': return reviewDelivery(input, context);
     }
   };

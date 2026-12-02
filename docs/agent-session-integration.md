@@ -198,3 +198,12 @@ Case卡片及人的choice读准确旧引用；原feedback／handoff、Board及�
 兼容启动用当前候选加`--disable-experience-learning`：不提供新工具／新增来源候选写入／候选转整理入口，原v1/v2及既有引用仍可读和原样维护。个人账GET不升级，首次显式新引用写入才升外层v2；原行、操作指纹与native字节不回填。原始v1程序不保证可读v2，不能恢复旧账覆盖新工作。当前项目归档、源Case结束、Agent封闭资格和人的全局资料维护各循原权威。
 
 批准包、真实检查与未验证项见[M6 spec](../openspec/changes/fourbase-experience-learning/spec.md)及[实施记录](../openspec/changes/fourbase-experience-learning/implementation.md)。可选单组对照只新建普通任务并写草稿，不打开Agent或自动发送；真实增益／因果、真实Provider／业务数据、Git／部署及产品验收分别取证。
+
+## 会员包消费项目的受控零摘录外派（Issue #176）
+
+受限会员包消费项目继续沿用 Interface v3、原 `project-tasks` owner、原 Pi `1.4.0` / MCP `1.32.2` 及原 `AgentSessionDomain`，不新建会话域、Runtime 或并行权限库。个人账号连接 `task.serviceConnections` 与个人账号工具（GitHub/邮件/飞书）在受限任务上保持禁用；Host 侧通过独立 `TaskRecord.externalDispatchBinding` 与统一绑定解析器向 Publisher、CloudReceiver、CloudPull、`dispatch-options`、`repositoryFact(s)`、`kickoff`、`invalidate`/`affectedTasks` 及 `policyFingerprint`/`policyCurrent` 提供可信连接引用（不含凭据）。
+
+仅当前 `deny-detail` 消费项目且在原 `ResourceGrantStore` 持有由原 `grantAuthority` 授予的有效 `external-work` / `external-work-zero-excerpt` 资格时，`agentOptions.externalWork` 才注入受限零摘录业务 port（`restrictedZeroExcerpt: true` + `evaluateWorkReadable`），允许原 Agent 自主起草（零摘录）、按冻结 `optracall-work/v2` 模板字节执行 `issue-create` 发布、读取当前合格交付并在保存本地 review 后经 `renderExternalWorkControl` 发送固定 `review`/`supplement` 控制（本地 `reason` 不出站，拒绝 `issue-comment` 自由文本发布）。所有历史读/分页/模板/交付/UI/恢复均按 Host 写入的 `WorkGrant.memberPackPolicy`（不入 v2 register）执行再准入；缺元数据、旧高权或权限变化立即遮蔽，原件不改，普通项目与建设 owner 沿原合同。
+
+撤权、到期、新建会员包、连接或企业归属变化沿 `retireProjectPermission` 关闭会话、清理 `externalProfileByTask`、暂停 `externalResume` 并对失效的已发布 v2 工单按首次确认授权触发幂等单次有限 `cancel`（仅豁免会员包资格，保留 owner/原连接/仓库/字节校验；重复撤权不重发或覆盖 UNKNOWN）；发布 UNKNOWN 后撤权先经 `auditOnly` 手动拉取核对发布锚点，核到后才有限取消，不保全交付正文或触发 Agent 续接。兼容回退使用 `--disable-member-pack-external-dispatch`（`memberPackExternalDispatchEnabled: false`），关闭受限新外派与受限读取，保留有限 `cancel`/审计、普通项目合同与已有数据。详细验收矩阵与限制见[实施结果](../openspec/changes/member-pack-external-dispatch/result.md)。
+

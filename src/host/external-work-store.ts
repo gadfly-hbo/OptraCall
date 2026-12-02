@@ -146,10 +146,51 @@ function parseDisclosures(value: unknown): NonNullable<WorkGrant['disclosures']>
   });
 }
 
+function parseMemberPackPolicy(value: unknown, grant: WorkGrant): NonNullable<WorkGrant['memberPackPolicy']> {
+  if (!externalRecord(value)) throw new ExternalWorkError('external_record_invalid', 503);
+  externalKeys(clean(value), ['contractVersion', 'enterpriseId', 'projectId', 'taskId', 'scopeMode', 'permissionDigest', 'grantIds', 'effectiveValidUntil', 'bindingConnectionId', 'bindingAccountId', 'bindingRevision']);
+  if (value.contractVersion !== 1 || value.scopeMode !== 'deny-detail') throw new ExternalWorkError('external_record_invalid', 503);
+  const enterpriseId = externalId(value.enterpriseId);
+  const projectId = externalId(value.projectId);
+  const taskId = externalId(value.taskId);
+  const permissionDigest = externalHash(value.permissionDigest);
+  const grantIds = strings(value.grantIds, 100, 100);
+  if (!grantIds.length || new Set(grantIds).size !== grantIds.length) throw new ExternalWorkError('external_record_invalid', 503);
+  const effectiveValidUntil = value.effectiveValidUntil === undefined ? undefined : externalDate(value.effectiveValidUntil);
+  const bindingConnectionId = externalId(value.bindingConnectionId);
+  const bindingAccountId = externalText(value.bindingAccountId, 100);
+  const bindingRevision = externalRevision(value.bindingRevision);
+  if (
+    enterpriseId !== grant.enterpriseId
+    || projectId !== grant.projectId
+    || taskId !== grant.taskId
+    || !grant.connection
+    || bindingConnectionId !== grant.connection.stableId
+    || bindingAccountId !== grant.connection.accountId
+    || grant.assetRefs.length > 0
+    || (grant.disclosures?.length ?? 0) > 0
+  ) {
+    throw new ExternalWorkError('external_record_invalid', 503);
+  }
+  return {
+    contractVersion: 1,
+    enterpriseId,
+    projectId,
+    taskId,
+    scopeMode: 'deny-detail',
+    permissionDigest,
+    grantIds,
+    ...(effectiveValidUntil ? { effectiveValidUntil } : {}),
+    bindingConnectionId,
+    bindingAccountId,
+    bindingRevision,
+  };
+}
+
 function parseGrant(input: unknown, corrupt = 'external_record_invalid'): WorkGrant {
   try {
     if (!externalRecord(input)) throw new Error();
-    externalKeys(clean(input), ['grantId', 'grantVersion', 'projectId', 'taskId', 'goal', 'scope', 'forbidden', 'allowedExecutors', 'repository', 'assetRefs', 'enterprise', 'validFrom', 'validUntil', 'resourcePolicy', 'autoResumeAllowed', 'createdAt', 'sourceCaseRef', 'sourceConvention', 'protocol', 'enterpriseId', 'connection', 'allowedGitHubAccounts', 'disclosures']);
+    externalKeys(clean(input), ['grantId', 'grantVersion', 'projectId', 'taskId', 'goal', 'scope', 'forbidden', 'allowedExecutors', 'repository', 'assetRefs', 'enterprise', 'validFrom', 'validUntil', 'resourcePolicy', 'autoResumeAllowed', 'createdAt', 'sourceCaseRef', 'sourceConvention', 'protocol', 'enterpriseId', 'connection', 'allowedGitHubAccounts', 'disclosures', 'memberPackPolicy']);
     const allowedExecutors = strings(input.allowedExecutors, 200, 50);
     if (!allowedExecutors.length || new Set(allowedExecutors).size !== allowedExecutors.length) throw new Error();
     const grant: WorkGrant = {
@@ -179,7 +220,8 @@ function parseGrant(input: unknown, corrupt = 'external_record_invalid'): WorkGr
       grant.allowedGitHubAccounts = strings(input.allowedGitHubAccounts, 100, 50);
       if (!grant.allowedGitHubAccounts.length || new Set(grant.allowedGitHubAccounts).size !== grant.allowedGitHubAccounts.length || JSON.stringify(grant.allowedExecutors) !== JSON.stringify(grant.allowedGitHubAccounts) || !grant.allowedGitHubAccounts.includes(grant.connection.accountId)) throw new Error();
       grant.disclosures = parseDisclosures(input.disclosures);
-    } else if (extensionKeys.some(key => input[key] !== undefined)) throw new Error();
+      if (input.memberPackPolicy !== undefined) grant.memberPackPolicy = parseMemberPackPolicy(input.memberPackPolicy, grant);
+    } else if (extensionKeys.some(key => input[key] !== undefined) || input.memberPackPolicy !== undefined) throw new Error();
     return grant;
   } catch (error) { if (error instanceof ExternalWorkError && error.code !== 'external_record_invalid') throw error; throw new ExternalWorkError(corrupt, corrupt === 'external_store_corrupt' ? 503 : 400); }
 }

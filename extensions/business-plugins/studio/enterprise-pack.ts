@@ -79,8 +79,27 @@ export interface DomainReferenceRegisterInput {
   conflictNote?: string;
 }
 
-export type ResourceGrantOperation = 'read-definition' | 'cite-summary' | 'read-detail-recalculate';
-export type ResourceGrantKind = 'definition' | 'summary' | 'detail' | 'pack-purpose';
+export type ResourceGrantOperation = 'read-definition' | 'cite-summary' | 'read-detail-recalculate' | 'external-work-zero-excerpt';
+export type ResourceGrantKind = 'definition' | 'summary' | 'detail' | 'pack-purpose' | 'external-work';
+export const KNOWN_RESOURCE_GRANT_OPERATIONS: readonly ResourceGrantOperation[] = [
+  'read-definition',
+  'cite-summary',
+  'read-detail-recalculate',
+  'external-work-zero-excerpt',
+];
+export const KNOWN_RESOURCE_GRANT_KINDS: readonly ResourceGrantKind[] = [
+  'definition',
+  'summary',
+  'detail',
+  'pack-purpose',
+  'external-work',
+];
+export function isExternalWorkResourceGrant(grant: Pick<ResourceAuthorizationGrant, 'resourceKind' | 'operations'>): boolean {
+  return grant.resourceKind === 'external-work' || grant.operations.includes('external-work-zero-excerpt');
+}
+export function isDataResourceGrant(grant: Pick<ResourceAuthorizationGrant, 'resourceKind' | 'operations'>): boolean {
+  return !isExternalWorkResourceGrant(grant);
+}
 
 export interface ResourceGrantScope {
   brand?: string;
@@ -783,8 +802,48 @@ export function evaluateResourceAccess(
   grants: readonly ResourceAuthorizationGrant[],
   query: ResourceAccessQuery,
 ): ResourceAccessEvaluation {
+  if (!KNOWN_RESOURCE_GRANT_OPERATIONS.includes(query.operation)) {
+    return {
+      allowed: false,
+      operation: query.operation,
+      grantedStores: [],
+      deniedStores: query.stores ? [...query.stores] : [],
+      matchedGrantIds: [],
+      restrictionReason: 'unknown_resource_grant_operation',
+      neverTreatAsZero: true,
+    };
+  }
   const atMs = query.at && Number.isFinite(Date.parse(query.at)) ? Date.parse(query.at) : Date.now();
-  const active = grants.filter(g => isGrantActive(g, atMs) && g.operations.includes(query.operation));
+  if (query.operation === 'external-work-zero-excerpt') {
+    const matched = grants.filter(g =>
+      isGrantActive(g, atMs)
+      && g.subjectType === 'project'
+      && g.resourceKind === 'external-work'
+      && g.operations.length === 1
+      && g.operations[0] === 'external-work-zero-excerpt'
+      && !g.resourceRef
+      && !g.purposeKeys?.length
+      && Object.keys(g.scope ?? {}).length === 0,
+    );
+    if (!matched.length) {
+      return {
+        allowed: false,
+        operation: query.operation,
+        grantedStores: [],
+        deniedStores: [],
+        matchedGrantIds: [],
+        restrictionReason: 'no_active_grant_for_external-work-zero-excerpt',
+      };
+    }
+    return {
+      allowed: true,
+      operation: query.operation,
+      grantedStores: [],
+      deniedStores: [],
+      matchedGrantIds: matched.map(g => g.id),
+    };
+  }
+  const active = grants.filter(g => isGrantActive(g, atMs) && isDataResourceGrant(g) && g.operations.includes(query.operation));
   const purposeMatched = active.filter(g => {
     if (!query.purposeKey || !g.purposeKeys?.length) return true;
     return g.purposeKeys.includes('*') || g.purposeKeys.includes(query.purposeKey);
@@ -851,60 +910,71 @@ export function evaluateResourceAccess(
     };
   }
 
-  // read-detail-recalculate
-  const grantedStoresSet = new Set<string>();
-  const matchedGrantIds: string[] = [];
-  for (const grant of scopeMatched) {
-    if (query.dataPath) {
-      const allowedPaths = grant.scope.allowedDataPaths;
-      if (!allowedPaths?.length || !allowedPaths.includes(query.dataPath)) continue;
+  if (query.operation === 'read-detail-recalculate') {
+    const grantedStoresSet = new Set<string>();
+    const matchedGrantIds: string[] = [];
+    for (const grant of scopeMatched) {
+      if (query.dataPath) {
+        const allowedPaths = grant.scope.allowedDataPaths;
+        if (!allowedPaths?.length || !allowedPaths.includes(query.dataPath)) continue;
+      }
+      matchedGrantIds.push(grant.id);
+      for (const storeName of grant.scope.stores ?? []) grantedStoresSet.add(storeName);
     }
-    matchedGrantIds.push(grant.id);
-    for (const storeName of grant.scope.stores ?? []) grantedStoresSet.add(storeName);
-  }
 
-  if (query.dataPath && !matchedGrantIds.length) {
-    return {
-      allowed: false,
-      operation: query.operation,
-      grantedStores: [...grantedStoresSet],
-      deniedStores: query.stores ? [...query.stores] : [],
-      matchedGrantIds: [],
-      restrictionReason: 'detail_data_path_not_authorized',
-      neverTreatAsZero: true,
-    };
-  }
-
-  if (query.stores?.length) {
-    const grantedStores = query.stores.filter(s => grantedStoresSet.has(s));
-    const deniedStores = query.stores.filter(s => !grantedStoresSet.has(s));
-    if (deniedStores.length > 0) {
+    if (query.dataPath && !matchedGrantIds.length) {
       return {
         allowed: false,
         operation: query.operation,
-        grantedStores,
-        deniedStores,
-        matchedGrantIds,
-        restrictionReason: 'store_detail_not_authorized',
+        grantedStores: [...grantedStoresSet],
+        deniedStores: query.stores ? [...query.stores] : [],
+        matchedGrantIds: [],
+        restrictionReason: 'detail_data_path_not_authorized',
         neverTreatAsZero: true,
       };
     }
+
+    if (query.stores?.length) {
+      const grantedStores = query.stores.filter(s => grantedStoresSet.has(s));
+      const deniedStores = query.stores.filter(s => !grantedStoresSet.has(s));
+      if (deniedStores.length > 0) {
+        return {
+          allowed: false,
+          operation: query.operation,
+          grantedStores,
+          deniedStores,
+          matchedGrantIds,
+          restrictionReason: 'store_detail_not_authorized',
+          neverTreatAsZero: true,
+        };
+      }
+      return {
+        allowed: true,
+        operation: query.operation,
+        grantedStores,
+        deniedStores: [],
+        matchedGrantIds,
+      };
+    }
+
     return {
-      allowed: true,
+      allowed: matchedGrantIds.length > 0,
       operation: query.operation,
-      grantedStores,
+      grantedStores: [...grantedStoresSet],
       deniedStores: [],
       matchedGrantIds,
+      ...(matchedGrantIds.length ? {} : { restrictionReason: 'detail_recalculate_not_authorized', neverTreatAsZero: true }),
     };
   }
 
   return {
-    allowed: matchedGrantIds.length > 0,
+    allowed: false,
     operation: query.operation,
-    grantedStores: [...grantedStoresSet],
-    deniedStores: [],
-    matchedGrantIds,
-    ...(matchedGrantIds.length ? {} : { restrictionReason: 'detail_recalculate_not_authorized', neverTreatAsZero: true }),
+    grantedStores: [],
+    deniedStores: query.stores ? [...query.stores] : [],
+    matchedGrantIds: [],
+    restrictionReason: 'unknown_resource_grant_operation',
+    neverTreatAsZero: true,
   };
 }
 

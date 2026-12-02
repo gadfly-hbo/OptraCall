@@ -107,6 +107,20 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
       .catch(fault => { if (!controller.signal.aborted && sequence === factsSequence.current && (fault as Error).name !== 'AbortError') setOptionsError(externalDispatchErrorText(fault)); });
     return () => controller.abort();
   }, [open, projectId, taskId, retryNonce, factsNonce]);
+  // Issue #176 F1/AC07: retire draft whenever permissionDigest changes so a revoked/re-granted epoch never auto-loads prior high-privilege draft text.
+  const lastPermissionDigest = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    const digest = options?.memberPackPolicy?.permissionDigest;
+    if (!digest) return;
+    if (lastPermissionDigest.current !== undefined && lastPermissionDigest.current !== digest) {
+      setGoal(proposal?.goal ?? '');
+      setScope(proposal?.scope ?? piece);
+      setForbidden(proposal?.forbidden ?? '');
+      setCriteria(proposal?.deliveryCriteria ?? DEFAULT_CRITERIA);
+      setSelected([]);
+    }
+    lastPermissionDigest.current = digest;
+  }, [options?.memberPackPolicy?.permissionDigest, proposal, piece]);
   // Issue #167 R3：复用既有连接变更事件，只重新读取本机授权事实（不触发 GitHub 进度读取或自动模型）。
   useEffect(() => {
     if (!open || typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
@@ -116,8 +130,16 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
   }, [open]);
   // v0.5 E03: exact outward-text candidates from the same qualification seam authorize applies;
   // a read failure stays visible with a retry, never a silent empty list.
+  // Issue #176 D03/AC05: restricted zero-excerpt mode never scans or lists disclosure candidates.
   useEffect(() => {
     if (!open) return;
+    if (options?.zeroExcerptOnly) {
+      setCandidates([]);
+      setCandidateFaults([]);
+      setSelected([]);
+      setCatalogState('empty');
+      return;
+    }
     const controller = new AbortController();
     setCatalogState('loading');
     readExternalDisclosureCandidates(projectId, taskId, controller.signal)
@@ -135,7 +157,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
       })
       .catch(fault => { if (!controller.signal.aborted && (fault as Error).name !== 'AbortError') { setCandidates([]); setCandidateFaults([]); setCatalogState('failed'); } });
     return () => controller.abort();
-  }, [open, projectId, taskId, retryNonce]);
+  }, [open, projectId, taskId, retryNonce, options?.zeroExcerptOnly]);
   useEffect(() => {
     if (!open || typeof document === 'undefined') return;
     const previous = document.activeElement as HTMLElement | null;
@@ -159,12 +181,14 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
     return () => document.removeEventListener('keydown', onKey);
   }, [open, working, onClose]);
   if (!open) return null;
+  const zeroExcerptOnly = options?.zeroExcerptOnly === true;
   const github = options?.github ?? null;
   const cloudReady = options?.cloudReceiver.ready === true;
   const cloudConfigured = cloudReady || options?.cloudReceiver.configured === true;
-  const selectedCandidates = candidates.filter(candidate => selected.includes(refKey(candidate.ref)));
+  const selectedCandidates = zeroExcerptOnly ? [] : candidates.filter(candidate => selected.includes(refKey(candidate.ref)));
   const sectionsFilled = goal.trim().length > 0 && scope.trim().length > 0 && forbidden.trim().length > 0 && criteria.trim().length > 0;
-  const ready = sectionsFilled && Boolean(enterpriseId) && Boolean(repository) && Boolean(github) && cloudConfigured;
+  const memberPolicyReady = !options?.memberPackPolicy?.restricted || options.memberPackPolicy.allowed;
+  const ready = sectionsFilled && Boolean(enterpriseId) && Boolean(repository) && Boolean(github) && cloudConfigured && memberPolicyReady;
   // Issue #167 R1：仓库可见性只来自 Host 事实；没有事实就是未知，绝不回退 private。
   const fact = options?.repositoryFacts?.find(item => item.stableId === repository);
   const visibility: ExternalRepositoryVisibility = fact?.visibility ?? 'unknown';
@@ -176,12 +200,12 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
   const confirm = async () => {
     if (working) return;
     if (!goal.trim() || !scope.trim() || !forbidden.trim() || !criteria.trim()) { setError('请先填写完整的业务目标、工作片段、禁做事项与验收标准；四段都不能为空。'); return; }
-    if (!github) { setError('本任务还没有已核验的 GitHub 协作绑定；请先在右栏任务账号连接开启，再确认外派。'); return; }
+    if (!github) { setError(zeroExcerptOnly ? '本任务还没有已核验的 Host 外派连接绑定；请先绑定已核验 GitHub 连接（不启用个人账号工具），再确认外派。' : '本任务还没有已核验的 GitHub 协作绑定；请先在右栏任务账号连接开启，再确认外派。'); return; }
     if (!enterpriseId) { setError('外派授权需要明确的企业范围；请选择已有企业（不手填 UUID），未关联时确认后将经原企业入口关联。'); return; }
-    if (!repository) { setError('还没有可选的可信仓库；请先在任务账号连接核对 GitHub 仓库授权范围。'); return; }
+    if (!repository) { setError('还没有可选的可信仓库；请先核对 GitHub 仓库授权范围。'); return; }
     if (!cloudConfigured) { setError('云端接单器未配置，新外派暂被阻断；内部完成与本地资产读取不受影响。'); return; }
     setWorking(true); setError('');
-    const disclosures: ExternalDisclosure[] = selectedCandidates.map(candidate => ({
+    const disclosures: ExternalDisclosure[] = zeroExcerptOnly ? [] : selectedCandidates.map(candidate => ({
       source: { authority: candidate.ref.authority, id: candidate.ref.id, version: candidate.ref.version, hash: candidate.ref.hash },
       text: candidate.text,
       sha256: candidate.sha256,
@@ -259,16 +283,31 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
           {github && <p className="ed-muted">允许账户：{github.accountLabel ? `${github.accountLabel} · ` : ''}{github.accountId}（可信连接绑定，不接受自报名称）</p>}
         </div>
         <div className="ed-form-field">
-          <strong>可外发披露候选 · 可缩小，零摘录有效</strong>
-          {catalogState === 'loading' && <p className="ed-muted" role="status">正在读取可外发候选…</p>}
-          {catalogState === 'failed' && <p className="ed-notice" data-tone="error" role="alert">披露候选读取失败；未读到任何正文，不会静默按空处理。<button type="button" className="text-button" onClick={() => setRetryNonce(value => value + 1)}>重试</button></p>}
-          {(catalogState === 'empty' || catalogState === 'no-enterprise') && <p className="ed-muted">当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。</p>}
-          {catalogState === 'unavailable' && <p className="ed-notice" data-tone="error" role="alert">资格目录暂不可读取；请重试。<button type="button" className="text-button" onClick={() => setRetryNonce(value => value + 1)}>重试</button></p>}
-          {candidates.map(candidate => <label className="ed-check" key={refKey(candidate.ref)}>
-            <input type="checkbox" data-disclosure={refKey(candidate.ref)} checked={selected.includes(refKey(candidate.ref))} onChange={event => setSelected(previous => event.target.checked ? [...previous, refKey(candidate.ref)] : previous.filter(key => key !== refKey(candidate.ref)))} />
-            <span>{candidate.title}（版本 {candidate.ref.version}）<small className="ed-muted">确切来源：{candidate.source} · sha256 {candidate.sha256.slice(0, 8)}{candidate.truncated ? ' · 已按 64KiB 截断' : ''}</small><pre className="ed-disclosure-pre">{candidate.text}</pre>{candidate.limitations.map((note, index) => <small className="ed-muted" key={index}>{note}</small>)}</span>
-          </label>)}
-          {candidateFaults.map((fault, index) => <p className="ed-notice amber" data-tone="amber" key={index} role="status">候选 {fault.ref ? refKey(fault.ref as { authority: string; id: string; version: string; hash: string }) : '目录'} 读取未完成（{fault.code}）：{fault.detail}</p>)}
+          {zeroExcerptOnly ? (
+            <>
+              <strong>外发摘录：0 条（仅支持零摘录）</strong>
+              <p className="ed-muted" data-testid="ed-zero-excerpt-locked">受限会员包消费项目本期仅支持零摘录外派，无可选摘录项，不扫描/附加内库目录。</p>
+              <div className="ed-callout amber" data-tone="amber">
+                零摘录不等于自由文本已自动脱敏。请核对全部正文；发布后不可凭撤权追回。
+              </div>
+              <p className="ed-muted" data-testid="ed-revoke-cancel-consent">
+                <strong>本次确认包含收尾授权：</strong>权限撤回或到期后，本机运行且原连接可用时，Host 自动尝试一次原工单 cancel；失败/UNKNOWN 只记录并等待核对，不盲重发。
+              </p>
+            </>
+          ) : (
+            <>
+              <strong>可外发披露候选 · 可缩小，零摘录有效</strong>
+              {catalogState === 'loading' && <p className="ed-muted" role="status">正在读取可外发候选…</p>}
+              {catalogState === 'failed' && <p className="ed-notice" data-tone="error" role="alert">披露候选读取失败；未读到任何正文，不会静默按空处理。<button type="button" className="text-button" onClick={() => setRetryNonce(value => value + 1)}>重试</button></p>}
+              {(catalogState === 'empty' || catalogState === 'no-enterprise') && <p className="ed-muted">当前没有可外发的合格资料；零摘录同样可以确认外派，外部执行者将只按工单正文工作。</p>}
+              {catalogState === 'unavailable' && <p className="ed-notice" data-tone="error" role="alert">资格目录暂不可读取；请重试。<button type="button" className="text-button" onClick={() => setRetryNonce(value => value + 1)}>重试</button></p>}
+              {candidates.map(candidate => <label className="ed-check" key={refKey(candidate.ref)}>
+                <input type="checkbox" data-disclosure={refKey(candidate.ref)} checked={selected.includes(refKey(candidate.ref))} onChange={event => setSelected(previous => event.target.checked ? [...previous, refKey(candidate.ref)] : previous.filter(key => key !== refKey(candidate.ref)))} />
+                <span>{candidate.title}（版本 {candidate.ref.version}）<small className="ed-muted">确切来源：{candidate.source} · sha256 {candidate.sha256.slice(0, 8)}{candidate.truncated ? ' · 已按 64KiB 截断' : ''}</small><pre className="ed-disclosure-pre">{candidate.text}</pre>{candidate.limitations.map((note, index) => <small className="ed-muted" key={index}>{note}</small>)}</span>
+              </label>)}
+              {candidateFaults.map((fault, index) => <p className="ed-notice amber" data-tone="amber" key={index} role="status">候选 {fault.ref ? refKey(fault.ref as { authority: string; id: string; version: string; hash: string }) : '目录'} 读取未完成（{fault.code}）：{fault.detail}</p>)}
+            </>
+          )}
         </div>
         <div className="ed-form-field">
           <label htmlFor="ed-expiry">期限</label>

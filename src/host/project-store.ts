@@ -15,7 +15,7 @@ export interface ProjectRun { id: string; status: 'running' | 'completed' | 'can
 export interface UploadedFile { id: string; originalName: string; path: string; bytes: number; sha256: string; uploadedAt: string; source: { kind: 'upload' | 'copy' | 'user-save-report'; from?: string } }
 export interface FeedbackTaskOrigin { handoffId: string; operationId: string; requestHash: string }
 export interface PlanTaskOrigin { confirmationId: string; taskKey: string; requestHash: string }
-export interface TaskRecord { serviceConnections?: TaskServiceBindings; createRequestFingerprint?: string; createFingerprint?: string; assignment?: TaskAssignment; id: string; name: string; createdAt: string; updatedAt: string; draft: string; configuration: ProjectConfiguration; sessionStorage: 'legacy' | 'task'; sessionFile?: string; lastRun?: ProjectRun; sessionDirectory: string; simulationTools?: boolean; tradeAreaTools?: boolean; weatherTools?: boolean; modelTools?: boolean; feedbackOrigin?: FeedbackTaskOrigin; reviewDraftIds?: string[]; archivedAt?: string | null; planOrigin?: PlanTaskOrigin }
+export interface TaskRecord { serviceConnections?: TaskServiceBindings; externalDispatchBinding?: TaskServiceBinding; createRequestFingerprint?: string; createFingerprint?: string; assignment?: TaskAssignment; id: string; name: string; createdAt: string; updatedAt: string; draft: string; configuration: ProjectConfiguration; sessionStorage: 'legacy' | 'task'; sessionFile?: string; lastRun?: ProjectRun; sessionDirectory: string; simulationTools?: boolean; tradeAreaTools?: boolean; weatherTools?: boolean; modelTools?: boolean; feedbackOrigin?: FeedbackTaskOrigin; reviewDraftIds?: string[]; archivedAt?: string | null; planOrigin?: PlanTaskOrigin }
 export interface ProjectDecompositionHandoffOrigin {
   goalId: string;
   handoffId: string;
@@ -194,6 +194,13 @@ export class ProjectStore {
       if (input.tradeAreaTools !== undefined) { if (typeof input.tradeAreaTools !== 'boolean') return fail('invalid_project_metadata'); task.tradeAreaTools = input.tradeAreaTools; }
       if (input.serviceConnections !== undefined) {
         try { task.serviceConnections = validateTaskServiceBindings(input.serviceConnections); } catch { return fail('invalid_project_metadata'); }
+      }
+      if (input.externalDispatchBinding !== undefined) {
+        try {
+          const checked = validateTaskServiceBindings({ github: input.externalDispatchBinding });
+          if (!checked.github) return fail('invalid_project_metadata');
+          task.externalDispatchBinding = checked.github;
+        } catch { return fail('invalid_project_metadata'); }
       }
       if (input.modelTools !== undefined) { if (typeof input.modelTools !== 'boolean') return fail('invalid_project_metadata'); task.modelTools = input.modelTools; }
       if (input.createRequestFingerprint !== undefined) {
@@ -484,6 +491,14 @@ export class ProjectStore {
       if (binding) bindings[service] = binding; else delete bindings[service];
       const checked = validateTaskServiceBindings(bindings);
       return { ...task, serviceConnections: Object.keys(checked).length ? checked : undefined };
+    });
+  }
+  setTaskExternalDispatchBinding(projectId: string, taskId: string, binding: TaskServiceBinding | undefined): Promise<TaskRecord> {
+    return this.#updateTask(projectId, taskId, task => {
+      if (!binding) return { ...task, externalDispatchBinding: undefined };
+      const checked = validateTaskServiceBindings({ github: binding });
+      if (!checked.github) return fail('invalid_project_metadata');
+      return { ...task, externalDispatchBinding: checked.github };
     });
   }
   async #validateSession(projectId: string, task: StoredTask, file: string): Promise<void> {

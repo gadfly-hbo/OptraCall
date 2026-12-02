@@ -63,6 +63,7 @@ const opText: Record<ResourceGrantOperation, string> = {
   'read-definition': '查阅定义',
   'cite-summary': '引用获准汇总',
   'read-detail-recalculate': '读取明细重算',
+  'external-work-zero-excerpt': '允许零摘录外派（不授资料读权）',
 };
 
 export interface StudioMemberPackPanelProps {
@@ -710,6 +711,29 @@ export function StudioMemberPackPanel({
     setError('');
     setNotice('');
     try {
+      if (grantOp === 'external-work-zero-excerpt') {
+        const validFrom = grantPeriodFrom.trim() ? new Date(`${grantPeriodFrom.trim()}T00:00:00.000Z`).toISOString() : undefined;
+        const validTo = grantPeriodTo.trim() ? new Date(`${grantPeriodTo.trim()}T23:59:59.999Z`).toISOString() : undefined;
+        await createResourceGrant({
+          requestId: crypto.randomUUID(),
+          enterpriseId,
+          grantorProjectId: grantAuthority.ownerProjectId,
+          grantorSystemId: grantAuthority.systemId,
+          ...(grantAuthority.ownerTaskId ? { grantorTaskId: grantAuthority.ownerTaskId } : {}),
+          authorityToken: grantAuthority.authorityToken,
+          grantBasis: grantBasis.trim() || '项目零摘录外派资格授权',
+          subjectType: 'project',
+          subjectId: grantProjectId,
+          resourceKind: 'external-work',
+          operations: ['external-work-zero-excerpt'],
+          scope: {},
+          ...(validFrom ? { validFrom } : {}),
+          ...(validTo ? { validTo } : {}),
+        });
+        await refresh();
+        setNotice('已授予项目「允许零摘录外派」资格（不授予任何定义、汇总或明细读取权）；普通资料内读规则不变。');
+        return;
+      }
       const ops: ResourceGrantOperation[] = grantOp === 'read-definition'
         ? ['read-definition']
         : grantOp === 'cite-summary'
@@ -1650,8 +1674,14 @@ export function StudioMemberPackPanel({
                       <option value="read-definition">仅查阅正式定义（不提供汇总/明细）</option>
                       <option value="cite-summary">引用已授权汇总（由 Host 校验原汇总资产）</option>
                       <option value="read-detail-recalculate">读取获准门店明细并重算</option>
+                      <option value="external-work-zero-excerpt">允许零摘录外派（不授资料读权）</option>
                     </select>
                   </label>
+                  {grantOp === 'external-work-zero-excerpt' && (
+                    <p className="studio-meta">
+                      沿原资源授权入口，为本项目一次开启「允许零摘录外派」，可设期限。它不授予定义、汇总或明细读取权，普通资料内读规则不变；仅对当前无明细读取权（deny-detail）的消费项目生效。
+                    </p>
+                  )}
                   {grantOp === 'cite-summary' && (
                     <>
                       <label className="studio-field"><span>原汇总资产 ID（须已在本企业 Studio/资料库/SAP 正式发布）</span><input required value={grantSummaryAssetId} onChange={e => setGrantSummaryAssetId(e.target.value)} placeholder="原汇总资产 ID" /></label>
@@ -1665,11 +1695,13 @@ export function StudioMemberPackPanel({
                       <label className="studio-field"><span>允许读取的 020_clean 路径（顿号或逗号分隔）</span><input value={grantAllowedPaths} onChange={e => setGrantAllowedPaths(e.target.value)} placeholder="如：020_clean/starbridge_orders.csv" /></label>
                     </>
                   )}
-                  <label className="studio-field"><span>授权用途 purposeKeys（逗号分隔，* 表示全部）</span><input required value={grantPurposeKeys} onChange={e => setGrantPurposeKeys(e.target.value)} /></label>
+                  {grantOp !== 'external-work-zero-excerpt' && (
+                    <label className="studio-field"><span>授权用途 purposeKeys（逗号分隔，* 表示全部）</span><input required value={grantPurposeKeys} onChange={e => setGrantPurposeKeys(e.target.value)} /></label>
+                  )}
                   <div className="studio-grant-dates">
-                    <label className="studio-field"><span>数据期间起（YYYY-MM-DD）</span><input type="date" value={grantPeriodFrom} aria-describedby={grantPeriodHintId} onChange={e => setGrantPeriodFrom(e.target.value)} /></label>
-                    <label className="studio-field"><span>数据期间止（YYYY-MM-DD）</span><input type="date" value={grantPeriodTo} aria-describedby={grantPeriodHintId} onChange={e => setGrantPeriodTo(e.target.value)} /></label>
-                    <p className="studio-meta" id={grantPeriodHintId}>数据期间留空的一端不限。</p>
+                    <label className="studio-field"><span>{grantOp === 'external-work-zero-excerpt' ? '外派资格有效期起（YYYY-MM-DD）' : '数据期间起（YYYY-MM-DD）'}</span><input type="date" value={grantPeriodFrom} aria-describedby={grantPeriodHintId} onChange={e => setGrantPeriodFrom(e.target.value)} /></label>
+                    <label className="studio-field"><span>{grantOp === 'external-work-zero-excerpt' ? '外派资格有效期止（YYYY-MM-DD）' : '数据期间止（YYYY-MM-DD）'}</span><input type="date" value={grantPeriodTo} aria-describedby={grantPeriodHintId} onChange={e => setGrantPeriodTo(e.target.value)} /></label>
+                    <p className="studio-meta" id={grantPeriodHintId}>{grantOp === 'external-work-zero-excerpt' ? '留空表示不设该端期限；工单有效期不可超过此期限。' : '数据期间留空的一端不限。'}</p>
                   </div>
                   <label className="studio-field"><span>授权依据</span><input required value={grantBasis} onChange={e => setGrantBasis(e.target.value)} /></label>
                   <button type="submit" className="secondary-button" disabled={busy || !grantProjectId}>保存资源授权</button>

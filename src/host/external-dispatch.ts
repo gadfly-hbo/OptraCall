@@ -51,6 +51,62 @@ export type ExternalEnterpriseDirectory = {
   associateProject(projectId: string, enterpriseId: string): unknown;
 };
 
+export type MemberPackDispatchPolicyContext = {
+  restricted: boolean;
+  allowed: boolean;
+  reason: string;
+  enterpriseId: string | null;
+  scopeMode: 'none' | 'deny-detail' | 'allowlist';
+  permissionDigest: string;
+  grantIds: string[];
+  effectiveValidUntil: string | null;
+  binding?: { connectionId: string; accountId: string; revision: number; repositories: readonly string[] } | null;
+};
+
+export function evaluateWorkMemberPackReadability(
+  work: Pick<ExternalWork, 'projectId' | 'taskId' | 'grantId' | 'grantVersion'>,
+  grant: WorkGrant | null,
+  policyCtx: MemberPackDispatchPolicyContext | null | undefined,
+): { readable: boolean; reason?: string; restricted: boolean } {
+  if (!policyCtx || !policyCtx.restricted) return { readable: true, restricted: false };
+  if (!policyCtx.allowed || policyCtx.scopeMode !== 'deny-detail') {
+    return { readable: false, reason: policyCtx.reason || 'member_pack_scope_restricted', restricted: true };
+  }
+  if (!grant || grant.grantVersion !== work.grantVersion || grant.protocol !== 'optracall-work/v2') {
+    return { readable: false, reason: 'legacy_policy_unverified', restricted: true };
+  }
+  const mp = grant.memberPackPolicy;
+  if (!mp) return { readable: false, reason: 'legacy_policy_unverified', restricted: true };
+  if (
+    mp.contractVersion !== 1
+    || mp.scopeMode !== 'deny-detail'
+    || mp.enterpriseId !== policyCtx.enterpriseId
+    || mp.projectId !== work.projectId
+    || mp.taskId !== work.taskId
+    || mp.permissionDigest !== policyCtx.permissionDigest
+  ) {
+    return { readable: false, reason: 'member_pack_policy_changed', restricted: true };
+  }
+  const frozenIds = [...mp.grantIds].sort();
+  const currentIds = [...policyCtx.grantIds].sort();
+  if (frozenIds.length !== currentIds.length || frozenIds.some((id, idx) => id !== currentIds[idx])) {
+    return { readable: false, reason: 'member_pack_policy_changed', restricted: true };
+  }
+  if (
+    !policyCtx.binding
+    || mp.bindingConnectionId !== policyCtx.binding.connectionId
+    || mp.bindingAccountId !== policyCtx.binding.accountId
+    || mp.bindingRevision !== policyCtx.binding.revision
+    || !policyCtx.binding.repositories.some(repo => repo.toLowerCase() === grant.repository.stableId.toLowerCase())
+  ) {
+    return { readable: false, reason: 'member_pack_binding_changed', restricted: true };
+  }
+  if (policyCtx.effectiveValidUntil && Date.parse(grant.validUntil) > Date.parse(policyCtx.effectiveValidUntil)) {
+    return { readable: false, reason: 'member_pack_grant_period_exceeded', restricted: true };
+  }
+  return { readable: true, restricted: true };
+}
+
 export type ExternalGrantInput = {
   goal: string;
   scope: string;
@@ -125,8 +181,9 @@ export class ExternalDispatch {
   readonly #trustedGithubBinding?: (projectId: string, taskId: string) => Promise<ExternalTrustedGithubBinding | undefined>;
   readonly #repositoryFact?: ExternalRepositoryFactLookup;
   readonly #enterpriseDirectory?: ExternalEnterpriseDirectory;
+  readonly #memberPackPolicy?: (projectId: string, taskId: string) => Promise<MemberPackDispatchPolicyContext | null>;
   readonly #now: () => number;
-  constructor(options: { store: ExternalWorkStore; profiles: ExternalProfileLookup; qualifyAssets: ExternalAssetQualification; now?: () => number; publisher?: ExternalPublisher; requestExternalStop?: (input: { workId: string; reason: string }) => Promise<{ outcome: 'confirmed' | 'unknown' | 'failed' | 'unsupported'; detail?: string }>; workbuddy?: WorkBuddyTriggerPort; workbuddyReady?: () => Promise<boolean>; cloudReceiverReady?: (context?: CloudReceiverContext) => Promise<CloudReceiverReadiness> | CloudReceiverReadiness; trustedGithubBinding?: (projectId: string, taskId: string) => Promise<ExternalTrustedGithubBinding | undefined>; repositoryFact?: ExternalRepositoryFactLookup; enterpriseDirectory?: ExternalEnterpriseDirectory }) {
+  constructor(options: { store: ExternalWorkStore; profiles: ExternalProfileLookup; qualifyAssets: ExternalAssetQualification; now?: () => number; publisher?: ExternalPublisher; requestExternalStop?: (input: { workId: string; reason: string }) => Promise<{ outcome: 'confirmed' | 'unknown' | 'failed' | 'unsupported'; detail?: string }>; workbuddy?: WorkBuddyTriggerPort; workbuddyReady?: () => Promise<boolean>; cloudReceiverReady?: (context?: CloudReceiverContext) => Promise<CloudReceiverReadiness> | CloudReceiverReadiness; trustedGithubBinding?: (projectId: string, taskId: string) => Promise<ExternalTrustedGithubBinding | undefined>; repositoryFact?: ExternalRepositoryFactLookup; enterpriseDirectory?: ExternalEnterpriseDirectory; memberPackPolicy?: (projectId: string, taskId: string) => Promise<MemberPackDispatchPolicyContext | null> }) {
     this.#store = options.store;
     this.#profiles = options.profiles;
     this.#qualifyAssets = options.qualifyAssets;
@@ -138,7 +195,28 @@ export class ExternalDispatch {
     this.#trustedGithubBinding = options.trustedGithubBinding;
     this.#repositoryFact = options.repositoryFact;
     this.#enterpriseDirectory = options.enterpriseDirectory;
+    this.#memberPackPolicy = options.memberPackPolicy;
     this.#now = options.now ?? (() => Date.now());
+  }
+
+  async evaluateWorkReadability(projectId: string, taskId: string, workId: string): Promise<{ readable: boolean; reason?: string; restricted: boolean }> {
+    const owner = this.#owner(projectId, taskId);
+    const policyCtx = this.#memberPackPolicy ? await this.#memberPackPolicy(owner.projectId, owner.taskId) : null;
+    if (!policyCtx?.restricted) return { readable: true, restricted: false };
+    const work = await this.#store.getWork(externalText(workId, 100));
+    if (!work || work.projectId !== owner.projectId || work.taskId !== owner.taskId) return { readable: false, reason: 'external_work_not_found', restricted: true };
+    const grant = await this.#store.getGrant(work.grantId);
+    return evaluateWorkMemberPackReadability(work, grant, policyCtx);
+  }
+
+  async assertWorkReadable(projectId: string, taskId: string, workId: string): Promise<void> {
+    const result = await this.evaluateWorkReadability(projectId, taskId, workId);
+    if (!result.readable) throw new ExternalWorkError('external_work_policy_unverified', 403);
+  }
+
+  async isWorkAuditOnly(projectId: string, taskId: string, workId: string): Promise<boolean> {
+    const result = await this.evaluateWorkReadability(projectId, taskId, workId);
+    return result.restricted && !result.readable;
   }
 
   /**
@@ -286,24 +364,29 @@ export class ExternalDispatch {
   /** Read-only per-task summary for Task cards / project rows / Case rows. */
   async summarize(projectId: string, taskId: string): Promise<ExternalTaskSummary> {
     const owner = this.#owner(projectId, taskId);
-    const [works, choice] = await Promise.all([
+    const [works, choice, policyCtx] = await Promise.all([
       this.#store.listWorks({ projectId: owner.projectId, taskId: owner.taskId }),
       this.#store.getInternalChoice(owner.projectId, owner.taskId),
+      this.#memberPackPolicy ? this.#memberPackPolicy(owner.projectId, owner.taskId) : Promise.resolve(null),
     ]);
     const entries: ExternalWorkSummaryEntry[] = [];
     for (const work of works) {
-      const [publications, claims, deliveries, reviews] = await Promise.all([
+      const [grant, publications, claims, deliveries, reviews] = await Promise.all([
+        this.#store.getGrant(work.grantId),
         this.#store.listPublications(work.workId),
         this.#store.listClaims(work.workId),
         this.#store.listDeliveries(work.workId),
         this.#store.listReviews(work.workId),
       ]);
+      const readability = evaluateWorkMemberPackReadability(work, grant, policyCtx);
+      const masked = readability.restricted && !readability.readable;
       const activeClaim = claims.find(claim => claim.status === 'active' && claim.revision === work.revision);
+      const lastReview = reviews.length ? reviews[reviews.length - 1]! : null;
       entries.push({
         workId: work.workId,
         revision: work.revision,
         status: work.status,
-        summary: work.summary,
+        summary: masked ? '历史工单，当前权限未核定' : work.summary,
         grantId: work.grantId,
         grantVersion: work.grantVersion,
         createdAt: work.createdAt,
@@ -311,7 +394,8 @@ export class ExternalDispatch {
         claim: activeClaim ? { claimId: activeClaim.claimId, principal: activeClaim.principal, epoch: activeClaim.epoch, leaseDeadline: activeClaim.leaseDeadline, status: activeClaim.status, createdAt: activeClaim.createdAt } : null,
         deliveryCount: deliveries.length,
         reviewCount: reviews.length,
-        latestReview: reviews.length ? { decision: reviews[reviews.length - 1]!.decision, reason: reviews[reviews.length - 1]!.reason, createdAt: reviews[reviews.length - 1]!.createdAt } : null,
+        latestReview: lastReview ? { decision: lastReview.decision, reason: masked ? '' : lastReview.reason, createdAt: lastReview.createdAt } : null,
+        ...(readability.restricted ? { contentMasked: masked, policyMatched: readability.readable, ...(masked && readability.reason ? { maskReason: readability.reason } : {}) } : {}),
       });
     }
     return { projectId: owner.projectId, taskId: owner.taskId, internalChoice: choice?.decidedAt ?? null, works: entries };
@@ -340,14 +424,31 @@ export class ExternalDispatch {
     const owner = this.#owner(projectId, taskId);
     const profile = this.#profiles(owner.projectId, owner.taskId);
     if (!profile || profile.externalDispatchAllowed !== true) throw new ExternalWorkError('external_profile_forbidden', 403);
+    const initialMemberPolicy = this.#memberPackPolicy ? await this.#memberPackPolicy(owner.projectId, owner.taskId) : null;
+    if (initialMemberPolicy?.restricted && (!initialMemberPolicy.allowed || initialMemberPolicy.scopeMode !== 'deny-detail')) {
+      throw new ExternalWorkError('external_profile_forbidden', 403);
+    }
     // R-U1 (spec §3/§4, AB03): the optional WorkBuddy intake mode is only acceptable for the
     // concrete configuration whose real joint verification passed. Unverified, offline or
     // absent adapters keep their 403 and record nothing; the GitHub default is untouched.
     if (grantInput && typeof grantInput === 'object' && grantInput.mode === 'workbuddy' && grantInput.protocol === undefined) {
+      if (initialMemberPolicy?.restricted) throw new ExternalWorkError('external_profile_forbidden', 403);
       const ready = this.#workbuddyReady ? await this.#workbuddyReady() : false;
       if (ready !== true) throw new ExternalWorkError('external_workbuddy_not_ready', 403);
     }
     const normalized = this.#normalizeGrantInput(grantInput);
+    if (initialMemberPolicy?.restricted) {
+      if (normalized.protocol !== 'optracall-work/v2') throw new ExternalWorkError('external_v2_protocol_required', 403);
+      if (normalized.assetRefs.length > 0 || normalized.inputs.length > 0 || (normalized.disclosures?.length ?? 0) > 0) {
+        throw new ExternalWorkError('external_zero_excerpt_required', 403);
+      }
+      if (!initialMemberPolicy.enterpriseId || normalized.enterpriseId !== initialMemberPolicy.enterpriseId) {
+        throw new ExternalWorkError('external_enterprise_mismatch', 409);
+      }
+      if (initialMemberPolicy.effectiveValidUntil && Date.parse(normalized.validUntil) > Date.parse(initialMemberPolicy.effectiveValidUntil)) {
+        throw new ExternalWorkError('external_grant_exceeds_project_authority', 400);
+      }
+    }
     if (normalized.protocol === 'optracall-work/v2' && !this.#cloudReceiverReady) throw new ExternalWorkError('external_cloud_receiver_not_ready', 409);
     // v0.5 E03: the trusted-identity checks run against Host seams only — the enterprise name comes
     // from the original directory (association through the original entry, a different existing
@@ -423,6 +524,26 @@ export class ExternalDispatch {
     const windowMs = normalized.resourcePolicy.windowHours * HOUR_MS;
     const withinWindow = taskWorks.filter(work => (work.status !== 'cancelled' || cancelledWithHistory.has(work.workId)) && this.#now() - Date.parse(work.createdAt) < windowMs).length;
     if (withinWindow >= normalized.resourcePolicy.maxWorks) throw new ExternalWorkError('external_policy_rate_limited', 429);
+    const finalMemberPolicy = this.#memberPackPolicy ? await this.#memberPackPolicy(owner.projectId, owner.taskId) : null;
+    if (finalMemberPolicy?.restricted) {
+      if (
+        !finalMemberPolicy.allowed
+        || finalMemberPolicy.scopeMode !== 'deny-detail'
+        || !finalMemberPolicy.enterpriseId
+        || finalMemberPolicy.enterpriseId !== normalized.enterpriseId
+        || !finalMemberPolicy.grantIds.length
+        || !finalMemberPolicy.binding
+        || !normalized.connection
+        || finalMemberPolicy.binding.connectionId !== normalized.connection.stableId
+        || finalMemberPolicy.binding.accountId !== normalized.connection.accountId
+        || !finalMemberPolicy.binding.repositories.some(repo => repo.toLowerCase() === normalized.repository.stableId.toLowerCase())
+      ) {
+        throw new ExternalWorkError('external_profile_forbidden', 403);
+      }
+      if (finalMemberPolicy.effectiveValidUntil && Date.parse(normalized.validUntil) > Date.parse(finalMemberPolicy.effectiveValidUntil)) {
+        throw new ExternalWorkError('external_grant_exceeds_project_authority', 400);
+      }
+    }
     const now = this.#now();
     const stamp = new Date(now).toISOString();
     const grant: WorkGrant = {
@@ -453,6 +574,21 @@ export class ExternalDispatch {
       grant.connection = normalized.connection!;
       grant.allowedGitHubAccounts = normalized.allowedGitHubAccounts!;
       grant.disclosures = normalized.disclosures!;
+      if (finalMemberPolicy?.restricted && finalMemberPolicy.binding) {
+        grant.memberPackPolicy = {
+          contractVersion: 1,
+          enterpriseId: finalMemberPolicy.enterpriseId!,
+          projectId: owner.projectId,
+          taskId: owner.taskId,
+          scopeMode: 'deny-detail',
+          permissionDigest: finalMemberPolicy.permissionDigest,
+          grantIds: [...finalMemberPolicy.grantIds],
+          ...(finalMemberPolicy.effectiveValidUntil ? { effectiveValidUntil: finalMemberPolicy.effectiveValidUntil } : {}),
+          bindingConnectionId: finalMemberPolicy.binding.connectionId,
+          bindingAccountId: finalMemberPolicy.binding.accountId,
+          bindingRevision: finalMemberPolicy.binding.revision,
+        };
+      }
     }
     const work: ExternalWork = {
       workId: randomUUID(),
@@ -485,7 +621,7 @@ export class ExternalDispatch {
    * untouched. The URL task's write permission is never a qualification to
    * manage someone else's work.
    */
-  async cancelWork(workId: string, reason: string, owner?: { projectId: string; taskId: string }): Promise<{ work: ExternalWork; stopRequest: ExternalStopRequestRecord }> {
+  async cancelWork(workId: string, reason: string, owner?: { projectId: string; taskId: string; autoRevoke?: boolean }): Promise<{ work: ExternalWork; stopRequest: ExternalStopRequestRecord }> {
     const why = externalText(reason, 500);
     const target = externalText(workId, 100);
     if (owner) {
@@ -501,12 +637,23 @@ export class ExternalDispatch {
       const stopRequestId = externalCloudCancelRequestId(target);
       const local = await this.#store.cancelUnpublishedV2(target, why);
       if (local) return { work: local, stopRequest: await this.#store.recordStopRequest({ stopRequestId, workId: target, kind: 'local-only', status: 'confirmed' }) };
-      let stopRequest = await this.#store.getStopRequest(stopRequestId);
-      stopRequest ??= await this.#store.recordStopRequest({ stopRequestId, workId: target, kind: 'cloud-control', status: 'requested' });
-      if (stopRequest.status === 'confirmed') return { work: current, stopRequest };
+      const existingStop = await this.#store.getStopRequest(stopRequestId);
       const publications = await this.#store.listPublications(target);
-      let status: ExternalStopRequestStatus = 'unknown';
       const anchor = publications.some(item => item.action === 'issue-create' && item.status === 'succeeded' && item.issueId);
+      // AC10: repeated revocation events MUST NOT resend an already-attempted cancel or overwrite UNKNOWN facts.
+      // Exception: if a prior stopRequest was recorded while publish was UNKNOWN (no anchor yet), and an audit
+      // pull later found the anchor, one finite cancel attempt is allowed if no cancel publication exists yet.
+      const hasCancelPublication = publications.some(item => item.control?.kind === 'cancel');
+      if (existingStop) {
+        if (existingStop.status === 'confirmed' || existingStop.status === 'unknown') {
+          if (!(anchor && !hasCancelPublication)) return { work: current, stopRequest: existingStop };
+        }
+        if (owner?.autoRevoke && existingStop.status !== 'unknown') {
+          return { work: current, stopRequest: existingStop };
+        }
+      }
+      let stopRequest = existingStop ?? await this.#store.recordStopRequest({ stopRequestId, workId: target, kind: 'cloud-control', status: 'requested' });
+      let status: ExternalStopRequestStatus = 'unknown';
       if (anchor) {
         if (!this.#publisher) status = 'unsupported';
         else {
@@ -557,6 +704,12 @@ export class ExternalDispatch {
     const workId = externalText(input.workId, 100);
     const work = await this.#store.getWork(workId);
     if (!work || work.projectId !== owner.projectId || work.taskId !== owner.taskId) throw new ExternalWorkError('external_work_not_found', 404);
+    const readabilityBefore = await this.evaluateWorkReadability(owner.projectId, owner.taskId, work.workId);
+    if (readabilityBefore.restricted) {
+      if (!readabilityBefore.readable) throw new ExternalWorkError('external_work_policy_unverified', 403);
+      // AC08: restricted member-pack tasks only allow deterministic issue-create; arbitrary issue-comment is rejected.
+      if (input.action !== 'issue-create') throw new ExternalWorkError('external_comment_publish_forbidden', 403);
+    }
     // v0.5 E07（spec §8/AB16、R2-04/05）：云端已终止本 work 的后续资格（accepted/rejected/cancelled/expired）
     // 时，拒绝任何新的出站发布——终止旧 claim/遗留资格，不因本期远端入口停用而留下可重新启用的授权漏洞。
     // 判定只依据本地已拉取保存的可信云端快照 phase；尚未拉取（无快照）不臆断终止。
@@ -564,6 +717,9 @@ export class ExternalDispatch {
     const cloudPhase = cloudPull?.lastSuccess?.phase;
     if (cloudPull?.lastSuccess?.proofStatus === 'verified' && cloudPhase !== undefined && (TERMINAL_CLOUD_WORK_PHASES as readonly string[]).includes(cloudPhase)) throw new ExternalWorkError('external_work_terminated', 409);
     await this.#assertRepositoryVisibility(work);
+    if (readabilityBefore.restricted) {
+      await this.assertWorkReadable(owner.projectId, owner.taskId, work.workId);
+    }
     return this.#publisher.publish({ workId: work.workId, revision: input.revision, action: input.action, body: input.body });
   }
 
@@ -584,9 +740,22 @@ export class ExternalDispatch {
   async control(projectId: string, taskId: string, input: { workId: string; reviewId?: string }): Promise<PublishResult> {
     if (!this.#publisher) throw new ExternalWorkError('external_publisher_unconfigured', 503);
     const owner = this.#owner(projectId, taskId);
-    if (this.#profiles(owner.projectId, owner.taskId)?.externalDispatchAllowed !== true) throw new ExternalWorkError('external_profile_forbidden', 403);
     const work = await this.#store.getWork(input.workId);
     if (!work || work.projectId !== owner.projectId || work.taskId !== owner.taskId) throw new ExternalWorkError('external_work_not_found', 404);
+    const isCancelControl = input.reviewId === undefined;
+    if (!isCancelControl) {
+      if (this.#profiles(owner.projectId, owner.taskId)?.externalDispatchAllowed !== true) throw new ExternalWorkError('external_profile_forbidden', 403);
+      await this.assertWorkReadable(owner.projectId, owner.taskId, work.workId);
+    } else {
+      // AC10/AC11: finite cancel control after member-pack permission revocation or rollback is the sole
+      // post-revocation exception. It exempts only member-pack eligibility — never owner, v2 grant,
+      // original Host connection/account/repo, or deterministic cancel bytes (verified by publisher/transport).
+      const profile = this.#profiles(owner.projectId, owner.taskId);
+      const policyCtx = this.#memberPackPolicy ? await this.#memberPackPolicy(owner.projectId, owner.taskId) : null;
+      if (!profile?.externalDispatchAllowed && !policyCtx?.restricted) {
+        throw new ExternalWorkError('external_profile_forbidden', 403);
+      }
+    }
     return this.#publisher.control(input);
   }
 

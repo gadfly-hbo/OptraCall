@@ -74,6 +74,10 @@ type Deps = {
    * 已保存的快照；仅对 proofStatus==='verified' 的快照保全。报告随 pull 响应一起返回（report.preserve）。
    */
   preserve?: CloudPreserveFn;
+  /** AC10/AC11: true when a restricted member-pack work's policy is revoked/unverified; pull only audits publication/cancel receipts and NEVER preserves new delivery bodies or triggers Agent resume. */
+  auditOnly?: (projectId: string, taskId: string, workId: string) => Promise<boolean>;
+  /** AC10: invoked when an audit-only pull reconciles a previously UNKNOWN publication anchor so the Host can attempt the one-time finite cancel. */
+  onAnchorReconciledWhileAuditOnly?: (input: { projectId: string; taskId: string; workId: string }) => Promise<void>;
   now?: () => number;
   roundId?: () => string;
 };
@@ -123,6 +127,8 @@ export class ExternalCloudPull {
   readonly #reconcilePublication?: Deps['reconcilePublication'];
   readonly #onDeliveryPulled?: Deps['onDeliveryPulled'];
   readonly #preserve?: Deps['preserve'];
+  readonly #auditOnly?: Deps['auditOnly'];
+  readonly #onAnchorReconciledWhileAuditOnly?: Deps['onAnchorReconciledWhileAuditOnly'];
   readonly #now: () => number;
   readonly #roundId: () => string;
   readonly #inflight = new Map<string, InflightEntry>();
@@ -138,6 +144,8 @@ export class ExternalCloudPull {
     this.#reconcilePublication = deps.reconcilePublication;
     this.#onDeliveryPulled = deps.onDeliveryPulled;
     this.#preserve = deps.preserve;
+    this.#auditOnly = deps.auditOnly;
+    this.#onAnchorReconciledWhileAuditOnly = deps.onAnchorReconciledWhileAuditOnly;
     this.#now = deps.now ?? (() => Date.now());
     this.#roundId = deps.roundId ?? (() => randomUUID());
   }
@@ -280,6 +288,9 @@ export class ExternalCloudPull {
           { const cp = await checkpoint(); if (cp) return cp; }
           for (const attempt of uncertain) await this.#reconcilePublication({ operationId: attempt.operationId, author: grant.connection!.accountId, probe: { search: async () => found } });
           anchor = (await store.listPublications(workId)).find(item => item.status === 'succeeded' && item.action === 'issue-create' && /^\d+$/.test(item.issueId ?? ''));
+          if (anchor && this.#auditOnly && await this.#auditOnly(owner.projectId, owner.taskId, workId)) {
+            try { await this.#onAnchorReconciledWhileAuditOnly?.({ projectId: owner.projectId, taskId: owner.taskId, workId }); } catch { /* Finite cancel failure is recorded in stopRequest; pull continues auditing status. */ }
+          }
         }
       }
       if (!anchor?.issueId) return await fail('not-published');
@@ -404,10 +415,13 @@ export class ExternalCloudPull {
       const attempt: CloudPullAttempt = { roundId, status: 'succeeded', startedAt, finishedAt, requests: state.requests };
       const outcome = await finish(attempt, snapshot);
 
+      const auditOnlyAfterSnapshot = this.#auditOnly ? await this.#auditOnly(owner.projectId, owner.taskId, workId) : false;
+
       // v0.5 E06（spec §6.3/§7、AB11/AB12）：仅在快照 finish 成功之后、同一次点击内做本地字节保全，
       // 但状态分离——保全失败绝不影响已保存的快照，快照成功也不代表保全成功。把本轮已读到的可信
       // cloudState 一并交给保全（快照投影不含 CloudDeliveryRecord 的 claimId/requestHash/inputCommentId 等）。
-      if (outcome.status === 'succeeded' && this.#preserve) {
+      // AC11: audit-only pull after revocation MUST NOT preserve new delivery bodies or trigger Agent resume.
+      if (!auditOnlyAfterSnapshot && outcome.status === 'succeeded' && this.#preserve) {
         let preserveReport: PreserveReport;
         try {
           preserveReport = await this.#preserve({ workId, snapshot, comments, cloudState, read: this.#read, context, isCurrentRound });
@@ -421,7 +435,7 @@ export class ExternalCloudPull {
 
       // v0.5 E08（spec §7 L135）：拉取本身不创建模型会话；对新保全且按时（preserved && !late）的交付
       // 触发 onDeliveryPulled（server 侧登记收件事实，并仅在 autoResumeAllowed=true 时通知原 owner）。
-      if (outcome.status === 'succeeded' && proofStatus === 'verified' && this.#onDeliveryPulled) {
+      if (!auditOnlyAfterSnapshot && outcome.status === 'succeeded' && proofStatus === 'verified' && this.#onDeliveryPulled) {
         for (const deliveryId of await this.#preservedOnTimeDeliveryIds(workId, deliveries)) {
           await this.#onDeliveryPulled({ workId, deliveryId });
         }
