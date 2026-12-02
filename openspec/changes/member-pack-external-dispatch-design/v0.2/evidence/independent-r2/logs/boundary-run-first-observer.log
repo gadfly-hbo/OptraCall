@@ -1,0 +1,52 @@
+{
+  "candidate": "cd509277e078dcfc0e631e8bb07240fb23d95faa",
+  "scope": "design Demo only; test observer counts control renderer calls, not external network",
+  "checks": [
+    {
+      "name": "same-epoch cancel preserves edit; revoke via authority retires all fields",
+      "status": "PASS"
+    },
+    {
+      "name": "UNKNOWN/failed/sent cancel each attempted once across repeated events",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n"
+    },
+    {
+      "name": "definite failure only explicit retry may attempt; same control bytes",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n"
+    },
+    {
+      "name": "unknown cancellation audit cannot authorize retry by toggling outcome",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n"
+    },
+    {
+      "name": "publication UNKNOWN then revoke audits original anchor then finite cancel",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n"
+    },
+    {
+      "name": "publication UNKNOWN plus offline requires original connection before anchor audit",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n"
+    },
+    {
+      "name": "published offline cancellation remains explicit after connection restore",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n"
+    },
+    {
+      "name": "regrant does not load old work or repeat prior cancel",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n"
+    },
+    {
+      "name": "all task tabs and mobile dialog visually rendered",
+      "status": "PASS"
+    }
+  ],
+  "observations": [],
+  "errors": [],
+  "outside": []
+}

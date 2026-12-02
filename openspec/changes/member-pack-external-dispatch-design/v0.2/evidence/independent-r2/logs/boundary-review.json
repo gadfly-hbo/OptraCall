@@ -1,0 +1,61 @@
+{
+  "candidate": "cd509277e078dcfc0e631e8bb07240fb23d95faa",
+  "scope": "design Demo only; UI status/control bytes and source guards, not actual transport proof",
+  "checks": [
+    {
+      "name": "same-epoch cancel preserves edit; revoke via authority retires all fields",
+      "status": "PASS"
+    },
+    {
+      "name": "UNKNOWN/failed/sent cancel each attempted once across repeated events",
+      "status": "PASS"
+    },
+    {
+      "name": "definite failure only explicit retry may attempt; same control bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown cancellation audit cannot authorize retry by toggling outcome",
+      "status": "PASS"
+    },
+    {
+      "name": "publication UNKNOWN then revoke audits original anchor then finite cancel",
+      "status": "PASS"
+    },
+    {
+      "name": "publication UNKNOWN plus offline requires original connection before anchor audit",
+      "status": "PASS"
+    },
+    {
+      "name": "published offline cancellation remains explicit after connection restore",
+      "status": "PASS"
+    },
+    {
+      "name": "regrant does not load old work or repeat prior cancel",
+      "status": "PASS"
+    },
+    {
+      "name": "all task tabs and mobile dialog visually rendered",
+      "status": "PASS"
+    }
+  ],
+  "observations": [
+    {
+      "outcome": "unknown",
+      "before": "本地已冻结，取消出站UNKNOWN，不可重试",
+      "after": "本地已冻结，取消出站UNKNOWN，不可重试"
+    },
+    {
+      "outcome": "failed",
+      "before": "本地已冻结，取消确定未提交，待显式处理",
+      "after": "本地已冻结，取消确定未提交，待显式处理"
+    },
+    {
+      "outcome": "sent",
+      "before": "本地已冻结，已尝试自动取消，云端待核",
+      "after": "本地已冻结，已尝试自动取消，云端待核"
+    }
+  ],
+  "errors": [],
+  "outside": []
+}

@@ -1,0 +1,430 @@
+{
+  "oldCandidate": "0a1d8182c9dc1e553f88d35a8601b65349729b5e",
+  "current": "cd509277e078dcfc0e631e8bb07240fb23d95faa",
+  "count": 84,
+  "allMatch": true,
+  "archiveManifestMatches": true,
+  "extras": [],
+  "checks": [
+    {
+      "path": "matrix.md",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "report.md",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "commands.md",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "inputs/candidate-manifest.json",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1440-dark-drawer.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/390-dark-drawer-viewport.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1440-light-task.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1024-dark-policy.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1440-dark-compare.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/390-light-task.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/390-light-preview-bottom.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1024-dark-compare.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1024-dark-task.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/390-light-preview-consent.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/390-light-policy.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/390-light-compare.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/unknown-publish-revoked.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1440-dark-history.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1440-light-drawer.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1024-dark-history.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1024-light-history.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/390-dark-compare.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/390-light-drawer-viewport.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/390-dark-task.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1440-dark-policy.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1024-light-compare.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1024-dark-drawer.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/390-dark-history.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1024-light-task.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1440-dark-task.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/390-dark-preview-bottom.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1440-light-history.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/390-light-history.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1024-light-policy.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/failure-8.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1440-light-compare.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1440-light-policy.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/1024-light-drawer.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/390-dark-drawer.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/failure-7.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/390-dark-policy.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/390-dark-preview-consent.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "screenshots/390-light-drawer.png",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/390-light-drawer.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/390-light-task.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1024-dark-history.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1440-light-task.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1440-dark-task.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1440-dark-compare.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/390-dark-task.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/390-dark-history.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1024-light-compare.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/390-light-compare.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/failure-7.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1440-dark-policy.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1024-light-policy.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/390-dark-policy.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/canonical-preview.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/repeat-revoke.json",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1024-dark-task.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1024-light-drawer.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/unknown-publish-revoked.json",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1440-light-drawer.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1024-dark-drawer.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/browser-review.json",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/browser-run.log",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1024-light-task.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/supplement-run.log",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1024-light-history.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1024-dark-policy.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1440-light-compare.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1440-light-history.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/390-dark-compare.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/failure-8.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1440-dark-history.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/390-light-history.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/390-light-policy.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1440-dark-drawer.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/390-dark-drawer.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1440-light-policy.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/1024-dark-compare.txt",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "logs/regrant-draft.json",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "scripts/supplement.mjs",
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "scripts/review.mjs",
+      "exists": true,
+      "match": true
+    }
+  ]
+}

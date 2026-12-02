@@ -1,0 +1,10 @@
+{
+  "candidate": "cd509277e078dcfc0e631e8bb07240fb23d95faa",
+  "trackedArchiveObjects": 83,
+  "manifestReferencedButUntracked": [
+    "logs/browser-run.log",
+    "logs/supplement-run.log"
+  ],
+  "allMissingPresentLocallyWithExpectedHashes": true,
+  "classification": "Minor archival metadata; duplicate stdout, key JSON/raw scripts/screenshots tracked"
+}

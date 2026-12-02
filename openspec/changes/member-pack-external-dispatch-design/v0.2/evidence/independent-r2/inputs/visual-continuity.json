@@ -1,0 +1,50 @@
+[
+  {
+    "name": "1440-light-task.png",
+    "same": true
+  },
+  {
+    "name": "1440-light-drawer.png",
+    "same": true
+  },
+  {
+    "name": "1440-dark-task.png",
+    "same": true
+  },
+  {
+    "name": "1440-dark-drawer.png",
+    "same": true
+  },
+  {
+    "name": "1024-light-task.png",
+    "same": true
+  },
+  {
+    "name": "1024-light-drawer.png",
+    "same": true
+  },
+  {
+    "name": "1024-dark-task.png",
+    "same": true
+  },
+  {
+    "name": "1024-dark-drawer.png",
+    "same": true
+  },
+  {
+    "name": "390-light-task.png",
+    "same": true
+  },
+  {
+    "name": "390-light-drawer.png",
+    "same": true
+  },
+  {
+    "name": "390-dark-task.png",
+    "same": true
+  },
+  {
+    "name": "390-dark-drawer.png",
+    "same": true
+  }
+]

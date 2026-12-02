@@ -1,0 +1,5 @@
+{
+  "before": "本地已冻结，取消出站UNKNOWN，不可重试",
+  "after": "本地已冻结，取消出站UNKNOWN，不可重试",
+  "pulled": "本地已冻结，取消出站UNKNOWN，不可重试"
+}
