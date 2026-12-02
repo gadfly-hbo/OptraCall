@@ -1,0 +1,15 @@
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok((await page.locator('#notice').textContent()).includes('内部完成'))
+
+    at file:///workspace/OptraCall-170-pm-design/openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/verify-demo.mjs:44:246
+    at async check (file:///workspace/OptraCall-170-pm-design/openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/verify-demo.mjs:19:35)
+    at async file:///workspace/OptraCall-170-pm-design/openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/verify-demo.mjs:43:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+{"scope":"Synthetic design Demo only; not product permission/security/platform proof","node":"v25.9.0","checks":[{"name":"canonical default and edited Unicode preview equal actual Node renderer byte/hash/register","result":"PASS"},{"name":"cancel/internal/Escape preserve draft and create no work; focus returns","result":"PASS"},{"name":"qualification failures block entry; original owner shown as outside narrow scope","result":"FAIL","error":"AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok((await page.locator('#notice').textContent()).includes('内部完成'))\n"}],"layouts":0,"pageErrors":[],"outsideRequests":[]}

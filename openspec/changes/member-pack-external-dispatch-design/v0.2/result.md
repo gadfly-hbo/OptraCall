@@ -35,8 +35,8 @@
 - Node实际原renderer与浏览器兼容层输出逐字节/hash对照；含中文/emoji/反引号、所有必填项、非法机器段拒绝；不止验证register能解析。
 - 正常内部/外派、确认与发布间事实变化、交付手动拉取、review/supplement、历史读取、撤权后遮蔽及不复活、离线取消恢复、UNKNOWN禁止重发与确定失败显式恢复。
 - 1440/1024/390 × 亮暗 × task/policy/history/compare/抽屉，30项文档宽度检查；12张原图。PM实看6张代表原图（1440亮task/confirm，1024亮task/暗confirm，390亮task/暗confirm），暗色主按钮对比修正后再生成。
-- 第一、二次脚本用含换行的scope做成功夹具，被**原v2 registerText规则**拒绝；不是产品回归，不改解析器。保留[first failure](evidence/demo-first-failure.log)，改为单行合法输入，另保留非法输入拒绝。
-- 第三次脚本在Escape原生close事件尚未完成时立刻断言焦点，保留[原FAIL](evidence/demo-third-failure.log)，改为等待实际焦点结果。第四次[原FAIL](evidence/demo-fourth-failure.log)是脚本断言“内部完成”与文案“在OptraCall内完成”不匹配；改为核对无外派登记的实际说明。没有用这些脚本问题宣称产品RED。
+- 第一、二次脚本用含换行的scope做成功夹具，被**原v2 registerText规则**拒绝；不是产品回归，不改解析器。保留[first failure](evidence/demo-first-failure.txt)，改为单行合法输入，另保留非法输入拒绝。
+- 第三次脚本在Escape原生close事件尚未完成时立刻断言焦点，保留[原FAIL](evidence/demo-third-failure.txt)，改为等待实际焦点结果。第四次[原FAIL](evidence/demo-fourth-failure.txt)是脚本断言“内部完成”与文案“在OptraCall内完成”不匹配；改为核对无外派登记的实际说明。没有用这些脚本问题宣称产品RED。
 
 ## 未验与完成边界
 

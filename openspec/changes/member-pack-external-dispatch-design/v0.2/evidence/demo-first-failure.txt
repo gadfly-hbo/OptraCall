@@ -1,0 +1,10 @@
+ExternalWorkError: 外派业务记录操作未能完成。
+    at invalid (file:///workspace/OptraCall-170-pm-design/src/host/external-work-issue.ts:24:23)
+    at renderExternalWorkIssue (file:///workspace/OptraCall-170-pm-design/src/host/external-work-issue.ts:205:70)
+    at file:///workspace/OptraCall-170-pm-design/openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/verify-demo.mjs:32:31
+    at async check (file:///workspace/OptraCall-170-pm-design/openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/verify-demo.mjs:19:35)
+    at async file:///workspace/OptraCall-170-pm-design/openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/verify-demo.mjs:26:1 {
+  code: 'external_publication_invalid',
+  status: 400
+}
+{"scope":"Synthetic design Demo only; not product permission/security/platform proof","node":"v25.9.0","checks":[{"name":"canonical default and edited Unicode preview equal actual Node renderer byte/hash/register","result":"FAIL","error":"ExternalWorkError: 外派业务记录操作未能完成。"}],"layouts":0,"pageErrors":[],"outsideRequests":[]}
