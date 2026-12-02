@@ -1,0 +1,85 @@
+{
+  "kind": "Final delivery records only, no product changes",
+  "pathsRelativeTo": "repository root",
+  "productMain": "9cb05ba732b55413fbdb3fff095860de95cb93d0",
+  "prHead": "b5e622603081b9da1598ecadbce35d5e69695ad5",
+  "payloadCount": 15,
+  "payloadBytes": 1560065,
+  "files": [
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/evidence/pm-delivery/main/job.log",
+      "bytes": 745395,
+      "sha256": "636f0bb198a9ff57a25319b8518206240105d11f4c65f50a8d7c0f59da3c9eb1"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/evidence/pm-delivery/main/jobs.json",
+      "bytes": 3828,
+      "sha256": "fde2d784ccf45ee34083512f2088e1f10b35e6d1ab0446a304bacdd835b2da73"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/evidence/pm-delivery/main/run.json",
+      "bytes": 13815,
+      "sha256": "768a22220e6f61222b0e7e9f502b81ab7a095dec333a19153ff7399135c0ada1"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/evidence/pm-delivery/main/verification.json",
+      "bytes": 604,
+      "sha256": "654415f4397c4122ed532af1cef46794377aa8f0431c7a27172a8caf376c437a"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/evidence/pm-delivery/main-github-readback.json",
+      "bytes": 1074,
+      "sha256": "eceaf2728b1d662a38b830fd82f46049f3c4983249217f2b88fed14a5d786641"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/evidence/pm-delivery/merge-readback.json",
+      "bytes": 396,
+      "sha256": "04e6c77fea134bba14aee900be92a34b7d3ee0f5b97d39a1ef2add14013e5f96"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/evidence/pm-delivery/pr/job.log",
+      "bytes": 744693,
+      "sha256": "64db6b29862099874c07216c8d35708e515f3d04063d4f6a3bb1e9098123f0cf"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/evidence/pm-delivery/pr/jobs.json",
+      "bytes": 3848,
+      "sha256": "a3f7697e166b5fe43fbdbf173c123ddb6363cc74d08a450f499ef4449e24a08d"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/evidence/pm-delivery/pr/run.json",
+      "bytes": 13520,
+      "sha256": "f518f0f02796e461647ac42c866a0946f5df2269bcbf152d122274411f4cab55"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/evidence/pm-delivery/pr/verification.json",
+      "bytes": 612,
+      "sha256": "0eac6a164f2777bab744a74fe9df196c17246ac58afaf03f78bdcab00a66021e"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/evidence/pm-delivery/pr-merged-readback.json",
+      "bytes": 381,
+      "sha256": "d073ffc7333e26715142146f34c84d0c27dbeda3a55d9ff07ca182cf028f35d5"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/evidence/pm-delivery/report.md",
+      "bytes": 4255,
+      "sha256": "ed9c55fcf422b0810790064090e0bc734256773966eb53cb4c42b4adb2d28907"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/evidence/pm-delivery/user-approval-readback.json",
+      "bytes": 4015,
+      "sha256": "8980a874ed524c6b2c6f4eb32ade27eddb017ecb87b40d8b3ddc612d263f5bf4"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/evidence/pm-delivery/verify-delivery-ci.py",
+      "bytes": 2406,
+      "sha256": "d171da62a8c9483b41cbded9795c80e323b8eaf6176e2ab01486a1604ba6dc77"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/result.md",
+      "bytes": 21223,
+      "sha256": "d1cdf2d170c1c06e49d85dd7f74cdaa1236aef19e2fc8b0d2c5f31ab2792a09e"
+    }
+  ]
+}

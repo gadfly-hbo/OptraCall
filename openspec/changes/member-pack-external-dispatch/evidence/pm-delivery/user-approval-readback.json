@@ -1,0 +1,22 @@
+{
+  "url": "https://github.com/gadfly-hbo/OptraCall/issues/176#issuecomment-7342743579",
+  "body": "## 用户最终截图确认及 PR/CI/合并授权\n\n记录于 2026-12-02 18:37:24 Asia/Shanghai。用户在本会话针对最终截图及单列按钮主次差异明确回复：**“确认，直接开PR，CI，合并”**。\n\n确认对象：最终候选 `b5e622603081b9da1598ecadbce35d5e69695ad5`，实际产品源 `a26e44dd51f96e6dec1552a2e1935250218e1c9a`，二者无运行代码/构建/配置/输入差异，已独立核定。展示位置为本会话实际产品原图（1440/1024/390、亮暗，授权/绑定/正文预览/遮蔽），对应归档 [显示回执](https://github.com/gadfly-hbo/OptraCall/blob/b5e622603081b9da1598ecadbce35d5e69695ad5/openspec/changes/member-pack-external-dispatch/evidence/pm-second-review/pm/final-screenshot-display.json)和[原图索引](https://github.com/gadfly-hbo/OptraCall/blob/b5e622603081b9da1598ecadbce35d5e69695ad5/openspec/changes/member-pack-external-dispatch/evidence/pm-second-review/final-independent/user-gallery.md)。\n\n用户同时接受已单列继承差异：实际任务卡片以“在 OptraCall 内完成”为主按钮、外派确认为次按钮，Demo 主次相反。此项记为**用户明确接受的视觉差异**，保留原 AC13 PARTIAL 与旧审查，不改写为像素一致 PASS。\n\n刚重新核对 main 仍为 `8bb498fcbc0a756c7a4b7646b000cfb8c3680594`，已包含于候选，远端候选SHA与本地clean HEAD一致。开PR门禁已满足；现继续实际PR head全量Check，通过后按已授权squash合并，并核合并提交main push全量Check。真实平台/模型/Mac/设备验证及部署仍未执行；本授权不作设备服务切换。",
+  "user": {
+    "login": "gadfly-hbo",
+    "name": "gadfly-hbo",
+    "email": null,
+    "avatar_url": "https://avatars.githubusercontent.com/u/252105819?v=4",
+    "id": 252105819
+  },
+  "id": 7342743579,
+  "pull_request_review_id": null,
+  "in_reply_to_id": null,
+  "created_at": null,
+  "updated_at": null,
+  "review": null,
+  "side": null,
+  "line": null,
+  "start_line": null,
+  "path": null,
+  "body_html": "<h2 dir=\"auto\">用户最终截图确认及 PR/CI/合并授权</h2>\n<p dir=\"auto\">记录于 2026-12-02 18:37:24 Asia/Shanghai。用户在本会话针对最终截图及单列按钮主次差异明确回复：<strong>“确认，直接开PR，CI，合并”</strong>。</p>\n<p dir=\"auto\">确认对象：最终候选 <code class=\"notranslate\">b5e622603081b9da1598ecadbce35d5e69695ad5</code>，实际产品源 <code class=\"notranslate\">a26e44dd51f96e6dec1552a2e1935250218e1c9a</code>，二者无运行代码/构建/配置/输入差异，已独立核定。展示位置为本会话实际产品原图（1440/1024/390、亮暗，授权/绑定/正文预览/遮蔽），对应归档 <a href=\"https://github.com/gadfly-hbo/OptraCall/blob/b5e622603081b9da1598ecadbce35d5e69695ad5/openspec/changes/member-pack-external-dispatch/evidence/pm-second-review/pm/final-screenshot-display.json\">显示回执</a>和<a href=\"https://github.com/gadfly-hbo/OptraCall/blob/b5e622603081b9da1598ecadbce35d5e69695ad5/openspec/changes/member-pack-external-dispatch/evidence/pm-second-review/final-independent/user-gallery.md\">原图索引</a>。</p>\n<p dir=\"auto\">用户同时接受已单列继承差异：实际任务卡片以“在 OptraCall 内完成”为主按钮、外派确认为次按钮，Demo 主次相反。此项记为<strong>用户明确接受的视觉差异</strong>，保留原 AC13 PARTIAL 与旧审查，不改写为像素一致 PASS。</p>\n<p dir=\"auto\">刚重新核对 main 仍为 <code class=\"notranslate\">8bb498fcbc0a756c7a4b7646b000cfb8c3680594</code>，已包含于候选，远端候选SHA与本地clean HEAD一致。开PR门禁已满足；现继续实际PR head全量Check，通过后按已授权squash合并，并核合并提交main push全量Check。真实平台/模型/Mac/设备验证及部署仍未执行；本授权不作设备服务切换。</p>"
+}

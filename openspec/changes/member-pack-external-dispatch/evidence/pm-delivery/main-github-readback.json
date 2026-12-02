@@ -1,0 +1,40 @@
+{
+  "main": "9cb05ba732b55413fbdb3fff095860de95cb93d0",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "gitBlob": "03d6fa26cdd4327834255a16c40119c4fcb1f644",
+      "matched": true
+    },
+    {
+      "path": "docs/engineering-workflow.md",
+      "gitBlob": "e86c4401d811564df962846d518c82b58a2ed438",
+      "matched": true
+    },
+    {
+      "path": ".github/workflows/check.yml",
+      "gitBlob": "4f397e875fc60f06387a4495d84b9b438b44ca41",
+      "matched": true
+    },
+    {
+      "path": "docs/agent-session-integration.md",
+      "gitBlob": "4d2666c90a0429baddce06d9620480b1e5ba5d41",
+      "matched": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/result.md",
+      "gitBlob": "58c1bf3e208eb9011809109bfb042112b69f9968",
+      "matched": true
+    },
+    {
+      "path": "src/host/main.ts",
+      "gitBlob": "bd5e5b56ce7b3e71fc9ae962543868b52d271d94",
+      "matched": true
+    },
+    {
+      "path": "src/agent/context-presentation.ts",
+      "gitBlob": "6b779bd71f5bb87b2771eb1b6addfdb1d892be96",
+      "matched": true
+    }
+  ]
+}

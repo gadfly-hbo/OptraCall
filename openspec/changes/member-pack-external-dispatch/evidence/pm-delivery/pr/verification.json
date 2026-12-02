@@ -1,0 +1,24 @@
+{
+  "run": 46863084839,
+  "job": 143397212241,
+  "event": "pull_request",
+  "head": "b5e622603081b9da1598ecadbce35d5e69695ad5",
+  "url": "https://github.com/gadfly-hbo/OptraCall/actions/runs/46863084839",
+  "conclusion": "success",
+  "scope": "full",
+  "node": "25.9.0",
+  "npm": "11.12.1",
+  "counts": {
+    "tests": 4473,
+    "pass": 4271,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 202,
+    "todo": 0
+  },
+  "build": true,
+  "highAudit": true,
+  "remainingAudit": "2 moderate, no high/critical",
+  "logBytes": 744693,
+  "logSHA256": "64db6b29862099874c07216c8d35708e515f3d04063d4f6a3bb1e9098123f0cf"
+}

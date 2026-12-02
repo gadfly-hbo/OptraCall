@@ -1,0 +1,113 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 143414975314,
+      "run_id": 46868171192,
+      "workflow_name": "Check",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/gadfly-hbo/OptraCall/actions/runs/46868171192",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVaDnXM8AAAAhZDLbUg",
+      "head_sha": "9cb05ba732b55413fbdb3fff095860de95cb93d0",
+      "url": "https://api.github.com/repos/gadfly-hbo/OptraCall/actions/jobs/143414975314",
+      "html_url": "https://github.com/gadfly-hbo/OptraCall/actions/runs/46868171192/job/143414975314",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T11:08:10Z",
+      "started_at": "2026-12-02T11:08:13Z",
+      "completed_at": "2026-12-02T11:41:16Z",
+      "name": "check",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T11:08:14Z",
+          "completed_at": "2026-12-02T11:08:14Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T11:08:14Z",
+          "completed_at": "2026-12-02T11:08:24Z"
+        },
+        {
+          "name": "Select validation scope",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T11:08:24Z",
+          "completed_at": "2026-12-02T11:08:24Z"
+        },
+        {
+          "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T11:08:24Z",
+          "completed_at": "2026-12-02T11:08:30Z"
+        },
+        {
+          "name": "Run npm ci --ignore-scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T11:08:30Z",
+          "completed_at": "2026-12-02T11:08:38Z"
+        },
+        {
+          "name": "Run npm run check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T11:08:38Z",
+          "completed_at": "2026-12-02T11:41:12Z"
+        },
+        {
+          "name": "Run npm audit --audit-level=high",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T11:41:12Z",
+          "completed_at": "2026-12-02T11:41:13Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-02T11:41:13Z",
+          "completed_at": "2026-12-02T11:41:13Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-02T11:41:13Z",
+          "completed_at": "2026-12-02T11:41:13Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-02T11:41:13Z",
+          "completed_at": "2026-12-02T11:41:13Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/gadfly-hbo/OptraCall/check-runs/143414975314",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000001322,
+      "runner_name": "GitHub Actions 1000001322",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

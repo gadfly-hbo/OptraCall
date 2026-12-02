@@ -1,5 +1,7 @@
 # Issue #176 实施结果 · 企业会员包消费项目的受控零摘录外派
 
+> **最终交付记录。** 第1–7节及已封存报告中的待执行项为当时快照；本次最终工程状态见第8节和Issue最终回执，原FAIL/UNKNOWN/NOT_RUN及原复核结论不追改。
+
 > **历史记录说明。** 第 1–6 节为领取方原候选与 R1 自述，保留原结论及首审记录；R1 二审仍发现问题，由 PM 接手修正。当前产品候选、完整独立矩阵、原始失败和 CI 身份以第 7 节及 [PM 二审记录](evidence/pm-second-review/report.md) 为准，不能将历史 PASS 自动用于新候选。
 
 - **工单**：[#176](https://github.com/gadfly-hbo/OptraCall/issues/176)（Refs #176, Refs #170）
@@ -98,3 +100,12 @@
 - **视觉差异**：任务卡片沿原 main 以“在 OptraCall 内完成”为主按钮、外派入口为次按钮；Demo 的主次相反。功能与抽屉确认按钮正常，独立核为非功能/安全阻断，但 AC13 视觉项保留待用户接受，不声称完全一致。
 - **后续门禁**：最终候选真实截图已展示，用户对截图及该主次差异的明确确认仍待取得；未开 PR、未合并，Issue 保持 Open。用户确认后再执行实际 PR head 全量 Check、获授权 squash 及 main push 全量 Check。真实 GitHub/LLM/企业资料、Mac 与设备部署为 NOT_RUN，无设备更新。
 - **默认与回退**：沿第 6 节默认 OFF/显式 enable/disable；关闭新外派保留有限 cancel/审计、普通合同和所有原件，不覆盖数据。
+
+
+## 8. 最终工程交付（2026-12-02）
+
+- 用户确认最终实际产品截图及按钮主次差异，并授权PR/CI/合并：[7342743579](https://github.com/gadfly-hbo/OptraCall/issues/176#issuecomment-7342743579)。差异按用户明确接受记录，保留原AC13 PARTIAL，不写成完全视觉一致。
+- [PR #180](https://github.com/gadfly-hbo/OptraCall/pull/180)已squash，产品main为 `9cb05ba732b55413fbdb3fff095860de95cb93d0`，tree与确认候选 `b5e622603081b9da1598ecadbce35d5e69695ad5` 完全相同。本地main已安全快进，GitHub实际合并文件已读回。
+- [实际PR head Check](https://github.com/gadfly-hbo/OptraCall/actions/runs/46863084839)与[实际main push Check](https://github.com/gadfly-hbo/OptraCall/actions/runs/46868171192)均full档：4473总/4271PASS/0FAIL/202条件SKIP，typecheck/build/stamp和high审计通过（0high/critical、2moderate）。手动预检不替代两类CI，原失败不覆盖。
+- [最终交付记录及原CI载荷](evidence/pm-delivery/report.md)与[清单](evidence/pm-delivery/manifest.json)仅追加人读结果及证据，无产品/测试/依赖/构建/配置/冻结输入变化；已合并源码身份仍为9cb。Issue实际关闭以[最终工程回执](https://github.com/gadfly-hbo/OptraCall/issues/176)为准。
+- 四原则和官方Pi1.4.0/MCP1.32.2原件约束复核已完成；默认OFF/enable/disable与第6节一致。真实GitHub业务/模型/私有资料/Mac与设备采用未验，设备/运行服务未更新。
