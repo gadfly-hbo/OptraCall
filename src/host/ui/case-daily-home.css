@@ -66,7 +66,7 @@
 .case-intake-panel .case-intake-editor textarea { width: 100%; border: 0; background: none; resize: vertical; min-height: 75px; max-height: 180px; outline: none; padding: 13px 15px 7px; font-size: 16px; line-height: 1.8; color: var(--ink); display: block; box-shadow: none; border-radius: 0; }
 .case-intake-panel .case-intake-editor textarea::placeholder { color: var(--faint); }
 .case-intake-panel .case-intake-controls { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; padding: 0 11px 10px; }
-.home-daily-quick-input .primary-button { border-color: var(--line); background: var(--surface); color: #fff; border-radius: 7px; box-shadow: 0 3px 6px #7252b114; }
+.home-daily-quick-input .primary-button { border-radius: 7px; box-shadow: 0 3px 6px #7252b114; }
 .home-daily-quick-input .secondary-button { border: 1px solid var(--line); background: var(--surface); border-radius: 7px; color: var(--ink); }
 .case-intake-panel .case-intake-controls > button { font-size: 13px; padding: 8px 12px; }
 .case-intake-save { margin-left: auto; color: var(--muted); font-size: 11px; }
