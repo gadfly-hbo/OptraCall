@@ -129,3 +129,10 @@ PM功能修正提交`d11d21485689c168c622b3eb923df7413bbd736c`已build PASS，�
 [独立终审](evidence/pm-final/independent/report.md)对a360功能专项PASS：F3a/F3b关闭、F1/F2有效，102目标全部PASS，boundary/build与3231官方发行文件绑定通过；[矩阵](evidence/pm-final/independent/matrix.md)、86份原载荷和manifest全部逐字节归档。独立报告的full RUNNING/审计阻断/用户确认待取是封存时状态，后续用单独实际回执推进，不追改原记录。
 
 用户已于2026-12-02实际看6张代表原图及25张固定原图入口，明确“确认截图，继续 PR、CI 和合并”，含U01/U02继承差异；[完整确认回执](evidence/pm-final/user-confirmation.md)、[GitHub7332891627](https://github.com/gadfly-hbo/OptraCall/issues/168#issuecomment-7332891627)。确认图片归档a191989，实际产品a360与功能d11源码/构建资产等价已独立核定。本单后续完整check、#177、实际PR/main CI仍分别验收，不把确认提前当工程完成。
+
+
+### PM完整本地check结束
+
+原脚本`npm run check`（4CPU进程亲和性，不改命令/断言）exit0：4446总，4245PASS/0FAIL/201原条件SKIP，boundary及完整build通过。功能输入d11至682归档链无差异，构建实际标识6827650；[摘要/原字节hash](evidence/pm-final/author/full-check-summary.json)、[原日志gzip](evidence/pm-final/author/full-check.txt.gz)保全。
+
+此本地运行仍采用原锁ws8.22.0，公共high仍由#177先行交付；不把本地check冒充最终安全审计或新依赖组合的实际PR/main CI。#177 main通过后，本单整合最新main、标准安装实际新锁、重验接缝，再对实际交付head跑完整CI及合并提交main push CI。用户对a191真实图与继承差异的确认保持，纯归档与无UI影响锁叶子的适用性另核。
