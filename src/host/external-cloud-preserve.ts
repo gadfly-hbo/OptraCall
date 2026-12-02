@@ -198,7 +198,7 @@ export class ExternalCloudPreserve {
         await this.#store.recordDelivery({
           deliveryId, workId, revision: trusted.revision, claimId: trusted.claimId, idempotencyKey: trusted.requestId, manifestHash: trusted.requestHash,
           preservation: 'preserved', storage: [], facts, assetsUsed: [], late: snap.late, createdAt: snap.acceptedAt, pulledAt: new Date(this.#now()).toISOString(), body, cloud,
-        });
+        }, () => this.#assertCurrent(input));
         report.processed.push({ deliveryId, preservation: 'preserved', files: 0, bytes: 0 });
         return;
       }
@@ -208,7 +208,7 @@ export class ExternalCloudPreserve {
       await this.#store.recordDelivery({
         deliveryId, workId, revision: trusted.revision, claimId: trusted.claimId, idempotencyKey: trusted.requestId, manifestHash: trusted.requestHash,
         preservation: 'link-only', links, facts, assetsUsed: [], late: snap.late, createdAt: snap.acceptedAt, pulledAt: new Date(this.#now()).toISOString(), body, cloud,
-      });
+      }, () => this.#assertCurrent(input));
       report.processed.push({ deliveryId, preservation: 'link-only', files: links.length, bytes: 0 });
       return;
     }
@@ -248,7 +248,7 @@ export class ExternalCloudPreserve {
       await this.#store.recordDelivery({
         deliveryId, workId, revision: trusted.revision, claimId: trusted.claimId, idempotencyKey: trusted.requestId, manifestHash: trusted.requestHash,
         preservation: 'preserved', storage, facts, assetsUsed: [], late: snap.late, createdAt: snap.acceptedAt, pulledAt: new Date(this.#now()).toISOString(), body, cloud,
-      });
+      }, () => this.#assertCurrent(input));
     } catch (error) {
       // 落账失败（如冲突）：清理已写字节，绝不留半成品；冲突错误原样抛出由上层记 failed。
       await rm(deliveryDir, { recursive: true, force: true }).catch(() => {});

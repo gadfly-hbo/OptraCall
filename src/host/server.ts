@@ -677,6 +677,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
             ...(snapshot.lastRun ? { lastRun: { requestId: snapshot.lastRun.requestId, outcome: snapshot.lastRun.outcome } } : {}),
           },
         };
+    } else if ('type' in event && event.type === 'permission.changed') {
+      projected = { type: 'permission.changed' }; // No business content, including narrowed borrowers.
     } else if (full) {
       projected = event;
     } else if ('type' in event && event.type === 'run.settled' && 'requestId' in event && 'outcome' in event) {
@@ -766,7 +768,11 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
     }
     void projectSessions.closeAll({ projectId }).catch(() => { /* Public lifecycle retains unknown cleanup. */ });
     studio.memberPack.retireRestrictedWorkspaceInputs(projectId);
-    for (const key of streams.keys()) if (key.startsWith(projectId + '/')) endStreams(key);
+    for (const key of streams.keys()) if (key.startsWith(projectId + '/')) {
+      const taskId = key.slice(projectId.length + 1);
+      publish(projectId, taskId, { type: 'permission.changed' });
+      endStreams(key);
+    }
     scheduleProjectPermissionExpiry(projectId);
     void retireProjectExternalDispatch(projectId).catch(() => {});
   }

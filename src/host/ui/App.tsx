@@ -442,6 +442,7 @@ export function App() {
   eventHandler.current = (projectId, taskId, event) => {
     if ((event.projectId && event.projectId !== projectId) || (event.taskId && event.taskId !== taskId)) return;
     const key = taskKey(projectId, taskId);
+    if (event.type === 'permission.changed') { setDispatchNonce(previous => previous + 1); return; }
     if (event.type === 'snapshot') {
       if (!event.statusOnly) applySnapshot(key, event.snapshot);
       if (!event.statusOnly) setDispatchNonce(previous => previous + 1);
@@ -1379,6 +1380,7 @@ export function App() {
         repositories={[...(activeTask.serviceConnections?.github?.repositories ?? [])]}
         sourceCaseRef={activeTask.assignment?.issue ? { caseId: activeTask.assignment.issue.caseId, issueId: activeTask.assignment.issue.issueId } : undefined}
         busy={capabilityUpdating || contextLocked}
+        factsVersion={dispatchNonce}
         onClose={() => setDispatchDrawerTask(previous => previous ? { ...previous, open: false } : previous)}
         onChooseInternal={() => { void chooseInternalCompletion(active.id, activeTask.id).catch(() => {}); setDispatchNonce(value => value + 1); setDispatchDrawerTask(previous => previous ? { ...previous, open: false } : previous); }}
         onAuthorized={(result: ExternalAuthorizeResult) => {

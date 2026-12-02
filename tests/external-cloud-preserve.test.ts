@@ -176,6 +176,23 @@ test('restricted withdrawal during a pinned byte read stops the next file and wr
 
 // —— §2：仅 verified 快照保全 ——
 
+test('cloud delivery commit rechecks original permission after waiting for the ledger lock', async t => {
+  const { store } = await fixture(t);
+  const workId = 'w-withdraw-at-commit'; await seedWork(store, workId);
+  let release!: () => void, entered!: () => void;
+  const locked = new Promise<void>(resolve => { entered = resolve; });
+  const holder = store.mutate(async () => { entered(); await new Promise<void>(resolve => { release = resolve; }); });
+  await locked;
+  let allowed = true;
+  const pending = store.recordDelivery({ workId, revision: 1, claimId: 'cl-1', idempotencyKey: 'commit-1', manifestHash: sha256('commit'),
+    preservation: 'preserved', storage: [], body: { commentId: 200, text: '合成交付正文', sha256: sha256('合成交付正文') },
+    cloud: { stateCommit: TIP, seq: 1, acceptedAt: iso(T0), commentCreatedAt: iso(T0), inputCommentId: 200 },
+  }, async () => { if (!allowed) throw new ExternalWorkError('external_profile_forbidden', 403); });
+  const rejected = assert.rejects(pending, { code: 'external_profile_forbidden' });
+  allowed = false; release(); await holder; await rejected;
+  assert.deepEqual(await store.listDeliveries(workId), []);
+});
+
 test('E06 §2: an unproven snapshot is skipped with zero reads and zero writes', async t => {
   const { dataRoot, store } = await fixture(t);
   const workId = 'w-unproven'; await seedWork(store, workId);

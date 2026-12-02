@@ -31,6 +31,7 @@ export type ExternalDispatchDrawerProps = {
   repositories?: string[];
   sourceCaseRef?: { caseId: string; issueId: string };
   busy?: boolean;
+  factsVersion?: number;
   onClose(): void;
   onChooseInternal(): void;
   onAuthorized(result: ExternalAuthorizeResult): void;
@@ -61,7 +62,7 @@ function containTab(dialog: HTMLElement, event: KeyboardEvent) {
   else if (!event.shiftKey && focused === last) { event.preventDefault?.(); first.focus?.(); }
 }
 
-export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piece, proposal, repositories, sourceCaseRef, busy, onClose, onChooseInternal, onAuthorized }: ExternalDispatchDrawerProps) {
+export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piece, proposal, repositories, sourceCaseRef, busy, factsVersion, onClose, onChooseInternal, onAuthorized }: ExternalDispatchDrawerProps) {
   const [summary, setSummary] = useState(proposal?.summary ?? piece);
   const [goal, setGoal] = useState(proposal?.goal ?? '');
   const [scope, setScope] = useState(proposal?.scope ?? piece);
@@ -168,7 +169,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
       })
       .catch(fault => { if (!controller.signal.aborted && sequence === factsSequence.current && (fault as Error).name !== 'AbortError') setOptionsError(externalDispatchErrorText(fault)); });
     return () => controller.abort();
-  }, [open, projectId, taskId, retryNonce, factsNonce]);
+  }, [open, projectId, taskId, retryNonce, factsNonce, factsVersion]);
 
   // Issue #167 R3：复用既有连接变更事件，只重新读取本机授权事实（不触发 GitHub 进度读取或自动模型）。
   useEffect(() => {
