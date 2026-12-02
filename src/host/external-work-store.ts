@@ -148,7 +148,7 @@ function parseDisclosures(value: unknown): NonNullable<WorkGrant['disclosures']>
 
 function parseMemberPackPolicy(value: unknown, grant: WorkGrant): NonNullable<WorkGrant['memberPackPolicy']> {
   if (!externalRecord(value)) throw new ExternalWorkError('external_record_invalid', 503);
-  externalKeys(clean(value), ['contractVersion', 'enterpriseId', 'projectId', 'taskId', 'scopeMode', 'permissionDigest', 'grantIds', 'effectiveValidUntil', 'bindingConnectionId', 'bindingAccountId', 'bindingRevision']);
+  externalKeys(clean(value), ['contractVersion', 'enterpriseId', 'projectId', 'taskId', 'scopeMode', 'permissionDigest', 'grantIds', 'effectiveValidUntil', 'bindingConnectionId', 'bindingAccountId', 'bindingRevision', 'bindingSelectionDigest']);
   if (value.contractVersion !== 1 || value.scopeMode !== 'deny-detail') throw new ExternalWorkError('external_record_invalid', 503);
   const enterpriseId = externalId(value.enterpriseId);
   const projectId = externalId(value.projectId);
@@ -160,6 +160,7 @@ function parseMemberPackPolicy(value: unknown, grant: WorkGrant): NonNullable<Wo
   const bindingConnectionId = externalId(value.bindingConnectionId);
   const bindingAccountId = externalText(value.bindingAccountId, 100);
   const bindingRevision = externalRevision(value.bindingRevision);
+  const bindingSelectionDigest = value.bindingSelectionDigest === undefined ? undefined : externalHash(value.bindingSelectionDigest);
   if (
     enterpriseId !== grant.enterpriseId
     || projectId !== grant.projectId
@@ -184,6 +185,7 @@ function parseMemberPackPolicy(value: unknown, grant: WorkGrant): NonNullable<Wo
     bindingConnectionId,
     bindingAccountId,
     bindingRevision,
+    ...(bindingSelectionDigest ? { bindingSelectionDigest } : {}),
   };
 }
 

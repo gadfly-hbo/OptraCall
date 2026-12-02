@@ -76,6 +76,12 @@ export function TaskWorkModeCard({ projectId, taskId, proposal, proposalState, p
     return () => controller.abort();
     // onSummary is a state setter from the parent; it stays stable across renders.
   }, [projectId, taskId, nonce, refreshToken]);
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.addEventListener !== 'function') return;
+    const refresh = () => setNonce(value => value + 1);
+    window.addEventListener('optracall:service-connections-changed', refresh);
+    return () => window.removeEventListener('optracall:service-connections-changed', refresh);
+  }, []);
   const activeWorks = view?.works.filter(work => work.status !== 'cancelled') ?? [];
   const latest = activeWorks[activeWorks.length - 1];
   const restrictedMemberPack = memberPackPolicy?.restricted === true;
@@ -98,7 +104,7 @@ export function TaskWorkModeCard({ projectId, taskId, proposal, proposalState, p
       {status
         ? <span className="ed-pill" data-tone={status.tone}>{status.label}</span>
         : restrictedMemberPack
-          ? <span className="ed-pill" data-tone={memberPackPolicy.allowed ? 'green' : 'red'}>{memberPackPolicyReasonText(memberPackPolicy)}</span>
+          ? <span className="ed-pill" data-tone={memberPackPolicy.allowed ? (memberPackPolicy.hasHostBinding ? 'green' : 'amber') : 'red'}>{memberPackPolicyReasonText(memberPackPolicy)}</span>
           : view?.internalChoice
             ? <span className="ed-pill" data-tone="gray">内部继续</span>
             : <span className="ed-pill" data-tone="gray">可自主选择</span>}

@@ -38,6 +38,7 @@ export type ExternalWorkMemberPackPolicy = {
   bindingConnectionId: string;
   bindingAccountId: string;
   bindingRevision: number;
+  bindingSelectionDigest?: string;
 };
 
 export type WorkGrant = {

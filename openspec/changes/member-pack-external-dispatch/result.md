@@ -56,20 +56,30 @@
   - 非受影响模块的其余全库测试文件（200+ 文件单命令执行超过 10 分钟工具超时中断）：完整全库 `npm run check` 由 PM 开 PR 后的 GitHub Actions CI 全量执行。
   - 非作者完整独立复核、真实产品三宽亮暗截图向用户展示确认、PR 创建、PR head CI、squash 合并与 main push CI：**待 PM 审核与后续阶段执行**（领取方不开 PR、不合并）。
 
-## 4. 本地验证记录（保留原结果与复测）
+## 4. 历史候选与 R1 返工记录（保留原候选 `5c0c8d2` 与 PM 首审结论）
 
-1. `npm run check:agent-sessions`：**PASS**（`Agent session integration boundary and pinned SDK materials: PASS`）。
-2. `npm run build`（`tsc --noEmit && node scripts/frontend.mjs build && node scripts/stamp-build.mjs`）：
-   - 初次新增 `tests/member-pack-external-dispatch.test.ts` 后 `tsc --noEmit` 报 4 处测试文件类型严格告警（未改动生产代码）；修复测试文件类型标注后重跑：**PASS**（exit 0）。
-3. `npm audit --audit-level=high`：**PASS**（exit 0；0 high/critical；仅 2 项 moderate 位于锁定依赖 `@earendil-works/pi-coding-agent@1.4.0` -> `minimatch`，按约束未升级官方包）。
-4. `node --test tests/member-pack-external-dispatch.test.ts`：**4/4 PASS**（0 fail）。
-5. `node --test tests/member-operations-pack-runtime.test.ts`：
-   - 初次与其他两个重测试批次并发执行时，受 CPU 争抢影响 2 项真实 Pi SDK 长用例超时/抖动失败（`R1/R2/R4/R5` 180s 超时与 `R2 (Round-8)`）；
-   - 单独顺序重跑：**4/4 PASS**（0 fail，191s）。
-6. `node --test tests/member-operations-pack.test.ts tests/member-operations-pack-host.test.ts tests/member-operations-pack-ui.test.ts tests/member-pack-external-dispatch.test.ts tests/agent-sessions.test.ts`：**49/49 PASS**（0 fail）。
-7. `node --test tests/external-*.test.ts`：**505/505 PASS**（0 fail）。
-8. `node --test tests/service-connection*.test.ts`：**191/191 PASS**（0 fail）。
+- **原候选 `5c0c8d24ed06bbf7531e759fa9ecffe8bcc597e6`（PM 首审 REQUEST_CHANGES，[#issuecomment-7337860296](https://github.com/gadfly-hbo/OptraCall/issues/176#issuecomment-7337860296)）**：
+  - PM 独立运行完整 `npm run check` 为 4450 总 / 4249 PASS / 0 FAIL / 201 条件 SKIP，构建与 high 审计通过，但独立复核发现 5 项 P1（F1–F5）与 2 项 P2（F6–F7）；同时指出原回执所写 `tests/member-operations-pack.test.ts` 文件名有误（仓库实际为 `tests/member-operations-pack-store.test.ts`，原命令 `node --test` 未匹配该不存在路径，特此更正并保留原记录）。
+- **R1 返工逐项关闭（续接自 `5c0c8d24ed06bbf7531e759fa9ecffe8bcc597e6`，基线 main 仍为 `8bb498fcbc0a756c7a4b7646b000cfb8c3680594`）**：
+  - **F1（P1）**：`src/agent/project-runtime.ts` 新增显式 `memberPackExternalWorkAllowed?: boolean` 并在 `externalWorkEnabled` 放行 Host 显式授权的窄 port，同时保持未显式授权的受限 Runtime 仍 fail-closed 且 `serviceConnectionsEnabled` 保持禁用；`src/host/server.ts` 仅在受限任务启用且具备有效资格时传入 `memberPackExternalWorkAllowed: true`。已补真实 Pi `ProjectAgent` 测试验证 5 个工具注册与个人连接禁用。
+  - **F2（P1）**：`ExternalDispatchDrawer.tsx` 新增独立工单标题/摘要输入（`id="ed-summary"`，不以 `scope` 覆盖 `summary`）；Host 新增只读 `POST .../external-dispatch/preview-outbound`（`ExternalDispatch.previewOutbound`）调用同一 `renderExternalWorkIssue` 返回完整出站标题、正文、UTF-8 字节数与 SHA-256；受限零摘录确认强制展示并回传 `confirmedOutbound`，`ExternalDispatch.authorize` 在落账前逐字节复算 SHA-256 核对，任何不一致以 `external_outbound_preview_mismatch`（409）零副作用拒绝。
+  - **F3（P1）**：`src/host/server.ts` 新增 `maskCloudPullView`，在 `GET /external-dispatch`、`GET /external-dispatch/works/:id/pull`、`GET /external-dispatch/deliveries` 与 `assets` 中于 `contentMasked=true` 时彻底清空 `deliveryPreservation`/`files`/`cloudPull.lastSuccess.deliveries`/`preserve` 并在异步 I/O 后再次核对可读性；`ExternalDispatch.summarize()` 在全部异步 I/O 末端重核 `memberPackPolicy` 封堵并发撤权窗口；`ProjectStore` 新增递增 `externalDispatchBindingRevision`，`evaluateMemberPackDispatchPolicy` 计算 `bindingSelectionDigest` 并冻结入 `WorkGrant.memberPackPolicy` 及 `policyFingerprint`，任何绑定选择变更立即退役旧工单可读性。
+  - **F4（P1）**：`src/host/external-cloud-pull.ts` 将 `auditOnly` 前置至读取评论与投影交付之前；`auditOnly` 模式下无 `unknown` 取消发布时零 `get_comments` 调用，绝不调用 `projectDeliveries` / `#saveCloudEvents` / `#preserve` / `#onDeliveryPulled`，快照与持久台账恒为 `deliveries: []`（仅保留原锚点核对、有限 `cancel` 触发与取消回执审计），并在并发撤权窗口再次复核。
+  - **F5（P1）**：`GET .../dispatch-options` 为受限任务返回已核验的 `availableGithubConnections`（仅安全元信息，零凭据）；`ExternalDispatchDrawer.tsx` 提供抽屉内 Host 外派连接绑定/切换/解绑控件调用 `PUT .../external-dispatch/binding`（不手填 ID/凭据、不引导启用被禁的个人账号工具）；`memberPackPolicyReasonText` 与 `TaskWorkModeCard.tsx` 准确区分「已获外派资格 · 待绑定 Host 连接」（amber）与「资格齐备（零摘录外派）」（green）。
+  - **F6（P2）**：`ExternalDispatchDrawer.tsx` 仅在切换 `(projectId, taskId)` 时重置草稿，同纪元取消重开保留草稿；当 `permissionDigest` 或 `bindingSelectionDigest` 变更时，显示退役保全提示 `ed-draft-retired-notice`、清空活跃表单且绝不自动重载旧 `proposal`。
+  - **F7（P2）**：`src/host/server.ts` 将 `memberPackExternalDispatchEnabled` 默认改为 `false`（`=== true` 才启用）；`src/host/main.ts` 新增 `--enable-member-pack-external-dispatch` 显式启用开关并保留 `--disable-member-pack-external-dispatch` 显式关闭/回退；真实 Host 三对照测试（`omitted=false / false=false / true=true`）已通过。
 
-## 5. 回退方式
+## 5. R1 本地验证记录
 
-启动 Host 时附加 `--disable-member-pack-external-dispatch`（或测试传入 `memberPackExternalDispatchEnabled: false`）：立即关闭受限会员包消费项目的新建外派与受限读取资格，保留已证安全收口、普通项目与建设 owner 原合同、已有历史数据与原件，以及撤权后的有限 `cancel` 与 `auditOnly` 拉取；不覆盖或删除任何数据。
+1. `npm run check:agent-sessions`：**PASS**。
+2. `npm run build`（`tsc --noEmit && node scripts/frontend.mjs build && node scripts/stamp-build.mjs`）：**PASS**。
+3. `npm audit --audit-level=high`：**PASS**（0 high/critical；仅锁定 Pi `1.4.0` 依赖内 2 项 moderate）。
+4. `node --test tests/member-pack-external-dispatch.test.ts`：**8/8 PASS**（覆盖原 AC02–AC11 与 R1 F1/F2/F3/F4/F5/F7 因果反例及正向闭环）。
+5. `node --test tests/external-agent-port-host.test.ts tests/external-dispatch-facts-ui.test.ts tests/external-dispatch-ui.test.ts tests/external-dispatch-v2-ui.test.ts`：**59/59 PASS**。
+6. `node --test tests/member-operations-pack-store.test.ts tests/member-operations-pack-host.test.ts tests/member-operations-pack-ui.test.ts tests/agent-sessions.test.ts`：**56/56 PASS**（0 fail）。
+
+## 6. 启用与回退方式
+
+- **默认状态（默认关闭）**：省略参数或未启用时，受限会员包消费项目不能新建零摘录外派（`member_pack_external_dispatch_disabled`），但保留普通项目与建设 owner 原合同，以及已有工单的有限 `cancel` 与 `auditOnly` 审计拉取。
+- **显式启用**：启动 Host 时附加 `--enable-member-pack-external-dispatch`（或配置 `memberPackExternalDispatchEnabled: true`）。
+- **显式回退**：去掉启用参数或附加 `--disable-member-pack-external-dispatch`（`memberPackExternalDispatchEnabled: false`），不覆盖或删除任何数据。

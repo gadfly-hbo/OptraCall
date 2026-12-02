@@ -9,6 +9,7 @@ import type {
 } from './external-work-types.ts';
 import type { ExternalStopRequestRecord, ExternalStopRequestStatus, ExecutorAttempt, ExternalWorkStore } from './external-work-store.ts';
 import type { ExternalPublisher, PublishAction, PublishResult } from './external-publish.ts';
+import { renderExternalWorkIssue } from './external-work-issue.ts';
 import type { CloudReceiverContext } from './cloud-work-receiver/types.ts';
 import { TERMINAL_CLOUD_WORK_PHASES } from './cloud-work-receiver/types.ts';
 
@@ -60,7 +61,7 @@ export type MemberPackDispatchPolicyContext = {
   permissionDigest: string;
   grantIds: string[];
   effectiveValidUntil: string | null;
-  binding?: { connectionId: string; accountId: string; revision: number; repositories: readonly string[] } | null;
+  binding?: { connectionId: string; accountId: string; revision: number; selectionDigest?: string; repositories: readonly string[] } | null;
 };
 
 export function evaluateWorkMemberPackReadability(
@@ -97,6 +98,7 @@ export function evaluateWorkMemberPackReadability(
     || mp.bindingConnectionId !== policyCtx.binding.connectionId
     || mp.bindingAccountId !== policyCtx.binding.accountId
     || mp.bindingRevision !== policyCtx.binding.revision
+    || (mp.bindingSelectionDigest !== undefined && mp.bindingSelectionDigest !== policyCtx.binding.selectionDigest)
     || !policyCtx.binding.repositories.some(repo => repo.toLowerCase() === grant.repository.stableId.toLowerCase())
   ) {
     return { readable: false, reason: 'member_pack_binding_changed', restricted: true };
@@ -106,6 +108,22 @@ export function evaluateWorkMemberPackReadability(
   }
   return { readable: true, restricted: true };
 }
+
+export type ConfirmedOutboundPreview = {
+  workId: string;
+  grantId: string;
+  validFrom: string;
+  validUntil: string;
+  bodySha256: string;
+};
+
+export type ExternalOutboundPreviewResult = {
+  title: string;
+  body: string;
+  bodySha256: string;
+  bodyBytes: number;
+  confirmedOutbound: ConfirmedOutboundPreview;
+};
 
 export type ExternalGrantInput = {
   goal: string;
@@ -136,6 +154,8 @@ export type ExternalGrantInput = {
   allowedGitHubAccounts?: string[];
   /** v2: the exact texts allowed to leave for GitHub, with source refs and UTF-8 sha256; empty is valid. */
   disclosures?: ExternalDisclosure[];
+  /** Issue #176 F2: optional Host-generated outbound preview anchor verified byte-for-byte on authorize. */
+  confirmedOutbound?: ConfirmedOutboundPreview;
 };
 
 type NormalizedGrant = {
@@ -364,13 +384,12 @@ export class ExternalDispatch {
   /** Read-only per-task summary for Task cards / project rows / Case rows. */
   async summarize(projectId: string, taskId: string): Promise<ExternalTaskSummary> {
     const owner = this.#owner(projectId, taskId);
-    const [works, choice, policyCtx] = await Promise.all([
+    const [works, choice, initialPolicyCtx] = await Promise.all([
       this.#store.listWorks({ projectId: owner.projectId, taskId: owner.taskId }),
       this.#store.getInternalChoice(owner.projectId, owner.taskId),
       this.#memberPackPolicy ? this.#memberPackPolicy(owner.projectId, owner.taskId) : Promise.resolve(null),
     ]);
-    const entries: ExternalWorkSummaryEntry[] = [];
-    for (const work of works) {
+    const rows = await Promise.all(works.map(async work => {
       const [grant, publications, claims, deliveries, reviews] = await Promise.all([
         this.#store.getGrant(work.grantId),
         this.#store.listPublications(work.workId),
@@ -378,8 +397,19 @@ export class ExternalDispatch {
         this.#store.listDeliveries(work.workId),
         this.#store.listReviews(work.workId),
       ]);
-      const readability = evaluateWorkMemberPackReadability(work, grant, policyCtx);
-      const masked = readability.restricted && !readability.readable;
+      return { work, grant, publications, claims, deliveries, reviews };
+    }));
+    // Issue #176 F3: re-check memberPackPolicy AFTER all async I/O so concurrent revocation during I/O
+    // immediately masks summary/review fields before returning.
+    const finalPolicyCtx = this.#memberPackPolicy ? await this.#memberPackPolicy(owner.projectId, owner.taskId) : initialPolicyCtx;
+    const entries: ExternalWorkSummaryEntry[] = [];
+    for (const { work, grant, publications, claims, deliveries, reviews } of rows) {
+      const initialReadability = evaluateWorkMemberPackReadability(work, grant, initialPolicyCtx);
+      const finalReadability = evaluateWorkMemberPackReadability(work, grant, finalPolicyCtx);
+      const restricted = initialReadability.restricted || finalReadability.restricted;
+      const readable = initialReadability.readable && finalReadability.readable;
+      const maskReason = !finalReadability.readable ? finalReadability.reason : initialReadability.reason;
+      const masked = restricted && !readable;
       const activeClaim = claims.find(claim => claim.status === 'active' && claim.revision === work.revision);
       const lastReview = reviews.length ? reviews[reviews.length - 1]! : null;
       entries.push({
@@ -395,7 +425,7 @@ export class ExternalDispatch {
         deliveryCount: deliveries.length,
         reviewCount: reviews.length,
         latestReview: lastReview ? { decision: lastReview.decision, reason: masked ? '' : lastReview.reason, createdAt: lastReview.createdAt } : null,
-        ...(readability.restricted ? { contentMasked: masked, policyMatched: readability.readable, ...(masked && readability.reason ? { maskReason: readability.reason } : {}) } : {}),
+        ...(restricted ? { contentMasked: masked, policyMatched: readable, ...(masked && maskReason ? { maskReason } : {}) } : {}),
       });
     }
     return { projectId: owner.projectId, taskId: owner.taskId, internalChoice: choice?.decidedAt ?? null, works: entries };
@@ -545,9 +575,33 @@ export class ExternalDispatch {
       }
     }
     const now = this.#now();
-    const stamp = new Date(now).toISOString();
+    let stamp = new Date(now).toISOString();
+    let grantId: string = randomUUID();
+    let workId: string = randomUUID();
+    const confirmed = grantInput.confirmedOutbound;
+    if (confirmed !== undefined) {
+      if (
+        typeof confirmed !== 'object' || confirmed === null
+        || typeof confirmed.workId !== 'string' || !/^[a-f0-9-]{36}$/i.test(confirmed.workId)
+        || typeof confirmed.grantId !== 'string' || !/^[a-f0-9-]{36}$/i.test(confirmed.grantId)
+        || typeof confirmed.validFrom !== 'string' || !Number.isFinite(Date.parse(confirmed.validFrom))
+        || typeof confirmed.validUntil !== 'string' || confirmed.validUntil !== normalized.validUntil
+        || typeof confirmed.bodySha256 !== 'string' || !/^[a-f0-9]{64}$/.test(confirmed.bodySha256)
+      ) {
+        throw new ExternalWorkError('external_outbound_preview_mismatch', 409);
+      }
+      if (Math.abs(now - Date.parse(confirmed.validFrom)) > 30 * 60_000) {
+        throw new ExternalWorkError('external_outbound_preview_mismatch', 409);
+      }
+      if (await this.#store.getWork(confirmed.workId) || await this.#store.getGrant(confirmed.grantId)) {
+        throw new ExternalWorkError('external_outbound_preview_mismatch', 409);
+      }
+      stamp = confirmed.validFrom;
+      grantId = confirmed.grantId;
+      workId = confirmed.workId;
+    }
     const grant: WorkGrant = {
-      grantId: randomUUID(),
+      grantId,
       grantVersion: 1,
       projectId: owner.projectId,
       taskId: owner.taskId,
@@ -587,11 +641,12 @@ export class ExternalDispatch {
           bindingConnectionId: finalMemberPolicy.binding.connectionId,
           bindingAccountId: finalMemberPolicy.binding.accountId,
           bindingRevision: finalMemberPolicy.binding.revision,
+          ...(finalMemberPolicy.binding.selectionDigest ? { bindingSelectionDigest: finalMemberPolicy.binding.selectionDigest } : {}),
         };
       }
     }
     const work: ExternalWork = {
-      workId: randomUUID(),
+      workId,
       projectId: owner.projectId,
       taskId: owner.taskId,
       revision: 1,
@@ -605,7 +660,90 @@ export class ExternalDispatch {
       updatedAt: stamp,
     };
     if (normalized.targetExecutor !== undefined) work.targetExecutor = normalized.targetExecutor;
+    if (confirmed !== undefined) {
+      if (grant.protocol !== 'optracall-work/v2') throw new ExternalWorkError('external_outbound_preview_mismatch', 409);
+      const rendered = renderExternalWorkIssue(grant, work, 1, 'issue-create');
+      const renderedSha = createHash('sha256').update(rendered, 'utf8').digest('hex');
+      if (renderedSha !== confirmed.bodySha256) throw new ExternalWorkError('external_outbound_preview_mismatch', 409);
+    }
     return this.#store.createGrantWithWork(grant, work);
+  }
+
+  /**
+   * Issue #176 F2: Read-only preview of the exact outbound Issue title, body, UTF-8 byte length,
+   * and SHA-256 produced by the real renderExternalWorkIssue renderer. Zero side effects.
+   */
+  async previewOutbound(projectId: string, taskId: string, grantInput: ExternalGrantInput): Promise<ExternalOutboundPreviewResult> {
+    const owner = this.#owner(projectId, taskId);
+    const normalized = this.#normalizeGrantInput(grantInput);
+    if (normalized.protocol !== 'optracall-work/v2') throw new ExternalWorkError('external_v2_protocol_required', 400);
+    const memberPolicy = this.#memberPackPolicy ? await this.#memberPackPolicy(owner.projectId, owner.taskId) : null;
+    if (memberPolicy?.restricted) {
+      if (!memberPolicy.allowed || memberPolicy.scopeMode !== 'deny-detail') {
+        throw new ExternalWorkError('external_profile_forbidden', 403);
+      }
+      if (normalized.assetRefs.length > 0 || normalized.inputs.length > 0 || (normalized.disclosures?.length ?? 0) > 0) {
+        throw new ExternalWorkError('external_zero_excerpt_required', 403);
+      }
+      if (memberPolicy.effectiveValidUntil && Date.parse(normalized.validUntil) > Date.parse(memberPolicy.effectiveValidUntil)) {
+        throw new ExternalWorkError('external_grant_exceeds_project_authority', 400);
+      }
+    }
+    if (this.#enterpriseDirectory) {
+      const enterprise = this.#enterpriseDirectory.get(normalized.enterpriseId!);
+      if (!enterprise) throw new ExternalWorkError('external_enterprise_not_found', 400);
+      normalized.enterprise = enterprise.name;
+    }
+    const stamp = new Date(this.#now()).toISOString();
+    const grantId = randomUUID();
+    const workId = randomUUID();
+    const grant: WorkGrant = {
+      grantId,
+      grantVersion: 1,
+      projectId: owner.projectId,
+      taskId: owner.taskId,
+      goal: normalized.goal,
+      scope: normalized.scope,
+      forbidden: normalized.forbidden,
+      allowedExecutors: normalized.allowedExecutors,
+      repository: normalized.repository,
+      assetRefs: normalized.assetRefs,
+      enterprise: normalized.enterprise,
+      validFrom: stamp,
+      validUntil: normalized.validUntil,
+      resourcePolicy: normalized.resourcePolicy,
+      autoResumeAllowed: normalized.autoResumeAllowed,
+      createdAt: stamp,
+      protocol: 'optracall-work/v2',
+      enterpriseId: normalized.enterpriseId!,
+      connection: normalized.connection!,
+      allowedGitHubAccounts: normalized.allowedGitHubAccounts!,
+      disclosures: normalized.disclosures!,
+    };
+    const work: ExternalWork = {
+      workId,
+      projectId: owner.projectId,
+      taskId: owner.taskId,
+      revision: 1,
+      summary: normalized.summary,
+      deliveryCriteria: normalized.deliveryCriteria,
+      inputs: normalized.inputs,
+      grantId,
+      grantVersion: 1,
+      status: 'authorized',
+      createdAt: stamp,
+      updatedAt: stamp,
+    };
+    const body = renderExternalWorkIssue(grant, work, 1, 'issue-create');
+    const bodySha256 = createHash('sha256').update(body, 'utf8').digest('hex');
+    const bodyBytes = Buffer.byteLength(body, 'utf8');
+    return {
+      title: `[OptraCall 外派工单] ${work.summary}`,
+      body,
+      bodySha256,
+      bodyBytes,
+      confirmedOutbound: { workId, grantId, validFrom: stamp, validUntil: normalized.validUntil, bodySha256 },
+    };
   }
 
   /**

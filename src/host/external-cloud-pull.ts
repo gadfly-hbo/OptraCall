@@ -257,6 +257,9 @@ export class ExternalCloudPull {
 
       { const cp = await checkpoint(); if (cp) return cp; }
 
+      const checkAuditOnly = async (): Promise<boolean> => (this.#auditOnly ? Boolean(await this.#auditOnly(owner.projectId, owner.taskId, workId)) : false);
+      let isAuditOnly = await checkAuditOnly();
+
       // A lost create response has no Issue anchor yet. This explicit pull may
       // recover it through bounded, repo-scoped reads; it never retries create.
       if (!anchor && this.#reconcilePublication) {
@@ -288,7 +291,8 @@ export class ExternalCloudPull {
           { const cp = await checkpoint(); if (cp) return cp; }
           for (const attempt of uncertain) await this.#reconcilePublication({ operationId: attempt.operationId, author: grant.connection!.accountId, probe: { search: async () => found } });
           anchor = (await store.listPublications(workId)).find(item => item.status === 'succeeded' && item.action === 'issue-create' && /^\d+$/.test(item.issueId ?? ''));
-          if (anchor && this.#auditOnly && await this.#auditOnly(owner.projectId, owner.taskId, workId)) {
+          isAuditOnly = isAuditOnly || await checkAuditOnly();
+          if (anchor && isAuditOnly) {
             try { await this.#onAnchorReconciledWhileAuditOnly?.({ projectId: owner.projectId, taskId: owner.taskId, workId }); } catch { /* Finite cancel failure is recorded in stopRequest; pull continues auditing status. */ }
           }
         }
@@ -307,16 +311,24 @@ export class ExternalCloudPull {
       if (String(issue.user.id) !== register.publisherAccountId) return await fail('account_changed');
       { const cp = await checkpoint(); if (cp) return cp; }
 
+      isAuditOnly = isAuditOnly || await checkAuditOnly();
+      const latestPublications = await store.listPublications(workId);
+      const unknownCancels = latestPublications.filter(item => item.status === 'unknown' && item.control?.kind === 'cancel');
+
       // —— 评论读取（≤5 页×100，显式分页，非默认循环）——
+      // Issue #176 F4/AC11: in auditOnly mode, NEVER fetch issue comments for new delivery bodies/refs;
+      // only fetch bounded comments if an unknown cancel publication needs hash-only reconciliation.
       const comments: CloudIssueComment[] = [];
-      for (let page = 1; page <= MAX_COMMENT_PAGES; page += 1) {
-        const payload = await doRead({ repositoryId, tool: 'issue_read', issueNumber, method: 'get_comments', page, perPage: PER_PAGE });
-        const batch = mapComments(payload);
-        comments.push(...batch);
-        { const cp = await checkpoint(); if (cp) return cp; }
-        if (batch.length < PER_PAGE) break; // 末页
+      if (!isAuditOnly || unknownCancels.length > 0) {
+        for (let page = 1; page <= MAX_COMMENT_PAGES; page += 1) {
+          const payload = await doRead({ repositoryId, tool: 'issue_read', issueNumber, method: 'get_comments', page, perPage: PER_PAGE });
+          const batch = mapComments(payload);
+          comments.push(...batch);
+          { const cp = await checkpoint(); if (cp) return cp; }
+          if (batch.length < PER_PAGE) break; // 末页
+        }
       }
-      state.comments = comments.length;
+      state.comments = isAuditOnly ? 0 : comments.length;
 
       // —— 云端可信状态读取与证明（item 4）——
       // Full immutable Git and job/signature facts come from the same original
@@ -362,8 +374,11 @@ export class ExternalCloudPull {
         for (const pull of await store.listCloudPulls()) if (pull.lastSuccess?.proofStatus === 'verified' && pull.lastSuccess.trustDomain === trustDomain) historicalHeads.add(pull.lastSuccess.cloudTipCommit ?? pull.lastSuccess.cloudStateCommit);
         for (const head of historicalHeads) if (!await cloudAncestorOrSelf(adapter, cloudTipCommit, head)) return await fail('cloud_history_changed');
       }
-      const deliveries = projectDeliveries(cloudState, cloudStateCommit);
-      if (proofStatus === 'verified' && receiver) for (const delivery of deliveries) {
+
+      // Re-evaluate auditOnly right before projecting deliveries or writing any local state.
+      isAuditOnly = isAuditOnly || await checkAuditOnly();
+      const deliveries: CloudPullSnapshotDelivery[] = isAuditOnly ? [] : projectDeliveries(cloudState, cloudStateCommit);
+      if (!isAuditOnly && proofStatus === 'verified' && receiver) for (const delivery of deliveries) {
         const receipt = cloudState.receipts.find(item => item.action === 'deliver' && item.deliveryId === delivery.deliveryId && item.seq === delivery.seq);
         if (!receipt) return await fail('cloud_proof_unproven');
         const original = await findCommitBySeq(adapter, cloudTipCommit, receipt.seq, { repository: cloudState.repository, issue: issueNumber, workId, requestId: receipt.requestId, requestHash: receipt.requestHash, receipt });
@@ -381,6 +396,10 @@ export class ExternalCloudPull {
       if (!freshBinding || freshBinding.accountId !== binding.accountId || freshBinding.connectionId !== binding.connectionId) return await fail('account_changed');
       { const cp = await checkpoint(); if (cp) return cp; }
 
+      // Re-check auditOnly once more after all network I/O before local persistence.
+      isAuditOnly = isAuditOnly || await checkAuditOnly();
+      const finalDeliveries: CloudPullSnapshotDelivery[] = isAuditOnly ? [] : deliveries;
+
       if (proofStatus === 'verified' && trustDomain) {
         try { await store.advanceCloudHead(trustDomain, cloudTipCommit, sharedHead); }
         catch (error) { if (error instanceof ExternalWorkError && error.code === 'external_cloud_history_changed') return await fail('cloud_history_changed'); throw error; }
@@ -388,12 +407,13 @@ export class ExternalCloudPull {
       }
 
       // —— 去重保存云端事件（item 6）+ UNKNOWN 只读核定（item 11）——
-      const eventsSaved = proofStatus === 'verified' ? await this.#saveCloudEvents(owner, workId, roundId, cloudState) : { saved: 0, duplicates: 0 };
-      state.events = cloudState.events.length;
+      // In auditOnly mode, do NOT save delivery cloud events into the inbox ledger.
+      const eventsSaved = !isAuditOnly && proofStatus === 'verified' ? await this.#saveCloudEvents(owner, workId, roundId, cloudState) : { saved: 0, duplicates: 0 };
+      state.events = isAuditOnly ? 0 : cloudState.events.length;
       state.saved = eventsSaved.saved;
       state.duplicates = eventsSaved.duplicates;
 
-      await this.#reconcileUnknowns(workId, repositoryId, issueNumber, publications, issue, comments);
+      await this.#reconcileUnknowns(workId, repositoryId, issueNumber, isAuditOnly ? unknownCancels : latestPublications, issue, comments);
       { const cp = await checkpoint(); if (cp) return cp; }
 
       // —— 构造快照投影（item 6/9）——
@@ -403,19 +423,19 @@ export class ExternalCloudPull {
         cloudStateCommit, cloudTipCommit, ...(trustDomain ? { trustDomain } : {}), cloudSeq: cloudState.seq,
         cloudAcceptedAt: cloudState.lastWriter?.acceptedAt ?? null,
         phase: cloudState.phase, revision: cloudState.revision,
-        claim: cloudState.claim && cloudState.claim.status === 'active'
+        claim: isAuditOnly ? null : (cloudState.claim && cloudState.claim.status === 'active'
           ? { claimId: cloudState.claim.claimId, principal: cloudState.claim.principal, epoch: cloudState.claim.epoch, leaseDeadline: cloudState.claim.leaseDeadline, status: cloudState.claim.status }
-          : null,
+          : null),
         proofStatus, ...(proofReason === undefined ? {} : { proofReason }),
-        deliveries,
-        controlReceipts: cloudState.receipts.filter(item => ['review', 'cancel', 'supplement'].includes(item.action)).map(item => ({ requestId: item.requestId, requestHash: item.requestHash, principal: item.principal, outcome: item.outcome, ...(item.revision === undefined ? {} : { revision: item.revision }), ...(item.reason === undefined ? {} : { reason: item.reason }) })),
+        deliveries: finalDeliveries,
+        controlReceipts: cloudState.receipts.filter(item => (isAuditOnly ? ['cancel'] : ['review', 'cancel', 'supplement']).includes(item.action)).map(item => ({ requestId: item.requestId, requestHash: item.requestHash, principal: item.principal, outcome: item.outcome, ...(item.revision === undefined ? {} : { revision: item.revision }), ...(item.reason === undefined ? {} : { reason: item.reason }) })),
         counts: { requests: state.requests, comments: state.comments, events: state.events, saved: state.saved, duplicates: state.duplicates },
       };
 
       const attempt: CloudPullAttempt = { roundId, status: 'succeeded', startedAt, finishedAt, requests: state.requests };
       const outcome = await finish(attempt, snapshot);
 
-      const auditOnlyAfterSnapshot = this.#auditOnly ? await this.#auditOnly(owner.projectId, owner.taskId, workId) : false;
+      const auditOnlyAfterSnapshot = isAuditOnly || await checkAuditOnly();
 
       // v0.5 E06（spec §6.3/§7、AB11/AB12）：仅在快照 finish 成功之后、同一次点击内做本地字节保全，
       // 但状态分离——保全失败绝不影响已保存的快照，快照成功也不代表保全成功。把本轮已读到的可信
@@ -436,7 +456,7 @@ export class ExternalCloudPull {
       // v0.5 E08（spec §7 L135）：拉取本身不创建模型会话；对新保全且按时（preserved && !late）的交付
       // 触发 onDeliveryPulled（server 侧登记收件事实，并仅在 autoResumeAllowed=true 时通知原 owner）。
       if (!auditOnlyAfterSnapshot && outcome.status === 'succeeded' && proofStatus === 'verified' && this.#onDeliveryPulled) {
-        for (const deliveryId of await this.#preservedOnTimeDeliveryIds(workId, deliveries)) {
+        for (const deliveryId of await this.#preservedOnTimeDeliveryIds(workId, finalDeliveries)) {
           await this.#onDeliveryPulled({ workId, deliveryId });
         }
       }

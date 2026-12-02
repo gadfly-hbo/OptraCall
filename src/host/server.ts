@@ -235,7 +235,7 @@ function heartbeat(response: ServerResponse, intervalMs: number) {
 }
 
 export function createHost(options: { cwd: string; uiPorts: number[]; transportVersion: string; connectionTimeoutMs?: number; dataRoot?: string; projectsRoot?: string; staticUiRoot?: string; webSearchFetch?: typeof fetch; instanceId?: string; heartbeatIntervalMs?: number; caseDecisionsEnabled?: boolean; caseRelationsEnabled?: boolean; experienceLearningEnabled?: boolean; sapMethodsEnabled?: boolean; memberPackEnabled?: boolean; memberPackExternalDispatchEnabled?: boolean; goalDecompositionEnabled?: boolean; goalDecompositionPreCommitFault?: (goalId: string, operationId: string) => void; memberPackPublishHook?: import('./member-pack-host.ts').MemberPackHostOptions['publishAuthorityDependency']; resolveOperator?: (request: IncomingMessage) => import('./member-pack-host.ts').TrustedHostOperator; studioPython?: string; reviewAdmission?: ReviewAdmissionContract; externalMcp?: ExternalMcpHostConfig; externalCloudReceiverConfig?: (context?: CloudReceiverContext) => Promise<CloudWorkReceiverConfig | null>; externalCloudReceiverConfigured?: boolean; externalCloudReceiverConfigurationIssue?: string; externalPublicationProbe?: PublicationProbe; externalMaintenance?: { stagingCleanupIntervalMs?: number }; externalCloudReceiverReady?: (context?: CloudReceiverContext) => Promise<CloudReceiverReadiness> | CloudReceiverReadiness; semanticGraph?: { bindingFor: (projectId: string, taskId: string) => SemanticGraphBinding | undefined; configuration?: { enabled: boolean; configurationSha256: string; assets: readonly { projectId: string; snapshotId: string }[] } } }) {
-  const memberPackExternalDispatchEnabled = options.memberPackExternalDispatchEnabled !== false;
+  const memberPackExternalDispatchEnabled = options.memberPackExternalDispatchEnabled === true;
   const dataRoot = options.dataRoot ?? path.join(os.homedir(), '.optracall'), projectsRoot = options.projectsRoot ?? path.join(os.homedir(), 'OptraCallProjects');
   // v0.5 E06（spec §7、AB12、R2-02）：Host-only 保全文件读取接缝。只在 dataRoot/external-delivery 之下按
   // 台账内部 relativePath 读取精确字节（O_NOFOLLOW、路径穿越防护）；relativePath/dataRoot 绝不跨越 agent port。
@@ -792,8 +792,8 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       key: owner => keyOf(owner.project.id, owner.task.id),
       projectId: owner => owner.project.id,
       configuration: owner => availableConfiguration(owner.task.configuration.id, owner.task.configuration.revision),
-      policyFingerprint: owner => JSON.stringify([studio.memberPack.projectPermissionFingerprint(owner.project.id), serviceConnections.policyFingerprint(owner.task.serviceConnections), owner.task.externalDispatchBinding ? serviceConnections.policyFingerprint({ github: owner.task.externalDispatchBinding }) : '']),
-      policyCurrent: (owner, captured) => captured === JSON.stringify([studio.memberPack.projectPermissionFingerprint(owner.project.id), serviceConnections.policyFingerprint(owner.task.serviceConnections), owner.task.externalDispatchBinding ? serviceConnections.policyFingerprint({ github: owner.task.externalDispatchBinding }) : '']),
+      policyFingerprint: owner => JSON.stringify([studio.memberPack.projectPermissionFingerprint(owner.project.id), serviceConnections.policyFingerprint(owner.task.serviceConnections), owner.task.externalDispatchBinding ? serviceConnections.policyFingerprint({ github: owner.task.externalDispatchBinding }) : '', owner.task.externalDispatchBindingRevision ?? 0]),
+      policyCurrent: (owner, captured) => captured === JSON.stringify([studio.memberPack.projectPermissionFingerprint(owner.project.id), serviceConnections.policyFingerprint(owner.task.serviceConnections), owner.task.externalDispatchBinding ? serviceConnections.policyFingerprint({ github: owner.task.externalDispatchBinding }) : '', owner.task.externalDispatchBindingRevision ?? 0]),
       executionMode: async owner => {
         const memberScope = studio.memberPack.getProjectToolScope(owner.project.id);
         if (memberScope) return memberScope.osSandboxAvailable ? 'ordinary' : 'unmanaged';
@@ -898,7 +898,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
           await pair(project.id, task.id, true);
           context.signal.throwIfAborted();
           return { content: [{ type: 'text', text: result.text }], details: result.details };
-        }, semanticContext: semanticPort, externalWork: (!isRestrictedMemberPack || (memberPackExternalDispatchEnabled && studio.memberPack.evaluateExternalDispatchEligibility(project.id).allowed)) ? createExternalAgentPort({
+        }, semanticContext: semanticPort, ...(isRestrictedMemberPack && memberPackExternalDispatchEnabled && studio.memberPack.evaluateExternalDispatchEligibility(project.id).allowed ? { memberPackExternalWorkAllowed: true } : {}), externalWork: (!isRestrictedMemberPack || (memberPackExternalDispatchEnabled && studio.memberPack.evaluateExternalDispatchEligibility(project.id).allowed)) ? createExternalAgentPort({
           projectId: project.id,
           taskId: task.id,
           store: externalWorkStore,
@@ -2280,10 +2280,19 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
       const owner = await pair(projectId, taskId);
       const binding = resolveTaskExternalGithubBinding(owner.project, owner.task);
       if (binding && (await serviceConnections.store.validateBinding(binding)).available) {
+        const selectionDigest = createHash('sha256').update(JSON.stringify({
+          connectionId: binding.connectionId,
+          accountId: binding.accountId,
+          revision: binding.revision,
+          selectionRevision: owner.task.externalDispatchBindingRevision ?? 0,
+          repositories: [...(binding.repositories ?? [])].map(item => item.toLowerCase()).sort(),
+          scopes: [...(binding.scopes ?? [])].sort(),
+        })).digest('hex');
         bindingView = {
           connectionId: binding.connectionId,
           accountId: binding.accountId,
           revision: binding.revision,
+          selectionDigest,
           repositories: [...(binding.repositories ?? [])],
         };
       }
@@ -4496,10 +4505,29 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
             if (text !== null && offset > text.length) throw new RequestFault(400, 'external_delivery_read_invalid');
             json(response, 200, { deliveryId: delivery.deliveryId, logicalPath: entry.logicalPath, sha256: entry.sha256, bytes: entry.bytes, binary: text === null, text: text === null ? null : text.slice(offset, offset + 16000), offset, nextOffset: text !== null && offset + 16000 < text.length ? offset + 16000 : null }); return;
           }
-          const externalDispatchRoute = /^external-dispatch(?:\/(binding|authorize|choose-internal|pause-resume|resume-resume|deliveries|assets|asset-candidates|dispatch-options|disclosure-candidates|works\/([a-f0-9-]{36})\/(cancel|publish|reconcile|pull)))?$/.exec(operation ?? '');
+          const externalDispatchRoute = /^external-dispatch(?:\/(binding|preview-outbound|authorize|choose-internal|pause-resume|resume-resume|deliveries|assets|asset-candidates|dispatch-options|disclosure-candidates|works\/([a-f0-9-]{36})\/(cancel|publish|reconcile|pull)))?$/.exec(operation ?? '');
           if (externalDispatchRoute) {
             const dispatchOwner = await pair(projectId, taskId, request.method !== 'GET');
             const isRestrictedScope = Boolean(studio.memberPack.getProjectToolScope(projectId));
+            const maskCloudPullView = (
+              pull: { lastSuccess?: import('./external-work-types.ts').CloudPullSnapshot | null; lastAttempt: import('./external-work-types.ts').CloudPullAttempt | null; preserve?: import('./external-work-types.ts').CloudPreserveReport | null } | null | undefined,
+              masked: boolean,
+            ) => {
+              if (!pull) return null;
+              if (!masked) return { lastSuccess: pull.lastSuccess ?? null, lastAttempt: pull.lastAttempt, preserve: pull.preserve ?? null };
+              return {
+                lastSuccess: pull.lastSuccess
+                  ? {
+                      ...pull.lastSuccess,
+                      claim: null,
+                      deliveries: [],
+                      ...(pull.lastSuccess.controlReceipts ? { controlReceipts: pull.lastSuccess.controlReceipts } : {}),
+                    }
+                  : null,
+                lastAttempt: pull.lastAttempt,
+                preserve: null,
+              };
+            };
             const buildMemberPackPolicySummary = async () => {
               const eligibility = studio.memberPack.evaluateExternalDispatchEligibility(projectId);
               const policyCtx = await evaluateMemberPackDispatchPolicy(projectId, taskId);
@@ -4512,6 +4540,7 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                 enterpriseId: policyCtx.enterpriseId,
                 effectiveValidUntil: policyCtx.effectiveValidUntil,
                 permissionDigest: policyCtx.permissionDigest,
+                bindingSelectionDigest: policyCtx.binding?.selectionDigest ?? null,
                 zeroExcerptOnly: policyCtx.restricted,
                 hasHostBinding: Boolean(policyCtx.binding),
                 bindingAccountId: policyCtx.binding?.accountId ?? null,
@@ -4551,11 +4580,18 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
               // 只出保全状态与逻辑计数，绝不出 Host 私有 relativePath/dataRoot。
               const works = [];
               for (const work of summary.works) {
-                const masked = work.contentMasked === true;
                 const pull = pullByWork.get(work.workId);
-                const deliveries = await externalWorkStore.listDeliveries(work.workId);
-                const reviews = await externalWorkStore.listReviews(work.workId);
-                const deliveryPreservation = deliveries.map(delivery => {
+                const [deliveries, reviews, fullWork, grant, stopRequests] = await Promise.all([
+                  externalWorkStore.listDeliveries(work.workId),
+                  externalWorkStore.listReviews(work.workId),
+                  externalWorkStore.getWork(work.workId),
+                  externalWorkStore.getGrant(work.grantId),
+                  externalWorkStore.listStopRequests(work.workId),
+                ]);
+                // Issue #176 F3: re-check readability AFTER async I/O and scrub ALL delivery/file/pull details when masked.
+                const freshReadability = await externalDispatch.evaluateWorkReadability(projectId, taskId, work.workId);
+                const masked = work.contentMasked === true || (freshReadability.restricted && !freshReadability.readable);
+                const deliveryPreservation = masked ? [] : deliveries.map(delivery => {
                   // v0.5 E09：本地保全/核验分区所需加法字段——pulledAt（本地拉取）与 cloud.acceptedAt（云端接受）
                   // 分开；review 是该交付最近一次原 Agent 结论；bodyPreview 是评论真实正文前 200 字（Host 切片）。
                   // 绝不出 Host 私有 relativePath/dataRoot，也不合并云端与本地时间。
@@ -4565,16 +4601,14 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                     ...(delivery.preservationReason === undefined ? {} : { preservationReason: delivery.preservationReason }),
                     ...(delivery.pulledAt === undefined ? {} : { pulledAt: delivery.pulledAt }),
                     ...(delivery.cloud === undefined ? {} : { cloudAcceptedAt: delivery.cloud.acceptedAt }),
-                    review: latestReview ? { decision: latestReview.decision, reason: masked ? '' : latestReview.reason } : null,
-                    bodyPreview: masked ? null : (delivery.body ? delivery.body.text.slice(0, 200) : null),
+                    review: latestReview ? { decision: latestReview.decision, reason: latestReview.reason } : null,
+                    bodyPreview: delivery.body ? delivery.body.text.slice(0, 200) : null,
                     files: (delivery.storage ?? []).map(entry => ({ logicalPath: entry.logicalPath, sha256: entry.sha256, bytes: entry.bytes })),
-                    links: masked ? [] : (delivery.links ?? []),
+                    links: delivery.links ?? [],
                   };
                 });
                 // v0.5 E09：Issue 预览与 v2 机器段来自 external_work_read 的同源渲染（不手工搬运）。
                 // grant 必须与 work.grantVersion 精确匹配且归属本 project/task，否则一律 null（不猜测、不伪造）。
-                const fullWork = await externalWorkStore.getWork(work.workId);
-                const grant = await externalWorkStore.getGrant(work.grantId);
                 const matchedGrant = grant && grant.grantVersion === work.grantVersion && grant.projectId === projectId && grant.taskId === taskId ? grant : null;
                 const protocol = matchedGrant?.protocol;
                 const publicationTemplate = !masked && fullWork ? await externalWorkPublicationTemplate(externalWorkStore, matchedGrant, fullWork) : null;
@@ -4594,13 +4628,20 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
                 }
                 works.push({
                   ...work,
+                  ...(masked ? {
+                    summary: '历史工单，当前权限未核定',
+                    latestReview: work.latestReview ? { ...work.latestReview, reason: '' } : null,
+                    contentMasked: true,
+                    policyMatched: false,
+                    ...(freshReadability.reason ? { maskReason: freshReadability.reason } : {}),
+                  } : {}),
                   ...(protocol === undefined ? {} : { protocol }),
                   ...(matchedGrant ? { autoResumeAllowed: matchedGrant.autoResumeAllowed !== false } : {}),
-                  cloudPull: pull ? { lastSuccess: pull.lastSuccess ?? null, lastAttempt: pull.lastAttempt, preserve: pull.preserve ?? null } : null,
+                  cloudPull: maskCloudPullView(pull, masked),
                   deliveryPreservation,
-                  stopRequests: await externalWorkStore.listStopRequests(work.workId),
-                  publicationTemplate: publicationTemplate ?? null,
-                  ...(issuePreview ? { issuePreview } : {}),
+                  stopRequests,
+                  publicationTemplate: masked ? null : (publicationTemplate ?? null),
+                  ...(!masked && issuePreview ? { issuePreview } : {}),
                 });
               }
               json(response, 200, { summary: { ...summary, works }, pause, pull: { mode: 'manual', polling: false }, memberPackPolicy });
@@ -4612,7 +4653,10 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
               if (request.method === 'GET') {
                 const work = await externalWorkStore.getWork(pullWorkId);
                 if (!work || work.projectId !== projectId || work.taskId !== taskId) throw new RequestFault(404, 'external_work_not_found');
-                json(response, 200, { pull: await externalCloudPull.view(pullWorkId) });
+                const pullView = await externalCloudPull.view(pullWorkId);
+                const readability = await externalDispatch.evaluateWorkReadability(projectId, taskId, pullWorkId);
+                const masked = readability.restricted && !readability.readable;
+                json(response, 200, { pull: maskCloudPullView(pullView, masked) });
                 return;
               }
               if (request.method === 'POST') {
@@ -4666,9 +4710,24 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
               const enterprises = studio.enterpriseScopes.list().enterprises.map(record => ({ id: record.id, name: record.name }));
               const associatedEnterpriseId = studio.enterpriseScopes.enterpriseIdForProject(projectId) ?? null;
               const memberPackPolicy = await buildMemberPackPolicySummary();
+              // Issue #176 F5: expose Host-verified GitHub connections (safe metadata only, zero credentials)
+              // so restricted member-pack tasks can bind a Host-only connection in-product without personal tools.
+              const availableGithubConnections = isRestrictedScope
+                ? (await serviceConnections.list())
+                    .filter(conn => conn.service === 'github' && conn.status === 'verified' && Boolean(conn.accountId))
+                    .map(conn => ({
+                      connectionId: conn.connectionId,
+                      revision: conn.revision,
+                      accountId: conn.accountId!,
+                      ...(conn.accountLabel ? { accountLabel: conn.accountLabel } : {}),
+                      repositories: [...(conn.repositories ?? [])],
+                      scopes: [...(conn.scopes ?? [])],
+                    }))
+                : [];
               json(response, 200, {
                 projectId, taskId,
                 github: binding ? { connectionId: binding.connectionId, accountId: binding.accountId, accountLabel: binding.accountLabel, repositories: [...(binding.repositories ?? [])] } : null,
+                ...(isRestrictedScope ? { availableGithubConnections } : {}),
                 // Issue #167 R1（加法）：每个准入仓的真实可见性事实；github.repositories 保持原兼容字段。
                 repositoryFacts: await externalDispatch.repositoryFacts(projectId, taskId),
                 enterprises,
@@ -4697,60 +4756,84 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
               const pullByWork = new Map(pulls.map(pull => [pull.workId, pull]));
               const entries = [];
               for (const work of works) {
-                const readability = await externalDispatch.evaluateWorkReadability(projectId, taskId, work.workId);
-                const masked = readability.restricted && !readability.readable;
+                const initialReadability = await externalDispatch.evaluateWorkReadability(projectId, taskId, work.workId);
+                let masked = initialReadability.restricted && !initialReadability.readable;
                 const grant = masked ? null : await externalWorkStore.getGrant(work.grantId);
-                const grantView = !masked && grant && grant.grantVersion === work.grantVersion && grant.projectId === projectId && grant.taskId === taskId
-                  ? {
-                      grantId: grant.grantId, grantVersion: grant.grantVersion, goal: grant.goal, scope: grant.scope, enterprise: grant.enterprise,
-                      allowedExecutors: grant.allowedExecutors, repository: grant.repository, validFrom: grant.validFrom, validUntil: grant.validUntil, assetRefs: grant.assetRefs,
-                      // v0.5 E03: the read-only snapshot shows the complete frozen authorization —
-                      // forbidden/criteria context, policy, autoResume and the exact v2 disclosures.
-                      forbidden: grant.forbidden, resourcePolicy: grant.resourcePolicy, autoResumeAllowed: grant.autoResumeAllowed,
-                      ...(grant.protocol === undefined ? {} : {
-                        protocol: grant.protocol, enterpriseId: grant.enterpriseId, connection: grant.connection,
-                        allowedGitHubAccounts: grant.allowedGitHubAccounts, disclosures: grant.disclosures,
-                      }),
-                    }
-                  : null;
                 if (externalDispatchRoute[1] === 'deliveries') {
-                  const [publications, claims, deliveries, reviews] = await Promise.all([
+                  const [publications, claims, rawDeliveries, rawReviews, stopRequests] = await Promise.all([
                     externalWorkStore.listPublications(work.workId),
                     externalWorkStore.listClaims(work.workId),
                     masked ? Promise.resolve([]) : externalWorkStore.listDeliveries(work.workId),
                     masked ? Promise.resolve([]) : externalWorkStore.listReviews(work.workId),
+                    externalWorkStore.listStopRequests(work.workId),
                   ]);
+                  // Issue #176 F3: re-check readability AFTER async I/O before constructing response DTO.
+                  const finalReadability = await externalDispatch.evaluateWorkReadability(projectId, taskId, work.workId);
+                  masked = masked || (finalReadability.restricted && !finalReadability.readable);
+                  const grantView = !masked && grant && grant.grantVersion === work.grantVersion && grant.projectId === projectId && grant.taskId === taskId
+                    ? {
+                        grantId: grant.grantId, grantVersion: grant.grantVersion, goal: grant.goal, scope: grant.scope, enterprise: grant.enterprise,
+                        allowedExecutors: grant.allowedExecutors, repository: grant.repository, validFrom: grant.validFrom, validUntil: grant.validUntil, assetRefs: grant.assetRefs,
+                        forbidden: grant.forbidden, resourcePolicy: grant.resourcePolicy, autoResumeAllowed: grant.autoResumeAllowed,
+                        ...(grant.protocol === undefined ? {} : {
+                          protocol: grant.protocol, enterpriseId: grant.enterpriseId, connection: grant.connection,
+                          allowedGitHubAccounts: grant.allowedGitHubAccounts, disclosures: grant.disclosures,
+                        }),
+                      }
+                    : null;
                   const activeClaim = claims.find(claim => claim.status === 'active' && claim.revision === work.revision);
                   const pull = pullByWork.get(work.workId);
+                  const reason = !finalReadability.readable ? finalReadability.reason : initialReadability.reason;
                   entries.push({
                     workId: work.workId, revision: work.revision, status: work.status,
                     summary: masked ? '历史工单，当前权限未核定' : work.summary,
                     deliveryCriteria: masked ? '' : work.deliveryCriteria,
                     createdAt: work.createdAt,
                     targetExecutor: work.targetExecutor ?? null,
-                    ...(readability.restricted ? { contentMasked: masked, ...(masked && readability.reason ? { maskReason: readability.reason } : {}) } : {}),
+                    ...(initialReadability.restricted || finalReadability.restricted ? { contentMasked: masked, ...(masked && reason ? { maskReason: reason } : {}) } : {}),
                     publications: publications.map(publication => ({ operationId: publication.operationId, action: publication.action, status: publication.status, ...(publication.issueId === undefined ? {} : { issueId: publication.issueId }) })),
                     claim: activeClaim ? { claimId: activeClaim.claimId, principal: activeClaim.principal, epoch: activeClaim.epoch, leaseDeadline: activeClaim.leaseDeadline, status: activeClaim.status } : null,
-                    grant: grantView, deliveries, reviews,
-                    cloudPull: pull ? { lastSuccess: pull.lastSuccess ?? null, lastAttempt: pull.lastAttempt, preserve: pull.preserve ?? null } : null,
-                    stopRequests: await externalWorkStore.listStopRequests(work.workId),
+                    grant: grantView,
+                    deliveries: masked ? [] : rawDeliveries,
+                    reviews: masked ? [] : rawReviews,
+                    cloudPull: maskCloudPullView(pull, masked),
+                    stopRequests,
                   });
                 } else {
-                  const deliveries = masked ? [] : await externalWorkStore.listDeliveries(work.workId);
+                  const rawDeliveries = masked ? [] : await externalWorkStore.listDeliveries(work.workId);
+                  const finalReadability = await externalDispatch.evaluateWorkReadability(projectId, taskId, work.workId);
+                  masked = masked || (finalReadability.restricted && !finalReadability.readable);
+                  const grantView = !masked && grant && grant.grantVersion === work.grantVersion && grant.projectId === projectId && grant.taskId === taskId
+                    ? {
+                        grantId: grant.grantId, grantVersion: grant.grantVersion, goal: grant.goal, scope: grant.scope, enterprise: grant.enterprise,
+                        allowedExecutors: grant.allowedExecutors, repository: grant.repository, validFrom: grant.validFrom, validUntil: grant.validUntil, assetRefs: grant.assetRefs,
+                        forbidden: grant.forbidden, resourcePolicy: grant.resourcePolicy, autoResumeAllowed: grant.autoResumeAllowed,
+                        ...(grant.protocol === undefined ? {} : {
+                          protocol: grant.protocol, enterpriseId: grant.enterpriseId, connection: grant.connection,
+                          allowedGitHubAccounts: grant.allowedGitHubAccounts, disclosures: grant.disclosures,
+                        }),
+                      }
+                    : null;
+                  const reason = !finalReadability.readable ? finalReadability.reason : initialReadability.reason;
                   entries.push({
                     workId: work.workId, revision: work.revision, status: work.status,
                     summary: masked ? '历史工单，当前权限未核定' : work.summary,
-                    ...(readability.restricted ? { contentMasked: masked, ...(masked && readability.reason ? { maskReason: readability.reason } : {}) } : {}),
+                    ...(initialReadability.restricted || finalReadability.restricted ? { contentMasked: masked, ...(masked && reason ? { maskReason: reason } : {}) } : {}),
                     grant: grantView,
-                    references: deliveries.map(delivery => ({ deliveryId: delivery.deliveryId, revision: delivery.revision, createdAt: delivery.createdAt, preservation: delivery.preservation, assetsUsed: delivery.assetsUsed })),
+                    references: masked ? [] : rawDeliveries.map(delivery => ({ deliveryId: delivery.deliveryId, revision: delivery.revision, createdAt: delivery.createdAt, preservation: delivery.preservation, assetsUsed: delivery.assetsUsed })),
                   });
                 }
               }
               json(response, 200, { projectId, taskId, works: entries });
               return;
             }
-            if (request.method === 'POST' && ['authorize', 'choose-internal', 'pause-resume', 'resume-resume'].includes(externalDispatchRoute[1]!)) {
+            if (request.method === 'POST' && ['preview-outbound', 'authorize', 'choose-internal', 'pause-resume', 'resume-resume'].includes(externalDispatchRoute[1]!)) {
               const input = await body(request);
+              if (externalDispatchRoute[1] === 'preview-outbound') {
+                const preview = await externalDispatch.previewOutbound(projectId, taskId, input as unknown as ExternalGrantInput);
+                json(response, 200, { preview });
+                return;
+              }
               if (externalDispatchRoute[1] === 'authorize') {
                 const profile = await externalDispatchProfile(projectId, taskId);
                 if (!profile.externalDispatchAllowed) throw new RequestFault(403, 'external_profile_forbidden');

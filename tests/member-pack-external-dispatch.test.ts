@@ -26,6 +26,9 @@ import { renderExternalWorkIssue } from '../src/host/external-work-issue.ts';
 import { parseOptraCallWorkV2Register } from '../src/host/external-work-v2.ts';
 import { ProjectStore } from '../src/host/project-store.ts';
 import { createHost } from '../src/host/server.ts';
+import { memberPackPolicyReasonText } from '../src/host/ui/external-dispatch-client.ts';
+import { cloudStatePath } from '../src/host/cloud-work-receiver/cas.ts';
+import { CLOUD_WORK_STATE_SCHEMA } from '../src/host/cloud-work-receiver/types.ts';
 
 const sha256 = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
 
@@ -546,3 +549,385 @@ test('AC03/AC11: ProjectStore persists Host-only externalDispatchBinding separat
     }
   });
 });
+
+test('R1-F1: Real Host + real Pi session exposes 5 narrow external_work_* tools ONLY after external-work-zero-excerpt grant + opt-in, while keeping personal serviceConnections disabled', async () => {
+  await withTempDir(async dir => {
+    const host = createHost({
+      cwd: process.cwd(),
+      uiPorts: [4173],
+      transportVersion: 'test',
+      dataRoot: path.join(dir, 'data'),
+      projectsRoot: path.join(dir, 'projects'),
+      memberPackExternalDispatchEnabled: true,
+    });
+    try {
+      await host.ready;
+      const headers: Record<string, string> = { 'x-optracall-client': '1', origin: 'http://127.0.0.1:4173', 'content-type': 'application/json' };
+      let cookie = '';
+      const server = host.server;
+      await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
+      const addr = server.address() as { port: number };
+      const base = `http://127.0.0.1:${addr.port}`;
+      const req = async (urlPath: string, method = 'GET', body?: unknown) => {
+        const res = await fetch(`${base}${urlPath}`, {
+          method,
+          headers: { ...headers, ...(cookie ? { cookie } : {}) },
+          ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+        });
+        const setCookie = res.headers.get('set-cookie');
+        if (setCookie) cookie = setCookie.split(';')[0]!;
+        return { status: res.status, json: await res.json() as any };
+      };
+      await req('/api/configuration', 'PUT', { name: 'Synthetic', provider: 'openai-compatible', baseUrl: 'http://127.0.0.1:1/v1', model: 'synthetic', apiKey: 'test' });
+      const entRes = await req('/api/studio/enterprises', 'POST', { requestId: randomUUID(), name: 'F1测试企业' });
+      const enterpriseId = entRes.json.id as string;
+      const projRes = await req('/api/projects', 'POST', { name: 'F1消费项目' });
+      const project = projRes.json.project as { id: string };
+      const taskRes = await req(`/api/projects/${project.id}/tasks`, 'POST', { name: 'F1受控外派任务' });
+      const taskId = taskRes.json.task.id as string;
+      await req('/api/studio/enterprise-associations', 'POST', { requestId: randomUUID(), kind: 'project', entityId: project.id, enterpriseId });
+      const ownerProjRes = await req('/api/projects', 'POST', { name: 'F1建设主项目' });
+      const ownerProject = ownerProjRes.json.project as { id: string };
+      await req('/api/studio/enterprise-associations', 'POST', { requestId: randomUUID(), kind: 'project', entityId: ownerProject.id, enterpriseId });
+      await req(`/api/projects/${ownerProject.id}`);
+      const sysRes = await req('/api/studio/systems', 'POST', { requestId: randomUUID(), enterpriseId, name: 'F1会员系统', projectId: ownerProject.id, goal: '建设', topicTitle: '会员运营' });
+      const systemId = sysRes.json.system.id as string;
+      await req('/api/studio/enterprise-packs', 'POST', { requestId: randomUUID(), enterpriseId, systemId, projectId: ownerProject.id });
+
+      // 1. Before external-work grant: real Pi session MUST NOT have external tools
+      await req(`/api/projects/${project.id}`);
+      const beforeOpen = await req(`/api/projects/${project.id}/tasks/${taskId}/open`, 'POST', {});
+      assert.equal(beforeOpen.status, 200, JSON.stringify(beforeOpen.json));
+      assert.equal((beforeOpen.json.snapshot.tools as string[]).includes('external_work_read'), false, 'Before grant, restricted consumer task must not get external tools');
+
+      // 2. Grant external-work-zero-excerpt -> retires session -> reopen gets ALL 5 external tools & ZERO personal service_* tools!
+      await req(`/api/projects/${ownerProject.id}`);
+      const authRes = await req(`/api/studio/resource-grants/authority?enterpriseId=${enterpriseId}&projectId=${ownerProject.id}`);
+      assert.equal(authRes.status, 200, JSON.stringify(authRes.json));
+      const authorityToken = authRes.json.grantAuthority.authorityToken as string;
+      const grantRes = await req('/api/studio/resource-grants', 'POST', {
+        requestId: randomUUID(), enterpriseId, grantorProjectId: ownerProject.id, authorityToken, grantBasis: 'F1 test',
+        resourceKind: 'external-work', subjectType: 'project', subjectId: project.id, operations: ['external-work-zero-excerpt'], scope: {},
+      });
+      assert.equal(grantRes.status, 200, JSON.stringify(grantRes.json));
+
+      await req(`/api/projects/${project.id}`);
+      const afterOpen = await req(`/api/projects/${project.id}/tasks/${taskId}/open`, 'POST', {});
+      assert.equal(afterOpen.status, 200, JSON.stringify(afterOpen.json));
+      const tools = afterOpen.json.snapshot.tools as string[];
+      for (const tool of ['external_work_propose', 'external_work_read', 'external_work_publish', 'external_delivery_read', 'external_delivery_review']) {
+        assert.equal(tools.includes(tool), true, `Expected real Host + Pi tool ${tool} to be registered`);
+      }
+      assert.equal(tools.some(t => t.startsWith('service_')), false, 'Personal serviceConnections tools MUST stay disabled');
+    } finally {
+      await host.close();
+    }
+  });
+});
+
+test('R1-F2/F3/F5: previewOutbound binds exact bytes with independent summary, concurrent revocation during summarize() masks output, and binding selection revision/digest invalidates prior work', async () => {
+  await withTempDir(async dir => {
+    const store = new ExternalWorkStore({ dataRoot: dir });
+    await store.init();
+    const projectId = randomUUID();
+    const taskId = randomUUID();
+    const enterpriseId = randomUUID();
+    const extGrantId = randomUUID();
+    const connId = randomUUID();
+    const repo = 'demo-org/member-work';
+    const accountId = '90001';
+    const permissionDigest = sha256('epoch-r1');
+    let selectionDigest = sha256('selection-v1');
+    let policyCalls = 0;
+    let revokeOnSecondCall = false;
+
+    const dispatch = new ExternalDispatch({
+      store,
+      profiles: () => ({ externalDispatchAllowed: true }),
+      memberPackPolicy: async () => {
+        policyCalls += 1;
+        const allowed = !(revokeOnSecondCall && policyCalls >= 2);
+        return {
+          restricted: true,
+          allowed,
+          reason: allowed ? 'eligible' : 'external_work_grant_revoked',
+          enterpriseId,
+          scopeMode: 'deny-detail',
+          permissionDigest,
+          grantIds: allowed ? [extGrantId] : [],
+          effectiveValidUntil: new Date(Date.now() + 6 * 3_600_000).toISOString(),
+          binding: { connectionId: connId, accountId, revision: 1, selectionDigest, repositories: [repo] },
+        };
+      },
+      qualifyAssets: () => new Set(),
+      cloudReceiverReady: async () => ({ ready: true, configured: true }),
+      trustedGithubBinding: async () => ({ connectionId: connId, accountId, repositories: [repo] }),
+      repositoryFact: async () => ({ visibility: 'private' }),
+      enterpriseDirectory: { get: id => (id === enterpriseId ? { id, name: '测试企业' } : undefined), enterpriseIdForProject: () => enterpriseId, associateProject: () => {} },
+    });
+
+    const draftInput = {
+      protocol: 'optracall-work/v2' as const,
+      summary: '独立工单标题：零摘录复核脚本',
+      goal: '编写独立复核脚本',
+      scope: '仅覆盖公开字段格式校验，不等于标题',
+      forbidden: '不得读取企业明细',
+      deliveryCriteria: '提交脚本并附自测说明',
+      allowedExecutors: [accountId],
+      allowedGitHubAccounts: [accountId],
+      repository: { stableId: repo, visibility: 'private' as const },
+      connection: { stableId: connId, accountId },
+      enterprise: '测试企业',
+      enterpriseId,
+      assetRefs: [],
+      inputs: [],
+      disclosures: [],
+      validUntil: new Date(Date.now() + 2 * 3_600_000).toISOString(),
+    };
+
+    // F2: previewOutbound renders independent summary, full body, UTF-8 bytes, and SHA-256
+    const preview = await dispatch.previewOutbound(projectId, taskId, draftInput);
+    assert.equal(preview.title, '[OptraCall 外派工单] 独立工单标题：零摘录复核脚本');
+    assert.equal(preview.bodyBytes, Buffer.byteLength(preview.body, 'utf8'));
+    assert.equal(preview.bodySha256, sha256(preview.body));
+    assert.equal(preview.body.includes('独立工单标题：零摘录复核脚本'), true);
+    assert.equal(preview.body.includes('仅覆盖公开字段格式校验，不等于标题'), true);
+
+    // F2 negative: tampering 1 char with stale confirmedOutbound is rejected with zero side effects
+    await assert.rejects(
+      () => dispatch.authorize(projectId, taskId, { ...draftInput, summary: '被篡改标题', confirmedOutbound: preview.confirmedOutbound }),
+      { code: 'external_outbound_preview_mismatch' },
+    );
+    assert.equal((await store.listWorks({ projectId, taskId })).length, 0);
+
+    // F2 positive: exact confirmedOutbound succeeds and renders byte-identically to preview
+    const { grant, work } = await dispatch.authorize(projectId, taskId, { ...draftInput, confirmedOutbound: preview.confirmedOutbound });
+    assert.equal(work.summary, '独立工单标题：零摘录复核脚本');
+    const renderedAfterFreeze = renderExternalWorkIssue(grant, work, 1, 'issue-create');
+    assert.equal(sha256(renderedAfterFreeze), preview.bodySha256);
+    assert.equal(grant.memberPackPolicy?.bindingSelectionDigest, selectionDigest);
+
+    // F3: concurrent revocation DURING summarize() I/O masks summary before returning!
+    policyCalls = 0;
+    revokeOnSecondCall = true;
+    const sumConcurrent = await dispatch.summarize(projectId, taskId);
+    assert.equal(sumConcurrent.works[0]?.contentMasked, true);
+    assert.equal(sumConcurrent.works[0]?.summary, '历史工单，当前权限未核定');
+    revokeOnSecondCall = false;
+
+    // F3: changing binding selectionDigest (same connectionId/accountId/revision) invalidates readability!
+    selectionDigest = sha256('selection-v2');
+    const afterBindingChange = await dispatch.evaluateWorkReadability(projectId, taskId, work.workId);
+    assert.equal(afterBindingChange.readable, false);
+    assert.equal(afterBindingChange.reason, 'member_pack_binding_changed');
+
+    // F5: accurate status label when eligible but Host binding is not yet configured
+    assert.equal(memberPackPolicyReasonText({
+      restricted: true, isConstructionOwner: false, allowed: true, reason: 'eligible', scopeMode: 'deny-detail',
+      enterpriseId, effectiveValidUntil: null, permissionDigest, zeroExcerptOnly: true, hasHostBinding: false, bindingAccountId: null, bindingRepositories: [],
+    }), '已获外派资格 · 待绑定 Host 连接');
+    assert.equal(memberPackPolicyReasonText({
+      restricted: true, isConstructionOwner: false, allowed: true, reason: 'eligible', scopeMode: 'deny-detail',
+      enterpriseId, effectiveValidUntil: null, permissionDigest, zeroExcerptOnly: true, hasHostBinding: true, bindingAccountId: accountId, bindingRepositories: [repo],
+    }), '资格齐备（零摘录外派）');
+
+    // F3: ProjectStore increments externalDispatchBindingRevision on every binding change
+    const projStore = new ProjectStore({ dataRoot: path.join(dir, 'ps-data'), projectsRoot: path.join(dir, 'ps-projects') });
+    await projStore.init();
+    const p = await projStore.create({ name: '绑定修订测试', configuration: { id: 'c1', revision: 1, name: 'T', provider: 'openai', model: 'gpt-4o', baseUrl: 'https://api.example.com' } });
+    const t = await projStore.createTask(p.id, { name: '任务' });
+    const b1 = await projStore.setTaskExternalDispatchBinding(p.id, t.id, {
+      service: 'github', connectionId: connId, revision: 1, accountId, accountLabel: 'bot', scopes: ['read'], repositories: [repo],
+      tools: [{ name: 'search_repositories', semanticName: 'search_repositories', inputSchema: { type: 'object' }, scope: 'read', action: 'read', write: false, requiresConfirmation: false }],
+    });
+    const b2 = await projStore.setTaskExternalDispatchBinding(p.id, t.id, {
+      service: 'github', connectionId: connId, revision: 1, accountId, accountLabel: 'bot', scopes: ['read'], repositories: ['demo-org/other'],
+      tools: [{ name: 'search_repositories', semanticName: 'search_repositories', inputSchema: { type: 'object' }, scope: 'read', action: 'read', write: false, requiresConfirmation: false }],
+    });
+    assert.equal(b1.externalDispatchBindingRevision, 1);
+    assert.equal(b2.externalDispatchBindingRevision, 2);
+  });
+});
+
+test('R1-F4: auditOnly pull NEVER calls get_comments without unknown cancel and NEVER projects/persists/returns new delivery bodies or filenames', async () => {
+  await withTempDir(async dir => {
+    const store = new ExternalWorkStore({ dataRoot: dir });
+    await store.init();
+    const projectId = randomUUID();
+    const taskId = randomUUID();
+    const enterpriseId = randomUUID();
+    const extGrantId = randomUUID();
+    const connId = randomUUID();
+    const repo = 'demo-org/member-work';
+    const accountId = '90001';
+
+    const dispatch = new ExternalDispatch({
+      store,
+      profiles: () => ({ externalDispatchAllowed: true }),
+      memberPackPolicy: async () => ({
+        restricted: true, allowed: true, reason: 'eligible', enterpriseId, scopeMode: 'deny-detail',
+        permissionDigest: sha256('ep-f4'), grantIds: [extGrantId], effectiveValidUntil: new Date(Date.now() + 6 * 3_600_000).toISOString(),
+        binding: { connectionId: connId, accountId, revision: 1, repositories: [repo] },
+      }),
+      qualifyAssets: () => new Set(),
+      publisher: new ExternalPublisher({
+        store,
+        transport: { dispatch: async req => ({ outcome: 'succeeded', repositoryId: req.repositoryId, issueNumber: 88, serviceRef: 'gh-88' }) },
+        hostContext: () => ({ assertCurrent: () => {} }),
+      }),
+      cloudReceiverReady: async () => ({ ready: true, configured: true }),
+      trustedGithubBinding: async () => ({ connectionId: connId, accountId, repositories: [repo] }),
+      repositoryFact: async () => ({ visibility: 'private' }),
+      enterpriseDirectory: { get: id => (id === enterpriseId ? { id, name: '企业' } : undefined), enterpriseIdForProject: () => enterpriseId, associateProject: () => {} },
+    });
+
+    const { grant, work } = await dispatch.authorize(projectId, taskId, {
+      protocol: 'optracall-work/v2', goal: '目标', scope: '范围', forbidden: '禁做', summary: '审计测试', deliveryCriteria: '标准',
+      allowedExecutors: [accountId], allowedGitHubAccounts: [accountId], repository: { stableId: repo, visibility: 'private' },
+      connection: { stableId: connId, accountId }, enterprise: '企业', enterpriseId, assetRefs: [], inputs: [], disclosures: [],
+      validUntil: new Date(Date.now() + 2 * 3_600_000).toISOString(),
+    });
+    const issueBody = renderExternalWorkIssue(grant, work, 1, 'issue-create');
+    await dispatch.publish(projectId, taskId, { workId: work.workId, revision: 1, action: 'issue-create', body: issueBody });
+
+    let getCommentsCalls = 0;
+    let preserveCalls = 0;
+    let deliveryPulledCalls = 0;
+    const tipSha = 'a'.repeat(40);
+    const treeSha = 'c'.repeat(40);
+    const blobSha = 'd'.repeat(40);
+    const cloudState = {
+      schema: CLOUD_WORK_STATE_SCHEMA,
+      repository: repo,
+      issue: 88,
+      work: { workId: work.workId, projectId, taskId, publisherAccountId: accountId, allowedGitHubAccounts: [accountId], validFrom: grant.validFrom, validUntil: grant.validUntil },
+      phase: 'delivered',
+      revision: 1,
+      seq: 2,
+      claim: { claimId: randomUUID(), principal: accountId, epoch: 1, leaseDeadline: grant.validUntil, status: 'active' },
+      deliveries: [{
+        deliveryId: randomUUID(), revision: 1, claimId: randomUUID(), epoch: 1, principal: accountId, seq: 2, late: false,
+        commentTextSha256: sha256('SECRET_NEW_DELIVERY_BODY'),
+        files: [{ repo, commit: 'b'.repeat(40), path: 'SECRET_DELIVERY_FILE.csv', bytes: 123, sha256: sha256('csv'), mediaType: 'text/csv' }],
+      }],
+      events: [{ seq: 2, commentId: 'c-2', action: 'deliver', outcome: 'accepted', acceptedAt: new Date().toISOString() }],
+      receipts: [{ seq: 2, action: 'deliver', requestId: 'req-d', requestHash: sha256('d'), principal: accountId, outcome: 'accepted', acceptedAt: new Date().toISOString() }],
+    };
+
+    const puller = new ExternalCloudPull({
+      store,
+      read: async (_owner, req) => {
+        if (req.tool === 'issue_read' && req.method === 'get') {
+          return { outcome: 'succeeded', repositoryId: req.repositoryId, value: { structuredContent: { number: 88, body: issueBody, user: { id: Number(accountId) } } } };
+        }
+        if (req.tool === 'issue_read' && req.method === 'get_comments') {
+          getCommentsCalls += 1;
+          return { outcome: 'succeeded', repositoryId: req.repositoryId, value: { structuredContent: [{ id: 101, body: 'SECRET_NEW_DELIVERY_COMMENT', user: { id: Number(accountId) } }] } };
+        }
+        if (req.tool === 'github_evidence' && req.method === 'state-ref') {
+          return { outcome: 'succeeded', repositoryId: req.repositoryId, value: { structuredContent: { object: { type: 'commit', sha: tipSha } } } };
+        }
+        if (req.tool === 'github_evidence' && req.method === 'commit') {
+          return { outcome: 'succeeded', repositoryId: req.repositoryId, value: { structuredContent: { sha: tipSha, tree: { sha: treeSha }, parents: [] } } };
+        }
+        if (req.tool === 'github_evidence' && req.method === 'tree') {
+          return { outcome: 'succeeded', repositoryId: req.repositoryId, value: { structuredContent: { tree: [{ type: 'blob', path: cloudStatePath(88), sha: blobSha }], truncated: false } } };
+        }
+        if (req.tool === 'github_evidence' && req.method === 'blob') {
+          return { outcome: 'succeeded', repositoryId: req.repositoryId, value: { structuredContent: { content: Buffer.from(JSON.stringify(cloudState), 'utf8').toString('base64'), encoding: 'base64' } } };
+        }
+        return { outcome: 'rejected', code: 'service_tool_not_found' };
+      },
+      resolveBinding: async () => ({ connectionId: connId, accountId, repositories: [repo] }),
+      receiverConfig: async () => null,
+      auditOnly: async () => true,
+      preserve: async () => { preserveCalls += 1; return { processed: [] }; },
+      onDeliveryPulled: async () => { deliveryPulledCalls += 1; },
+    });
+
+    const outcome = await puller.pull(projectId, taskId, work.workId);
+    assert.equal(outcome.status, 'succeeded');
+    assert.equal(getCommentsCalls, 0, 'auditOnly pull without unknown cancel MUST NOT call get_comments');
+    assert.equal(preserveCalls, 0);
+    assert.equal(deliveryPulledCalls, 0);
+    assert.deepEqual(outcome.snapshot.deliveries, [], 'auditOnly snapshot MUST NOT return new delivery filenames or refs');
+    assert.equal(JSON.stringify(outcome.snapshot).includes('SECRET_DELIVERY_FILE.csv'), false);
+    const persisted = await store.getCloudPull(work.workId);
+    assert.deepEqual(persisted?.lastSuccess?.deliveries, [], 'Persisted auditOnly snapshot MUST NOT store new delivery filenames');
+  });
+});
+
+test('R1-F7: memberPackExternalDispatchEnabled defaults to OFF (omitted=false, false=false, true=true) on real Host', async () => {
+  await withTempDir(async dir => {
+    const checkDefault = async (flag: boolean | undefined) => {
+      const sub = path.join(dir, String(flag));
+      const host = createHost({
+        cwd: process.cwd(),
+        uiPorts: [4173],
+        transportVersion: 'test',
+        dataRoot: path.join(sub, 'data'),
+        projectsRoot: path.join(sub, 'projects'),
+        ...(flag === undefined ? {} : { memberPackExternalDispatchEnabled: flag }),
+      });
+      try {
+        await host.ready;
+        const headers: Record<string, string> = { 'x-optracall-client': '1', origin: 'http://127.0.0.1:4173', 'content-type': 'application/json' };
+        let cookie = '';
+        const req = async (urlPath: string, method = 'GET', body?: unknown) => {
+          const res = await fetch(`${base}${urlPath}`, {
+            method,
+            headers: { ...headers, ...(cookie ? { cookie } : {}) },
+            ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+          });
+          const setCookie = res.headers.get('set-cookie');
+          if (setCookie) cookie = setCookie.split(';')[0]!;
+          return { status: res.status, json: await res.json() as any };
+        };
+        const server = host.server;
+        await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
+        const addr = server.address() as { port: number };
+        const base = `http://127.0.0.1:${addr.port}`;
+        await req('/api/configuration', 'PUT', { name: 'Synthetic', provider: 'openai-compatible', baseUrl: 'http://127.0.0.1:1/v1', model: 'synthetic', apiKey: 'test' });
+        const entRes = await req('/api/studio/enterprises', 'POST', { requestId: randomUUID(), name: '测试企业' });
+        const enterpriseId = entRes.json.id as string;
+        const projRes = await req('/api/projects', 'POST', { name: '消费项目' });
+        const project = projRes.json.project as { id: string };
+        const taskRes = await req(`/api/projects/${project.id}/tasks`, 'POST', { name: '受控外派任务' });
+        const taskId = taskRes.json.task.id as string;
+        await req('/api/studio/enterprise-associations', 'POST', { requestId: randomUUID(), kind: 'project', entityId: project.id, enterpriseId });
+        const ownerProjRes = await req('/api/projects', 'POST', { name: '建设主项目' });
+        const ownerProject = ownerProjRes.json.project as { id: string };
+        await req('/api/studio/enterprise-associations', 'POST', { requestId: randomUUID(), kind: 'project', entityId: ownerProject.id, enterpriseId });
+        await req(`/api/projects/${ownerProject.id}`);
+        const sysRes = await req('/api/studio/systems', 'POST', { requestId: randomUUID(), enterpriseId, name: '会员系统', projectId: ownerProject.id, goal: '建设', topicTitle: '会员运营' });
+        const systemId = sysRes.json.system.id as string;
+        await req('/api/studio/enterprise-packs', 'POST', { requestId: randomUUID(), enterpriseId, systemId, projectId: ownerProject.id });
+        const authRes = await req(`/api/studio/resource-grants/authority?enterpriseId=${enterpriseId}&projectId=${ownerProject.id}`);
+        const authorityToken = authRes.json.grantAuthority.authorityToken as string;
+        await req('/api/studio/resource-grants', 'POST', {
+          requestId: randomUUID(), enterpriseId, grantorProjectId: ownerProject.id, authorityToken, grantBasis: 'F7 test',
+          resourceKind: 'external-work', subjectType: 'project', subjectId: project.id, operations: ['external-work-zero-excerpt'], scope: {},
+        });
+        const edRes = await req(`/api/projects/${project.id}/tasks/${taskId}/external-dispatch`);
+        return edRes.json.memberPackPolicy as { restricted: boolean; allowed: boolean; reason: string };
+      } finally {
+        await host.close();
+      }
+    };
+
+    const omittedPolicy = await checkDefault(undefined);
+    assert.equal(omittedPolicy.restricted, true);
+    assert.equal(omittedPolicy.allowed, false, 'Omitted flag MUST default to OFF');
+    assert.equal(omittedPolicy.reason, 'member_pack_external_dispatch_disabled');
+
+    const falsePolicy = await checkDefault(false);
+    assert.equal(falsePolicy.allowed, false);
+    assert.equal(falsePolicy.reason, 'member_pack_external_dispatch_disabled');
+
+    const truePolicy = await checkDefault(true);
+    assert.equal(truePolicy.restricted, true);
+    assert.equal(truePolicy.allowed, true, 'Explicit true flag MUST enable restricted zero-excerpt dispatch');
+    assert.equal(truePolicy.reason, 'eligible');
+  });
+});
+
