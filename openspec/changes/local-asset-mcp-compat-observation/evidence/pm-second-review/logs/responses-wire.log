@@ -1,0 +1,1176 @@
+{
+  "settled": "completed",
+  "path": "/v1/responses",
+  "semantic": {
+    "type": "function",
+    "name": "read_semantic_context",
+    "description": "可选辅助工具，可零次或多次、合法嵌套调用。find按已准入目录查名称，read读准确原目标，trace只展开一层显式引用；版本、hash和原目标沿目录返回值，不补latest。SAP分析方法使用sap-method种类，只有已发布确定版本可供参考，IR与其他来源同规则。每页默认20项，可1–100；recordedBefore只筛带时区时点前可核留存，未知时间另列。返回原文、时间声明、状态与缺口，不证明采用或专业正确。没有资料或查询失败仍可使用原Python/bash继续分析；普通分析无需先维护或发布方法、补资料或请用户确认普通读取。\n\nCodemode: `tools.read_semantic_context(args)` resolves to a string.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "find",
+            "read",
+            "trace"
+          ]
+        },
+        "query": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "sap"
+              },
+              {
+                "type": "string",
+                "const": "sap-method"
+              },
+              {
+                "type": "string",
+                "const": "enterprise"
+              },
+              {
+                "type": "string",
+                "const": "data-input"
+              },
+              {
+                "type": "string",
+                "const": "data-description"
+              },
+              {
+                "type": "string",
+                "const": "data-citation"
+              },
+              {
+                "type": "string",
+                "const": "data-evidence"
+              },
+              {
+                "type": "string",
+                "const": "case-decision"
+              },
+              {
+                "type": "string",
+                "const": "case-choice"
+              },
+              {
+                "type": "string",
+                "const": "source"
+              },
+              {
+                "type": "string",
+                "const": "personal"
+              }
+            ]
+          }
+        },
+        "recordedBefore": {
+          "type": "string",
+          "description": "ISO8601 timestamp with timezone, filtering trustworthy recorded time only; unknown time remains explicitly unknown."
+        },
+        "pageSize": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "continuation": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "packageId",
+                "version"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "sap"
+                },
+                "packageId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "metricName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "publishedHash": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "methodId",
+                "version"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "sap-method"
+                },
+                "methodId": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "publishedHash": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "storeId",
+                "materialId",
+                "revisionId"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "enterprise"
+                },
+                "storeId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "materialId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "revisionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "location": {
+                  "type": "object",
+                  "required": [
+                    "start",
+                    "end"
+                  ],
+                  "properties": {
+                    "start": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "end": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "projectId",
+                "datasetId",
+                "inputVersionId"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "data-input"
+                },
+                "projectId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "datasetId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "inputVersionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "projectId",
+                "datasetId",
+                "inputVersionId",
+                "descriptionRevisionId"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "data-description"
+                },
+                "projectId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "datasetId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "inputVersionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "descriptionRevisionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "projectId",
+                "citationId"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "data-citation"
+                },
+                "projectId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "citationId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "projectId",
+                "citationId",
+                "attachmentIndex"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "data-evidence"
+                },
+                "projectId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "citationId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "attachmentIndex": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 18
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "caseStoreId",
+                "caseId",
+                "recordId",
+                "revision"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "case-decision"
+                },
+                "caseStoreId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "caseId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "recordId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "caseStoreId",
+                "caseId",
+                "choiceId"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "case-choice"
+                },
+                "caseStoreId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "caseId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "choiceId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "source"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "source"
+                },
+                "source": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^.*$": {}
+                  },
+                  "description": "An exact original M4/M6 LearningSourceRef returned by the directory; keep its type, original identity/version/hash fields and optional excerpt. Host validates the original source contract."
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "target"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "personal"
+                },
+                "target": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "storeId",
+                        "materialId",
+                        "decisionId",
+                        "revisionId",
+                        "expectedBodySha256"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "retained"
+                        },
+                        "storeId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1024
+                        },
+                        "materialId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1024
+                        },
+                        "decisionId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1024
+                        },
+                        "revisionId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1024
+                        },
+                        "expectedBodySha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "candidate"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "agent-candidate"
+                        },
+                        "candidate": {
+                          "type": "object",
+                          "required": [
+                            "projectId",
+                            "taskId",
+                            "originSessionId",
+                            "entryId",
+                            "toolCallId",
+                            "expectedDetailsSha256"
+                          ],
+                          "properties": {
+                            "projectId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 1024
+                            },
+                            "taskId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 1024
+                            },
+                            "originSessionId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 1024
+                            },
+                            "entryId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 1024
+                            },
+                            "toolCallId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 1024
+                            },
+                            "expectedDetailsSha256": {
+                              "type": "string",
+                              "pattern": "^[a-f0-9]{64}$"
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "action"
+          ],
+          "properties": {
+            "action": {
+              "type": "string",
+              "const": "find"
+            },
+            "query": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "kinds": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "sap"
+                  },
+                  {
+                    "type": "string",
+                    "const": "sap-method"
+                  },
+                  {
+                    "type": "string",
+                    "const": "enterprise"
+                  },
+                  {
+                    "type": "string",
+                    "const": "data-input"
+                  },
+                  {
+                    "type": "string",
+                    "const": "data-description"
+                  },
+                  {
+                    "type": "string",
+                    "const": "data-citation"
+                  },
+                  {
+                    "type": "string",
+                    "const": "data-evidence"
+                  },
+                  {
+                    "type": "string",
+                    "const": "case-decision"
+                  },
+                  {
+                    "type": "string",
+                    "const": "case-choice"
+                  },
+                  {
+                    "type": "string",
+                    "const": "source"
+                  },
+                  {
+                    "type": "string",
+                    "const": "personal"
+                  }
+                ]
+              }
+            },
+            "recordedBefore": {
+              "type": "string",
+              "description": "ISO8601 timestamp with timezone, filtering trustworthy recorded time only; unknown time remains explicitly unknown."
+            },
+            "pageSize": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "continuation": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "action",
+            "target"
+          ],
+          "properties": {
+            "action": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "const": "read"
+                },
+                {
+                  "type": "string",
+                  "const": "trace"
+                }
+              ]
+            },
+            "target": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "packageId",
+                    "version"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "sap"
+                    },
+                    "packageId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "metricName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "publishedHash": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "methodId",
+                    "version"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "sap-method"
+                    },
+                    "methodId": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "publishedHash": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "storeId",
+                    "materialId",
+                    "revisionId"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "enterprise"
+                    },
+                    "storeId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "materialId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "revisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "location": {
+                      "type": "object",
+                      "required": [
+                        "start",
+                        "end"
+                      ],
+                      "properties": {
+                        "start": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "end": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "projectId",
+                    "datasetId",
+                    "inputVersionId"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "data-input"
+                    },
+                    "projectId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "datasetId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "inputVersionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "projectId",
+                    "datasetId",
+                    "inputVersionId",
+                    "descriptionRevisionId"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "data-description"
+                    },
+                    "projectId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "datasetId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "inputVersionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "descriptionRevisionId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "projectId",
+                    "citationId"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "data-citation"
+                    },
+                    "projectId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "citationId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "projectId",
+                    "citationId",
+                    "attachmentIndex"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "data-evidence"
+                    },
+                    "projectId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "citationId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "attachmentIndex": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 18
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "caseStoreId",
+                    "caseId",
+                    "recordId",
+                    "revision"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "case-decision"
+                    },
+                    "caseStoreId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "caseId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "recordId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "caseStoreId",
+                    "caseId",
+                    "choiceId"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "case-choice"
+                    },
+                    "caseStoreId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "caseId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    },
+                    "choiceId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "source"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "source"
+                    },
+                    "source": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^.*$": {}
+                      },
+                      "description": "An exact original M4/M6 LearningSourceRef returned by the directory; keep its type, original identity/version/hash fields and optional excerpt. Host validates the original source contract."
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "target"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "personal"
+                    },
+                    "target": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "type",
+                            "storeId",
+                            "materialId",
+                            "decisionId",
+                            "revisionId",
+                            "expectedBodySha256"
+                          ],
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "retained"
+                            },
+                            "storeId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 1024
+                            },
+                            "materialId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 1024
+                            },
+                            "decisionId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 1024
+                            },
+                            "revisionId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 1024
+                            },
+                            "expectedBodySha256": {
+                              "type": "string",
+                              "pattern": "^[a-f0-9]{64}$"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "type",
+                            "candidate"
+                          ],
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "agent-candidate"
+                            },
+                            "candidate": {
+                              "type": "object",
+                              "required": [
+                                "projectId",
+                                "taskId",
+                                "originSessionId",
+                                "entryId",
+                                "toolCallId",
+                                "expectedDetailsSha256"
+                              ],
+                              "properties": {
+                                "projectId": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 1024
+                                },
+                                "taskId": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 1024
+                                },
+                                "originSessionId": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 1024
+                                },
+                                "entryId": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 1024
+                                },
+                                "toolCallId": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 1024
+                                },
+                                "expectedDetailsSha256": {
+                                  "type": "string",
+                                  "pattern": "^[a-f0-9]{64}$"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "recordedBefore": {
+              "type": "string",
+              "description": "ISO8601 timestamp with timezone, filtering trustworthy recorded time only; unknown time remains explicitly unknown."
+            },
+            "pageSize": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "continuation": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "stats": {
+    "tools": [
+      "semantic_context"
+    ],
+    "clientCalls": 0,
+    "serverHandlerCalls": 0,
+    "failedCalls": 0,
+    "cancelledCalls": 0,
+    "validationFailures": 0,
+    "directCalls": 0,
+    "codemodeCalls": 0
+  }
+}

@@ -115,3 +115,10 @@
 - F3b：真实Host GET对部分历史命中缓存不重核，源文件恢复后刷新仍旧值，重启才更新。PM永久Host测试保留1→2断言RED；只让partial历史在已有GET同预算重核，未新增后台工作或第二Store。测试为真实Host入口＋合成native元数据，无真实模型调用，不把合成计数当真实业务调用。
 - PM现有GREEN：7个coverage/Host测试＋10个设置测试共17PASS/0FAIL，typecheck PASS；正式日志在`evidence/pm-final/author/`归档。四原则、官方Pi1.4.0/MCP1.32.2、Interface v3、原owner/profile及真实GLM NOT_RUN不变。
 - 全量/最终独立复核/真实产品新状态三宽亮暗与用户截图确认仍待执行；不把旧原图或定向PASS当新候选完整验收。新的公共ws高危审计已分[维护#177](https://github.com/gadfly-hbo/OptraCall/issues/177)，本功能单不混锁文件修正。
+
+
+### 二审原件与PM验证身份
+
+二审ec141完整FAIL报告/矩阵/命令及191份载荷已按原manifest逐字节归档[`evidence/pm-second-review/`](evidence/pm-second-review/)，只复制获准清单，未纳入运行Host auth/settings/config根。原full check按PM指令在已证FAIL后取消，属于PARTIAL/CANCELLED而非PASS；早期4项FAIL及隔离3PASS/1既定Linux条件SKIP保留，不能把已完成报告行数当完整测试总数。继承U01设置2×2/全局导航与冻结Demo差异、U02旧缺次数仍显示0的限制均不追改为全面PASS，须向用户如实展示当前实际产品。
+
+PM功能修正提交`d11d21485689c168c622b3eb923df7413bbd736c`已build PASS，实际运行身份需由后续截图/独立复核固定；之后归档提交若仅日志/进度变化，核源码及bundle等价再沿用。原始RED日志包含Node reporter空白尾，完整diff格式检查会如实报告；原件不为格式GREEN而改写，实际源/测试差异另做diff --check。最终全量npm run check正在以4个CPU亲和性运行（原脚本/断言未改），新候选终审与用户截图确认待完成。

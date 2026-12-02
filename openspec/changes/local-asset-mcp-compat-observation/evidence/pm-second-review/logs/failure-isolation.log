@@ -1,0 +1,13 @@
+﹣ AV07 changing settings during an active automatic cold check pauses that chain without another stage or replay (4148.06088ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+✔ CD05/07 human HTTP choice binds an exact strategy and replays the same original choice after Case closure (8635.801952ms)
+✔ DW16: credential change revokes late Case declaration before COMMIT and stops the stale Pi turn (7735.676654ms)
+✔ DW-PI-SECOND-01: official Pi reads exact declaration identities, saves parallel edge/request, then revises both using returned CAS (10118.33725ms)
+ℹ {"dataRoot":"/tmp/optracall-host-test-JCI2Fg/host","providerRequests":5,"edgeId":"b41da8aa-c24d-49c5-a3c7-b1291bcadec8","requestId":"78a24f33-76e3-49d6-901e-3413f5c61bbc","requestRevision":2}
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 32653.24988

@@ -1,0 +1,11 @@
+{
+  "valid": null,
+  "missing": null,
+  "symlink": null,
+  "unsupported": null,
+  "malformed": null,
+  "midReadAbort": {
+    "resolved": null,
+    "signalAborted": false
+  }
+}

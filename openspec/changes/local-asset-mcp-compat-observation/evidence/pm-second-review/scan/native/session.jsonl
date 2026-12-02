@@ -1,0 +1,2 @@
+{"type":"session","version":3,"id":"scan-session","timestamp":"2026-12-01T00:00:00.000Z","cwd":"/workspace/issue168-r1-second-independent/scan/project/020_clean"}
+{"type":"custom","id":"observation","parentId":null,"timestamp":"2026-12-01T00:00:00.000Z","customType":"optracall.local-asset-mcp","data":{"observedAt":"2026-12-01T00:00:00.000Z","projectId":"scan-project","taskId":"scan-task","clientCalls":1,"serverHandlerCalls":1,"tools":["semantic_context"]}}

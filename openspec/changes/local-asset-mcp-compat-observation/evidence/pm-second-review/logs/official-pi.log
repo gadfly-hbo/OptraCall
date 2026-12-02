@@ -1,0 +1,7 @@
+@earendil-works/pi-coding-agent@1.4.0: PASS; files=1279; changed=0 missing=0 extra=0 symlinks=0
+@earendil-works/pi-agent-core@1.4.0: PASS; files=26; changed=0 missing=0 extra=0 symlinks=0
+@earendil-works/pi-ai@1.4.0: PASS; files=845; changed=0 missing=0 extra=0 symlinks=0
+@earendil-works/pi-codemode@1.4.0: PASS; files=66; changed=0 missing=0 extra=0 symlinks=0
+@earendil-works/pi-mcp@1.4.0: PASS; files=76; changed=0 missing=0 extra=0 symlinks=0
+@earendil-works/pi-tui@1.4.0: PASS; files=204; changed=0 missing=0 extra=0 symlinks=0
+@earendil-works/pi-telemetry@1.4.0: PASS; files=34; changed=0 missing=0 extra=0 symlinks=0

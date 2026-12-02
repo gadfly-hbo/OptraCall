@@ -1,0 +1,65 @@
+{
+  "reason": "PM explicitly requested stopping retired ec141 full-check only after independent FAIL; new candidate will get unified full check",
+  "status": "PARTIAL_CANCELLED",
+  "rootPid": 301867,
+  "ownedPids": [
+    301867,
+    322339,
+    322580,
+    322647,
+    322733,
+    322745,
+    322753
+  ],
+  "utc": "2026-12-02T02:12:51Z",
+  "signals": [
+    {
+      "pid": 322753,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 322745,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 322733,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 322647,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 322580,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 322339,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 301867,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 322753,
+      "signal": "SIGKILL"
+    },
+    {
+      "pid": 322745,
+      "signal": "SIGKILL"
+    },
+    {
+      "pid": 322647,
+      "signal": "SIGKILL"
+    },
+    {
+      "pid": 322580,
+      "signal": "SIGKILL"
+    },
+    {
+      "pid": 322339,
+      "signal": "SIGKILL"
+    }
+  ]
+}

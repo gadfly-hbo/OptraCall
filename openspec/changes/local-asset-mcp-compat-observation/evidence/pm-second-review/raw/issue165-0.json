@@ -1,0 +1,31 @@
+{
+  "issue": {
+    "id": 6711727682,
+    "url": "https://github.com/gadfly-hbo/OptraCall/issues/165",
+    "title": "[反馈复核] 任务市场一期：试用缺陷核定、纠正项与修正跟踪",
+    "issue_number": 165,
+    "body": "# 任务市场一期：试用报告二次复核与修正跟踪\n\nPM Agent：Codex（本会话 /root）。用户已授权“二次复核确认报告中的缺陷是否为真，如果为真，需要修正的话，外发issue”。本单是反馈与协调总单，不开放重复领取；具体实施领取下方关联子单。\n\n## 身份和复核边界\n- 试用报告日期2026-12-01，实际MacBook运行 `bf070f0820f5cbac7b264ba3d46695b148fdc5f6`；报告自述核过runtime health/clean build。PM没有访问该设备，未独立回读其私有原生会话或截图。\n- 当前实际GitHub main：`07c038dd228deacb35d3be64e1e9dace0f92f959`。PM已fetch、核根AGENTS与工程规范；现有本地293e08b工作树与main文件树完全相同，tracked源未修改。相关任务市场逻辑未被首页视觉PR #164修正。\n- 关联原一期 Issue #155 / PR #162。原工程结案/合成验证/历史FAIL全部保留，不把工程结案当真实账号产品验收通过。\n- 原《体验报告.md》SHA256：`deb175ee9635ed7810754928d9cdbec9df75deb92c4b30c0c43a4e1fd089ee93`。原报告包含实际企业/项目和本机材料，保留当前会话附件；公开仅脱敏事实。报告内“证据/xx.png”是相对路径，本次附件未包含这些图片，不宣称已查看或上传。\n- PM实际检查：GitHub只读接口/两次真实job日志、源码、2项组件探针、3项核心函数探针，以及原Host→官方Pi→本地MCP→真实原Store的1项合成工程回归。6项均通过其复核断言；不代表产品所有功能通过。未调用真实模型、改App/仓库权限、安装接单器、更新或启停Mac设备。\n- 无代码图工具，代码发现使用rg。可公开复现代码/输出与事实链接追加本单评论；原始本地诊断在隔离.local保留。\n\n## 逐项裁定（不机械采纳报告的原因或建议）\n| 报告项 | 二次复核结论 | 处理 |\n|---|---|---|\n| S1-1 会员包场景不能外派 | 限制真实，属于现有受限profile安全合同；“企业所有项目”过宽，建设owner有例外。不是可直接删除的误开关 | 单列安全兼容方案任务，仅设计阶段；保留原权限 |\n| S1-2 空树genesis | 真实阻塞。GitHub已存在零父空树commit，可读commit元数据；该仓canonical空tree GET实际404，适配器把它当损坏，非空占位根又被validTree/空根断言拒绝 | 必修；保留固定根/CAS/证明，精确修适配，禁止把任意404当空或任意无状态文件树当根 |\n| S1-3 首次就绪死锁/引导 | 首次引导不足和核对入口不可达真实；“只能由产品先发Issue因而逻辑无解”不成立，现文档允许维护者独立测试Issue register | 与云接单单合并修接入与诊断；不采用未就绪先发单的绕过方案 |\n| S1-4 建议失败不可见 | 缺summary会拒绝、App过滤失败proposal真实；需区分未准备/失败/准确成功 | 必修。但空表单可授权不成立：UI和Host都有必填校验 |\n| S1-5 SSE未连禁准备 | 状态真实；准备按钮实际调用原send/原Pi，不是简单Host写台账。取消连接门禁会绕过现有UNKNOWN/发送保护 | 不按报告建议删门禁；系统路径/恢复原因分别处理，无法无条件称独立缺陷 |\n| S2-1 Agent自述与记录 | 未获原JSONL，不能独立确认11次调用/具体收尾话术。codemode是合法Pi工具组合，仍可实际经过MCP，不等于没用MCP | 纳入参数/真实结果核对；不强制直调或新增Host专业编排 |\n| S2-2 语义参数“主入口不可用” | 空{}确实非法，schema根anyOf；但合法参数的原Host→Pi→MCP精确正文回归本轮实际通过 | 模型/工具广告schema兼容问题需定向定位；不能认定MCP普遍故障，禁止靠默认猜action/target放宽授权 |\n| S2-3 MCP观测丢失 | Host变量仅内存、重启不保留已确认；关闭会话必然清空Host最后观测不准确（无新观测时旧值会保留） | 修最近已证观测/生命周期及缺失说明，复用原native事实，避免第二权威库 |\n| S2-4 macOS /tmp别名 | 函数拒绝符号链接祖先，仅darwin /var有例外；物理目录成功/别名目录拒绝已在Linux实跑 | 有依据的平台兼容修正，macOS真实别名仍须实机验收；不普遍放行链接/只用realpath绕保护 |\n| S3-1 private写死 | 确认；既影响预览，也写进授权/Issue快照。public仓事实可只读核对 | 高优先修正，Host核可信可见性及变化后的重新确认 |\n| S3-2 接单核对按钮缺失 | 确认；UI依赖core.github.repositories，但Host该DTO从不返回它 | 必修 |\n| S3-3 同页连接矛盾 | 已复现组件拿旧disconnected快照不随连接更新，重挂载才更新。两张卡原本都读全局连接，不是天然“全局/任务”两层 | 修本地事实刷新与同源口径，不靠重命名掩盖陈旧状态 |\n| S4-1 六类说明折叠 | 已有设计/体验建议，不认定功能缺陷 | 总单保留，实质设计调整另确认 |\n| 附：额度数字不展示 | 有效策略默认maxWorks=1/windowHours=24，授权预览不呈现数值 | 随授权事实修；不伪造剩余额度 |\n| 附：内部完成藏在抽屉 | 与源码不符，TaskWorkModeCard已有独立“在OptraCall内完成”按钮 | 不发重复修正 |\n| 附：授权409清空且无错误 | 组件实际返回409后四段保留、error可见，空表单零POST | 当前未复现，保留报告原观察；不作为已证缺陷发单 |\n\n## 已读真实平台事实\n- [初始空根commit元数据](https://api.github.com/repos/gadfly-hbo/optracall-task-market-trial/git/commits/5f5d913e107feb06cac34e20ca05af22c3877f93)：parents=[]，tree=4b825dc642cb6eb9a060e54bf8d69288fbee4904。\n- [该tree读取](https://api.github.com/repos/gadfly-hbo/optracall-task-market-trial/git/trees/4b825dc642cb6eb9a060e54bf8d69288fbee4904?recursive=1)：PM实际404。此事实仅证明本仓/此时此API行为，不推广成“GitHub不存在空根提交”。\n- [真实issue_comment运行1](https://github.com/gadfly-hbo/optracall-task-market-trial/actions/runs/46563878247)和[运行2](https://github.com/gadfly-hbo/optracall-task-market-trial/actions/runs/46564299034)均failure；PM实际读取job142357863420/142359265242日志，只有failed: receiver-error，无可定位错误类别。公开日志本身不能单独证明404栈，根因由平台GET+代码+函数反例共同支持。\n\n## 任务协调\n具体子单将追加链接；每单以本次裁定和自己的验收为准。普通修复沿一期确认范围；会员包安全合同调整仅出方案再由用户确认。任何新实质UI/权限设计必须先确认，不能把“修复”当成放权或改Demo的授权。\n\n已查重：当前Open仅#77/#78，无相同任务。完成修正后仍需一次真实GitHub发布→离线领取/开工→交付→显式pull→原Agent读正文→核验保存的第二轮产品试用；没有发生的真实联调维持NOT_RUN。\n\n## 外发工单（已发布）\n| 工单 | 范围与阶段 |\n|---|---|\n| [#166](https://github.com/gadfly-hbo/OptraCall/issues/166) [修正·P1] 任务市场云接单：修复空树初始化适配、首次核定与诊断入口 | 可领取：按各单已证范围修正；模型兼容根因部分先定位，实质UI/权限变化先确认 |\n| [#167](https://github.com/gadfly-hbo/OptraCall/issues/167) [修正·P1] 任务市场授权事实：真实仓库可见性、建议失败状态与连接刷新 | 可领取：按各单已证范围修正；模型兼容根因部分先定位，实质UI/权限变化先确认 |\n| [#168](https://github.com/gadfly-hbo/OptraCall/issues/168) [修正·P2] 本地资产MCP：模型参数兼容定位与最近会话观测可靠留存 | 可领取：按各单已证范围修正；模型兼容根因部分先定位，实质UI/权限变化先确认 |\n| [#169](https://github.com/gadfly-hbo/OptraCall/issues/169) [修正·P2] macOS系统/tmp别名下原生会话历史读取与任务恢复兼容 | 可领取：按各单已证范围修正；模型兼容根因部分先定位，实质UI/权限变化先确认 |\n| [#170](https://github.com/gadfly-hbo/OptraCall/issues/170) [方案任务·仅设计] 会员包企业场景的安全外派兼容与授权边界 | 可领取：仅设计/隔离反例，用户确认新安全合同前禁止产品放权 |\n\n优先级：#166解除真实云接单阻塞、#167纠正公开披露事实优先。#168中模型11次错误与收尾自述仍只有报告，必须取得可审查证据后定位；#169 Mac实机留作平台验收；#170只提供可供用户决策的具体方案。\n\n[公开复现代码、原输出及验证边界](https://github.com/gadfly-hbo/OptraCall/issues/165#issuecomment-7299798992)已发布。报告链接的原Mac截图/JSONL没有随附件提供，未公开原报告或经营资料。\nPM另从GitHub读回试用仓metadata：id1478669010，private=false，visibility=public，进一步确认#167可见性误标事实。仅GET，无试用仓写入。\n\n四原则按本次复核与各单边界落实：Host只提供可信权限/事实、原Agent沿原Pi自主纠错/工具组合、复用标准MCP和native来源、不增加日常技术必填或自动进度轮询。试用报告建议的“取消连接门禁/未就绪先发/任意realpath放行/任何无状态树作根”均未作为授权方案发单。",
+    "state": "open",
+    "user": {
+      "login": "gadfly-hbo",
+      "name": "gadfly-hbo",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/252105819?v=4",
+      "id": 252105819
+    },
+    "assignees": null,
+    "labels": null,
+    "milestone": null,
+    "state_reason": null,
+    "comments": 9,
+    "created_at": "2026-12-01T03:27:51Z",
+    "updated_at": "2026-12-01T23:40:56Z",
+    "closed_at": null,
+    "display_url": "https://github.com/gadfly-hbo/OptraCall/issues/165",
+    "display_title": "[反馈复核] 任务市场一期：试用缺陷核定、纠正项与修正跟踪"
+  },
+  "url": "https://github.com/gadfly-hbo/OptraCall/issues/165",
+  "title": "[反馈复核] 任务市场一期：试用缺陷核定、纠正项与修正跟踪",
+  "display_url": "https://github.com/gadfly-hbo/OptraCall/issues/165",
+  "display_title": "[反馈复核] 任务市场一期：试用缺陷核定、纠正项与修正跟踪"
+}

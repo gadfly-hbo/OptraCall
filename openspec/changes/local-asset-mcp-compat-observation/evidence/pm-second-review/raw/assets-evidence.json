@@ -1,0 +1,1599 @@
+{
+  "startedAt": "2026-12-02T02:03:55.920Z",
+  "captures": [
+    {
+      "state": "normal",
+      "w": 1440,
+      "h": 1000,
+      "theme": "light",
+      "time": "2026-12-02T02:03:58.213Z",
+      "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nR1独立复核合成项目\n＋\n⋯\n零调用合成任务 0\n零调用合成任务 1\n零调用合成任务 2\n零调用合成任务 3\n零调用合成任务 4\n零调用合成任务 5\n零调用合成任务 6\n零调用合成任务 7\n零调用合成任务 8\n零调用合成任务 9\n零调用合成任务 10\n零调用合成任务 11\n零调用合成任务 12\n零调用合成任务 13\n零调用合成任务 14\n零调用合成任务 15\n零调用合成任务 16\n零调用合成任务 17\n零调用合成任务 18\n零调用合成任务 19\n零调用合成任务 20\n零调用合成任务 21\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n当前项目可查用的资产\n本地 MCP 已有历史记录\n类型\n全部\n语义\n分析\n查找\n查找\nR1独立精确合成依据\nenterprise · 24d65578-2066-4a6f-82f8-4ac1f9a5c919 · available\n读取准确版本\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 213,
+              "y": 316.515625,
+              "width": 1194,
+              "height": 107.671875,
+              "top": 316.515625,
+              "right": 1407,
+              "bottom": 424.1875,
+              "left": 213
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 213,
+              "y": 448.1875,
+              "width": 1194,
+              "height": 376.03125,
+              "top": 448.1875,
+              "right": 1407,
+              "bottom": 824.21875,
+              "left": 213
+            },
+            "display": "grid",
+            "columns": "867px 310px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 213,
+              "y": 448.1875,
+              "width": 867,
+              "height": 359.734375,
+              "top": 448.1875,
+              "right": 1080,
+              "bottom": 807.921875,
+              "left": 213
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 1097,
+              "y": 448.1875,
+              "width": 310,
+              "height": 207.359375,
+              "top": 448.1875,
+              "right": 1407,
+              "bottom": 655.546875,
+              "left": 1097
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 1097,
+              "y": 673.546875,
+              "width": 310,
+              "height": 150.671875,
+              "top": 673.546875,
+              "right": 1407,
+              "bottom": 824.21875,
+              "left": 1097
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "normal",
+      "w": 1440,
+      "h": 1000,
+      "theme": "dark",
+      "time": "2026-12-02T02:03:58.511Z",
+      "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nR1独立复核合成项目\n＋\n⋯\n零调用合成任务 0\n零调用合成任务 1\n零调用合成任务 2\n零调用合成任务 3\n零调用合成任务 4\n零调用合成任务 5\n零调用合成任务 6\n零调用合成任务 7\n零调用合成任务 8\n零调用合成任务 9\n零调用合成任务 10\n零调用合成任务 11\n零调用合成任务 12\n零调用合成任务 13\n零调用合成任务 14\n零调用合成任务 15\n零调用合成任务 16\n零调用合成任务 17\n零调用合成任务 18\n零调用合成任务 19\n零调用合成任务 20\n零调用合成任务 21\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n当前项目可查用的资产\n本地 MCP 已有历史记录\n类型\n全部\n语义\n分析\n查找\n查找\nR1独立精确合成依据\nenterprise · 24d65578-2066-4a6f-82f8-4ac1f9a5c919 · available\n读取准确版本\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 213,
+              "y": 316.515625,
+              "width": 1194,
+              "height": 107.671875,
+              "top": 316.515625,
+              "right": 1407,
+              "bottom": 424.1875,
+              "left": 213
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 213,
+              "y": 448.1875,
+              "width": 1194,
+              "height": 376.03125,
+              "top": 448.1875,
+              "right": 1407,
+              "bottom": 824.21875,
+              "left": 213
+            },
+            "display": "grid",
+            "columns": "867px 310px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 213,
+              "y": 448.1875,
+              "width": 867,
+              "height": 359.734375,
+              "top": 448.1875,
+              "right": 1080,
+              "bottom": 807.921875,
+              "left": 213
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 1097,
+              "y": 448.1875,
+              "width": 310,
+              "height": 207.359375,
+              "top": 448.1875,
+              "right": 1407,
+              "bottom": 655.546875,
+              "left": 1097
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 1097,
+              "y": 673.546875,
+              "width": 310,
+              "height": 150.671875,
+              "top": 673.546875,
+              "right": 1407,
+              "bottom": 824.21875,
+              "left": 1097
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "normal",
+      "w": 1024,
+      "h": 900,
+      "theme": "light",
+      "time": "2026-12-02T02:03:58.885Z",
+      "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nR1独立复核合成项目\n＋\n⋯\n零调用合成任务 0\n零调用合成任务 1\n零调用合成任务 2\n零调用合成任务 3\n零调用合成任务 4\n零调用合成任务 5\n零调用合成任务 6\n零调用合成任务 7\n零调用合成任务 8\n零调用合成任务 9\n零调用合成任务 10\n零调用合成任务 11\n零调用合成任务 12\n零调用合成任务 13\n零调用合成任务 14\n零调用合成任务 15\n零调用合成任务 16\n零调用合成任务 17\n零调用合成任务 18\n零调用合成任务 19\n零调用合成任务 20\n零调用合成任务 21\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n当前项目可查用的资产\n本地 MCP 已有历史记录\n类型\n全部\n语义\n分析\n查找\n查找\nR1独立精确合成依据\nenterprise · 24d65578-2066-4a6f-82f8-4ac1f9a5c919 · available\n读取准确版本\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 213,
+              "y": 316.515625,
+              "width": 778,
+              "height": 107.671875,
+              "top": 316.515625,
+              "right": 991,
+              "bottom": 424.1875,
+              "left": 213
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 213,
+              "y": 448.1875,
+              "width": 778,
+              "height": 403.515625,
+              "top": 448.1875,
+              "right": 991,
+              "bottom": 851.703125,
+              "left": 213
+            },
+            "display": "grid",
+            "columns": "451px 310px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 213,
+              "y": 448.1875,
+              "width": 451,
+              "height": 403.515625,
+              "top": 448.1875,
+              "right": 664,
+              "bottom": 851.703125,
+              "left": 213
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 681,
+              "y": 448.1875,
+              "width": 310,
+              "height": 207.359375,
+              "top": 448.1875,
+              "right": 991,
+              "bottom": 655.546875,
+              "left": 681
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 681,
+              "y": 673.546875,
+              "width": 310,
+              "height": 150.671875,
+              "top": 673.546875,
+              "right": 991,
+              "bottom": 824.21875,
+              "left": 681
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "normal",
+      "w": 1024,
+      "h": 900,
+      "theme": "dark",
+      "time": "2026-12-02T02:03:59.099Z",
+      "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nR1独立复核合成项目\n＋\n⋯\n零调用合成任务 0\n零调用合成任务 1\n零调用合成任务 2\n零调用合成任务 3\n零调用合成任务 4\n零调用合成任务 5\n零调用合成任务 6\n零调用合成任务 7\n零调用合成任务 8\n零调用合成任务 9\n零调用合成任务 10\n零调用合成任务 11\n零调用合成任务 12\n零调用合成任务 13\n零调用合成任务 14\n零调用合成任务 15\n零调用合成任务 16\n零调用合成任务 17\n零调用合成任务 18\n零调用合成任务 19\n零调用合成任务 20\n零调用合成任务 21\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n当前项目可查用的资产\n本地 MCP 已有历史记录\n类型\n全部\n语义\n分析\n查找\n查找\nR1独立精确合成依据\nenterprise · 24d65578-2066-4a6f-82f8-4ac1f9a5c919 · available\n读取准确版本\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 213,
+              "y": 316.515625,
+              "width": 778,
+              "height": 107.671875,
+              "top": 316.515625,
+              "right": 991,
+              "bottom": 424.1875,
+              "left": 213
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 213,
+              "y": 448.1875,
+              "width": 778,
+              "height": 403.515625,
+              "top": 448.1875,
+              "right": 991,
+              "bottom": 851.703125,
+              "left": 213
+            },
+            "display": "grid",
+            "columns": "451px 310px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 213,
+              "y": 448.1875,
+              "width": 451,
+              "height": 403.515625,
+              "top": 448.1875,
+              "right": 664,
+              "bottom": 851.703125,
+              "left": 213
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 681,
+              "y": 448.1875,
+              "width": 310,
+              "height": 207.359375,
+              "top": 448.1875,
+              "right": 991,
+              "bottom": 655.546875,
+              "left": 681
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 681,
+              "y": 673.546875,
+              "width": 310,
+              "height": 150.671875,
+              "top": 673.546875,
+              "right": 991,
+              "bottom": 824.21875,
+              "left": 681
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "normal",
+      "w": 390,
+      "h": 844,
+      "theme": "light",
+      "time": "2026-12-02T02:03:59.448Z",
+      "text": "跳到主内容\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n当前项目可查用的资产\n本地 MCP 已有历史记录\n类型\n全部\n语义\n分析\n查找\n查找\nR1独立精确合成依据\nenterprise · 24d65578-2066-4a6f-82f8-4ac1f9a5c919 · available\n读取准确版本\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 16,
+              "y": 379.0625,
+              "width": 358,
+              "height": 127.8125,
+              "top": 379.0625,
+              "right": 374,
+              "bottom": 506.875,
+              "left": 16
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 16,
+              "y": 530.875,
+              "width": 358,
+              "height": 796.546875,
+              "top": 530.875,
+              "right": 374,
+              "bottom": 1327.421875,
+              "left": 16
+            },
+            "display": "grid",
+            "columns": "358px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 530.875,
+              "width": 358,
+              "height": 403.515625,
+              "top": 530.875,
+              "right": 374,
+              "bottom": 934.390625,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 951.390625,
+              "width": 358,
+              "height": 207.359375,
+              "top": 951.390625,
+              "right": 374,
+              "bottom": 1158.75,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 1176.75,
+              "width": 358,
+              "height": 150.671875,
+              "top": 1176.75,
+              "right": 374,
+              "bottom": 1327.421875,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "normal",
+      "w": 390,
+      "h": 844,
+      "theme": "dark",
+      "time": "2026-12-02T02:03:59.754Z",
+      "text": "跳到主内容\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n当前项目可查用的资产\n本地 MCP 已有历史记录\n类型\n全部\n语义\n分析\n查找\n查找\nR1独立精确合成依据\nenterprise · 24d65578-2066-4a6f-82f8-4ac1f9a5c919 · available\n读取准确版本\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 16,
+              "y": 379.0625,
+              "width": 358,
+              "height": 127.8125,
+              "top": 379.0625,
+              "right": 374,
+              "bottom": 506.875,
+              "left": 16
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 16,
+              "y": 530.875,
+              "width": 358,
+              "height": 796.546875,
+              "top": 530.875,
+              "right": 374,
+              "bottom": 1327.421875,
+              "left": 16
+            },
+            "display": "grid",
+            "columns": "358px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 530.875,
+              "width": 358,
+              "height": 403.515625,
+              "top": 530.875,
+              "right": 374,
+              "bottom": 934.390625,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 951.390625,
+              "width": 358,
+              "height": 207.359375,
+              "top": 951.390625,
+              "right": 374,
+              "bottom": 1158.75,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 1176.75,
+              "width": 358,
+              "height": 150.671875,
+              "top": 1176.75,
+              "right": 374,
+              "bottom": 1327.421875,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "failure",
+      "w": 1440,
+      "h": 1000,
+      "theme": "light",
+      "time": "2026-12-02T02:04:00.514Z",
+      "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nR1独立复核合成项目\n＋\n⋯\n零调用合成任务 0\n零调用合成任务 1\n零调用合成任务 2\n零调用合成任务 3\n零调用合成任务 4\n零调用合成任务 5\n零调用合成任务 6\n零调用合成任务 7\n零调用合成任务 8\n零调用合成任务 9\n零调用合成任务 10\n零调用合成任务 11\n零调用合成任务 12\n零调用合成任务 13\n零调用合成任务 14\n零调用合成任务 15\n零调用合成任务 16\n零调用合成任务 17\n零调用合成任务 18\n零调用合成任务 19\n零调用合成任务 20\n零调用合成任务 21\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n本次来源读取未能核定，原任务仍可继续。\n重试读取\n当前项目可查用的资产\n本地 MCP 已有历史记录\n类型\n全部\n语义\n分析\n查找\n查找\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 213,
+              "y": 316.515625,
+              "width": 1194,
+              "height": 107.671875,
+              "top": 316.515625,
+              "right": 1407,
+              "bottom": 424.1875,
+              "left": 213
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 213,
+              "y": 506.78125,
+              "width": 1194,
+              "height": 376.03125,
+              "top": 506.78125,
+              "right": 1407,
+              "bottom": 882.8125,
+              "left": 213
+            },
+            "display": "grid",
+            "columns": "867px 310px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 213,
+              "y": 506.78125,
+              "width": 867,
+              "height": 296.90625,
+              "top": 506.78125,
+              "right": 1080,
+              "bottom": 803.6875,
+              "left": 213
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 1097,
+              "y": 506.78125,
+              "width": 310,
+              "height": 207.359375,
+              "top": 506.78125,
+              "right": 1407,
+              "bottom": 714.140625,
+              "left": 1097
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 1097,
+              "y": 732.140625,
+              "width": 310,
+              "height": 150.671875,
+              "top": 732.140625,
+              "right": 1407,
+              "bottom": 882.8125,
+              "left": 1097
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "failure",
+      "w": 1440,
+      "h": 1000,
+      "theme": "dark",
+      "time": "2026-12-02T02:04:00.776Z",
+      "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nR1独立复核合成项目\n＋\n⋯\n零调用合成任务 0\n零调用合成任务 1\n零调用合成任务 2\n零调用合成任务 3\n零调用合成任务 4\n零调用合成任务 5\n零调用合成任务 6\n零调用合成任务 7\n零调用合成任务 8\n零调用合成任务 9\n零调用合成任务 10\n零调用合成任务 11\n零调用合成任务 12\n零调用合成任务 13\n零调用合成任务 14\n零调用合成任务 15\n零调用合成任务 16\n零调用合成任务 17\n零调用合成任务 18\n零调用合成任务 19\n零调用合成任务 20\n零调用合成任务 21\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n本次来源读取未能核定，原任务仍可继续。\n重试读取\n当前项目可查用的资产\n本地 MCP 已有历史记录\n类型\n全部\n语义\n分析\n查找\n查找\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 213,
+              "y": 316.515625,
+              "width": 1194,
+              "height": 107.671875,
+              "top": 316.515625,
+              "right": 1407,
+              "bottom": 424.1875,
+              "left": 213
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 213,
+              "y": 506.78125,
+              "width": 1194,
+              "height": 376.03125,
+              "top": 506.78125,
+              "right": 1407,
+              "bottom": 882.8125,
+              "left": 213
+            },
+            "display": "grid",
+            "columns": "867px 310px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 213,
+              "y": 506.78125,
+              "width": 867,
+              "height": 296.90625,
+              "top": 506.78125,
+              "right": 1080,
+              "bottom": 803.6875,
+              "left": 213
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 1097,
+              "y": 506.78125,
+              "width": 310,
+              "height": 207.359375,
+              "top": 506.78125,
+              "right": 1407,
+              "bottom": 714.140625,
+              "left": 1097
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 1097,
+              "y": 732.140625,
+              "width": 310,
+              "height": 150.671875,
+              "top": 732.140625,
+              "right": 1407,
+              "bottom": 882.8125,
+              "left": 1097
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "failure",
+      "w": 1024,
+      "h": 900,
+      "theme": "light",
+      "time": "2026-12-02T02:04:00.984Z",
+      "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nR1独立复核合成项目\n＋\n⋯\n零调用合成任务 0\n零调用合成任务 1\n零调用合成任务 2\n零调用合成任务 3\n零调用合成任务 4\n零调用合成任务 5\n零调用合成任务 6\n零调用合成任务 7\n零调用合成任务 8\n零调用合成任务 9\n零调用合成任务 10\n零调用合成任务 11\n零调用合成任务 12\n零调用合成任务 13\n零调用合成任务 14\n零调用合成任务 15\n零调用合成任务 16\n零调用合成任务 17\n零调用合成任务 18\n零调用合成任务 19\n零调用合成任务 20\n零调用合成任务 21\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n本次来源读取未能核定，原任务仍可继续。\n重试读取\n当前项目可查用的资产\n本地 MCP 已有历史记录\n类型\n全部\n语义\n分析\n查找\n查找\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 213,
+              "y": 316.515625,
+              "width": 778,
+              "height": 107.671875,
+              "top": 316.515625,
+              "right": 991,
+              "bottom": 424.1875,
+              "left": 213
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 213,
+              "y": 506.78125,
+              "width": 778,
+              "height": 376.03125,
+              "top": 506.78125,
+              "right": 991,
+              "bottom": 882.8125,
+              "left": 213
+            },
+            "display": "grid",
+            "columns": "451px 310px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 213,
+              "y": 506.78125,
+              "width": 451,
+              "height": 319,
+              "top": 506.78125,
+              "right": 664,
+              "bottom": 825.78125,
+              "left": 213
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 681,
+              "y": 506.78125,
+              "width": 310,
+              "height": 207.359375,
+              "top": 506.78125,
+              "right": 991,
+              "bottom": 714.140625,
+              "left": 681
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 681,
+              "y": 732.140625,
+              "width": 310,
+              "height": 150.671875,
+              "top": 732.140625,
+              "right": 991,
+              "bottom": 882.8125,
+              "left": 681
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "failure",
+      "w": 1024,
+      "h": 900,
+      "theme": "dark",
+      "time": "2026-12-02T02:04:01.152Z",
+      "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nR1独立复核合成项目\n＋\n⋯\n零调用合成任务 0\n零调用合成任务 1\n零调用合成任务 2\n零调用合成任务 3\n零调用合成任务 4\n零调用合成任务 5\n零调用合成任务 6\n零调用合成任务 7\n零调用合成任务 8\n零调用合成任务 9\n零调用合成任务 10\n零调用合成任务 11\n零调用合成任务 12\n零调用合成任务 13\n零调用合成任务 14\n零调用合成任务 15\n零调用合成任务 16\n零调用合成任务 17\n零调用合成任务 18\n零调用合成任务 19\n零调用合成任务 20\n零调用合成任务 21\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n本次来源读取未能核定，原任务仍可继续。\n重试读取\n当前项目可查用的资产\n本地 MCP 已有历史记录\n类型\n全部\n语义\n分析\n查找\n查找\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 213,
+              "y": 316.515625,
+              "width": 778,
+              "height": 107.671875,
+              "top": 316.515625,
+              "right": 991,
+              "bottom": 424.1875,
+              "left": 213
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 213,
+              "y": 506.78125,
+              "width": 778,
+              "height": 376.03125,
+              "top": 506.78125,
+              "right": 991,
+              "bottom": 882.8125,
+              "left": 213
+            },
+            "display": "grid",
+            "columns": "451px 310px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 213,
+              "y": 506.78125,
+              "width": 451,
+              "height": 319,
+              "top": 506.78125,
+              "right": 664,
+              "bottom": 825.78125,
+              "left": 213
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 681,
+              "y": 506.78125,
+              "width": 310,
+              "height": 207.359375,
+              "top": 506.78125,
+              "right": 991,
+              "bottom": 714.140625,
+              "left": 681
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 681,
+              "y": 732.140625,
+              "width": 310,
+              "height": 150.671875,
+              "top": 732.140625,
+              "right": 991,
+              "bottom": 882.8125,
+              "left": 681
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "failure",
+      "w": 390,
+      "h": 844,
+      "theme": "light",
+      "time": "2026-12-02T02:04:01.498Z",
+      "text": "跳到主内容\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n本次来源读取未能核定，原任务仍可继续。\n重试读取\n当前项目可查用的资产\n本地 MCP 已有历史记录\n类型\n全部\n语义\n分析\n查找\n查找\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 16,
+              "y": 379.0625,
+              "width": 358,
+              "height": 127.8125,
+              "top": 379.0625,
+              "right": 374,
+              "bottom": 506.875,
+              "left": 16
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 16,
+              "y": 589.46875,
+              "width": 358,
+              "height": 712.03125,
+              "top": 589.46875,
+              "right": 374,
+              "bottom": 1301.5,
+              "left": 16
+            },
+            "display": "grid",
+            "columns": "358px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 589.46875,
+              "width": 358,
+              "height": 319,
+              "top": 589.46875,
+              "right": 374,
+              "bottom": 908.46875,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 925.46875,
+              "width": 358,
+              "height": 207.359375,
+              "top": 925.46875,
+              "right": 374,
+              "bottom": 1132.828125,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 1150.828125,
+              "width": 358,
+              "height": 150.671875,
+              "top": 1150.828125,
+              "right": 374,
+              "bottom": 1301.5,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "failure",
+      "w": 390,
+      "h": 844,
+      "theme": "dark",
+      "time": "2026-12-02T02:04:01.749Z",
+      "text": "跳到主内容\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n本次来源读取未能核定，原任务仍可继续。\n重试读取\n当前项目可查用的资产\n本地 MCP 已有历史记录\n类型\n全部\n语义\n分析\n查找\n查找\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 16,
+              "y": 379.0625,
+              "width": 358,
+              "height": 127.8125,
+              "top": 379.0625,
+              "right": 374,
+              "bottom": 506.875,
+              "left": 16
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 16,
+              "y": 589.46875,
+              "width": 358,
+              "height": 712.03125,
+              "top": 589.46875,
+              "right": 374,
+              "bottom": 1301.5,
+              "left": 16
+            },
+            "display": "grid",
+            "columns": "358px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 589.46875,
+              "width": 358,
+              "height": 319,
+              "top": 589.46875,
+              "right": 374,
+              "bottom": 908.46875,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 925.46875,
+              "width": 358,
+              "height": 207.359375,
+              "top": 925.46875,
+              "right": 374,
+              "bottom": 1132.828125,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 1150.828125,
+              "width": 358,
+              "height": 150.671875,
+              "top": 1150.828125,
+              "right": 374,
+              "bottom": 1301.5,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "recovery",
+      "w": 1440,
+      "h": 1000,
+      "theme": "light",
+      "time": "2026-12-02T02:04:02.344Z",
+      "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nR1独立复核合成项目\n＋\n⋯\n零调用合成任务 0\n零调用合成任务 1\n零调用合成任务 2\n零调用合成任务 3\n零调用合成任务 4\n零调用合成任务 5\n零调用合成任务 6\n零调用合成任务 7\n零调用合成任务 8\n零调用合成任务 9\n零调用合成任务 10\n零调用合成任务 11\n零调用合成任务 12\n零调用合成任务 13\n零调用合成任务 14\n零调用合成任务 15\n零调用合成任务 16\n零调用合成任务 17\n零调用合成任务 18\n零调用合成任务 19\n零调用合成任务 20\n零调用合成任务 21\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n当前项目可查用的资产\n本地 MCP 当前会话运行中\n类型\n全部\n语义\n分析\n查找\n查找\nR1独立精确合成依据\nenterprise · 24d65578-2066-4a6f-82f8-4ac1f9a5c919 · available\n读取准确版本\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 213,
+              "y": 316.515625,
+              "width": 1194,
+              "height": 107.671875,
+              "top": 316.515625,
+              "right": 1407,
+              "bottom": 424.1875,
+              "left": 213
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 213,
+              "y": 448.1875,
+              "width": 1194,
+              "height": 376.03125,
+              "top": 448.1875,
+              "right": 1407,
+              "bottom": 824.21875,
+              "left": 213
+            },
+            "display": "grid",
+            "columns": "867px 310px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 213,
+              "y": 448.1875,
+              "width": 867,
+              "height": 359.734375,
+              "top": 448.1875,
+              "right": 1080,
+              "bottom": 807.921875,
+              "left": 213
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 1097,
+              "y": 448.1875,
+              "width": 310,
+              "height": 207.359375,
+              "top": 448.1875,
+              "right": 1407,
+              "bottom": 655.546875,
+              "left": 1097
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 1097,
+              "y": 673.546875,
+              "width": 310,
+              "height": 150.671875,
+              "top": 673.546875,
+              "right": 1407,
+              "bottom": 824.21875,
+              "left": 1097
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "recovery",
+      "w": 1440,
+      "h": 1000,
+      "theme": "dark",
+      "time": "2026-12-02T02:04:02.607Z",
+      "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nR1独立复核合成项目\n＋\n⋯\n零调用合成任务 0\n零调用合成任务 1\n零调用合成任务 2\n零调用合成任务 3\n零调用合成任务 4\n零调用合成任务 5\n零调用合成任务 6\n零调用合成任务 7\n零调用合成任务 8\n零调用合成任务 9\n零调用合成任务 10\n零调用合成任务 11\n零调用合成任务 12\n零调用合成任务 13\n零调用合成任务 14\n零调用合成任务 15\n零调用合成任务 16\n零调用合成任务 17\n零调用合成任务 18\n零调用合成任务 19\n零调用合成任务 20\n零调用合成任务 21\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n当前项目可查用的资产\n本地 MCP 当前会话运行中\n类型\n全部\n语义\n分析\n查找\n查找\nR1独立精确合成依据\nenterprise · 24d65578-2066-4a6f-82f8-4ac1f9a5c919 · available\n读取准确版本\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 213,
+              "y": 316.515625,
+              "width": 1194,
+              "height": 107.671875,
+              "top": 316.515625,
+              "right": 1407,
+              "bottom": 424.1875,
+              "left": 213
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 213,
+              "y": 448.1875,
+              "width": 1194,
+              "height": 376.03125,
+              "top": 448.1875,
+              "right": 1407,
+              "bottom": 824.21875,
+              "left": 213
+            },
+            "display": "grid",
+            "columns": "867px 310px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 213,
+              "y": 448.1875,
+              "width": 867,
+              "height": 359.734375,
+              "top": 448.1875,
+              "right": 1080,
+              "bottom": 807.921875,
+              "left": 213
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 1097,
+              "y": 448.1875,
+              "width": 310,
+              "height": 207.359375,
+              "top": 448.1875,
+              "right": 1407,
+              "bottom": 655.546875,
+              "left": 1097
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 1097,
+              "y": 673.546875,
+              "width": 310,
+              "height": 150.671875,
+              "top": 673.546875,
+              "right": 1407,
+              "bottom": 824.21875,
+              "left": 1097
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "recovery",
+      "w": 1024,
+      "h": 900,
+      "theme": "light",
+      "time": "2026-12-02T02:04:02.859Z",
+      "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nR1独立复核合成项目\n＋\n⋯\n零调用合成任务 0\n零调用合成任务 1\n零调用合成任务 2\n零调用合成任务 3\n零调用合成任务 4\n零调用合成任务 5\n零调用合成任务 6\n零调用合成任务 7\n零调用合成任务 8\n零调用合成任务 9\n零调用合成任务 10\n零调用合成任务 11\n零调用合成任务 12\n零调用合成任务 13\n零调用合成任务 14\n零调用合成任务 15\n零调用合成任务 16\n零调用合成任务 17\n零调用合成任务 18\n零调用合成任务 19\n零调用合成任务 20\n零调用合成任务 21\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n当前项目可查用的资产\n本地 MCP 当前会话运行中\n类型\n全部\n语义\n分析\n查找\n查找\nR1独立精确合成依据\nenterprise · 24d65578-2066-4a6f-82f8-4ac1f9a5c919 · available\n读取准确版本\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 213,
+              "y": 316.515625,
+              "width": 778,
+              "height": 107.671875,
+              "top": 316.515625,
+              "right": 991,
+              "bottom": 424.1875,
+              "left": 213
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 213,
+              "y": 448.1875,
+              "width": 778,
+              "height": 403.515625,
+              "top": 448.1875,
+              "right": 991,
+              "bottom": 851.703125,
+              "left": 213
+            },
+            "display": "grid",
+            "columns": "451px 310px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 213,
+              "y": 448.1875,
+              "width": 451,
+              "height": 403.515625,
+              "top": 448.1875,
+              "right": 664,
+              "bottom": 851.703125,
+              "left": 213
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 681,
+              "y": 448.1875,
+              "width": 310,
+              "height": 207.359375,
+              "top": 448.1875,
+              "right": 991,
+              "bottom": 655.546875,
+              "left": 681
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 681,
+              "y": 673.546875,
+              "width": 310,
+              "height": 150.671875,
+              "top": 673.546875,
+              "right": 991,
+              "bottom": 824.21875,
+              "left": 681
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "recovery",
+      "w": 1024,
+      "h": 900,
+      "theme": "dark",
+      "time": "2026-12-02T02:04:03.064Z",
+      "text": "跳到主内容\nOptraCall\n持续做出更好的决策\n当\n当前工作区\nCase 与项目工作空间\n新建项目\n主导航\n⌄\n\n日常工作\n\n工作台首页\nDecision Case\n基础建设总览\n›\n战略选择\n目标管理\n语义资产\n分析资产\n项目空间 (1)\n⌄\n⌄\nR1独立复核合成项目\n＋\n⋯\n零调用合成任务 0\n零调用合成任务 1\n零调用合成任务 2\n零调用合成任务 3\n零调用合成任务 4\n零调用合成任务 5\n零调用合成任务 6\n零调用合成任务 7\n零调用合成任务 8\n零调用合成任务 9\n零调用合成任务 10\n零调用合成任务 11\n零调用合成任务 12\n零调用合成任务 13\n零调用合成任务 14\n零调用合成任务 15\n零调用合成任务 16\n零调用合成任务 17\n零调用合成任务 18\n零调用合成任务 19\n零调用合成任务 20\n零调用合成任务 21\n已归档项目 (0)\n›\n设置\n已保存本机配置\n中／EN\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n搜索工作区\n/\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n当前项目可查用的资产\n本地 MCP 当前会话运行中\n类型\n全部\n语义\n分析\n查找\n查找\nR1独立精确合成依据\nenterprise · 24d65578-2066-4a6f-82f8-4ac1f9a5c919 · available\n读取准确版本\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 213,
+              "y": 316.515625,
+              "width": 778,
+              "height": 107.671875,
+              "top": 316.515625,
+              "right": 991,
+              "bottom": 424.1875,
+              "left": 213
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 213,
+              "y": 448.1875,
+              "width": 778,
+              "height": 403.515625,
+              "top": 448.1875,
+              "right": 991,
+              "bottom": 851.703125,
+              "left": 213
+            },
+            "display": "grid",
+            "columns": "451px 310px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 213,
+              "y": 448.1875,
+              "width": 451,
+              "height": 403.515625,
+              "top": 448.1875,
+              "right": 664,
+              "bottom": 851.703125,
+              "left": 213
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 681,
+              "y": 448.1875,
+              "width": 310,
+              "height": 207.359375,
+              "top": 448.1875,
+              "right": 991,
+              "bottom": 655.546875,
+              "left": 681
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 681,
+              "y": 673.546875,
+              "width": 310,
+              "height": 150.671875,
+              "top": 673.546875,
+              "right": 991,
+              "bottom": 824.21875,
+              "left": 681
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "recovery",
+      "w": 390,
+      "h": 844,
+      "theme": "light",
+      "time": "2026-12-02T02:04:03.439Z",
+      "text": "跳到主内容\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n当前项目可查用的资产\n本地 MCP 当前会话运行中\n类型\n全部\n语义\n分析\n查找\n查找\nR1独立精确合成依据\nenterprise · 24d65578-2066-4a6f-82f8-4ac1f9a5c919 · available\n读取准确版本\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 16,
+              "y": 379.0625,
+              "width": 358,
+              "height": 127.8125,
+              "top": 379.0625,
+              "right": 374,
+              "bottom": 506.875,
+              "left": 16
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 16,
+              "y": 530.875,
+              "width": 358,
+              "height": 796.546875,
+              "top": 530.875,
+              "right": 374,
+              "bottom": 1327.421875,
+              "left": 16
+            },
+            "display": "grid",
+            "columns": "358px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 530.875,
+              "width": 358,
+              "height": 403.515625,
+              "top": 530.875,
+              "right": 374,
+              "bottom": 934.390625,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 951.390625,
+              "width": 358,
+              "height": 207.359375,
+              "top": 951.390625,
+              "right": 374,
+              "bottom": 1158.75,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 1176.75,
+              "width": 358,
+              "height": 150.671875,
+              "top": 1176.75,
+              "right": 374,
+              "bottom": 1327.421875,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    },
+    {
+      "state": "recovery",
+      "w": 390,
+      "h": 844,
+      "theme": "dark",
+      "time": "2026-12-02T02:04:03.632Z",
+      "text": "跳到主内容\nR1独立复核合成项目 / 零调用合成任务 0\n分析\n决策\n帮助\n\nTASK / 通用\n\n零调用合成任务 0\n\n项目和任务关系保持；按需委派工作片段，由原任务 Agent 收回结果。\n\n原归属：通用 Task项目 · R1独立复核合成项目　/　原任务归属保持\n独立打开原任务 · 未因浏览自动带入 Case 上下文\n任务对话\n报告与成果\n保留的草稿\n外部协作\n\nLOCAL ASSET MCP\n\n语义与分析依据\n\n当前项目原权限内读取，不依赖 GitHub 或外派领取。第三方本期不使用此入口。\n\n← 原任务\n当前项目可查用的资产\n本地 MCP 当前会话运行中\n类型\n全部\n语义\n分析\n查找\n查找\nR1独立精确合成依据\nenterprise · 24d65578-2066-4a6f-82f8-4ac1f9a5c919 · available\n读取准确版本\n本任务固定 Skill 与参考\n本任务未启用固定 Skill\n查看已有语义图及来源\n\nAgent 按需要经本地 MCP 查读；本页浏览不启动模型、不执行 Skill。创建和发布继续沿原业务流程。\n\n读取与外发分开\n\n这里可读的资料不会自动发给第三方。外派只发送用户确认的说明和必要摘录。\n\n同一原资产 Store、准确版本、来源与准入；没有新增资产副本库。\n\n连接状态\n失败时保留依据\n\n缺件、错版本或资格变化有明确结果，不静默改读最新版；零调用合成任务 0 的草稿、原报告和历史引用保持。",
+      "geometry": {
+        "overflow": false,
+        "grid": [
+          {
+            "class": "page-heading external-work-heading",
+            "rect": {
+              "x": 16,
+              "y": 379.0625,
+              "width": 358,
+              "height": 127.8125,
+              "top": 379.0625,
+              "right": 374,
+              "bottom": 506.875,
+              "left": 16
+            },
+            "display": "flex",
+            "columns": "none"
+          },
+          {
+            "class": "external-work-grid",
+            "rect": {
+              "x": 16,
+              "y": 530.875,
+              "width": 358,
+              "height": 796.546875,
+              "top": 530.875,
+              "right": 374,
+              "bottom": 1327.421875,
+              "left": 16
+            },
+            "display": "grid",
+            "columns": "358px"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 530.875,
+              "width": 358,
+              "height": 403.515625,
+              "top": 530.875,
+              "right": 374,
+              "bottom": 934.390625,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 951.390625,
+              "width": 358,
+              "height": 207.359375,
+              "top": 951.390625,
+              "right": 374,
+              "bottom": 1158.75,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          },
+          {
+            "class": "ed-card",
+            "rect": {
+              "x": 16,
+              "y": 1176.75,
+              "width": 358,
+              "height": 150.671875,
+              "top": 1176.75,
+              "right": 374,
+              "bottom": 1327.421875,
+              "left": 16
+            },
+            "display": "block",
+            "columns": "none"
+          }
+        ]
+      }
+    }
+  ],
+  "exactRead": {
+    "text": "准确来源正文\n\n当前任务原权限内的准确版本；查看不等于 Agent 已采用，也不会自动外发。\n\n×\n\n正在读取准确版本…\n\n关闭",
+    "time": "2026-12-02T02:04:03.816Z",
+    "buttons": [
+      "×",
+      "关闭"
+    ]
+  },
+  "escapeClosed": true,
+  "focusAfterEscape": "读取准确版本"
+}
