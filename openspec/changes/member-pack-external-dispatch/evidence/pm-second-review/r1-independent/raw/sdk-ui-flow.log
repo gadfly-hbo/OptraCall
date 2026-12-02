@@ -1,0 +1,7 @@
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '绑定已核验 Host 外派连接', exact: true })[22m
+
+    at /workspace/issue176-r1-independent/scripts/sdk-ui-flow.mjs:35:266 {
+  name: 'TimeoutError'
+}

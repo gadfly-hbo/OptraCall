@@ -1,0 +1,53 @@
+{
+  "candidate": "6df2dbacc04281fb86924648f01ac36279148ae5",
+  "revokedAt": "2026-12-02T09:01:10.175Z",
+  "revoked": {
+    "summary": "",
+    "goal": "",
+    "notice": "先前草稿已在本次会话中保留并退役；权限或绑定已变化，旧内容不会回填，请按当前权限重新填写。",
+    "oldTextInDOM": false,
+    "confirmDisabled": true
+  },
+  "restored": {
+    "summary": "",
+    "goal": "",
+    "oldTextInDOM": false
+  },
+  "requests": [
+    {
+      "at": "2026-12-02T09:01:09.451Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:41079/api/projects/f637d7b6-987b-4410-8a57-bde1e5806710/tasks/0cf09207-4c52-41a7-a583-b21aa9e49ca4/events?view=status"
+    },
+    {
+      "at": "2026-12-02T09:01:09.627Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:41079/api/projects/f637d7b6-987b-4410-8a57-bde1e5806710/tasks/0cf09207-4c52-41a7-a583-b21aa9e49ca4/events"
+    },
+    {
+      "at": "2026-12-02T09:01:09.809Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:41079/api/projects/f637d7b6-987b-4410-8a57-bde1e5806710/tasks/0cf09207-4c52-41a7-a583-b21aa9e49ca4/external-dispatch/dispatch-options"
+    },
+    {
+      "at": "2026-12-02T09:01:10.276Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:41079/api/projects/f637d7b6-987b-4410-8a57-bde1e5806710/tasks/0cf09207-4c52-41a7-a583-b21aa9e49ca4/external-dispatch/dispatch-options"
+    },
+    {
+      "at": "2026-12-02T09:01:10.407Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:41079/api/projects/f637d7b6-987b-4410-8a57-bde1e5806710/tasks/0cf09207-4c52-41a7-a583-b21aa9e49ca4/external-dispatch/dispatch-options"
+    },
+    {
+      "at": "2026-12-02T09:01:10.870Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:41079/api/projects/f637d7b6-987b-4410-8a57-bde1e5806710/tasks/0cf09207-4c52-41a7-a583-b21aa9e49ca4/events"
+    },
+    {
+      "at": "2026-12-02T09:01:10.935Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:41079/api/projects/f637d7b6-987b-4410-8a57-bde1e5806710/tasks/0cf09207-4c52-41a7-a583-b21aa9e49ca4/external-dispatch/dispatch-options"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '查看外派确认', exact: true })[22m
+
+    at /workspace/issue176-pm-final-independent/scripts/final-binding-sdk.mjs:73:192 {
+  name: 'TimeoutError'
+}

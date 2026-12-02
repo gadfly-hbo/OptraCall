@@ -1,0 +1,19 @@
+{
+  "candidate": "d424e0cd8461f3ac0ac5068d66cd63dea0d3c970",
+  "sourceEvidence": "/workspace/issue176-pm-final-independent/raw/final-candidate-sdk-ui/provider-requests.json",
+  "beforeBindingRevision": 0,
+  "afterBindingRevision": 1,
+  "proposalDecoderOnOriginalSavedSnapshot": {
+    "state": "current",
+    "proposal": {
+      "goal": "准备公开方法和合成样例",
+      "scope": "只编写通用方法模板",
+      "forbidden": "不读取真实业务资料",
+      "summary": "五工具真实SDK独立标题",
+      "deliveryCriteria": "交回合成模板并说明限制"
+    },
+    "requestId": "0ff93e98-71e0-4050-a8a9-a53589f88d95"
+  },
+  "postBindingOriginalPiRequestRetainsExactOldProposal": true,
+  "note": "Actual prior SDK flow: tool proposal at unbound revision0 -> real Drawer PUT binding revision1 -> closed/reopened Pi publish request. No new Host or model was started for this derived review. New-component UI refill is not yet observed."
+}

@@ -156,7 +156,61 @@ function baseInput(over: Partial<CloudPreserveInput> & { workId: string; snapsho
 const deliveryDir = (dataRoot: string, workId: string, deliveryId: string) => path.join(dataRoot, 'external-delivery', workId, deliveryId);
 async function dirExists(dir: string): Promise<boolean> { try { await readdir(dir); return true; } catch { return false; } }
 
+test('restricted withdrawal during a pinned byte read stops the next file and writes neither delivery bytes nor body', async t => {
+  const { dataRoot, store } = await fixture(t);
+  const workId = 'w-withdraw-during-bytes'; await seedWork(store, workId);
+  const files = [makeFile('first.md', '合成第一件'), makeFile('second.md', '合成第二件')];
+  const f = deliverFixture({ workId, deliveryId: 'dl-1', requestId: 'rq-1', claimId: 'cl-1', epoch: 1, revision: 1,
+    commentText: '不得在撤权后保全此正文', files: files.map(f => f.file), inputCommentId: 200, acceptedAt: iso(T0), commentCreatedAt: iso(T0) });
+  let allowed = true, reads = 0;
+  const report = await makePreserve(store, dataRoot).preserve(baseInput({
+    workId, snapshot: makeSnapshot([f.snapDelivery]), comments: [f.comment], cloudState: makeCloudState(makeRegister(workId), { deliveries: [f.record] }),
+    canPreserve: async () => allowed,
+    read: async (owner, request) => { reads++; const result = await fakeRead(Object.fromEntries(files.map(f => [f.file.path, f.content])))(owner, request); allowed = false; return result; },
+  }));
+  assert.equal(reads, 1);
+  assert.equal(report.processed.some(item => item.preservation === 'preserved'), false);
+  assert.deepEqual(await store.listDeliveries(workId), []);
+  assert.equal(await dirExists(deliveryDir(dataRoot, workId, 'dl-1')), false);
+});
+
 // —— §2：仅 verified 快照保全 ——
+
+test('cancellation during the final policy await prevents the original ledger rename', async t => {
+  const { dataRoot, store } = await fixture(t);
+  const workId = 'w-cancel-at-rename'; await seedWork(store, workId);
+  const f = deliverFixture({ workId, deliveryId: 'dl-1', requestId: 'rq-1', claimId: 'cl-1', epoch: 1, revision: 1,
+    commentText: '合成提交窗口正文', files: [], inputCommentId: 200, acceptedAt: iso(T0), commentCreatedAt: iso(T0) });
+  const controller = new AbortController();
+  const report = await makePreserve(store, dataRoot).preserve(baseInput({ workId, snapshot: makeSnapshot([f.snapDelivery]), comments: [f.comment],
+    cloudState: makeCloudState(makeRegister(workId), { deliveries: [f.record] }), read: fakeRead({}), context: { signal: controller.signal },
+    canPreserve: async () => {
+      if ((await readdir(store.root)).some(name => name.startsWith('.ledger-') && name.endsWith('.tmp'))) controller.abort();
+      return true; // Permission itself is still valid; cancellation is a separate authority.
+    },
+  }));
+  assert.equal(controller.signal.aborted, true, 'the original atomic writer reached its final policy await');
+  assert.equal(report.processed.some(item => item.preservation === 'preserved'), false);
+  assert.deepEqual(await store.listDeliveries(workId), []);
+  assert.equal((await readdir(store.root)).some(name => name.endsWith('.tmp')), false);
+});
+
+test('cloud delivery commit rechecks original permission after waiting for the ledger lock', async t => {
+  const { store } = await fixture(t);
+  const workId = 'w-withdraw-at-commit'; await seedWork(store, workId);
+  let release!: () => void, entered!: () => void;
+  const locked = new Promise<void>(resolve => { entered = resolve; });
+  const holder = store.mutate(async () => { entered(); await new Promise<void>(resolve => { release = resolve; }); });
+  await locked;
+  let allowed = true;
+  const pending = store.recordDelivery({ workId, revision: 1, claimId: 'cl-1', idempotencyKey: 'commit-1', manifestHash: sha256('commit'),
+    preservation: 'preserved', storage: [], body: { commentId: 200, text: '合成交付正文', sha256: sha256('合成交付正文') },
+    cloud: { stateCommit: TIP, seq: 1, acceptedAt: iso(T0), commentCreatedAt: iso(T0), inputCommentId: 200 },
+  }, async () => { if (!allowed) throw new ExternalWorkError('external_profile_forbidden', 403); });
+  const rejected = assert.rejects(pending, { code: 'external_profile_forbidden' });
+  allowed = false; release(); await holder; await rejected;
+  assert.deepEqual(await store.listDeliveries(workId), []);
+});
 
 test('E06 §2: an unproven snapshot is skipped with zero reads and zero writes', async t => {
   const { dataRoot, store } = await fixture(t);

@@ -1,0 +1,603 @@
+
+> optracall@0.1.0-mvp.4 check
+> npm run check:agent-sessions && npm run test && npm run build
+
+
+> optracall@0.1.0-mvp.4 check:agent-sessions
+> node scripts/check-agent-session-boundary.mjs
+
+Agent session integration boundary and pinned SDK materials: PASS (official archive check is separate)
+
+> optracall@0.1.0-mvp.4 test
+> node --test tests/*.test.ts
+
+✔ an explicit bookmark verifies the exact native target and survives reopening without a body copy (76.813841ms)
+✔ an old ACK replay returns its original event before native checks and preserves the latest state (55.029216ms)
+✔ exact known targets can be unbookmarked, excluded and restored while unreadable, but new bookmarks and notes cannot (51.242211ms)
+✔ concurrent notes append independently, target set conflicts are explicit, and unrelated targets do not conflict (63.543779ms)
+✔ unknown first targets and invalid requests leave an untouched root unchanged (8.616615ms)
+✔ missing or invalid existing governance records are never rebuilt as an empty log (116.974579ms)
+✔ the 2 MiB UTF-8 budget refuses one new event and preserves all existing readable notes (771.141036ms)
+✔ file and parent links are refused without following them, and an external writer lock fails explicitly (17.28087ms)
+✔ M31 native candidate discovery is a read-only personal-page query and never initializes human controls (3096.96002ms)
+✔ M31 saved candidate survives parent cancellation, has exact origin, fork deduplication and optional human controls (4252.49853ms)
+✔ M31 parent failure or unknown do not hide valid saved candidates; malformed/error/call-mismatch remain abnormal (3733.663536ms)
+✔ M31 capacity errors are precise and neither create nor rebuild missing M3 manual history (5302.353963ms)
+✔ custom body bytes without an exact same-run native save confirmation remain UNKNOWN (184.487961ms)
+✔ a save confirmation found only in a fork does not upgrade its unconfirmed original occurrence (42.352532ms)
+✔ direct and nested custom candidates share the authority record and do not duplicate their minimal receipt (48.309428ms)
+✔ custom candidate envelopes still reject invalid versions, ownership and run binding (73.644346ms)
+✔ legacy and custom candidates retain their exact controls and changed custom bodies cannot rebind them (131.490041ms)
+✔ custom fork copies deduplicate exact occurrences while independent calls with the same body remain distinct (68.259418ms)
+✔ reader processes at most 20 files per query and resumes explicitly, while rejecting changed or invalid cursors (182.06102ms)
+✔ one native file uses default 50-row pages and allows an explicit 100-row maximum without losing occurrences (131.05563ms)
+✔ reader enforces aggregate 50 MiB through a continuation and reports an oversized single file explicitly (1432.071849ms)
+✔ invalid native files also consume the aggregate read budget instead of allowing repeated full-size reads (187.198734ms)
+✔ all saved paths are found, fork copies keep one origin, and canonical branch labels are independent of parent running (86.267342ms)
+✔ owner, origin, tool call and run mismatches remain anomalous and never become discovered candidates (234.595134ms)
+✔ an existing exact human target becomes UNKNOWN after native hash change and cannot silently rebind (103.397659ms)
+✔ fork and origin across file batches preserve current-path filtering and emit each original occurrence once (461.496405ms)
+✔ a conflicting fork body cannot leave an apparently available original or admit first human bookmark (30.46837ms)
+✔ a file growing between discovery stat and snapshot guard cannot evade the aggregate byte budget (2066.447088ms)
+✔ a saved canonical file missing on first read is file-level UNKNOWN without guessed candidate identities (85.329767ms)
+✔ M31 AC01/AC08: declared candidate tool is available only to an actual ordinary unmanaged project task (8369.491567ms)
+▶ R1 AC01/AC02/AC06: native custom is the candidate authority, survives parent failure/cancellation and reopen; zero is valid
+  ✔ completed (4588.404566ms)
+  ✔ failed (3634.541866ms)
+  ✔ cancelled (5910.299328ms)
+  ✔ zero (3949.569421ms)
+✔ R1 AC01/AC02/AC06: native custom is the candidate authority, survives parent failure/cancellation and reopen; zero is valid (18084.964519ms)
+✔ M31 AC03: native command turns cannot mint valid candidates even when a Provider calls the declared tool (4423.072053ms)
+✔ R1: nested codemode candidate is saved without an independent transcript toolResult (4379.088531ms)
+✔ M31 AC01/AC03: malformed declarations return native tool errors and Agent may correct them in the same run (2898.639507ms)
+✔ M31 D02: exact details parser rejects incompatible claims/defaults/keys and canonical SHA preserves text and array order (2.198003ms)
+✔ M31 D02: omitted aliases/sourceRefs default empty but explicit null is invalid (0.346939ms)
+﹣ M31 AC08: native managed ordinary/protected resources never gain the candidate capability (0.382049ms) # SKIP
+✔ M31 AC08: candidate and existing simulation tools coexist and survive native reload (2534.695246ms)
+▶ R1 AC06: abort while direct or nested native pre-tool hook is in flight cannot save a late candidate
+  ✔ direct (3730.807701ms)
+  ✔ nested (2680.232345ms)
+✔ R1 AC06: abort while direct or nested native pre-tool hook is in flight cannot save a late candidate (6413.683568ms)
+✔ M31 integrated public Host: ordinary send → same Pi tool call → native save → personal lookup/control/restart, with no extra model calls (9107.243601ms)
+✔ M31 AC06: native fork rebinds future candidate calls to the new session and keeps copied origin untouched (2463.552973ms)
+▶ R1: candidate-only capability rejects completed parent and previous-run ctx, including reused IDs and replacement signals
+  ✔ same-run=true,new-signal=false (3979.557885ms)
+  ✔ same-run=true,new-signal=true (2553.60229ms)
+  ✔ same-run=false,new-signal=false (2461.793416ms)
+  ✔ same-run=false,new-signal=true (1604.043969ms)
+✔ R1: candidate-only capability rejects completed parent and previous-run ctx, including reused IDs and replacement signals (10600.198236ms)
+✔ R1: product multi-level parallel candidates survive incomplete nested arguments and native compaction/reopen (2635.466871ms)
+▶ R1: append without a safe persistence proof returns UNKNOWN and never automatically appends again
+  ✔ direct (2163.655625ms)
+  ✔ nested (3548.494846ms)
+✔ R1: append without a safe persistence proof returns UNKNOWN and never automatically appends again (5713.027999ms)
+✔ R1: a child paused before execution cannot save after its launching parent has completed (3455.227647ms)
+▶ R1 SDK proof: direct and nested custom candidates survive safe read and actual SDK close/reopen
+  ✔ direct (324.965194ms)
+  ℹ sdk-proof evidence: /workspace/OptraCall-176-pm-final/.local/memory-candidate-nested/sdk-proof/c6b1ba60-bad6-464f-966e-3f0f9c7b6d4b
+  ✔ nested (53.069158ms)
+  ℹ sdk-proof evidence: /workspace/OptraCall-176-pm-final/.local/memory-candidate-nested/sdk-proof/b9851e0a-42a2-4288-b8f5-78a83edfe86a
+✔ R1 SDK proof: direct and nested custom candidates survive safe read and actual SDK close/reopen (378.935308ms)
+✔ R1 SDK proof: multilevel and parallel candidates retain distinct native occurrences when nested arguments are omitted (95.440684ms)
+ℹ sdk-proof evidence: /workspace/OptraCall-176-pm-final/.local/memory-candidate-nested/sdk-proof/1aff19e6-0a50-411f-affa-54743376829a
+✔ R1 SDK proof: candidates beyond the SDK nestedCalls count budget remain independently saved (308.299968ms)
+ℹ sdk-proof evidence: /workspace/OptraCall-176-pm-final/.local/memory-candidate-nested/sdk-proof/233e8b2f-531e-43b3-9709-960d3d610c8d
+✔ R1 SDK proof: actual SDK compaction, reopen and fork preserve custom candidates without merging a new identical call (113.408339ms)
+ℹ sdk-proof evidence: /workspace/OptraCall-176-pm-final/.local/memory-candidate-nested/sdk-proof/4893cbde-2a84-4171-83b6-3e46e4c70e39
+✔ AC04 public personal page offers saved candidates and human materials by default, without an approval queue (76.528452ms)
+✔ AC03/06 saved cancelled/other-path candidates retain original declaration, independent parent label and exact origin (12.804726ms)
+✔ AC05 original declaration and newest-first independent human opinions remain distinct (1.317833ms)
+✔ AC07 native unread never leaks cached payload/time/parent/path, while governed exact refs allow limited controls (2.710559ms)
+✔ AC07 first unread only reports file-level UNKNOWN without guessing identities or empty-library truth (0.750141ms)
+✔ AC07 human intent survives reopening and exact request errors never trigger a transport retry (27.448662ms)
+✔ AC07 unreadable browser original-intent bytes remain preserved and block rather than reset (0.682634ms)
+✔ AC04/07 API preserves explicit filters, exact read identity, correction without CAS, and original operation lookup (27.931261ms)
+✔ AC07 old receipts refresh current governance first; unread native keeps latest flags/revision and no cached body (0.739607ms)
+context canceled
+context canceled
+context canceled
+context canceled
+context canceled
+context canceled
+context canceled
+context canceled
+context canceled
+context canceled
+context canceled
+✔ GG public native MCP surface allows only reviewed client symbols and exact consumers (264.080112ms)
+✔ SDK private installed paths remain confined to the sole reviewed SDK surface (40.352383ms)
+✔ R4: fixed SDK surface rejects unreviewed internal paths, early loading and direct Pi dependency imports (452.563867ms)
+✔ R4: known SDK definition writes fail while new Host-owned definitions remain legal (134.669842ms)
+✔ R4 review regression: expression wrappers cannot hide a known SDK definition write (201.366553ms)
+✔ R4 review regression: SDK provenance respects function/block/parameter shadowing and follows a real outer alias (122.465195ms)
+✔ SAM11: the reviewed SAP Host registrar can bind a public domain but cannot own an SDK runtime (51.170057ms)
+✔ a feature uses injected session types without importing a runtime or constructing a manager (10.589554ms)
+✔ SDK imports, reexports, require and dynamic imports cannot bypass the shared port (132.423919ms)
+✔ parser handles JSX, nested templates and regexes without treating their text as imports (31.513411ms)
+✔ ProjectAgent aliases, namespaces and unbound construction remain prohibited in features (72.778196ms)
+✔ reviewed low-level paths are limited to their assigned capability (73.346395ms)
+✔ R1 SDK candidate probe grants only exact public test symbols, without widening other test owners (43.972101ms)
+✔ unparseable source fails closed instead of silently passing the boundary check (23.483989ms)
+✔ simulation tool exception permits defineTool alone, without runtime capabilities (94.712957ms)
+✔ protected execution utilities may use native tools but cannot become another SDK session owner (127.427406ms)
+✔ MP06 value-only model executor can import its encoded data module but no arbitrary module (153.323031ms)
+✔ S4 exact synthetic SDK fixtures and engineering Store loader are reviewed without widening product runtime imports (124.239389ms)
+✔ an unmanaged resource cannot acquire a managed transition merely because its driver close succeeds (6.405244ms)
+✔ fresh registration and execution state are Host-only facts and cannot reset prior unmanaged execution (0.580772ms)
+✔ default managed resources remain occupied while background work drains and close only after it settles (0.645723ms)
+✔ user stop interrupts a managed background drain and does not release occupancy before cleanup (0.886921ms)
+✔ turning managed execution off retires its resource before opening the ordinary unrestricted profile (0.913967ms)
+✔ v2 switches execution under the same occupied owner and canonical session, then retires protected resources (2.342174ms)
+✔ execution permits cannot cross domains or owners and cannot be supplied by business JSON (0.567074ms)
+✔ parent stop revokes dispatch before awaiting its child cancellation and keeps the lease occupied (0.858448ms)
+✔ a failed managed-resource close never opens a protected replacement or advertises idle (1.149958ms)
+✔ finishing a phase gap waits for the actual child cancellation before releasing occupancy (8.046973ms)
+✔ failed child stop quarantines its owner and explicit close retries only failed handlers (0.783025ms)
+✔ a callback failure without an in-flight parent turn still cleans children and quarantines failed cleanup (0.412469ms)
+✔ closing one Provider never waits for another Providers child cancellation (7.898113ms)
+✔ a protected close failure stays occupied until an explicit close establishes termination (0.563819ms)
+✔ only a finished, quarantined request exposes its identity for explicit task cleanup (2.251627ms)
+✔ execution permits cannot cross owners or replace an in-flight turn (0.856925ms)
+✔ quiesce waits for ordinary termination and a stop in that gap prevents protected reopening (0.914665ms)
+✔ one unknown managed cleanup is quarantined without an implicit second close (0.660708ms)
+✔ a failed quiesce is not retried by the abandoned callback finalizer (0.752729ms)
+✔ managed stop failure and finalization share one cleanup result until explicit close (0.714525ms)
+✔ automatic child cleanup cannot acquire an explicit retry through its parent finalizer (0.658208ms)
+✔ managed retirement carries its existing explicit retry authority down to the runtime (0.810632ms)
+✔ read and subscribe do not construct resources; refs are restricted to their domain (2.192628ms)
+✔ Host scope busy reads the existing operation through preparation and finalization without opening or blocking other scopes (1.240874ms)
+✔ Host scope busy includes matching resource retirement until actual close completion (13.019838ms)
+✔ accepted preserves busy until completion; newer operation invalidates captured callbacks (0.944618ms)
+✔ three profiles use one implementation with separate owners, events and cancellation (0.877308ms)
+✔ a domain waiting for startup UI does not block unrelated domains (1.426161ms)
+✔ concurrent explicit opens share transport and startup cancellation prevents a prompt (0.762086ms)
+✔ provider close can cancel ownership waiting behind the Host mutation gate (0.523517ms)
+✔ lease fixes configuration across turns, owns the gap and cannot escape its callback (1.280075ms)
+✔ one lease rejects concurrent turns and preserves its first run identity (0.49847ms)
+✔ gap cancellation prevents a second turn without releasing somebody else’s operation (0.754723ms)
+✔ abandoned in-flight lease drains before becoming idle and preserves callback failure (1.057384ms)
+✔ return during native opening closes the opening and never dispatches the abandoned run (0.514527ms)
+✔ closing old provider A keeps replacement B opening and late A callbacks isolated (0.666484ms)
+✔ explicit close permits replacement while its old generation is still draining (0.250365ms)
+✔ closing an accepted run retains busy until its resource has safely closed (0.360836ms)
+✔ failed resource close remains busy and is available to a later explicit close (0.397441ms)
+✔ R2: an MCP loader opening failure releases its owner only after actual cleanup succeeds (0.980614ms)
+▶ R2: failed or unknown cleanup after an MCP loader opening failure quarantines only the original owner
+  ✔ synthetic_cleanup_failed (0.55199ms)
+  ✔ protected_cleanup_unknown (0.252473ms)
+✔ R2: failed or unknown cleanup after an MCP loader opening failure quarantines only the original owner (1.105823ms)
+✔ failed close of idle A preserves an already admitted replacement B and retries only A (0.408628ms)
+✔ UI works during opening, expired answers reject, and commands need declared capabilities (1.187699ms)
+✔ configuration identity includes model and thinking settings even with unchanged credentials (0.186199ms)
+✔ business-only lease preflight can return without creating a worker (0.094785ms)
+✔ explicit open rechecks business admission even when reusing an idle transport (0.301717ms)
+✔ one close failure does not skip other resources and is not reported as success (0.194611ms)
+✔ ER01: owner cancellation overrides stale failure diagnostics while preserving native retry count (0.427632ms)
+✔ V020 exact stop observes the original request atomically; a stale preparation id cannot cancel a newer owned run (0.760473ms)
+✔ V020 automatic receipt uses the original idle lease and cannot append after cancellation (0.512144ms)
+✔ memberPackExecutionScope drains and retires Turn 1 resource so Turn 2 spawns a fresh executor without protected_executor_draining (1.107077ms)
+✔ policyFingerprint change retires cached idle session and spawns a fresh session with updated permissions (R2 Round-6) (0.659722ms)
+✔ legacy transition waits for live idle resources and their original public close promise (1.040221ms)
+✔ closing resources in another owner or the new review contract do not become legacy occupancy (0.687744ms)
+✔ A23/A24: an explicit Agent delivery is kept in the same native session; default-off optional saving does not cancel self-checks (4791.271926ms)
+✔ A13/A21: optional saving reads the current global node and uses the Agent filename and original bound-report receipt (8199.461643ms)
+✔ A14/A22: the global review node reviews the exact saved draft and automatically returns its opinion to the original author session (21075.01862ms)
+✔ A17/A24: IR reads the fixed original source only after explicit normal delivery; an ordinary completed turn does not trigger it (8493.155833ms)
+✔ A22: stopping during the original Task automatic review cancels that review and prevents IR without rewriting the completed author run (10554.751533ms)
+✔ A13: repeated saving of the same bound filename and content reuses its exact original report without another file or invented authorship (5836.062532ms)
+✔ A14: automatic review uses only declared exact basis versions and never silently changes to a newer file (8166.421415ms)
+✖ actual Pi direct short declaration retains the exact original receipt and dispatches one original IR follow-up (14846.763331ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/delivery-native-repair/direct-short-6DoLhQ
+✔ actual Pi nested short declaration retains the exact original receipt and dispatches one original IR follow-up (16911.945195ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/delivery-native-repair/nested-short-7EIX5J
+✔ actual Pi direct 11KB declaration retains the exact original receipt and dispatches one original IR follow-up (7811.325153ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/delivery-native-repair/direct-long-mI6l7I
+✔ actual Pi nested 11KB declaration retains the exact original receipt and dispatches one original IR follow-up (9694.265289ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/delivery-native-repair/nested-long-3pzYSE
+✔ a schema-valid over-budget declaration is rejected before saving; repeated rejection and a corrected same-request save leave one bound reusable original (4565.276827ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/delivery-native-repair/payload-budget-vRXB3y
+✔ reviewBasis referencing a nonexistent file returns a safe locatable error; corrected declaration succeeds (4656.671117ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/delivery-native-repair/basis-unavailable-9uKDo1
+✔ an unrecognized portable lock cannot fall back to legacy identity or continue to an executable (15.280478ms)
+ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-S9R0PO
+▶ portable identity must describe the same supported private runtime, not a different interpreter or host
+  ✔ foreign Python (12.040899ms)
+  ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-2mZbhI
+  ✔ foreign architecture (5.58434ms)
+  ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-vfCeF7
+  ✔ unrecognized schema (4.023891ms)
+  ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-JcjsSO
+  ✔ unrecognized provider (8.843672ms)
+  ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-f0So1Q
+  ✔ escaping interpreter path (4.410385ms)
+  ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-lC12IN
+  ✔ unlocked interpreter (2.70678ms)
+  ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-6KLHBO
+  ✔ non-string interpreter identity (11.365095ms)
+  ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-SPAxuL
+  ✔ a standalone distribution cannot borrow a global base prefix (7.156472ms)
+  ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-izVKro
+✔ portable identity must describe the same supported private runtime, not a different interpreter or host (60.703241ms)
+▶ portable marker presence is strict and a missing distribution lock is drift, not legacy fallback
+  ✔ invalid marker null (7.875927ms)
+  ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-CL51P2
+  ✔ invalid marker "" (7.042907ms)
+  ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-CgKn0Y
+  ✔ invalid marker false (17.79059ms)
+  ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-8xgIRK
+  ✔ invalid marker 1 (25.867811ms)
+  ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-YTQ5yI
+  ✔ invalid marker {} (16.64381ms)
+  ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-6suwh1
+  ✔ missing portable lock (25.729345ms)
+  ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-Byh3i9
+✔ portable marker presence is strict and a missing distribution lock is drift, not legacy fallback (101.997837ms)
+▶ an incompletely sealed portable installation is unavailable before it can run
+  ✔ writable root (18.568447ms)
+  ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-SMSjQA
+  ✔ writable ready.json (9.028061ms)
+  ℹ retained refusal fixture: /workspace/OptraCall-176-pm-final/.local/private-python-portable/runtime/refusal-4unZAI
+✔ an incompletely sealed portable installation is unavailable before it can run (28.025022ms)
+﹣ an existing original locked Homebrew environment remains available without a portable marker (0.082863ms) # explicit original legacy integration material not provisioned
+﹣ the installed portable distribution is genuinely private and reports its real prefix (0.141175ms) # portable integration environment not provisioned
+﹣ a real portable copy remains verifiable after relocation, and changed library bytes fail closed (0.046328ms) # portable integration environment not provisioned
+﹣ a bounded managed calculation actually spills inside its unique owner temp and finishes correctly (0.896341ms) # macOS private integration environment not provisioned
+﹣ a bounded memory-limited sort returns an actual engine failure without replay (31.171951ms) # macOS private integration environment not provisioned
+﹣ an engine spill to original read-only material is a real permission failure with original bytes preserved (0.089246ms) # macOS private integration environment not provisioned
+✔ private Python setup refuses an existing environment before touching dependencies or its bytes (119.625007ms)
+﹣ portable setup rejects a corrupt cached distribution before creating an environment or needing global Python (0.181618ms) # SKIP
+﹣ portable setup rejects an aliased private parent without writing into its target (0.064857ms) # SKIP
+✔ locked portable archive extraction materializes contained interpreter aliases as regular files (142.681861ms)
+✔ portable archive extraction rejects checksum drift before it creates a root (37.800018ms)
+▶ portable archive extraction refuses unsafe members before writing any environment
+  ✔ traversal (163.871085ms)
+  ✔ special (251.958104ms)
+  ✔ outside-link (146.542678ms)
+✔ portable archive extraction refuses unsafe members before writing any environment (563.809799ms)
+✔ portable extraction never replaces a preexisting destination (140.660543ms)
+﹣ real private installation ignores an isolated pip.conf target and never writes outside its environment (0.721301ms) # macOS arm64 locked distribution cache not provisioned
+﹣ managed Python uses the available application-private locked calculation libraries (1.29464ms) # macOS private integration environment not provisioned
+﹣ an eligible ordinary task can choose its private Python through the real Pi bash tool (0.184414ms) # macOS private integration environment not provisioned
+﹣ ordinary retains its original permissions while the real Pi uses private libraries (0.172573ms) # macOS private integration environment not provisioned
+﹣ protected retains its original permissions while the real Pi uses private libraries (0.121033ms) # macOS private integration environment not provisioned
+﹣ cold retains its original permissions while the real Pi uses private libraries (0.263785ms) # macOS private integration environment not provisioned
+﹣ managed-cold retains its original permissions while the real Pi uses private libraries (0.168467ms) # macOS private integration environment not provisioned
+﹣ fixed-draft cannot acquire calculation execution even when private dependencies exist (0.273736ms) # macOS private integration environment not provisioned
+﹣ text-only cannot acquire calculation execution even when private dependencies exist (0.130291ms) # macOS private integration environment not provisioned
+﹣ a plugin workspace does not automatically receive private Python (0.245055ms) # macOS private integration environment not provisioned
+﹣ missing optional dependencies are reported while an ordinary task can explicitly use its original Python (0.304545ms) # macOS private integration environment not provisioned
+﹣ the real Pi may choose pure Python without a Host method branch (0.254605ms) # macOS private integration environment not provisioned
+﹣ the real Pi may choose mixed Python and DuckDB without a Host method branch (0.143849ms) # macOS private integration environment not provisioned
+﹣ a protected Agent selects an XLSX sheet and retains absent formula cache and original Markdown (0.122657ms) # macOS private integration environment not provisioned
+﹣ drifted private engineering material is unavailable rather than silently adopted (0.160355ms) # macOS private integration environment not provisioned
+﹣ private dependencies and fixed data remain read-only through actual protected Python and SQL (0.070986ms) # macOS private integration environment not provisioned
+﹣ cancelling one real DuckDB execution preserves another owner and partial files (0.064624ms) # macOS private integration environment not provisioned
+﹣ the documented DuckDB settings reject an absent extra extension without installing it (0.102604ms) # macOS private integration environment not provisioned
+﹣ ProjectAgent stop cancels an actual private DuckDB query and preserves its partial evidence (14.478233ms) # macOS private integration environment not provisioned
+﹣ normal ProjectAgent drain allows a private DuckDB background calculation to finish (0.164839ms) # macOS private integration environment not provisioned
+✔ an ordinary task preserves original Python and isolated user-site computation (3888.411372ms)
+✔ an unmanaged cold workspace preserves original Python and isolated user-site computation (3316.495311ms)
+✔ ADOPT-FILE: explicit version save copies current stable bytes to a new ordinary report and keeps the source independent (231.458355ms)
+✔ ADOPT-FILE: reject links, oversized sources, invalid identity and archived writes without changing originals (239.031235ms)
+✔ ADOPT-HTTP: save a selected version with provenance, keep dynamic refs, replay only its immutable receipt and detect changed copies (5291.253261ms)
+✔ ADOPT-DOWNLOAD: expected hash verifies actual bytes, changed copies are rejected, legacy downloads still read current files (5966.891488ms)
+✔ ADOPT-ADMISSION: invalid task, stale/closed Case, unlinked or archived project never creates an adopted copy (4548.051158ms)
+✔ ADOPT-INTERRUPTION: preserved prepared copy is shown for review after restart and the same command never recopies or adopts it (4446.799351ms)
+✔ ADOPT-FAILURE: unreadable source retains a safe review reason and never claims adoption or creates a replacement (2411.277701ms)
+✔ ADOPT-VERSIONS: later adoption of the same source keeps distinct versions and unlinking preserves the earlier copy and provenance (2948.625382ms)
+✔ ADOPT-INTEGRITY: ordinary relinking cannot refresh an adopted version hash or silently replace its chosen provenance (2349.922866ms)
+✔ M4 attached review waits for saved result; manual busy remains and stopped parent cannot dispatch another review (2778.084951ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/attached-postprocessing/synthetic-xLSzfV
+✔ M4 stopForTask revokes only matching review and leaves the other Task in flight (3196.917752ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/attached-postprocessing/synthetic-5QK1zk
+✔ M4 parent cancellation during preparation does not create or dispatch a late review (14.141026ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/attached-postprocessing/synthetic-rWTYPG
+✔ M4 parent cancellation drains the attached review while an unrelated Task stays running (5725.908913ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/attached-postprocessing/synthetic-iPi6wE
+✔ M4 attached receipt waits for its original in-progress cancellation to reach the real store (1849.097538ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/attached-postprocessing/synthetic-TcLRBQ
+✔ M4 public parent explicit close retries only the failed original cancellation while automatic cleanup preserves it (1876.502712ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/attached-postprocessing/synthetic-skw5eH
+✔ M5 attached IR awaits its original receipt, preserves manual busy and cannot run after parent stop (1978.240556ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/attached-postprocessing/synthetic-5zOyFp
+✔ M5 parent stop cancels attached IR and exact Task stop leaves unrelated IR running (3415.406476ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/attached-postprocessing/synthetic-YqsvV3
+✔ M5 parent qualification cannot bypass an unsettled original run or arrive through HTTP input (4.846567ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/attached-postprocessing/synthetic-WF5GSl
+✔ M5 receipt replay cannot acquire cancellation ownership of an already running extraction (1680.542173ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/attached-postprocessing/synthetic-khdazU
+✔ new global automatic settings start with all five nodes off (13.261823ms)
+✔ one global value is saved and read after reopening the settings store (37.488475ms)
+✔ an outdated page cannot overwrite a newer global choice (13.715304ms)
+✔ repeating an accepted operation preserves the later choice and reports its original revision (14.120642ms)
+✔ each pending action reads the current global choice across tasks instead of a startup snapshot (29.528985ms)
+✔ enabled preferences never override cancellation, authorization or applicability (19.161022ms)
+✔ two stale local controls cannot both commit a change to the global settings (10.444574ms)
+✔ global settings reject project-scoped or malformed writes instead of creating a separate preference (2.19322ms)
+✔ unknown or corrupt persisted settings are not silently reset or overwritten (9.454608ms)
+✔ a symlink cannot redirect the global settings file to another authority (4.462603ms)
+✔ an unknown settings acknowledgement can read its exact original operation without writing or reverting a later setting (107.930603ms)
+✔ A13/A18/A23 actual SDK Case continuation links the exact report and saves an Agent draft without a human choice (9563.319531ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/automatic-business-feedback/sdk-kp3YKX
+✔ A18/A19/J09 actual SDK assets with IR off report only a suspected issue on the original published method (5689.216739ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/automatic-business-feedback/sdk-TQxbBk
+✔ A04/A15 changing the accepted Case goal during author completion preserves the report and prevents automatic feedback into the new goal (4215.604617ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/automatic-business-feedback/sdk-9jFRrh
+✔ A21/A22 closing assets before its action starts blocks the continuation and reopening does not wake the ended Task (5049.18718ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/automatic-business-feedback/sdk-3ZMiBj
+✔ A22 stopping the original Task during its assets turn preserves the initial completion and prevents issue writes (3818.821752ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/automatic-business-feedback/sdk-AAgQ78
+✔ normal completion with the exact Agent declaration dispatches enabled callbacks inside the original live lease (24.599706ms)
+✔ ordinary completion, cancellation, failed runs, other requests and unbound declarations cannot trigger actions (3.097713ms)
+✔ settings are reread before each action; disabling never cancels the callback already in progress and IR-off cannot be bypassed by assets (25.631511ms)
+✔ stopping the original parent prevents later dispatch and any native write after revocation while preserving the child receipt (7.856729ms)
+✔ a native observation failure is not rewritten as another action result and never invokes a second action callback (8.404525ms)
+✔ repeated dispatch uses stable IDs and the original business receipt for deduplication, retaining UNKNOWN as an original result (64.743573ms)
+✔ one global change affects another running Task only at its corresponding not-yet-started action (51.149592ms)
+✔ revocation while awaiting a current setting prevents dispatch and neither authorization nor applicability can be inferred from an enabled switch (35.925235ms)
+✔ a callback exception preserves UNKNOWN without guessing professional success and only exact declared references reach the next callback (32.690794ms)
+✔ the original action ID stays stable across report order and process collation, and changes for another bound report version (11.742269ms)
+✔ A22 actual SDK closing review during an in-flight reviewer blocks its not-yet-started author return (5906.697643ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/automatic-review-handoff/sdk-CBBoZR
+✔ A14/A15/A18 actual SDK Case and asset handoff use the explicitly retained v2 delivery and exact new sources (8801.221397ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/automatic-review-handoff/sdk-8UNnjM
+✔ A05/A07/J02 ordinary followup retains its confirmed Plan after automatic report linking, but explicit stale or changed goals still conflict (4464.178301ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/automatic-review-handoff/sdk-1j4DTB
+✔ A14/A22 actual SDK author failed cannot fall back to an old delivery for automatic Case or assets (5371.332612ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/automatic-review-handoff/sdk-Owyf6U
+✔ A14/A22 actual SDK author no-declaration cannot fall back to an old delivery for automatic Case or assets (6175.744829ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/automatic-review-handoff/sdk-ywgt2a
+✔ A14/A22 actual SDK author stopped cannot fall back to an old delivery for automatic Case or assets (7244.965833ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/automatic-review-handoff/sdk-6aBzOk
+✔ author delivery preserves complete identities and describes the actual fragments and autonomous response (3.41751ms)
+✔ author total budget counts JSON escaping while retaining metadata and final note (3.836089ms)
+✔ author limits never split a surrogate pair and JSON-like result text cannot change the envelope (1.610815ms)
+✔ recheck identifies the fixed full report and discloses unpinned process scope (0.478609ms)
+✔ recheck budgets escaped content and Unicode without trimming fixed identity or scope note (2.950696ms)
+✔ unrepresentable base metadata is rejected instead of truncating identities or JSON (2.036213ms)
+﹣ AV01 public preset configuration ID survives automatic settings, admission and the actual SDK chain (selected default) (2820.269402ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV01 public preset configuration ID survives automatic settings, admission and the actual SDK chain (explicit verifier) (2231.420646ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV06 a UTF-8 BOM revision preserves exact author bytes in the saved report and fixed version through recheck (2975.729069ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ D15 protected author feedback receives the ordinary evidence standard through the actual Host and SDK request (2701.489416ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+✔ D15 author evidence guidance keeps the original 20k budget and rejects an unrepresentable encoded envelope (3.869838ms)
+﹣ D16 actual Host and Pi deliver grounded feedback and a fitting full fixed recheck tail (2371.428522ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV06 compare background work is drained and closed before the next author handoff (2834.262322ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV06 recheck background work is drained and closed before the next author handoff (2126.252248ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV07 task GET and event snapshots stay busy through cold handoff and reliably return idle after the public lease finishes (2585.579624ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV03 managed background report created after the SDK turn settles is drained before automatic material observation (2717.507761ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV02 same-project task B overwriting the selected report prevents automatic dispatch while both ordinary requests complete (2646.088437ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV02 same-byte user replacement of a selected source through upload during the ordinary observation window prevents automatic dispatch (1964.679032ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV02 an earlier running unmanaged project task prevents a new automatic request before model dispatch (2504.984683ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV02 known unmanaged project writers prevent enabling automation even after their ordinary request completed (2487.277777ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV08 complete-looking managed native receipts cannot self-certify automatic eligibility after Host restart (2442.722361ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV02 a new task cannot enable automation by certifying unknown old owners of the same project after Host restart (2070.880219ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+✔ AV01 default-off ordinary analysis writes its own report through the real native SDK without verification dispatch (4489.098502ms)
+✔ AV02 unsupported platforms refuse automatic protection rather than fall back to unrestricted execution (2871.406449ms)
+✔ AV08 saved enabled settings cannot upgrade an already constructed unmanaged owner; disabling preserves ordinary analysis (5380.704524ms)
+﹣ AV03–09 real SDK automatically cold-checks, returns to same main session, writes a new draft and rechecks its exact version (2266.86945ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV05 a predefined main-agent rejection of a synthetic false positive preserves the correct draft without inventing a revision (2975.951173ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV07 stop during synthetic cold streaming revokes later author delivery; subsequent reads do not restart it (2169.194605ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV02 changing automatic settings while ordinary analysis is in flight does not cancel that analysis or retroactively dispatch (3046.736371ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV07 changing settings during an active automatic cold check pauses that chain without another stage or replay (3056.088197ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV03 first analysis of a fresh task records completed native identity and can finish an automatic chain without warmup (2963.1374ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+﹣ AV02 successive explicit report paths create separate immutable chains and ordinary tools recover after protected execution (2761.65902ms) # NOT_RUN: 当前系统没有所需的原件保护执行能力，自动核算与修订暂不可用。
+✔ automatic settings default off, CAS and all observation reads never dispatch a model (3145.370003ms)
+✔ automatic settings reject invalid selection and cross-owner/unknown chains without affecting ordinary tasks (2382.071873ms)
+﹣ a task created by this Host can enable before its first execution, and opening its view remains read-only (0.452902ms) # SKIP
+✔ an already opened unmanaged task cannot be upgraded just because it has no model requests (4665.028277ms)
+✔ Host restart cannot promote an empty old task directory into a trustworthy new execution origin (4085.456179ms)
+﹣ a completed manual executable verifier remains a project writer blocker instead of being mistaken for closed text-only work (0.240476ms) # SKIP
+✔ fixed report readback uses the historical owner/version bytes, including long UTF-8 and binary, without models (3003.154287ms)
+✔ automatic stop revokes dispatch immediately but cannot record cancelled before actual cleanup acknowledgement (137.651343ms)
+✔ failed stop stays UNKNOWN; explicit close retries cleanup without rewriting that historical result or replaying dispatch (30.384897ms)
+✔ an old unknown owner cannot gain a cleanup proof from an empty public close (24.746219ms)
+✔ settings CAS revokes later dispatch but failed cleanup must stay UNKNOWN rather than prematurely paused (37.483394ms)
+✔ outer public completion preserves settings pause intent and requires its actual cleanup acknowledgement (31.659239ms)
+✔ missing settings are disabled and read-only, then CAS serializes competing settings updates (39.364306ms)
+✔ settings reject material overlap, traversal, invalid count, unconfirmed case and credential fields (2.69849ms)
+✔ automatic settings accept existing preset configuration IDs and custom configuration UUIDs (14.594073ms)
+✔ admission and chain snapshots preserve preset and custom configuration identities (23.379887ms)
+✔ configuration identity validation retains existing identifier bounds and rejects paths, reserved and unknown fields (25.538339ms)
+✔ chain trigger is idempotent and settings snapshot survives later changes and a new store instance (34.482581ms)
+✔ observation keeps admission authority and cannot be completed twice with different facts (25.717732ms)
+✔ project concurrency is recorded as a technical non-trigger reason without creating or replaying a chain (33.41547ms)
+✔ known technical terminal states cannot revive or append new steps (39.107738ms)
+✔ phase and accepted-count guards prevent false author handoff and exceeding configured cap (56.543565ms)
+✔ immutable material and result files are not replaceable and integrity is verified on read (46.852756ms)
+✔ store rejects symlink and hardlink aliases rather than reaching outside its authority (14.227986ms)
+✔ workspace allocation is exclusive and never follows externally planted directory aliases (26.60888ms)
+✔ explicit deselection clears optional context, while disabled-only preserves selected materials (16.076132ms)
+✔ new-task observation may start without native and preserves distinct completed native evidence (31.344314ms)
+✔ late SDK facts enrich an existing stopped request without reviving or adding requests (64.88701ms)
+✔ idempotent immutable writes return stable identities and timestamps (26.886543ms)
+✔ mutable-by-others storage directories and records are rejected before reading or replacing authority (15.725737ms)
+✔ chain listing ignores only an uncommitted record window and never hides a corrupt committed record (36.093469ms)
+✔ published-record readers wait for the complete link/unlink commit without accepting persistent hardlinks (121.341044ms)
+✔ a new publication cannot enter while an earlier listing holds its filesystem snapshot gate (133.769055ms)
+✔ AV01 disabled settings need no report, while enabled selection rejects source/author overlap and path traversal (2.131123ms)
+✔ AV01 settings, history and capabilities observation only use GET (30.055481ms)
+✔ AV10 another owner or chain must never be projected into this task (3.252533ms)
+✔ AV10 nested settings and admission observations cannot borrow another task owner (1.542395ms)
+✔ AV07 historical cleanup acknowledgement does not rewrite UNKNOWN or treat a stop reason as proof (4.090529ms)
+✔ AV10 late observations cannot revive a stopped chain or erase an earlier chain snapshot (10.69412ms)
+✔ AV09 each fixed report is read by exact owner chain and version using only GET; download keeps original bytes (12.211786ms)
+✔ AV09 fixed-text preview states its exact UTF-16 range rather than presenting a fragment as full text (15.379047ms)
+✔ AV09 binary fixed reports have no text preview while original-byte download remains available (1.463555ms)
+✔ AV09 a mismatched report version path hash or byte body cannot replace an already read historical draft (2.926653ms)
+✔ A16 original Board HTTP returns exact read-only authorization history, original operation and current summary (33.895648ms)
+✔ A16 readonly Task history separates choice, action authorization, user report and effect validation (48.257981ms)
+✔ goal draft uses the scoped native Pi role, retains replies across close, and rejects a forged owner (4922.671267ms)
+✔ zero-task Project uses only its scoped source reader, keeps exact replies after restart and can stop without affecting peers (6055.466742ms)
+✔ Case Agent runs without a Project on an exact issue, rejects cross-Case use and preserves the closed record (3456.03292ms)
+✔ a handed strategy version reaches the Goal system turn, whose native editable suggestion is checked on human save (7629.514303ms)
+✔ Skill low-frequency settings show exact source/version, declared dependencies and original evaluation without presenting availability as execution (55.741131ms)
+✔ domain asset pack keeps the approved empty settings panel (9.234975ms)
+✔ Task business navigation reaches original report, RAP, comparison, model and authorization work without a market (4.722234ms)
+✔ an exact Studio URL target is never replaced by another system when missing, unassigned or no longer visible (3.004215ms)
+✔ an unresolved Studio target remains visible without opening a different workbench, and original business back labels keep their origin (35.485915ms)
+✔ the actual Skill metadata endpoint is a read-only environment query and failures retain original resources (32.138842ms)
+✔ a same-named external Skill does not inherit the bundled Skill historical evaluation or dependency declaration (33.486594ms)
+✔ an external Skill with a copied builtin-looking suffix still requires Host-qualified distribution identity before showing a builtin evaluation (1.557699ms)
+✔ the exact user-approved data-analysis package shows the current waiver separately from historical measurements (3.429422ms)
+✔ another installed package cannot inherit the fixed data-analysis waiver by name or distribution path (4.275712ms)
+✔ DW13/16: recovery readback is bound to its exact owner and backup ID; late previous-version responses never replace the new source (78.058714ms)
+✔ DW16: forbidden or misbound recovery reads remove source content and cannot be presented as the requested version (8.728427ms)
+✔ DW13: conflict replacement requires a successful preservation receipt before explicitly flushing my draft (4.045758ms)
+✔ DW13: action input and exact operation/request survive reopening without writing a business record (5.311759ms)
+✔ DW13: one flush drains edits arriving during a save before navigation can proceed (0.72514ms)
+✔ DW13: CAS conflict retains this input and never overwrites another editor (3.743482ms)
+✔ DW13: lost acknowledgement accepts only the same saved payload and exact owner (0.79733ms)
+✔ DW13: a late initial read cannot silently replace edits or overwrite an unseen saved draft (0.574749ms)
+✔ DW13: unavailable or misbound draft never becomes ready or writable (1.584079ms)
+✔ DW13: the modal hook registers the real navigation guard and preserves unsaved fields on conflict (72.740651ms)
+✔ DW13: delayed previous-owner reads cannot populate a different Case modal (3.408915ms)
+✔ DW13: an unopened unedited modal with unavailable draft storage does not block page navigation (2.725347ms)
+✔ DW13: 403 clears loaded content, retains only this session edits separately and prevents further writes (1.171855ms)
+✔ DW13: initial and lost-ack readback 403 clear unsafe defaults and mark the owner restricted (0.714185ms)
+✔ DW13: reviewed conflict is backed up before adopting its CAS baseline; explicit save keeps both versions (1.595498ms)
+✔ DW13: a failed backup cannot authorize overwrite, and another concurrent edit still fails CAS after backup (1.088667ms)
+✔ DW13: the real hook recovers a lost backup acknowledgement, then permits explicit save and reopening (11.800889ms)
+✔ DW13: the hook clears restricted remote fields and permits explicit local discard without a remote delete (4.035997ms)
+✔ DW13: discarding during an in-flight draft save never replays the old input over its accepted receipt (0.664081ms)
+✔ DW13/B3: a live draft becoming read-only retains unsaved input and cannot autosave, flush or mutate it until reopened (354.917481ms)
+✔ a Case detail exposes its collaboration entry before any independent issue has been selected (29.946707ms)
+✔ D11: explicit offline backup preserves matched structures and checksums with secure permissions (152.486526ms)
+✔ D11: existing foreign lock and unsafe source metadata are preserved without adoption or deletion (33.539341ms)
+✔ explicit selection resets a manual auxiliary scope while restoration and ordinary redraw retain it (1.752521ms)
+✔ an empty Case or a removed issue cannot retain another Case issue scope (0.308531ms)
+✔ all current Case requires an exact task binding and never absorbs foreign or independent project tasks (0.523984ms)
+✔ the latest original round alone supplies judgement, next step and exact source identities (0.836557ms)
+✔ missing reviews and limited action history remain unknown instead of borrowing older conclusions (0.565076ms)
+✔ action progress preserves the exact current authorization and observation identities (0.665329ms)
+✔ DW12/13: real composer serializes edits, survives reopen and appends only through its original draft (1.0764ms)
+✔ DW13: another editor conflict preserves both drafts and blocks navigation (0.769849ms)
+✔ CASE-CONTEXT: reject changed Case before runtime/model, pin selected background on original task, never replay accepted requests (7290.459526ms)
+✔ CASE-WORK: rename, archive and restore responses retain global work projection and revision (2445.996278ms)
+✔ CASE-LIFECYCLE: closing a Case preserves an already accepted native run and blocks only subsequent Case work (5482.6486ms)
+✔ CASE-BOUNDS: legal Chinese fields fit the public API limits together (2658.310024ms)
+✔ DW02: overview current round includes only the exact open choice request that follows the latest saved choice (78.027576ms)
+✔ DW04: a restored selected issue beyond the directory first 20 is read by exact ID, never replaced by the first issue (4.230639ms)
+✔ DW16: an unreadable restored issue is not silently replaced by the first readable issue (5.844101ms)
+✔ DW03: tree mode survives tab unmount/remount and remains isolated by Case identity (6.817646ms)
+✔ DW02: other owners, answered requests and nonmatching previous choices never create a pending round on the overview (18.808007ms)
+✔ DW16: unreadable request projection remains unknown instead of claiming the latest saved round is the current round (2.728637ms)
+✔ M5 client explains case_decision_revision_conflict without replaying the user's request (67.69832ms)
+✔ M5 client explains case_choice_conflict without replaying the user's request (0.625452ms)
+✔ M5 client explains case_decision_archived without replaying the user's request (1.091259ms)
+✔ M5 client explains case_decisions_disabled without replaying the user's request (0.641797ms)
+✔ M5 review F1: all 32 legal business references survive human archive/restore; Host lineage never expands Agent input authority (182.297975ms)
+✔ M5 review F2: a request just below 256KiB remains exactly readable and governable after Host normalization (90.016512ms)
+✔ CD01/09 public Case decision list is empty without generating records, changing Case core or starting a session (3280.442166ms)
+✔ CD06 public association choices read original linked actions and exact feedback revisions without changing them (2517.367787ms)
+✔ CD03/06 source reading fixes a feedback revision and does not substitute a newer feedback or infer effectiveness (3431.747972ms)
+✔ CD03 long partial feedback sources disclose the exact handoff observation independently of body pages (3073.195963ms)
+✔ CD05/07 human HTTP choice binds an exact strategy and replays the same original choice after Case closure (5408.056571ms)
+✔ CD02/06/09 human association and archive/restore append revisions and preserve the original Board observation on retry (4481.251969ms)
+✔ CD03 RAP source reads the exact semantic version and reports the identity of delivered projection bytes (2249.378415ms)
+✔ CD03 exact Enterprise and M4 personal ports preserve old prose, page Unicode safely, and show missing originals as UNKNOWN (2250.851228ms)
+✔ CD06 public governance rejects invented action observations and cross-Case targets, while global Case choice is not owned by an archived source project (5194.178093ms)
+▶ M5 CD01/02/08 actual Host→Pi→Provider saves an author-bound draft from the original Case task without manual maintenance
+  ✔ direct save (3809.177762ms)
+  ✔ legal nested save (3724.836417ms)
+✔ M5 CD01/02/08 actual Host→Pi→Provider saves an author-bound draft from the original Case task without manual maintenance (7535.500516ms)
+✔ M5-MIG-01: only explicit M5 write upgrades v1; every old row/JSON/identity remains and disabled compatible code maintains new work (155.910713ms)
+✔ M5-MIG-02: failed rollback must not expose an uncommitted completed receipt as a durable save (31.827377ms)
+▶ M5-MIG-03: migration statement failure and pre-COMMIT IO roll back to the exact known v1 structure without rewriting marker
+  ✔ after_rebuild (34.95455ms)
+  ✔ before_commit (56.663353ms)
+✔ M5-MIG-03: migration statement failure and pre-COMMIT IO roll back to the exact known v1 structure without rewriting marker (92.365841ms)
+✔ M5-MIG-04: actual COMMIT followed by lost acknowledgment retains v2 and one saved record; only original readback is allowed (46.080414ms)
+✔ M5-MIG-05: unknown schema2 inventory is refused unchanged instead of deleting it to pass (38.079403ms)
+✔ DW08/DW09-REQ-01: explicit choose request is only resolved by exact respondsToRequest choice, never by viewing or unrelated choices (99.796669ms)
+✔ DW08/DW09-REQ-02: observe request is only resolved by saveFeedback carrying exact requestId, revision, real Case authorizationId, and baseRevisionId (82.616334ms)
+✔ DW08/DW09-HOME-03: home projection separates pending, continue, externalWaiting, pendingOperations; never fabricates pending from awaiting_confirmation or missing assignee (56.935675ms)
+✔ M5 D07 public compatible rollback: CLI disables M5 on schema2, preserves new cards and permits ordinary Case work (6645.575055ms)
+▶ M5 CD01/08 real Pi seam: same ordinary prompt can save a Case draft directly or nested; actual tool origin and native are distinct
+  ✔ direct (1697.927533ms)
+  ✔ nested (1976.842458ms)
+✔ M5 CD01/08 real Pi seam: same ordinary prompt can save a Case draft directly or nested; actual tool origin and native are distinct (3676.487286ms)
+✔ M5 CD08 scope regression: unbound and zero-tool prompts stay ordinary; protected/plugin resources gain no Case tools (9378.599303ms)
+[host_tool_failed 34977333-892e-47ba-a408-68d1bd22d3e0] Error: case_decision_run_unavailable
+    at Object.caseDecisions (file:///workspace/OptraCall-176-pm-final/tests/case-decision-runtime.test.ts:64:183)
+    at async file:///workspace/OptraCall-176-pm-final/src/agent/project-runtime.ts:274:245
+    at async #personalRequest (file:///workspace/OptraCall-176-pm-final/src/agent/project-runtime.ts:311:5)
+✔ M5 CD07 scope regression: stop revokes the actual deferred Host call before a late save, without replay (1245.032078ms)
+✔ M5 CD08 reused Pi qualification: completed caller ctx cannot save on the next run; current legal nested remains available (2301.844666ms)
+✔ M5-STORE-01: Agent can append an independently versioned Case draft and read its exact prior revision (46.349838ms)
+✔ M5-STORE-02: a human choice is exact, cross-revision CAS protected and never inherited by a new Agent draft (110.878397ms)
+✔ M5-STORE-03: human associations and archive/restore append revisions without changing the original body, choice or action (78.16592ms)
+✔ M5-STORE-04: completed original operation bypasses today write checks while cancellation before commit leaves no draft (28.015254ms)
+✔ M5-STORE-05: dependencies refer only to exact hypotheses of the same Case; forged identity and stale drafts do not save (59.052496ms)
+✔ M5-STORE-06: directory/history pages remain bounded and bound to the exact Case, with old versions independently readable (51.956826ms)
+▶ M5-STORE-07: a changed directory requires an explicit fresh read instead of silently skipping or repeating rows
+  ✔ card archived between pages (42.730115ms)
+  ✔ history appended between pages (42.660055ms)
+✔ M5-STORE-07: a changed directory requires an explicit fresh read instead of silently skipping or repeating rows (86.225452ms)
+✔ M5-STORE-08: new human choices invalidate the Case directory cursor while another Case does not (82.926425ms)
+✔ D13 frozen optional next step is immutable choice evidence, preserves old replay and never updates the whole Case plan (57.007537ms)
+✔ DW16: route change revokes late Case declaration before COMMIT and stops the stale Pi turn (5039.732615ms)
+✔ DW16: credential change revokes late Case declaration before COMMIT and stops the stale Pi turn (4658.99274ms)
+✔ DW-PI-SECOND-01: official Pi reads exact declaration identities, saves parallel edge/request, then revises both using returned CAS (9329.118146ms)
+ℹ {"dataRoot":"/tmp/optracall-host-test-tIpVzl/host","providerRequests":5,"edgeId":"5a876588-ffe4-44cd-840b-c6bd4959314f","requestId":"806446c2-cfd7-4714-85ad-75e340db862d","requestRevision":2}
+✔ DW-SECOND-01: text revisions preserve omitted assignee/date; explicit null clears, reopen preserves and operation replay is exact (113.255704ms)
+✔ DW-SECOND-02: observation save rejects another issue authorization and legacy mismatch never answers (118.309473ms)
+✔ DW-SECOND-03: one unreadable observation does not taint another issue open request or historical exact answer (118.692811ms)
+✔ DW-SECOND-04: cancellation immediately before commit rolls back both declaration and operation receipt; cancelled replay remains read-only (130.459184ms)
+✔ DW-SECOND-05: Host aggregate revision is captured inside mutation, entity CAS and changed-operation conflicts remain strict (102.27483ms)
+✔ DW-SECOND-06: declarations read exposes exact identities, explicit pagination and current-issue requests without writes (212.890581ms)
+✔ DW-SECOND-07: changing issue round supersedes an unanswered observation and prevents revisions under the old authorization (247.466774ms)
+✔ DW-SECOND-08: legacy aggregate-revision receipts replay through new Host mode without writes; payload changes still conflict (117.964987ms)
+✔ DW-FINAL-AUTH-01: an issue-specific strategy cannot create a choose request for another issue (61.323188ms)
+✔ DW-FINAL-AUTH-02: observation requests require this task current exact feedback baseline (75.943166ms)
+✔ DW-FINAL-AUTH-03: original report-confirmation read authority governs request save, read and per-request home projection (124.111847ms)
+✔ DW-FINAL-LIFECYCLE-01: latest strategy archive blocks new requests, supersedes unanswered work and preserves actual answers and historical choice rights (139.171411ms)
+✔ DW-FINAL-LIFECYCLE-02: real project archive follows original Board feedback admission, preserves answers and restores without replay (175.859331ms)
+✔ DW-PLAN-REQUEST-02: new or revised choose requests require the exact current choice chain; withdrawal and receipt replay remain available (86.568725ms)
+✔ DW-FINAL-DIR-01: large visible directories page whole Case and issue identities within the native payload budget (874.604703ms)
+✔ DW10: directory Case pages fit the aggregate native budget without shortening any issue (6.315764ms)
+✔ D14: writable actions are the exact issue/Board/active-project intersection, with no first request match (71.231362ms)
+✔ D14: an explicitly opened request chooses its exact action and request rather than the first available action (10.987069ms)
+✔ D14: no writable action or a closed Case offers the original source without inventing observations (3.29918ms)
+✔ D14/DW13: cancel and full component recreation retain the original feedback input and save intention (5.553103ms)
+✔ D14/DW09: uncertain feedback saves query the exact original operation and preserve its ID across reopen and explicit retry (8.922904ms)
+✔ D14: querying an already-saved feedback acknowledges that revision without posting another one (4.211601ms)
+✔ D14: a changed authorization or archived project is rechecked immediately before any feedback write (6.390734ms)
+✔ D14: leaving the feedback owner during source recheck prevents a late business write (2.774906ms)
+✔ D14/DW09: two explicitly clicked requests for the same action retain separate inputs and exact request identities (19.902764ms)
+✔ D14: an untouched unavailable draft remains read-only but can cancel without a save (2.122997ms)
+✔ D14/DW13: a fully reopened legacy UNKNOWN feedback retries its original full body and operation without adding a date (48.745605ms)
+✔ D14: a new Case observation keeps only the real feedback baseline and never copies prior execution or causal judgement (0.96342ms)
+✔ D14/DW09: the real compact form and durable Case wrapper preserve the clicked observation request, metadata and UNKNOWN intent together (6.309303ms)
+✔ D14: Case presentation exposes the three frozen observation fields and folds original request and optional judgement controls (84.316212ms)
+✔ D14: a date and actual observation can save unknown execution as null without inventing effect, rating or request (7.348465ms)
+✔ D14: a failed source read blocks even ordinary compact observation without erasing its text (6.645483ms)
+✔ D14: compact rejects missing/invalid observation dates and preserves explicit original judgement edits only (15.050478ms)
+✔ D14: compact exact request saves recheck authorization and feedback baseline without substituting a later request (10.325304ms)
+✔ D14: original Board forms preserve boolean payloads without new metadata and read unknown execution accurately (3.562792ms)
+✔ Case HTTP precondition fixture reuses the same adopted exact goal across calls and Host restart (6792.922938ms)
+✔ Case HTTP precondition fixture preserves an explicitly supplied binding without reading or replacing it (0.255679ms)
+✔ A03: creating a Case requires an explicit primary goal inside the original Case form (17.614039ms)
+✔ A03: goal picker exposes only adopted exact versions and never selects an unrelated default goal (1.226171ms)
+✔ A04: Case detail keeps the referenced old goal version when the goal has a newer adopted version (18.66363ms)
+✔ A03: legacy closed Case remains readable without invented goals or target-edit controls (0.701877ms)
+✔ editing original Case text does not require changing its goal binding (1.169605ms)
+✔ A03: Case goal client carries exact refs, same-origin headers and the original operation id (28.95949ms)
+✔ A03: a Case records its exact primary and related goals in its original authority and reopens unchanged (64.046295ms)
+✔ A03/A04: legacy Case goal reads never migrate; later explicit associations retain their real history and stale writes fail (100.997298ms)
+✔ CASE-HTTP: ordinary startup reports uninitialized storage without creating an empty Case database (2788.506159ms)
+✔ CASE-HTTP: two Cases share original projects, global work revisions and original tasks without model calls (2807.477732ms)
+✔ CASE-HTTP: artifact references record observed original sources and expose changes, missing files and historical unlinking (3105.89513ms)
+✔ CASE-HTTP: an interrupted project-created operation recovers through a new link and keeps both receipts without duplicating the original project (2493.082776ms)
+✔ CASE-HTTP: archived original projects stay readable but cannot accept new business writes; completed save retries only read their receipt (2747.531095ms)
+
+Interrupted while running:
+
+⚠ tests/case-host.test.ts (tests/case-host.test.ts:1:1)
+⚠ tests/case-issue-edges-routes.test.ts (tests/case-issue-edges-routes.test.ts:1:1)
+⚠ tests/case-issue-edges-store.test.ts (tests/case-issue-edges-store.test.ts:1:1)
+⚠ tests/case-preparation-model.test.ts (tests/case-preparation-model.test.ts:1:1)
+⚠ tests/case-preparation-recovery.test.ts (tests/case-preparation-recovery.test.ts:1:1)
+⚠ tests/case-preparation-ui.test.ts (tests/case-preparation-ui.test.ts:1:1)
+⚠ tests/case-project-declarations-runtime.test.ts (tests/case-project-declarations-runtime.test.ts:1:1)
+⚠ tests/case-project-files.test.ts (tests/case-project-files.test.ts:1:1)
+⚠ tests/case-relations-agent.test.ts (tests/case-relations-agent.test.ts:1:1)

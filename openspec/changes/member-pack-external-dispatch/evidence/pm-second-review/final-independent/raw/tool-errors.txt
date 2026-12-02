@@ -1,0 +1,11 @@
+Derived verbatim excerpts from tool-return transcript; not product/test execution output.
+
+Read-only exec attempt:
+exec_command failed: CreateProcess { message: "Rejected(\"Failed to create unified exec process: exec-server transport disconnected\")" }
+No process created; subsequent pwd succeeded. No business action replay.
+
+Gallery documentation patch attempt:
+apply_patch verification failed: invalid patch: multiple operations target /workspace/issue176-pm-final-independent/user-gallery.md
+No patch applied; corrected evidence document write afterwards.
+
+Read-only code location attempts reported missing paths src/host/agent-session-domain.ts and src/host/ui/Message*; rg fallback continued at actual agent-sessions/context-presentation/App paths. Not a tested product gate.

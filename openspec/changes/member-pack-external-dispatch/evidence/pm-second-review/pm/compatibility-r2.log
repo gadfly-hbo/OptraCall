@@ -1,0 +1,114 @@
+✔ E06 §2: an unproven snapshot is skipped with zero reads and zero writes (71.230017ms)
+✔ E06 §2: an invalid-proof snapshot is skipped exactly like unproven (31.836765ms)
+✔ E06 §2: a verified snapshot with no deliveries reports skipped:no-deliveries (27.276831ms)
+✔ E06 §3: a missing delivery comment yields unknown(comment_missing), never a fake success (31.405516ms)
+✔ E06 §3: an edited comment (recomputed requestHash ≠ cloud record) yields unknown(comment_hash_mismatch) (25.572894ms)
+✔ E06 §4/§5: a verified delivery preserves exact bytes to the Host path and records body/cloud/storage (37.727339ms)
+✔ E06 §5: the local record keeps the cloud deliveryId as its identity (no second id) (39.66075ms)
+✔ E06 §4: a file whose bytes do not match the manifest sha256 fails with zero half-written pieces (29.433921ms)
+✔ E06 §4: a two-file delivery where the second file is missing cleans up the first (no partial delivery) (32.187617ms)
+✔ E06 §4: an only-link comment is link-only (registered, never downloaded) (31.098328ms)
+✔ E06 §4: an empty body and manifest are refused before any fake preservation (25.570382ms)
+✔ E06 §8: repeated preservation of the same delivery is idempotent (one ledger row, no duplicate disk write) (75.94275ms)
+✔ E07 §8: recordDelivery with the same idempotency key but different content conflicts and leaks no original field (45.720948ms)
+✔ E06 §10: a cloud on-time delivery pulled 5h later keeps late=false with a separate pulledAt (60.101128ms)
+✔ E06 §10: a cloud late delivery is preserved as history with late=true verbatim (43.401895ms)
+✔ E07 §11: a terminal cloud phase revokes the local active claim (cloud_claim_ended) (51.942797ms)
+✔ E07 §11: a non-terminal cloud phase with an active claim leaves the local claim untouched (34.645142ms)
+✔ PM AB11: a verified comment report without attachments is preserved as exact readable text (35.823194ms)
+✔ PM AB11: a substantive comment containing a reference URL is still a report (29.484231ms)
+✔ PM AB16: the receiver delivered/null state revokes old active external eligibility (39.017856ms)
+✔ PM: standard embedded-resource MCP content is decoded; an isError result never becomes evidence (3.059885ms)
+✔ PM: UNKNOWN initial create resolves only one exact bounded read match (0 matches), with zero resend (65.13313ms)
+✔ PM: UNKNOWN initial create resolves only one exact bounded read match (1 matches), with zero resend (76.600322ms)
+✔ PM: UNKNOWN initial create resolves only one exact bounded read match (2 matches), with zero resend (36.181401ms)
+✔ E06: the preservation report is persisted on the cloud pull record so a later GET still shows failed/unpreserved deliveries (83.666123ms)
+✔ E05 item5: preflight refusals reject with zero connector reads (121.126779ms)
+✔ PM: cancel intent and expired external grant do not revoke historical Task read permission (87.582483ms)
+✔ E05 item5: edited issue body (hash mismatch) fails closed as issue_body_changed (32.477096ms)
+✔ E05 item5: pull request is refused as work-not-pullable (33.941557ms)
+✔ E05 item5: issue author not the registered publisher fails closed as account_changed (34.027751ms)
+✔ E05 item4: default null receiver config yields an unproven snapshot (receiver-config-missing) (33.546134ms)
+✔ E05 item4: a fully proven state verifies with a matching config and run relationship (40.984365ms)
+✔ E05 item4: missing receiver job seal stays unproven even with a real run (actor is not the writer) (35.572223ms)
+✔ E05 item4: an unrelated ACK cannot invalidate or impersonate independently signed platform evidence (55.349575ms)
+✔ E05 item4: untrusted writer keeps the snapshot unproven (never verified) (53.178545ms)
+✔ E05 item4: missing cloud state fails as cloud_state_missing without a snapshot (94.253267ms)
+✔ E05 item4: an invalid cloud read shape fails closed (no guessing) (64.698494ms)
+✔ E05 item6: repeated pull dedupes cloud events and never re-registers inbox facts (105.778034ms)
+✔ E05 item7: a later failure keeps the old lastSuccess and only updates lastAttempt (44.457917ms)
+✔ E05 item8: concurrent pull of the same work is refused sync_in_progress (409) (48.958207ms)
+✔ E05 item8: a cancelled round that is superseded never overwrites the new round (late response discarded) (45.831462ms)
+✔ E05 item8: cancelling an in-flight (current) round records lastAttempt=cancelled without a snapshot (41.536597ms)
+✔ E05 item9: a cloud-accepted on-time delivery pulled 5h later stays late=false with a separate pulledAt (48.270422ms)
+✔ E05 item9: a cloud late-delivery stays late=true in the projection (35.371508ms)
+✔ E05 item10: an epoch/binding change mid-read fails as binding_changed with zero partial writes (28.402082ms)
+✔ E05 item10: an account change detected before persistence refuses with account_changed (29.269579ms)
+✔ E05 item10: an account change at the pre-persistence check leaves zero partial writes (no inbox facts, UNKNOWN stays unknown) (53.516739ms)
+✔ E05 item11: unknown publications are reconciled read-only from this round data with zero writes (36.865034ms)
+✔ E05 item12: onDeliveryPulled is never called in E05 (deliveries stay pending, never preserved) (59.477708ms)
+✔ E05 item2: comment pagination is bounded at 5 pages of 100 (35.987372ms)
+✔ PM: a first pull of another work cannot bypass this instance’s already observed repository history (53.864839ms)
+✔ S6a routes: task external-dispatch summary is read-only GET with zero records and pause state (2762.999017ms)
+✔ S6a routes: authorize validates grant input, explicit enterprise and original asset qualification (2187.356845ms)
+✔ S6a routes: authorize persists grant+work, summary reflects it and choose-internal stays blocked until cancel (2179.663423ms)
+✔ S6a routes: cancel keeps every ledger fact, records the stop request as unsupported without an external seam and is idempotent (1992.109595ms)
+✔ S6a routes: pause-resume / resume-resume persist the auto-resume pause for this task only (2407.044309ms)
+✔ S6a routes: publish requires the task GitHub binding and records nothing without it (4331.844991ms)
+✔ S6a routes: external settings view reports real core connection state and the optional workbuddy gate (4172.901834ms)
+✔ S6a client: summary/pause reads are GET, actions keep exact owner paths and bodies (14.278149ms)
+✔ S6a client: another owner summary is refused and backend codes map to typed errors (7.109535ms)
+✔ S6a card: no external work renders the agent suggestion with internal primary and dispatch secondary and zero external note (109.239323ms)
+✔ S6a card: an authorized external work switches the card to the status snapshot with the work shortcut (80.100976ms)
+✔ S6a card: backend refusal on choose-internal is shown, never silently retried (48.027174ms)
+✔ a work whose authorization disables automatic review offers no misleading pause or resume action (131.45475ms)
+✔ a settled cloud work retains its history and offers a separately confirmed next fragment; unproven or old revisions do not (137.728213ms)
+✔ E03 drawer: frozen fields render four editable sections without the WB entry, and confirm posts the v2 grant (158.651126ms)
+✔ S6a drawer: escape closes and focus restore hooks register (24.854544ms)
+✔ E03 drawer: confirm composes the real v2 grant input (four sections/enterprise name/trusted repo+account/exact disclosures/expiry/autoResume) (104.58972ms)
+✖ S6a drawer: missing enterprise or repository blocks confirm with visible reasons (25.66729ms)
+✔ S6a panel: dispatched work renders the frozen v0.5 skeleton (work card, ledger timeline, cloud/local split, receipt) (67.497721ms)
+✔ S6a panel: no work yet renders the hand-off CTA into the authorization drawer (20.460775ms)
+✔ S6a panel: cancel flows through the amber confirmation and shows the honest stop-request state (76.090179ms)
+✔ S6a panel: paused auto-resume offers resume and the pause reason stays visible (18.496602ms)
+✔ S6a status view: ledger facts map to the frozen tone system without inventing success (34.11577ms)
+✔ E03 drawer: loads the exact disclosure candidates from the disclosure-candidates route and posts the shrunk selection (128.011631ms)
+✔ E03 drawer: honest empty candidates never fabricate disclosures (63.355981ms)
+✔ E03 drawer: the WB selection entry is gone even when the legacy settings ledger says verified (61.271396ms)
+✔ R-U1 drawer modal focus: initial focus enters the dialog, background siblings become inert, Tab stays contained, close restores the trigger (27.084972ms)
+✔ R-U1 snapshot drawer modal focus: read-only snapshot also contains keyboard focus and restores the trigger (20.929617ms)
+✔ AC02: ResourceGrantStore & evaluateResourceAccess strictly isolate external-work-zero-excerpt and fail-closed on unknown ops (25.820284ms)
+✔ AC03/AC04/AC05/AC06/AC07/AC08/AC10/AC11: End-to-end memberPackPolicy freeze, masking, zero-excerpt, finite cancel, audit-only pull & rollback (191.123367ms)
+✔ AC10/AC11: Publish-UNKNOWN + revocation -> audit-only pull reconciles anchor & triggers finite cancel without preserving delivery or resuming Agent (81.873912ms)
+✔ AC03/AC11: ProjectStore persists Host-only externalDispatchBinding separately from personal serviceConnections and Host rollback flag blocks new restricted dispatch (83.399638ms)
+✔ R1-F1: Real Host + real Pi session exposes 5 narrow external_work_* tools ONLY after external-work-zero-excerpt grant + opt-in, while keeping personal serviceConnections disabled (2672.002768ms)
+✔ R1-F2/F3/F5: previewOutbound binds exact bytes with independent summary, concurrent revocation during summarize() masks output, and binding selection revision/digest invalidates prior work (41.30109ms)
+✔ R1-F4: auditOnly pull NEVER calls get_comments without unknown cancel and NEVER projects/persists/returns new delivery bodies or filenames (34.960765ms)
+✔ R1-F7: memberPackExternalDispatchEnabled defaults to OFF (omitted=false, false=false, true=true) on real Host (550.861368ms)
+ℹ tests 87
+ℹ suites 0
+ℹ pass 86
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21718.274334
+
+✖ failing tests:
+
+test at tests/external-dispatch-ui.test.ts:522:1
+✖ S6a drawer: missing enterprise or repository blocks confirm with visible reasons (25.66729ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /企业范围/. Input:
+  
+  '确认 GitHub 外派范围由获准 GitHub 账户认证领取，成果交回原任务核验。×确认前取消是零外部动作且保留当前草稿；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。授权选项读取失败：返回的外派台账属于其他任务或项目；已拒绝显示。请刷新核对归属。重试在 OptraCall 内完成取消确认外派，范围内自主推进'
+  
+      at TestContext.<anonymous> (file:///workspace/OptraCall-176-pm-final/tests/external-dispatch-ui.test.ts:532:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '确认 GitHub 外派范围由获准 GitHub 账户认证领取，成果交回原任务核验。×确认前取消是零外部动作且保留当前草稿；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。授权选项读取失败：返回的外派台账属于其他任务或项目；已拒绝显示。请刷新核对归属。重试在 OptraCall 内完成取消确认外派，范围内自主推进',
+    expected: /企业范围/,
+    operator: 'match',
+    diff: 'simple'
+  }

@@ -1,0 +1,145 @@
+{
+  "status": "succeeded",
+  "auditChecks": 5,
+  "sensitiveBodies": 1,
+  "preserve": 0,
+  "resume": 0,
+  "newDeliveryFileInResponse": true,
+  "requests": [
+    {
+      "auditChecks": 1,
+      "tool": "issue_read",
+      "method": "get"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "issue_read",
+      "method": "get_comments"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "state-ref"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "commit"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "tree"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "blob"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "state-ref"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "protection"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "branch-rules"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "commit"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "tree"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "blob"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "commit"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "protection"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "branch-rules"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "run"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "file"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "file"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "jobs"
+    },
+    {
+      "auditChecks": 2,
+      "tool": "github_evidence",
+      "method": "job-logs"
+    },
+    {
+      "auditChecks": 3,
+      "tool": "github_evidence",
+      "method": "state-ref"
+    },
+    {
+      "auditChecks": 3,
+      "tool": "github_evidence",
+      "method": "protection"
+    },
+    {
+      "auditChecks": 3,
+      "tool": "github_evidence",
+      "method": "branch-rules"
+    },
+    {
+      "auditChecks": 3,
+      "tool": "github_evidence",
+      "method": "protection"
+    },
+    {
+      "auditChecks": 3,
+      "tool": "github_evidence",
+      "method": "branch-rules"
+    },
+    {
+      "auditChecks": 3,
+      "tool": "github_evidence",
+      "method": "run"
+    },
+    {
+      "auditChecks": 3,
+      "tool": "github_evidence",
+      "method": "jobs"
+    }
+  ]
+}

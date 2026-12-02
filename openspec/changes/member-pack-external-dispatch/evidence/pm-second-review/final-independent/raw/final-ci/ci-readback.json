@@ -1,0 +1,65 @@
+{
+  "reader": "/root/issue176_r1_independent",
+  "sources": [
+    "GitHub plugin GET workflow run",
+    "GitHub plugin GET run jobs",
+    "GitHub plugin GET decoded job logs"
+  ],
+  "runId": 46855974854,
+  "jobId": 143372505150,
+  "event": "workflow_dispatch",
+  "attempt": 1,
+  "headSha": "a26e44dd51f96e6dec1552a2e1935250218e1c9a",
+  "tree": "bf47e18d8b79cdc0b0d79f2e9bba6e18e1c4f607",
+  "branch": "codex/issue-176-pm-final",
+  "conclusion": "success",
+  "scopeFull": true,
+  "node": "25.9.0",
+  "npm": "11.12.1",
+  "npmCiIgnoreScripts": true,
+  "checkSuccess": true,
+  "buildStamp": true,
+  "auditHighSuccess": true,
+  "tests": 4473,
+  "pass": 4271,
+  "fail": 0,
+  "skipped": 202,
+  "cancelled": 0,
+  "high": 0,
+  "critical": 0,
+  "moderate": 2,
+  "da08Pass": true,
+  "extraSkipVsLocalD424": {
+    "name": "api: render produces page images and image endpoint returns data url",
+    "source": "tests/ppt-refiner-api.test.ts:90",
+    "condition": "spawnSync(PPT_REPORT_PYTHON or python3, import pypdfium2).status !== 0",
+    "sourceSha256": "772b6ff7b6fc825115d80c563ab3509c0e2ef2dc4095c38d31ec6eb7d92476d7",
+    "note": "CI capability probe did not qualify; retained SKIP, not PASS. All other201 skipped names match local D424."
+  },
+  "notPrOrMainCi": true,
+  "prList": [],
+  "originalDecodedLogCharacters": 722677,
+  "exactLogMatchesPmIndependentDownload": true,
+  "files": [
+    {
+      "path": "run.json",
+      "bytes": 12154,
+      "sha256": "7a649a08cbc2f374f9df5e3c84801a53ff231a99961dfc9f05eaec3d5429b4e2"
+    },
+    {
+      "path": "jobs.json",
+      "bytes": 1930,
+      "sha256": "b2f08285a28805d2ff33f2c50a30fa277fc810fbd9149d21b3f7bdfea8627b5b"
+    },
+    {
+      "path": "job.log",
+      "bytes": 743932,
+      "sha256": "46be6efba506e74aceebadf6bfbb2cb8e691b149ffb7244de5966d2f80c34003"
+    },
+    {
+      "path": "skipped-tests.json",
+      "bytes": 31278,
+      "sha256": "5131cd5a866abe035dec5a182b7b82fd64329165406eac763df145f24d236815"
+    }
+  ]
+}

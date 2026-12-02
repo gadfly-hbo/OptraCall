@@ -1,0 +1,54 @@
+[
+  {
+    "label": "readonly preview",
+    "versionBefore": 0,
+    "versionAfter": 0,
+    "works": 0,
+    "hashMatches": true,
+    "bytesMatches": true
+  },
+  {
+    "label": "missing confirmedOutbound",
+    "rejected": true,
+    "code": "external_outbound_preview_mismatch"
+  },
+  {
+    "label": "one-byte change",
+    "rejected": true,
+    "code": "external_outbound_preview_mismatch"
+  },
+  {
+    "label": "stale permission",
+    "rejected": true,
+    "code": "external_outbound_preview_mismatch"
+  },
+  {
+    "label": "stale binding selection",
+    "rejected": true,
+    "code": "external_outbound_preview_mismatch"
+  },
+  {
+    "label": "all rejected zero work",
+    "count": 0
+  },
+  {
+    "label": "current exact freeze success",
+    "workId": "9379732e-c864-4fff-a8bf-2f70af4778c7",
+    "missingBindingDigestReadable": false
+  },
+  {
+    "label": "core facade rechecks after Store I/O",
+    "verdict": {
+      "readable": false,
+      "reason": "eligible",
+      "restricted": true
+    },
+    "policyReads": 2
+  },
+  {
+    "label": "ordinary/construction contract without new confirmation",
+    "success": true,
+    "hasMemberPolicy": false,
+    "ordinaryOldReadable": true
+  }
+]

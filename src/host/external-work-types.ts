@@ -26,6 +26,21 @@ export type ExternalResourcePolicy = { maxWorks: number; windowHours: number };
 /** Per-dispatch default ceiling (1 work / 24h). An explicitly approved lower policy wins; anything above needs separate confirmation. */
 export const DEFAULT_EXTERNAL_RESOURCE_POLICY: ExternalResourcePolicy = Object.freeze({ maxWorks: 1, windowHours: 24 });
 
+export type ExternalWorkMemberPackPolicy = {
+  contractVersion: 1;
+  enterpriseId: string;
+  projectId: string;
+  taskId: string;
+  scopeMode: 'deny-detail';
+  permissionDigest: string;
+  grantIds: string[];
+  effectiveValidUntil?: string;
+  bindingConnectionId: string;
+  bindingAccountId: string;
+  bindingRevision: number;
+  bindingSelectionDigest?: string;
+};
+
 export type WorkGrant = {
   grantId: string;
   grantVersion: number;
@@ -47,6 +62,8 @@ export type WorkGrant = {
   connection?: ExternalConnectionRef;
   allowedGitHubAccounts?: string[];
   disclosures?: ExternalDisclosure[];
+  /** Host-only frozen qualification snapshot for restricted member-pack consumer projects; never serialized into v2 register. */
+  memberPackPolicy?: ExternalWorkMemberPackPolicy;
   sourceCaseRef?: { caseId: string; issueId: string };
   sourceConvention?: string;
   createdAt: string;
@@ -291,6 +308,10 @@ export type ExternalWorkSummaryEntry = {
   deliveryCount: number;
   reviewCount: number;
   latestReview: { decision: ExternalReviewDecisionKind; reason: string; createdAt?: string } | null;
+  /** True when historical/unverified/revoked content is masked under current member-pack re-admission. */
+  contentMasked?: boolean;
+  maskReason?: string;
+  policyMatched?: boolean;
 };
 export type ExternalTaskSummary = {
   projectId: string;

@@ -1,0 +1,7 @@
+{
+  "candidate": "a26e44dd51f96e6dec1552a2e1935250218e1c9a",
+  "classification": "fixture issued new turn before original publish SDK turn settled",
+  "originalLog": "../final-binding-sdk-v3.log",
+  "observed": "Publication succeeded was observed, but runtime was still executing the publish turn. The fixture immediately POSTed review, correctly rejected session_busy/accepted=false. No review accepted; no product gate failure.",
+  "next": "v4 waits the original lastRun and snapshot idle using the existing idle helper before the next user turn; same bounded helper, no timeout/source/SDK change. Uses a new task and new work, prior UNKNOWN work remains untouched."
+}

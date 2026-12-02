@@ -1,0 +1,38 @@
+{
+  "candidate": "ba540551117f76d28e5e98e05738494cdf22a24e",
+  "bindingEpoch": {
+    "beforeRevision": "186888a7d4a436d3de5422bbd5f9d3e7ecdbcaf65c63e3d4b944126281958306",
+    "afterRevision": "176c8ae0cf4a034e6096d0e920108b30ba72f87928edb0ab82ac7ea1a6af61a4",
+    "postNativeOutcome": {
+      "id": "3afebea6-628f-40f7-9e1a-7d82979bf29b",
+      "status": "completed",
+      "startedAt": "2026-12-02T09:39:15.468Z",
+      "settledAt": "2026-12-02T09:39:17.775Z"
+    },
+    "postRequestCount": 3,
+    "postContainsOldGoal": false,
+    "postContainsOldSummary": false,
+    "postContainsLocalReviewReason": false,
+    "postHasExactWorkRead": true,
+    "postHasExactDeliveryRead": true,
+    "postContainsPolicyDenial": true,
+    "afterBindingSnapshotContainsOldGoal": true,
+    "originalNativePrefixKept": true,
+    "originalNativeShaBefore": "81d52553cdb5818c0697f91a18a1d2ea743a936fccdeab0f2111b3be0a911618"
+  },
+  "titleEqualsUi": true,
+  "publishBodyEqualsFrozen": true,
+  "localReasonFoundInAnyOutbound": false,
+  "personalTools": [],
+  "tools": [
+    "external_work_propose",
+    "external_work_read",
+    "external_work_publish",
+    "external_delivery_read",
+    "external_delivery_review"
+  ],
+  "bodyBytes": 3851,
+  "sha256": "e0cd433b1ea432b9f355dee7f87a42fa852b1cc4cd042e2d23c5a8dedafb38bc",
+  "displayedBodyEqualsFrozen": true,
+  "hashWasDisplayed": true
+}

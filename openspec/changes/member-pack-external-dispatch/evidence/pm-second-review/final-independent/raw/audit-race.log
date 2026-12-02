@@ -1,0 +1,110 @@
+{
+  "status": "succeeded",
+  "auditChecks": 5,
+  "sensitiveBodies": 1,
+  "preserve": 0,
+  "resume": 0,
+  "newDeliveryFileInResponse": false,
+  "requests": [
+    {
+      "auditChecks": 1,
+      "tool": "issue_read",
+      "method": "get"
+    },
+    {
+      "auditChecks": 3,
+      "tool": "issue_read",
+      "method": "get_comments"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "state-ref"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "commit"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "tree"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "blob"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "state-ref"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "protection"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "branch-rules"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "commit"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "tree"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "blob"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "commit"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "protection"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "branch-rules"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "run"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "file"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "file"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "jobs"
+    },
+    {
+      "auditChecks": 4,
+      "tool": "github_evidence",
+      "method": "job-logs"
+    }
+  ]
+}

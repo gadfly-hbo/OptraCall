@@ -1,0 +1,58 @@
+{
+  "head": "a6c77e459273c8559c97e83140876e47955139f4",
+  "reason": "Summary textarea contract requires product source change; stop obsolete run, retain observed failure for diagnosis",
+  "descendants": [
+    [
+      429488,
+      "node-MainThread"
+    ],
+    [
+      428992,
+      "node-MainThread"
+    ],
+    [
+      429531,
+      "node-MainThread"
+    ],
+    [
+      429399,
+      "node-MainThread"
+    ],
+    [
+      429315,
+      "node-MainThread"
+    ],
+    [
+      429524,
+      "node-MainThread"
+    ],
+    [
+      429334,
+      "node-MainThread"
+    ],
+    [
+      423786,
+      "node-MainThread"
+    ],
+    [
+      423785,
+      "sh"
+    ],
+    [
+      423774,
+      "npm run test"
+    ],
+    [
+      423721,
+      "sh"
+    ],
+    [
+      423710,
+      "npm run check"
+    ],
+    [
+      423680,
+      "python"
+    ]
+  ]
+}

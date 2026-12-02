@@ -4,6 +4,29 @@ import type { ExternalWorkPublicationTemplate } from '../external-work-issue.ts'
 
 /** S6a browser client for the owner-bound external dispatch routes (same pattern as service-connections-client). */
 
+export type ConfirmedOutboundPreview = {
+  workId: string;
+  grantId: string;
+  validFrom: string;
+  validUntil: string;
+  bodySha256: string;
+  memberPackEpoch?: { permissionDigest: string; bindingSelectionDigest: string };
+};
+export type ExternalOutboundPreviewResult = {
+  title: string;
+  body: string;
+  bodySha256: string;
+  bodyBytes: number;
+  confirmedOutbound: ConfirmedOutboundPreview;
+};
+export type AvailableGithubConnectionView = {
+  connectionId: string;
+  revision: number;
+  accountId: string;
+  accountLabel?: string;
+  repositories: string[];
+  scopes: string[];
+};
 export type ExternalDispatchGrantInput = {
   goal: string;
   scope: string;
@@ -33,8 +56,27 @@ export type ExternalDispatchGrantInput = {
   allowedGitHubAccounts?: string[];
   /** v2: the exact texts allowed to leave for GitHub; zero excerpts is valid. */
   disclosures?: ExternalDisclosure[];
+  /** Issue #176 F2: Host-rendered exact outbound preview confirmed by the user. */
+  confirmedOutbound?: ConfirmedOutboundPreview;
 };
-export type ExternalDispatchView = { summary: ExternalTaskSummaryV2; pause: ResumePauseRecord | null; pull: { mode: 'manual'; polling: boolean } };
+export type MemberPackDispatchPolicyView = {
+  restricted: boolean;
+  isConstructionOwner: boolean;
+  allowed: boolean;
+  reason: string;
+  scopeMode: 'none' | 'deny-detail' | 'allowlist';
+  enterpriseId: string | null;
+  effectiveValidUntil: string | null;
+  permissionDigest: string;
+  bindingSelectionDigest?: string | null;
+  /** Original Task context floor, not a new permission authority. Unknown stays closed. */
+  contextStartAt?: number | null;
+  zeroExcerptOnly: boolean;
+  hasHostBinding: boolean;
+  bindingAccountId: string | null;
+  bindingRepositories: string[];
+};
+export type ExternalDispatchView = { summary: ExternalTaskSummaryV2; pause: ResumePauseRecord | null; pull: { mode: 'manual'; polling: boolean }; memberPackPolicy?: MemberPackDispatchPolicyView };
 export type ExternalAuthorizeResult = { grant: WorkGrant; work: ExternalWork };
 export type ExternalCancelResult = { work: ExternalWork; stopRequest: ExternalStopRequestRecord };
 export type ExternalPublishResult = { attempt: PublicationAttempt; dispatched: boolean };
@@ -232,8 +274,31 @@ const errorMessages: Record<string, string> = {
   external_repository_visibility_changed: '仓库可见性已变化（或本次无法核实）：本次未发布任何内容，原确认不再覆盖当前披露范围；请重新核对仓库可见性并确认新的外派范围。',
   external_disclosure_hash_mismatch: '披露摘录的正文与 hash 不一致；请重新读取候选后再确认。',
   external_disclosure_invalid: '披露摘录内容不合法（为空、超过 64KiB 或含控制字符）。',
+  external_v2_protocol_required: '受限会员包消费项目仅支持 optracall-work/v2 冻结工单通道，不回落旧版协议。',
+  external_zero_excerpt_required: '受限会员包消费项目仅支持零摘录外派，不能附带资料摘录或资产引用。',
+  external_grant_exceeds_project_authority: '工单有效期不能超过企业权责方授予的项目外派资格有效期。',
+  external_work_policy_unverified: '该工单缺当前权限核定证据或权限已变化，原文仅保全、不返回。',
+  external_comment_publish_forbidden: '受限会员包任务只允许发布冻结工单正文，不开放任意评论出站。',
+  external_outbound_preview_mismatch: '实际出站正文与刚才预览确认的字节不一致，本次已拒绝且零出站；请刷新预览后重新确认。',
   sync_in_progress: '已有一轮拉取正在进行；等待完成或取消后再试。',
   host_closing: '本机服务正在关闭，本次操作已中止。',
+};
+export const memberPackPolicyReasonText = (policy: MemberPackDispatchPolicyView | undefined): string => {
+  if (!policy) return '资格核对中';
+  if (!policy.restricted && policy.isConstructionOwner) return '本项目是建设主项目，沿原合同，不由本窄出口接管';
+  if (!policy.restricted) return '普通项目，按原外派合同';
+  if (policy.allowed) {
+    return policy.hasHostBinding ? '资格齐备（零摘录外派）' : '已获外派资格 · 待绑定 Host 连接';
+  }
+  switch (policy.reason) {
+    case 'detail_allowlist_not_eligible': return '本期不对有明细读取权的消费项目开放外派';
+    case 'external_work_grant_missing': return '企业权责方尚未授予本项目零摘录外派资格';
+    case 'external_work_grant_expired': return '项目外派资格已到期';
+    case 'external_work_grant_revoked': return '权限已撤回，本地已冻结';
+    case 'member_pack_external_dispatch_disabled': return '受限会员包外派未启用（默认关闭或已回退）；仅保留安全取消与审计';
+    case 'member_pack_disabled': return '会员包处于只读回退状态，暂不可新建外派';
+    default: return '当前项目暂不具备受控零摘录外派资格';
+  }
 };
 export class ExternalDispatchRequestError extends Error {
   readonly code: string;
@@ -273,10 +338,16 @@ function assertOwner(summary: { projectId: string; taskId: string; works: unknow
 }
 
 export async function readTaskExternalDispatch(projectId: string, taskId: string, signal?: AbortSignal): Promise<ExternalDispatchView> {
-  const value = await request<{ summary: ExternalTaskSummaryV2; pause: ResumePauseRecord | null; pull?: { mode: 'manual'; polling: boolean } }>(owner(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`), 'GET', undefined, signal);
+  const value = await request<{ summary: ExternalTaskSummaryV2; pause: ResumePauseRecord | null; pull?: { mode: 'manual'; polling: boolean }; memberPackPolicy?: MemberPackDispatchPolicyView }>(owner(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`), 'GET', undefined, signal);
   assertOwner(value.summary, projectId, taskId);
   // 缺省 pull 字段按最保守语义处理：手动、零轮询（旧 Host 也不会因此变成自动拉取）。
-  return { summary: value.summary, pause: value.pause ?? null, pull: value.pull ?? { mode: 'manual', polling: false } };
+  return { summary: value.summary, pause: value.pause ?? null, pull: value.pull ?? { mode: 'manual', polling: false }, ...(value.memberPackPolicy ? { memberPackPolicy: value.memberPackPolicy } : {}) };
+}
+export async function setTaskExternalDispatchBinding(projectId: string, taskId: string, input: { enabled: boolean; expectedConnectionRevision?: number; scopes?: string[]; repositories?: string[] }): Promise<{ task: unknown; memberPackPolicy?: MemberPackDispatchPolicyView }> {
+  return request(`${owner(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`)}/binding`, 'PUT', input);
+}
+export async function previewExternalWorkOutbound(projectId: string, taskId: string, grant: ExternalDispatchGrantInput, signal?: AbortSignal): Promise<{ preview: ExternalOutboundPreviewResult }> {
+  return request(`${owner(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`)}/preview-outbound`, 'POST', grant, signal);
 }
 export async function authorizeExternalWork(projectId: string, taskId: string, grant: ExternalDispatchGrantInput): Promise<ExternalAuthorizeResult> {
   const value = await request<ExternalAuthorizeResult>(`${owner(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`)}/authorize`, 'POST', grant);
@@ -319,11 +390,15 @@ export type ExternalDispatchOptions = {
   projectId: string;
   taskId: string;
   github: { connectionId: string; accountId: string; accountLabel?: string; repositories: string[] } | null;
+  /** Issue #176 F5: Host-verified GitHub connections available for Host-only task binding on restricted tasks. */
+  availableGithubConnections?: AvailableGithubConnectionView[];
   /** Issue #167 R1（加法）：每个准入仓的真实可见性事实；旧 Host 缺字段时按未知处理。 */
   repositoryFacts?: { stableId: string; visibility: ExternalRepositoryVisibility; checkedAt?: string; reason?: 'repository_metadata_capability_missing' | 'read_failed' }[];
   enterprises: { id: string; name: string }[];
   associatedEnterpriseId: string | null;
   cloudReceiver: { ready: boolean; configured?: boolean; checkedAt?: string; reason?: string };
+  zeroExcerptOnly?: boolean;
+  memberPackPolicy?: MemberPackDispatchPolicyView;
 };
 export async function readExternalDispatchOptions(projectId: string, taskId: string, signal?: AbortSignal): Promise<ExternalDispatchOptions> {
   const value = await request<ExternalDispatchOptions>(`${owner(`/api/projects/${encodeURIComponent(projectId)}/tasks/${encodeURIComponent(taskId)}`)}/dispatch-options`, 'GET', undefined, signal);

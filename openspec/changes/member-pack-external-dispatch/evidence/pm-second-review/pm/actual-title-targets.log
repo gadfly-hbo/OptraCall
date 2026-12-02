@@ -1,0 +1,20 @@
+✔ restricted confirmation requires an exact preview from the current permission and binding epoch; missing legacy binding evidence stays masked (83.015142ms)
+✔ audit boundary: audit-with-unknown-cancel does not return/store new delivery references or resume the Agent (70.710816ms)
+✔ audit boundary: revoked-during-store-write does not return/store new delivery references or resume the Agent (66.124775ms)
+✔ audit boundary: revoked-between-comment-pages does not return/store new delivery references or resume the Agent (52.677386ms)
+✔ AC02: ResourceGrantStore & evaluateResourceAccess strictly isolate external-work-zero-excerpt and fail-closed on unknown ops (29.100549ms)
+✔ AC03/AC04/AC05/AC06/AC07/AC08/AC10/AC11: End-to-end memberPackPolicy freeze, masking, zero-excerpt, finite cancel, audit-only pull & rollback (241.699074ms)
+✔ AC10/AC11: Publish-UNKNOWN + revocation -> audit-only pull reconciles anchor & triggers finite cancel without preserving delivery or resuming Agent (149.077986ms)
+✔ AC03/AC11: ProjectStore persists Host-only externalDispatchBinding separately from personal serviceConnections and Host rollback flag blocks new restricted dispatch (113.660732ms)
+✔ R1-F1: Real Host + real Pi session exposes 5 narrow external_work_* tools ONLY after external-work-zero-excerpt grant + opt-in, while keeping personal serviceConnections disabled (4596.74013ms)
+✔ R1-F2/F3/F5: previewOutbound binds exact bytes with independent summary, concurrent revocation during summarize() masks output, and binding selection revision/digest invalidates prior work (45.049514ms)
+✔ R1-F4: auditOnly pull NEVER calls get_comments without unknown cancel and NEVER projects/persists/returns new delivery bodies or filenames (35.326778ms)
+✔ R1-F7: memberPackExternalDispatchEnabled defaults to OFF (omitted=false, false=false, true=true) on real Host (504.973637ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7942.060558

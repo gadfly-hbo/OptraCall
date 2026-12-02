@@ -109,7 +109,9 @@ body:has(.ed-drawer-backdrop) { overflow: hidden; }
 .ed-drawer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--line); }
 .ed-drawer-head h2 { margin: 0 0 4px; font-size: 17px; }
 .ed-drawer-head p { margin: 0; color: var(--muted); font-size: 12px; }
-.ed-drawer-body { flex: 1; min-height: 0; overflow: auto; padding: 16px 22px 20px; display: grid; gap: 16px; align-content: start; }
+.ed-drawer-body { flex: 1; min-height: 0; min-width: 0; overflow: auto; padding: 16px 22px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; overflow-wrap: anywhere; }
+.ed-drawer-body > *, .ed-form-field > *, .ed-auth-preview > *, .ed-disclosure-preview > * { min-width: 0; }
+.ed-draft-fields { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .ed-drawer-foot { display: flex; gap: 10px; padding: 14px 22px; border-top: 1px solid var(--line); flex-wrap: wrap; }
 .ed-drawer-foot .primary-button { margin-left: auto; }
 .ed-form-field { display: grid; gap: 6px; }

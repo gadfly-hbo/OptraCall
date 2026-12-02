@@ -1,0 +1,7 @@
+{
+  "candidate": "a26e44dd51f96e6dec1552a2e1935250218e1c9a",
+  "classification": "reused synthetic seed idempotency key across different work IDs",
+  "originalLog": "../final-binding-sdk-v4.log",
+  "observed": "v3 already seeded synthetic-five-delivery. v4 new work reused the same global Store delivery idempotency key, correctly rejected external_delivery_idempotency_foreign. No product boundary failure.",
+  "next": "v5 new isolated Host/data root and synthetic seed key tied to new workId; real SDK settlement wait retained. Original source/SDK/timeout/UNKNOWN unchanged."
+}

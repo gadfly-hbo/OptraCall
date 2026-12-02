@@ -254,23 +254,29 @@ export function ExternalWorkPanel({ projectId, taskId, taskName, archived, panel
                       <p className="ed-muted">GitHub Issue 渠道 · 授权版本 {work.grantVersion} · 修订 r{work.revision}</p>
                     </div>
                   </div>
+                  {work.contentMasked && (
+                    <div className="ed-notice" data-tone="error" data-testid="ed-work-masked-notice" role="status">
+                      本地已冻结或权限未核定。云端 claim 可能仍有效；已发字节不能追回，外部进程状态 UNKNOWN。原内容仅保全；Agent、页面、分页和自动续接都不能用只读名义绕过当前资格。
+                    </div>
+                  )}
                   <dl className="ed-meta section-space">
                     <div><dt>工单</dt><dd>{work.publications.find(item => item.action === 'issue-create')?.issueId ? `GitHub Issue #${work.publications.find(item => item.action === 'issue-create')!.issueId} · 本地修订 r${work.revision}` : '尚未确认发布'}</dd></div>
-                    <div><dt>本地保全</dt><dd>{unpreserved.length > 0 && '交付未保全，不能验收。'}{deliveries.length ? `${deliveries.filter(entry => entry.preservation === 'preserved').length}/${deliveries.length} 件已保全${deliveries.some(entry => entry.bodyPreview) ? '，正文可读' : ''}` : unpreserved.length ? '尚无可核验的本地交付。' : '尚未拉取到交付'}</dd></div>
-                    <div><dt>原任务核验</dt><dd>{work.latestReview ? `${reviewLabel(work.latestReview).label.replace('核验结论：', '')} · ${work.latestReview.reason}` : work.deliveryCount > 0 ? '交付已到，尚未核验' : '尚未核验'}</dd></div>
+                    <div><dt>本地保全</dt><dd>{unpreserved.length > 0 && '交付未保全，不能验收。'}{deliveries.length ? `${deliveries.filter(entry => entry.preservation === 'preserved').length}/${deliveries.length} 件已保全${!work.contentMasked && deliveries.some(entry => entry.bodyPreview) ? '，正文可读' : ''}` : unpreserved.length ? '尚无可核验的本地交付。' : '尚未拉取到交付'}</dd></div>
+                    <div><dt>原任务核验</dt><dd>{work.latestReview ? `${reviewLabel(work.latestReview).label.replace('核验结论：', '')}${!work.contentMasked && work.latestReview.reason ? ` · ${work.latestReview.reason}` : ''}` : work.deliveryCount > 0 ? '交付已到，尚未核验' : '尚未核验'}</dd></div>
                   </dl>
                   <div className="ed-actions section-space">
                     <button type="button" className="text-button" onClick={() => onSwitchPanel('delivery')}>交付与原 Agent 核验</button>
                     <button type="button" className="text-button" onClick={() => onSwitchPanel('assets')}>查看资产取用</button>
                     <button type="button" className="text-button" onClick={() => onOpenGrantSnapshot ? onOpenGrantSnapshot(work.workId) : onOpenDrawer()}>查看本次授权</button>
-                    {work.status === 'authorized' && !archived && (confirmCancel === work.workId
+                    {work.status === 'authorized' && !archived && !work.stopRequests?.some(item => item.kind === 'cloud-control' && (item.status === 'unknown' || item.status === 'confirmed')) && (confirmCancel === work.workId
                       ? <span className="ed-cancel-confirm">
                           <span className="ed-callout amber" data-tone="amber">取消外派将撤回新的领取与资产访问资格，并记录外部停止请求；外部动作的实际停止状态以台账核定为准，不假称已停止。原任务不受影响。</span>
                           <button type="button" className="secondary-button" disabled={busy} onClick={() => setConfirmCancel(undefined)}>保留外派</button>
                           <button type="button" className="secondary-button ed-danger" disabled={busy} onClick={() => void run(() => cancelExternalWork(projectId, taskId, work.workId, '从原任务取消外派'))}>确认取消外派</button>
                         </span>
-                      : <button type="button" className="text-button ed-danger-text" disabled={busy} onClick={() => setConfirmCancel(work.workId)}>取消外派并撤回访问</button>)}
-                    {work.stopRequests?.some(item => item.kind === 'cloud-control') && <span className="ed-muted">已请求云端结束外派资格；需拉取匹配回执确认。对方进程是否已停另待核，原事实与额度保留。</span>}
+                      : <button type="button" className="text-button ed-danger-text" disabled={busy} onClick={() => setConfirmCancel(work.workId)}>{work.stopRequests?.some(item => item.kind === 'cloud-control' && item.status === 'failed') ? '显式重试取消' : '取消外派并撤回访问'}</button>)}
+                    {work.stopRequests?.some(item => item.kind === 'cloud-control' && item.status === 'unknown') && <span className="ed-muted" data-testid="ed-cancel-unknown-note">取消出站结果 UNKNOWN，禁止盲重发；请先一键手动拉取核对云端状态。</span>}
+                    {work.stopRequests?.some(item => item.kind === 'cloud-control' && item.status !== 'unknown') && <span className="ed-muted">已请求云端结束外派资格；需拉取匹配回执确认。对方进程是否已停另待核，原事实与额度保留。</span>}
                   </div>
                 </div>
               </section>

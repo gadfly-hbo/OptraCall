@@ -1,0 +1,57 @@
+{
+  "recordedAtUTC": "2026-12-02T10:17:12.246716+00:00",
+  "productSource": "a26e44dd51f96e6dec1552a2e1935250218e1c9a",
+  "tree": "bf47e18d8b79cdc0b0d79f2e9bba6e18e1c4f607",
+  "displaySurface": "This root chat, actual functions view_image image outputs before final PR permission request",
+  "reviewer": "PM Codex /root",
+  "data": "synthetic only, actual original App/Host; no injected styling",
+  "userConfirmation": null,
+  "PR": null,
+  "files": [
+    {
+      "path": "final-independent/raw/final-representatives/1440-light-authority-form.png",
+      "bytes": 187203,
+      "sha256": "3397fa45368cb76f657acc0066dd90c2ad9636de99d89f6f89d797774495761e"
+    },
+    {
+      "path": "final-independent/raw/final-representatives/1440-light-host-binding.png",
+      "bytes": 217674,
+      "sha256": "de326ee90f479b12d30e45297bcc6d5893db14ab2bb19974dab57b05c6ef8ab9"
+    },
+    {
+      "path": "final-independent/raw/final-representatives/1440-light-confirmation.png",
+      "bytes": 240238,
+      "sha256": "119cb2a7989d71522f2b1201b6fc64ef3402d886a7ca54309aba38514c2adb0f"
+    },
+    {
+      "path": "final-independent/raw/final-representatives/1440-light-task.png",
+      "bytes": 202757,
+      "sha256": "45d3e277f3a695ab67bbfea6f827cbf6b4339686c7231d418e9aaa512e29024b"
+    },
+    {
+      "path": "final-independent/raw/final-representatives/1440-light-masked.png",
+      "bytes": 243731,
+      "sha256": "cc9b5f221819dd7fd044389feece2580636d691f27e3325b0db6186b2d7fbe05"
+    },
+    {
+      "path": "final-independent/raw/final-representatives/390-dark-confirmation.png",
+      "bytes": 86502,
+      "sha256": "0b7330d659b8724e62d1d7469b7c2281a0b50d877e1c22aefdb47edcb6d8cb07"
+    },
+    {
+      "path": "final-independent/raw/final-representatives/390-light-confirmation.png",
+      "bytes": 85042,
+      "sha256": "805c82c5b56fae4c301654a4a5dad7311acb2ff906dd78fcce955b93bbe9bb44"
+    },
+    {
+      "path": "final-independent/raw/final-representatives/1024-dark-drawer-head.png",
+      "bytes": 165029,
+      "sha256": "221cecfcfee35520daedeb045f1a05a596ca9fc52cf9667e1287f1ba2a7ee134"
+    },
+    {
+      "path": "final-independent/raw/final-api-dom-readback-v2/real-human-kept-host-auto-masked.png",
+      "bytes": 202911,
+      "sha256": "2d81c45cef2aa08f2f803033608fc7fb0ca072e9ce716b4c5ad8d3c7e81ddbbb"
+    }
+  ]
+}

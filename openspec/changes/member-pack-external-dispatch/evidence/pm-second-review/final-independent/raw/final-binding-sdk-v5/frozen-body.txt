@@ -1,0 +1,44 @@
+# [OptraCall 外派工单] 五工具真实SDK独立标题
+
+本工单由 OptraCall Host 依据用户已确认的冻结授权快照确定性生成；正文与授权逐字节一致，不含未确认内容。
+
+## 授权（用户已确认，只读，不随本轮扩大）
+
+- 业务目标：SYNTHETIC_OLD_BINDING_TOOL_BODY_176
+- 工作片段：五工具真实SDK独立标题
+- 范围：只编写通用方法模板
+- 禁做：不读取真实业务资料
+- 交付/验收标准：交回合成模板并说明限制
+- 企业：独立审核合成企业
+- 仓库：synthetic-org/independent-review（private）
+- 发布者账户（GitHub 稳定 ID）：90001
+- 允许接单账户（GitHub 稳定 ID）：90001
+- 有效期：2026-12-02T09:59:55.509Z 至 2026-12-03T09:59:55.492Z
+- 资源额度：24 小时内最多 1 项工作
+- 当前修订：1
+- 授权身份：grantId ce87e134-eb29-4b21-a2dc-4bc6661988c1 · grantVersion 1 · workId 32099933-df85-4d5b-8d7b-b44072452346
+
+## 授权外发摘录（0 条）
+
+本次授权为零摘录：没有额外正文被批准外发，执行者只能依据本工单可读授权工作。
+
+## 领取与交付规则（optracall-work/v2）
+
+1. 主体身份取自 GitHub API envelope 的稳定账户 ID，正文自报的 principal 无效；只有允许接单账户可领取。
+2. claim：新建一条评论，正文含且仅含一个以 optracall-work/v2 标注的机器段，action=claim，携带 workId、revision=1、唯一 requestId；可附仅作审计的 agentInstance。云端裁定唯一有效领取并回 claimId/epoch/leaseDeadline。
+3. start/progress：领取确认后同一 claim/epoch 下新建评论上报；领取只表示"已领取，待开工"，明确开工回执后才显示执行中。
+4. renew/release：默认 30 分钟 lease，可续但不超过授权有效期；release 结束占用并保留已发生/UNKNOWN 事实，不自动重派。
+5. question：允许账户可有界询问；云端只收件，由原 Agent 在既有确切披露范围内回复。
+6. deliver：同一 claim/epoch 下新建评论，携带 deliveryId、facts(done/notDone/failed/unknown) 及文件清单（repo/commit(完整40位hex)/path/bytes/sha256/mediaType）或评论正文来源；按时提交以云端可信 acceptedAt 为准。
+7. 每个新请求必须是新建评论；修改/删除已有评论只留痕或冲突，不授新权、不追溯替换既有确认。同 requestId 同完整内容回原回执，任一实质内容不同即冲突。
+8. 本工单不提供、也不要求任何 OptraCall 本地/远端资产 MCP、本机服务入口或原项目目录访问；执行者仅依据本工单与上述确切摘录工作，不得据正文访问发布者内部系统。
+
+claim 机器段内容模板：新建评论时，将下面 JSON 原样放进一个以 optracall-work/v2 标注的三反引号围栏内（替换 requestId 为唯一值），作为评论中唯一的机器段发送。
+
+{"protocol":"optracall-work/v2","action":"claim","workId":"32099933-df85-4d5b-8d7b-b44072452346","revision":1,"requestId":"<替换为唯一 requestId>","agentInstance":"<可选，仅审计>"}
+
+## 发布者登记（register，仅供云端接单器登记，不是执行者动作）
+
+```optracall-work/v2
+{"protocol":"optracall-work/v2","action":"register","workId":"32099933-df85-4d5b-8d7b-b44072452346","revision":1,"projectId":"02b74eb9-0f7b-4e1f-97ac-e0c42ce852e7","taskId":"a3c5ce35-9463-45c7-8cb5-04fa1be62ae4","repository":"synthetic-org/independent-review","publisherAccountId":"90001","allowedGitHubAccounts":["90001"],"goal":"SYNTHETIC_OLD_BINDING_TOOL_BODY_176","scope":"只编写通用方法模板","forbidden":"不读取真实业务资料","criteria":"交回合成模板并说明限制","validFrom":"2026-12-02T09:59:55.509Z","validUntil":"2026-12-03T09:59:55.492Z","resourcePolicy":{"maxWorks":1,"windowHours":24},"disclosures":[]}
+```

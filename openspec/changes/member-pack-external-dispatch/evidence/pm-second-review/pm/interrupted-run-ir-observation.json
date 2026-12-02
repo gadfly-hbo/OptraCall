@@ -1,0 +1,100 @@
+{
+  "scope": "Synthetic original test; no real model; current test file unchanged from main",
+  "providerRequestsAtTeardown": 2,
+  "providerErrors": [],
+  "retainedNativeFacts": [
+    {
+      "timestamp": "2026-12-02T08:38:46.088Z",
+      "type": "optracall.run",
+      "data": {
+        "phase": "started",
+        "taskSourceReceiptVersion": 1,
+        "requestId": "34c83ee8-ae05-482f-b171-902fae803161",
+        "sessionId": "01a235e7-fd48-719a-a637-3117b3ff90b6",
+        "kind": "prompt",
+        "providedContext": {
+          "version": 1,
+          "claim": "provided-not-adopted",
+          "providedAt": "2026-12-02T08:38:46.086Z",
+          "requestTextSha256": "189db66aca1688e994fd4b38e6348056a8b37e5d4c1d00ae908637fb7a6d4255",
+          "userQuoteEligible": true,
+          "goalSourceRefs": [],
+          "reportCalculationReview": {
+            "contract": "foreground-report-calculation-v1"
+          },
+          "enterprise": {
+            "directory": {
+              "storeId": "f1ca8410-bd56-4939-a0b0-fa78dc8b7384",
+              "indexPath": "/workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/delivery-native-repair/direct-short-6DoLhQ/host/enterprise-business-materials/catalog.json",
+              "providedAt": "2026-12-02T08:38:41.712Z",
+              "claim": "directory-visible-not-read"
+            },
+            "materials": []
+          },
+          "originalUserText": "明确结束并整理此合成任务。"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-02T08:38:47.036Z",
+      "type": "optracall.run",
+      "data": {
+        "phase": "settled",
+        "requestId": "34c83ee8-ae05-482f-b171-902fae803161",
+        "sessionId": "01a235e7-fd48-719a-a637-3117b3ff90b6",
+        "outcome": "completed",
+        "kind": "prompt",
+        "reportCalculationReview": {
+          "contract": "foreground-report-calculation-v1",
+          "requestId": "34c83ee8-ae05-482f-b171-902fae803161",
+          "outcome": "not_delegated"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-02T08:38:47.248Z",
+      "type": "optracall.automatic-action",
+      "data": {
+        "node": "review",
+        "requestId": "34c83ee8-ae05-482f-b171-902fae803161",
+        "parentRequestId": "34c83ee8-ae05-482f-b171-902fae803161",
+        "reportHash": "d115efab96338a7a765156719d2364b1147ef6e3ef1346f680a9a321204bc09c",
+        "phase": "decision",
+        "decision": {
+          "allowed": false,
+          "reason": "not_applicable",
+          "settingsRevision": 1
+        },
+        "actionRequestId": "59d87529-336e-56db-a1d7-038dd5466d04",
+        "projectId": "dfa0ff58-a353-4219-b5d3-f65a5df91a7f",
+        "taskId": "fc089dd2-52b5-4494-93af-071415768b1c",
+        "sessionId": "01a235e7-fd48-719a-a637-3117b3ff90b6",
+        "recordedAt": "2026-12-02T08:38:47.247Z",
+        "claim": "host-action-observation-not-professional-verdict"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T08:38:47.286Z",
+      "type": "optracall.automatic-action",
+      "data": {
+        "node": "ir",
+        "requestId": "34c83ee8-ae05-482f-b171-902fae803161",
+        "parentRequestId": "34c83ee8-ae05-482f-b171-902fae803161",
+        "reportHash": "d115efab96338a7a765156719d2364b1147ef6e3ef1346f680a9a321204bc09c",
+        "phase": "decision",
+        "decision": {
+          "allowed": true,
+          "reason": "enabled",
+          "settingsRevision": 1
+        },
+        "actionRequestId": "d3a03c27-08aa-52f8-ae21-ee239b97aa1a",
+        "projectId": "dfa0ff58-a353-4219-b5d3-f65a5df91a7f",
+        "taskId": "fc089dd2-52b5-4494-93af-071415768b1c",
+        "sessionId": "01a235e7-fd48-719a-a637-3117b3ff90b6",
+        "recordedAt": "2026-12-02T08:38:47.286Z",
+        "claim": "host-action-observation-not-professional-verdict"
+      }
+    }
+  ],
+  "conclusion": "Author settled completed; IR decision enabled was present but its completion was not observed within the unchanged 6-second observation window in this concurrent whole-repository run. The original FAIL is retained; standalone diagnostics 34/34 passed. This is not a full-check PASS."
+}

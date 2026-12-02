@@ -1,0 +1,6 @@
+{
+  "classification": "read-only browser locator mismatch after badge loaded",
+  "originalLog": "../final-api-dom-readback.log",
+  "observed": "Initial page wait matched 外部协作 before summary badge loaded; after whole API GETs completed the visible button accessible name included count badge, so exact name no longer matched. API JSON and chat DOM/screenshot were already captured.",
+  "next": "v2 read-only navigation uses /^外部协作/ for the observed count badge. No business action, source or SDK change."
+}

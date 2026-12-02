@@ -1,0 +1,11 @@
+{
+  "head": "d424e0cd8461f3ac0ac5068d66cd63dea0d3c970",
+  "tree": "49b740c497f5a79623e302dc873233d4c8eefd88",
+  "status": "",
+  "node": "v25.9.0",
+  "npm": "11.12.1",
+  "startedAt": "2026-12-02T09:00:21.842783+00:00",
+  "pid": 433033,
+  "command": "taskset -c 0-3 npm run check",
+  "priorRun": "a6 INTERRUPTED, original log retained; no blanket green retry"
+}

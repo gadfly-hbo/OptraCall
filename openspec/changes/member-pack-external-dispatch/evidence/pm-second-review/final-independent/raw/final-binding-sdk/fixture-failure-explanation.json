@@ -1,0 +1,7 @@
+{
+  "candidate": "a26e44dd51f96e6dec1552a2e1935250218e1c9a",
+  "classification": "probe fixture error, retained original failure",
+  "originalLog": "../final-binding-sdk.log",
+  "observed": "global check tried to open a new authorization Drawer on the original work Task after binding cancellation is still pending verification; TaskWorkModeCard correctly suppresses that new-work entry (lines126-137). The new local proposal itself completed. Disconnect was not reached.",
+  "nextRun": "final-binding-sdk-v2.mjs uses a new bound no-work Task with same original Provider configuration for open Drawer UI; old Task retained unchanged for context checks. No source/assertion/SDK/timeout/product gate changes."
+}

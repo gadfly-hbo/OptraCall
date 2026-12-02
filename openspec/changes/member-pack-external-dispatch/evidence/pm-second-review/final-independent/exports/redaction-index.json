@@ -1,0 +1,209 @@
+{
+  "rule": "Recursive exact-key credential/header redaction. Sources are synthetic and remain local, not payload. Live data/project/config/auth roots are never exported.",
+  "sources": [
+    {
+      "source": "raw/binding-epoch-first-open/http.json",
+      "sourceBytes": 763427,
+      "sourceSha256": "6f66cb53cdf6751829e14f421ce99740f7386cd78ac35d2b82b97bc5f27deabc",
+      "export": "exports/binding-epoch-first-open/http.json"
+    },
+    {
+      "source": "raw/binding-epoch-first-open/provider-requests.json",
+      "sourceBytes": 357337,
+      "sourceSha256": "632871a1209ee01465cfc5b9637428a4d623f622adc8d4e30359f5d6788182cb",
+      "export": "exports/binding-epoch-first-open/provider-requests.json"
+    },
+    {
+      "source": "raw/binding-epoch-sdk/http.json",
+      "sourceBytes": 2732836,
+      "sourceSha256": "394e6ac9e0ac230dc5ebfd25e96cf9ddc7d00f2114c8c6de2bc5f0d1c1b51eef",
+      "export": "exports/binding-epoch-sdk/http.json"
+    },
+    {
+      "source": "raw/binding-epoch-sdk/provider-requests.json",
+      "sourceBytes": 2094058,
+      "sourceSha256": "d6dda469077ed445bcaac1f74028011c8b7933c7598911ee38db0c83a74c7796",
+      "export": "exports/binding-epoch-sdk/provider-requests.json"
+    },
+    {
+      "source": "raw/final-api-dom-readback/http.json",
+      "sourceBytes": 46961,
+      "sourceSha256": "0358e11cad27ea7e3d4d0a65dd3848a16fb1c5cc1ab0a7dbbc7024ea344da126",
+      "export": "exports/final-api-dom-readback/http.json"
+    },
+    {
+      "source": "raw/final-api-dom-readback-v2/http.json",
+      "sourceBytes": 46961,
+      "sourceSha256": "0358e11cad27ea7e3d4d0a65dd3848a16fb1c5cc1ab0a7dbbc7024ea344da126",
+      "export": "exports/final-api-dom-readback-v2/http.json"
+    },
+    {
+      "source": "raw/final-binding-first-open/http.json",
+      "sourceBytes": 674034,
+      "sourceSha256": "d81fd1047289ee6b20124e6fc493577085d961998af11946fd195b233d428e8c",
+      "export": "exports/final-binding-first-open/http.json"
+    },
+    {
+      "source": "raw/final-binding-first-open/provider-requests.json",
+      "sourceBytes": 715048,
+      "sourceSha256": "6d38b75f7ff27402c27cd66f7697dc197a7eea74c5b4b15daadd0a1e4edfad0c",
+      "export": "exports/final-binding-first-open/provider-requests.json"
+    },
+    {
+      "source": "raw/final-binding-product/bootstrap-http.json",
+      "sourceBytes": 20963,
+      "sourceSha256": "59839e4e29b860825beaa77cba43c1bae60936d3caef7f46784988c56799309d",
+      "export": "exports/final-binding-product/bootstrap-http.json"
+    },
+    {
+      "source": "raw/final-binding-product-v3/bootstrap-http.json",
+      "sourceBytes": 20978,
+      "sourceSha256": "81a859cc45773c0b12fc16df929f2460fc4219f3e3d033f90ab4eb067f85f491",
+      "export": "exports/final-binding-product-v3/bootstrap-http.json"
+    },
+    {
+      "source": "raw/final-binding-revoke/http.json",
+      "sourceBytes": 88592,
+      "sourceSha256": "27bdc6681d2866bbbc5a88899e4c574a94b51cc021f6f1e7a2ddd95f9f1ad694",
+      "export": "exports/final-binding-revoke/http.json"
+    },
+    {
+      "source": "raw/final-binding-sdk/http.json",
+      "sourceBytes": 1250419,
+      "sourceSha256": "9bf77397ba77fb159e8e8306a2759ad4d2fc4f6caef376996593fb1a742fedc0",
+      "export": "exports/final-binding-sdk/http.json"
+    },
+    {
+      "source": "raw/final-binding-sdk/provider-requests.json",
+      "sourceBytes": 2388610,
+      "sourceSha256": "a3789be42a49fd70838f77ecfc33c975bf927c1f9edbe46acfba27129e8b2b0a",
+      "export": "exports/final-binding-sdk/provider-requests.json"
+    },
+    {
+      "source": "raw/final-binding-sdk-v2/http.json",
+      "sourceBytes": 1721260,
+      "sourceSha256": "f9e33a193a7cd3f61d5fd5a7b720c2e7893e9905465395b0780e94ec980748cc",
+      "export": "exports/final-binding-sdk-v2/http.json"
+    },
+    {
+      "source": "raw/final-binding-sdk-v2/provider-requests.json",
+      "sourceBytes": 913261,
+      "sourceSha256": "a9f0024061e54846c4104e617c318cb5af39f7f220cd55fad1ed6d34523e0a02",
+      "export": "exports/final-binding-sdk-v2/provider-requests.json"
+    },
+    {
+      "source": "raw/final-binding-sdk-v3/http.json",
+      "sourceBytes": 453040,
+      "sourceSha256": "1a3a795e6de6146eb07c49dd247730b3777aeb517fa94d27d5a759fcb1dc793f",
+      "export": "exports/final-binding-sdk-v3/http.json"
+    },
+    {
+      "source": "raw/final-binding-sdk-v3/provider-requests.json",
+      "sourceBytes": 913012,
+      "sourceSha256": "7338b28713dfda9704879e63cb6f38391cb8e3cbdc4e8b1625b2e1ebf5767b6d",
+      "export": "exports/final-binding-sdk-v3/provider-requests.json"
+    },
+    {
+      "source": "raw/final-binding-sdk-v4/http.json",
+      "sourceBytes": 564604,
+      "sourceSha256": "9f70bee8ab6db717995902045d658428ee252c3c5f20192e3b6c6e43bc36a482",
+      "export": "exports/final-binding-sdk-v4/http.json"
+    },
+    {
+      "source": "raw/final-binding-sdk-v4/provider-requests.json",
+      "sourceBytes": 913328,
+      "sourceSha256": "db91c88afca7a4ec7a0422ae5ec21e9adae4d152f6952675af65586956c8a339",
+      "export": "exports/final-binding-sdk-v4/provider-requests.json"
+    },
+    {
+      "source": "raw/final-binding-sdk-v5/http.json",
+      "sourceBytes": 1788635,
+      "sourceSha256": "38e6625c9cae73adf52dbf4659521e89e2275b65a7b1a68fc10f9719b30b4815",
+      "export": "exports/final-binding-sdk-v5/http.json"
+    },
+    {
+      "source": "raw/final-binding-sdk-v5/provider-requests.json",
+      "sourceBytes": 3103314,
+      "sourceSha256": "4b25277db01132297728675c912363c3e14bde86f192072eb0d0d8aecab8b727",
+      "export": "exports/final-binding-sdk-v5/provider-requests.json"
+    },
+    {
+      "source": "raw/final-candidate-realtime-permission/http.json",
+      "sourceBytes": 38794,
+      "sourceSha256": "18252c6233138753c99292b186d1dfcbf2c73153ff09a88d26bcc5b55e20f0b4",
+      "export": "exports/final-candidate-realtime-permission/http.json"
+    },
+    {
+      "source": "raw/final-candidate-sdk-ui/http.json",
+      "sourceBytes": 1763731,
+      "sourceSha256": "e09d225fe7dd769f86dc6e056ce9f8244c81bb59d446d5150577b08b06e67bc5",
+      "export": "exports/final-candidate-sdk-ui/http.json"
+    },
+    {
+      "source": "raw/final-candidate-sdk-ui/provider-requests.json",
+      "sourceBytes": 1501761,
+      "sourceSha256": "13bc92db4bb68ea5aced93cb62eca2f34543322acfe1298beac07b4584ea449a",
+      "export": "exports/final-candidate-sdk-ui/provider-requests.json"
+    },
+    {
+      "source": "raw/final-representatives/http.json",
+      "sourceBytes": 12826,
+      "sourceSha256": "361264456d48ba3dbd92416b4468e229040783fda617dff2cd2f8f6b641e8dcb",
+      "export": "exports/final-representatives/http.json"
+    },
+    {
+      "source": "raw/fixed-binding-epoch-first-open/http.json",
+      "sourceBytes": 700502,
+      "sourceSha256": "e558c2f12269f2c418e47e0dd42c804fd25c28b8d9afb7dd7c5d4baf4daf5547",
+      "export": "exports/fixed-binding-epoch-first-open/http.json"
+    },
+    {
+      "source": "raw/fixed-binding-epoch-first-open/provider-requests.json",
+      "sourceBytes": 715120,
+      "sourceSha256": "be6c02a0f6d94a307ddeb803e72644e05c5409d62101bd239cf7c283a23ed93a",
+      "export": "exports/fixed-binding-epoch-first-open/provider-requests.json"
+    },
+    {
+      "source": "raw/fixed-binding-epoch-sdk/http.json",
+      "sourceBytes": 1154250,
+      "sourceSha256": "98c266f3fba64d340e2cadd40630c5d718a484353af2dd478314f7e24c3e09f5",
+      "export": "exports/fixed-binding-epoch-sdk/http.json"
+    },
+    {
+      "source": "raw/fixed-binding-epoch-sdk/provider-requests.json",
+      "sourceBytes": 2026966,
+      "sourceSha256": "c3e23f12bea1a1c98636c2bd2948ece75d7ac0bd885901ddf8a2151b993c9b02",
+      "export": "exports/fixed-binding-epoch-sdk/provider-requests.json"
+    },
+    {
+      "source": "raw/migration-r2/http.json",
+      "sourceBytes": 1283198,
+      "sourceSha256": "97f1592ad91856a2a8c27b971901756e8303a8e99eca833d1c43dc6238b023c8",
+      "export": "exports/migration-r2/http.json"
+    },
+    {
+      "source": "raw/migration-r2/provider-requests.json",
+      "sourceBytes": 994622,
+      "sourceSha256": "c48e0d1af03101e142f2fb6001dc6d4fd71d91aff1b5057408cdc03320cd66c4",
+      "export": "exports/migration-r2/provider-requests.json"
+    },
+    {
+      "source": "raw/representatives/http.json",
+      "sourceBytes": 12845,
+      "sourceSha256": "ec998ebfd3e407f7c10497131450d6ba5b43e0856d8f08ee08cb44ae3492362f",
+      "export": "exports/representatives/http.json"
+    },
+    {
+      "source": "raw/reviewed-sdk-ui/http.json",
+      "sourceBytes": 1512074,
+      "sourceSha256": "169655cc6a2576d654c4b039aa937409ef0df942b464f8ad5241237e4f10ca08",
+      "export": "exports/reviewed-sdk-ui/http.json"
+    },
+    {
+      "source": "raw/reviewed-sdk-ui/provider-requests.json",
+      "sourceBytes": 1501593,
+      "sourceSha256": "1412ed30f035d36030daa8734b62f7a446eff57a523b3de7dc47585ae33ef867",
+      "export": "exports/reviewed-sdk-ui/provider-requests.json"
+    }
+  ]
+}

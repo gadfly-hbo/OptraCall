@@ -1,0 +1,33 @@
+{
+  "npm-ci": 0,
+  "build": 0,
+  "audit": 0,
+  "check-agent-sessions": 0,
+  "focused-tests": {
+    "exit": 0,
+    "pass": 148,
+    "fail": 0,
+    "skip": 0
+  },
+  "v2-protocol-tests": {
+    "exit": 0,
+    "pass": 65,
+    "fail": 0,
+    "skip": 0
+  },
+  "demo-review": 0,
+  "product-review": 0,
+  "migration-probe": 0,
+  "audit-probe": 0,
+  "audit-unknown-cancel": 0,
+  "audit-race": 0,
+  "sdk-ui-flow-attempt1": 1,
+  "sdk-ui-flow-attempt2": 1,
+  "sdk-ui-flow-attempt3": 1,
+  "sdk-ui-flow-final": 0,
+  "ui-focus-epoch": 0,
+  "policy-ui": 0,
+  "revoke-capture": 0,
+  "revoked-settled-ui": 0,
+  "full-check": "NOT_RUN: coordinated with PM to run final corrected complete candidate"
+}

@@ -1,0 +1,69 @@
+[
+  {
+    "width": 1440,
+    "theme": "light",
+    "masked": true,
+    "oldSummaryVisible": false,
+    "oldReasonVisible": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "pullResponse": {
+      "status": 200,
+      "json": {
+        "pull": {
+          "status": "failed",
+          "reason": "connector_failed",
+          "record": {
+            "workId": "32099933-df85-4d5b-8d7b-b44072452346",
+            "lastAttempt": {
+              "roundId": "a163fd8f-ef08-458d-87ce-5290c7fb2d4a",
+              "status": "failed",
+              "startedAt": "2026-12-02T10:03:37.676Z",
+              "finishedAt": "2026-12-02T10:03:37.696Z",
+              "reason": "connector_failed",
+              "requests": 1
+            }
+          },
+          "requests": 1
+        }
+      }
+    }
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "masked": true,
+    "oldSummaryVisible": false,
+    "oldReasonVisible": false
+  },
+  {
+    "width": 1024,
+    "theme": "light",
+    "masked": true,
+    "oldSummaryVisible": false,
+    "oldReasonVisible": false
+  },
+  {
+    "width": 1024,
+    "theme": "dark",
+    "masked": true,
+    "oldSummaryVisible": false,
+    "oldReasonVisible": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "masked": true,
+    "oldSummaryVisible": false,
+    "oldReasonVisible": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "masked": true,
+    "oldSummaryVisible": false,
+    "oldReasonVisible": false
+  }
+]

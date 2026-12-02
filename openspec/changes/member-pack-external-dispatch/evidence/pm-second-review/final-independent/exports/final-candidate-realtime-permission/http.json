@@ -1,0 +1,975 @@
+[
+  {
+    "route": "/api/projects/176cb43d-8efb-4f61-acd2-e96793222950",
+    "method": "GET",
+    "status": 200,
+    "json": {
+      "project": {
+        "schemaVersion": 2,
+        "id": "176cb43d-8efb-4f61-acd2-e96793222950",
+        "name": "合成会员包消费项目",
+        "createdAt": "2026-12-02T09:04:18.736Z",
+        "updatedAt": "2026-12-02T09:05:56.153Z",
+        "configuration": {
+          "id": "92001c77-8209-4dbb-9da6-1998faffcf39",
+          "name": "合成无模型审核",
+          "provider": "custom-92001c77-8209-4dbb-9da6-1998faffcf39",
+          "model": "independent-synthetic",
+          "baseUrl": "http://127.0.0.1:1/v1",
+          "revision": 1,
+          "api": "openai-completions"
+        },
+        "uploads": [],
+        "archivedAt": null,
+        "tasks": [
+          {
+            "id": "bec19d22-d346-4bd1-a2b8-f8e531b5aae1",
+            "name": "零摘录外派独立审核",
+            "createdAt": "2026-12-02T09:04:18.788Z",
+            "updatedAt": "2026-12-02T09:04:18.919Z",
+            "draft": "",
+            "configuration": {
+              "id": "92001c77-8209-4dbb-9da6-1998faffcf39",
+              "name": "合成无模型审核",
+              "provider": "custom-92001c77-8209-4dbb-9da6-1998faffcf39",
+              "model": "independent-synthetic",
+              "baseUrl": "http://127.0.0.1:1/v1",
+              "revision": 1,
+              "api": "openai-completions"
+            },
+            "sessionStorage": "task",
+            "externalDispatchBinding": {
+              "service": "github",
+              "connectionId": "92da5aa1-5729-4f1a-a217-bfd226108553",
+              "accountId": "90001",
+              "accountLabel": "independent synthetic bot",
+              "revision": 1,
+              "scopes": [
+                "collaborate",
+                "read"
+              ],
+              "tools": [
+                {
+                  "name": "add_issue_comment",
+                  "semanticName": "add_issue_comment",
+                  "metadataFingerprint": "fc6e5bb6480b23a70bf38b788d71dc666fa1877e947b6db07b6f3371d4faa37f",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                      "owner": {
+                        "type": "string"
+                      },
+                      "repo": {
+                        "type": "string"
+                      },
+                      "issue_number": {
+                        "type": "integer"
+                      },
+                      "body": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "owner",
+                      "repo",
+                      "issue_number",
+                      "body"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "scope": "collaborate",
+                  "action": "collaborate",
+                  "write": true,
+                  "requiresConfirmation": false
+                },
+                {
+                  "name": "issue_write",
+                  "semanticName": "issue_write",
+                  "metadataFingerprint": "7fcb7eba8fe303354164b98a8f2cdf68cfa1020ffbe3a478f2df81a500e66971",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                      "method": {
+                        "type": "string"
+                      },
+                      "owner": {
+                        "type": "string"
+                      },
+                      "repo": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "owner",
+                      "repo",
+                      "method"
+                    ],
+                    "additionalProperties": true
+                  },
+                  "scope": "collaborate",
+                  "action": "collaborate",
+                  "write": true,
+                  "requiresConfirmation": false
+                },
+                {
+                  "name": "search_repositories",
+                  "semanticName": "search_repositories",
+                  "metadataFingerprint": "d6bad6f0f497c5eea78ff51cc10db9854560af405abe56eb2ce03992e1b2e5a8",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "scope": "read",
+                  "action": "read",
+                  "write": false,
+                  "requiresConfirmation": false
+                }
+              ],
+              "repositories": [
+                "synthetic-org/independent-review"
+              ]
+            },
+            "externalDispatchBindingRevision": 1,
+            "sessionDirectory": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/data/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/bec19d22-d346-4bd1-a2b8-f8e531b5aae1/sessions"
+          },
+          {
+            "id": "876b7895-aee4-4abc-8400-9ccf5d2e6110",
+            "name": "五工具及绑定产品操作",
+            "createdAt": "2026-12-02T09:05:14.138Z",
+            "updatedAt": "2026-12-02T09:05:30.010Z",
+            "draft": "",
+            "configuration": {
+              "id": "4119c90f-3142-4445-9c7a-091df385f4df",
+              "name": "真实SDK五窄工具合成检查",
+              "provider": "custom-4119c90f-3142-4445-9c7a-091df385f4df",
+              "model": "independent-synthetic-five",
+              "baseUrl": "http://127.0.0.1:37967/v1",
+              "revision": 1,
+              "api": "openai-completions"
+            },
+            "sessionStorage": "task",
+            "sessionFile": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/data/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/876b7895-aee4-4abc-8400-9ccf5d2e6110/sessions/2026-12-02T09-05-18-504Z_01a23600-4aa7-72ac-b7e1-58b409e70327.jsonl",
+            "lastRun": {
+              "id": "65a22a34-09d2-4594-895e-fad3b9b92598",
+              "status": "completed",
+              "startedAt": "2026-12-02T09:05:28.733Z",
+              "settledAt": "2026-12-02T09:05:30.005Z"
+            },
+            "externalDispatchBinding": {
+              "service": "github",
+              "connectionId": "92da5aa1-5729-4f1a-a217-bfd226108553",
+              "accountId": "90001",
+              "accountLabel": "independent synthetic bot",
+              "revision": 1,
+              "scopes": [
+                "collaborate",
+                "read"
+              ],
+              "tools": [
+                {
+                  "name": "add_issue_comment",
+                  "semanticName": "add_issue_comment",
+                  "metadataFingerprint": "fc6e5bb6480b23a70bf38b788d71dc666fa1877e947b6db07b6f3371d4faa37f",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                      "owner": {
+                        "type": "string"
+                      },
+                      "repo": {
+                        "type": "string"
+                      },
+                      "issue_number": {
+                        "type": "integer"
+                      },
+                      "body": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "owner",
+                      "repo",
+                      "issue_number",
+                      "body"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "scope": "collaborate",
+                  "action": "collaborate",
+                  "write": true,
+                  "requiresConfirmation": false
+                },
+                {
+                  "name": "issue_write",
+                  "semanticName": "issue_write",
+                  "metadataFingerprint": "7fcb7eba8fe303354164b98a8f2cdf68cfa1020ffbe3a478f2df81a500e66971",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                      "method": {
+                        "type": "string"
+                      },
+                      "owner": {
+                        "type": "string"
+                      },
+                      "repo": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "owner",
+                      "repo",
+                      "method"
+                    ],
+                    "additionalProperties": true
+                  },
+                  "scope": "collaborate",
+                  "action": "collaborate",
+                  "write": true,
+                  "requiresConfirmation": false
+                },
+                {
+                  "name": "search_repositories",
+                  "semanticName": "search_repositories",
+                  "metadataFingerprint": "d6bad6f0f497c5eea78ff51cc10db9854560af405abe56eb2ce03992e1b2e5a8",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "scope": "read",
+                  "action": "read",
+                  "write": false,
+                  "requiresConfirmation": false
+                }
+              ],
+              "repositories": [
+                "synthetic-org/independent-review"
+              ]
+            },
+            "externalDispatchBindingRevision": 1,
+            "sessionDirectory": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/data/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/876b7895-aee4-4abc-8400-9ccf5d2e6110/sessions"
+          },
+          {
+            "id": "99dfa711-f155-45bd-b8f0-3c8973670853",
+            "name": "Host连接绑定入口（合成新任务）",
+            "createdAt": "2026-12-02T09:05:56.153Z",
+            "updatedAt": "2026-12-02T09:05:56.153Z",
+            "draft": "",
+            "configuration": {
+              "id": "92001c77-8209-4dbb-9da6-1998faffcf39",
+              "name": "合成无模型审核",
+              "provider": "custom-92001c77-8209-4dbb-9da6-1998faffcf39",
+              "model": "independent-synthetic",
+              "baseUrl": "http://127.0.0.1:1/v1",
+              "revision": 1,
+              "api": "openai-completions"
+            },
+            "sessionStorage": "task",
+            "sessionDirectory": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/data/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/99dfa711-f155-45bd-b8f0-3c8973670853/sessions"
+          }
+        ],
+        "rootPath": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/projects/176cb43d-8efb-4f61-acd2-e96793222950",
+        "memberPackScoped": true,
+        "work": null,
+        "workUnavailable": true
+      }
+    }
+  },
+  {
+    "route": "/api/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/bec19d22-d346-4bd1-a2b8-f8e531b5aae1/open",
+    "method": "POST",
+    "body": {},
+    "status": 200,
+    "json": {
+      "project": {
+        "schemaVersion": 2,
+        "id": "176cb43d-8efb-4f61-acd2-e96793222950",
+        "name": "合成会员包消费项目",
+        "createdAt": "2026-12-02T09:04:18.736Z",
+        "updatedAt": "2026-12-02T09:07:32.723Z",
+        "configuration": {
+          "id": "92001c77-8209-4dbb-9da6-1998faffcf39",
+          "name": "合成无模型审核",
+          "provider": "custom-92001c77-8209-4dbb-9da6-1998faffcf39",
+          "model": "independent-synthetic",
+          "baseUrl": "http://127.0.0.1:1/v1",
+          "revision": 1,
+          "api": "openai-completions"
+        },
+        "uploads": [],
+        "archivedAt": null,
+        "tasks": [
+          {
+            "id": "bec19d22-d346-4bd1-a2b8-f8e531b5aae1",
+            "name": "零摘录外派独立审核",
+            "createdAt": "2026-12-02T09:04:18.788Z",
+            "updatedAt": "2026-12-02T09:07:32.723Z",
+            "draft": "",
+            "configuration": {
+              "id": "92001c77-8209-4dbb-9da6-1998faffcf39",
+              "name": "合成无模型审核",
+              "provider": "custom-92001c77-8209-4dbb-9da6-1998faffcf39",
+              "model": "independent-synthetic",
+              "baseUrl": "http://127.0.0.1:1/v1",
+              "revision": 1,
+              "api": "openai-completions"
+            },
+            "sessionStorage": "task",
+            "sessionFile": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/data/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/bec19d22-d346-4bd1-a2b8-f8e531b5aae1/sessions/2026-12-02T09-07-32-674Z_01a23602-56c1-7737-8a21-fce85836099e.jsonl",
+            "externalDispatchBinding": {
+              "service": "github",
+              "connectionId": "92da5aa1-5729-4f1a-a217-bfd226108553",
+              "accountId": "90001",
+              "accountLabel": "independent synthetic bot",
+              "revision": 1,
+              "scopes": [
+                "collaborate",
+                "read"
+              ],
+              "tools": [
+                {
+                  "name": "add_issue_comment",
+                  "semanticName": "add_issue_comment",
+                  "metadataFingerprint": "fc6e5bb6480b23a70bf38b788d71dc666fa1877e947b6db07b6f3371d4faa37f",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                      "owner": {
+                        "type": "string"
+                      },
+                      "repo": {
+                        "type": "string"
+                      },
+                      "issue_number": {
+                        "type": "integer"
+                      },
+                      "body": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "owner",
+                      "repo",
+                      "issue_number",
+                      "body"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "scope": "collaborate",
+                  "action": "collaborate",
+                  "write": true,
+                  "requiresConfirmation": false
+                },
+                {
+                  "name": "issue_write",
+                  "semanticName": "issue_write",
+                  "metadataFingerprint": "7fcb7eba8fe303354164b98a8f2cdf68cfa1020ffbe3a478f2df81a500e66971",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                      "method": {
+                        "type": "string"
+                      },
+                      "owner": {
+                        "type": "string"
+                      },
+                      "repo": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "owner",
+                      "repo",
+                      "method"
+                    ],
+                    "additionalProperties": true
+                  },
+                  "scope": "collaborate",
+                  "action": "collaborate",
+                  "write": true,
+                  "requiresConfirmation": false
+                },
+                {
+                  "name": "search_repositories",
+                  "semanticName": "search_repositories",
+                  "metadataFingerprint": "d6bad6f0f497c5eea78ff51cc10db9854560af405abe56eb2ce03992e1b2e5a8",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "scope": "read",
+                  "action": "read",
+                  "write": false,
+                  "requiresConfirmation": false
+                }
+              ],
+              "repositories": [
+                "synthetic-org/independent-review"
+              ]
+            },
+            "externalDispatchBindingRevision": 1,
+            "sessionDirectory": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/data/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/bec19d22-d346-4bd1-a2b8-f8e531b5aae1/sessions"
+          },
+          {
+            "id": "876b7895-aee4-4abc-8400-9ccf5d2e6110",
+            "name": "五工具及绑定产品操作",
+            "createdAt": "2026-12-02T09:05:14.138Z",
+            "updatedAt": "2026-12-02T09:05:30.010Z",
+            "draft": "",
+            "configuration": {
+              "id": "4119c90f-3142-4445-9c7a-091df385f4df",
+              "name": "真实SDK五窄工具合成检查",
+              "provider": "custom-4119c90f-3142-4445-9c7a-091df385f4df",
+              "model": "independent-synthetic-five",
+              "baseUrl": "http://127.0.0.1:37967/v1",
+              "revision": 1,
+              "api": "openai-completions"
+            },
+            "sessionStorage": "task",
+            "sessionFile": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/data/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/876b7895-aee4-4abc-8400-9ccf5d2e6110/sessions/2026-12-02T09-05-18-504Z_01a23600-4aa7-72ac-b7e1-58b409e70327.jsonl",
+            "lastRun": {
+              "id": "65a22a34-09d2-4594-895e-fad3b9b92598",
+              "status": "completed",
+              "startedAt": "2026-12-02T09:05:28.733Z",
+              "settledAt": "2026-12-02T09:05:30.005Z"
+            },
+            "externalDispatchBinding": {
+              "service": "github",
+              "connectionId": "92da5aa1-5729-4f1a-a217-bfd226108553",
+              "accountId": "90001",
+              "accountLabel": "independent synthetic bot",
+              "revision": 1,
+              "scopes": [
+                "collaborate",
+                "read"
+              ],
+              "tools": [
+                {
+                  "name": "add_issue_comment",
+                  "semanticName": "add_issue_comment",
+                  "metadataFingerprint": "fc6e5bb6480b23a70bf38b788d71dc666fa1877e947b6db07b6f3371d4faa37f",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                      "owner": {
+                        "type": "string"
+                      },
+                      "repo": {
+                        "type": "string"
+                      },
+                      "issue_number": {
+                        "type": "integer"
+                      },
+                      "body": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "owner",
+                      "repo",
+                      "issue_number",
+                      "body"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "scope": "collaborate",
+                  "action": "collaborate",
+                  "write": true,
+                  "requiresConfirmation": false
+                },
+                {
+                  "name": "issue_write",
+                  "semanticName": "issue_write",
+                  "metadataFingerprint": "7fcb7eba8fe303354164b98a8f2cdf68cfa1020ffbe3a478f2df81a500e66971",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                      "method": {
+                        "type": "string"
+                      },
+                      "owner": {
+                        "type": "string"
+                      },
+                      "repo": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "owner",
+                      "repo",
+                      "method"
+                    ],
+                    "additionalProperties": true
+                  },
+                  "scope": "collaborate",
+                  "action": "collaborate",
+                  "write": true,
+                  "requiresConfirmation": false
+                },
+                {
+                  "name": "search_repositories",
+                  "semanticName": "search_repositories",
+                  "metadataFingerprint": "d6bad6f0f497c5eea78ff51cc10db9854560af405abe56eb2ce03992e1b2e5a8",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "scope": "read",
+                  "action": "read",
+                  "write": false,
+                  "requiresConfirmation": false
+                }
+              ],
+              "repositories": [
+                "synthetic-org/independent-review"
+              ]
+            },
+            "externalDispatchBindingRevision": 1,
+            "sessionDirectory": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/data/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/876b7895-aee4-4abc-8400-9ccf5d2e6110/sessions"
+          },
+          {
+            "id": "99dfa711-f155-45bd-b8f0-3c8973670853",
+            "name": "Host连接绑定入口（合成新任务）",
+            "createdAt": "2026-12-02T09:05:56.153Z",
+            "updatedAt": "2026-12-02T09:05:56.153Z",
+            "draft": "",
+            "configuration": {
+              "id": "92001c77-8209-4dbb-9da6-1998faffcf39",
+              "name": "合成无模型审核",
+              "provider": "custom-92001c77-8209-4dbb-9da6-1998faffcf39",
+              "model": "independent-synthetic",
+              "baseUrl": "http://127.0.0.1:1/v1",
+              "revision": 1,
+              "api": "openai-completions"
+            },
+            "sessionStorage": "task",
+            "sessionDirectory": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/data/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/99dfa711-f155-45bd-b8f0-3c8973670853/sessions"
+          }
+        ],
+        "rootPath": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/projects/176cb43d-8efb-4f61-acd2-e96793222950",
+        "memberPackScoped": true,
+        "work": null,
+        "workUnavailable": true
+      },
+      "task": {
+        "id": "bec19d22-d346-4bd1-a2b8-f8e531b5aae1",
+        "name": "零摘录外派独立审核",
+        "createdAt": "2026-12-02T09:04:18.788Z",
+        "updatedAt": "2026-12-02T09:07:32.723Z",
+        "draft": "",
+        "configuration": {
+          "id": "92001c77-8209-4dbb-9da6-1998faffcf39",
+          "name": "合成无模型审核",
+          "provider": "custom-92001c77-8209-4dbb-9da6-1998faffcf39",
+          "model": "independent-synthetic",
+          "baseUrl": "http://127.0.0.1:1/v1",
+          "revision": 1,
+          "api": "openai-completions"
+        },
+        "sessionStorage": "task",
+        "sessionFile": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/data/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/bec19d22-d346-4bd1-a2b8-f8e531b5aae1/sessions/2026-12-02T09-07-32-674Z_01a23602-56c1-7737-8a21-fce85836099e.jsonl",
+        "externalDispatchBinding": {
+          "service": "github",
+          "connectionId": "92da5aa1-5729-4f1a-a217-bfd226108553",
+          "accountId": "90001",
+          "accountLabel": "independent synthetic bot",
+          "revision": 1,
+          "scopes": [
+            "collaborate",
+            "read"
+          ],
+          "tools": [
+            {
+              "name": "add_issue_comment",
+              "semanticName": "add_issue_comment",
+              "metadataFingerprint": "fc6e5bb6480b23a70bf38b788d71dc666fa1877e947b6db07b6f3371d4faa37f",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "owner": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "issue_number": {
+                    "type": "integer"
+                  },
+                  "body": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "owner",
+                  "repo",
+                  "issue_number",
+                  "body"
+                ],
+                "additionalProperties": false
+              },
+              "scope": "collaborate",
+              "action": "collaborate",
+              "write": true,
+              "requiresConfirmation": false
+            },
+            {
+              "name": "issue_write",
+              "semanticName": "issue_write",
+              "metadataFingerprint": "7fcb7eba8fe303354164b98a8f2cdf68cfa1020ffbe3a478f2df81a500e66971",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "method": {
+                    "type": "string"
+                  },
+                  "owner": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "body": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "owner",
+                  "repo",
+                  "method"
+                ],
+                "additionalProperties": true
+              },
+              "scope": "collaborate",
+              "action": "collaborate",
+              "write": true,
+              "requiresConfirmation": false
+            },
+            {
+              "name": "search_repositories",
+              "semanticName": "search_repositories",
+              "metadataFingerprint": "d6bad6f0f497c5eea78ff51cc10db9854560af405abe56eb2ce03992e1b2e5a8",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "scope": "read",
+              "action": "read",
+              "write": false,
+              "requiresConfirmation": false
+            }
+          ],
+          "repositories": [
+            "synthetic-org/independent-review"
+          ]
+        },
+        "externalDispatchBindingRevision": 1,
+        "sessionDirectory": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/data/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/bec19d22-d346-4bd1-a2b8-f8e531b5aae1/sessions"
+      },
+      "snapshot": {
+        "sessionId": "01a23602-56c1-7737-8a21-fce85836099e",
+        "sessionFile": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/data/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/bec19d22-d346-4bd1-a2b8-f8e531b5aae1/sessions/2026-12-02T09-07-32-674Z_01a23602-56c1-7737-8a21-fce85836099e.jsonl",
+        "messages": [],
+        "tools": [
+          "read_goal_context_source",
+          "record_agent_candidate",
+          "read_input",
+          "read_catalog",
+          "write_report",
+          "read_project_task_results",
+          "declare_analysis_delivery",
+          "record_user_decision",
+          "report_method_issue",
+          "studio_assets",
+          "find_personal_context",
+          "read_personal_context",
+          "read_case_sources",
+          "read_semantic_context",
+          "record_analysis_sources",
+          "read_case_relations",
+          "save_case_relation",
+          "external_work_propose",
+          "external_work_read",
+          "external_work_publish",
+          "external_delivery_read",
+          "external_delivery_review",
+          "read_case_decisions",
+          "save_case_decision_draft",
+          "save_case_issue_edge",
+          "save_case_decision_request",
+          "review_report_calculations"
+        ],
+        "status": "idle",
+        "sdkVersion": "1.4.0",
+        "uiRequests": [],
+        "capabilities": {
+          "analysisPython": {
+            "state": "unavailable",
+            "reason": "analysis_python_missing"
+          },
+          "nativeTools": false,
+          "subagent": false,
+          "nativeSearch": false,
+          "python": false,
+          "powershell": false,
+          "compaction": true,
+          "retry": true,
+          "httpTransport": {
+            "connectTimeoutMs": 10000,
+            "headersTimeoutMs": 300000,
+            "bodyIdleTimeoutMs": 300000
+          },
+          "resources": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/data/pi",
+          "extensions": false,
+          "skills": false,
+          "mcp": false,
+          "codemode": false,
+          "sessionTree": true,
+          "semanticContext": {
+            "sap": {
+              "indexText": "当前企业：独立审核合成企业（00a91df1-a8e8-413e-adda-b601cc36aa3c）。以下只为可发现线索，不代表正文已读或本次采用。\n使用 studio_assets 或 read_semantic_context 读取适用的准确来源；自行判断前提、选择方法、计算并解释。不要将候选、目录或作者声明当专业核验。",
+              "sha256": "25b5dd570a26f8647293a5e0b1896c9bf39679e1e50b365bdac95ea05c126afa",
+              "basis": "runtime-initialization"
+            },
+            "claim": "provided-not-adopted"
+          },
+          "extensionUI": {
+            "dialogs": [
+              "select",
+              "confirm",
+              "input",
+              "editor"
+            ],
+            "status": true,
+            "terminalComponents": false
+          },
+          "serviceConnections": {
+            "supported": false,
+            "reason": "当前任务使用企业会员包的受限资源，个人账号连接不可用。"
+          }
+        }
+      }
+    }
+  },
+  {
+    "route": "/api/projects/fe411281-06ef-4522-9b98-1f74fccf7a0a",
+    "method": "GET",
+    "status": 200,
+    "json": {
+      "project": {
+        "schemaVersion": 2,
+        "id": "fe411281-06ef-4522-9b98-1f74fccf7a0a",
+        "name": "合成原权责建设项目",
+        "createdAt": "2026-12-02T09:04:18.687Z",
+        "updatedAt": "2026-12-02T09:04:18.810Z",
+        "configuration": {
+          "id": "92001c77-8209-4dbb-9da6-1998faffcf39",
+          "name": "合成无模型审核",
+          "provider": "custom-92001c77-8209-4dbb-9da6-1998faffcf39",
+          "model": "independent-synthetic",
+          "baseUrl": "http://127.0.0.1:1/v1",
+          "revision": 1,
+          "api": "openai-completions"
+        },
+        "uploads": [],
+        "archivedAt": null,
+        "tasks": [
+          {
+            "id": "e8e66353-1ea6-4aa2-b5b6-042ed3c0f1a3",
+            "name": "Studio · 合成会员运营体系",
+            "createdAt": "2026-12-02T09:04:18.804Z",
+            "updatedAt": "2026-12-02T09:04:18.810Z",
+            "draft": "独立验收合成会员运营体系",
+            "configuration": {
+              "id": "92001c77-8209-4dbb-9da6-1998faffcf39",
+              "name": "合成无模型审核",
+              "provider": "custom-92001c77-8209-4dbb-9da6-1998faffcf39",
+              "model": "independent-synthetic",
+              "baseUrl": "http://127.0.0.1:1/v1",
+              "revision": 1,
+              "api": "openai-completions"
+            },
+            "sessionStorage": "task",
+            "sessionDirectory": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/data/projects/fe411281-06ef-4522-9b98-1f74fccf7a0a/tasks/e8e66353-1ea6-4aa2-b5b6-042ed3c0f1a3/sessions"
+          }
+        ],
+        "rootPath": "/workspace/issue176-pm-final-independent/raw/final-candidate-product/projects/fe411281-06ef-4522-9b98-1f74fccf7a0a",
+        "memberPackScoped": false,
+        "work": null,
+        "workUnavailable": true
+      }
+    }
+  },
+  {
+    "route": "/api/studio/resource-grants/authority?enterpriseId=00a91df1-a8e8-413e-adda-b601cc36aa3c&projectId=fe411281-06ef-4522-9b98-1f74fccf7a0a",
+    "method": "GET",
+    "status": 200,
+    "json": {
+      "grantAuthority": {
+        "enterpriseId": "00a91df1-a8e8-413e-adda-b601cc36aa3c",
+        "systemId": "5fc712bc-8d76-42b8-a956-778d54defd40",
+        "ownerProjectId": "fe411281-06ef-4522-9b98-1f74fccf7a0a",
+        "ownerTaskId": "e8e66353-1ea6-4aa2-b5b6-042ed3c0f1a3",
+        "operatorId": "independent-review-operator",
+        "authorityToken": "[REDACTED]"
+      }
+    }
+  },
+  {
+    "route": "/api/studio/resource-grants/7bb3f309-d09a-44b8-8830-6ad42c6770d0/revoke",
+    "method": "POST",
+    "body": {
+      "requestId": "1bf64893-2bc7-4087-9598-c35e56af7158",
+      "revokerProjectId": "fe411281-06ef-4522-9b98-1f74fccf7a0a",
+      "revokerSystemId": "5fc712bc-8d76-42b8-a956-778d54defd40",
+      "authorityToken": "[REDACTED]",
+      "reason": "合成实时权限测试"
+    },
+    "status": 200,
+    "json": {
+      "grant": {
+        "id": "7bb3f309-d09a-44b8-8830-6ad42c6770d0",
+        "enterpriseId": "00a91df1-a8e8-413e-adda-b601cc36aa3c",
+        "grantor": "Studio体系·合成会员运营体系（原权责项目：合成原权责建设项目 · 操作者：合成审核权责人 (independent-review-operator)）",
+        "grantorVerifiedBy": "host",
+        "grantorProjectId": "fe411281-06ef-4522-9b98-1f74fccf7a0a",
+        "grantorTaskId": "e8e66353-1ea6-4aa2-b5b6-042ed3c0f1a3",
+        "grantorSystemId": "5fc712bc-8d76-42b8-a956-778d54defd40",
+        "grantorOperatorId": "independent-review-operator",
+        "grantorOperatorVerified": true,
+        "grantorCredentialVerified": true,
+        "grantorAuthorityType": "studio-system-owner",
+        "grantBasis": "独立审核合成零摘录资格",
+        "subjectType": "project",
+        "subjectId": "176cb43d-8efb-4f61-acd2-e96793222950",
+        "resourceKind": "external-work",
+        "operations": [
+          "external-work-zero-excerpt"
+        ],
+        "scope": {},
+        "validTo": "2026-12-04T09:04:18.841Z",
+        "createdAt": "2026-12-02T09:04:18.858Z",
+        "updatedAt": "2026-12-02T09:07:35.620Z",
+        "revokedAt": "2026-12-02T09:07:35.620Z",
+        "revokedReason": "合成实时权限测试",
+        "revokedBy": "Studio体系·合成会员运营体系（原权责项目：合成原权责建设项目 · 操作者：合成审核权责人 (independent-review-operator)）",
+        "revokedByProjectId": "fe411281-06ef-4522-9b98-1f74fccf7a0a",
+        "revokedByTaskId": "e8e66353-1ea6-4aa2-b5b6-042ed3c0f1a3",
+        "revokedByOperatorId": "independent-review-operator"
+      }
+    }
+  },
+  {
+    "route": "/api/studio/resource-grants",
+    "method": "POST",
+    "body": {
+      "requestId": "16545bd0-f098-49fd-962f-19ef02b9d7b7",
+      "enterpriseId": "00a91df1-a8e8-413e-adda-b601cc36aa3c",
+      "grantorProjectId": "fe411281-06ef-4522-9b98-1f74fccf7a0a",
+      "grantorSystemId": "5fc712bc-8d76-42b8-a956-778d54defd40",
+      "authorityToken": "[REDACTED]",
+      "grantBasis": "合成资格重新授予",
+      "subjectType": "project",
+      "subjectId": "176cb43d-8efb-4f61-acd2-e96793222950",
+      "resourceKind": "external-work",
+      "operations": [
+        "external-work-zero-excerpt"
+      ],
+      "scope": {},
+      "validTo": "2026-12-04T09:07:36.609Z"
+    },
+    "status": 200,
+    "json": {
+      "grant": {
+        "id": "6df75a00-d577-46e2-b6b2-7edbfb33035e",
+        "enterpriseId": "00a91df1-a8e8-413e-adda-b601cc36aa3c",
+        "grantor": "Studio体系·合成会员运营体系（原权责项目：合成原权责建设项目 · 操作者：合成审核权责人 (independent-review-operator)）",
+        "grantorVerifiedBy": "host",
+        "grantorProjectId": "fe411281-06ef-4522-9b98-1f74fccf7a0a",
+        "grantorTaskId": "e8e66353-1ea6-4aa2-b5b6-042ed3c0f1a3",
+        "grantorSystemId": "5fc712bc-8d76-42b8-a956-778d54defd40",
+        "grantorOperatorId": "independent-review-operator",
+        "grantorOperatorVerified": true,
+        "grantorCredentialVerified": true,
+        "grantorAuthorityType": "studio-system-owner",
+        "grantBasis": "合成资格重新授予",
+        "subjectType": "project",
+        "subjectId": "176cb43d-8efb-4f61-acd2-e96793222950",
+        "resourceKind": "external-work",
+        "operations": [
+          "external-work-zero-excerpt"
+        ],
+        "scope": {},
+        "validTo": "2026-12-04T09:07:36.609Z",
+        "createdAt": "2026-12-02T09:07:36.620Z",
+        "updatedAt": "2026-12-02T09:07:36.620Z"
+      }
+    }
+  }
+]

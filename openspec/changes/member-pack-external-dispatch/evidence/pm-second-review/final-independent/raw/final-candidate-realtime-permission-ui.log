@@ -1,0 +1,61 @@
+{
+  "revoked": {
+    "summary": "",
+    "goal": "",
+    "notice": "先前草稿已在本次会话中保留并退役；权限或绑定已变化，旧内容不会回填，请按当前权限重新填写。",
+    "oldTextInDOM": false,
+    "confirmDisabled": true
+  },
+  "restored": {
+    "summary": "",
+    "goal": "",
+    "oldTextInDOM": false
+  },
+  "requests": [
+    {
+      "at": "2026-12-02T09:07:33.865Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:41079/api/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/bec19d22-d346-4bd1-a2b8-f8e531b5aae1/events?view=status"
+    },
+    {
+      "at": "2026-12-02T09:07:34.248Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:41079/api/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/bec19d22-d346-4bd1-a2b8-f8e531b5aae1/events"
+    },
+    {
+      "at": "2026-12-02T09:07:34.500Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:41079/api/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/bec19d22-d346-4bd1-a2b8-f8e531b5aae1/external-dispatch/dispatch-options"
+    },
+    {
+      "at": "2026-12-02T09:07:35.689Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:41079/api/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/bec19d22-d346-4bd1-a2b8-f8e531b5aae1/external-dispatch/dispatch-options"
+    },
+    {
+      "at": "2026-12-02T09:07:35.738Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:41079/api/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/bec19d22-d346-4bd1-a2b8-f8e531b5aae1/external-dispatch/dispatch-options"
+    },
+    {
+      "at": "2026-12-02T09:07:36.307Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:41079/api/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/bec19d22-d346-4bd1-a2b8-f8e531b5aae1/events"
+    },
+    {
+      "at": "2026-12-02T09:07:36.592Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:41079/api/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/bec19d22-d346-4bd1-a2b8-f8e531b5aae1/external-dispatch/dispatch-options"
+    },
+    {
+      "at": "2026-12-02T09:07:36.630Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:41079/api/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/bec19d22-d346-4bd1-a2b8-f8e531b5aae1/external-dispatch/dispatch-options"
+    },
+    {
+      "at": "2026-12-02T09:07:36.688Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:41079/api/projects/176cb43d-8efb-4f61-acd2-e96793222950/tasks/bec19d22-d346-4bd1-a2b8-f8e531b5aae1/external-dispatch/dispatch-options"
+    }
+  ]
+}

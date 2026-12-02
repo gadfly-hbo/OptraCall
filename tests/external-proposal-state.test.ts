@@ -20,12 +20,26 @@ import { ExternalDispatch } from '../src/host/external-dispatch.ts';
 import { ExternalWorkStore } from '../src/host/external-work-store.ts';
 import { createExternalAgentPort } from '../src/host/external-agent-port.ts';
 import type { ExternalAgentToolContext } from '../src/host/external-agent-port.ts';
-import { readExternalProposalState } from '../src/host/ui/external-proposal-state.ts';
+import { readExternalProposalState, externalProposalContextCurrent } from '../src/host/ui/external-proposal-state.ts';
 import type { NativeMessage } from '../src/host/ui/project-types.ts';
 
 const OWNER = { projectId: 'project-a', taskId: 'task-a' };
 const HOUR = 3_600_000;
 const PROPOSAL = { goal: '核对四店会员口径', scope: '只核对字段映射', forbidden: '不修改生产', summary: '字段映射核查', deliveryCriteria: '交回准确差异和未知' };
+
+test('proposal provenance uses the original native timestamp, and an unknown or retired context never qualifies', () => {
+  const native: NativeMessage = { role: 'toolResult', toolName: 'external_work_propose', nativeRequestId: 'run-1', timestamp: 1000,
+    content: JSON.stringify({ type: 'optracall.external-work-proposal', ...OWNER, requestId: 'run-1', preparedAt: 999999, proposal: PROPOSAL }) };
+  const view = readExternalProposalState({ messages: [native], ...OWNER, lastRunRequestId: 'run-1' });
+  assert.equal(view.state, 'current');
+  if (view.state !== 'current') return;
+  assert.equal(view.preparedAt, 1000);
+  assert.equal(externalProposalContextCurrent(view.preparedAt, 1001), false);
+  assert.equal(externalProposalContextCurrent(view.preparedAt, 1000), true);
+  assert.equal(externalProposalContextCurrent(undefined, 1000), false);
+  assert.equal(externalProposalContextCurrent(1000, undefined), false);
+  assert.equal(externalProposalContextCurrent(1000, null), false);
+});
 
 const context = (requestId = 'run-1'): ExternalAgentToolContext => ({
   signal: new AbortController().signal, requestId, sessionId: 'session-1', toolCallId: 'call-1', assertCurrent: () => {},

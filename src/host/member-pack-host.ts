@@ -11,7 +11,10 @@ import type { ProjectSnapshot } from '../agent/project-runtime.ts';
 import { StudioError, object, text, uuid, sourceRef, digest } from '../../extensions/business-plugins/studio/validation.ts';
 import {
   evaluateResourceAccess,
+  isDataResourceGrant,
+  isExternalWorkResourceGrant,
   isGrantActive,
+  KNOWN_RESOURCE_GRANT_OPERATIONS,
   sameExactSourceRef,
   type DomainReferenceDomain,
   type EnterpriseDomainPack,
@@ -62,6 +65,34 @@ export interface VerifiedSummaryAuthority {
   ownerProjectId?: string;
   ownerSystemId?: string;
   resourceRef: StudioSourceRef;
+}
+
+export interface MemberPackExternalDispatchEligibility {
+  isMemberPackProject: boolean;
+  isConstructionOwner: boolean;
+  restrictedMemberPack: boolean;
+  scopeMode: 'none' | 'deny-detail' | 'allowlist';
+  enterpriseId: string | null;
+  allowed: boolean;
+  reason:
+    | 'eligible'
+    | 'not_member_pack_project'
+    | 'construction_owner_original_contract'
+    | 'detail_allowlist_not_eligible'
+    | 'external_work_grant_missing'
+    | 'external_work_grant_expired'
+    | 'external_work_grant_revoked'
+    | 'member_pack_disabled';
+  activeExternalGrants: Array<{
+    id: string;
+    validFrom?: string;
+    validTo?: string;
+    grantorProjectId?: string;
+    grantorAuthorityType?: ResourceAuthorizationGrant['grantorAuthorityType'];
+    grantorOperatorId?: string;
+  }>;
+  effectiveValidUntil: string | null;
+  permissionDigest: string;
 }
 
 export interface TrustedHostOperator {
@@ -296,6 +327,21 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
     return grants.listForSubject(enterpriseId, projectId).filter(grant => grant.subjectType === 'project');
   }
 
+  function projectDataGrants(enterpriseId: string, projectId: string) {
+    return projectGrants(enterpriseId, projectId).filter(isDataResourceGrant);
+  }
+
+  function projectExternalWorkGrants(enterpriseId: string, projectId: string) {
+    return projectGrants(enterpriseId, projectId).filter(grant =>
+      grant.resourceKind === 'external-work'
+      && grant.operations.length === 1
+      && grant.operations[0] === 'external-work-zero-excerpt'
+      && !grant.resourceRef
+      && !grant.purposeKeys?.length
+      && Object.keys(grant.scope ?? {}).length === 0,
+    );
+  }
+
   function projectPermissionFingerprint(projectId: string): string {
     const enterpriseId = options.enterpriseScopes.enterpriseIdForProject(projectId);
     if (!enterpriseId) return `unscoped:${enabled ? '1' : '0'}`;
@@ -307,7 +353,19 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
     }));
     const subjectGrants = projectGrants(enterpriseId, projectId)
       .filter(grant => isGrantActive(grant, nowMs))
-      .map(({ id, operations, scope, purposeKeys, resourceRef }) => ({ id, operations, scope, purposeKeys, resourceRef }));
+      .map(({ id, resourceKind, operations, scope, purposeKeys, resourceRef, validFrom, validTo, grantorProjectId, grantorAuthorityType, grantorOperatorId }) => ({
+        id,
+        resourceKind,
+        operations,
+        scope,
+        purposeKeys,
+        resourceRef,
+        ...(validFrom ? { validFrom } : {}),
+        ...(validTo ? { validTo } : {}),
+        ...(grantorProjectId ? { grantorProjectId } : {}),
+        ...(grantorAuthorityType ? { grantorAuthorityType } : {}),
+        ...(grantorOperatorId ? { grantorOperatorId } : {}),
+      }));
     return createHash('sha256')
       .update(JSON.stringify({ enabled, enterpriseId, activePacks, subjectGrants }))
       .digest('hex');
@@ -323,13 +381,24 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
     return undefined;
   }
 
+  /** Retire only this Task's derived context receipt; the native original stays immutable. */
+  function retireTaskWorkspaceContext(projectId: string, taskId: string) {
+    if (!getProjectToolScope(projectId)) return;
+    const root = path.resolve(options.dataRoot, 'member-pack-workspaces', uuid(projectId), uuid(taskId));
+    const policy = path.join(root, '.policy');
+    if (!fs.existsSync(policy)) return;
+    const retired = path.join(root, 'retired', randomUUID());
+    ensurePrivateDir(retired);
+    fs.renameSync(policy, path.join(retired, '.policy'));
+  }
+
   function presentTaskHistory(projectId: string, taskId: string, snapshot: ProjectSnapshot): ProjectSnapshot {
     if (!getProjectToolScope(projectId) || !snapshot.messages.length) return snapshot;
     const since = currentTaskPolicyStart(projectId, taskId);
     const messages = snapshot.messages.map(message => {
       const stamp = typeof message.timestamp === 'number' ? message.timestamp : Date.parse(message.timestamp ?? message.createdAt ?? '');
       if (since !== undefined && stamp >= since) return message;
-      const text = message.role === 'user' && typeof message.originalUserText === 'string' && message.originalUserText.trim()
+      const text = message.role === 'user' && message.userQuoteEligible === true && typeof message.originalUserText === 'string' && message.originalUserText.trim()
         ? message.originalUserText : '此条历史内容按原权限保留，当前权限未能核对。';
       return {
         role: message.role,
@@ -634,10 +703,10 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
     const enterpriseId = options.enterpriseScopes.enterpriseIdForProject(projectId);
     if (!enterpriseId) return undefined;
     const enterprisePacks = packs.list(enterpriseId);
-    const subjectGrants = projectGrants(enterpriseId, projectId);
-    // Preserve ordinary unmanaged project behavior when no member pack and no resource grants exist for this enterprise/project.
+    const subjectGrants = projectDataGrants(enterpriseId, projectId);
+    // Preserve ordinary unmanaged project behavior when no member pack and no data resource grants exist for this enterprise/project.
     if (!subjectGrants.length && !enterprisePacks.length) return undefined;
-    // Active Studio construction owner projects without subject grants keep their construction workspace.
+    // Active Studio construction owner projects without data subject grants keep their construction workspace.
     if (
       !subjectGrants.length
       && (
@@ -682,6 +751,137 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
       summary: osSandboxAvailable
         ? `当前项目仅获准读取指定明细路径：${allowedPaths.join('、')}${allowedStores.length ? `（获准门店：${allowedStores.join('、')}）` : ''}；未授权门店与文件不可读取，且不可视为 0。`
         : `当前运行环境缺少操作系统受管隔离边界（sandbox-exec 不可用），已禁用原生文件系统/Shell 执行工具并停止复制底层明细到工作区；仅开放受 Host 权限校验的 read_project_input（获准路径：${allowedPaths.join('、')}）与 write_project_report 及 studio_assets。未授权门店与文件不可读取，且不可视为 0。`,
+    };
+  }
+
+  function evaluateExternalDispatchEligibility(projectId: string, atMs = Date.now()): MemberPackExternalDispatchEligibility {
+    const enterpriseId = options.enterpriseScopes.enterpriseIdForProject(projectId) ?? null;
+    const toolScope = getProjectToolScope(projectId);
+    const scopeMode: 'none' | 'deny-detail' | 'allowlist' = toolScope ? toolScope.mode : 'none';
+    const enterprisePacks = enterpriseId ? packs.list(enterpriseId) : [];
+    const dataGrants = enterpriseId ? projectDataGrants(enterpriseId, projectId) : [];
+    const isConstructionOwner = Boolean(
+      enterpriseId
+      && (
+        enterprisePacks.some(p => isConstructionOwnerProject(p, projectId))
+        || options.studio.list().some(s => s.enterpriseId === enterpriseId && studioExecutionOwner(s).projectId === projectId)
+      ),
+    );
+    const isMemberPackProject = Boolean(enterpriseId && (enterprisePacks.length > 0 || dataGrants.length > 0));
+    const restrictedMemberPack = Boolean(toolScope);
+    const extGrants = enterpriseId ? projectExternalWorkGrants(enterpriseId, projectId) : [];
+    const activeExt = extGrants.filter(g => isGrantActive(g, atMs) && g.grantorVerifiedBy === 'host');
+    const activeExternalGrants = activeExt.map(g => ({
+      id: g.id,
+      ...(g.validFrom ? { validFrom: g.validFrom } : {}),
+      ...(g.validTo ? { validTo: g.validTo } : {}),
+      ...(g.grantorProjectId ? { grantorProjectId: g.grantorProjectId } : {}),
+      ...(g.grantorAuthorityType ? { grantorAuthorityType: g.grantorAuthorityType } : {}),
+      ...(g.grantorOperatorId ? { grantorOperatorId: g.grantorOperatorId } : {}),
+    }));
+    // Compute effectiveValidUntil: if any active grant has no validTo, there is no upper cap from grants;
+    // otherwise the latest validTo among active grants caps WorkGrant.validUntil.
+    const effectiveValidUntil = !activeExt.length || activeExt.some(g => !g.validTo)
+      ? null
+      : activeExt
+        .map(g => g.validTo!)
+        .sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null;
+    const permissionDigest = createHash('sha256')
+      .update(JSON.stringify({
+        v: 1,
+        enabled,
+        enterpriseId,
+        projectId,
+        scopeMode,
+        isConstructionOwner,
+        fingerprint: projectPermissionFingerprint(projectId),
+        activeExternalGrants,
+      }))
+      .digest('hex');
+
+    if (!isMemberPackProject) {
+      return {
+        isMemberPackProject: false,
+        isConstructionOwner: false,
+        restrictedMemberPack: false,
+        scopeMode: 'none',
+        enterpriseId,
+        allowed: true,
+        reason: 'not_member_pack_project',
+        activeExternalGrants,
+        effectiveValidUntil,
+        permissionDigest,
+      };
+    }
+    if (!restrictedMemberPack && isConstructionOwner) {
+      return {
+        isMemberPackProject: true,
+        isConstructionOwner: true,
+        restrictedMemberPack: false,
+        scopeMode: 'none',
+        enterpriseId,
+        allowed: true,
+        reason: 'construction_owner_original_contract',
+        activeExternalGrants,
+        effectiveValidUntil,
+        permissionDigest,
+      };
+    }
+    if (!enabled) {
+      return {
+        isMemberPackProject: true,
+        isConstructionOwner,
+        restrictedMemberPack,
+        scopeMode,
+        enterpriseId,
+        allowed: false,
+        reason: 'member_pack_disabled',
+        activeExternalGrants,
+        effectiveValidUntil,
+        permissionDigest,
+      };
+    }
+    if (scopeMode !== 'deny-detail') {
+      return {
+        isMemberPackProject: true,
+        isConstructionOwner,
+        restrictedMemberPack,
+        scopeMode,
+        enterpriseId,
+        allowed: false,
+        reason: 'detail_allowlist_not_eligible',
+        activeExternalGrants,
+        effectiveValidUntil,
+        permissionDigest,
+      };
+    }
+    if (!activeExt.length) {
+      const hasRevoked = extGrants.some(g => Boolean(g.revokedAt));
+      const hasExpired = extGrants.some(g => !g.revokedAt && g.validTo && Number.isFinite(Date.parse(g.validTo)) && atMs > Date.parse(g.validTo));
+      return {
+        isMemberPackProject: true,
+        isConstructionOwner,
+        restrictedMemberPack,
+        scopeMode,
+        enterpriseId,
+        allowed: false,
+        reason: hasExpired ? 'external_work_grant_expired' : hasRevoked ? 'external_work_grant_revoked' : 'external_work_grant_missing',
+        activeExternalGrants: [],
+        effectiveValidUntil: null,
+        permissionDigest,
+      };
+    }
+    return {
+      isMemberPackProject: true,
+      isConstructionOwner,
+      restrictedMemberPack,
+      scopeMode,
+      enterpriseId,
+      allowed: true,
+      reason: 'eligible',
+      activeExternalGrants,
+      effectiveValidUntil,
+      permissionDigest,
     };
   }
 
@@ -1549,7 +1749,7 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
 
   async function buildPackCatalogSummary(enterpriseId: string, projectId?: string, taskId?: string) {
     const list = packs.list(enterpriseId);
-    const subjectGrants = projectId ? projectGrants(enterpriseId, projectId) : [];
+    const subjectGrants = projectId ? projectDataGrants(enterpriseId, projectId) : [];
     const summaryGrants = await qualifySummaryGrants(enterpriseId, subjectGrants);
     const activeGrants = subjectGrants.filter(grant => isGrantActive(grant, Date.now()));
     const summaries: Record<string, unknown>[] = [];
@@ -1724,7 +1924,7 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
     const list = packs.list(enterpriseId);
     if (!list.length) return {};
 
-    const subjectGrants = projectGrants(enterpriseId, projectId);
+    const subjectGrants = projectDataGrants(enterpriseId, projectId);
     const summaryGrants = await qualifySummaryGrants(enterpriseId, subjectGrants);
     const boundSummaryGrants = subjectGrants.filter(grant => grant.operations.includes('cite-summary') && grant.resourceRef
       && grant.resourceRef.authority === ref.authority && grant.resourceRef.id === ref.id && grant.resourceRef.version === ref.version);
@@ -2167,7 +2367,7 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
 
   async function redactPackForConsumer(pack: EnterpriseDomainPack, projectId: string, qualifiedSummaries?: QualifiedSummaryGrant[]): Promise<EnterpriseDomainPack> {
     const { activeOwnerProjectId: _owner, continuationHistory: _continuations, ...visiblePack } = pack;
-    const subjectGrants = projectGrants(pack.enterpriseId, projectId);
+    const subjectGrants = projectDataGrants(pack.enterpriseId, projectId);
     const nowMs = Date.now();
     const activeGrants = subjectGrants.filter(g => !g.revokedAt && (!g.validFrom || Date.parse(g.validFrom) <= nowMs) && (!g.validTo || Date.parse(g.validTo) >= nowMs));
     const summaryGrants = qualifiedSummaries ?? await qualifySummaryGrants(pack.enterpriseId, activeGrants);
@@ -2505,7 +2705,7 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
     if (!matchingPacks.length) return [];
 
     const created: EnterprisePackUseRecord[] = [];
-    const subjectGrants = projectGrants(enterpriseId, input.projectId);
+    const subjectGrants = projectDataGrants(enterpriseId, input.projectId);
     const summaryGrants = await qualifySummaryGrants(enterpriseId, subjectGrants);
 
     for (const pack of matchingPacks) {
@@ -3462,7 +3662,24 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
           if (options.enterpriseScopes.enterpriseIdForProject(projectId) !== enterpriseId) throw new StudioError('studio_owner_mismatch', 403);
         }
         const ops = Array.isArray(input.operations) ? input.operations.map(String) : [];
+        if (!ops.length || ops.some(op => !KNOWN_RESOURCE_GRANT_OPERATIONS.includes(op as ResourceGrantOperation))) {
+          throw new StudioError('invalid_grant_operations', 400);
+        }
         const rawScope = object(input.scope) ? { ...input.scope } : {};
+        if (input.resourceKind === 'external-work' || ops.includes('external-work-zero-excerpt')) {
+          const hasScopeFields = Object.values(rawScope).some(value => value !== undefined && (!Array.isArray(value) || value.length > 0));
+          if (
+            input.resourceKind !== 'external-work'
+            || ops.length !== 1
+            || ops[0] !== 'external-work-zero-excerpt'
+            || input.subjectType !== 'project'
+            || input.resourceRef !== undefined
+            || input.purposeKeys !== undefined
+            || hasScopeFields
+          ) {
+            throw new StudioError('invalid_external_work_grant', 400);
+          }
+        }
         let verifiedResourceRef: StudioSourceRef | undefined = input.resourceRef ? sourceRef(input.resourceRef) : undefined;
         let summaryOwnerProjectId: string | undefined;
         let summaryOwnerSystemId: string | undefined;
@@ -3645,7 +3862,7 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
           ...(revokerActor.actorTaskId ? { revokedByTaskId: revokerActor.actorTaskId } : {}),
           revokedByOperatorId: revokerActor.actorOperatorId,
         });
-        if (record.subjectType === 'project' && isGrantActive(existingGrant, Date.now())) {
+        if (record.subjectType === 'project') {
           options.onProjectPermissionChanged?.(record.subjectId);
         }
         return { statusCode: 200, result: { grant: record } as unknown as Record<string, unknown> };
@@ -3817,6 +4034,14 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
             name: text(input.name ?? `${system.name} · 会员运营资产包`, 200, false),
             ...(typeof input.packCode === 'string' ? { packCode: input.packCode } : {}),
           });
+          if (!existing) {
+            const allProjects = await options.projects.list();
+            for (const proj of allProjects) {
+              if (options.enterpriseScopes.enterpriseIdForProject(proj.id) === enterpriseId) {
+                options.onProjectPermissionChanged?.(proj.id);
+              }
+            }
+          }
           return { statusCode: 200, result: { pack } as unknown as Record<string, unknown>, systemId };
         });
       });
@@ -3971,7 +4196,7 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
         const version = existingPin?.packVersion ?? (typeof input.version === 'string' ? input.version : undefined);
         const pinRevision = version ? currentPack.packRevisions.find(revision => revision.version === version) : currentPack.packRevisions.find(revision => revision.status === 'active');
         const qualifiesPurposes = action === 'pin' || action === 'uses';
-        const subjectGrants = qualifiesPurposes ? projectGrants(currentPack.enterpriseId, project.id) : [];
+        const subjectGrants = qualifiesPurposes ? projectDataGrants(currentPack.enterpriseId, project.id) : [];
         const summaryGrants = await qualifySummaryGrants(currentPack.enterpriseId, subjectGrants);
         const permitted = qualifiesPurposes ? qualifiedPinPurposes(pinRevision, construction, subjectGrants, summaryGrants) : undefined;
         if (permitted && (permitted.length === 0 || (action === 'uses' && !permitted.some(purpose => purpose.purposeId === input.purposeId)))) {
@@ -4633,12 +4858,15 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
     readPreservedReportBytes,
     isReportLockedByUseOrFeedback,
     projectPermissionFingerprint,
+    currentTaskPolicyStart,
+    retireTaskWorkspaceContext,
     presentTaskHistory,
     recordBoundReportPublication,
     assertCurrentReportFile,
     assertCurrentTaskEvidenceAt,
     nextProjectGrantExpiry,
     getProjectToolScope,
+    evaluateExternalDispatchEligibility,
     prepareRestrictedTaskWorkspace,
     retireRestrictedWorkspaceInputs,
     syncWorkspaceReportsToProject,

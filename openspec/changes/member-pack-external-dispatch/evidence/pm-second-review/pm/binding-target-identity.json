@@ -1,0 +1,14 @@
+{
+  "head": "ba540551117f76d28e5e98e05738494cdf22a24e",
+  "status": "",
+  "sharedInstall": "Exact primary pinned node_modules via ignored symlink entries, no package changes",
+  "files": [
+    "tests/external-proposal-state.test.ts",
+    "tests/external-dispatch-facts-ui.test.ts",
+    "tests/external-proposal-native-identity.test.ts",
+    "tests/member-pack-external-dispatch.test.ts",
+    "tests/external-dispatch-ui.test.ts",
+    "tests/task-observation.test.ts",
+    "tests/member-operations-pack-host.test.ts"
+  ]
+}

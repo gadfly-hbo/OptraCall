@@ -57,6 +57,8 @@ export type CloudPreserveInput = {
   read: CloudPullRead;
   context: CloudPullContext;
   isCurrentRound: () => boolean;
+  /** Same original work-policy gate as pull; re-admit around each byte read/write. */
+  canPreserve?: () => Promise<boolean>;
 };
 export type CloudPreserveFn = (input: CloudPreserveInput) => Promise<PreserveReport>;
 
@@ -111,6 +113,7 @@ export class ExternalCloudPreserve {
     const report: PreserveReport = { processed: [] };
     // 仅对可信证明的快照保全；unproven/invalid 零读取零写入（spec L123）。
     if (input.snapshot.proofStatus !== 'verified') { report.skipped = 'unproven'; return report; }
+    await this.#assertCurrent(input);
 
     const workId = externalId(input.workId);
     const work = await this.#store.getWork(workId);
@@ -118,6 +121,7 @@ export class ExternalCloudPreserve {
     const grant = await this.#store.getGrant(work.grantId);
     const repositoryId = grant && grant.grantVersion === work.grantVersion ? grant.repository.stableId : null;
     const owner = { projectId: work.projectId, taskId: work.taskId };
+    await this.#assertCurrent(input);
 
     // E07 §11：云端终止后续资格时，本地仍 active 的领取一律失效（同一轮内，与是否有新交付无关）。
     await this.#revokeTerminatedClaims(input.cloudState, workId);
@@ -175,6 +179,7 @@ export class ExternalCloudPreserve {
 
     // 完整内容幂等：已落账（preserved/link-only）则复用原记录、磁盘不重复写。
     const existing = await this.#store.findDeliveryByIdempotencyKey(trusted.requestId);
+    await this.#assertCurrent(input);
     if (existing && existing.workId === workId && (existing.preservation === 'preserved' || existing.preservation === 'link-only')) {
       const bytes = (existing.storage ?? []).reduce((sum, entry) => sum + entry.bytes, 0);
       report.processed.push({ deliveryId, preservation: existing.preservation, files: existing.storage?.length ?? existing.links?.length ?? 0, bytes });
@@ -189,19 +194,21 @@ export class ExternalCloudPreserve {
       const onlyLinks = urls.length > 0 && containsOnlyLinks(parsed.commentText);
       const hasBody = parsed.commentText.trim().length > 0 || Object.values(facts).some(items => items.some(item => item.trim().length > 0));
       if (!onlyLinks && hasBody) {
+        await this.#assertCurrent(input);
         await this.#store.recordDelivery({
           deliveryId, workId, revision: trusted.revision, claimId: trusted.claimId, idempotencyKey: trusted.requestId, manifestHash: trusted.requestHash,
           preservation: 'preserved', storage: [], facts, assetsUsed: [], late: snap.late, createdAt: snap.acceptedAt, pulledAt: new Date(this.#now()).toISOString(), body, cloud,
-        });
+        }, () => this.#assertCurrent(input));
         report.processed.push({ deliveryId, preservation: 'preserved', files: 0, bytes: 0 });
         return;
       }
       if (urls.length === 0) { report.processed.push({ deliveryId, preservation: 'failed', reason: 'missing_pieces', files: 0, bytes: 0 }); return; }
       const links = urls.map((url, index) => ({ logicalPath: linkLogicalPath(url, index), url }));
+      await this.#assertCurrent(input);
       await this.#store.recordDelivery({
         deliveryId, workId, revision: trusted.revision, claimId: trusted.claimId, idempotencyKey: trusted.requestId, manifestHash: trusted.requestHash,
         preservation: 'link-only', links, facts, assetsUsed: [], late: snap.late, createdAt: snap.acceptedAt, pulledAt: new Date(this.#now()).toISOString(), body, cloud,
-      });
+      }, () => this.#assertCurrent(input));
       report.processed.push({ deliveryId, preservation: 'link-only', files: links.length, bytes: 0 });
       return;
     }
@@ -227,7 +234,9 @@ export class ExternalCloudPreserve {
     // 落盘（先全量校验通过）；写入中途失败 → 清理本交付目录，failed(save_failed)，零半成品。
     const deliveryDir = path.join(this.#root, workId, deliveryId);
     try {
-      await this.#writeDelivery(deliveryDir, prepared);
+      await this.#assertCurrent(input);
+      await this.#writeDelivery(deliveryDir, prepared, input);
+      await this.#assertCurrent(input);
     } catch {
       await rm(deliveryDir, { recursive: true, force: true }).catch(() => {});
       report.processed.push({ deliveryId, preservation: 'failed', reason: 'save_failed', files: 0, bytes: 0 });
@@ -235,10 +244,11 @@ export class ExternalCloudPreserve {
     }
     const storage = prepared.map(file => ({ logicalPath: file.logicalPath, relativePath: cloudDeliveryRelativePath(workId, deliveryId, file.logicalPath), sha256: file.sha256, bytes: file.bytes, ...(file.mediaType === undefined ? {} : { mediaType: file.mediaType }) }));
     try {
+      await this.#assertCurrent(input);
       await this.#store.recordDelivery({
         deliveryId, workId, revision: trusted.revision, claimId: trusted.claimId, idempotencyKey: trusted.requestId, manifestHash: trusted.requestHash,
         preservation: 'preserved', storage, facts, assetsUsed: [], late: snap.late, createdAt: snap.acceptedAt, pulledAt: new Date(this.#now()).toISOString(), body, cloud,
-      });
+      }, () => this.#assertCurrent(input));
     } catch (error) {
       // 落账失败（如冲突）：清理已写字节，绝不留半成品；冲突错误原样抛出由上层记 failed。
       await rm(deliveryDir, { recursive: true, force: true }).catch(() => {});
@@ -271,6 +281,7 @@ export class ExternalCloudPreserve {
 
   /** 经原 connector 的 get_file_contents（固定 commit + 安全 path）读取字节；形状不符/拒绝/超限一律 null（失败关闭）。 */
   async #readBlob(input: CloudPreserveInput, owner: { projectId: string; taskId: string }, repositoryId: string, file: CloudPullSnapshotDelivery['files'][number], trustedFiles: ExternalWorkV2File[]): Promise<Buffer | null> {
+    await this.#assertCurrent(input);
     // 文件必须来自原授权仓库（清单 repo 与授权仓库一致），绝不通向任意外链。
     const repo = trustedFiles.find(item => item.path === file.logicalPath)?.repo;
     if (repo && repo.toLowerCase() !== repositoryId.toLowerCase()) return null;
@@ -279,6 +290,7 @@ export class ExternalCloudPreserve {
     let result: HostReadResult;
     try { result = await input.read(owner, request); }
     catch { return null; }
+    await this.#assertCurrent(input);
     if (result.outcome === 'rejected') return null;
     let payload: unknown;
     try { payload = unwrapToolResult(result.value); } catch { return null; }
@@ -292,9 +304,10 @@ export class ExternalCloudPreserve {
   }
 
   /** 原子写盘：目录 0700、文件 0600（tmp O_EXCL|O_NOFOLLOW → write+fsync → rename）。 */
-  async #writeDelivery(deliveryDir: string, files: Array<{ logicalPath: string; data: Buffer }>): Promise<void> {
+  async #writeDelivery(deliveryDir: string, files: Array<{ logicalPath: string; data: Buffer }>, input: CloudPreserveInput): Promise<void> {
     await this.#safeDirectory(deliveryDir);
     for (const file of files) {
+      await this.#assertCurrent(input);
       const target = path.join(deliveryDir, ...file.logicalPath.split('/'));
       const resolved = path.resolve(target);
       if (!resolved.startsWith(path.resolve(deliveryDir) + path.sep)) throw new ExternalWorkError('external_delivery_unsafe', 503); // 路径穿越防护
@@ -303,10 +316,12 @@ export class ExternalCloudPreserve {
       let handle;
       try {
         handle = await open(temporary, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | constants.O_NOFOLLOW, 0o600);
+        await this.#assertCurrent(input);
         await handle.writeFile(file.data);
         await handle.sync();
         await handle.close();
         handle = undefined;
+        await this.#assertCurrent(input);
         await rename(temporary, target);
       } finally { await handle?.close(); await unlink(temporary).catch(() => {}); }
     }
@@ -314,5 +329,11 @@ export class ExternalCloudPreserve {
 
   async #safeDirectory(directory: string): Promise<void> {
     await mkdir(directory, { recursive: true, mode: 0o700 });
+  }
+
+  async #assertCurrent(input: CloudPreserveInput): Promise<void> {
+    if (!input.isCurrentRound() || input.context.signal?.aborted) throw new ExternalWorkError('cancelled', 409);
+    if (input.canPreserve && !await input.canPreserve()) throw new ExternalWorkError('external_profile_forbidden', 403);
+    if (!input.isCurrentRound() || input.context.signal?.aborted) throw new ExternalWorkError('cancelled', 409);
   }
 }

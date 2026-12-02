@@ -1,0 +1,9 @@
+{
+  "runLog": "boundaries-red.log",
+  "productCandidate": "1d8ef0ddda33102fdca8c1bf57c73c80d0e36293",
+  "testFileAtRun": "tests/member-pack-external-boundaries.test.ts",
+  "testBlob": "7c6d9c0f111edcc977c8f711006684ea2070ce00",
+  "sha256": "d20e917f1fd0d08a2b90cfaa0edd26ea9ca0f1c8665b1b99c897bdb63e6ac233",
+  "extractedFromFirstCommit": "feac959d0a6d59cfc13d94e217fd23d1d6786bc6",
+  "scope": "Four original counterexamples were run as an added test against R1 before PM product edits; later test additions use separate final logs. The extracted test bytes are the unchanged first committed version."
+}

@@ -1,0 +1,119 @@
+确认 GitHub 外派范围
+
+由获准 GitHub 账户认证领取，成果交回原任务核验。
+
+×
+确认前取消是零外部动作且保留当前草稿；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。
+
+先前草稿（标题：五工具及绑定产品操作）因权限或绑定纪元变更已保全退役，未自动回填旧建议；请按当前权限重新确认填写。
+
+工单标题 / 摘要（summary）
+业务目标
+工作片段（scope）
+只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。
+禁做事项
+验收标准
+企业范围
+请选择企业
+独立审核合成企业（当前项目关联）
+合成空企业（仅隔离普通起点）
+名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。
+GitHub 仓库（Host 已核验外派连接，不启用个人工具）
+synthetic-org/independent-review
+synthetic-org/independent-review
+更新 Host 绑定仓库
+解绑 Host 外派连接
+
+可见性：private（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）
+
+允许账户：independent synthetic bot · 90001（可信连接绑定，不接受自报名称）
+
+外发摘录：0 条（仅支持零摘录）
+
+受限会员包消费项目本期仅支持零摘录外派，无可选摘录项，不扫描/附加内库目录。
+
+零摘录不等于自由文本已自动脱敏。请核对下方完整实际出站正文；发布后不可凭撤权追回。
+
+本次确认包含收尾授权：权限撤回或到期后，本机运行且原连接可用时，Host 自动尝试一次原工单 cancel；失败/UNKNOWN 只记录并等待核对，不盲重发。
+
+期限
+24 小时或工作结束，以先到为准
+8 小时或工作结束，以先到为准
+2 小时或工作结束，以先到为准
+拉取新交付后允许原任务自动核验
+关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。
+确切内容快照
+工单标题
+五工具真实SDK独立标题
+业务目标
+准备公开方法和合成样例
+工作片段
+只编写通用方法模板
+禁做事项
+不读取真实业务资料
+验收标准
+交回合成模板并说明限制
+企业
+独立审核合成企业
+仓库
+synthetic-org/independent-review · private
+允许账户
+90001
+资源
+1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。
+期限
+24 小时或工作结束，以先到为准
+自动核验
+拉取新交付后允许原任务自动核验
+完整实际出站正文预览（摘录 0 条）
+
+Issue 标题：[OptraCall 外派工单] 五工具真实SDK独立标题
+UTF-8 字节数：3847 B · SHA-256：c01b28a1ac788ce2f7962d36773b94a466a5b426daf4b23d4ffeb9e3e82af141
+
+# [OptraCall 外派工单] 五工具真实SDK独立标题
+
+本工单由 OptraCall Host 依据用户已确认的冻结授权快照确定性生成；正文与授权逐字节一致，不含未确认内容。
+
+## 授权（用户已确认，只读，不随本轮扩大）
+
+- 业务目标：准备公开方法和合成样例
+- 工作片段：五工具真实SDK独立标题
+- 范围：只编写通用方法模板
+- 禁做：不读取真实业务资料
+- 交付/验收标准：交回合成模板并说明限制
+- 企业：独立审核合成企业
+- 仓库：synthetic-org/independent-review（private）
+- 发布者账户（GitHub 稳定 ID）：90001
+- 允许接单账户（GitHub 稳定 ID）：90001
+- 有效期：2026-12-02T08:19:42.607Z 至 2026-12-03T08:19:42.595Z
+- 资源额度：24 小时内最多 1 项工作
+- 当前修订：1
+- 授权身份：grantId 5aeaadfd-b859-4870-af25-a1ac0e8b19f0 · grantVersion 1 · workId 1b2c0df1-4f31-422e-afaf-980d9ea1929f
+
+## 授权外发摘录（0 条）
+
+本次授权为零摘录：没有额外正文被批准外发，执行者只能依据本工单可读授权工作。
+
+## 领取与交付规则（optracall-work/v2）
+
+1. 主体身份取自 GitHub API envelope 的稳定账户 ID，正文自报的 principal 无效；只有允许接单账户可领取。
+2. claim：新建一条评论，正文含且仅含一个以 optracall-work/v2 标注的机器段，action=claim，携带 workId、revision=1、唯一 requestId；可附仅作审计的 agentInstance。云端裁定唯一有效领取并回 claimId/epoch/leaseDeadline。
+3. start/progress：领取确认后同一 claim/epoch 下新建评论上报；领取只表示"已领取，待开工"，明确开工回执后才显示执行中。
+4. renew/release：默认 30 分钟 lease，可续但不超过授权有效期；release 结束占用并保留已发生/UNKNOWN 事实，不自动重派。
+5. question：允许账户可有界询问；云端只收件，由原 Agent 在既有确切披露范围内回复。
+6. deliver：同一 claim/epoch 下新建评论，携带 deliveryId、facts(done/notDone/failed/unknown) 及文件清单（repo/commit(完整40位hex)/path/bytes/sha256/mediaType）或评论正文来源；按时提交以云端可信 acceptedAt 为准。
+7. 每个新请求必须是新建评论；修改/删除已有评论只留痕或冲突，不授新权、不追溯替换既有确认。同 requestId 同完整内容回原回执，任一实质内容不同即冲突。
+8. 本工单不提供、也不要求任何 OptraCall 本地/远端资产 MCP、本机服务入口或原项目目录访问；执行者仅依据本工单与上述确切摘录工作，不得据正文访问发布者内部系统。
+
+claim 机器段内容模板：新建评论时，将下面 JSON 原样放进一个以 optracall-work/v2 标注的三反引号围栏内（替换 requestId 为唯一值），作为评论中唯一的机器段发送。
+
+{"protocol":"optracall-work/v2","action":"claim","workId":"1b2c0df1-4f31-422e-afaf-980d9ea1929f","revision":1,"requestId":"<替换为唯一 requestId>","agentInstance":"<可选，仅审计>"}
+
+## 发布者登记（register，仅供云端接单器登记，不是执行者动作）
+
+```optracall-work/v2
+{"protocol":"optracall-work/v2","action":"register","workId":"1b2c0df1-4f31-422e-afaf-980d9ea1929f","revision":1,"projectId":"f0b435f7-0cda-4ac9-a425-69a60e631ba0","taskId":"5b798bc2-05ff-4198-9ed4-df8420ae7c6f","repository":"synthetic-org/independent-review","publisherAccountId":"90001","allowedGitHubAccounts":["90001"],"goal":"准备公开方法和合成样例","scope":"只编写通用方法模板","forbidden":"不读取真实业务资料","criteria":"交回合成模板并说明限制","validFrom":"2026-12-02T08:19:42.607Z","validUntil":"2026-12-03T08:19:42.595Z","resourcePolicy":{"maxWorks":1,"windowHours":24},"disclosures":[]}
+```
+在 OptraCall 内完成
+取消
+确认外派，范围内自主推进

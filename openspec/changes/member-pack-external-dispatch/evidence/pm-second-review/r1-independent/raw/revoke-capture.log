@@ -1,0 +1,26 @@
+{
+  "cancelCallCount": 1,
+  "resumeStatus": 403,
+  "pull": {
+    "status": 200,
+    "json": {
+      "pull": {
+        "status": "failed",
+        "reason": "connector_failed",
+        "record": {
+          "workId": "6499c32b-7929-49e5-94d3-dd058c85fdec",
+          "lastAttempt": {
+            "roundId": "3edb32b4-7640-46e2-a0a3-ab5dee0b48bb",
+            "status": "failed",
+            "startedAt": "2026-12-02T08:24:34.971Z",
+            "finishedAt": "2026-12-02T08:24:34.983Z",
+            "reason": "connector_failed",
+            "requests": 1
+          }
+        },
+        "requests": 1
+      }
+    }
+  },
+  "taskHasPriorReviewReason": false
+}

@@ -14,8 +14,8 @@ const MAX_BYTES = 16 * 1024 * 1024;
 const now = () => new Date().toISOString();
 const clone = <T>(value: T): T => structuredClone(value);
 
-const KINDS: readonly ResourceGrantKind[] = ['definition', 'summary', 'detail', 'pack-purpose'];
-const OPS: readonly ResourceGrantOperation[] = ['read-definition', 'cite-summary', 'read-detail-recalculate'];
+const KINDS: readonly ResourceGrantKind[] = ['definition', 'summary', 'detail', 'pack-purpose', 'external-work'];
+const OPS: readonly ResourceGrantOperation[] = ['read-definition', 'cite-summary', 'read-detail-recalculate', 'external-work-zero-excerpt'];
 
 /**
  * Minimal Host-managed resource authorization store.
@@ -124,6 +124,21 @@ export class ResourceGrantStore {
     if (input.purposeKeys !== undefined && Array.isArray(input.purposeKeys) && input.purposeKeys.length === 0) fail('invalid_grant_purpose_keys');
 
     const scope = input.scope ?? {};
+    const isExternalWork = input.resourceKind === 'external-work' || operations.includes('external-work-zero-excerpt');
+    if (isExternalWork) {
+      const hasScopeFields = Object.values(scope).some(value => value !== undefined && (!Array.isArray(value) || value.length > 0));
+      if (
+        input.resourceKind !== 'external-work'
+        || operations.length !== 1
+        || operations[0] !== 'external-work-zero-excerpt'
+        || input.subjectType !== 'project'
+        || resourceRef !== undefined
+        || purposeKeys !== undefined
+        || hasScopeFields
+      ) {
+        fail('invalid_external_work_grant', 400);
+      }
+    }
     if (operations.includes('cite-summary')) {
       if (!scope.summaryAssetId || !scope.summaryVersion || !scope.summaryAuthority || !scope.grain) {
         fail('invalid_summary_grant_scope');

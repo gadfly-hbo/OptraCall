@@ -222,7 +222,7 @@ export function App() {
   });
   // S6a: external collaboration — right-column work-mode card, dispatch drawer and the external work page.
   const [externalSummaryByTask, setExternalSummaryByTask] = useState<Record<string, ExternalTaskSummary>>({});
-  const [dispatchDrawerTask, setDispatchDrawerTask] = useState<{ projectId: string; taskId: string }>();
+  const [dispatchDrawerTask, setDispatchDrawerTask] = useState<{ projectId: string; taskId: string; open: boolean }>();
   const [grantSnapshotWork, setGrantSnapshotWork] = useState<{ projectId: string; taskId: string; workId: string }>();
   const [dispatchNonce, setDispatchNonce] = useState(0);
   const [reportPreviewOpenByTask, setReportPreviewOpenByTask] = useState<Record<string, boolean>>({});
@@ -327,6 +327,7 @@ export function App() {
   };
   const textarea = useRef<HTMLTextAreaElement>(null), end = useRef<HTMLDivElement>(null), resultsPanel = useRef<HTMLElement>(null), settingsTrigger = useRef<HTMLElement | null>(null), sidebarToggle = useRef<HTMLButtonElement>(null), dialogTrigger = useRef<HTMLElement | null>(null);
   const uiRef = useRef(ui);
+  const permissionVersions = useRef(new Map<string, number>());
   const streams = useRef(new Map<string, { controller: AbortController; ready: Promise<void>; statusOnly: boolean }>()), draftQueues = useRef(new Map<string, Promise<void>>()), draftEpochs = useRef(new Map<string, number>()), draftVersions = useRef(new Map<string, number>()), pending = useRef(new Set<string>());
   const archivingProjects = useRef(new Set<string>()), deferredStreamErrors = useRef(new Map<string, string>());
   const unconfirmedReplies = useRef(new WeakSet<NativeMessage>());
@@ -386,8 +387,8 @@ export function App() {
     value.snapshot.lastRun?.requestId === requestId
     || (value.task.lastRun?.id === requestId && ['completed', 'cancelled', 'failed'].includes(value.task.lastRun.status));
   const refreshTask = async (projectId: string, taskId: string) => {
-    const key = taskKey(projectId, taskId), version = draftVersions.current.get(key) ?? 0, hadPending = draftQueues.current.has(key), value = await readTask(projectId, taskId);
-    if (!mounted.current) return value;
+    const key = taskKey(projectId, taskId), permissionVersion = permissionVersions.current.get(key) ?? 0, version = draftVersions.current.get(key) ?? 0, hadPending = draftQueues.current.has(key), value = await readTask(projectId, taskId);
+    if (!mounted.current || permissionVersion !== (permissionVersions.current.get(key) ?? 0)) return value;
     if (value.project.id !== projectId || value.task.id !== taskId) throw new HostRequestError('原任务归属未能核对；保留原请求与问题。');
     const uncertain = uiRef.current[key]?.uncertainPersonalSend;
     if (uncertain && requestAcceptedInSnapshot(value, uncertain.args[3])) {
@@ -442,6 +443,16 @@ export function App() {
   eventHandler.current = (projectId, taskId, event) => {
     if ((event.projectId && event.projectId !== projectId) || (event.taskId && event.taskId !== taskId)) return;
     const key = taskKey(projectId, taskId);
+    if (event.type === 'permission.changed') {
+      permissionVersions.current.set(key, (permissionVersions.current.get(key) ?? 0) + 1);
+      const prior = streams.current.get(key);
+      prior?.controller.abort(); streams.current.delete(key);
+      // Retire only the derived view, never the native original or the user's unsent draft.
+      changeUI(key, old => ({ ...old, ...(old.snapshot ? { snapshot: { ...old.snapshot, messages: [], tools: [] } } : {}), streaming: '' }));
+      setDispatchNonce(previous => previous + 1);
+      void connect(projectId, taskId, prior?.statusOnly ?? false).catch(error => changeUI(key, old => ({ ...old, error: safeError(error) })));
+      return;
+    }
     if (event.type === 'snapshot') {
       if (!event.statusOnly) applySnapshot(key, event.snapshot);
       if (!event.statusOnly) setDispatchNonce(previous => previous + 1);
@@ -1138,6 +1149,7 @@ export function App() {
     messages: current?.snapshot?.messages, projectId: active?.id, taskId: activeTask?.id,
     lastRunRequestId: current?.snapshot?.lastRun?.requestId,
   });
+  const activeProposalPreparedAt = activeProposalView.state === 'current' || activeProposalView.state === 'stale' ? activeProposalView.preparedAt : undefined;
   const activeProposal = activeProposalView.state === 'current' ? activeProposalView.proposal : undefined;
   const activeProposalForCard = activeProposalView.state === 'current' || activeProposalView.state === 'stale' ? activeProposalView.proposal : undefined;
   const activeProposalError = activeProposalView.state === 'failed' ? activeProposalView.error : undefined;
@@ -1154,7 +1166,7 @@ export function App() {
       externalCount={externalCount}
       refreshToken={dispatchNonce}
       onSwitchPanel={switchTaskPanel}
-      onOpenDrawer={() => setDispatchDrawerTask({ projectId: active.id, taskId: activeTask.id })}
+      onOpenDrawer={() => setDispatchDrawerTask({ projectId: active.id, taskId: activeTask.id, open: true })}
       onOpenGrantSnapshot={workId => setGrantSnapshotWork({ projectId: active.id, taskId: activeTask.id, workId })}
     /></TaskExternalFrame>
   ) : view === 'chat' && currentTaskPanel === 'delivery' ? (
@@ -1307,6 +1319,7 @@ export function App() {
             projectId={active.id}
             taskId={activeTask.id}
             proposal={activeProposalForCard}
+            proposalPreparedAt={activeProposalPreparedAt}
             proposalState={activeProposalView.state}
             proposalError={activeProposalError}
             prepareReady={Boolean(current?.connected)}
@@ -1315,7 +1328,7 @@ export function App() {
             archived={archived}
             refreshToken={dispatchNonce}
             onSummary={summary => setExternalSummaryByTask(previous => ({ ...previous, [activeKey!]: summary }))}
-            onAuthorize={() => setDispatchDrawerTask({ projectId: active.id, taskId: activeTask.id })}
+            onAuthorize={() => setDispatchDrawerTask({ projectId: active.id, taskId: activeTask.id, open: true })}
             onOpenWork={() => switchTaskPanel('external')}
           />
           <TaskRetentionCard
@@ -1369,17 +1382,20 @@ export function App() {
       {studioProjectAssociationPending && <div className="global-notice" role="alert"><span>项目 {studioProjectAssociationPending.projectId} 已创建；企业关联结果 UNKNOWN，原请求保持。</span><button type="button" className="secondary-button" onClick={() => { void inspectStudioProjectAssociation(); }}>核对原企业关联结果</button></div>}
       {studioUsePending && <div className="global-notice" role="alert"><span>进入分析结果 UNKNOWN；原请求 {studioUsePending.requestId} 保留，未重复创建任务。</span><button type="button" className="secondary-button" onClick={() => { void inspectStudioUse(); }}>核对原创建结果</button></div>}
       {dispatchDrawerTask && active && activeTask && dispatchDrawerTask.projectId === active.id && dispatchDrawerTask.taskId === activeTask.id && !archived && <ExternalDispatchDrawer
-        open
+        key={`${active.id}/${activeTask.id}`}
+        open={dispatchDrawerTask.open}
         projectId={active.id}
         taskId={activeTask.id}
         taskName={activeTask.name}
         piece={activeTask.name}
         proposal={activeProposal}
+        proposalPreparedAt={activeProposalPreparedAt}
         repositories={[...(activeTask.serviceConnections?.github?.repositories ?? [])]}
         sourceCaseRef={activeTask.assignment?.issue ? { caseId: activeTask.assignment.issue.caseId, issueId: activeTask.assignment.issue.issueId } : undefined}
         busy={capabilityUpdating || contextLocked}
-        onClose={() => setDispatchDrawerTask(undefined)}
-        onChooseInternal={() => { void chooseInternalCompletion(active.id, activeTask.id).catch(() => {}); setDispatchNonce(value => value + 1); setDispatchDrawerTask(undefined); }}
+        factsVersion={dispatchNonce}
+        onClose={() => setDispatchDrawerTask(previous => previous ? { ...previous, open: false } : previous)}
+        onChooseInternal={() => { void chooseInternalCompletion(active.id, activeTask.id).catch(() => {}); setDispatchNonce(value => value + 1); setDispatchDrawerTask(previous => previous ? { ...previous, open: false } : previous); }}
         onAuthorized={(result: ExternalAuthorizeResult) => {
           const key = taskKey(active.id, activeTask.id);
           setDispatchNonce(value => value + 1);

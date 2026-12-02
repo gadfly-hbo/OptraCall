@@ -1,0 +1,72 @@
+{
+  "candidate": "d424e0cd8461f3ac0ac5068d66cd63dea0d3c970",
+  "synthetic": true,
+  "out": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "title": "合成外派方法模板",
+      "meta": "Issue 标题：合成外派方法模板\nUTF-8 字节数：3931 B · SHA-256：ccab9f2d37631d287a2368228bd979898264234a41a2b62fa5391b8d8eb54b37",
+      "bodyWidths": {
+        "client": 540,
+        "scroll": 540
+      }
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "title": "合成外派方法模板",
+      "meta": "Issue 标题：合成外派方法模板\nUTF-8 字节数：3931 B · SHA-256：f6e650576e7270f18221d32b5ef0b0b54080c71942967077f1d83b2efa856a99",
+      "bodyWidths": {
+        "client": 540,
+        "scroll": 540
+      }
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "theme": "light",
+      "title": "合成外派方法模板",
+      "meta": "Issue 标题：合成外派方法模板\nUTF-8 字节数：3931 B · SHA-256：f20614955a337b5f3f4bb7a5ec92a2f1cb2cc7013f3b503cb50421cdf4814491",
+      "bodyWidths": {
+        "client": 540,
+        "scroll": 540
+      }
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark",
+      "title": "合成外派方法模板",
+      "meta": "Issue 标题：合成外派方法模板\nUTF-8 字节数：3931 B · SHA-256：e150999e6b6627703367c0748ee03509ced5764ead880c389e1ed2c616edb534",
+      "bodyWidths": {
+        "client": 540,
+        "scroll": 540
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "title": "合成外派方法模板",
+      "meta": "Issue 标题：合成外派方法模板\nUTF-8 字节数：3931 B · SHA-256：1202ad57ede6fb5798ebf343c685846533af53f993eb77463d6fbf4e8cc41308",
+      "bodyWidths": {
+        "client": 390,
+        "scroll": 390
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "title": "合成外派方法模板",
+      "meta": "Issue 标题：合成外派方法模板\nUTF-8 字节数：3931 B · SHA-256：71f9900caf534f9b4b5b7ab8909a85e46594336c7f077b7bb5264ae6b64704c0",
+      "bodyWidths": {
+        "client": 390,
+        "scroll": 390
+      }
+    }
+  ]
+}

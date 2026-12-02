@@ -1,0 +1,9 @@
+ExternalWorkError: 外派业务记录操作未能完成。
+    at #idempotencyHit (file:///workspace/OptraCall-176-pm-final-independent/src/host/external-work-store.ts:1168:117)
+    at file:///workspace/OptraCall-176-pm-final-independent/src/host/external-work-store.ts:1184:44
+    at file:///workspace/OptraCall-176-pm-final-independent/src/host/external-work-store.ts:895:27
+    at async #locked (file:///workspace/OptraCall-176-pm-final-independent/src/host/external-work-store.ts:881:126)
+    at async file:///workspace/issue176-pm-final-independent/scripts/final-binding-sdk-v4.mjs:62:171 {
+  code: 'external_delivery_idempotency_foreign',
+  status: 409
+}

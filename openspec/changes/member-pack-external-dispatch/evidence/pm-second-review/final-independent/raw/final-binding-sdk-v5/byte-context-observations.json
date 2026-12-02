@@ -1,0 +1,72 @@
+{
+  "candidate": "a26e44dd51f96e6dec1552a2e1935250218e1c9a",
+  "bindingEpoch": {
+    "beforeRevision": "4412dfcf0886f7680d7224d96a38d858dc685130fc3eb5fb453e3aeeec2b6205",
+    "afterRevision": "9ec5845bcb7d37ba40a868326a553678e9627bbcc2af79742a7156b5403994b9",
+    "postNativeOutcome": {
+      "id": "695e3e10-fa4e-498a-9026-cc35eca959c9",
+      "status": "completed",
+      "startedAt": "2026-12-02T09:59:59.414Z",
+      "settledAt": "2026-12-02T10:00:01.344Z"
+    },
+    "postRequestCount": 3,
+    "postContainsOldGoal": false,
+    "postContainsOldSummary": false,
+    "postContainsLocalReviewReason": false,
+    "postHasExactWorkRead": true,
+    "postHasExactDeliveryRead": true,
+    "postContainsPolicyDenial": true,
+    "afterBindingOriginalQuestionKept": true,
+    "afterBindingSnapshotContainsOldGoal": false,
+    "originalNativePrefixKept": true,
+    "originalNativeShaBefore": "9f5368102112e75816924e0372dcb5411c1b03a7962a6c29e2dbcfab587f0129"
+  },
+  "globalInvalidation": {
+    "uiTaskId": "a68d8a03-ef25-4a83-a2a2-2eabfc82dced",
+    "uiTaskAfterSnapshotContainsPreGlobalProposal": false,
+    "originalCallbackRoute": "/api/service-connections/github/disconnect",
+    "beforeHadFreshProposal": true,
+    "globalDraftBefore": {
+      "summary": "SYNTHETIC_BEFORE_GLOBAL_PROPOSAL_176",
+      "goal": "SYNTHETIC_BEFORE_GLOBAL_GOAL_176",
+      "optionsReads": 1
+    },
+    "globalDraftAfter": {
+      "summary": "",
+      "goal": "",
+      "optionsReads": 3,
+      "retiredNotice": [
+        "先前草稿已在本次会话中保留并退役；权限或绑定已变化，旧内容不会回填，请按当前权限重新填写。"
+      ]
+    },
+    "contextStartAt": null,
+    "afterSnapshotContainsPreGlobalProposal": false,
+    "afterSnapshotContainsOldHostGoal": false,
+    "afterSnapshotOriginalHumanWordsKept": true,
+    "postProviderContainsPreGlobalProposal": false,
+    "postProviderContainsOldGoal": false,
+    "postHasExactWorkRead": true,
+    "postContainsPolicyDenial": true,
+    "postNativeOutcome": {
+      "id": "7ebf8965-65cc-4893-b2da-2bcf0511b672",
+      "status": "completed",
+      "startedAt": "2026-12-02T10:00:05.346Z",
+      "settledAt": "2026-12-02T10:00:06.926Z"
+    }
+  },
+  "titleEqualsUi": true,
+  "publishBodyEqualsFrozen": true,
+  "localReasonFoundInAnyOutbound": false,
+  "personalTools": [],
+  "tools": [
+    "external_work_propose",
+    "external_work_read",
+    "external_work_publish",
+    "external_delivery_read",
+    "external_delivery_review"
+  ],
+  "displayedBodyEqualsFrozen": true,
+  "bytes": 3851,
+  "sha256": "9f1f85f80c164c1fcce7a0607326034cd8e176b91fa55f47e0002ede6db3ea77",
+  "hashDisplayed": true
+}

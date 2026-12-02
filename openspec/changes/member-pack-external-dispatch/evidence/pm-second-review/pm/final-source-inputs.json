@@ -1,0 +1,28 @@
+{
+  "source": "d424e0cd8461f3ac0ac5068d66cd63dea0d3c970",
+  "main": "8bb498fcbc0a756c7a4b7646b000cfb8c3680594",
+  "frozen": "ee4afd104a0c3ac1529b772b795653b901598272",
+  "files": {
+    "package.json": {
+      "sha256": "df9d8e5e96b6e118e9c2e03095bfc6f2add2aae797a357f560d7690d46ef5e0d",
+      "bytes": 1828
+    },
+    "package-lock.json": {
+      "sha256": "a7762e0f377bd235e43f414c74939f3bce6d18b0beea4a2e5698d45a09de2dbb",
+      "bytes": 236453
+    },
+    "AGENTS.md": {
+      "sha256": "6444be652979ada8284d5eda7fbd2ebf836a8e94204adb4d1d5c42ac1dc95b98",
+      "bytes": 5639
+    },
+    "docs/engineering-workflow.md": {
+      "sha256": "52acc3fd2fc770a47892f38a118dd8d2423925fc01ce5678c68b34e5c6de16f9",
+      "bytes": 66816
+    }
+  },
+  "sdkVersions": {
+    "@earendil-works/pi-coding-agent": "1.4.0",
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "packageDiffSinceMain": ""
+}

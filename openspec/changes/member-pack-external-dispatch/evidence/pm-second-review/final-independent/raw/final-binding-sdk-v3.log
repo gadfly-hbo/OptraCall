@@ -1,0 +1,4 @@
+Error: POST /api/projects/c17b3d66-64ff-4e02-a38d-a9466eab1536/tasks/58a3b7c9-013c-4576-ab97-2e607a93410d/messages expected 202 got 409: {"code":"session_busy","accepted":false,"message":"任务正在运行，请等待完成或停止后操作。"}
+    at api (file:///workspace/issue176-pm-final-independent/scripts/final-binding-sdk-v3.mjs:12:542)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///workspace/issue176-pm-final-independent/scripts/final-binding-sdk-v3.mjs:62:40

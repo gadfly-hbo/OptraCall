@@ -1,0 +1,17 @@
+{
+  "candidate": "a6c77e459273c8559c97e83140876e47955139f4",
+  "input": "FIRST\nSECOND",
+  "demo": {
+    "tag": "TEXTAREA",
+    "value": "FIRST\nSECOND",
+    "confirmDisabled": false,
+    "previewMeta": "3855 bytes · SHA256 455e951150a810efe3c7323794f0d87d19fceb940bbafdb36aa273063ce19f35"
+  },
+  "product": {
+    "tag": "INPUT",
+    "value": "FIRST SECOND",
+    "maxLength": "500",
+    "confirmDisabled": false,
+    "previewIncludesSilentlyJoined": false
+  }
+}

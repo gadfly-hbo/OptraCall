@@ -1,0 +1,32 @@
+{
+  "reviewer": "/root/issue176_r1_independent",
+  "scope": "original fixed d424 PM serial run; no retry or timeout modification; source identity read and matched independent clean d424 tree",
+  "tests": 4470,
+  "pass": 4268,
+  "fail": 1,
+  "skipped": 201,
+  "exit": 1,
+  "failedTest": "DA08",
+  "failure": "Test Host startup timed out. original fixture 10000ms",
+  "checkBuildStage": "NOT_RUN after test failure; separate fixed candidate build evidence exists",
+  "files": [
+    {
+      "source": "/workspace/issue176-r1-pm/final-full-check.log",
+      "file": "final-full-check.log",
+      "bytes": 553848,
+      "sha256": "30d71f1936d739292bfa10a076f5f4c6d0fec9291c617e5a4419896f99ce6f75"
+    },
+    {
+      "source": "/workspace/issue176-r1-pm/final-full-check-identity.json",
+      "file": "final-full-check-identity.json",
+      "bytes": 359,
+      "sha256": "96dc2c76dc5d56831a2d3154e419da7e7dcd35627b729cf3d491354702bc8b23"
+    },
+    {
+      "source": "/workspace/issue176-r1-pm/final-full-check.exit",
+      "file": "final-full-check.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    }
+  ]
+}

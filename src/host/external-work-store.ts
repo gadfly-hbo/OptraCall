@@ -146,10 +146,53 @@ function parseDisclosures(value: unknown): NonNullable<WorkGrant['disclosures']>
   });
 }
 
+function parseMemberPackPolicy(value: unknown, grant: WorkGrant): NonNullable<WorkGrant['memberPackPolicy']> {
+  if (!externalRecord(value)) throw new ExternalWorkError('external_record_invalid', 503);
+  externalKeys(clean(value), ['contractVersion', 'enterpriseId', 'projectId', 'taskId', 'scopeMode', 'permissionDigest', 'grantIds', 'effectiveValidUntil', 'bindingConnectionId', 'bindingAccountId', 'bindingRevision', 'bindingSelectionDigest']);
+  if (value.contractVersion !== 1 || value.scopeMode !== 'deny-detail') throw new ExternalWorkError('external_record_invalid', 503);
+  const enterpriseId = externalId(value.enterpriseId);
+  const projectId = externalId(value.projectId);
+  const taskId = externalId(value.taskId);
+  const permissionDigest = externalHash(value.permissionDigest);
+  const grantIds = strings(value.grantIds, 100, 100);
+  if (!grantIds.length || new Set(grantIds).size !== grantIds.length) throw new ExternalWorkError('external_record_invalid', 503);
+  const effectiveValidUntil = value.effectiveValidUntil === undefined ? undefined : externalDate(value.effectiveValidUntil);
+  const bindingConnectionId = externalId(value.bindingConnectionId);
+  const bindingAccountId = externalText(value.bindingAccountId, 100);
+  const bindingRevision = externalRevision(value.bindingRevision);
+  const bindingSelectionDigest = value.bindingSelectionDigest === undefined ? undefined : externalHash(value.bindingSelectionDigest);
+  if (
+    enterpriseId !== grant.enterpriseId
+    || projectId !== grant.projectId
+    || taskId !== grant.taskId
+    || !grant.connection
+    || bindingConnectionId !== grant.connection.stableId
+    || bindingAccountId !== grant.connection.accountId
+    || grant.assetRefs.length > 0
+    || (grant.disclosures?.length ?? 0) > 0
+  ) {
+    throw new ExternalWorkError('external_record_invalid', 503);
+  }
+  return {
+    contractVersion: 1,
+    enterpriseId,
+    projectId,
+    taskId,
+    scopeMode: 'deny-detail',
+    permissionDigest,
+    grantIds,
+    ...(effectiveValidUntil ? { effectiveValidUntil } : {}),
+    bindingConnectionId,
+    bindingAccountId,
+    bindingRevision,
+    ...(bindingSelectionDigest ? { bindingSelectionDigest } : {}),
+  };
+}
+
 function parseGrant(input: unknown, corrupt = 'external_record_invalid'): WorkGrant {
   try {
     if (!externalRecord(input)) throw new Error();
-    externalKeys(clean(input), ['grantId', 'grantVersion', 'projectId', 'taskId', 'goal', 'scope', 'forbidden', 'allowedExecutors', 'repository', 'assetRefs', 'enterprise', 'validFrom', 'validUntil', 'resourcePolicy', 'autoResumeAllowed', 'createdAt', 'sourceCaseRef', 'sourceConvention', 'protocol', 'enterpriseId', 'connection', 'allowedGitHubAccounts', 'disclosures']);
+    externalKeys(clean(input), ['grantId', 'grantVersion', 'projectId', 'taskId', 'goal', 'scope', 'forbidden', 'allowedExecutors', 'repository', 'assetRefs', 'enterprise', 'validFrom', 'validUntil', 'resourcePolicy', 'autoResumeAllowed', 'createdAt', 'sourceCaseRef', 'sourceConvention', 'protocol', 'enterpriseId', 'connection', 'allowedGitHubAccounts', 'disclosures', 'memberPackPolicy']);
     const allowedExecutors = strings(input.allowedExecutors, 200, 50);
     if (!allowedExecutors.length || new Set(allowedExecutors).size !== allowedExecutors.length) throw new Error();
     const grant: WorkGrant = {
@@ -179,7 +222,8 @@ function parseGrant(input: unknown, corrupt = 'external_record_invalid'): WorkGr
       grant.allowedGitHubAccounts = strings(input.allowedGitHubAccounts, 100, 50);
       if (!grant.allowedGitHubAccounts.length || new Set(grant.allowedGitHubAccounts).size !== grant.allowedGitHubAccounts.length || JSON.stringify(grant.allowedExecutors) !== JSON.stringify(grant.allowedGitHubAccounts) || !grant.allowedGitHubAccounts.includes(grant.connection.accountId)) throw new Error();
       grant.disclosures = parseDisclosures(input.disclosures);
-    } else if (extensionKeys.some(key => input[key] !== undefined)) throw new Error();
+      if (input.memberPackPolicy !== undefined) grant.memberPackPolicy = parseMemberPackPolicy(input.memberPackPolicy, grant);
+    } else if (extensionKeys.some(key => input[key] !== undefined) || input.memberPackPolicy !== undefined) throw new Error();
     return grant;
   } catch (error) { if (error instanceof ExternalWorkError && error.code !== 'external_record_invalid') throw error; throw new ExternalWorkError(corrupt, corrupt === 'external_store_corrupt' ? 503 : 400); }
 }
@@ -803,7 +847,7 @@ export class ExternalWorkStore {
     }
     throw new ExternalWorkError('external_store_busy', 409);
   }
-  async #save(state: StoredExternalState): Promise<void> {
+  async #save(state: StoredExternalState, assertCurrent?: () => Promise<void>): Promise<void> {
     const bytes = Buffer.from(JSON.stringify(state) + '\n');
     if (bytes.length > MAX_FILE_BYTES) throw new ExternalWorkError('external_store_full', 413);
     const temporary = path.join(this.root, `.ledger-${randomUUID()}.tmp`);
@@ -812,6 +856,7 @@ export class ExternalWorkStore {
       await this.#regular(this.file, true);
       handle = await open(temporary, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | constants.O_NOFOLLOW, 0o600);
       await handle.chmod(0o600); await handle.writeFile(bytes); await handle.sync(); await handle.close(); handle = undefined;
+      await assertCurrent?.();
       await rename(temporary, this.file);
       const directory = await open(this.root, constants.O_RDONLY | constants.O_NOFOLLOW);
       try { await directory.sync(); } finally { await directory.close(); }
@@ -841,20 +886,21 @@ export class ExternalWorkStore {
     }
   }
   /** Exclusive read-modify-write with an expected-version guard; callers mutate the loaded state in place. */
-  async mutate<T>(operation: (state: StoredExternalState) => T | Promise<T>, expectedVersion?: number): Promise<T> {
+  async mutate<T>(operation: (state: StoredExternalState) => T | Promise<T>, expectedVersion?: number, assertCurrent?: () => Promise<void>): Promise<T> {
     this.#assertReady();
     return this.#locked(async () => {
       const state = await this.#load();
       if (expectedVersion !== undefined && (!Number.isSafeInteger(expectedVersion) || expectedVersion < 0 || expectedVersion !== state.version)) throw new ExternalWorkError('external_store_conflict', 409);
+      await assertCurrent?.();
       const value = await operation(state);
-      state.version++; await this.#save(state);
+      state.version++; await this.#save(state, assertCurrent);
       return structuredClone(value);
     });
   }
-  async #change<T>(operation: (state: StoredExternalState) => T | Promise<T>): Promise<T> {
+  async #change<T>(operation: (state: StoredExternalState) => T | Promise<T>, assertCurrent?: () => Promise<void>): Promise<T> {
     // Internal mutations always apply to the newest committed state; the
     // expectedVersion CAS remains available to callers that need it.
-    return this.mutate(operation);
+    return this.mutate(operation, undefined, assertCurrent);
   }
   #capacity(state: StoredExternalState, add = 1): void {
     const total = state.grants.length + state.works.length + state.claims.length + state.publications.length + state.deliveries.length + state.reviews.length + state.inboxEvents.length + state.resumeReceipts.length + state.internalChoices.length + state.resumePauses.length + state.stopRequests.length + state.workbuddyConfigs.length + state.executorAttempts.length + state.cloudPulls.length + state.cloudEvents.length + state.cloudHeads.length;
@@ -1126,8 +1172,8 @@ export class ExternalWorkStore {
   /** Deliveries bind to the current active claim; the idempotency key admits exactly one content.
    * v0.5 E06/E07：当携带 `cloud`（云端可信来源坐标）时走云端保全落账分支——云端是 claim/lease/按时性的
    * 唯一权威，本地按可信原提交事实保存固定字节，不要求本地 active claim、不以当前时刻改判，完整内容幂等。 */
-  async recordDelivery(input: { deliveryId?: string; workId: string; revision: number; claimId: string; idempotencyKey: string; manifestHash: string; assetsUsed?: ExternalDeliveryRef['assetsUsed']; facts?: ExternalDeliveryFacts; late?: boolean; preservation?: 'preserved' | 'failed' | 'unknown' | 'link-only'; storage?: ExternalDeliveryRef['storage']; links?: ExternalDeliveryRef['links']; preservationReason?: string; createdAt?: string; pulledAt?: string; body?: ExternalDeliveryRef['body']; cloud?: ExternalDeliveryRef['cloud'] }): Promise<{ delivery: ExternalDeliveryRef; idempotent: boolean }> {
-    if (input.cloud !== undefined) return this.#recordCloudDelivery(input as RecordCloudDeliveryInput);
+  async recordDelivery(input: { deliveryId?: string; workId: string; revision: number; claimId: string; idempotencyKey: string; manifestHash: string; assetsUsed?: ExternalDeliveryRef['assetsUsed']; facts?: ExternalDeliveryFacts; late?: boolean; preservation?: 'preserved' | 'failed' | 'unknown' | 'link-only'; storage?: ExternalDeliveryRef['storage']; links?: ExternalDeliveryRef['links']; preservationReason?: string; createdAt?: string; pulledAt?: string; body?: ExternalDeliveryRef['body']; cloud?: ExternalDeliveryRef['cloud'] }, assertCurrent?: () => Promise<void>): Promise<{ delivery: ExternalDeliveryRef; idempotent: boolean }> {
+    if (input.cloud !== undefined) return this.#recordCloudDelivery(input as RecordCloudDeliveryInput, assertCurrent);
     const request = { workId: externalId(input.workId), revision: externalRevision(input.revision), claimId: externalId(input.claimId), idempotencyKey: externalText(input.idempotencyKey, 200), manifestHash: externalHash(input.manifestHash) };
     const assetsUsed = input.assetsUsed === undefined ? [] : parseExternalAssetRefs(input.assetsUsed);
     const facts: ExternalDeliveryFacts = input.facts === undefined ? { done: [], notDone: [], failed: [], unknown: [] } : parseFacts(input.facts);
@@ -1160,7 +1206,7 @@ export class ExternalWorkStore {
    * workId/manifestHash/revision/claimId/late/facts/body.sha256 全同 → 返回原记录、不重写；任一不同 →
    * external_delivery_conflict（409），错误对象绝不携带原记录任何字段（不泄漏别的工作收据）。
    */
-  async #recordCloudDelivery(input: RecordCloudDeliveryInput): Promise<{ delivery: ExternalDeliveryRef; idempotent: boolean }> {
+  async #recordCloudDelivery(input: RecordCloudDeliveryInput, assertCurrent?: () => Promise<void>): Promise<{ delivery: ExternalDeliveryRef; idempotent: boolean }> {
     const request = { workId: externalId(input.workId), revision: externalRevision(input.revision), claimId: externalId(input.claimId), idempotencyKey: externalText(input.idempotencyKey, 200), manifestHash: externalHash(input.manifestHash) };
     const preservation = input.preservation;
     if (!['preserved', 'failed', 'unknown', 'link-only'].includes(preservation)) throw new ExternalWorkError('external_delivery_invalid', 400);
@@ -1204,7 +1250,7 @@ export class ExternalWorkStore {
       if (body !== undefined) delivery.body = body;
       state.deliveries.push(delivery);
       return { delivery: structuredClone(delivery), idempotent: false };
-    });
+    }, assertCurrent);
   }
   /** Review decisions bind the exact delivered hash; they never rewrite the delivery. */
   async recordReview(input: { workId: string; deliveryId: string; decision: ExternalReviewDecisionKind; reason: string; deliveryHash: string }): Promise<ReviewDecision> {

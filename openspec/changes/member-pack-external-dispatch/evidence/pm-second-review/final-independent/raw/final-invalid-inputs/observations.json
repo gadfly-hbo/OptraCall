@@ -1,0 +1,43 @@
+[
+  {
+    "label": "legal >500 summary",
+    "tag": "TEXTAREA",
+    "maxLength": "4000",
+    "inputValueUnchanged": true,
+    "previewContainsWholeSummary": true,
+    "confirmEnabled": true,
+    "bodyWidths": {
+      "client": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "label": "summary newline",
+    "valuePreserved": true,
+    "actualValue": "FIRST\nSECOND",
+    "confirmDisabled": true,
+    "oldBodyCleared": true,
+    "previewText": "完整实际出站正文预览（摘录 0 条）\n\n出站正文预览失败：外派授权输入不完整或有越界字段；请核对外派范围后重试。\n重试"
+  },
+  {
+    "label": "summary edge whitespace",
+    "valuePreserved": true,
+    "actualValue": " LEADING_TRAILING ",
+    "confirmDisabled": true,
+    "oldBodyCleared": true,
+    "previewText": "完整实际出站正文预览（摘录 0 条）\n\n出站正文预览失败：外派授权输入不完整或有越界字段；请核对外派范围后重试。\n重试"
+  },
+  {
+    "label": "goal newline",
+    "valuePreserved": true,
+    "actualValue": "GOAL\nLINE",
+    "confirmDisabled": true,
+    "oldBodyCleared": true,
+    "previewText": "完整实际出站正文预览（摘录 0 条）\n\n出站正文预览失败：外派授权输入不完整或有越界字段；请核对外派范围后重试。\n重试"
+  },
+  {
+    "label": "recover then cancel reopen",
+    "summary": "合法恢复标题",
+    "goal": "公开方法"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "candidate": "d424e0cd8461f3ac0ac5068d66cd63dea0d3c970",
+  "taskId": "1f91ddef-d462-46a5-90b5-0f2e94a28a30",
+  "bindingRevisions": [
+    1,
+    2
+  ],
+  "firstOpen": {
+    "summary": "SYNTHETIC_OLD_BINDING_PROPOSAL_176",
+    "goal": "SYNTHETIC_OLD_BINDING_GOAL_176"
+  },
+  "openAcrossRemoteChange": {
+    "summary": "SYNTHETIC_CACHED_BINDING_ONE_176",
+    "goal": "SYNTHETIC_CACHED_BINDING_ONE_GOAL_176",
+    "optionsReadsBefore": 1,
+    "optionsReadsAfter": 1,
+    "retiredNotice": []
+  },
+  "afterFirstSnapshotContainsOldProposal": true
+}
