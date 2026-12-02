@@ -1,0 +1,66 @@
+{
+  "phase": "baseline",
+  "pages": 7,
+  "errors": [],
+  "overflows": [],
+  "httpAssets": [
+    {
+      "path": "assets/favicon-E4MYU2T6.svg",
+      "status": 200,
+      "match": true
+    },
+    {
+      "path": "assets/main-3O4MNSJ4.css",
+      "status": 200,
+      "match": true
+    },
+    {
+      "path": "assets/main-ZBALWGU6.js",
+      "status": 200,
+      "match": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "match": true
+    }
+  ],
+  "interactions": [
+    {
+      "check": "fresh-default",
+      "width": 1440,
+      "requestedTheme": "light",
+      "actual": "light"
+    },
+    {
+      "check": "fresh-default",
+      "width": 1440,
+      "requestedTheme": "dark",
+      "actual": "light"
+    },
+    {
+      "check": "fresh-default",
+      "width": 1024,
+      "requestedTheme": "light",
+      "actual": "light"
+    },
+    {
+      "check": "fresh-default",
+      "width": 1024,
+      "requestedTheme": "dark",
+      "actual": "light"
+    },
+    {
+      "check": "fresh-default",
+      "width": 390,
+      "requestedTheme": "light",
+      "actual": "light"
+    },
+    {
+      "check": "fresh-default",
+      "width": 390,
+      "requestedTheme": "dark",
+      "actual": "light"
+    }
+  ]
+}

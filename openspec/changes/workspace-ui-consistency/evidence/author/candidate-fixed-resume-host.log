@@ -1,0 +1,13 @@
+file:///workspace/OptraCall-ui-consistency/src/host/project-store.ts:41
+const fail = (code        )        => { throw new ProjectStoreFault(code); };
+                                              ^
+
+ProjectStoreFault [Error]: project_store_locked
+    at fail (file:///workspace/OptraCall-ui-consistency/src/host/project-store.ts:41:47)
+    at #lock (file:///workspace/OptraCall-ui-consistency/src/host/project-store.ts:92:54)
+    at async ProjectStore.init (file:///workspace/OptraCall-ui-consistency/src/host/project-store.ts:100:49)
+    at async file:///workspace/OptraCall-ui-consistency/src/host/server.ts:544:133 {
+  code: 'project_store_locked'
+}
+
+Node.js v25.9.0

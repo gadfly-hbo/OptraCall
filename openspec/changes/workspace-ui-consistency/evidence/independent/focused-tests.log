@@ -1,0 +1,48 @@
+✔ DW02: overview current round includes only the exact open choice request that follows the latest saved choice (200.713544ms)
+✔ DW04: a restored selected issue beyond the directory first 20 is read by exact ID, never replaced by the first issue (6.543107ms)
+✔ DW16: an unreadable restored issue is not silently replaced by the first readable issue (6.990259ms)
+✔ DW03: tree mode survives tab unmount/remount and remains isolated by Case identity (8.109211ms)
+✔ DW02: other owners, answered requests and nonmatching previous choices never create a pending round on the overview (23.292239ms)
+✔ DW16: unreadable request projection remains unknown instead of claiming the latest saved round is the current round (3.486986ms)
+✔ DW10/DW13: completed prepare is not reused; title/background/exact G/S persist and failed navigation keeps text (187.885386ms)
+✔ DW10/FR06: explicit real scope and persisted preparation identity own editable Agent candidate with exact source (17.330735ms)
+✔ DW14: original creation retry keeps later saved title/background/input while reusing frozen operation (6.605919ms)
+✔ DW14: completed Case resumes first issue only, reads lost issue operation and keeps full preparation fragment (5.714214ms)
+✔ DW10: exact Goal and original Case/Task source initialize a separate recoverable preparation (6.238063ms)
+✔ DW13: conflicting current text is separately saved without overwriting the other window (5.549762ms)
+✔ DW10 directory: all Case and issue pages remain reachable without losing the selected issue or preparation input (14.711298ms)
+✔ DW10 directory: an unread nonempty issue page is never described as having no issues (6.231548ms)
+✔ DW10/DW13: G/S can be written and reopened before scope is chosen; explicit scope is still required before any Goal or Case write (9.674596ms)
+✔ DW10/B1: another Case after completed expanded preparation keeps the manual path open and preserves prior results (3.46979ms)
+✔ DW02/D18: history uses the exact issue choice chain and pending request, never strategy revision as round number (150.507353ms)
+✔ DW02/D12: returning from a historical round only navigates; it never accesses composer or draft endpoints (4.075906ms)
+✔ DW16: switching to denied history clears old issue contents and an open source before another read completes (7.874806ms)
+✔ DW16: a late response from a previous issue cannot overwrite the selected issue history (5.234451ms)
+✔ D14: historical observation date and source stay distinct from recording time; legacy dates remain unknown (3.956065ms)
+✔ B1 inset: renders only on the row truly bound to this Case via assignment.issue, with the frozen wording (215.258642ms)
+✔ B1 inset: issue scope keeps the inset on the matching issue row only (58.860126ms)
+✔ B1 inset: an empty ledger renders no inset while the table stays intact (24.226358ms)
+✔ B1 inset: cancelled-only ledgers never re-surface an inset (34.213641ms)
+✔ B1 inset: a failed summary read keeps the Case rows and never blocks the table (28.125947ms)
+✔ DW10/11: first explicit workspace create opts in through original storage initialization; GET never does (2492.767181ms)
+✔ DW16/18: first-create convenience never initializes over an unmarked existing database (3700.232654ms)
+✔ incomplete action sources leave the total unknown while retaining verified records (4.393558ms)
+✔ project actions keep their own scope and independent Case references survive shared projects (8.810659ms)
+✔ unknown project states and inaccessible Case records do not become confirmed work (1.132353ms)
+✔ home and Studio share an explicit, project-bound or unselected enterprise (0.263355ms)
+✔ a Case description or judgement cannot substitute for an unreadable or missing G/S binding (0.206751ms)
+✔ W01: resolveInitialWorkspaceView defaults plain launch to home while preserving deep links (1.513047ms)
+✔ W01: buildWorkspaceHomeModel distinguishes empty, forbidden, and unavailable states cleanly (3.42208ms)
+✔ W01/W02: buildWorkspaceHomeModel pins exact goal version, separates Case vs Project action status, and wires report source (10.433746ms)
+✔ W03: summarizeProjectTaskTypes counts all 6 types plus unassigned without inferring missing types (0.286005ms)
+✔ W09: filterWorkspaceSearchItems searches across modules, foundation overview, settings, projects, tasks, and cases read-only (0.584526ms)
+✔ R2 Finding 2: studio foundation aggregation scopes by selected enterprise, counts only formal-current as published, and surfaces 403/500 (0.702248ms)
+✔ R2 Finding 2 & 3: forbidden/unavailable Case states avoid empty-Case copy; multi-project completed/cancelled, report owner, and Decision Board actions stay accurate (1.655599ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6875.338257

@@ -1,0 +1,702 @@
+{
+  "phase": "candidate-r1",
+  "results": [
+    {
+      "view": "home",
+      "title": "工作台首页",
+      "theme": "light",
+      "tokens": {
+        "--canvas": "#f6f5fa",
+        "--surface": "#fff",
+        "--ink": "#1f1e28",
+        "--muted": "#585668",
+        "--faint": "#696679",
+        "--line": "#e2e0ec",
+        "--accent": "#6550c9"
+      },
+      "nav": {
+        "width": 252,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "sidebar": {
+        "width": 252,
+        "x": 0,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "14px",
+        "padding": "18px 12px 12px"
+      },
+      "brand": {
+        "width": 99,
+        "x": 60,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "17px",
+        "padding": "0px"
+      },
+      "topbar": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "8px 20px"
+      },
+      "main": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "h1": {
+        "width": 0,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "22px",
+        "padding": "0px"
+      },
+      "overflow": false
+    },
+    {
+      "view": "strategy",
+      "title": "战略选择",
+      "theme": "light",
+      "tokens": {
+        "--canvas": "#f6f5fa",
+        "--surface": "#fff",
+        "--ink": "#1f1e28",
+        "--muted": "#585668",
+        "--faint": "#696679",
+        "--line": "#e2e0ec",
+        "--accent": "#6550c9"
+      },
+      "nav": {
+        "width": 252,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "sidebar": {
+        "width": 252,
+        "x": 0,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "14px",
+        "padding": "18px 12px 12px"
+      },
+      "brand": {
+        "width": 99,
+        "x": 60,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "17px",
+        "padding": "0px"
+      },
+      "topbar": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "8px 20px"
+      },
+      "main": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "h1": {
+        "width": 0,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "22px",
+        "padding": "0px"
+      },
+      "overflow": false
+    },
+    {
+      "view": "cases",
+      "title": "Decision Case · Case 总览",
+      "daily": "true",
+      "theme": "light",
+      "tokens": {
+        "--canvas": "#f6f5fa",
+        "--surface": "#fff",
+        "--ink": "#1f1e28",
+        "--muted": "#585668",
+        "--faint": "#696679",
+        "--line": "#e2e0ec",
+        "--accent": "#6550c9"
+      },
+      "nav": {
+        "width": 252,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "sidebar": {
+        "width": 252,
+        "x": 0,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "14px",
+        "padding": "18px 12px 12px"
+      },
+      "brand": {
+        "width": 99,
+        "x": 60,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "17px",
+        "padding": "0px"
+      },
+      "topbar": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "8px 20px"
+      },
+      "main": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "h1": {
+        "width": 0,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "22px",
+        "padding": "0px"
+      },
+      "overflow": false
+    },
+    {
+      "view": "projects",
+      "title": "Decision Case · 全部项目",
+      "daily": "true",
+      "theme": "light",
+      "tokens": {
+        "--canvas": "#f6f5fa",
+        "--surface": "#fff",
+        "--ink": "#1f1e28",
+        "--muted": "#585668",
+        "--faint": "#696679",
+        "--line": "#e2e0ec",
+        "--accent": "#6550c9"
+      },
+      "nav": {
+        "width": 252,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "sidebar": {
+        "width": 252,
+        "x": 0,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "14px",
+        "padding": "18px 12px 12px"
+      },
+      "brand": {
+        "width": 99,
+        "x": 60,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "17px",
+        "padding": "0px"
+      },
+      "topbar": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "8px 20px"
+      },
+      "main": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "h1": {
+        "width": 0,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "22px",
+        "padding": "0px"
+      },
+      "overflow": false
+    },
+    {
+      "view": "foundation",
+      "title": "基础建设总览",
+      "theme": "light",
+      "tokens": {
+        "--canvas": "#f6f5fa",
+        "--surface": "#fff",
+        "--ink": "#1f1e28",
+        "--muted": "#585668",
+        "--faint": "#696679",
+        "--line": "#e2e0ec",
+        "--accent": "#6550c9"
+      },
+      "nav": {
+        "width": 252,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "sidebar": {
+        "width": 252,
+        "x": 0,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "14px",
+        "padding": "18px 12px 12px"
+      },
+      "brand": {
+        "width": 99,
+        "x": 60,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "17px",
+        "padding": "0px"
+      },
+      "topbar": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "8px 20px"
+      },
+      "main": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "h1": {
+        "width": 0,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "22px",
+        "padding": "0px"
+      },
+      "overflow": false
+    },
+    {
+      "view": "goals",
+      "title": "目标管理",
+      "theme": "light",
+      "tokens": {
+        "--canvas": "#f6f5fa",
+        "--surface": "#fff",
+        "--ink": "#1f1e28",
+        "--muted": "#585668",
+        "--faint": "#696679",
+        "--line": "#e2e0ec",
+        "--accent": "#6550c9"
+      },
+      "nav": {
+        "width": 252,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "sidebar": {
+        "width": 252,
+        "x": 0,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "14px",
+        "padding": "18px 12px 12px"
+      },
+      "brand": {
+        "width": 99,
+        "x": 60,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "17px",
+        "padding": "0px"
+      },
+      "topbar": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "8px 20px"
+      },
+      "main": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "h1": {
+        "width": 0,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "22px",
+        "padding": "0px"
+      },
+      "overflow": false
+    },
+    {
+      "view": "semantic",
+      "title": "语义资产",
+      "theme": "light",
+      "tokens": {
+        "--canvas": "#f6f5fa",
+        "--surface": "#fff",
+        "--ink": "#1f1e28",
+        "--muted": "#585668",
+        "--faint": "#696679",
+        "--line": "#e2e0ec",
+        "--accent": "#6550c9"
+      },
+      "nav": {
+        "width": 252,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "sidebar": {
+        "width": 252,
+        "x": 0,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "14px",
+        "padding": "18px 12px 12px"
+      },
+      "brand": {
+        "width": 99,
+        "x": 60,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "17px",
+        "padding": "0px"
+      },
+      "topbar": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "8px 20px"
+      },
+      "main": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "h1": {
+        "width": 0,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "22px",
+        "padding": "0px"
+      },
+      "overflow": false
+    },
+    {
+      "view": "analysis",
+      "title": "分析资产",
+      "theme": "light",
+      "tokens": {
+        "--canvas": "#f6f5fa",
+        "--surface": "#fff",
+        "--ink": "#1f1e28",
+        "--muted": "#585668",
+        "--faint": "#696679",
+        "--line": "#e2e0ec",
+        "--accent": "#6550c9"
+      },
+      "nav": {
+        "width": 252,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "sidebar": {
+        "width": 252,
+        "x": 0,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "14px",
+        "padding": "18px 12px 12px"
+      },
+      "brand": {
+        "width": 99,
+        "x": 60,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "17px",
+        "padding": "0px"
+      },
+      "topbar": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "8px 20px"
+      },
+      "main": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "h1": {
+        "width": 0,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "22px",
+        "padding": "0px"
+      },
+      "overflow": false
+    },
+    {
+      "view": "task",
+      "title": "合成视觉核对项目 / 合成任务：核对UI一致性",
+      "task": "true",
+      "theme": "light",
+      "tokens": {
+        "--canvas": "#f6f5fa",
+        "--surface": "#fff",
+        "--ink": "#1f1e28",
+        "--muted": "#585668",
+        "--faint": "#696679",
+        "--line": "#e2e0ec",
+        "--accent": "#6550c9"
+      },
+      "nav": {
+        "width": 252,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "sidebar": {
+        "width": 252,
+        "x": 0,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "14px",
+        "padding": "18px 12px 12px"
+      },
+      "brand": {
+        "width": 99,
+        "x": 60,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "17px",
+        "padding": "0px"
+      },
+      "topbar": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "8px 20px"
+      },
+      "main": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "h1": {
+        "width": 0,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "22px",
+        "padding": "0px"
+      },
+      "overflow": false
+    },
+    {
+      "view": "settings",
+      "title": "设置",
+      "theme": "light",
+      "tokens": {
+        "--canvas": "#f6f5fa",
+        "--surface": "#fff",
+        "--ink": "#1f1e28",
+        "--muted": "#585668",
+        "--faint": "#696679",
+        "--line": "#e2e0ec",
+        "--accent": "#6550c9"
+      },
+      "nav": {
+        "width": 252,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "sidebar": {
+        "width": 252,
+        "x": 0,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "14px",
+        "padding": "18px 12px 12px"
+      },
+      "brand": {
+        "width": 99,
+        "x": 60,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "17px",
+        "padding": "0px"
+      },
+      "topbar": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "8px 20px"
+      },
+      "main": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "h1": {
+        "width": 0,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "22px",
+        "padding": "0px"
+      },
+      "overflow": false
+    },
+    {
+      "view": "help",
+      "title": "帮助",
+      "theme": "light",
+      "tokens": {
+        "--canvas": "#f6f5fa",
+        "--surface": "#fff",
+        "--ink": "#1f1e28",
+        "--muted": "#585668",
+        "--faint": "#696679",
+        "--line": "#e2e0ec",
+        "--accent": "#6550c9"
+      },
+      "nav": {
+        "width": 252,
+        "x": 0,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "sidebar": {
+        "width": 252,
+        "x": 0,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "14px",
+        "padding": "18px 12px 12px"
+      },
+      "brand": {
+        "width": 99,
+        "x": 60,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "17px",
+        "padding": "0px"
+      },
+      "topbar": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "8px 20px"
+      },
+      "main": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "0px"
+      },
+      "h1": {
+        "width": 620,
+        "x": 280,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "22px",
+        "padding": "0px"
+      },
+      "overflow": false
+    }
+  ],
+  "errors": []
+}

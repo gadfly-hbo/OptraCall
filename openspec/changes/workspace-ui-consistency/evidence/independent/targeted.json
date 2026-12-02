@@ -1,0 +1,160 @@
+{
+  "results": [
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "theme": "light",
+      "primary": {
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(120, 81, 207)",
+        "text": "保存候选、明确采纳 G/S 并创建 Case",
+        "disabled": false
+      },
+      "draftRestored": true,
+      "value": "合成草稿复核-baseline-1440-light"
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "theme": "dark",
+      "primary": {
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(120, 81, 207)",
+        "text": "保存候选、明确采纳 G/S 并创建 Case",
+        "disabled": false
+      },
+      "draftRestored": true,
+      "value": "合成草稿复核-baseline-1440-dark"
+    },
+    {
+      "phase": "baseline",
+      "width": 1024,
+      "theme": "light",
+      "primary": {
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(120, 81, 207)",
+        "text": "保存候选、明确采纳 G/S 并创建 Case",
+        "disabled": false
+      },
+      "draftRestored": true,
+      "value": "合成草稿复核-baseline-1024-light"
+    },
+    {
+      "phase": "baseline",
+      "width": 1024,
+      "theme": "dark",
+      "primary": {
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(120, 81, 207)",
+        "text": "保存候选、明确采纳 G/S 并创建 Case",
+        "disabled": false
+      },
+      "draftRestored": true,
+      "value": "合成草稿复核-baseline-1024-dark"
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "theme": "light",
+      "primary": {
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(120, 81, 207)",
+        "text": "保存候选、明确采纳 G/S 并创建 Case",
+        "disabled": false
+      },
+      "draftRestored": true,
+      "value": "合成草稿复核-baseline-390-light"
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "theme": "dark",
+      "primary": {
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(120, 81, 207)",
+        "text": "保存候选、明确采纳 G/S 并创建 Case",
+        "disabled": false
+      },
+      "draftRestored": true,
+      "value": "合成草稿复核-baseline-390-dark"
+    },
+    {
+      "phase": "candidate",
+      "width": 1440,
+      "theme": "light",
+      "primary": {
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(255, 255, 255)",
+        "text": "保存候选、明确采纳 G/S 并创建 Case",
+        "disabled": false
+      },
+      "draftRestored": true,
+      "value": "合成草稿复核-candidate-1440-light"
+    },
+    {
+      "phase": "candidate",
+      "width": 1440,
+      "theme": "dark",
+      "primary": {
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(32, 31, 42)",
+        "text": "保存候选、明确采纳 G/S 并创建 Case",
+        "disabled": false
+      },
+      "draftRestored": true,
+      "value": "合成草稿复核-candidate-1440-dark"
+    },
+    {
+      "phase": "candidate",
+      "width": 1024,
+      "theme": "light",
+      "primary": {
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(255, 255, 255)",
+        "text": "保存候选、明确采纳 G/S 并创建 Case",
+        "disabled": false
+      },
+      "draftRestored": true,
+      "value": "合成草稿复核-candidate-1024-light"
+    },
+    {
+      "phase": "candidate",
+      "width": 1024,
+      "theme": "dark",
+      "primary": {
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(32, 31, 42)",
+        "text": "保存候选、明确采纳 G/S 并创建 Case",
+        "disabled": false
+      },
+      "draftRestored": true,
+      "value": "合成草稿复核-candidate-1024-dark"
+    },
+    {
+      "phase": "candidate",
+      "width": 390,
+      "theme": "light",
+      "primary": {
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(255, 255, 255)",
+        "text": "保存候选、明确采纳 G/S 并创建 Case",
+        "disabled": false
+      },
+      "draftRestored": true,
+      "value": "合成草稿复核-candidate-390-light"
+    },
+    {
+      "phase": "candidate",
+      "width": 390,
+      "theme": "dark",
+      "primary": {
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(32, 31, 42)",
+        "text": "保存候选、明确采纳 G/S 并创建 Case",
+        "disabled": false
+      },
+      "draftRestored": true,
+      "value": "合成草稿复核-candidate-390-dark"
+    }
+  ]
+}

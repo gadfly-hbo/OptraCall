@@ -1,0 +1,32 @@
+{
+  "verifiedAt": "2026-12-02T12:38:30.832943+00:00",
+  "origin": "http://127.0.0.1:52617",
+  "commit": "6670ed4537af3b37f0e5849921e1e64a3249748c",
+  "dirty": false,
+  "assets": [
+    {
+      "path": "assets/favicon-E4MYU2T6.svg",
+      "httpSHA256": "95a5a1b4a7f74b683e11655f73fece2a7920dfb0615859cad802513f9acf69c5",
+      "bytes": 278,
+      "matchesBuild": true
+    },
+    {
+      "path": "assets/main-45OAGEET.css",
+      "httpSHA256": "a6c89adf4617cbfc07f9cdeb776f7c974b4167a70dfa3c38098a98bbac9562f0",
+      "bytes": 416416,
+      "matchesBuild": true
+    },
+    {
+      "path": "assets/main-VMBCVREA.js",
+      "httpSHA256": "ce60e8e38b9bc0af8d24283cfcc67c8990288d27c60b28ba879021aea4265730",
+      "bytes": 3745074,
+      "matchesBuild": true
+    },
+    {
+      "path": "index.html",
+      "httpSHA256": "0f130cda8a44bc89022f7fcc6005816eaf2dd77a52b3bcf087f2312fe6b3b401",
+      "bytes": 584,
+      "matchesBuild": true
+    }
+  ]
+}

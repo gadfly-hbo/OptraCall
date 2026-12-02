@@ -1,0 +1,29 @@
+{
+  "normalHttp": true,
+  "results": [
+    {
+      "phase": "baseline",
+      "status": 201,
+      "taskId": "c696782e-8ee5-49ea-92ff-0b664125e4bc",
+      "issueId": "8cd76809-dc80-40ec-9176-b404b7a7d0a6"
+    },
+    {
+      "phase": "baseline",
+      "status": 201,
+      "taskId": "da96b951-0b80-49e2-b28e-08078978a97c",
+      "issueId": "40fca631-5b6b-4241-b438-5587d0f8cc70"
+    },
+    {
+      "phase": "candidate",
+      "status": 201,
+      "taskId": "00a8bd9e-02d4-43e1-978b-fd57cc6f92fd",
+      "issueId": "e924c161-6a56-489b-abeb-ee7cd541c0bc"
+    },
+    {
+      "phase": "candidate",
+      "status": 201,
+      "taskId": "78e3004a-2225-418b-bb6a-22d901e38f8e",
+      "issueId": "3149ab1f-d2aa-46c0-98a5-24e87a31e111"
+    }
+  ]
+}

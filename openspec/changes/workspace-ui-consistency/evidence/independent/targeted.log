@@ -1,0 +1,10 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 30000ms exceeded.
+    at /workspace/ui181-independent/targeted.mjs:6:290 {
+  name: 'TimeoutError'
+}
+
+Node.js v25.9.0

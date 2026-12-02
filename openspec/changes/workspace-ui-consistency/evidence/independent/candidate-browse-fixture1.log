@@ -1,0 +1,14 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.sidebar').getByRole('button', { name: '全部项目', exact: true })[22m
+
+    at nav (/workspace/ui181-independent/browse.mjs:9:180)
+    at async file:///workspace/ui181-independent/browse.mjs:26:2 {
+  name: 'TimeoutError'
+}
+
+Node.js v25.9.0

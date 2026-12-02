@@ -1,0 +1,105 @@
+{
+  "phase": "baseline-r2",
+  "results": [
+    {
+      "view": "home",
+      "width": 252,
+      "mainX": 252,
+      "canvas": "#f6f5fa",
+      "ink": "#1f1e28",
+      "sidebar": "rgb(25, 22, 33)",
+      "fontSize": "14px"
+    },
+    {
+      "view": "strategy",
+      "width": 252,
+      "mainX": 252,
+      "canvas": "#f6f5fa",
+      "ink": "#1f1e28",
+      "sidebar": "rgb(25, 22, 33)",
+      "fontSize": "14px"
+    },
+    {
+      "view": "cases",
+      "width": 180,
+      "mainX": 180,
+      "canvas": "#f7f5fa",
+      "ink": "#292636",
+      "sidebar": "rgb(30, 25, 40)",
+      "fontSize": "13px"
+    },
+    {
+      "view": "projects",
+      "width": 180,
+      "mainX": 180,
+      "canvas": "#f7f5fa",
+      "ink": "#292636",
+      "sidebar": "rgb(30, 25, 40)",
+      "fontSize": "13px"
+    },
+    {
+      "view": "foundation",
+      "width": 252,
+      "mainX": 252,
+      "canvas": "#f6f5fa",
+      "ink": "#1f1e28",
+      "sidebar": "rgb(25, 22, 33)",
+      "fontSize": "14px"
+    },
+    {
+      "view": "goals",
+      "width": 252,
+      "mainX": 252,
+      "canvas": "#f6f5fa",
+      "ink": "#1f1e28",
+      "sidebar": "rgb(25, 22, 33)",
+      "fontSize": "14px"
+    },
+    {
+      "view": "semantic",
+      "width": 252,
+      "mainX": 252,
+      "canvas": "#f6f5fa",
+      "ink": "#1f1e28",
+      "sidebar": "rgb(25, 22, 33)",
+      "fontSize": "14px"
+    },
+    {
+      "view": "analysis",
+      "width": 252,
+      "mainX": 252,
+      "canvas": "#f6f5fa",
+      "ink": "#1f1e28",
+      "sidebar": "rgb(25, 22, 33)",
+      "fontSize": "14px"
+    },
+    {
+      "view": "task",
+      "width": 180,
+      "mainX": 180,
+      "canvas": "#f6f5fa",
+      "ink": "#1f1e28",
+      "sidebar": "rgb(25, 22, 33)",
+      "fontSize": "14px"
+    },
+    {
+      "view": "settings",
+      "width": 252,
+      "mainX": 252,
+      "canvas": "#f6f5fa",
+      "ink": "#1f1e28",
+      "sidebar": "rgb(25, 22, 33)",
+      "fontSize": "14px"
+    },
+    {
+      "view": "help",
+      "width": 252,
+      "mainX": 252,
+      "canvas": "#f6f5fa",
+      "ink": "#1f1e28",
+      "sidebar": "rgb(25, 22, 33)",
+      "fontSize": "14px"
+    }
+  ],
+  "errors": []
+}

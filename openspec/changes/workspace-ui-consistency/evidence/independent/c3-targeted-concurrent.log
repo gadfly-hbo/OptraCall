@@ -1,0 +1,13 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.case-preparation-page .home-daily-actions .primary-button') to be visible[22m
+
+    at /workspace/ui181-independent/targeted-c3.mjs:8:244 {
+  name: 'TimeoutError'
+}
+
+Node.js v25.9.0

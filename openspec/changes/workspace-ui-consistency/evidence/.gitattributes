@@ -1,0 +1,5 @@
+# Preserve original evidence bytes, including CSV CRLF and diff context spaces.
+# This applies only below this evidence directory, never to product sources.
+*.log -text -whitespace
+*.diff -text -whitespace
+*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

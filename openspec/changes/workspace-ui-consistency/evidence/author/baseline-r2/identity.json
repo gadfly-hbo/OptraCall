@@ -1,0 +1,85 @@
+{
+  "phase": "baseline-r2",
+  "origin": "http://127.0.0.1:52610",
+  "synthetic": true,
+  "projectId": "eac5152a-e491-4a12-9017-c9f6a8469f7b",
+  "taskId": "e318a6c7-dd34-4309-b61a-8123100f72cb",
+  "caseId": "31b2bdbc-efa4-4db9-86de-f3c13108a76f",
+  "health": {
+    "status": "ready",
+    "studio": {
+      "semanticEngineConfigured": false
+    },
+    "sdkVersion": "1.4.0",
+    "transportVersion": "ui-consistency-synthetic",
+    "chatMode": "live",
+    "credentials": "host-persistent",
+    "filePolicy": "soft-prompt-no-sensitive-data-isolation",
+    "runtime": {
+      "instanceId": "8adfae97-4887-4198-bf9e-82ff4deb0038",
+      "pid": 484708,
+      "codeRoot": "/workspace/OptraCall-ui-consistency",
+      "version": "0.1.0-mvp.4",
+      "commit": "9cb05ba732b55413fbdb3fff095860de95cb93d0",
+      "tree": "dae7e0513c43a9137679aeab936a10d7aa9ac217",
+      "builtAt": "2026-12-02T11:57:22.414Z",
+      "dirty": false
+    }
+  },
+  "calls": [
+    {
+      "route": "/api/configuration",
+      "method": "PUT",
+      "status": 200
+    },
+    {
+      "route": "/api/projects",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/projects/eac5152a-e491-4a12-9017-c9f6a8469f7b/tasks",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/cases/storage/initialize",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "route": "/api/strategy/goals",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/strategy/goals",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/strategy/goals/1eaea41b-ed2d-4735-8eda-e8b3aaec95ed/adopt",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "route": "/api/cases",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/cases/31b2bdbc-efa4-4db9-86de-f3c13108a76f/projects",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "route": "/api/health",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "issueIds": [
+    "51da8594-65bb-45b2-9e67-51f206187bd6",
+    "3d88bce1-c6ec-4320-a322-6fb5160741f4"
+  ]
+}

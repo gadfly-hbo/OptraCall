@@ -1,0 +1,47 @@
+[
+  {
+    "run": 0,
+    "before": {
+      "at": 727.5,
+      "tag": "BODY",
+      "label": null,
+      "text": "\n    跳到主内容Decision Case · Case 总览分析决策搜索工作区/帮助使用指南OptraCall 操作手册从澄清需求、创建 Case、整理资"
+    },
+    "after": {
+      "at": 763.5,
+      "tag": "BUTTON",
+      "label": "展开侧栏",
+      "text": ""
+    }
+  },
+  {
+    "run": 1,
+    "before": {
+      "at": 637.6999999880791,
+      "tag": "BUTTON",
+      "label": "展开侧栏",
+      "text": ""
+    },
+    "after": {
+      "at": 662.0999999940395,
+      "tag": "BUTTON",
+      "label": "展开侧栏",
+      "text": ""
+    }
+  },
+  {
+    "run": 2,
+    "before": {
+      "at": 702.1000000089407,
+      "tag": "BUTTON",
+      "label": "展开侧栏",
+      "text": ""
+    },
+    "after": {
+      "at": 726.2999999970198,
+      "tag": "BUTTON",
+      "label": "展开侧栏",
+      "text": ""
+    }
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "version": "0.1.0-mvp.4",
+  "commit": "2686ad0c0bc637c6bb7e28d2a4c7de50f5bc12ce",
+  "tree": "dd8a734e196d1e5b8d7c72427c34d30c30049be0",
+  "builtAt": "2026-12-02T12:19:53.978Z",
+  "dirty": false,
+  "files": [
+    {
+      "path": "assets/favicon-E4MYU2T6.svg",
+      "bytes": 278,
+      "sha256": "95a5a1b4a7f74b683e11655f73fece2a7920dfb0615859cad802513f9acf69c5"
+    },
+    {
+      "path": "assets/main-VMBCVREA.js",
+      "bytes": 3745074,
+      "sha256": "ce60e8e38b9bc0af8d24283cfcc67c8990288d27c60b28ba879021aea4265730"
+    },
+    {
+      "path": "assets/main-Z5XKQLGI.css",
+      "bytes": 416450,
+      "sha256": "cb0a05cf154861331e4b77de2141842c5262ad2d22a175c0347ab0d12d50fe63"
+    },
+    {
+      "path": "index.html",
+      "bytes": 584,
+      "sha256": "257b0f19596da924b79e91e404bc5a5b2d4a7ad3566561a406966ac791b53da9"
+    }
+  ]
+}

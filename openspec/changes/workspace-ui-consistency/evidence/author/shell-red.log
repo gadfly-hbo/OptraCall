@@ -1,0 +1,210 @@
+{
+  "failures": [
+    {
+      "view": "cases",
+      "mismatch": "navigation width",
+      "actual": 180,
+      "expected": 252
+    },
+    {
+      "view": "cases",
+      "mismatch": "main origin",
+      "actual": 180,
+      "expected": 252
+    },
+    {
+      "view": "cases",
+      "mismatch": "sidebar style",
+      "actual": {
+        "width": 180,
+        "x": 0,
+        "background": "rgb(30, 25, 40)",
+        "color": "rgb(182, 173, 202)",
+        "fontSize": "13px",
+        "padding": "24px 13px 12px"
+      },
+      "expected": {
+        "width": 252,
+        "x": 0,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "14px",
+        "padding": "18px 12px 12px"
+      }
+    },
+    {
+      "view": "cases",
+      "mismatch": "topbar style",
+      "actual": {
+        "width": 1260,
+        "x": 180,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(41, 38, 54)",
+        "fontSize": "13px",
+        "padding": "8px 30px"
+      },
+      "expected": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "8px 20px"
+      }
+    },
+    {
+      "view": "cases",
+      "mismatch": "root palette",
+      "actual": {
+        "--canvas": "#f7f5fa",
+        "--surface": "#fff",
+        "--ink": "#292636",
+        "--muted": "#81758e",
+        "--faint": "#a191b5",
+        "--line": "#e9e2f3",
+        "--accent": "#7850d0"
+      },
+      "expected": {
+        "--canvas": "#f6f5fa",
+        "--surface": "#fff",
+        "--ink": "#1f1e28",
+        "--muted": "#585668",
+        "--faint": "#696679",
+        "--line": "#e2e0ec",
+        "--accent": "#6550c9"
+      }
+    },
+    {
+      "view": "projects",
+      "mismatch": "navigation width",
+      "actual": 180,
+      "expected": 252
+    },
+    {
+      "view": "projects",
+      "mismatch": "main origin",
+      "actual": 180,
+      "expected": 252
+    },
+    {
+      "view": "projects",
+      "mismatch": "sidebar style",
+      "actual": {
+        "width": 180,
+        "x": 0,
+        "background": "rgb(30, 25, 40)",
+        "color": "rgb(182, 173, 202)",
+        "fontSize": "13px",
+        "padding": "24px 13px 12px"
+      },
+      "expected": {
+        "width": 252,
+        "x": 0,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "14px",
+        "padding": "18px 12px 12px"
+      }
+    },
+    {
+      "view": "projects",
+      "mismatch": "topbar style",
+      "actual": {
+        "width": 1260,
+        "x": 180,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(41, 38, 54)",
+        "fontSize": "13px",
+        "padding": "8px 30px"
+      },
+      "expected": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "8px 20px"
+      }
+    },
+    {
+      "view": "projects",
+      "mismatch": "root palette",
+      "actual": {
+        "--canvas": "#f7f5fa",
+        "--surface": "#fff",
+        "--ink": "#292636",
+        "--muted": "#81758e",
+        "--faint": "#a191b5",
+        "--line": "#e9e2f3",
+        "--accent": "#7850d0"
+      },
+      "expected": {
+        "--canvas": "#f6f5fa",
+        "--surface": "#fff",
+        "--ink": "#1f1e28",
+        "--muted": "#585668",
+        "--faint": "#696679",
+        "--line": "#e2e0ec",
+        "--accent": "#6550c9"
+      }
+    },
+    {
+      "view": "task",
+      "mismatch": "navigation width",
+      "actual": 180,
+      "expected": 252
+    },
+    {
+      "view": "task",
+      "mismatch": "main origin",
+      "actual": 180,
+      "expected": 252
+    },
+    {
+      "view": "task",
+      "mismatch": "sidebar style",
+      "actual": {
+        "width": 180,
+        "x": 0,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "14px",
+        "padding": "18px 12px 12px"
+      },
+      "expected": {
+        "width": 252,
+        "x": 0,
+        "background": "rgb(25, 22, 33)",
+        "color": "rgb(251, 248, 255)",
+        "fontSize": "14px",
+        "padding": "18px 12px 12px"
+      }
+    },
+    {
+      "view": "task",
+      "mismatch": "topbar style",
+      "actual": {
+        "width": 1260,
+        "x": 180,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "8px 20px"
+      },
+      "expected": {
+        "width": 1188,
+        "x": 252,
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(31, 30, 40)",
+        "fontSize": "14px",
+        "padding": "8px 20px"
+      }
+    }
+  ],
+  "routes": 11
+}
+Traceback (most recent call last):
+  File "/workspace/ui-consistency-evidence/assert-coherence.py", line 15, in <module>
+    assert not failures,'Public shell/theme differs by route'
+           ^^^^^^^^^^^^
+AssertionError: Public shell/theme differs by route

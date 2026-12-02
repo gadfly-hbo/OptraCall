@@ -1,0 +1,25 @@
+{
+  "id": 6744233866,
+  "url": "https://github.com/gadfly-hbo/OptraCall/issues/181",
+  "title": "[体验修正] 以战略选择为基准统一全站公共UI：Case、项目、任务与主题查漏",
+  "issue_number": 181,
+  "body": "PM Agent：Codex /root，直接实施，不开放重复领取。任务分支 `codex/workspace-ui-consistency`，基线/最新已核 main `9cb05ba732b55413fbdb3fff095860de95cb93d0`。\n\n用户反馈：工作台首页已对齐侧栏/主区宽度与色系，Decision Case仍不同，要求全面检查并统一UI规格。沿此前明确决定“以战略选择为准”，本次将同一既有公共UI基准用于各入口；不新增产品功能、业务布局或另拟设计Demo。PR前仍展示实际产品截图并取得确认。用户经营截图只留会话，不上传公开仓库；设备实际构建未提供，以下为最新main的独立合成复现。\n\n## 已核事实\n\n正常Host/真实Chromium、同1440视口：战略选择和首页左栏252px、主区x=252、canvas #f6f5fa、ink #1f1e28；Case和全部项目左栏180px、主区x=180、canvas #f7f5fa、ink #292636且顶栏/品牌字号另有覆盖；任务页也有独立180px左栏。无浏览器pageerror。已实看战略与Case原图。根因是daily-workspace.css路由级主题和公共外壳覆盖、workspace-visual.css任务级宽度例外；部分局部CSS仍依赖浅紫硬编码或旧角色别名。\n\n跟进 #163 / PR #164：首页修正的旧范围明确未包含Case，原结案保留。本单扩大检查覆盖，避免将原首页局部PASS表述为全站一致。\n\n## 确认基准、范围与验收\n\n用户本次明确统一要求＋基线9cb的实际战略选择公共样式为基准；保留各页业务内容、内部栏位和操作，统一的是公共导航/顶栏/主区边界与主题角色。旧冻结Demo中的公共180px外壳以本次用户统一要求为后续决定，原冻结件保留不改。\n\n- UI01：首页、战略、Case总览/详情/准备、全部项目/项目详情、任务、基础建设总览、目标、两类资产、设置、帮助逐项查验。同视口/主题使用同源公共导航与顶栏；桌面252px、同一主区起点；窄屏沿原响应式导航抽屉，不能出现路由独立180px或品牌/导航缩放。\n- UI02：页面主次文字、canvas/surface/border/accent、按钮/输入/焦点等沿战略选择现有亮暗令牌；清除Case/项目及基础建设总览中已证实的浅紫低对比或暗色浅底问题，保留状态色语义和专业图形内容。\n- UI03：保留Case卡片/事项/当前与历史/项目任务内容层级、任务右栏/外派抽屉、原搜索/筛选/导航/草稿及数据归属，不用强制同一种业务布局来实现统一。\n- UI04：1440/1024/390×亮暗实际产品对照，检查侧栏展开/收起、手机焦点与Escape返回、内容滚动和无新增整页横溢；Case/项目/任务及基建关键状态覆盖，不只拍首页空态。\n- UI05：默认亮色、手动亮暗切页保留和刷新默认亮色合同保持，设置/帮助/准备状态也不改变公共框架；业务、权限、Host/Agent/Pi、依赖和设备服务不改。\n- UI06：保留修前原图/测量和因果失败；相称构建/既有回归、完整候选非作者独立复核、逐项矩阵、修后实际原图展示与用户确认；其后实际PR head全量Check、获授权squash与main push全量Check齐备再结案，不自动关单。\n\n## 实施与交付\n\n优先修改原公共CSS及daily局部主题角色映射，确有必要再动App呈现标记；允许原src/host/ui相关样式/最小呈现接线、受影响验证及openspec/changes/workspace-ui-consistency/记录。规格/清单可沿本单等价正文补入仓库，修正既有设计一致性，不新增一次设计审批。开工参考是已实际浏览/目视的战略选择入口与用户截图；旧spec/Demo/失败记录保留。\n\n四原则：Host/Agent/既有Pi职责均不新增，不新增运行时、数据权威或用户步骤。无真实模型/外部业务账号调用、真实经营资料访问或Mac/设备部署。公开证据仅合成数据，原失败与夹具错误分开保留。领取/PM开工阅读、候选写入归属和最终证据另以评论固定。",
+  "state": "open",
+  "user": {
+    "login": "gadfly-hbo",
+    "name": "gadfly-hbo",
+    "email": null,
+    "avatar_url": "https://avatars.githubusercontent.com/u/252105819?v=4",
+    "id": 252105819
+  },
+  "assignees": null,
+  "labels": null,
+  "milestone": null,
+  "state_reason": null,
+  "comments": 1,
+  "created_at": "2026-12-02T12:02:19Z",
+  "updated_at": "2026-12-02T12:02:41Z",
+  "closed_at": null,
+  "display_url": "https://github.com/gadfly-hbo/OptraCall/issues/181",
+  "display_title": "[体验修正] 以战略选择为基准统一全站公共UI：Case、项目、任务与主题查漏"
+}

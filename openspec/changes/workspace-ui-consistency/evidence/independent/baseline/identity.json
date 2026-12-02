@@ -1,0 +1,101 @@
+{
+  "phase": "baseline",
+  "origin": "http://127.0.0.1:52612",
+  "synthetic": true,
+  "projectId": "544fe283-5041-497b-8ff8-db6b655f32d7",
+  "otherProjectId": "0349d9c3-6575-4068-92a9-333d31ee2266",
+  "taskId": "06c474d1-8687-425a-a61a-5fe03aeca4a8",
+  "otherTaskId": "ca55bd13-bcb1-4de1-981a-5523172525f6",
+  "caseId": "0fcc6242-6bdd-41be-aaa0-26e846ee6d3f",
+  "issues": [
+    {
+      "id": "8cd76809-dc80-40ec-9176-b404b7a7d0a6",
+      "title": "合成事项A：公共框架与主题"
+    },
+    {
+      "id": "40fca631-5b6b-4241-b438-5587d0f8cc70",
+      "title": "合成事项B：原数据范围"
+    }
+  ],
+  "build": {
+    "code": "not_found",
+    "message": "请求未完成，请检查输入或本地服务后重试。"
+  },
+  "calls": [
+    {
+      "route": "/api/configuration",
+      "method": "PUT",
+      "status": 200
+    },
+    {
+      "route": "/api/projects",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/projects",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/projects/544fe283-5041-497b-8ff8-db6b655f32d7/tasks",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/projects/0349d9c3-6575-4068-92a9-333d31ee2266/tasks",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/cases/storage/initialize",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "route": "/api/strategy/goals",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/strategy/goals",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/strategy/goals/51cdcf1a-85eb-492f-9c73-927e7d1405db/adopt",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "route": "/api/cases",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/cases/0fcc6242-6bdd-41be-aaa0-26e846ee6d3f/projects",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "route": "/api/cases/0fcc6242-6bdd-41be-aaa0-26e846ee6d3f",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/cases/0fcc6242-6bdd-41be-aaa0-26e846ee6d3f/decisions/issues",
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "route": "/api/cases/0fcc6242-6bdd-41be-aaa0-26e846ee6d3f",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "route": "/api/cases/0fcc6242-6bdd-41be-aaa0-26e846ee6d3f/decisions/issues",
+      "method": "POST",
+      "status": 201
+    }
+  ]
+}
