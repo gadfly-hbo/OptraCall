@@ -136,3 +136,10 @@ PM功能修正提交`d11d21485689c168c622b3eb923df7413bbd736c`已build PASS，�
 原脚本`npm run check`（4CPU进程亲和性，不改命令/断言）exit0：4446总，4245PASS/0FAIL/201原条件SKIP，boundary及完整build通过。功能输入d11至682归档链无差异，构建实际标识6827650；[摘要/原字节hash](evidence/pm-final/author/full-check-summary.json)、[原日志gzip](evidence/pm-final/author/full-check.txt.gz)保全。
 
 此本地运行仍采用原锁ws8.22.0，公共high仍由#177先行交付；不把本地check冒充最终安全审计或新依赖组合的实际PR/main CI。#177 main通过后，本单整合最新main、标准安装实际新锁、重验接缝，再对实际交付head跑完整CI及合并提交main push CI。用户对a191真实图与继承差异的确认保持，纯归档与无UI影响锁叶子的适用性另核。
+
+
+### 整合安全修复main后的复验
+
+已保留90037完整候选后合入main `15fa3f4798837b9d632317187254a9d59dc94fff`（#177/PR178），整合提交19e786。main树已与通过全量PR Check的9d19完全一致；#177 main push Check另待实际结果。产品src/tests/scripts/extensions/配置不变，仅采用main锁叶子ws8.23.0及维护记录。标准npm ci后实际ws8.23.0，78目标PASS/0FAIL/0SKIP、build和high audit退出0（0high/critical、保留2moderate）。[整合摘要](evidence/pm-final/author/post-main-integration.json)及gzip原日志保留，非作者另核整合与已确认图片绑定。
+
+用户7332891627所确认的产品输入未改，继承差异继续明确保留；后续可并行验证本单PR与#177 main push，合并本单前须两者均通过，合并后再等本单实际main push CI，不以依赖PR成功替代任一门禁。

@@ -1,0 +1,33 @@
+{
+  "main": "15fa3f4798837b9d632317187254a9d59dc94fff",
+  "mergeSource": "19e786f12d8cfea9979f852dd0648ba863baacad",
+  "previousCandidate": "90037efb77f8a6e2a7a5fc20431b51d7659d7019",
+  "productSourcesTestsConfigUnchanged": true,
+  "lockExactlyMain": true,
+  "actualWs": "8.23.0",
+  "runtimeInputsSameAsUserApprovedUiExceptKnownSecurityLeaf": true,
+  "regression": {
+    "total": 78,
+    "pass": 78,
+    "fail": 0,
+    "skip": 0
+  },
+  "build": 0,
+  "auditHigh": 0,
+  "auditCounts": {
+    "info": 0,
+    "low": 0,
+    "moderate": 2,
+    "high": 0,
+    "critical": 0,
+    "total": 2
+  },
+  "priorFullLocal": {
+    "pass": 4245,
+    "fail": 0,
+    "skip": 201,
+    "ws": "8.22.0"
+  },
+  "finalFullCiRequired": "actual PR head then squash main push; prior full local is not new-combination full CI",
+  "userApproval": 7332891627
+}
