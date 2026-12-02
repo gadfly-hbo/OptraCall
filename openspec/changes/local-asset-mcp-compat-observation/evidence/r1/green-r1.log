@@ -1,0 +1,12 @@
+✔ I168 R1 F3 settings ③: incomplete bounded scan renders unknown state honestly instead of 尚无会话记录, and partial historical record displays scan coverage caveat (339.248378ms)
+✔ #168 R1 F3: 20 newer empty opened tasks do not hide older proven MCP history on Host restart, and budget exhaustion reports incomplete/unknown honestly (90560.283961ms)
+✔ #168 R1 F1: final openai-completions wire schema rejects missing target/operation and mixed branches identically to SDK TypeBox validation (4558.692848ms)
+✔ #168 R1 F2: reusing the same toolCallId across two separate runs counts both validation failures with zero MCP calls (3825.507038ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104397.086292
