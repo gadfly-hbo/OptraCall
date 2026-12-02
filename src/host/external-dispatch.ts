@@ -98,7 +98,8 @@ export function evaluateWorkMemberPackReadability(
     || mp.bindingConnectionId !== policyCtx.binding.connectionId
     || mp.bindingAccountId !== policyCtx.binding.accountId
     || mp.bindingRevision !== policyCtx.binding.revision
-    || (mp.bindingSelectionDigest !== undefined && mp.bindingSelectionDigest !== policyCtx.binding.selectionDigest)
+    || !mp.bindingSelectionDigest
+    || mp.bindingSelectionDigest !== policyCtx.binding.selectionDigest
     || !policyCtx.binding.repositories.some(repo => repo.toLowerCase() === grant.repository.stableId.toLowerCase())
   ) {
     return { readable: false, reason: 'member_pack_binding_changed', restricted: true };
@@ -115,6 +116,8 @@ export type ConfirmedOutboundPreview = {
   validFrom: string;
   validUntil: string;
   bodySha256: string;
+  /** Original permission/binding facts at preview time, never a new grant authority. */
+  memberPackEpoch?: { permissionDigest: string; bindingSelectionDigest: string };
 };
 
 export type ExternalOutboundPreviewResult = {
@@ -478,6 +481,12 @@ export class ExternalDispatch {
       if (initialMemberPolicy.effectiveValidUntil && Date.parse(normalized.validUntil) > Date.parse(initialMemberPolicy.effectiveValidUntil)) {
         throw new ExternalWorkError('external_grant_exceeds_project_authority', 400);
       }
+      const previewEpoch = grantInput.confirmedOutbound?.memberPackEpoch;
+      if (!initialMemberPolicy.binding?.selectionDigest
+        || previewEpoch?.permissionDigest !== initialMemberPolicy.permissionDigest
+        || previewEpoch?.bindingSelectionDigest !== initialMemberPolicy.binding.selectionDigest) {
+        throw new ExternalWorkError('external_outbound_preview_mismatch', 409);
+      }
     }
     if (normalized.protocol === 'optracall-work/v2' && !this.#cloudReceiverReady) throw new ExternalWorkError('external_cloud_receiver_not_ready', 409);
     // v0.5 E03: the trusted-identity checks run against Host seams only — the enterprise name comes
@@ -555,6 +564,9 @@ export class ExternalDispatch {
     const withinWindow = taskWorks.filter(work => (work.status !== 'cancelled' || cancelledWithHistory.has(work.workId)) && this.#now() - Date.parse(work.createdAt) < windowMs).length;
     if (withinWindow >= normalized.resourcePolicy.maxWorks) throw new ExternalWorkError('external_policy_rate_limited', 429);
     const finalMemberPolicy = this.#memberPackPolicy ? await this.#memberPackPolicy(owner.projectId, owner.taskId) : null;
+    if (Boolean(initialMemberPolicy?.restricted) !== Boolean(finalMemberPolicy?.restricted)) {
+      throw new ExternalWorkError('external_profile_forbidden', 403);
+    }
     if (finalMemberPolicy?.restricted) {
       if (
         !finalMemberPolicy.allowed
@@ -579,6 +591,14 @@ export class ExternalDispatch {
     let grantId: string = randomUUID();
     let workId: string = randomUUID();
     const confirmed = grantInput.confirmedOutbound;
+    if (finalMemberPolicy?.restricted && (
+      !confirmed
+      || !finalMemberPolicy.binding?.selectionDigest
+      || confirmed.memberPackEpoch?.permissionDigest !== finalMemberPolicy.permissionDigest
+      || confirmed.memberPackEpoch?.bindingSelectionDigest !== finalMemberPolicy.binding.selectionDigest
+      || initialMemberPolicy?.permissionDigest !== finalMemberPolicy.permissionDigest
+      || initialMemberPolicy?.binding?.selectionDigest !== finalMemberPolicy.binding.selectionDigest
+    )) throw new ExternalWorkError('external_outbound_preview_mismatch', 409);
     if (confirmed !== undefined) {
       if (
         typeof confirmed !== 'object' || confirmed === null
@@ -679,7 +699,7 @@ export class ExternalDispatch {
     if (normalized.protocol !== 'optracall-work/v2') throw new ExternalWorkError('external_v2_protocol_required', 400);
     const memberPolicy = this.#memberPackPolicy ? await this.#memberPackPolicy(owner.projectId, owner.taskId) : null;
     if (memberPolicy?.restricted) {
-      if (!memberPolicy.allowed || memberPolicy.scopeMode !== 'deny-detail') {
+      if (!memberPolicy.allowed || memberPolicy.scopeMode !== 'deny-detail' || !memberPolicy.binding?.selectionDigest) {
         throw new ExternalWorkError('external_profile_forbidden', 403);
       }
       if (normalized.assetRefs.length > 0 || normalized.inputs.length > 0 || (normalized.disclosures?.length ?? 0) > 0) {
@@ -742,7 +762,9 @@ export class ExternalDispatch {
       body,
       bodySha256,
       bodyBytes,
-      confirmedOutbound: { workId, grantId, validFrom: stamp, validUntil: normalized.validUntil, bodySha256 },
+      confirmedOutbound: { workId, grantId, validFrom: stamp, validUntil: normalized.validUntil, bodySha256,
+        ...(memberPolicy?.restricted ? { memberPackEpoch: { permissionDigest: memberPolicy.permissionDigest, bindingSelectionDigest: memberPolicy.binding!.selectionDigest! } } : {}),
+      },
     };
   }
 

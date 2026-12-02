@@ -222,7 +222,7 @@ export function App() {
   });
   // S6a: external collaboration — right-column work-mode card, dispatch drawer and the external work page.
   const [externalSummaryByTask, setExternalSummaryByTask] = useState<Record<string, ExternalTaskSummary>>({});
-  const [dispatchDrawerTask, setDispatchDrawerTask] = useState<{ projectId: string; taskId: string }>();
+  const [dispatchDrawerTask, setDispatchDrawerTask] = useState<{ projectId: string; taskId: string; open: boolean }>();
   const [grantSnapshotWork, setGrantSnapshotWork] = useState<{ projectId: string; taskId: string; workId: string }>();
   const [dispatchNonce, setDispatchNonce] = useState(0);
   const [reportPreviewOpenByTask, setReportPreviewOpenByTask] = useState<Record<string, boolean>>({});
@@ -1154,7 +1154,7 @@ export function App() {
       externalCount={externalCount}
       refreshToken={dispatchNonce}
       onSwitchPanel={switchTaskPanel}
-      onOpenDrawer={() => setDispatchDrawerTask({ projectId: active.id, taskId: activeTask.id })}
+      onOpenDrawer={() => setDispatchDrawerTask({ projectId: active.id, taskId: activeTask.id, open: true })}
       onOpenGrantSnapshot={workId => setGrantSnapshotWork({ projectId: active.id, taskId: activeTask.id, workId })}
     /></TaskExternalFrame>
   ) : view === 'chat' && currentTaskPanel === 'delivery' ? (
@@ -1315,7 +1315,7 @@ export function App() {
             archived={archived}
             refreshToken={dispatchNonce}
             onSummary={summary => setExternalSummaryByTask(previous => ({ ...previous, [activeKey!]: summary }))}
-            onAuthorize={() => setDispatchDrawerTask({ projectId: active.id, taskId: activeTask.id })}
+            onAuthorize={() => setDispatchDrawerTask({ projectId: active.id, taskId: activeTask.id, open: true })}
             onOpenWork={() => switchTaskPanel('external')}
           />
           <TaskRetentionCard
@@ -1369,7 +1369,8 @@ export function App() {
       {studioProjectAssociationPending && <div className="global-notice" role="alert"><span>项目 {studioProjectAssociationPending.projectId} 已创建；企业关联结果 UNKNOWN，原请求保持。</span><button type="button" className="secondary-button" onClick={() => { void inspectStudioProjectAssociation(); }}>核对原企业关联结果</button></div>}
       {studioUsePending && <div className="global-notice" role="alert"><span>进入分析结果 UNKNOWN；原请求 {studioUsePending.requestId} 保留，未重复创建任务。</span><button type="button" className="secondary-button" onClick={() => { void inspectStudioUse(); }}>核对原创建结果</button></div>}
       {dispatchDrawerTask && active && activeTask && dispatchDrawerTask.projectId === active.id && dispatchDrawerTask.taskId === activeTask.id && !archived && <ExternalDispatchDrawer
-        open
+        key={`${active.id}/${activeTask.id}`}
+        open={dispatchDrawerTask.open}
         projectId={active.id}
         taskId={activeTask.id}
         taskName={activeTask.name}
@@ -1378,8 +1379,8 @@ export function App() {
         repositories={[...(activeTask.serviceConnections?.github?.repositories ?? [])]}
         sourceCaseRef={activeTask.assignment?.issue ? { caseId: activeTask.assignment.issue.caseId, issueId: activeTask.assignment.issue.issueId } : undefined}
         busy={capabilityUpdating || contextLocked}
-        onClose={() => setDispatchDrawerTask(undefined)}
-        onChooseInternal={() => { void chooseInternalCompletion(active.id, activeTask.id).catch(() => {}); setDispatchNonce(value => value + 1); setDispatchDrawerTask(undefined); }}
+        onClose={() => setDispatchDrawerTask(previous => previous ? { ...previous, open: false } : previous)}
+        onChooseInternal={() => { void chooseInternalCompletion(active.id, activeTask.id).catch(() => {}); setDispatchNonce(value => value + 1); setDispatchDrawerTask(previous => previous ? { ...previous, open: false } : previous); }}
         onAuthorized={(result: ExternalAuthorizeResult) => {
           const key = taskKey(active.id, activeTask.id);
           setDispatchNonce(value => value + 1);

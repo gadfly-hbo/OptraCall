@@ -199,6 +199,17 @@ export class ExternalCloudPull {
     const signal = context.signal;
     const assertCurrent = context.hostContext?.assertCurrent;
     const store = this.#store;
+    // Once narrowed, this whole round remains audit-only even if permission is restored.
+    let isAuditOnly = false;
+    const checkAuditOnly = async (): Promise<boolean> => {
+      isAuditOnly = isAuditOnly || (this.#auditOnly ? Boolean(await this.#auditOnly(owner.projectId, owner.taskId, workId)) : false);
+      return isAuditOnly;
+    };
+    const auditSnapshot = (snapshot: CloudPullSnapshot): CloudPullSnapshot => ({ ...snapshot, claim: null, deliveries: [],
+      controlReceipts: snapshot.controlReceipts?.filter(item => publicationsForAudit.has(item.requestId)),
+      counts: { ...snapshot.counts, comments: 0, events: 0, saved: 0, duplicates: 0 },
+    });
+    const publicationsForAudit = new Set<string>();
 
     // 统一的有界读封装：预算、取消、closing、拒绝映射都在这里，绝不新建 HTTP 客户端。
     const doRead = async (request: Omit<HostReadRequest, 'hostContext'>): Promise<unknown> => {
@@ -219,7 +230,19 @@ export class ExternalCloudPull {
           ? { status: 'cancelled', requests: state.requests }
           : { status: 'failed', reason: attempt.reason ?? 'connector_failed', requests: state.requests };
       }
-      const record = await store.recordCloudPull({ workId, attempt, ...(snapshot ? { snapshot } : {}) });
+      const persistedAsAudit = await checkAuditOnly();
+      if (persistedAsAudit && snapshot) snapshot = auditSnapshot(snapshot);
+      let record = await store.recordCloudPull({ workId, attempt, ...(snapshot ? { snapshot } : {}) });
+      // The original Store write is asynchronous too. A withdrawal during it must not escape
+      // through either the response or the persisted projection. Never overwrite a newer round.
+      if (await checkAuditOnly()) {
+        if (snapshot) {
+          snapshot = auditSnapshot(snapshot);
+          if (!persistedAsAudit && isCurrentRound()) record = await store.recordCloudPull({ workId, attempt, snapshot });
+        }
+        record = { ...record, ...(record.lastSuccess ? { lastSuccess: auditSnapshot(record.lastSuccess) } : {}) };
+        delete record.preserve;
+      }
       if (attempt.status === 'succeeded' && snapshot) return { status: 'succeeded', snapshot, record };
       if (attempt.status === 'cancelled') return { status: 'cancelled', record, requests: state.requests };
       return { status: 'failed', reason: attempt.reason ?? 'connector_failed', record, requests: state.requests };
@@ -246,6 +269,7 @@ export class ExternalCloudPull {
       // to read its own historical receipts and on-time preserved delivery.
 
       const publications = await store.listPublications(workId);
+      for (const item of publications) if (item.control?.kind === 'cancel') publicationsForAudit.add(item.control.requestId);
       let anchor = publications.find(item => item.status === 'succeeded' && item.action === 'issue-create' && /^\d+$/.test(item.issueId ?? ''));
       const repositoryId = grant.repository.stableId;
 
@@ -257,8 +281,7 @@ export class ExternalCloudPull {
 
       { const cp = await checkpoint(); if (cp) return cp; }
 
-      const checkAuditOnly = async (): Promise<boolean> => (this.#auditOnly ? Boolean(await this.#auditOnly(owner.projectId, owner.taskId, workId)) : false);
-      let isAuditOnly = await checkAuditOnly();
+      await checkAuditOnly();
 
       // A lost create response has no Issue anchor yet. This explicit pull may
       // recover it through bounded, repo-scoped reads; it never retries create.
@@ -314,14 +337,18 @@ export class ExternalCloudPull {
       isAuditOnly = isAuditOnly || await checkAuditOnly();
       const latestPublications = await store.listPublications(workId);
       const unknownCancels = latestPublications.filter(item => item.status === 'unknown' && item.control?.kind === 'cancel');
+      for (const item of latestPublications) if (item.control?.kind === 'cancel') publicationsForAudit.add(item.control.requestId);
 
       // —— 评论读取（≤5 页×100，显式分页，非默认循环）——
       // Issue #176 F4/AC11: in auditOnly mode, NEVER fetch issue comments for new delivery bodies/refs;
-      // only fetch bounded comments if an unknown cancel publication needs hash-only reconciliation.
+      // UNKNOWN cancel does not authorize reading every new delivery comment. Without exact
+      // submission evidence it stays UNKNOWN; signed cloud cancel receipts can still settle it.
       const comments: CloudIssueComment[] = [];
-      if (!isAuditOnly || unknownCancels.length > 0) {
+      if (!isAuditOnly) {
         for (let page = 1; page <= MAX_COMMENT_PAGES; page += 1) {
+          if (await checkAuditOnly()) break;
           const payload = await doRead({ repositoryId, tool: 'issue_read', issueNumber, method: 'get_comments', page, perPage: PER_PAGE });
+          if (await checkAuditOnly()) { comments.length = 0; break; }
           const batch = mapComments(payload);
           comments.push(...batch);
           { const cp = await checkpoint(); if (cp) return cp; }
@@ -408,7 +435,7 @@ export class ExternalCloudPull {
 
       // —— 去重保存云端事件（item 6）+ UNKNOWN 只读核定（item 11）——
       // In auditOnly mode, do NOT save delivery cloud events into the inbox ledger.
-      const eventsSaved = !isAuditOnly && proofStatus === 'verified' ? await this.#saveCloudEvents(owner, workId, roundId, cloudState) : { saved: 0, duplicates: 0 };
+      const eventsSaved = !isAuditOnly && proofStatus === 'verified' ? await this.#saveCloudEvents(owner, workId, roundId, cloudState, checkAuditOnly) : { saved: 0, duplicates: 0 };
       state.events = isAuditOnly ? 0 : cloudState.events.length;
       state.saved = eventsSaved.saved;
       state.duplicates = eventsSaved.duplicates;
@@ -433,33 +460,38 @@ export class ExternalCloudPull {
       };
 
       const attempt: CloudPullAttempt = { roundId, status: 'succeeded', startedAt, finishedAt, requests: state.requests };
-      const outcome = await finish(attempt, snapshot);
+      let outcome = await finish(attempt, snapshot);
+      const auditedAtFinish = isAuditOnly;
 
-      const auditOnlyAfterSnapshot = isAuditOnly || await checkAuditOnly();
+      await checkAuditOnly();
 
       // v0.5 E06（spec §6.3/§7、AB11/AB12）：仅在快照 finish 成功之后、同一次点击内做本地字节保全，
       // 但状态分离——保全失败绝不影响已保存的快照，快照成功也不代表保全成功。把本轮已读到的可信
       // cloudState 一并交给保全（快照投影不含 CloudDeliveryRecord 的 claimId/requestHash/inputCommentId 等）。
       // AC11: audit-only pull after revocation MUST NOT preserve new delivery bodies or trigger Agent resume.
-      if (!auditOnlyAfterSnapshot && outcome.status === 'succeeded' && this.#preserve) {
+      if (!await checkAuditOnly() && outcome.status === 'succeeded' && this.#preserve) {
         let preserveReport: PreserveReport;
         try {
-          preserveReport = await this.#preserve({ workId, snapshot, comments, cloudState, read: this.#read, context, isCurrentRound });
+          preserveReport = await this.#preserve({ workId, snapshot, comments, cloudState, read: this.#read, context, isCurrentRound,
+            canPreserve: async () => !await checkAuditOnly(),
+          });
         } catch { preserveReport = { processed: [] }; }
         outcome.report = { preserve: preserveReport };
         // 保全报告是该快照的持久本地事实（"未保全/失败"在页面刷新后仍可见）；被接管/取消的轮次不写。
-        if (isCurrentRound() && !signal?.aborted) {
+        if (isCurrentRound() && !signal?.aborted && !await checkAuditOnly()) {
           try { await this.#store.recordCloudPullPreserve({ workId, report: preserveReport }); } catch { /* 报告仍随响应返回；下一轮拉取会重算 */ }
         }
       }
 
       // v0.5 E08（spec §7 L135）：拉取本身不创建模型会话；对新保全且按时（preserved && !late）的交付
       // 触发 onDeliveryPulled（server 侧登记收件事实，并仅在 autoResumeAllowed=true 时通知原 owner）。
-      if (!auditOnlyAfterSnapshot && outcome.status === 'succeeded' && proofStatus === 'verified' && this.#onDeliveryPulled) {
+      if (!await checkAuditOnly() && outcome.status === 'succeeded' && proofStatus === 'verified' && this.#onDeliveryPulled) {
         for (const deliveryId of await this.#preservedOnTimeDeliveryIds(workId, finalDeliveries)) {
+          if (await checkAuditOnly()) break;
           await this.#onDeliveryPulled({ workId, deliveryId });
         }
       }
+      if (await checkAuditOnly() && !auditedAtFinish && outcome.status === 'succeeded') outcome = await finish(attempt, auditSnapshot(snapshot));
       return outcome;
     } catch (error) {
       if (!isCurrentRound()) return { status: 'cancelled', requests: state.requests }; // 迟到/被接管轮次：静默丢弃
@@ -475,9 +507,10 @@ export class ExternalCloudPull {
   }
 
   /** 云端事件去重保存 + 同步 recordInboxEvent（eventKey=cloud:<workId>:<commentId>:<seq>，带 workId，不带 deliveryId）。 */
-  async #saveCloudEvents(owner: { projectId: string; taskId: string }, workId: string, roundId: string, cloudState: CloudWorkState): Promise<{ saved: number; duplicates: number }> {
+  async #saveCloudEvents(owner: { projectId: string; taskId: string }, workId: string, roundId: string, cloudState: CloudWorkState, auditOnly: () => Promise<boolean>): Promise<{ saved: number; duplicates: number }> {
     let saved = 0, duplicates = 0;
     for (const event of cloudState.events) {
+      if (await auditOnly()) break;
       const result = await this.#store.recordCloudEvent({
         workId, commentId: event.commentId, seq: event.seq,
         ...(event.requestHash ? { requestHash: event.requestHash } : {}),
@@ -488,6 +521,7 @@ export class ExternalCloudPull {
       });
       if (result.idempotent) { duplicates += 1; continue; }
       saved += 1;
+      if (await auditOnly()) break;
       // 同时登记收件事实（E05 交付都是 pending，故不带 deliveryId）。
       await this.#store.recordInboxEvent({
         eventKey: `cloud:${workId}:${event.commentId}:${event.seq}`,

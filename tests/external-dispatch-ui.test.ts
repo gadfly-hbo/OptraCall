@@ -520,7 +520,9 @@ test('E03 drawer: confirm composes the real v2 grant input (four sections/enterp
 });
 
 test('S6a drawer: missing enterprise or repository blocks confirm with visible reasons', async t => {
-  const h = await harness(async () => Response.json({}));
+  const h = await harness(async url => Response.json(url.endsWith('/dispatch-options')
+    ? { projectId: 'project-a', taskId: 'task-a', enterprises: [], github: null, repositoryFacts: [], cloudReceiver: { ready: false } }
+    : { candidates: [], faults: [], catalog: 'empty' }));
   const posted: unknown[] = [];
   const ui = h.mount(h.ExternalDispatchDrawer, {
     open: true, projectId: 'project-a', taskId: 'task-a', taskName: '任务', piece: '片段',

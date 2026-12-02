@@ -156,6 +156,24 @@ function baseInput(over: Partial<CloudPreserveInput> & { workId: string; snapsho
 const deliveryDir = (dataRoot: string, workId: string, deliveryId: string) => path.join(dataRoot, 'external-delivery', workId, deliveryId);
 async function dirExists(dir: string): Promise<boolean> { try { await readdir(dir); return true; } catch { return false; } }
 
+test('restricted withdrawal during a pinned byte read stops the next file and writes neither delivery bytes nor body', async t => {
+  const { dataRoot, store } = await fixture(t);
+  const workId = 'w-withdraw-during-bytes'; await seedWork(store, workId);
+  const files = [makeFile('first.md', '合成第一件'), makeFile('second.md', '合成第二件')];
+  const f = deliverFixture({ workId, deliveryId: 'dl-1', requestId: 'rq-1', claimId: 'cl-1', epoch: 1, revision: 1,
+    commentText: '不得在撤权后保全此正文', files: files.map(f => f.file), inputCommentId: 200, acceptedAt: iso(T0), commentCreatedAt: iso(T0) });
+  let allowed = true, reads = 0;
+  const report = await makePreserve(store, dataRoot).preserve(baseInput({
+    workId, snapshot: makeSnapshot([f.snapDelivery]), comments: [f.comment], cloudState: makeCloudState(makeRegister(workId), { deliveries: [f.record] }),
+    canPreserve: async () => allowed,
+    read: async (owner, request) => { reads++; const result = await fakeRead(Object.fromEntries(files.map(f => [f.file.path, f.content])))(owner, request); allowed = false; return result; },
+  }));
+  assert.equal(reads, 1);
+  assert.equal(report.processed.some(item => item.preservation === 'preserved'), false);
+  assert.deepEqual(await store.listDeliveries(workId), []);
+  assert.equal(await dirExists(deliveryDir(dataRoot, workId, 'dl-1')), false);
+});
+
 // —— §2：仅 verified 快照保全 ——
 
 test('E06 §2: an unproven snapshot is skipped with zero reads and zero writes', async t => {

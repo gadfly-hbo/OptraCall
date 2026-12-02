@@ -18,6 +18,7 @@ import {
   evaluateWorkMemberPackReadability,
   externalCloudCancelRequestId,
   type MemberPackDispatchPolicyContext,
+  type ExternalGrantInput,
 } from '../src/host/external-dispatch.ts';
 import { ExternalPublisher } from '../src/host/external-publish.ts';
 import { createExternalAgentPort } from '../src/host/external-agent-port.ts';
@@ -31,6 +32,11 @@ import { cloudStatePath } from '../src/host/cloud-work-receiver/cas.ts';
 import { CLOUD_WORK_STATE_SCHEMA } from '../src/host/cloud-work-receiver/types.ts';
 
 const sha256 = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
+
+async function authorizeConfirmed(dispatch: ExternalDispatch, projectId: string, taskId: string, input: ExternalGrantInput) {
+  const preview = await dispatch.previewOutbound(projectId, taskId, input);
+  return dispatch.authorize(projectId, taskId, { ...input, confirmedOutbound: preview.confirmedOutbound });
+}
 
 async function withTempDir<T>(fn: (dir: string) => Promise<T>): Promise<T> {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'optracall-mp-ext-'));
@@ -132,7 +138,7 @@ test('AC03/AC04/AC05/AC06/AC07/AC08/AC10/AC11: End-to-end memberPackPolicy freez
       permissionDigest,
       grantIds: policyAllowed ? [extGrantId] : [],
       effectiveValidUntil,
-      binding: { connectionId: connId, accountId, revision: bindingRevision, repositories: [repo] },
+      binding: { connectionId: connId, accountId, revision: bindingRevision, selectionDigest: sha256(`selection-${bindingRevision}`), repositories: [repo] },
     });
 
     const publisher = new ExternalPublisher({
@@ -209,7 +215,7 @@ test('AC03/AC04/AC05/AC06/AC07/AC08/AC10/AC11: End-to-end memberPackPolicy freez
 
     // AC04: unknown visibility MUST be rejected with zero side effects
     visibility = 'unknown';
-    await assert.rejects(() => dispatch.authorize(projectId, taskId, baseGrantInput()), { code: 'external_repository_visibility_changed' });
+    await assert.rejects(() => authorizeConfirmed(dispatch, projectId, taskId, baseGrantInput()), { code: 'external_repository_visibility_changed' });
     assert.equal((await store.listWorks({ projectId, taskId })).length, 0);
     visibility = 'private';
 
@@ -255,7 +261,7 @@ test('AC03/AC04/AC05/AC06/AC07/AC08/AC10/AC11: End-to-end memberPackPolicy freez
     });
 
     // AC05: Authorize a valid zero-excerpt v2 work — Host freezes memberPackPolicy (NOT in v2 register!)
-    const { grant, work } = await dispatch.authorize(projectId, taskId, {
+    const { grant, work } = await authorizeConfirmed(dispatch, projectId, taskId, {
       ...baseGrantInput(),
       resourcePolicy: { maxWorks: 1, windowHours: 24 },
     });
@@ -401,7 +407,7 @@ test('AC10/AC11: Publish-UNKNOWN + revocation -> audit-only pull reconciles anch
       permissionDigest,
       grantIds: policyAllowed ? [extGrantId] : [],
       effectiveValidUntil: null,
-      binding: { connectionId: connId, accountId, revision: 1, repositories: [repo] },
+      binding: { connectionId: connId, accountId, revision: 1, selectionDigest: sha256('selection-1'), repositories: [repo] },
     });
 
     const publisher = new ExternalPublisher({
@@ -432,7 +438,7 @@ test('AC10/AC11: Publish-UNKNOWN + revocation -> audit-only pull reconciles anch
       },
     });
 
-    const { grant, work } = await dispatch.authorize(projectId, taskId, {
+    const { grant, work } = await authorizeConfirmed(dispatch, projectId, taskId, {
       protocol: 'optracall-work/v2',
       goal: '测试未知发布后撤权审计',
       scope: '抽象模板',
@@ -767,7 +773,7 @@ test('R1-F4: auditOnly pull NEVER calls get_comments without unknown cancel and 
       memberPackPolicy: async () => ({
         restricted: true, allowed: true, reason: 'eligible', enterpriseId, scopeMode: 'deny-detail',
         permissionDigest: sha256('ep-f4'), grantIds: [extGrantId], effectiveValidUntil: new Date(Date.now() + 6 * 3_600_000).toISOString(),
-        binding: { connectionId: connId, accountId, revision: 1, repositories: [repo] },
+        binding: { connectionId: connId, accountId, revision: 1, selectionDigest: sha256('selection-1'), repositories: [repo] },
       }),
       qualifyAssets: () => new Set(),
       publisher: new ExternalPublisher({
@@ -781,7 +787,7 @@ test('R1-F4: auditOnly pull NEVER calls get_comments without unknown cancel and 
       enterpriseDirectory: { get: id => (id === enterpriseId ? { id, name: '企业' } : undefined), enterpriseIdForProject: () => enterpriseId, associateProject: () => {} },
     });
 
-    const { grant, work } = await dispatch.authorize(projectId, taskId, {
+    const { grant, work } = await authorizeConfirmed(dispatch, projectId, taskId, {
       protocol: 'optracall-work/v2', goal: '目标', scope: '范围', forbidden: '禁做', summary: '审计测试', deliveryCriteria: '标准',
       allowedExecutors: [accountId], allowedGitHubAccounts: [accountId], repository: { stableId: repo, visibility: 'private' },
       connection: { stableId: connId, accountId }, enterprise: '企业', enterpriseId, assetRefs: [], inputs: [], disclosures: [],

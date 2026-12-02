@@ -10,6 +10,7 @@ export type ConfirmedOutboundPreview = {
   validFrom: string;
   validUntil: string;
   bodySha256: string;
+  memberPackEpoch?: { permissionDigest: string; bindingSelectionDigest: string };
 };
 export type ExternalOutboundPreviewResult = {
   title: string;

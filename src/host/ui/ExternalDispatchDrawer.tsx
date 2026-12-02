@@ -71,6 +71,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
   const [autoResume, setAutoResume] = useState(true);
   const [options, setOptions] = useState<ExternalDispatchOptions | null>(null);
   const [optionsError, setOptionsError] = useState('');
+  const [factsReady, setFactsReady] = useState(false);
   const [enterpriseId, setEnterpriseId] = useState('');
   const [repository, setRepository] = useState('');
   const [candidates, setCandidates] = useState<ExternalDisclosureCandidate[]>([]);
@@ -97,6 +98,9 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
   // Issue #176 F6: Preserve draft across same-epoch cancel/reopen; retire without auto-reloading old proposal on epoch change.
   const draftOwnerRef = useRef(`${projectId}/${taskId}`);
   const [retiredDraftNotice, setRetiredDraftNotice] = useState('');
+  const lastEpochKey = useRef<string | null>(null);
+  // Hidden session-only retirement: never render or automatically restore old permission content.
+  const retiredDraftRef = useRef<unknown>(null);
   const workingRef = useRef(false);
   workingRef.current = working;
 
@@ -115,6 +119,8 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
       setAutoResume(true);
       setSelected([]);
       setRetiredDraftNotice('');
+      lastEpochKey.current = null;
+      retiredDraftRef.current = null;
       setOutboundPreview(null);
       setOutboundPreviewError('');
       setError('');
@@ -130,6 +136,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
 
   // v0.5 E03: trusted drawer inputs — binding/enterprise directory/cloud receiver come from the Host, never typed by hand.
   useEffect(() => {
+    setFactsReady(false);
     if (!open) return;
     const controller = new AbortController();
     const sequence = ++factsSequence.current;
@@ -137,7 +144,17 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
     readExternalDispatchOptions(projectId, taskId, controller.signal)
       .then(value => {
         if (controller.signal.aborted || sequence !== factsSequence.current) return;
+        const epochKey = value.memberPackPolicy?.restricted
+          ? `${value.memberPackPolicy.permissionDigest}|${value.memberPackPolicy.bindingSelectionDigest ?? ''}` : 'ordinary';
+        if (lastEpochKey.current !== null && lastEpochKey.current !== epochKey) {
+          retiredDraftRef.current = { summary, goal, scope, forbidden, criteria, expiry, autoResume, selected: [...selected] };
+          setRetiredDraftNotice('先前草稿已在本次会话中保留并退役；权限或绑定已变化，旧内容不会回填，请按当前权限重新填写。');
+          setSummary(''); setGoal(''); setScope(''); setForbidden(''); setCriteria(DEFAULT_CRITERIA);
+          setSelected([]); setOutboundPreview(null); setOutboundPreviewError('');
+        }
+        lastEpochKey.current = epochKey;
         setOptions(value);
+        setFactsReady(true);
         setEnterpriseId(value.associatedEnterpriseId ?? (value.enterprises.length === 1 ? value.enterprises[0]!.id : ''));
         setRepository(previous => {
           const available = value.github?.repositories ?? repositories ?? [];
@@ -152,31 +169,6 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
       .catch(fault => { if (!controller.signal.aborted && sequence === factsSequence.current && (fault as Error).name !== 'AbortError') setOptionsError(externalDispatchErrorText(fault)); });
     return () => controller.abort();
   }, [open, projectId, taskId, retryNonce, factsNonce]);
-
-  // Issue #176 F6/AC07: When permissionDigest or bindingSelectionDigest changes on a restricted task,
-  // retire the active draft (preserve notice, clear fields, DO NOT auto-reload old proposal).
-  const lastEpochKey = useRef<string | undefined>(undefined);
-  const currentEpochKey = options?.memberPackPolicy?.restricted
-    ? `${options.memberPackPolicy.permissionDigest}|${options.memberPackPolicy.bindingSelectionDigest ?? ''}`
-    : undefined;
-  useEffect(() => {
-    if (!currentEpochKey) return;
-    if (lastEpochKey.current !== undefined && lastEpochKey.current !== currentEpochKey) {
-      const hadDraft = Boolean(summary.trim() || goal.trim() || scope.trim() || forbidden.trim());
-      if (hadDraft) {
-        setRetiredDraftNotice(`先前草稿（标题：${summary.trim() || '未命名'}）因权限或绑定纪元变更已保全退役，未自动回填旧建议；请按当前权限重新确认填写。`);
-      }
-      setSummary('');
-      setGoal('');
-      setScope('');
-      setForbidden('');
-      setCriteria(DEFAULT_CRITERIA);
-      setSelected([]);
-      setOutboundPreview(null);
-      setOutboundPreviewError('');
-    }
-    lastEpochKey.current = currentEpochKey;
-  }, [currentEpochKey]);
 
   // Issue #167 R3：复用既有连接变更事件，只重新读取本机授权事实（不触发 GitHub 进度读取或自动模型）。
   useEffect(() => {
@@ -236,7 +228,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
   // body, SHA-256, and UTF-8 bytes whenever draft inputs are complete so the user confirms exact bytes.
   const selectedKeysSignature = selectedCandidates.map(c => `${refKey(c.ref)}:${c.sha256}`).join(',');
   useEffect(() => {
-    if (!open || !zeroExcerptOnly || !cloudConfigured || !sectionsFilled || !enterpriseId || !repository || !github || !memberPolicyReady) {
+    if (!open || !factsReady || !zeroExcerptOnly || !cloudConfigured || !sectionsFilled || !enterpriseId || !repository || !github || !memberPolicyReady) {
       setOutboundPreview(null);
       setOutboundPreviewError('');
       setOutboundPreviewLoading(false);
@@ -281,7 +273,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
         if (!controller.signal.aborted && seq === previewSequence.current) setOutboundPreviewLoading(false);
       });
     return () => controller.abort();
-  }, [open, projectId, taskId, summary, goal, scope, forbidden, criteria, enterpriseId, repository, visibility, github?.connectionId, github?.accountId, expiry, autoResume, zeroExcerptOnly, cloudConfigured, memberPolicyReady, selectedKeysSignature, previewNonce]);
+  }, [open, factsReady, projectId, taskId, summary, goal, scope, forbidden, criteria, enterpriseId, repository, visibility, github?.connectionId, github?.accountId, expiry, autoResume, zeroExcerptOnly, cloudConfigured, memberPolicyReady, selectedKeysSignature, previewNonce]);
 
   useEffect(() => {
     if (!open || typeof document === 'undefined') return;
@@ -289,10 +281,16 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
     const dialog = typeof document.querySelector === 'function' ? document.querySelector<HTMLElement>('[data-ed-dialog="authorize"]') : null;
     if (!dialog) return previous ? () => { previous.focus?.(); } : undefined;
     const releaseInert = inertOutside(dialog);
-    const initial = dialog.querySelector<HTMLElement>('[data-ed-autofocus]') ?? dialog;
+    const field = dialog.querySelector<HTMLElement>('[data-ed-autofocus]');
+    const initial = field?.getClientRects?.().length ? field : dialog;
     initial.focus?.();
     return () => { releaseInert(); previous?.focus?.(); };
   }, [open]);
+  useEffect(() => {
+    if (!open || !factsReady || typeof document === 'undefined' || typeof document.querySelector !== 'function') return;
+    const dialog = document.querySelector<HTMLElement>('[data-ed-dialog="authorize"]');
+    if (dialog && document.activeElement === dialog) dialog.querySelector<HTMLElement>('[data-ed-autofocus]')?.focus();
+  }, [open, factsReady]);
   useEffect(() => {
     if (!open || typeof document === 'undefined') return;
     const onKey = (event: unknown) => {
@@ -308,7 +306,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
   if (!open) return null;
 
   const previewGateReady = !zeroExcerptOnly || (Boolean(outboundPreview) && !outboundPreviewLoading && !outboundPreviewError);
-  const ready = sectionsFilled && Boolean(enterpriseId) && Boolean(repository) && Boolean(github) && cloudConfigured && memberPolicyReady && previewGateReady;
+  const ready = factsReady && sectionsFilled && Boolean(enterpriseId) && Boolean(repository) && Boolean(github) && cloudConfigured && memberPolicyReady && previewGateReady;
   const resourcePolicy = DEFAULT_EXTERNAL_RESOURCE_POLICY;
   const verifiedGithubConn = options?.availableGithubConnections?.[0] ?? null;
 
@@ -349,7 +347,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
   };
 
   const confirm = async () => {
-    if (working) return;
+    if (working || !factsReady) return;
     if (!summary.trim() || !goal.trim() || !scope.trim() || !forbidden.trim() || !criteria.trim()) { setError('请先填写完整的工单标题/摘要、业务目标、工作片段、禁做事项与验收标准；均不能为空。'); return; }
     if (!github) { setError(zeroExcerptOnly ? '本任务还没有已核验的 Host 外派连接绑定；请在上方直接绑定已核验 GitHub 连接（不启用个人账号工具），再确认外派。' : '本任务还没有已核验的 GitHub 协作绑定；请先在右栏任务账号连接开启，再确认外派。'); return; }
     if (!enterpriseId) { setError('外派授权需要明确的企业范围；请选择已有企业（不手填 UUID），未关联时确认后将经原企业入口关联。'); return; }
@@ -405,6 +403,8 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
         {retiredDraftNotice && <p className="ed-callout amber" data-tone="amber" data-testid="ed-draft-retired-notice" role="status">{retiredDraftNotice}</p>}
         {options && !cloudConfigured && <p className="ed-callout amber" data-tone="amber">云端接单器未就绪（{options.cloudReceiver.reason === 'cloud_receiver_not_configured' ? '尚未完成一次性接入' : options.cloudReceiver.reason ?? '原因未知'}）：新外派暂被阻断；在 OptraCall 内完成与本地资产读取不受影响。</p>}
         {optionsError && <p className="ed-notice" data-tone="error" role="alert">授权选项读取失败：{optionsError}<button type="button" className="text-button" onClick={() => setRetryNonce(value => value + 1)}>重试</button></p>}
+        {!factsReady && !optionsError && <p className="ed-muted" role="status">正在核对当前权限与连接，草稿暂不展示…</p>}
+        {factsReady && <fieldset className="ed-draft-fields">
         <div className="ed-form-field">
           <label htmlFor="ed-summary">工单标题 / 摘要（summary）</label>
           <input id="ed-summary" data-ed-autofocus type="text" value={summary} maxLength={500} onChange={event => setSummary(event.target.value)} placeholder={`为「${taskName}」写下简明的 GitHub 工单标题`} />
@@ -564,6 +564,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
           </section>
         )}
         {error && <p className="ed-notice" data-tone="error" role="alert">{error}</p>}
+        </fieldset>}
       </div>
       <footer className="ed-drawer-foot">
         <button type="button" className="secondary-button" disabled={working} onClick={onChooseInternal}>在 OptraCall 内完成</button>
