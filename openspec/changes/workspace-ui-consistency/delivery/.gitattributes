@@ -1,0 +1,2 @@
+# Preserve original CI log bytes and whitespace only in this record directory.
+*.log -text -whitespace

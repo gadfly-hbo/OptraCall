@@ -1,0 +1,66 @@
+{
+  "mergedMain": "f08b597a09995f9c87080af9c1f8858fbc264144",
+  "prHead": "57ea41470f3925997b711a6041a12441c6580464",
+  "productSource": "6670ed4537af3b37f0e5849921e1e64a3249748c",
+  "initialHandoff": "78323d2430c1a50f0cc3d6ca67005136a87759d2",
+  "tree": "d9a2131cc0d480dcffbd4b56f8e51f9036fee501",
+  "prRun": {
+    "id": 46904625382,
+    "name": "Check",
+    "event": "pull_request",
+    "head_sha": "57ea41470f3925997b711a6041a12441c6580464",
+    "head_branch": "codex/workspace-ui-consistency",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/gadfly-hbo/OptraCall/actions/runs/46904625382",
+    "created_at": "2026-12-02T14:36:49Z",
+    "updated_at": "2026-12-02T15:08:19Z",
+    "run_attempt": 1
+  },
+  "mainRun": {
+    "id": 46911166936,
+    "name": "Check",
+    "event": "push",
+    "head_sha": "f08b597a09995f9c87080af9c1f8858fbc264144",
+    "head_branch": "main",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/gadfly-hbo/OptraCall/actions/runs/46911166936",
+    "created_at": "2026-12-02T15:09:36Z",
+    "updated_at": "2026-12-02T15:43:23Z",
+    "run_attempt": 1
+  },
+  "prJob": 143543304623,
+  "mainJob": 143566684880,
+  "prSummary": "4473 total／4271 PASS／0 FAIL／202 SKIP；tsc及构建57ea414成功，高危审计成功（0high/critical、2moderate）",
+  "mainSummary": "4473 total／4271 PASS／0 FAIL／202 SKIP；tsc及构建f08b597成功，高危审计成功（0high/critical、2moderate）",
+  "mainBlobReadback": {
+    "AGENTS.md": "03d6fa26cdd4327834255a16c40119c4fcb1f644",
+    "docs/engineering-workflow.md": "e86c4401d811564df962846d518c82b58a2ed438",
+    ".github/workflows/check.yml": "4f397e875fc60f06387a4495d84b9b438b44ca41",
+    "src/host/ui/daily-workspace.css": "ae2e4ff12e1314f6692c2f00d882b7e860a6fc15",
+    "src/host/ui/workspace-visual.css": "42783206c494874859aafdfb4775f6b1719c0b15",
+    "src/host/ui/workspace-home.css": "20aaba92357220856654704da7b59243b6da3b9f",
+    "src/host/ui/case-daily-home.css": "f995e85ed600ec97b68fea213e4a84fd07ef7d7b",
+    "tests/external-task-layout.test.ts": "575e506f730e4900da3754bd66c4060ea275d09c",
+    "openspec/changes/workspace-ui-consistency/result.md": "c8646412cbd3a7b8a37556f4a6c765db1574cd33"
+  },
+  "localMainSafeFastForward": true,
+  "treeMatchesActualPRHead": true,
+  "userConfirmation": 7348142661,
+  "precisionCorrection": {
+    "issueComment": 7348970185,
+    "prComment": 7348973175
+  },
+  "firstFailedRun": 46899894041,
+  "firstFailedResult": "4473total/4270PASS/1FAIL/202SKIP;obsolete180assertion,build/auditNOT_RUN;preserved inmain ci-followup",
+  "deviceAdoption": "NOT_RUN",
+  "prLog": {
+    "bytes": 745778,
+    "sha256": "436dcfe06242236bdf39e6fb7ca6da28576f4dc2f64cdaf68eee954140415319"
+  },
+  "mainLog": {
+    "bytes": 745826,
+    "sha256": "b9bc36b676dddbb29dc7be0dcbf8281bb50d049cc19d98d187a82d145adbb936"
+  }
+}
