@@ -1,0 +1,894 @@
+[
+  {
+    "at": "2026-12-02T08:39:29.031Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "elicitation": {
+            "form": {}
+          }
+        },
+        "clientInfo": {
+          "name": "OptraCall",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:29.041Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:29.044Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:29.047Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "search_repositories",
+        "arguments": {
+          "query": "synthetic-org/independent-review"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:29.050Z",
+    "method": "DELETE",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {}
+  },
+  {
+    "at": "2026-12-02T08:39:47.322Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "elicitation": {
+            "form": {}
+          }
+        },
+        "clientInfo": {
+          "name": "OptraCall",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:47.336Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:47.339Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:47.343Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "search_repositories",
+        "arguments": {
+          "query": "synthetic-org/independent-review"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:47.346Z",
+    "method": "DELETE",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {}
+  },
+  {
+    "at": "2026-12-02T08:39:47.917Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "elicitation": {
+            "form": {}
+          }
+        },
+        "clientInfo": {
+          "name": "OptraCall",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:47.920Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:47.923Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:47.928Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "search_repositories",
+        "arguments": {
+          "query": "synthetic-org/independent-review"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:47.932Z",
+    "method": "DELETE",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {}
+  },
+  {
+    "at": "2026-12-02T08:39:52.349Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "elicitation": {
+            "form": {}
+          }
+        },
+        "clientInfo": {
+          "name": "OptraCall",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:52.358Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:52.360Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:52.363Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "search_repositories",
+        "arguments": {
+          "query": "synthetic-org/independent-review"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:52.365Z",
+    "method": "DELETE",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {}
+  },
+  {
+    "at": "2026-12-02T08:39:52.408Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "elicitation": {
+            "form": {}
+          }
+        },
+        "clientInfo": {
+          "name": "OptraCall",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:52.409Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:52.411Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:52.414Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "issue_write",
+        "arguments": {
+          "method": "create",
+          "owner": "synthetic-org",
+          "repo": "independent-review",
+          "title": "五工具真实SDK独立标题",
+          "body": "# [OptraCall 外派工单] 五工具真实SDK独立标题\n\n本工单由 OptraCall Host 依据用户已确认的冻结授权快照确定性生成；正文与授权逐字节一致，不含未确认内容。\n\n## 授权（用户已确认，只读，不随本轮扩大）\n\n- 业务目标：准备公开方法和合成样例\n- 工作片段：五工具真实SDK独立标题\n- 范围：只编写通用方法模板\n- 禁做：不读取真实业务资料\n- 交付/验收标准：交回合成模板并说明限制\n- 企业：独立审核合成企业\n- 仓库：synthetic-org/independent-review（private）\n- 发布者账户（GitHub 稳定 ID）：90001\n- 允许接单账户（GitHub 稳定 ID）：90001\n- 有效期：2026-12-02T08:39:47.589Z 至 2026-12-03T08:39:47.548Z\n- 资源额度：24 小时内最多 1 项工作\n- 当前修订：1\n- 授权身份：grantId 890502ae-4437-4908-9d13-4d31e1001734 · grantVersion 1 · workId fb43c827-5e15-4407-8455-8bc912377e54\n\n## 授权外发摘录（0 条）\n\n本次授权为零摘录：没有额外正文被批准外发，执行者只能依据本工单可读授权工作。\n\n## 领取与交付规则（optracall-work/v2）\n\n1. 主体身份取自 GitHub API envelope 的稳定账户 ID，正文自报的 principal 无效；只有允许接单账户可领取。\n2. claim：新建一条评论，正文含且仅含一个以 optracall-work/v2 标注的机器段，action=claim，携带 workId、revision=1、唯一 requestId；可附仅作审计的 agentInstance。云端裁定唯一有效领取并回 claimId/epoch/leaseDeadline。\n3. start/progress：领取确认后同一 claim/epoch 下新建评论上报；领取只表示\"已领取，待开工\"，明确开工回执后才显示执行中。\n4. renew/release：默认 30 分钟 lease，可续但不超过授权有效期；release 结束占用并保留已发生/UNKNOWN 事实，不自动重派。\n5. question：允许账户可有界询问；云端只收件，由原 Agent 在既有确切披露范围内回复。\n6. deliver：同一 claim/epoch 下新建评论，携带 deliveryId、facts(done/notDone/failed/unknown) 及文件清单（repo/commit(完整40位hex)/path/bytes/sha256/mediaType）或评论正文来源；按时提交以云端可信 acceptedAt 为准。\n7. 每个新请求必须是新建评论；修改/删除已有评论只留痕或冲突，不授新权、不追溯替换既有确认。同 requestId 同完整内容回原回执，任一实质内容不同即冲突。\n8. 本工单不提供、也不要求任何 OptraCall 本地/远端资产 MCP、本机服务入口或原项目目录访问；执行者仅依据本工单与上述确切摘录工作，不得据正文访问发布者内部系统。\n\nclaim 机器段内容模板：新建评论时，将下面 JSON 原样放进一个以 optracall-work/v2 标注的三反引号围栏内（替换 requestId 为唯一值），作为评论中唯一的机器段发送。\n\n{\"protocol\":\"optracall-work/v2\",\"action\":\"claim\",\"workId\":\"fb43c827-5e15-4407-8455-8bc912377e54\",\"revision\":1,\"requestId\":\"<替换为唯一 requestId>\",\"agentInstance\":\"<可选，仅审计>\"}\n\n## 发布者登记（register，仅供云端接单器登记，不是执行者动作）\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"register\",\"workId\":\"fb43c827-5e15-4407-8455-8bc912377e54\",\"revision\":1,\"projectId\":\"5b1ecaed-700d-418f-ab7e-fe2f47ffb5c3\",\"taskId\":\"6b1495a7-1d21-4fad-9a12-c223e2bd75fa\",\"repository\":\"synthetic-org/independent-review\",\"publisherAccountId\":\"90001\",\"allowedGitHubAccounts\":[\"90001\"],\"goal\":\"准备公开方法和合成样例\",\"scope\":\"只编写通用方法模板\",\"forbidden\":\"不读取真实业务资料\",\"criteria\":\"交回合成模板并说明限制\",\"validFrom\":\"2026-12-02T08:39:47.589Z\",\"validUntil\":\"2026-12-03T08:39:47.548Z\",\"resourcePolicy\":{\"maxWorks\":1,\"windowHours\":24},\"disclosures\":[]}\n```"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:52.418Z",
+    "method": "DELETE",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {}
+  },
+  {
+    "at": "2026-12-02T08:39:54.113Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "elicitation": {
+            "form": {}
+          }
+        },
+        "clientInfo": {
+          "name": "OptraCall",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:54.118Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:54.122Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:54.124Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "add_issue_comment",
+        "arguments": {
+          "owner": "synthetic-org",
+          "repo": "independent-review",
+          "issue_number": 801,
+          "body": "原任务 Agent 核验结果：接受。\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"review\",\"workId\":\"fb43c827-5e15-4407-8455-8bc912377e54\",\"revision\":1,\"requestId\":\"pm-e733e1e1d3f7c5d8f1c23d5cf0db0f609177422aff12e8ebc7e1649b9d1f2965\",\"principal\":\"90001\",\"deliveryId\":\"000402d9-f55b-46c1-ae81-e54310c161f1\",\"decision\":\"accepted\"}\n```"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:39:54.130Z",
+    "method": "DELETE",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {}
+  },
+  {
+    "at": "2026-12-02T08:41:47.050Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "elicitation": {
+            "form": {}
+          }
+        },
+        "clientInfo": {
+          "name": "OptraCall",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:41:47.058Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "at": "2026-12-02T08:41:47.061Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "at": "2026-12-02T08:41:47.081Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "search_repositories",
+        "arguments": {
+          "query": "synthetic-org/independent-review"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:41:47.083Z",
+    "method": "DELETE",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {}
+  },
+  {
+    "at": "2026-12-02T08:43:45.302Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "elicitation": {
+            "form": {}
+          }
+        },
+        "clientInfo": {
+          "name": "OptraCall",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:45.316Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:45.321Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:45.334Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "search_repositories",
+        "arguments": {
+          "query": "synthetic-org/independent-review"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:45.341Z",
+    "method": "DELETE",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {}
+  },
+  {
+    "at": "2026-12-02T08:43:45.732Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "elicitation": {
+            "form": {}
+          }
+        },
+        "clientInfo": {
+          "name": "OptraCall",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:45.737Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:45.746Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:45.750Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "search_repositories",
+        "arguments": {
+          "query": "synthetic-org/independent-review"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:45.765Z",
+    "method": "DELETE",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {}
+  },
+  {
+    "at": "2026-12-02T08:43:45.787Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "elicitation": {
+            "form": {}
+          }
+        },
+        "clientInfo": {
+          "name": "OptraCall",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:45.789Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:45.799Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:45.804Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "search_repositories",
+        "arguments": {
+          "query": "synthetic-org/independent-review"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:45.812Z",
+    "method": "DELETE",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {}
+  },
+  {
+    "at": "2026-12-02T08:43:46.129Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "elicitation": {
+            "form": {}
+          }
+        },
+        "clientInfo": {
+          "name": "OptraCall",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:46.137Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:46.140Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:46.148Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "add_issue_comment",
+        "arguments": {
+          "owner": "synthetic-org",
+          "repo": "independent-review",
+          "issue_number": 801,
+          "body": "发布者请求取消外派。\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"cancel\",\"workId\":\"fb43c827-5e15-4407-8455-8bc912377e54\",\"revision\":1,\"requestId\":\"pm-85a7ed1493e0d7d056f3dc853cfe63f5c90c56e5d2db81bb2822bd9e80fe375d\",\"principal\":\"90001\"}\n```"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:46.157Z",
+    "method": "DELETE",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {}
+  },
+  {
+    "at": "2026-12-02T08:43:46.322Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "elicitation": {
+            "form": {}
+          }
+        },
+        "clientInfo": {
+          "name": "OptraCall",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:46.330Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:46.334Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:46.400Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "search_repositories",
+        "arguments": {
+          "query": "synthetic-org/independent-review"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:46.402Z",
+    "method": "DELETE",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {}
+  },
+  {
+    "at": "2026-12-02T08:43:46.448Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "elicitation": {
+            "form": {}
+          }
+        },
+        "clientInfo": {
+          "name": "OptraCall",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:46.450Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:46.454Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:46.459Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "search_repositories",
+        "arguments": {
+          "query": "synthetic-org/independent-review"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:46.461Z",
+    "method": "DELETE",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {}
+  },
+  {
+    "at": "2026-12-02T08:43:46.483Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "elicitation": {
+            "form": {}
+          }
+        },
+        "clientInfo": {
+          "name": "OptraCall",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:46.485Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:46.488Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:46.490Z",
+    "method": "POST",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "search_repositories",
+        "arguments": {
+          "query": "synthetic-org/independent-review"
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T08:43:46.492Z",
+    "method": "DELETE",
+    "endpoint": "https://api.githubcopilot.com/mcp/",
+    "rpc": {}
+  }
+]

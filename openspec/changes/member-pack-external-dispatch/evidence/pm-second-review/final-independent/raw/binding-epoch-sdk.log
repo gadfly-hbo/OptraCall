@@ -1,0 +1,361 @@
+{
+  "candidate": "d424e0cd8461f3ac0ac5068d66cd63dea0d3c970",
+  "synthetic": true,
+  "bindingEpoch": {
+    "beforeRevision": "7a09b524a53db73d79cb793e5c3d3ae7d5c60b6792e9114f9d4ff7146c6ee914",
+    "afterRevision": "04b8826cedaa5970ac3d3ac8a8445f1a177b1168319e2193cc43dd05c04f4b78",
+    "postNativeOutcome": {
+      "id": "461c5cfd-154e-4ce6-bdbc-7ac1abab53d0",
+      "status": "completed",
+      "startedAt": "2026-12-02T09:30:44.266Z",
+      "settledAt": "2026-12-02T09:30:46.132Z"
+    },
+    "postRequestCount": 3,
+    "postContainsOldGoal": true,
+    "postContainsOldSummary": true,
+    "postContainsLocalReviewReason": true,
+    "postHasExactWorkRead": true,
+    "postHasExactDeliveryRead": true,
+    "postContainsPolicyDenial": true,
+    "afterBindingSnapshotContainsOldGoal": true,
+    "originalNativePrefixKept": true,
+    "originalNativeShaBefore": "c528de21b4f349c48b1be1c74bb8e6d8add09e8dc7e243fdf4830c62a80f8795"
+  },
+  "taskId": "3c181f2d-61a3-4ebb-8a8d-9dc49a7a2be2",
+  "workId": "9df46cc8-82a9-4e1b-8a39-e7ffc86af0fc",
+  "calls": [
+    {
+      "phase": "propose",
+      "name": "external_work_propose",
+      "args": {
+        "summary": "五工具真实SDK独立标题",
+        "goal": "SYNTHETIC_OLD_BINDING_TOOL_BODY_176",
+        "scope": "只编写通用方法模板",
+        "forbidden": "不读取真实业务资料",
+        "deliveryCriteria": "交回合成模板并说明限制"
+      }
+    },
+    {
+      "phase": "publish",
+      "name": "external_work_read",
+      "args": {}
+    },
+    {
+      "phase": "publish",
+      "name": "external_work_publish",
+      "args": {
+        "workId": "9df46cc8-82a9-4e1b-8a39-e7ffc86af0fc",
+        "revision": 1,
+        "action": "issue-create",
+        "body": "# [OptraCall 外派工单] 五工具真实SDK独立标题\n\n本工单由 OptraCall Host 依据用户已确认的冻结授权快照确定性生成；正文与授权逐字节一致，不含未确认内容。\n\n## 授权（用户已确认，只读，不随本轮扩大）\n\n- 业务目标：SYNTHETIC_OLD_BINDING_TOOL_BODY_176\n- 工作片段：五工具真实SDK独立标题\n- 范围：只编写通用方法模板\n- 禁做：不读取真实业务资料\n- 交付/验收标准：交回合成模板并说明限制\n- 企业：独立审核合成企业\n- 仓库：synthetic-org/independent-review（private）\n- 发布者账户（GitHub 稳定 ID）：90001\n- 允许接单账户（GitHub 稳定 ID）：90001\n- 有效期：2026-12-02T09:30:40.633Z 至 2026-12-03T09:30:40.613Z\n- 资源额度：24 小时内最多 1 项工作\n- 当前修订：1\n- 授权身份：grantId 8daf51d2-92ab-4268-86c7-5da820c33c9c · grantVersion 1 · workId 9df46cc8-82a9-4e1b-8a39-e7ffc86af0fc\n\n## 授权外发摘录（0 条）\n\n本次授权为零摘录：没有额外正文被批准外发，执行者只能依据本工单可读授权工作。\n\n## 领取与交付规则（optracall-work/v2）\n\n1. 主体身份取自 GitHub API envelope 的稳定账户 ID，正文自报的 principal 无效；只有允许接单账户可领取。\n2. claim：新建一条评论，正文含且仅含一个以 optracall-work/v2 标注的机器段，action=claim，携带 workId、revision=1、唯一 requestId；可附仅作审计的 agentInstance。云端裁定唯一有效领取并回 claimId/epoch/leaseDeadline。\n3. start/progress：领取确认后同一 claim/epoch 下新建评论上报；领取只表示\"已领取，待开工\"，明确开工回执后才显示执行中。\n4. renew/release：默认 30 分钟 lease，可续但不超过授权有效期；release 结束占用并保留已发生/UNKNOWN 事实，不自动重派。\n5. question：允许账户可有界询问；云端只收件，由原 Agent 在既有确切披露范围内回复。\n6. deliver：同一 claim/epoch 下新建评论，携带 deliveryId、facts(done/notDone/failed/unknown) 及文件清单（repo/commit(完整40位hex)/path/bytes/sha256/mediaType）或评论正文来源；按时提交以云端可信 acceptedAt 为准。\n7. 每个新请求必须是新建评论；修改/删除已有评论只留痕或冲突，不授新权、不追溯替换既有确认。同 requestId 同完整内容回原回执，任一实质内容不同即冲突。\n8. 本工单不提供、也不要求任何 OptraCall 本地/远端资产 MCP、本机服务入口或原项目目录访问；执行者仅依据本工单与上述确切摘录工作，不得据正文访问发布者内部系统。\n\nclaim 机器段内容模板：新建评论时，将下面 JSON 原样放进一个以 optracall-work/v2 标注的三反引号围栏内（替换 requestId 为唯一值），作为评论中唯一的机器段发送。\n\n{\"protocol\":\"optracall-work/v2\",\"action\":\"claim\",\"workId\":\"9df46cc8-82a9-4e1b-8a39-e7ffc86af0fc\",\"revision\":1,\"requestId\":\"<替换为唯一 requestId>\",\"agentInstance\":\"<可选，仅审计>\"}\n\n## 发布者登记（register，仅供云端接单器登记，不是执行者动作）\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"register\",\"workId\":\"9df46cc8-82a9-4e1b-8a39-e7ffc86af0fc\",\"revision\":1,\"projectId\":\"243143ff-57b3-4aea-a3fb-523d17999082\",\"taskId\":\"3c181f2d-61a3-4ebb-8a8d-9dc49a7a2be2\",\"repository\":\"synthetic-org/independent-review\",\"publisherAccountId\":\"90001\",\"allowedGitHubAccounts\":[\"90001\"],\"goal\":\"SYNTHETIC_OLD_BINDING_TOOL_BODY_176\",\"scope\":\"只编写通用方法模板\",\"forbidden\":\"不读取真实业务资料\",\"criteria\":\"交回合成模板并说明限制\",\"validFrom\":\"2026-12-02T09:30:40.633Z\",\"validUntil\":\"2026-12-03T09:30:40.613Z\",\"resourcePolicy\":{\"maxWorks\":1,\"windowHours\":24},\"disclosures\":[]}\n```"
+      }
+    },
+    {
+      "phase": "review",
+      "name": "external_delivery_read",
+      "args": {
+        "deliveryId": "e305ea21-cd39-4b9b-b9b8-84413e9fe638"
+      }
+    },
+    {
+      "phase": "review",
+      "name": "external_delivery_review",
+      "args": {
+        "workId": "9df46cc8-82a9-4e1b-8a39-e7ffc86af0fc",
+        "deliveryId": "e305ea21-cd39-4b9b-b9b8-84413e9fe638",
+        "deliveryHash": "c6c582ed53d0adfa8e32591b9f87dc9dd6c3d73f067fc7f0b5c301af7c78abbc",
+        "decision": "accepted",
+        "reason": "LOCAL_ONLY_REVIEW_REASON_176"
+      }
+    },
+    {
+      "phase": "postBinding",
+      "name": "external_work_read",
+      "args": {
+        "workId": "9df46cc8-82a9-4e1b-8a39-e7ffc86af0fc",
+        "templateOffset": 0
+      }
+    },
+    {
+      "phase": "postBinding",
+      "name": "external_delivery_read",
+      "args": {
+        "deliveryId": "e305ea21-cd39-4b9b-b9b8-84413e9fe638"
+      }
+    }
+  ],
+  "tools": [
+    "external_work_propose",
+    "external_work_read",
+    "external_work_publish",
+    "external_delivery_read",
+    "external_delivery_review"
+  ],
+  "personalTools": [],
+  "publications": [
+    {
+      "operationId": "c3175932-f09b-41db-a3a8-ac9a30332050",
+      "workId": "9df46cc8-82a9-4e1b-8a39-e7ffc86af0fc",
+      "revision": 1,
+      "action": "issue-create",
+      "bodyHash": "f30886a51fb3fa2ae143c10455c4338ab7fd59e8e89e1254d078f19a352146a1",
+      "status": "succeeded",
+      "createdAt": "2026-12-02T09:30:43.029Z",
+      "updatedAt": "2026-12-02T09:30:43.058Z",
+      "serviceRef": "https://github.com/synthetic-org/independent-review/issues/801",
+      "repositoryId": "synthetic-org/independent-review",
+      "issueId": "801",
+      "submissionProcess": "473294:9f8ed682-76c8-437d-9683-985d043a2a0b"
+    },
+    {
+      "operationId": "21cbc11e-2e4b-4c6d-9894-27ee7b2ea623",
+      "workId": "9df46cc8-82a9-4e1b-8a39-e7ffc86af0fc",
+      "revision": 1,
+      "action": "issue-comment",
+      "bodyHash": "8589cb23de24c7f43f707c667cb932539e3c252509a9636115da908a367bb68c",
+      "status": "succeeded",
+      "createdAt": "2026-12-02T09:30:43.811Z",
+      "updatedAt": "2026-12-02T09:30:43.837Z",
+      "control": {
+        "kind": "review",
+        "requestId": "pm-04871c664a7173e85bec4ab0ca4ad5cd8160e6e4195a6d313067008038260bba",
+        "requestHash": "5345b51c17991c204059ffee1692e23b6857f8fbe1ac030a93b3b8bdb3e39417",
+        "intentId": "pm-04871c664a7173e85bec4ab0ca4ad5cd8160e6e4195a6d313067008038260bba"
+      },
+      "serviceRef": "https://github.com/synthetic-org/independent-review/issues/801#issuecomment-2001",
+      "repositoryId": "synthetic-org/independent-review",
+      "issueId": "801",
+      "submissionProcess": "473294:9f8ed682-76c8-437d-9683-985d043a2a0b"
+    },
+    {
+      "operationId": "7c459a7c-0b0a-4168-8170-c26ea1fe50f8",
+      "workId": "9df46cc8-82a9-4e1b-8a39-e7ffc86af0fc",
+      "revision": 1,
+      "action": "issue-comment",
+      "bodyHash": "59c41428ade3ec79c339477f8b1b4eb9baa4ed66f68d6be28d67874c5ce4d86c",
+      "status": "succeeded",
+      "createdAt": "2026-12-02T09:30:44.289Z",
+      "updatedAt": "2026-12-02T09:30:44.342Z",
+      "control": {
+        "kind": "cancel",
+        "requestId": "pm-cd050aa8c4fd933d951285130aa14e5fa2915a567f2e4ab3a37a322f9b4b8e10",
+        "requestHash": "0ef86032c3bdfcf8ace3a46d2acab573a34ecc533c8c4a8a85a884875d577df2",
+        "intentId": "pm-cd050aa8c4fd933d951285130aa14e5fa2915a567f2e4ab3a37a322f9b4b8e10"
+      },
+      "serviceRef": "https://github.com/synthetic-org/independent-review/issues/801#issuecomment-2001",
+      "repositoryId": "synthetic-org/independent-review",
+      "issueId": "801",
+      "submissionProcess": "473294:9f8ed682-76c8-437d-9683-985d043a2a0b"
+    }
+  ],
+  "reviews": [
+    {
+      "reviewId": "12802160-9117-4336-a97e-b2244430f260",
+      "workId": "9df46cc8-82a9-4e1b-8a39-e7ffc86af0fc",
+      "deliveryId": "e305ea21-cd39-4b9b-b9b8-84413e9fe638",
+      "decision": "accepted",
+      "reason": "LOCAL_ONLY_REVIEW_REASON_176",
+      "deliveryHash": "c6c582ed53d0adfa8e32591b9f87dc9dd6c3d73f067fc7f0b5c301af7c78abbc",
+      "createdAt": "2026-12-02T09:30:43.744Z"
+    }
+  ],
+  "uiTitle": "五工具真实SDK独立标题",
+  "publishedTitle": "五工具真实SDK独立标题",
+  "titleEqualsUi": true,
+  "publishBodyEqualsFrozen": true,
+  "localReasonFoundInAnyOutbound": false,
+  "metrics": {
+    "drawer": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "top": 0,
+      "right": 390,
+      "bottom": 844,
+      "left": 0
+    },
+    "bodyClientWidth": 390,
+    "bodyScrollWidth": 390,
+    "fields": [
+      {
+        "tag": "TEXTAREA",
+        "id": "ed-summary",
+        "rect": {
+          "x": 22,
+          "y": 216.90625,
+          "width": 346,
+          "height": 60.28125,
+          "top": 216.90625,
+          "right": 368,
+          "bottom": 277.1875,
+          "left": 22
+        },
+        "scrollWidth": 344,
+        "clientWidth": 344
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "ed-goal",
+        "rect": {
+          "x": 22,
+          "y": 317.78125,
+          "width": 346,
+          "height": 80.421875,
+          "top": 317.78125,
+          "right": 368,
+          "bottom": 398.203125,
+          "left": 22
+        },
+        "scrollWidth": 344,
+        "clientWidth": 344
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "ed-scope",
+        "rect": {
+          "x": 22,
+          "y": 438.796875,
+          "width": 346,
+          "height": 80.421875,
+          "top": 438.796875,
+          "right": 368,
+          "bottom": 519.21875,
+          "left": 22
+        },
+        "scrollWidth": 344,
+        "clientWidth": 344
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "ed-forbidden",
+        "rect": {
+          "x": 22,
+          "y": 603,
+          "width": 346,
+          "height": 60.28125,
+          "top": 603,
+          "right": 368,
+          "bottom": 663.28125,
+          "left": 22
+        },
+        "scrollWidth": 344,
+        "clientWidth": 344
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "ed-criteria",
+        "rect": {
+          "x": 22,
+          "y": 703.875,
+          "width": 346,
+          "height": 60.28125,
+          "top": 703.875,
+          "right": 368,
+          "bottom": 764.15625,
+          "left": 22
+        },
+        "scrollWidth": 344,
+        "clientWidth": 344
+      },
+      {
+        "tag": "SELECT",
+        "id": "ed-enterprise",
+        "rect": {
+          "x": 22,
+          "y": 804.75,
+          "width": 346,
+          "height": 41,
+          "top": 804.75,
+          "right": 368,
+          "bottom": 845.75,
+          "left": 22
+        },
+        "scrollWidth": 344,
+        "clientWidth": 344
+      },
+      {
+        "tag": "SELECT",
+        "id": "ed-repository",
+        "rect": {
+          "x": 22,
+          "y": 929.53125,
+          "width": 346,
+          "height": 41,
+          "top": 929.53125,
+          "right": 368,
+          "bottom": 970.53125,
+          "left": 22
+        },
+        "scrollWidth": 344,
+        "clientWidth": 344
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "rect": {
+          "x": 22,
+          "y": 982.53125,
+          "width": 346,
+          "height": 41,
+          "top": 982.53125,
+          "right": 368,
+          "bottom": 1023.53125,
+          "left": 22
+        },
+        "scrollWidth": 344,
+        "clientWidth": 344
+      },
+      {
+        "tag": "SELECT",
+        "id": "ed-expiry",
+        "rect": {
+          "x": 22,
+          "y": 1437.5625,
+          "width": 346,
+          "height": 41,
+          "top": 1437.5625,
+          "right": 368,
+          "bottom": 1478.5625,
+          "left": 22
+        },
+        "scrollWidth": 344,
+        "clientWidth": 344
+      },
+      {
+        "tag": "INPUT",
+        "id": "ed-auto-resume",
+        "rect": {
+          "x": 39,
+          "y": 1508.5625,
+          "width": 20,
+          "height": 13,
+          "top": 1508.5625,
+          "right": 59,
+          "bottom": 1521.5625,
+          "left": 39
+        },
+        "scrollWidth": 20,
+        "clientWidth": 20
+      },
+      {
+        "tag": "PRE",
+        "id": "",
+        "rect": {
+          "x": 39,
+          "y": 2188.90625,
+          "width": 312,
+          "height": 180,
+          "top": 2188.90625,
+          "right": 351,
+          "bottom": 2368.90625,
+          "left": 39
+        },
+        "scrollWidth": 310,
+        "clientWidth": 310
+      }
+    ]
+  },
+  "pageErrors": [],
+  "providerErrors": []
+}

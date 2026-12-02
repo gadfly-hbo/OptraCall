@@ -1,0 +1,13 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///workspace/OptraCall-170-pm-design-r2/openspec/changes/member-pack-external-dispatch-design/v0.2/ui-demo.html
+Call log:
+[2m  - navigating to "file:///workspace/OptraCall-170-pm-design-r2/openspec/changes/member-pack-external-dispatch-design/v0.2/ui-demo.html", waiting until "load"[22m
+
+    at /workspace/issue176-pm-final-independent/scripts/summary-input-compare.mjs:1:602 {
+  name: 'Error'
+}
+
+Node.js v25.9.0

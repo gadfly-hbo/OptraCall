@@ -1,0 +1,35 @@
+✔ restricted withdrawal during a pinned byte read stops the next file and writes neither delivery bytes nor body (78.928428ms)
+✔ cancellation during the final policy await prevents the original ledger rename (41.642332ms)
+✔ cloud delivery commit rechecks original permission after waiting for the ledger lock (52.762357ms)
+✔ E06 §2: an unproven snapshot is skipped with zero reads and zero writes (27.860506ms)
+✔ E06 §2: an invalid-proof snapshot is skipped exactly like unproven (20.050128ms)
+✔ E06 §2: a verified snapshot with no deliveries reports skipped:no-deliveries (32.896348ms)
+✔ E06 §3: a missing delivery comment yields unknown(comment_missing), never a fake success (35.535938ms)
+✔ E06 §3: an edited comment (recomputed requestHash ≠ cloud record) yields unknown(comment_hash_mismatch) (30.800507ms)
+✔ E06 §4/§5: a verified delivery preserves exact bytes to the Host path and records body/cloud/storage (32.647108ms)
+✔ E06 §5: the local record keeps the cloud deliveryId as its identity (no second id) (26.885955ms)
+✔ E06 §4: a file whose bytes do not match the manifest sha256 fails with zero half-written pieces (24.416481ms)
+✔ E06 §4: a two-file delivery where the second file is missing cleans up the first (no partial delivery) (19.912434ms)
+✔ E06 §4: an only-link comment is link-only (registered, never downloaded) (22.488704ms)
+✔ E06 §4: an empty body and manifest are refused before any fake preservation (15.495689ms)
+✔ E06 §8: repeated preservation of the same delivery is idempotent (one ledger row, no duplicate disk write) (26.19996ms)
+✔ E07 §8: recordDelivery with the same idempotency key but different content conflicts and leaks no original field (22.273686ms)
+✔ E06 §10: a cloud on-time delivery pulled 5h later keeps late=false with a separate pulledAt (29.493779ms)
+✔ E06 §10: a cloud late delivery is preserved as history with late=true verbatim (27.984955ms)
+✔ E07 §11: a terminal cloud phase revokes the local active claim (cloud_claim_ended) (33.97684ms)
+✔ E07 §11: a non-terminal cloud phase with an active claim leaves the local claim untouched (20.123996ms)
+✔ PM AB11: a verified comment report without attachments is preserved as exact readable text (24.463624ms)
+✔ PM AB11: a substantive comment containing a reference URL is still a report (22.410284ms)
+✔ PM AB16: the receiver delivered/null state revokes old active external eligibility (24.179731ms)
+✔ restricted confirmation requires an exact preview from the current permission and binding epoch; missing legacy binding evidence stays masked (78.29814ms)
+✔ audit boundary: audit-with-unknown-cancel does not return/store new delivery references or resume the Agent (69.469046ms)
+✔ audit boundary: revoked-during-store-write does not return/store new delivery references or resume the Agent (57.81158ms)
+✔ audit boundary: revoked-between-comment-pages does not return/store new delivery references or resume the Agent (39.454796ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 940.258908

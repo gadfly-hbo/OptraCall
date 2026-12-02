@@ -1,0 +1,84 @@
+{
+  "scope": "Original PM directed regressions imported read-only, not claimed as independent execution or unique summed coverage. Final complete a26 workflow result is separate.",
+  "files": [
+    {
+      "file": "binding-targets.log",
+      "source": "/workspace/issue176-r1-pm/binding-targets.log",
+      "bytes": 10547,
+      "sha256": "13b68cea5595d4c42871439c6aec75c64ceb2df74e145a0def7d3eb5e0faa4d5",
+      "counts": {
+        "tests": 82,
+        "pass": 82,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "binding-targets.exit",
+      "source": "/workspace/issue176-r1-pm/binding-targets.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "binding-target-identity.json",
+      "source": "/workspace/issue176-r1-pm/binding-target-identity.json",
+      "bytes": 521,
+      "sha256": "70865d0ef25830141fdf0dd13f9fbe523438c43a883252fcba1c22712922b5c3"
+    },
+    {
+      "file": "binding-shared-targets.log",
+      "source": "/workspace/issue176-r1-pm/binding-shared-targets.log",
+      "bytes": 9765,
+      "sha256": "d34cc3cabd6ce792acc538bce0f13804fce319b1dd0bfab3c88a30fe1521adec",
+      "counts": {
+        "tests": 87,
+        "pass": 87,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "binding-shared-targets.exit",
+      "source": "/workspace/issue176-r1-pm/binding-shared-targets.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "binding-shared-target-identity.json",
+      "source": "/workspace/issue176-r1-pm/binding-shared-target-identity.json",
+      "bytes": 394,
+      "sha256": "9c1135058a35bb08c133e7df7b20e4eb5004009d5de11e04d450d9c215a00ce9"
+    },
+    {
+      "file": "user-provenance-targets.log",
+      "source": "/workspace/issue176-r1-pm/user-provenance-targets.log",
+      "bytes": 6599,
+      "sha256": "7cdf4d343b60ec6c0fea776b21998c0b8edb036e05948926568adb707e750b6e",
+      "counts": {
+        "tests": 51,
+        "pass": 51,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "user-provenance-targets.exit",
+      "source": "/workspace/issue176-r1-pm/user-provenance-targets.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "provenance-typecheck.log",
+      "source": "/workspace/issue176-r1-pm/provenance-typecheck.log",
+      "bytes": 51,
+      "sha256": "db5c96b645fff91890872e0b7343c2a3abf00454754bfc578fba7bbce5bbb99d",
+      "counts": {}
+    },
+    {
+      "file": "provenance-typecheck.exit",
+      "source": "/workspace/issue176-r1-pm/provenance-typecheck.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  ]
+}

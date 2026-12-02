@@ -1,0 +1,51 @@
+{
+  "candidate": "a26e44dd51f96e6dec1552a2e1935250218e1c9a",
+  "scope": "entire returned GET response JSON and rendered body DOM, not only snapshot.messages",
+  "afterBindingGetCount": 11,
+  "afterBindingEntireReturnedGetPayloadContains": {
+    "SYNTHETIC_OLD_BINDING_TOOL_BODY_176": false,
+    "五工具真实SDK独立标题": false,
+    "LOCAL_ONLY_REVIEW_REASON_176": false
+  },
+  "readbackEndpoints": [
+    {
+      "route": "/api/projects/02b74eb9-0f7b-4e1f-97ac-e0c42ce852e7/tasks/a3c5ce35-9463-45c7-8cb5-04fa1be62ae4",
+      "status": 200,
+      "contains": {
+        "SYNTHETIC_OLD_BINDING_TOOL_BODY_176": false,
+        "五工具真实SDK独立标题": false,
+        "LOCAL_ONLY_REVIEW_REASON_176": false
+      }
+    },
+    {
+      "route": "/api/projects/02b74eb9-0f7b-4e1f-97ac-e0c42ce852e7/tasks/a3c5ce35-9463-45c7-8cb5-04fa1be62ae4/external-dispatch",
+      "status": 200,
+      "contains": {
+        "SYNTHETIC_OLD_BINDING_TOOL_BODY_176": false,
+        "五工具真实SDK独立标题": false,
+        "LOCAL_ONLY_REVIEW_REASON_176": false
+      }
+    },
+    {
+      "route": "/api/projects/02b74eb9-0f7b-4e1f-97ac-e0c42ce852e7/tasks/a3c5ce35-9463-45c7-8cb5-04fa1be62ae4/external-dispatch/dispatch-options",
+      "status": 200,
+      "contains": {
+        "SYNTHETIC_OLD_BINDING_TOOL_BODY_176": false,
+        "五工具真实SDK独立标题": false,
+        "LOCAL_ONLY_REVIEW_REASON_176": false
+      }
+    }
+  ],
+  "chatDomContains": {
+    "SYNTHETIC_OLD_BINDING_TOOL_BODY_176": false,
+    "五工具真实SDK独立标题": false,
+    "LOCAL_ONLY_REVIEW_REASON_176": false
+  },
+  "historyDomContains": {
+    "SYNTHETIC_OLD_BINDING_TOOL_BODY_176": false,
+    "五工具真实SDK独立标题": false,
+    "LOCAL_ONLY_REVIEW_REASON_176": false
+  },
+  "originalHumanWordsInWholeTaskPayload": true,
+  "originalHumanWordsInChatDom": true
+}

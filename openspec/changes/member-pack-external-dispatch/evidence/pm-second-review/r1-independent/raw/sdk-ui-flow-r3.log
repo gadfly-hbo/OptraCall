@@ -1,0 +1,8 @@
+ExternalWorkError: 外派业务记录操作未能完成。
+    at file:///workspace/OptraCall-176-r1-independent/src/host/external-work-store.ts:1068:29
+    at file:///workspace/OptraCall-176-r1-independent/src/host/external-work-store.ts:893:27
+    at async #locked (file:///workspace/OptraCall-176-r1-independent/src/host/external-work-store.ts:880:126)
+    at async file:///workspace/issue176-r1-independent/scripts/sdk-ui-flow.mjs:49:16 {
+  code: 'external_claim_not_permitted',
+  status: 403
+}

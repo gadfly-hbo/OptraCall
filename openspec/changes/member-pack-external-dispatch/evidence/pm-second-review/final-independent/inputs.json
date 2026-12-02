@@ -1,0 +1,314 @@
+{
+  "candidate": "a26e44dd51f96e6dec1552a2e1935250218e1c9a",
+  "tree": "bf47e18d8b79cdc0b0d79f2e9bba6e18e1c4f607",
+  "status": "",
+  "workspace": "/workspace/OptraCall-176-pm-final-independent",
+  "mainBaseline": "8bb498fcbc0a756c7a4b7646b000cfb8c3680594",
+  "r1Candidate": "1d8ef0ddda33102fdca8c1bf57c73c80d0e36293",
+  "firstReviewEvidence": "4f75f46f3302fba3452088d2ef0345c648e0251d",
+  "freeze": "ee4afd104a0c3ac1529b772b795653b901598272",
+  "frozenWorkspace": "/workspace/OptraCall-170-pm-design-r2",
+  "sourceAndChecks": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 5639,
+      "sha256": "6444be652979ada8284d5eda7fbd2ebf836a8e94204adb4d1d5c42ac1dc95b98"
+    },
+    {
+      "path": "docs/agent-session-integration.md",
+      "bytes": 36363,
+      "sha256": "2fe2db5eb53e45863f601501a1a82650aa8d2bb2a035792449c5649feddab338"
+    },
+    {
+      "path": "docs/engineering-workflow.md",
+      "bytes": 66816,
+      "sha256": "52acc3fd2fc770a47892f38a118dd8d2423925fc01ce5678c68b34e5c6de16f9"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 236453,
+      "sha256": "a7762e0f377bd235e43f414c74939f3bce6d18b0beea4a2e5698d45a09de2dbb"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1828,
+      "sha256": "df9d8e5e96b6e118e9c2e03095bfc6f2add2aae797a357f560d7690d46ef5e0d"
+    },
+    {
+      "path": "src/agent/context-presentation.ts",
+      "bytes": 5159,
+      "sha256": "f66e892d7d0f1fcfb4d3a0746975180e502de1a41672b66c3ba3e8f4fbfe2931"
+    },
+    {
+      "path": "src/agent/project-runtime.ts",
+      "bytes": 54378,
+      "sha256": "fd23260052ca5f30a6be04de2465721ec41bddee514eb5ed71e026e08701a12b"
+    },
+    {
+      "path": "src/host/external-agent-port.ts",
+      "bytes": 33175,
+      "sha256": "de04993c3eb6b90e0424995437e873baeaf702f04a10df4485685916a0aadf73"
+    },
+    {
+      "path": "src/host/external-cloud-preserve.ts",
+      "bytes": 24197,
+      "sha256": "42e8085988c07b551a65067a1c2c808092437fc4a68b273b9d83e4828a17680a"
+    },
+    {
+      "path": "src/host/external-cloud-pull.ts",
+      "bytes": 44477,
+      "sha256": "83d9a12b1d8752f20cebece70e44e6a7fa2ce2412974e85373ed5775bf19b3c1"
+    },
+    {
+      "path": "src/host/external-dispatch.ts",
+      "bytes": 62609,
+      "sha256": "85396573f950b17c931dbc4aa66b6d08d8e6ca702942dc912286e57f89c14946"
+    },
+    {
+      "path": "src/host/external-work-store.ts",
+      "bytes": 131386,
+      "sha256": "bb69b3e3021f5ecb9c0b18fa21f0e3d9c6ab8a30e5844479881db14e176bc990"
+    },
+    {
+      "path": "src/host/external-work-types.ts",
+      "bytes": 18401,
+      "sha256": "3e081fdcbfe717a3f11cfdb1e176c1ac44deaf264be463b0d86170c08dcdead3"
+    },
+    {
+      "path": "src/host/main.ts",
+      "bytes": 8174,
+      "sha256": "b5355b822395c7444630a91c94596c6776a2588ab0fc2d73e38611748ab5a71a"
+    },
+    {
+      "path": "src/host/member-pack-host.ts",
+      "bytes": 266102,
+      "sha256": "585376b85dbc29b781fba62a50186a1f02b50a09c79797e046b8ebc38285028d"
+    },
+    {
+      "path": "src/host/project-store.ts",
+      "bytes": 70031,
+      "sha256": "8f5c6b22d0cf22d2a33fcdeaa2a3c63bd3489d5f46c2879cbe44358293a31b95"
+    },
+    {
+      "path": "src/host/resource-grant-store.ts",
+      "bytes": 11396,
+      "sha256": "4b9922ab5cc7d7534871fdc35c842302753f53c1bbbc16cdf65f64ffb8c4ad77"
+    },
+    {
+      "path": "src/host/server.ts",
+      "bytes": 457069,
+      "sha256": "a85c86469df5a0c87ff22b002638f4bf619114ffdcfe3732859c55d7da9d5e1a"
+    },
+    {
+      "path": "src/host/ui/App.tsx",
+      "bytes": 181088,
+      "sha256": "3e1e45c84b1e728dc0810d51956d0839e2c6082d4f16f0d61d8719eeac27b5b7"
+    },
+    {
+      "path": "src/host/ui/ExternalDispatchDrawer.tsx",
+      "bytes": 40892,
+      "sha256": "96d499eb01d1c09d3de0291869cebaff12817612fcffe0dfff3f5855cf1706ed"
+    },
+    {
+      "path": "src/host/ui/ExternalWorkPanel.tsx",
+      "bytes": 33709,
+      "sha256": "ec717adfea65a7962509f07d82f85d6df5c7472dcb27c94b553a11398579bb99"
+    },
+    {
+      "path": "src/host/ui/StudioMemberPackPanel.tsx",
+      "bytes": 97989,
+      "sha256": "4591614debceb85cf4d5cacbab218708fc096caef6f03228983f5360c8c8cf1e"
+    },
+    {
+      "path": "src/host/ui/TaskWorkModeCard.tsx",
+      "bytes": 14093,
+      "sha256": "fe13638c73654041bf04a0eeab3191bb2cb05d679d400e70421c39c71dc957fb"
+    },
+    {
+      "path": "src/host/ui/external-dispatch-client.ts",
+      "bytes": 33318,
+      "sha256": "c10d24529511e078e97f03eb76285d4a6a9936c38dd540966957b61a7b599ce6"
+    },
+    {
+      "path": "src/host/ui/external-dispatch.css",
+      "bytes": 26355,
+      "sha256": "e2535115fa2952cb7ad979ab0c5c705153b18cce8119720db11d2cc6a29d6802"
+    },
+    {
+      "path": "src/host/ui/external-proposal-state.ts",
+      "bytes": 7612,
+      "sha256": "d310f13f42b5711045a53f50eee4512c47e30ef1c4e9b4af29bf84bcc7b63283"
+    },
+    {
+      "path": "src/host/ui/project-types.ts",
+      "bytes": 4604,
+      "sha256": "2b5e4632da9ed43bf3fda626c5b0a906aa034929e89448c3095800d954c34447"
+    },
+    {
+      "path": "tests/external-cloud-preserve.test.ts",
+      "bytes": 41136,
+      "sha256": "0de14aec1dc0a3f012ca4d330bd6358ce5e00fec89b85fe20ee0986649c337ff"
+    },
+    {
+      "path": "tests/external-dispatch-facts-ui.test.ts",
+      "bytes": 25757,
+      "sha256": "ad861bef5f77cef72267be487bc58cb262f8591436610b2ba6bdf99c81c2a7a1"
+    },
+    {
+      "path": "tests/external-dispatch-ui.test.ts",
+      "bytes": 58117,
+      "sha256": "139987d35445895b866a40264a8a0238efdb81841dcf41224c4adf64dbc1ac9b"
+    },
+    {
+      "path": "tests/external-proposal-native-identity.test.ts",
+      "bytes": 6679,
+      "sha256": "7f7196d86abb843c643f931064690bccb242e13114c2eb85077ac79b24480779"
+    },
+    {
+      "path": "tests/external-proposal-state.test.ts",
+      "bytes": 15805,
+      "sha256": "c5e83dd3dbdf4cfa9d49c112d761c5e03a7ce0c305bb36fc7b99e0a123535386"
+    },
+    {
+      "path": "tests/member-pack-external-boundaries.test.ts",
+      "bytes": 16990,
+      "sha256": "d0f5572c14f7a42b4cc266321f3da24e5fa18436dda7e2b12d51b48f93f0315b"
+    },
+    {
+      "path": "tests/member-pack-external-dispatch.test.ts",
+      "bytes": 51567,
+      "sha256": "d3659376bbcced554561d94e246dc819bfbdfd9b6023032ff8befec14686ec02"
+    }
+  ],
+  "frozenFiles": [
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/v0.2/spec.md",
+      "bytes": 16173,
+      "sha256": "a216fd6f5b55e485e45d1aadc2a9a33bcea5cc2fe1fd87313c483990fd617d5f"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/v0.2/tasks.md",
+      "bytes": 5196,
+      "sha256": "d1d4610457c3aa3bdc4dc189f0fbc98ef7e568cdbb24835ee016296d5026124f"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/v0.2/demo-guide.md",
+      "bytes": 5413,
+      "sha256": "d33b16049a7b8d2cb20ea442edd4f6b111dc16c5e7da6eb175eb54fbf308cf16"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/v0.2/ui-demo.html",
+      "bytes": 61018,
+      "sha256": "af797f1b33a673c4356341efb81d63e40344982f899a9d17bf368863ffb59e99"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/v0.2/demo-src/app.js",
+      "bytes": 22173,
+      "sha256": "80dcc00fb18857d38ddb9c2e74d8ccd89e1a636917d1700c156f45b1644c1e64"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/v0.2/demo-src/base.css",
+      "bytes": 5095,
+      "sha256": "8cc443dbeb8dbd287a6cdf8eb62e65a1f44e1b933f3fb889c0c69e4f418e02bf"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/v0.2/demo-src/templates.ts",
+      "bytes": 1666,
+      "sha256": "2edd9b4e019470f00685b8e40adc4f2d618ca2bad119a225709fd21396364757"
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/v0.2/demo-src/crypto.js",
+      "bytes": 2876,
+      "sha256": "4a7be1523628c10461199c3b069c14d1d9b54784ac70a04158b2bf2b990a1d7a"
+    }
+  ],
+  "toolchain": {
+    "node": "v25.9.0",
+    "npm": "11.12.1",
+    "playwright": "/opt/codex/cua_node/lib/node_modules/playwright/index.mjs",
+    "chromium": "/usr/bin/chromium"
+  },
+  "officialPackages": [
+    {
+      "name": "@earendil-works/pi-agent-core",
+      "version": "1.4.0",
+      "installedPath": "/workspace/OptraCall-176-pm-final-independent/node_modules/@earendil-works/pi-agent-core",
+      "fileCount": 26,
+      "integrityMatch": true,
+      "missing": [],
+      "extra": [],
+      "changed": []
+    },
+    {
+      "name": "@earendil-works/pi-ai",
+      "version": "1.4.0",
+      "installedPath": "/workspace/OptraCall-176-pm-final-independent/node_modules/@earendil-works/pi-ai",
+      "fileCount": 845,
+      "integrityMatch": true,
+      "missing": [],
+      "extra": [],
+      "changed": []
+    },
+    {
+      "name": "@earendil-works/pi-codemode",
+      "version": "1.4.0",
+      "installedPath": "/workspace/OptraCall-176-pm-final-independent/node_modules/@earendil-works/pi-codemode",
+      "fileCount": 66,
+      "integrityMatch": true,
+      "missing": [],
+      "extra": [],
+      "changed": []
+    },
+    {
+      "name": "@earendil-works/pi-coding-agent",
+      "version": "1.4.0",
+      "installedPath": "/workspace/OptraCall-176-pm-final-independent/node_modules/@earendil-works/pi-coding-agent",
+      "fileCount": 1279,
+      "integrityMatch": true,
+      "missing": [],
+      "extra": [],
+      "changed": []
+    },
+    {
+      "name": "@earendil-works/pi-mcp",
+      "version": "1.4.0",
+      "installedPath": "/workspace/OptraCall-176-pm-final-independent/node_modules/@earendil-works/pi-mcp",
+      "fileCount": 76,
+      "integrityMatch": true,
+      "missing": [],
+      "extra": [],
+      "changed": []
+    },
+    {
+      "name": "@earendil-works/pi-telemetry",
+      "version": "1.4.0",
+      "installedPath": "/workspace/OptraCall-176-pm-final-independent/node_modules/@earendil-works/pi-telemetry",
+      "fileCount": 34,
+      "integrityMatch": true,
+      "missing": [],
+      "extra": [],
+      "changed": []
+    },
+    {
+      "name": "@earendil-works/pi-tui",
+      "version": "1.4.0",
+      "installedPath": "/workspace/OptraCall-176-pm-final-independent/node_modules/@earendil-works/pi-tui",
+      "fileCount": 204,
+      "integrityMatch": true,
+      "missing": [],
+      "extra": [],
+      "changed": []
+    },
+    {
+      "name": "@modelcontextprotocol/sdk",
+      "version": "1.32.2",
+      "installedPath": "/workspace/OptraCall-176-pm-final-independent/node_modules/@modelcontextprotocol/sdk",
+      "fileCount": 701,
+      "integrityMatch": true,
+      "missing": [],
+      "extra": [],
+      "changed": []
+    }
+  ],
+  "scope": "Product/input identities only. No live config, authorization, cookie, credentials or original runtime roots included."
+}

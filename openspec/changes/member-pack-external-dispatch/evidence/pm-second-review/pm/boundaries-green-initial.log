@@ -1,0 +1,12 @@
+✔ restricted confirmation requires an exact preview from the current permission and binding epoch; missing legacy binding evidence stays masked (39.251748ms)
+✔ audit boundary: audit-with-unknown-cancel does not return/store new delivery references or resume the Agent (64.584368ms)
+✔ audit boundary: revoked-during-store-write does not return/store new delivery references or resume the Agent (42.308959ms)
+✔ audit boundary: revoked-between-comment-pages does not return/store new delivery references or resume the Agent (34.923962ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 422.34811

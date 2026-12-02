@@ -1,0 +1,5 @@
+{
+  "head": "d424e0cd8461f3ac0ac5068d66cd63dea0d3c970",
+  "status": "",
+  "reason": "Full D424 failed before DA08 business flow: fixed10s Test Host startup timer. All independent/root synthetic Host and browser processes are stopped. One unchanged-test standalone diagnosis; no test/source/timeout/SDK changes."
+}

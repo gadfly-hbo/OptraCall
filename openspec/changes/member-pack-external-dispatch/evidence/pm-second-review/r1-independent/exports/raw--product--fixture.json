@@ -1,0 +1,192 @@
+{
+  "candidate": "1d8ef0ddda33102fdca8c1bf57c73c80d0e36293",
+  "synthetic": true,
+  "origin": "http://127.0.0.1:41079",
+  "enterprise": {
+    "id": "be561e74-c9b5-4cb0-9352-724ad7585737",
+    "name": "独立审核合成企业",
+    "revision": 1,
+    "createdAt": "2026-12-02T08:13:35.128Z"
+  },
+  "owner": {
+    "schemaVersion": 2,
+    "id": "a09dd5ec-a0ea-4231-ae2b-242c6c6e0864",
+    "name": "合成原权责建设项目",
+    "configuration": {
+      "id": "66ad53ee-c996-42c4-bde2-9509740afcdd",
+      "name": "合成无模型审核",
+      "provider": "custom-66ad53ee-c996-42c4-bde2-9509740afcdd",
+      "model": "independent-synthetic",
+      "baseUrl": "http://127.0.0.1:1/v1",
+      "revision": 1,
+      "api": "openai-completions"
+    },
+    "uploads": [],
+    "archivedAt": null,
+    "tasks": [],
+    "createdAt": "2026-12-02T08:13:35.139Z",
+    "updatedAt": "2026-12-02T08:13:35.139Z",
+    "rootPath": "/workspace/issue176-r1-independent/raw/product/projects/a09dd5ec-a0ea-4231-ae2b-242c6c6e0864",
+    "memberPackScoped": false,
+    "work": null,
+    "workUnavailable": true
+  },
+  "consumer": {
+    "schemaVersion": 2,
+    "id": "f0b435f7-0cda-4ac9-a425-69a60e631ba0",
+    "name": "合成会员包消费项目",
+    "configuration": {
+      "id": "66ad53ee-c996-42c4-bde2-9509740afcdd",
+      "name": "合成无模型审核",
+      "provider": "custom-66ad53ee-c996-42c4-bde2-9509740afcdd",
+      "model": "independent-synthetic",
+      "baseUrl": "http://127.0.0.1:1/v1",
+      "revision": 1,
+      "api": "openai-completions"
+    },
+    "uploads": [],
+    "archivedAt": null,
+    "tasks": [],
+    "createdAt": "2026-12-02T08:13:35.169Z",
+    "updatedAt": "2026-12-02T08:13:35.169Z",
+    "rootPath": "/workspace/issue176-r1-independent/raw/product/projects/f0b435f7-0cda-4ac9-a425-69a60e631ba0",
+    "memberPackScoped": false,
+    "work": null,
+    "workUnavailable": true
+  },
+  "task": {
+    "id": "aad4bdcf-6c15-4726-bcf8-dbbdbe4d6dd3",
+    "name": "零摘录外派独立审核",
+    "createdAt": "2026-12-02T08:13:35.193Z",
+    "updatedAt": "2026-12-02T08:13:35.193Z",
+    "configuration": {
+      "id": "66ad53ee-c996-42c4-bde2-9509740afcdd",
+      "name": "合成无模型审核",
+      "provider": "custom-66ad53ee-c996-42c4-bde2-9509740afcdd",
+      "model": "independent-synthetic",
+      "baseUrl": "http://127.0.0.1:1/v1",
+      "revision": 1,
+      "api": "openai-completions"
+    },
+    "draft": "",
+    "sessionStorage": "task",
+    "sessionDirectory": "/workspace/issue176-r1-independent/raw/product/data/projects/f0b435f7-0cda-4ac9-a425-69a60e631ba0/tasks/aad4bdcf-6c15-4726-bcf8-dbbdbe4d6dd3/sessions"
+  },
+  "systemId": "d8ebda47-f69b-445b-9dc2-d77d16e7be7f",
+  "packId": "37a1a0e2-9bf3-40f4-a0a5-37f838d78e06",
+  "grantId": "3038b60a-1b33-4361-a863-ea7d481d5daf",
+  "repo": "synthetic-org/independent-review",
+  "bindingRouteStatus": 200,
+  "before": {
+    "projectId": "f0b435f7-0cda-4ac9-a425-69a60e631ba0",
+    "taskId": "aad4bdcf-6c15-4726-bcf8-dbbdbe4d6dd3",
+    "github": null,
+    "availableGithubConnections": [
+      {
+        "connectionId": "71b89902-7942-443f-a7f0-16dc489737bf",
+        "revision": 1,
+        "accountId": "90001",
+        "accountLabel": "independent synthetic bot",
+        "repositories": [
+          "synthetic-org/independent-review"
+        ],
+        "scopes": [
+          "collaborate",
+          "read"
+        ]
+      }
+    ],
+    "repositoryFacts": [],
+    "enterprises": [
+      {
+        "id": "be561e74-c9b5-4cb0-9352-724ad7585737",
+        "name": "独立审核合成企业"
+      }
+    ],
+    "associatedEnterpriseId": "be561e74-c9b5-4cb0-9352-724ad7585737",
+    "cloudReceiver": {
+      "ready": true,
+      "configured": true
+    },
+    "zeroExcerptOnly": true,
+    "memberPackPolicy": {
+      "restricted": true,
+      "isConstructionOwner": false,
+      "allowed": true,
+      "reason": "eligible",
+      "scopeMode": "deny-detail",
+      "enterpriseId": "be561e74-c9b5-4cb0-9352-724ad7585737",
+      "effectiveValidUntil": "2026-12-04T08:13:35.263Z",
+      "permissionDigest": "a742d71941695deeef4c2f6ac17ac442a9c95c603d61d1df51be543af9ad2545",
+      "bindingSelectionDigest": null,
+      "zeroExcerptOnly": true,
+      "hasHostBinding": false,
+      "bindingAccountId": null,
+      "bindingRepositories": []
+    }
+  },
+  "after": {
+    "projectId": "f0b435f7-0cda-4ac9-a425-69a60e631ba0",
+    "taskId": "aad4bdcf-6c15-4726-bcf8-dbbdbe4d6dd3",
+    "github": {
+      "connectionId": "71b89902-7942-443f-a7f0-16dc489737bf",
+      "accountId": "90001",
+      "accountLabel": "independent synthetic bot",
+      "repositories": [
+        "synthetic-org/independent-review"
+      ]
+    },
+    "availableGithubConnections": [
+      {
+        "connectionId": "71b89902-7942-443f-a7f0-16dc489737bf",
+        "revision": 1,
+        "accountId": "90001",
+        "accountLabel": "independent synthetic bot",
+        "repositories": [
+          "synthetic-org/independent-review"
+        ],
+        "scopes": [
+          "collaborate",
+          "read"
+        ]
+      }
+    ],
+    "repositoryFacts": [
+      {
+        "stableId": "synthetic-org/independent-review",
+        "visibility": "unknown",
+        "reason": "read_failed"
+      }
+    ],
+    "enterprises": [
+      {
+        "id": "be561e74-c9b5-4cb0-9352-724ad7585737",
+        "name": "独立审核合成企业"
+      }
+    ],
+    "associatedEnterpriseId": "be561e74-c9b5-4cb0-9352-724ad7585737",
+    "cloudReceiver": {
+      "ready": true,
+      "configured": true
+    },
+    "zeroExcerptOnly": true,
+    "memberPackPolicy": {
+      "restricted": true,
+      "isConstructionOwner": false,
+      "allowed": true,
+      "reason": "eligible",
+      "scopeMode": "deny-detail",
+      "enterpriseId": "be561e74-c9b5-4cb0-9352-724ad7585737",
+      "effectiveValidUntil": "2026-12-04T08:13:35.263Z",
+      "permissionDigest": "a742d71941695deeef4c2f6ac17ac442a9c95c603d61d1df51be543af9ad2545",
+      "bindingSelectionDigest": "6e652c9151e4f26c584e702db483d107c349bcc1c0622978ed86e0cacefac25d",
+      "zeroExcerptOnly": true,
+      "hasHostBinding": true,
+      "bindingAccountId": "90001",
+      "bindingRepositories": [
+        "synthetic-org/independent-review"
+      ]
+    }
+  },
+  "cookie": "[omitted synthetic authentication]"
+}

@@ -1,0 +1,30 @@
+{
+  "candidate": "a6c77e459273c8559c97e83140876e47955139f4",
+  "synthetic": true,
+  "projectId": "73093c67-0f15-4825-a68c-5706d7dbaf91",
+  "taskId": "c84b6e36-e0cf-476f-a680-520808ddc4c9",
+  "oldWorkId": "d992e15c-1de0-43c2-b420-bd0c0981400b",
+  "wideReadActuallyDelivered": true,
+  "wideNativeOutcome": {
+    "id": "89328874-d907-4111-b0b8-ade12dcfe378",
+    "status": "completed",
+    "startedAt": "2026-12-02T08:41:50.926Z",
+    "settledAt": "2026-12-02T08:41:53.873Z"
+  },
+  "narrowNativeOutcome": {
+    "id": "0db28c23-0cd7-48ce-9da4-b423dfd94cdf",
+    "status": "completed",
+    "startedAt": "2026-12-02T08:41:54.296Z",
+    "settledAt": "2026-12-02T08:41:57.212Z"
+  },
+  "narrowHasExternalTool": true,
+  "narrowContainsOldCustomer": false,
+  "narrowContainsOldGoal": false,
+  "narrowContainsOldSummary": false,
+  "narrowContainsPolicyError": true,
+  "narrowContainsMaskedNotice": true,
+  "oldGrantHadMemberPolicy": false,
+  "providerErrors": [],
+  "wideNativeSha256": "ce3b420f8b1c475cb11294830f89ff58a623911b2316630aba41c6ebb579a448",
+  "narrowNativeSha256": "ce3b420f8b1c475cb11294830f89ff58a623911b2316630aba41c6ebb579a448"
+}

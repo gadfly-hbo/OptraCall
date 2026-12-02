@@ -1,0 +1,37 @@
+✔ D14: raw observation uses original feedback revisions; lazy v7 keeps old payload hashes and records exact (38.73233ms)
+✔ D14: rejected write rolls lazy schema migration back together with all original feedback (23.231366ms)
+✔ D14: unknown execution requires a dated observation; invalid dates and malformed metadata never migrate or save (22.465446ms)
+✔ D14: HTTP observation save/read/retry retains unknown execution, accurate request reference and CAS (3095.922488ms)
+✔ D14: original action authority display does not describe unknown execution as non-execution (117.354865ms)
+✔ D14: exact feedback source displays its original observation date and source scope without inferring execution (34.316705ms)
+✔ DW08/09 observation picker preserves two distinct requests and binds the explicitly selected second revision (1.726492ms)
+✔ DW09 request revision, target baseline and clicked owner cannot silently switch to a newer or different request (0.282298ms)
+✔ DW09 actual current Case authorization, issue and source store must match; work, revoke and another round never answer (0.399483ms)
+✔ DW09 original request baseline and current feedback CAS both apply without changing the draft (0.275879ms)
+✔ DW08/09 only genuinely open observe requests are offered; source text remains exact (2.816876ms)
+✔ DW09 original feedback HTTP save carries exact selected reference; ordinary and lost-ack saves never gain inferred requests or retries (39.771351ms)
+✔ OBS-01: disconnected observation reads exact request terminal and reconnects with GET only (43.327234ms)
+✔ OBS-02: a newer request cannot settle the older request being observed (2.87772ms)
+✔ OBS-03: abort during readback cancels GET and never reconnects or posts (2.263819ms)
+✔ OBS-04: abort during recovery backoff ends promptly without another GET (3.081228ms)
+✔ OBS-05: repeated connection/read failures stop after bounded backoff and leave state unknown (2.67777ms)
+✔ OBS-06: inconsistent snapshot versus saved terminal is not adopted as completion (1.740638ms)
+✔ OBS-07: mismatched task/project readback is rejected without updating UI (1.487082ms)
+✔ OBS-08: comment heartbeat and foreign owner data do not become task events (0.827187ms)
+✔ OBS-09: adopting another request during GET cannot apply the stale readback (1.568951ms)
+✔ OBS-10: guarded adopted-version download reports changed bytes instead of downloading (1.696006ms)
+▶ OBS-11: failed and cancelled terminals are read back distinctly; interrupted remains unknown
+  ✔ failed (2.520843ms)
+  ✔ cancelled (1.013981ms)
+  ✔ interrupted (4.180392ms)
+✔ OBS-11: failed and cancelled terminals are read back distinctly; interrupted remains unknown (8.407425ms)
+✔ OBS-12: silent observation watchdog aborts observation only and reads back the same request (2.157957ms)
+✔ OBS-13: comment heartbeat resets idle watchdog; outer abort clears it immediately (0.812178ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3733.033884

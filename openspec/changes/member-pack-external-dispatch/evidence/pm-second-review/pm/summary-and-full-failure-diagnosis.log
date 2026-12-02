@@ -1,0 +1,48 @@
+✔ actual Pi direct short declaration retains the exact original receipt and dispatches one original IR follow-up (6232.376574ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/delivery-native-repair/direct-short-48gKJo
+✔ actual Pi nested short declaration retains the exact original receipt and dispatches one original IR follow-up (5769.825436ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/delivery-native-repair/nested-short-Gcwpku
+✔ actual Pi direct 11KB declaration retains the exact original receipt and dispatches one original IR follow-up (5650.059333ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/delivery-native-repair/direct-long-FaxT0J
+✔ actual Pi nested 11KB declaration retains the exact original receipt and dispatches one original IR follow-up (5354.542006ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/delivery-native-repair/nested-long-hZeLOE
+✔ a schema-valid over-budget declaration is rejected before saving; repeated rejection and a corrected same-request save leave one bound reusable original (3591.545339ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/delivery-native-repair/payload-budget-Vewuxc
+✔ reviewBasis referencing a nonexistent file returns a safe locatable error; corrected declaration succeeds (3128.583859ms)
+ℹ /workspace/OptraCall-176-pm-final/.local/overall-architecture-upgrade/development/delivery-native-repair/basis-unavailable-Gzj3l5
+✔ S6a routes: task external-dispatch summary is read-only GET with zero records and pause state (2725.219046ms)
+✔ S6a routes: authorize validates grant input, explicit enterprise and original asset qualification (2449.652941ms)
+✔ S6a routes: authorize persists grant+work, summary reflects it and choose-internal stays blocked until cancel (2337.106226ms)
+✔ S6a routes: cancel keeps every ledger fact, records the stop request as unsupported without an external seam and is idempotent (2154.526863ms)
+✔ S6a routes: pause-resume / resume-resume persist the auto-resume pause for this task only (2395.006161ms)
+✔ S6a routes: publish requires the task GitHub binding and records nothing without it (2687.004053ms)
+✔ S6a routes: external settings view reports real core connection state and the optional workbuddy gate (2212.364217ms)
+✔ S6a client: summary/pause reads are GET, actions keep exact owner paths and bodies (17.974864ms)
+✔ S6a client: another owner summary is refused and backend codes map to typed errors (1.239964ms)
+✔ S6a card: no external work renders the agent suggestion with internal primary and dispatch secondary and zero external note (46.864716ms)
+✔ S6a card: an authorized external work switches the card to the status snapshot with the work shortcut (27.66077ms)
+✔ S6a card: backend refusal on choose-internal is shown, never silently retried (20.588658ms)
+✔ a work whose authorization disables automatic review offers no misleading pause or resume action (61.679272ms)
+✔ a settled cloud work retains its history and offers a separately confirmed next fragment; unproven or old revisions do not (69.916516ms)
+✔ E03 drawer: frozen fields render four editable sections without the WB entry, and confirm posts the v2 grant (92.867083ms)
+✔ S6a drawer: escape closes and focus restore hooks register (20.830646ms)
+✔ E03 drawer: confirm composes the real v2 grant input (four sections/enterprise name/trusted repo+account/exact disclosures/expiry/autoResume) (53.554768ms)
+✔ S6a drawer: missing enterprise or repository blocks confirm with visible reasons (19.887451ms)
+✔ S6a panel: dispatched work renders the frozen v0.5 skeleton (work card, ledger timeline, cloud/local split, receipt) (31.482512ms)
+✔ S6a panel: no work yet renders the hand-off CTA into the authorization drawer (12.091036ms)
+✔ S6a panel: cancel flows through the amber confirmation and shows the honest stop-request state (30.920849ms)
+✔ S6a panel: paused auto-resume offers resume and the pause reason stays visible (12.948728ms)
+✔ S6a status view: ledger facts map to the frozen tone system without inventing success (15.668946ms)
+✔ E03 drawer: loads the exact disclosure candidates from the disclosure-candidates route and posts the shrunk selection (52.559838ms)
+✔ E03 drawer: honest empty candidates never fabricate disclosures (29.562305ms)
+✔ E03 drawer: the WB selection entry is gone even when the legacy settings ledger says verified (38.918165ms)
+✔ R-U1 drawer modal focus: initial focus enters the dialog, background siblings become inert, Tab stays contained, close restores the trigger (33.832373ms)
+✔ R-U1 snapshot drawer modal focus: read-only snapshot also contains keyboard focus and restores the trigger (11.91833ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30590.751456

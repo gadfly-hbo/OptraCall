@@ -1,0 +1,123 @@
+{
+  "candidate": "9487d41b75e042cc594492e044ca42cb3c4e09eb",
+  "sourceHashes": {
+    "external-cloud-preserve.ts": "357618a92e0282fbd8b89352af573b66f1b5e747aa049ee0d343ea0e08ca9d26",
+    "external-work-store.ts": "bb69b3e3021f5ecb9c0b18fa21f0e3d9c6ab8a30e5844479881db14e176bc990"
+  },
+  "synthetic": true,
+  "layer": "original preserve + original Store public transaction lock, no SDK/source/method replacement",
+  "results": [
+    {
+      "mode": "body",
+      "cancelledInsideFinalPolicyAwait": true,
+      "checks": 6,
+      "report": {
+        "processed": [
+          {
+            "deliveryId": "6710b62a-4cbc-42d5-9e68-d93124bd0f55",
+            "preservation": "preserved",
+            "files": 0,
+            "bytes": 0
+          }
+        ]
+      },
+      "storedNewBody": true,
+      "storedDeliveryCount": 1,
+      "newFileBytesStillOnDisk": null,
+      "rows": [
+        {
+          "deliveryId": "6710b62a-4cbc-42d5-9e68-d93124bd0f55",
+          "workId": "a696e29a-2a47-4a45-b849-1c1a4faad80c",
+          "revision": 1,
+          "claimId": "cl-1",
+          "idempotencyKey": "r-1",
+          "manifestHash": "0bc13e6a76a675eda6b266e551e5aed20b3c789963ad81adeffd1b92a8c4bcad",
+          "preservation": "preserved",
+          "assetsUsed": [],
+          "facts": {
+            "done": [],
+            "notDone": [],
+            "failed": [],
+            "unknown": []
+          },
+          "late": false,
+          "createdAt": "2026-12-02T08:48:50.650Z",
+          "storage": [],
+          "pulledAt": "2026-12-02T08:48:50.668Z",
+          "body": {
+            "commentId": 200,
+            "text": "WITHHELD_NEW_COMMENT_BODY_176",
+            "sha256": "9e4eb8b56d595a302b0046020966994b54e739f56a39a3c2b683f78a113c08ed"
+          },
+          "cloud": {
+            "stateCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "acceptedAt": "2026-12-02T08:48:50.650Z",
+            "commentCreatedAt": "2026-12-02T08:48:50.650Z",
+            "inputCommentId": 200
+          }
+        }
+      ]
+    },
+    {
+      "mode": "file",
+      "cancelledInsideFinalPolicyAwait": true,
+      "checks": 13,
+      "report": {
+        "processed": [
+          {
+            "deliveryId": "2051a530-8daa-47c5-b621-ccb4e5115f98",
+            "preservation": "preserved",
+            "files": 1,
+            "bytes": 27
+          }
+        ]
+      },
+      "storedNewBody": true,
+      "storedDeliveryCount": 1,
+      "newFileBytesStillOnDisk": "WITHHELD_NEW_FILE_BYTES_176",
+      "rows": [
+        {
+          "deliveryId": "2051a530-8daa-47c5-b621-ccb4e5115f98",
+          "workId": "20fc9fd8-cef5-4bec-a189-675c45c9f85d",
+          "revision": 1,
+          "claimId": "cl-1",
+          "idempotencyKey": "r-1",
+          "manifestHash": "f78a9135a30ed69e6140785068c9fda0a60fa70fbcf063aaae3ad324fb73184c",
+          "preservation": "preserved",
+          "assetsUsed": [],
+          "facts": {
+            "done": [],
+            "notDone": [],
+            "failed": [],
+            "unknown": []
+          },
+          "late": false,
+          "createdAt": "2026-12-02T08:48:50.677Z",
+          "storage": [
+            {
+              "logicalPath": "new-sensitive.txt",
+              "relativePath": "20fc9fd8-cef5-4bec-a189-675c45c9f85d/2051a530-8daa-47c5-b621-ccb4e5115f98/new-sensitive.txt",
+              "sha256": "3c014496b853ee5bf4dd4656fab1f27b85791953d9ff66c7b7f6d89a3b90c0b1",
+              "bytes": 27,
+              "mediaType": "text/plain"
+            }
+          ],
+          "pulledAt": "2026-12-02T08:48:50.687Z",
+          "body": {
+            "commentId": 200,
+            "text": "WITHHELD_NEW_COMMENT_BODY_176",
+            "sha256": "9e4eb8b56d595a302b0046020966994b54e739f56a39a3c2b683f78a113c08ed"
+          },
+          "cloud": {
+            "stateCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "seq": 1,
+            "acceptedAt": "2026-12-02T08:48:50.677Z",
+            "commentCreatedAt": "2026-12-02T08:48:50.677Z",
+            "inputCommentId": 200
+          }
+        }
+      ]
+    }
+  ]
+}

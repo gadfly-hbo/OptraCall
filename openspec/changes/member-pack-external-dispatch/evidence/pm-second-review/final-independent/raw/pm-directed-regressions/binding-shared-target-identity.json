@@ -1,0 +1,12 @@
+{
+  "head": "f77866de893e92893f37cd3a464165f851048475",
+  "files": [
+    "tests/service-connection-host.test.ts",
+    "tests/service-connection-host-dispatch.test.ts",
+    "tests/service-connection-host-flow.test.ts",
+    "tests/service-connection-manager.test.ts",
+    "tests/external-cloud-pull-host.test.ts",
+    "tests/external-resume-host.test.ts",
+    "tests/agent-sessions.test.ts"
+  ]
+}

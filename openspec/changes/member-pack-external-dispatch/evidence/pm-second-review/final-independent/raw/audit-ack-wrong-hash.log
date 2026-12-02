@@ -1,0 +1,160 @@
+{
+  "settled": {
+    "work": {
+      "workId": "8608c484-710e-4c83-8345-3b43ce9971b3",
+      "projectId": "synthetic-project",
+      "taskId": "synthetic-task",
+      "revision": 1,
+      "summary": "合成审计工单",
+      "deliveryCriteria": "仅取消回执",
+      "inputs": [],
+      "grantId": "2f0b9430-0dcc-4800-8cbf-301cfe15a8e7",
+      "grantVersion": 1,
+      "status": "authorized",
+      "createdAt": "2026-12-02T08:54:32.706Z",
+      "updatedAt": "2026-12-02T08:54:32.706Z"
+    },
+    "stop": {
+      "stopRequestId": "stop-176",
+      "workId": "8608c484-710e-4c83-8345-3b43ce9971b3",
+      "status": "unknown",
+      "createdAt": "2026-12-02T08:54:32.706Z",
+      "updatedAt": "2026-12-02T08:54:32.706Z",
+      "kind": "cloud-control"
+    },
+    "publications": [
+      {
+        "operationId": "f3a9a11d-154a-41f2-a27d-d0d03266f086",
+        "workId": "8608c484-710e-4c83-8345-3b43ce9971b3",
+        "revision": 1,
+        "action": "issue-create",
+        "bodyHash": "839c720b8108de572785b2ab8a51b78302c6b89c8460721f87d10ab6d1227d50",
+        "status": "succeeded",
+        "createdAt": "2026-12-02T08:54:32.706Z",
+        "updatedAt": "2026-12-02T08:54:32.706Z",
+        "repositoryId": "synthetic-org/audit-probe",
+        "issueId": "801",
+        "submissionProcess": "432610:7bb90b6e-7d68-40c4-836b-863307a97af5"
+      },
+      {
+        "operationId": "b2352462-69dc-4088-a554-513379364c7f",
+        "workId": "8608c484-710e-4c83-8345-3b43ce9971b3",
+        "revision": 1,
+        "action": "issue-comment",
+        "bodyHash": "43da8bfe6437d8169ff7b336eca135822b702dd0a3e47f73d07a0a92413bd62e",
+        "status": "unknown",
+        "createdAt": "2026-12-02T08:54:32.706Z",
+        "updatedAt": "2026-12-02T08:54:32.706Z",
+        "control": {
+          "kind": "cancel",
+          "requestId": "cancel-unknown-176",
+          "requestHash": "3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "submissionProcess": "432610:7bb90b6e-7d68-40c4-836b-863307a97af5"
+      }
+    ]
+  },
+  "status": "succeeded",
+  "auditChecks": 1,
+  "sensitiveBodies": 0,
+  "preserve": 0,
+  "resume": 0,
+  "newDeliveryFileInResponse": false,
+  "requests": [
+    {
+      "auditChecks": 1,
+      "tool": "issue_read",
+      "method": "get"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "state-ref"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "commit"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "tree"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "blob"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "state-ref"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "protection"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "branch-rules"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "commit"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "tree"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "blob"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "commit"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "protection"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "branch-rules"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "run"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "file"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "file"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "jobs"
+    },
+    {
+      "auditChecks": 1,
+      "tool": "github_evidence",
+      "method": "job-logs"
+    }
+  ]
+}

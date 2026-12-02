@@ -1,0 +1,45 @@
+[
+  {
+    "label": "readonly preview",
+    "versionBefore": 0,
+    "versionAfter": 0,
+    "works": 0,
+    "hashMatches": true,
+    "bytesMatches": true
+  },
+  {
+    "label": "missing confirmedOutbound",
+    "rejected": true,
+    "code": "external_outbound_preview_mismatch"
+  },
+  {
+    "label": "one-byte change",
+    "rejected": true,
+    "code": "external_outbound_preview_mismatch"
+  },
+  {
+    "label": "stale permission",
+    "rejected": true,
+    "code": "external_outbound_preview_mismatch"
+  },
+  {
+    "label": "stale binding selection",
+    "rejected": true,
+    "code": "external_outbound_preview_mismatch"
+  },
+  {
+    "label": "all rejected zero work",
+    "count": 0
+  },
+  {
+    "label": "current exact freeze success",
+    "workId": "e549cf24-db93-440d-bcd5-4a508a6387d1",
+    "missingBindingDigestReadable": false
+  },
+  {
+    "label": "ordinary/construction contract without new confirmation",
+    "success": true,
+    "hasMemberPolicy": false,
+    "ordinaryOldReadable": true
+  }
+]

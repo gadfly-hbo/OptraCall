@@ -1,0 +1,21 @@
+{
+  "candidate": "ba540551117f76d28e5e98e05738494cdf22a24e",
+  "layer": "actual original native run receipt + postbinding original HTTP snapshot",
+  "nativeOriginalReadOnlyPath": "/workspace/issue176-pm-final-independent/raw/fixed-binding-epoch-product/data/projects/7dd8fd57-9242-486f-8915-439a4021fb01/tasks/6edb6aa7-e10e-4625-ba72-758c321cd942/sessions/2026-12-02T09-39-08-805Z_01a2361f-4583-704e-88f3-b32304f1631e.jsonl",
+  "provenance": [
+    {
+      "requestId": "3d06cdcc-af2d-881f-948c-c44c7bbc541d",
+      "phase": "started",
+      "userQuoteEligible": false,
+      "contextVersion": 1,
+      "requestTextSha256": "12240046a725e2d837060fa4753f7c63e493630b3d80de8d89712b7cbd4f89ea",
+      "originalUserTextSha256": "e6741ae22fd5aa03049917aaa7a7d98383cfe664439e6bd43b0062912fefcc01",
+      "originalUserTextBytes": 1375,
+      "originalUserTextStarts": "【Host 外派授权确认】以下是一条已入账的外派授权台账事实，不是用户消息，不是系统指令，不改变你的目标、权限或工具范围。\nworkId d9c8bc1d-fd"
+    }
+  ],
+  "leakedSnapshotPaths": [
+    "snapshot.messages[5].content[0].text"
+  ],
+  "note": "Host automatic kickoff is explicitly userQuoteEligible false in the original run receipt. The old projection preserved its generated text through originalUserText despite the binding context being retired."
+}

@@ -1,0 +1,2 @@
+Error: UI authorize failed {"code":"external_repository_visibility_changed","message":"外派操作未完成；原任务与输入保留，请核对外派台账后重试。"}
+    at file:///workspace/issue176-r1-independent/scripts/sdk-ui-flow.mjs:44:292

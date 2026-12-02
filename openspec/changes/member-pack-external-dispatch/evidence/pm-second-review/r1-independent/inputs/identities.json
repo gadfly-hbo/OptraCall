@@ -1,0 +1,160 @@
+{
+  "candidate": "1d8ef0ddda33102fdca8c1bf57c73c80d0e36293",
+  "main": "8bb498fcbc0a756c7a4b7646b000cfb8c3680594",
+  "candidateStatus": "",
+  "freezeHead": "ee4afd104a0c3ac1529b772b795653b901598272",
+  "changedFiles": [
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/docs/agent-session-integration.md",
+      "bytes": 36363,
+      "sha256": "2fe2db5eb53e45863f601501a1a82650aa8d2bb2a035792449c5649feddab338"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/extensions/business-plugins/studio/enterprise-pack.ts",
+      "bytes": 44523,
+      "sha256": "127a3f36e876190f95cd0dee1479f13b6b74988b119db903f8a73f41714c2087"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/openspec/changes/member-pack-external-dispatch/result.md",
+      "bytes": 15828,
+      "sha256": "507eee5dfd8c3969d915b9d332df751b9486ac60f88d409f012adbdaf34bf741"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/agent/project-runtime.ts",
+      "bytes": 54378,
+      "sha256": "fd23260052ca5f30a6be04de2465721ec41bddee514eb5ed71e026e08701a12b"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/host/external-agent-port.ts",
+      "bytes": 33175,
+      "sha256": "de04993c3eb6b90e0424995437e873baeaf702f04a10df4485685916a0aadf73"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/host/external-cloud-pull.ts",
+      "bytes": 42377,
+      "sha256": "5d96d7a819ad558c6d8f7904eccab339c7ff2b01e0e3bfb4b58d3fdd67656533"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/host/external-dispatch.ts",
+      "bytes": 59340,
+      "sha256": "93d15ab8f05357433a6e8a6064b96bef1762d24419a1fa57e02225af7dd9ed5d"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/host/external-work-store.ts",
+      "bytes": 131068,
+      "sha256": "f2e85d13692b599f756689688270379f4014c9776d6b2566e87694fe8a60a9a4"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/host/external-work-types.ts",
+      "bytes": 18401,
+      "sha256": "3e081fdcbfe717a3f11cfdb1e176c1ac44deaf264be463b0d86170c08dcdead3"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/host/main.ts",
+      "bytes": 8174,
+      "sha256": "b5355b822395c7444630a91c94596c6776a2588ab0fc2d73e38611748ab5a71a"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/host/member-pack-host.ts",
+      "bytes": 265436,
+      "sha256": "6a6472cc150b76465fab7564fb00bab11f75120e25043c3ad45ae367ca837bfc"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/host/project-store.ts",
+      "bytes": 70031,
+      "sha256": "8f5c6b22d0cf22d2a33fcdeaa2a3c63bd3489d5f46c2879cbe44358293a31b95"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/host/resource-grant-store.ts",
+      "bytes": 11396,
+      "sha256": "4b9922ab5cc7d7534871fdc35c842302753f53c1bbbc16cdf65f64ffb8c4ad77"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/host/server.ts",
+      "bytes": 456125,
+      "sha256": "a9728aa722652646735d08bf1b3f20c1bd6626ae3367f926568b7cecf0b1f106"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/host/ui/ExternalDispatchDrawer.tsx",
+      "bytes": 39671,
+      "sha256": "82178615056f8a44167fdb5f135f54e28efee53edb1396f214f75d6ce5431345"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/host/ui/ExternalWorkPanel.tsx",
+      "bytes": 33709,
+      "sha256": "ec717adfea65a7962509f07d82f85d6df5c7472dcb27c94b553a11398579bb99"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/host/ui/StudioMemberPackPanel.tsx",
+      "bytes": 97989,
+      "sha256": "4591614debceb85cf4d5cacbab218708fc096caef6f03228983f5360c8c8cf1e"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/host/ui/TaskWorkModeCard.tsx",
+      "bytes": 13744,
+      "sha256": "f592eb5e7ce5f7f221999794568f75b831db4b334634dea5a5af93f8177a4b21"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/host/ui/external-dispatch-client.ts",
+      "bytes": 33110,
+      "sha256": "42709456d1d9fb27cfa2292ff8874d7a5b10f767898a5bf2fd79bfdf9b9b8f3c"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/src/host/ui/project-types.ts",
+      "bytes": 4571,
+      "sha256": "ffab3cb7078f5efc7a7749f7c8f21a7a1653d179532d378b1f997fcccea2aa57"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/tests/member-pack-external-dispatch.test.ts",
+      "bytes": 51075,
+      "sha256": "301cd615969e87c0cfda8e4ce810832c8564c431ad2194e9c63a54576e0f3497"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/AGENTS.md",
+      "bytes": 5639,
+      "sha256": "6444be652979ada8284d5eda7fbd2ebf836a8e94204adb4d1d5c42ac1dc95b98"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/docs/engineering-workflow.md",
+      "bytes": 66816,
+      "sha256": "52acc3fd2fc770a47892f38a118dd8d2423925fc01ce5678c68b34e5c6de16f9"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/docs/agent-session-integration.md",
+      "bytes": 36363,
+      "sha256": "2fe2db5eb53e45863f601501a1a82650aa8d2bb2a035792449c5649feddab338"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/package.json",
+      "bytes": 1828,
+      "sha256": "df9d8e5e96b6e118e9c2e03095bfc6f2add2aae797a357f560d7690d46ef5e0d"
+    },
+    {
+      "path": "/workspace/OptraCall-176-r1-independent/package-lock.json",
+      "bytes": 236453,
+      "sha256": "a7762e0f377bd235e43f414c74939f3bce6d18b0beea4a2e5698d45a09de2dbb"
+    },
+    {
+      "path": "/workspace/OptraCall-170-pm-design-r2/openspec/changes/member-pack-external-dispatch-design/v0.2/spec.md",
+      "bytes": 16173,
+      "sha256": "a216fd6f5b55e485e45d1aadc2a9a33bcea5cc2fe1fd87313c483990fd617d5f"
+    },
+    {
+      "path": "/workspace/OptraCall-170-pm-design-r2/openspec/changes/member-pack-external-dispatch-design/v0.2/tasks.md",
+      "bytes": 5196,
+      "sha256": "d1d4610457c3aa3bdc4dc189f0fbc98ef7e568cdbb24835ee016296d5026124f"
+    },
+    {
+      "path": "/workspace/OptraCall-170-pm-design-r2/openspec/changes/member-pack-external-dispatch-design/v0.2/demo-guide.md",
+      "bytes": 5413,
+      "sha256": "d33b16049a7b8d2cb20ea442edd4f6b111dc16c5e7da6eb175eb54fbf308cf16"
+    },
+    {
+      "path": "/workspace/OptraCall-170-pm-design-r2/openspec/changes/member-pack-external-dispatch-design/v0.2/ui-demo.html",
+      "bytes": 61018,
+      "sha256": "af797f1b33a673c4356341efb81d63e40344982f899a9d17bf368863ffb59e99"
+    }
+  ]
+}

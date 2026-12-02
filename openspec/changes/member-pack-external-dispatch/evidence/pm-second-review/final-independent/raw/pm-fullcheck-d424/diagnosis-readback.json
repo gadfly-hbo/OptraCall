@@ -1,0 +1,8 @@
+{
+  "scope": "One unchanged original DA08 standalone diagnostic, fixed clean d424; full-run FAIL is retained separately. No inference that the full check passed or that resource root cause is proved.",
+  "tests": 1,
+  "pass": 1,
+  "fail": 0,
+  "exit": 0,
+  "businessDurationMs": 4789.413371
+}

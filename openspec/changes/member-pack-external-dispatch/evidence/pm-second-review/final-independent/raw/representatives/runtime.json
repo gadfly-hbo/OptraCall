@@ -1,0 +1,21 @@
+{
+  "status": "ready",
+  "studio": {
+    "semanticEngineConfigured": false
+  },
+  "sdkVersion": "1.4.0",
+  "transportVersion": "independent-synthetic-review",
+  "chatMode": "live",
+  "credentials": "host-persistent",
+  "filePolicy": "soft-prompt-no-sensitive-data-isolation",
+  "runtime": {
+    "instanceId": "01c37244-8f2d-4022-8a97-6d0e4626a424",
+    "pid": 438955,
+    "codeRoot": "/workspace/OptraCall-176-pm-final-independent",
+    "version": "0.1.0-mvp.4",
+    "commit": "d424e0cd8461f3ac0ac5068d66cd63dea0d3c970",
+    "tree": "49b740c497f5a79623e302dc873233d4c8eefd88",
+    "builtAt": "2026-12-02T09:03:52.224Z",
+    "dirty": false
+  }
+}

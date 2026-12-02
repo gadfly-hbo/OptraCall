@@ -1,5 +1,7 @@
 # Issue #176 实施结果 · 企业会员包消费项目的受控零摘录外派
 
+> **历史记录说明。** 第 1–6 节为领取方原候选与 R1 自述，保留原结论及首审记录；R1 二审仍发现问题，由 PM 接手修正。当前产品候选、完整独立矩阵、原始失败和 CI 身份以第 7 节及 [PM 二审记录](evidence/pm-second-review/report.md) 为准，不能将历史 PASS 自动用于新候选。
+
 - **工单**：[#176](https://github.com/gadfly-hbo/OptraCall/issues/176)（Refs #176, Refs #170）
 - **冻结设计基准**：`ee4afd104a0c3ac1529b772b795653b901598272`（`codex/issue-170-pm-design-r2`，`openspec/changes/member-pack-external-dispatch-design/v0.2/`）
 - **基线 main 完整 SHA**：`8bb498fcbc0a756c7a4b7646b000cfb8c3680594`
@@ -83,3 +85,16 @@
 - **默认状态（默认关闭）**：省略参数或未启用时，受限会员包消费项目不能新建零摘录外派（`member_pack_external_dispatch_disabled`），但保留普通项目与建设 owner 原合同，以及已有工单的有限 `cancel` 与 `auditOnly` 审计拉取。
 - **显式启用**：启动 Host 时附加 `--enable-member-pack-external-dispatch`（或配置 `memberPackExternalDispatchEnabled: true`）。
 - **显式回退**：去掉启用参数或附加 `--disable-member-pack-external-dispatch`（`memberPackExternalDispatchEnabled: false`），不覆盖或删除任何数据。
+
+
+## 7. PM 二审接手与最终候选
+
+- **身份与续接**：R1 `1d8ef0ddda33102fdca8c1bf57c73c80d0e36293` 经完整非作者二审仍为 REQUEST_CHANGES。按工程规范共享流程第 5 项，由 PM Codex 接手，不第三次退回；[写入归属](https://github.com/gadfly-hbo/OptraCall/issues/176#issuecomment-7339277161)、[UI 开工实际阅读](https://github.com/gadfly-hbo/OptraCall/issues/176#issuecomment-7339402321)。原作者 Antigravity 已停写，旧候选与原证据不改。
+- **固定基准**：已确认设计 `ee4afd104a0c3ac1529b772b795653b901598272` v0.2 四件零改动；最新核实 main `8bb498fcbc0a756c7a4b7646b000cfb8c3680594`。实际产品源 `a26e44dd51f96e6dec1552a2e1935250218e1c9a`，后续仅证据及人读接入文档更新须经独立核定无运行影响。
+- **修正**：UNKNOWN cancel 时的撤权审计新正文/文件名泄漏；保全等待 Store 锁、原子提交和最后异步权限检查中的撤权/取消竞态；受限授权必带完整字节及权限/绑定纪元确认；summary 原字节、实际 Transport title；同纪元取消保稿、新纪元退役不回显、390 抽屉不溢出；精确 verified cancel 回执只结算对应执行槽、不改 publication UNKNOWN 或额度；重绑/全局连接失效后原派生上下文退休、旧提案不回填；Host 自动通知不再冒充真实用户原话。原件、原 Runtime/Store/观察流及个人连接禁用保持。
+- **完整证据**：[PM 报告](evidence/pm-second-review/report.md)、[独立 AC01–AC14/E01–E06/Demo/四原则矩阵](evidence/pm-second-review/final-independent/matrix.md)、[最终实际产品原图](evidence/pm-second-review/final-independent/user-gallery.md)；合成真实 Pi/MCP 链不等同真实模型或平台验收。
+- **检查身份**：最终源码 A26 的既有 Check [workflow_dispatch 46855974854](https://github.com/gadfly-hbo/OptraCall/actions/runs/46855974854) 为全量档，标准锁文件安装、`npm run check` 与 high 审计；实际为 **4473 总 / 4271 PASS / 0 FAIL / 202 SKIP**，typecheck/构建/stamp 与 high 审计成功（0 high/critical、2 moderate）。它不替代后续实际 PR head 与 main push 各自 CI。
+- **原失败保留**：A6 旧整库中断与 6 秒 IR 观察窗 FAIL、D424 4470 总 / 4268 PASS / 1 FAIL / 201 SKIP 的原 Test Host 10 秒启动超时，以及各独立反例原 FAIL 均在归档；同源码 DA08 单项 PASS 只作限定诊断，不回写完整通过。详细差异、源身份及夹具失败判别见报告与原日志。
+- **视觉差异**：任务卡片沿原 main 以“在 OptraCall 内完成”为主按钮、外派入口为次按钮；Demo 的主次相反。功能与抽屉确认按钮正常，独立核为非功能/安全阻断，但 AC13 视觉项保留待用户接受，不声称完全一致。
+- **后续门禁**：最终候选真实截图已展示，用户对截图及该主次差异的明确确认仍待取得；未开 PR、未合并，Issue 保持 Open。用户确认后再执行实际 PR head 全量 Check、获授权 squash 及 main push 全量 Check。真实 GitHub/LLM/企业资料、Mac 与设备部署为 NOT_RUN，无设备更新。
+- **默认与回退**：沿第 6 节默认 OFF/显式 enable/disable；关闭新外派保留有限 cancel/审计、普通合同和所有原件，不覆盖数据。

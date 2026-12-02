@@ -1,0 +1,360 @@
+{
+  "nextSlot": {
+    "authorized": true,
+    "workId": "669e1814-6cb8-418f-92b6-4d6037de8c8f"
+  },
+  "settled": {
+    "work": {
+      "workId": "20135609-76b1-433f-83b1-a5c7658ced91",
+      "projectId": "synthetic-project",
+      "taskId": "synthetic-task",
+      "revision": 1,
+      "summary": "合成审计工单",
+      "deliveryCriteria": "仅取消回执",
+      "inputs": [],
+      "grantId": "9bdd1be3-88e9-477d-9256-c89eee2daa60",
+      "grantVersion": 1,
+      "status": "cancelled",
+      "createdAt": "2026-12-02T08:59:34.365Z",
+      "updatedAt": "2026-12-02T08:59:34.365Z"
+    },
+    "stop": {
+      "stopRequestId": "stop-176",
+      "workId": "20135609-76b1-433f-83b1-a5c7658ced91",
+      "status": "confirmed",
+      "createdAt": "2026-12-02T08:59:34.365Z",
+      "updatedAt": "2026-12-02T08:59:34.365Z",
+      "kind": "cloud-control"
+    },
+    "publications": [
+      {
+        "operationId": "92551e77-a298-4386-a8dc-33042ee1c847",
+        "workId": "20135609-76b1-433f-83b1-a5c7658ced91",
+        "revision": 1,
+        "action": "issue-create",
+        "bodyHash": "e993992d37d9da8f6817edef4f4d1d48279ae8176ec5b02c5fb25a8b5275b9fa",
+        "status": "succeeded",
+        "createdAt": "2026-12-02T08:59:34.365Z",
+        "updatedAt": "2026-12-02T08:59:34.365Z",
+        "repositoryId": "synthetic-org/audit-probe",
+        "issueId": "801",
+        "submissionProcess": "432955:9eec8975-8eff-4760-931e-b90165c6c175"
+      },
+      {
+        "operationId": "b6331a9b-a58f-4b3d-9004-c6c0c27f0c0f",
+        "workId": "20135609-76b1-433f-83b1-a5c7658ced91",
+        "revision": 1,
+        "action": "issue-comment",
+        "bodyHash": "43da8bfe6437d8169ff7b336eca135822b702dd0a3e47f73d07a0a92413bd62e",
+        "status": "unknown",
+        "createdAt": "2026-12-02T08:59:34.365Z",
+        "updatedAt": "2026-12-02T08:59:34.365Z",
+        "control": {
+          "kind": "cancel",
+          "requestId": "cancel-unknown-176",
+          "requestHash": "3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "submissionProcess": "432955:9eec8975-8eff-4760-931e-b90165c6c175"
+      }
+    ]
+  },
+  "candidate": "d424e0cd8461f3ac0ac5068d66cd63dea0d3c970",
+  "synthetic": true,
+  "expected": "auditOnly true from start: bounded receipt/status audit, zero new delivery body reads and zero delivery/reference projection; no preservation/resume",
+  "result": {
+    "status": "succeeded",
+    "snapshot": {
+      "workId": "20135609-76b1-433f-83b1-a5c7658ced91",
+      "roundId": "b02d06d0-5a31-4d24-a821-8518e3071216",
+      "startedAt": "2026-12-02T08:59:34.365Z",
+      "finishedAt": "2026-12-02T08:59:34.365Z",
+      "pulledAt": "2026-12-02T08:59:34.365Z",
+      "cloudStateCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "cloudTipCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "trustDomain": "9a53c9b6860ba1ec12f2cfbf8a731017e9072d92138f7ced9ef2480b77c319a7",
+      "cloudSeq": 2,
+      "cloudAcceptedAt": "2026-12-02T08:59:34.365Z",
+      "phase": "cancelled",
+      "revision": 1,
+      "claim": null,
+      "proofStatus": "verified",
+      "deliveries": [],
+      "controlReceipts": [
+        {
+          "requestId": "cancel-unknown-176",
+          "requestHash": "3333333333333333333333333333333333333333333333333333333333333333",
+          "principal": "90001",
+          "outcome": "accepted",
+          "revision": 1
+        }
+      ],
+      "counts": {
+        "requests": 19,
+        "comments": 0,
+        "events": 0,
+        "saved": 0,
+        "duplicates": 0
+      }
+    },
+    "record": {
+      "workId": "20135609-76b1-433f-83b1-a5c7658ced91",
+      "lastAttempt": {
+        "roundId": "b02d06d0-5a31-4d24-a821-8518e3071216",
+        "status": "succeeded",
+        "startedAt": "2026-12-02T08:59:34.365Z",
+        "finishedAt": "2026-12-02T08:59:34.365Z",
+        "requests": 19
+      },
+      "lastSuccess": {
+        "workId": "20135609-76b1-433f-83b1-a5c7658ced91",
+        "roundId": "b02d06d0-5a31-4d24-a821-8518e3071216",
+        "startedAt": "2026-12-02T08:59:34.365Z",
+        "finishedAt": "2026-12-02T08:59:34.365Z",
+        "pulledAt": "2026-12-02T08:59:34.365Z",
+        "cloudStateCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cloudSeq": 2,
+        "cloudAcceptedAt": "2026-12-02T08:59:34.365Z",
+        "phase": "cancelled",
+        "revision": 1,
+        "claim": null,
+        "proofStatus": "verified",
+        "deliveries": [],
+        "counts": {
+          "requests": 19,
+          "comments": 0,
+          "events": 0,
+          "saved": 0,
+          "duplicates": 0
+        },
+        "cloudTipCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trustDomain": "9a53c9b6860ba1ec12f2cfbf8a731017e9072d92138f7ced9ef2480b77c319a7",
+        "controlReceipts": [
+          {
+            "requestId": "cancel-unknown-176",
+            "requestHash": "3333333333333333333333333333333333333333333333333333333333333333",
+            "principal": "90001",
+            "outcome": "accepted",
+            "revision": 1
+          }
+        ]
+      }
+    }
+  },
+  "requests": [
+    {
+      "at": "2026-12-02T08:59:34.418Z",
+      "auditChecks": 1,
+      "request": {
+        "repositoryId": "synthetic-org/audit-probe",
+        "tool": "issue_read",
+        "issueNumber": 801,
+        "method": "get",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.419Z",
+      "auditChecks": 1,
+      "request": {
+        "method": "state-ref",
+        "ref": "refs/heads/optracall-work-state",
+        "repositoryId": "synthetic-org/audit-probe",
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.419Z",
+      "auditChecks": 1,
+      "request": {
+        "method": "commit",
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "repositoryId": "synthetic-org/audit-probe",
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.419Z",
+      "auditChecks": 1,
+      "request": {
+        "method": "tree",
+        "sha": "41d4bfa49e8061b14d8776871f3a71302d22f86b",
+        "repositoryId": "synthetic-org/audit-probe",
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.419Z",
+      "auditChecks": 1,
+      "request": {
+        "method": "blob",
+        "sha": "4cd946c0d4991fcdfb75326d9c468ea2ac1ece7d",
+        "repositoryId": "synthetic-org/audit-probe",
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.420Z",
+      "auditChecks": 1,
+      "request": {
+        "method": "state-ref",
+        "ref": "refs/heads/optracall-work-state",
+        "repositoryId": "synthetic-org/audit-probe",
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.420Z",
+      "auditChecks": 1,
+      "request": {
+        "repositoryId": "synthetic-org/audit-probe",
+        "method": "protection",
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.420Z",
+      "auditChecks": 1,
+      "request": {
+        "repositoryId": "synthetic-org/audit-probe",
+        "method": "branch-rules",
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.420Z",
+      "auditChecks": 1,
+      "request": {
+        "method": "commit",
+        "sha": "d5094fc04dd220243e5840a14f87860032c0235f",
+        "repositoryId": "synthetic-org/audit-probe",
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.420Z",
+      "auditChecks": 1,
+      "request": {
+        "method": "tree",
+        "sha": "9952b9cee0599719e2a8f57cf668afa6b0614b4c",
+        "repositoryId": "synthetic-org/audit-probe",
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.420Z",
+      "auditChecks": 1,
+      "request": {
+        "method": "blob",
+        "sha": "59b4485097430933f7c9b8e425694ce7d034239f",
+        "repositoryId": "synthetic-org/audit-probe",
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.421Z",
+      "auditChecks": 1,
+      "request": {
+        "repositoryId": "synthetic-org/audit-probe",
+        "method": "commit",
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.421Z",
+      "auditChecks": 1,
+      "request": {
+        "repositoryId": "synthetic-org/audit-probe",
+        "method": "protection",
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.421Z",
+      "auditChecks": 1,
+      "request": {
+        "repositoryId": "synthetic-org/audit-probe",
+        "method": "branch-rules",
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.421Z",
+      "auditChecks": 1,
+      "request": {
+        "repositoryId": "synthetic-org/audit-probe",
+        "method": "run",
+        "runId": 55,
+        "attempt": 1,
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.421Z",
+      "auditChecks": 1,
+      "request": {
+        "repositoryId": "synthetic-org/audit-probe",
+        "method": "file",
+        "sha": "dddddddddddddddddddddddddddddddddddddddd",
+        "path": ".github/workflows/optracall-work-receiver.yml",
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.421Z",
+      "auditChecks": 1,
+      "request": {
+        "repositoryId": "synthetic-org/audit-probe",
+        "method": "file",
+        "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "path": ".github/workflows/optracall-work-receiver.yml",
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.421Z",
+      "auditChecks": 1,
+      "request": {
+        "repositoryId": "synthetic-org/audit-probe",
+        "method": "jobs",
+        "runId": 55,
+        "attempt": 1,
+        "page": 1,
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    },
+    {
+      "at": "2026-12-02T08:59:34.421Z",
+      "auditChecks": 1,
+      "request": {
+        "repositoryId": "synthetic-org/audit-probe",
+        "method": "job-logs",
+        "jobId": 56,
+        "tool": "github_evidence",
+        "hostContext": {}
+      }
+    }
+  ],
+  "auditChecks": 1,
+  "sensitiveBodies": 0,
+  "preserve": 0,
+  "resume": 0,
+  "newDeliveryFileInResponse": false
+}

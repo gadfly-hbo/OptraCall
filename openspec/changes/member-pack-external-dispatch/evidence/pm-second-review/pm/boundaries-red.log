@@ -1,0 +1,87 @@
+✖ restricted confirmation requires an exact preview from the current permission and binding epoch; missing legacy binding evidence stays masked (23.183798ms)
+✖ audit boundary: audit-with-unknown-cancel does not return/store new delivery references or resume the Agent (55.350049ms)
+✖ audit boundary: revoked-during-store-write does not return/store new delivery references or resume the Agent (33.944015ms)
+✖ audit boundary: revoked-between-comment-pages does not return/store new delivery references or resume the Agent (30.447921ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 301.44791
+
+✖ failing tests:
+
+test at tests/member-pack-external-boundaries.test.ts:23:1
+✖ restricted confirmation requires an exact preview from the current permission and binding epoch; missing legacy binding evidence stays masked (23.183798ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async file:///workspace/OptraCall-176-pm-final/tests/member-pack-external-boundaries.test.ts:40:5
+      at async temporary (file:///workspace/OptraCall-176-pm-final/tests/member-pack-external-boundaries.test.ts:20:9)
+      at async TestContext.<anonymous> (file:///workspace/OptraCall-176-pm-final/tests/member-pack-external-boundaries.test.ts:24:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { code: 'external_outbound_preview_mismatch' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/member-pack-external-boundaries.test.ts:57:3
+✖ audit boundary: audit-with-unknown-cancel does not return/store new delivery references or resume the Agent (55.350049ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at file:///workspace/OptraCall-176-pm-final/tests/member-pack-external-boundaries.test.ts:101:14
+      at async temporary (file:///workspace/OptraCall-176-pm-final/tests/member-pack-external-boundaries.test.ts:20:9)
+      at async TestContext.<anonymous> (file:///workspace/OptraCall-176-pm-final/tests/member-pack-external-boundaries.test.ts:58:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/member-pack-external-boundaries.test.ts:57:3
+✖ audit boundary: revoked-during-store-write does not return/store new delivery references or resume the Agent (33.944015ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at file:///workspace/OptraCall-176-pm-final/tests/member-pack-external-boundaries.test.ts:103:14
+      at async temporary (file:///workspace/OptraCall-176-pm-final/tests/member-pack-external-boundaries.test.ts:20:9)
+      at async TestContext.<anonymous> (file:///workspace/OptraCall-176-pm-final/tests/member-pack-external-boundaries.test.ts:58:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/member-pack-external-boundaries.test.ts:57:3
+✖ audit boundary: revoked-between-comment-pages does not return/store new delivery references or resume the Agent (30.447921ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  5 !== 1
+  
+      at file:///workspace/OptraCall-176-pm-final/tests/member-pack-external-boundaries.test.ts:101:14
+      at async temporary (file:///workspace/OptraCall-176-pm-final/tests/member-pack-external-boundaries.test.ts:20:9)
+      at async TestContext.<anonymous> (file:///workspace/OptraCall-176-pm-final/tests/member-pack-external-boundaries.test.ts:58:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

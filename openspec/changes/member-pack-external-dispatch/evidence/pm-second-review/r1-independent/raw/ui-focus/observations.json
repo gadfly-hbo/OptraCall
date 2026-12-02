@@ -1,0 +1,153 @@
+[
+  {
+    "width": 1440,
+    "height": 1000,
+    "theme": "light",
+    "initial": {
+      "id": "ed-summary",
+      "inert": 7
+    },
+    "sizes": {
+      "clientWidth": 540,
+      "scrollWidth": 540
+    },
+    "wrapForward": {
+      "tag": "BUTTON",
+      "label": "关闭抽屉"
+    },
+    "wrapBack": {
+      "text": "确认外派，范围内自主推进"
+    },
+    "returned": true,
+    "reopen": {
+      "summary": "零摘录外派独立审核",
+      "goal": ""
+    },
+    "retiredNotice": "先前草稿（标题：SYNTHETIC_OLD_DRAFT_SUMMARY_176）因权限或绑定纪元变更已保全退役，未自动回填旧建议；请按当前权限重新确认填写。"
+  },
+  {
+    "width": 1440,
+    "height": 1000,
+    "theme": "dark",
+    "initial": {
+      "id": "ed-summary",
+      "inert": 7
+    },
+    "sizes": {
+      "clientWidth": 540,
+      "scrollWidth": 540
+    },
+    "wrapForward": {
+      "tag": "BUTTON",
+      "label": "关闭抽屉"
+    },
+    "wrapBack": {
+      "text": "确认外派，范围内自主推进"
+    },
+    "returned": true,
+    "reopen": {
+      "summary": "零摘录外派独立审核",
+      "goal": ""
+    }
+  },
+  {
+    "width": 1024,
+    "height": 900,
+    "theme": "light",
+    "initial": {
+      "id": "ed-summary",
+      "inert": 7
+    },
+    "sizes": {
+      "clientWidth": 540,
+      "scrollWidth": 540
+    },
+    "wrapForward": {
+      "tag": "BUTTON",
+      "label": "关闭抽屉"
+    },
+    "wrapBack": {
+      "text": "确认外派，范围内自主推进"
+    },
+    "returned": true,
+    "reopen": {
+      "summary": "零摘录外派独立审核",
+      "goal": ""
+    }
+  },
+  {
+    "width": 1024,
+    "height": 900,
+    "theme": "dark",
+    "initial": {
+      "id": "ed-summary",
+      "inert": 7
+    },
+    "sizes": {
+      "clientWidth": 540,
+      "scrollWidth": 540
+    },
+    "wrapForward": {
+      "tag": "BUTTON",
+      "label": "关闭抽屉"
+    },
+    "wrapBack": {
+      "text": "确认外派，范围内自主推进"
+    },
+    "returned": true,
+    "reopen": {
+      "summary": "零摘录外派独立审核",
+      "goal": ""
+    }
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "initial": {
+      "id": "ed-summary",
+      "inert": 5
+    },
+    "sizes": {
+      "clientWidth": 390,
+      "scrollWidth": 540
+    },
+    "wrapForward": {
+      "tag": "BUTTON",
+      "label": "关闭抽屉"
+    },
+    "wrapBack": {
+      "text": "确认外派，范围内自主推进"
+    },
+    "returned": true,
+    "reopen": {
+      "summary": "零摘录外派独立审核",
+      "goal": ""
+    }
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "initial": {
+      "id": "ed-summary",
+      "inert": 5
+    },
+    "sizes": {
+      "clientWidth": 390,
+      "scrollWidth": 540
+    },
+    "wrapForward": {
+      "tag": "BUTTON",
+      "label": "关闭抽屉"
+    },
+    "wrapBack": {
+      "text": "确认外派，范围内自主推进"
+    },
+    "returned": true,
+    "reopen": {
+      "summary": "零摘录外派独立审核",
+      "goal": ""
+    }
+  }
+]

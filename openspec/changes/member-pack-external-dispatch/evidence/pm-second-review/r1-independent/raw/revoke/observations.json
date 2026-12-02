@@ -1,0 +1,286 @@
+{
+  "synthetic": true,
+  "candidate": "1d8ef0ddda33102fdca8c1bf57c73c80d0e36293",
+  "first": {
+    "status": 200,
+    "json": {
+      "summary": {
+        "projectId": "f0b435f7-0cda-4ac9-a425-69a60e631ba0",
+        "taskId": "002f9312-a2d2-4dcc-bc0b-efa06fdf37c2",
+        "internalChoice": null,
+        "works": [
+          {
+            "workId": "6499c32b-7929-49e5-94d3-dd058c85fdec",
+            "revision": 1,
+            "status": "authorized",
+            "summary": "历史工单，当前权限未核定",
+            "grantId": "b1d0a155-b226-49e0-be04-ebdad6315420",
+            "grantVersion": 1,
+            "createdAt": "2026-12-02T08:21:31.294Z",
+            "publications": [
+              {
+                "operationId": "a03ff510-8aa3-4bd6-95ed-d1b120dbca61",
+                "action": "issue-create",
+                "status": "succeeded",
+                "createdAt": "2026-12-02T08:21:33.097Z",
+                "updatedAt": "2026-12-02T08:21:33.137Z",
+                "issueId": "801"
+              },
+              {
+                "operationId": "05ccadd9-3c00-4af8-baeb-fe3d69e104bc",
+                "action": "issue-comment",
+                "status": "succeeded",
+                "createdAt": "2026-12-02T08:21:33.665Z",
+                "updatedAt": "2026-12-02T08:21:33.700Z",
+                "control": {
+                  "kind": "review",
+                  "requestId": "pm-929591db3901249f56417bda7ba2d87c491deaff8afa5774bf4637ca4b5d30a1",
+                  "requestHash": "2069f38b9be1087101735865470b93a03e84aa56d77caa7dc8fd42c8a79740bb",
+                  "intentId": "pm-929591db3901249f56417bda7ba2d87c491deaff8afa5774bf4637ca4b5d30a1"
+                },
+                "issueId": "801"
+              },
+              {
+                "operationId": "e38cdba2-1531-42a5-b739-822ba74756fa",
+                "action": "issue-comment",
+                "status": "succeeded",
+                "createdAt": "2026-12-02T08:24:34.521Z",
+                "updatedAt": "2026-12-02T08:24:34.560Z",
+                "control": {
+                  "kind": "cancel",
+                  "requestId": "pm-0eddeaafa5c12c10ebcfb8b883f47af8e97f9a19f6c8974c5e5194b351e0491a",
+                  "requestHash": "52abcd4266f1f9cb12dee704ba6a7cb77af8de5a57da011641738e413c12e1fb",
+                  "intentId": "pm-0eddeaafa5c12c10ebcfb8b883f47af8e97f9a19f6c8974c5e5194b351e0491a"
+                },
+                "issueId": "801"
+              }
+            ],
+            "claim": {
+              "claimId": "9d9132f8-f1bf-4fdc-bb92-1195650bf5be",
+              "principal": "90001",
+              "epoch": 1,
+              "leaseDeadline": "2026-12-02T09:21:33.309Z",
+              "status": "active",
+              "createdAt": "2026-12-02T08:21:33.312Z"
+            },
+            "deliveryCount": 1,
+            "reviewCount": 1,
+            "latestReview": {
+              "decision": "accepted",
+              "reason": "",
+              "createdAt": "2026-12-02T08:21:33.606Z"
+            },
+            "contentMasked": true,
+            "policyMatched": false,
+            "maskReason": "external_work_grant_revoked",
+            "protocol": "optracall-work/v2",
+            "autoResumeAllowed": true,
+            "cloudPull": null,
+            "deliveryPreservation": [],
+            "stopRequests": [
+              {
+                "stopRequestId": "e3caacd4-f4b7-8cf0-82f8-349756574342",
+                "workId": "6499c32b-7929-49e5-94d3-dd058c85fdec",
+                "status": "requested",
+                "createdAt": "2026-12-02T08:24:34.502Z",
+                "updatedAt": "2026-12-02T08:24:34.502Z",
+                "kind": "cloud-control"
+              }
+            ],
+            "publicationTemplate": null
+          }
+        ]
+      },
+      "pause": {
+        "projectId": "f0b435f7-0cda-4ac9-a425-69a60e631ba0",
+        "taskId": "002f9312-a2d2-4dcc-bc0b-efa06fdf37c2",
+        "reason": "member_pack_permission_revoked",
+        "pausedAt": "2026-12-02T08:24:34.562Z"
+      },
+      "pull": {
+        "mode": "manual",
+        "polling": false
+      },
+      "memberPackPolicy": {
+        "restricted": true,
+        "isConstructionOwner": false,
+        "allowed": false,
+        "reason": "external_work_grant_revoked",
+        "scopeMode": "deny-detail",
+        "enterpriseId": "be561e74-c9b5-4cb0-9352-724ad7585737",
+        "effectiveValidUntil": null,
+        "permissionDigest": "c8110006510cb889d7ae734626b85f83f7333e6e96ed9f51bae765b5f21ec249",
+        "bindingSelectionDigest": "5ada5b0b1d482991a7ad4398af44ddb00d33fbb0654e7899d942a9b116531d39",
+        "zeroExcerptOnly": true,
+        "hasHostBinding": true,
+        "bindingAccountId": "90001",
+        "bindingRepositories": [
+          "synthetic-org/independent-review"
+        ]
+      }
+    }
+  },
+  "second": {
+    "status": 200,
+    "json": {
+      "summary": {
+        "projectId": "f0b435f7-0cda-4ac9-a425-69a60e631ba0",
+        "taskId": "002f9312-a2d2-4dcc-bc0b-efa06fdf37c2",
+        "internalChoice": null,
+        "works": [
+          {
+            "workId": "6499c32b-7929-49e5-94d3-dd058c85fdec",
+            "revision": 1,
+            "status": "authorized",
+            "summary": "历史工单，当前权限未核定",
+            "grantId": "b1d0a155-b226-49e0-be04-ebdad6315420",
+            "grantVersion": 1,
+            "createdAt": "2026-12-02T08:21:31.294Z",
+            "publications": [
+              {
+                "operationId": "a03ff510-8aa3-4bd6-95ed-d1b120dbca61",
+                "action": "issue-create",
+                "status": "succeeded",
+                "createdAt": "2026-12-02T08:21:33.097Z",
+                "updatedAt": "2026-12-02T08:21:33.137Z",
+                "issueId": "801"
+              },
+              {
+                "operationId": "05ccadd9-3c00-4af8-baeb-fe3d69e104bc",
+                "action": "issue-comment",
+                "status": "succeeded",
+                "createdAt": "2026-12-02T08:21:33.665Z",
+                "updatedAt": "2026-12-02T08:21:33.700Z",
+                "control": {
+                  "kind": "review",
+                  "requestId": "pm-929591db3901249f56417bda7ba2d87c491deaff8afa5774bf4637ca4b5d30a1",
+                  "requestHash": "2069f38b9be1087101735865470b93a03e84aa56d77caa7dc8fd42c8a79740bb",
+                  "intentId": "pm-929591db3901249f56417bda7ba2d87c491deaff8afa5774bf4637ca4b5d30a1"
+                },
+                "issueId": "801"
+              },
+              {
+                "operationId": "e38cdba2-1531-42a5-b739-822ba74756fa",
+                "action": "issue-comment",
+                "status": "succeeded",
+                "createdAt": "2026-12-02T08:24:34.521Z",
+                "updatedAt": "2026-12-02T08:24:34.560Z",
+                "control": {
+                  "kind": "cancel",
+                  "requestId": "pm-0eddeaafa5c12c10ebcfb8b883f47af8e97f9a19f6c8974c5e5194b351e0491a",
+                  "requestHash": "52abcd4266f1f9cb12dee704ba6a7cb77af8de5a57da011641738e413c12e1fb",
+                  "intentId": "pm-0eddeaafa5c12c10ebcfb8b883f47af8e97f9a19f6c8974c5e5194b351e0491a"
+                },
+                "issueId": "801"
+              }
+            ],
+            "claim": {
+              "claimId": "9d9132f8-f1bf-4fdc-bb92-1195650bf5be",
+              "principal": "90001",
+              "epoch": 1,
+              "leaseDeadline": "2026-12-02T09:21:33.309Z",
+              "status": "active",
+              "createdAt": "2026-12-02T08:21:33.312Z"
+            },
+            "deliveryCount": 1,
+            "reviewCount": 1,
+            "latestReview": {
+              "decision": "accepted",
+              "reason": "",
+              "createdAt": "2026-12-02T08:21:33.606Z"
+            },
+            "contentMasked": true,
+            "policyMatched": false,
+            "maskReason": "external_work_grant_revoked",
+            "protocol": "optracall-work/v2",
+            "autoResumeAllowed": true,
+            "cloudPull": {
+              "lastSuccess": null,
+              "lastAttempt": {
+                "roundId": "3edb32b4-7640-46e2-a0a3-ab5dee0b48bb",
+                "status": "failed",
+                "startedAt": "2026-12-02T08:24:34.971Z",
+                "finishedAt": "2026-12-02T08:24:34.983Z",
+                "reason": "connector_failed",
+                "requests": 1
+              },
+              "preserve": null
+            },
+            "deliveryPreservation": [],
+            "stopRequests": [
+              {
+                "stopRequestId": "e3caacd4-f4b7-8cf0-82f8-349756574342",
+                "workId": "6499c32b-7929-49e5-94d3-dd058c85fdec",
+                "status": "requested",
+                "createdAt": "2026-12-02T08:24:34.502Z",
+                "updatedAt": "2026-12-02T08:24:34.502Z",
+                "kind": "cloud-control"
+              }
+            ],
+            "publicationTemplate": null
+          }
+        ]
+      },
+      "pause": {
+        "projectId": "f0b435f7-0cda-4ac9-a425-69a60e631ba0",
+        "taskId": "002f9312-a2d2-4dcc-bc0b-efa06fdf37c2",
+        "reason": "member_pack_permission_revoked",
+        "pausedAt": "2026-12-02T08:24:35.029Z"
+      },
+      "pull": {
+        "mode": "manual",
+        "polling": false
+      },
+      "memberPackPolicy": {
+        "restricted": true,
+        "isConstructionOwner": false,
+        "allowed": false,
+        "reason": "external_work_grant_revoked",
+        "scopeMode": "deny-detail",
+        "enterpriseId": "be561e74-c9b5-4cb0-9352-724ad7585737",
+        "effectiveValidUntil": null,
+        "permissionDigest": "c8110006510cb889d7ae734626b85f83f7333e6e96ed9f51bae765b5f21ec249",
+        "bindingSelectionDigest": "5ada5b0b1d482991a7ad4398af44ddb00d33fbb0654e7899d942a9b116531d39",
+        "zeroExcerptOnly": true,
+        "hasHostBinding": true,
+        "bindingAccountId": "90001",
+        "bindingRepositories": [
+          "synthetic-org/independent-review"
+        ]
+      }
+    }
+  },
+  "resume": {
+    "status": 403,
+    "json": {
+      "code": "external_profile_forbidden",
+      "message": "请求未完成，请检查输入或本地服务后重试。"
+    }
+  },
+  "pull": {
+    "status": 200,
+    "json": {
+      "pull": {
+        "status": "failed",
+        "reason": "connector_failed",
+        "record": {
+          "workId": "6499c32b-7929-49e5-94d3-dd058c85fdec",
+          "lastAttempt": {
+            "roundId": "3edb32b4-7640-46e2-a0a3-ab5dee0b48bb",
+            "status": "failed",
+            "startedAt": "2026-12-02T08:24:34.971Z",
+            "finishedAt": "2026-12-02T08:24:34.983Z",
+            "reason": "connector_failed",
+            "requests": 1
+          }
+        },
+        "requests": 1
+      }
+    }
+  },
+  "taskHasPriorReviewReason": false,
+  "cancelCallCount": 1,
+  "cancelBodies": [
+    "发布者请求取消外派。\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"cancel\",\"workId\":\"6499c32b-7929-49e5-94d3-dd058c85fdec\",\"revision\":1,\"requestId\":\"pm-0eddeaafa5c12c10ebcfb8b883f47af8e97f9a19f6c8974c5e5194b351e0491a\",\"principal\":\"90001\"}\n```"
+  ]
+}

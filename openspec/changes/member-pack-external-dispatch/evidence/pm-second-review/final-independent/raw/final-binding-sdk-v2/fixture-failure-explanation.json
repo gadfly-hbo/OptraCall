@@ -1,0 +1,8 @@
+{
+  "candidate": "a26e44dd51f96e6dec1552a2e1935250218e1c9a",
+  "classification": "independent synthetic upstream fixture returned mismatched second issue number/url",
+  "originalLog": "../final-binding-sdk-v2.log",
+  "observed": "First fixture run consumed issue801; same Host second run returned number802 but constant /issues/801 URL. Actual original Pi publish result UNKNOWN dispatched=true; original Store correctly refused claim because no succeeded publication. The prior UNKNOWN work is preserved and is not replayed.",
+  "fixtureSource": "scripts/final-binding-product-host.mjs issue_write result number:nextIssue++ with URL /issues/801",
+  "next": "New fixture Host/data root with internally matching dynamic issue/comment identifiers; new task/work with new confirmation. No product/SDK/assertion/timeout changes."
+}

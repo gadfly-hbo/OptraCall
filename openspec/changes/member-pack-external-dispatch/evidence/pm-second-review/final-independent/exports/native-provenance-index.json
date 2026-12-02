@@ -1,0 +1,19 @@
+{
+  "method": "Read-only exact original native started receipts and matching user messages, selected by synthetic audit markers; credential keys recursively redacted. No live runtime directory copied.",
+  "sources": [
+    {
+      "source": "/workspace/issue176-pm-final-independent/raw/fixed-binding-epoch-product/data/projects/7dd8fd57-9242-486f-8915-439a4021fb01/tasks/6edb6aa7-e10e-4625-ba72-758c321cd942/sessions/2026-12-02T09-39-08-805Z_01a2361f-4583-704e-88f3-b32304f1631e.jsonl",
+      "sourceBytes": 107139,
+      "sourceSha256": "77ce1745c26032a6676bfe4721dcd422a61a5363f0a2678984136591a31c3a1a",
+      "export": "exports/fixed-binding-epoch-sdk/native-quote-provenance.jsonl",
+      "selectedEntries": 2
+    },
+    {
+      "source": "/workspace/issue176-pm-final-independent/raw/final-binding-product-v3/data/projects/02b74eb9-0f7b-4e1f-97ac-e0c42ce852e7/tasks/a3c5ce35-9463-45c7-8cb5-04fa1be62ae4/sessions/2026-12-02T09-59-53-281Z_01a23632-42c0-71d0-a507-7b2b74ba3684.jsonl",
+      "sourceBytes": 119133,
+      "sourceSha256": "c128a9c5142967c0792dcecbd2689803d9d1aff007982dc7c9500255cd818672",
+      "export": "exports/final-binding-sdk-v5/native-quote-provenance.jsonl",
+      "selectedEntries": 4
+    }
+  ]
+}

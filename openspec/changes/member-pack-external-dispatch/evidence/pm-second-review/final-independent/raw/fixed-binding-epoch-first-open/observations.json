@@ -1,0 +1,31 @@
+{
+  "candidate": "ba540551117f76d28e5e98e05738494cdf22a24e",
+  "taskId": "c2e20a22-38ac-4857-a3f2-0aa33431c12b",
+  "bindingRevisions": [
+    1,
+    2
+  ],
+  "firstOpen": {
+    "summary": "首次打开旧绑定建议复核",
+    "goal": ""
+  },
+  "openAcrossRemoteChange": {
+    "summary": "",
+    "goal": "",
+    "optionsReadsBefore": 1,
+    "optionsReadsAfter": 3,
+    "retiredNotice": [
+      "先前草稿已在本次会话中保留并退役；权限或绑定已变化，旧内容不会回填，请按当前权限重新填写。"
+    ]
+  },
+  "freshCurrentProposal": {
+    "summary": "SYNTHETIC_NEW_BINDING_PROPOSAL_176",
+    "goal": "SYNTHETIC_NEW_BINDING_GOAL_176",
+    "nativeTimestamp": 1796204319611,
+    "nativeTimestampType": "number",
+    "contextStartAt": 1796204317181,
+    "cardIncludesNewTitle": true,
+    "sourceContainsOldProposal": false
+  },
+  "afterFirstSnapshotContainsOldProposal": false
+}

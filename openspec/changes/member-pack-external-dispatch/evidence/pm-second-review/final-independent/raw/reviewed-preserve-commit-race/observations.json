@@ -1,0 +1,51 @@
+{
+  "candidate": "6df2dbacc04281fb86924648f01ac36279148ae5",
+  "sourceHashes": {
+    "external-cloud-preserve.ts": "42e8085988c07b551a65067a1c2c808092437fc4a68b273b9d83e4828a17680a",
+    "external-work-store.ts": "bb69b3e3021f5ecb9c0b18fa21f0e3d9c6ab8a30e5844479881db14e176bc990"
+  },
+  "synthetic": true,
+  "layer": "original preserve + original Store public transaction lock, no SDK/source/method replacement",
+  "results": [
+    {
+      "mode": "body",
+      "revokedBeforeStoreLockReleased": true,
+      "checks": 5,
+      "report": {
+        "processed": [
+          {
+            "deliveryId": "a0b5787b-e39c-41b9-8ef3-c3d52dea9b7f",
+            "preservation": "failed",
+            "reason": "external_profile_forbidden",
+            "files": 0,
+            "bytes": 0
+          }
+        ]
+      },
+      "storedNewBody": false,
+      "storedDeliveryCount": 0,
+      "newFileBytesStillOnDisk": null,
+      "rows": []
+    },
+    {
+      "mode": "file",
+      "revokedBeforeStoreLockReleased": true,
+      "checks": 12,
+      "report": {
+        "processed": [
+          {
+            "deliveryId": "1495945c-0b6d-40de-bef3-a9e683633b4e",
+            "preservation": "failed",
+            "reason": "save_failed",
+            "files": 0,
+            "bytes": 0
+          }
+        ]
+      },
+      "storedNewBody": false,
+      "storedDeliveryCount": 0,
+      "newFileBytesStillOnDisk": null,
+      "rows": []
+    }
+  ]
+}

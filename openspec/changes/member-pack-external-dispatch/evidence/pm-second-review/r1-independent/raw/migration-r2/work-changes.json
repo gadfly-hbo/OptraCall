@@ -1,0 +1,12 @@
+[
+  {
+    "key": "status",
+    "before": "authorized",
+    "after": "cancelled"
+  },
+  {
+    "key": "updatedAt",
+    "before": "2026-12-02T08:14:41.405Z",
+    "after": "2026-12-02T08:14:41.469Z"
+  }
+]
