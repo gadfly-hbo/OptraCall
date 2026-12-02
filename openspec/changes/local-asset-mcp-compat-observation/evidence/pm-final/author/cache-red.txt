@@ -1,0 +1,29 @@
+✖ #168 PM: explicit Host refresh retries partial historical coverage after a native fixture recovers (15608.239952ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18147.746669
+
+✖ failing tests:
+
+test at tests/local-asset-mcp-observation-coverage.test.ts:110:1
+✖ #168 PM: explicit Host refresh retries partial historical coverage after a native fixture recovers (15608.239952ms)
+  AssertionError [ERR_ASSERTION]: explicit refresh must reconsider partial coverage without requiring Host restart
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///workspace/OptraCall-168-pm-final/tests/local-asset-mcp-observation-coverage.test.ts:145:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -190,6 +190,7 @@ export type ExternalDispatchSettings = {
       scannedSessions: number;
       totalSessions: number;
       unscannedSessions: number;
+      unreadableSessions?: number;
       truncatedReason?: 'file_budget_exhausted' | 'byte_budget_exhausted';
     };
     tools?: string[];

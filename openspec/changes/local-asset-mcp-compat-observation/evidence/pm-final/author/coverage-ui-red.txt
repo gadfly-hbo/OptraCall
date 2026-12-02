@@ -1,0 +1,28 @@
+✖ I168 PM F3 settings ③: unreadable history is unknown, with no invented budget exhaustion (77.152303ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 219.998945
+
+✖ failing tests:
+
+test at tests/external-settings-v2-ui.test.ts:376:1
+✖ I168 PM F3 settings ③: unreadable history is unknown, with no invented budget exhaustion (77.152303ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /1 个未能可靠读取/. Input:
+  
+  '外派与执行方式沿已有连接设置；本地 MCP 由产品自动管理，日常不填写技术字段。核心未配置不阻断内部任务。GitHub 外派连接未配置尚未连接 GitHub（未配置）。尚不能发布外派；内部工作和本地 MCP 不受影响。本页不输入真实令牌；连接与核验沿既有服务连接流程。GitHub 云端接单器未配置仓库维护者一次性安装受审接单工作流与可信状态存储/保护，核对权限和 Actions 额度。启用后本机关闭也可接单。本地仅按用户点击拉取；没有状态轮询，也不要求填写证书或端口。一次性接入由维护者完成，产品不提供安装/权限变更按钮；未证明就绪前绝不标就绪。本地语义与分析资产 MCP历史范围未扫全（状态未知）Host 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。本次有界只读扫描已核查 0 / 1 个历史会话，因达到文件数量读取预算尚余 1 个未扫描，不能断定全局无本地 MCP 记录；未自动放宽读取预算。刷新状态创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。后续范围 · 仅说明，不可启用WorkBuddy 自动触发本期延期，不提供启用开关；纯 GitHub 外派不受影响。第三方访问本地/远端资产 MCP远端 MCP 入口：不可用（本期延期）；后续接入并联调，本期不提供可调用地址。云端资产库/同步仅后续说明；云端接单不持有原资产库。飞书/邮箱完整外派仅后续说明；本期外派渠道只有 GitHub Issue。远程 Skill 计算仅后续说明；Skill 执行仍在本地 Pi 原运行时。正式资产写入仍走原业务候选/核定/发布流程；外部交付不直接成为正式资产。以上各项本期均不能在产品内启用；没有任何可启用开关。'
+  
+      at TestContext.<anonymous> (file:///workspace/OptraCall-168-pm-final/tests/external-settings-v2-ui.test.ts:387:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '外派与执行方式沿已有连接设置；本地 MCP 由产品自动管理，日常不填写技术字段。核心未配置不阻断内部任务。GitHub 外派连接未配置尚未连接 GitHub（未配置）。尚不能发布外派；内部工作和本地 MCP 不受影响。本页不输入真实令牌；连接与核验沿既有服务连接流程。GitHub 云端接单器未配置仓库维护者一次性安装受审接单工作流与可信状态存储/保护，核对权限和 Actions 额度。启用后本机关闭也可接单。本地仅按用户点击拉取；没有状态轮询，也不要求填写证书或端口。一次性接入由维护者完成，产品不提供安装/权限变更按钮；未证明就绪前绝不标就绪。本地语义与分析资产 MCP历史范围未扫全（状态未知）Host 自动管理：随原任务会话启动，绑定当前任务已有读取资格；无端口/证书配置，无需外派领取。本次有界只读扫描已核查 0 / 1 个历史会话，因达到文件数量读取预算尚余 1 个未扫描，不能断定全局无本地 MCP 记录；未自动放宽读取预算。刷新状态创建和发布仍走原业务流程；本地 MCP 只提供内部读取，不向第三方开放。后续范围 · 仅说明，不可启用WorkBuddy 自动触发本期延期，不提供启用开关；纯 GitHub 外派不受影响。第三方访问本地/远端资产 MCP远端 MCP 入口：不可用（本期延期）；后续接入并联调，本期不提供可调用地址。云端资产库/同步仅后续说明；云端接单不持有原资产库。飞书/邮箱完整外派仅后续说明；本期外派渠道只有 GitHub Issue。远程 Skill 计算仅后续说明；Skill 执行仍在本地 Pi 原运行时。正式资产写入仍走原业务候选/核定/发布流程；外部交付不直接成为正式资产。以上各项本期均不能在产品内启用；没有任何可启用开关。',
+    expected: /1 个未能可靠读取/,
+    operator: 'match',
+    diff: 'simple'
+  }

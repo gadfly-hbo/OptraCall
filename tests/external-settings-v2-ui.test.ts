@@ -373,4 +373,22 @@ test('I168 R1 F3 settings ③: incomplete bounded scan renders unknown state hon
   } finally { ui2.close(); }
 });
 
+test('I168 PM F3 settings ③: unreadable history is unknown, with no invented budget exhaustion', async () => {
+  const settings = baseSettings({ localMcp: {
+    observedAt: '2026-12-02T00:00:00.000Z', lifecycle: 'unknown', source: 'native-history',
+    scanCoverage: { complete: false, scannedSessions: 0, totalSessions: 1, unscannedSessions: 1, unreadableSessions: 1 },
+  } });
+  const h = await harness(async () => Response.json(settings));
+  const ui = h.mount(h.ExternalDispatchSettings, {});
+  try {
+    await ui.settle();
+    const body = ui.text();
+    assert.match(body, /状态未知/);
+    assert.match(body, /1 个未能可靠读取/);
+    assert.ok(!body.includes('尚无会话记录'));
+    assert.ok(!body.includes('因达到'));
+    assert.ok(!body.includes('运行中（最近任务会话）'));
+  } finally { ui.close(); }
+});
+
 

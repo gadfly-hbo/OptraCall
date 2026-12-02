@@ -36,3 +36,10 @@
 - **Agent 自主执行**：不强迫直调或禁用 `codemode`，不代 Agent 猜 `action`/`target`/`version`，将清晰校验与 MCP 错误返回给原 Pi 由 Agent 自主修正。
 - **优先复用 Pi 已有能力**：复用官方 `before_provider_request`、`tool_call`/`tool_result` 钩子、`appendCustomEntry` 与 `McpClient`/`McpServer`，不修改官方包。
 - **减少人的操作**：不新增技术必填项、不新增逐条失败审批，设置页第三卡提供只读刷新查看最新状态。
+
+
+## PM二审F3收口（从R1候选ec141续接）
+
+保持原T1–T5与已冻结设置骨架，不新增权限/页面/审批。安全快照拒绝、损坏/未完整写入/缺失native均不能计为成功扫描：`scannedSessions`只计可靠读完的会话，`unreadableSessions`是`unscannedSessions`内的未能可靠核查子集；无已证观测返回unknown，已证命中附partial，不宣称全局最近。路径验证提前拒绝也消耗一次文件尝试，默认20次/50MiB不放宽，Abort继续传播，原文件不修补或改写。UI区分未能可靠读取与真实预算耗尽，不泄漏路径/正文。
+
+部分native历史命中不视作重建完成；用户已有“刷新状态”GET在同一预算内重新核查partial范围，文件恢复后无需重启Host即可更新观测。完整历史与活会话仍复用原缓存/生命周期，保留已证原件，不后台轮询或调用模型。

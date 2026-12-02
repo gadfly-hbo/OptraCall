@@ -105,3 +105,13 @@
   - `npm audit --audit-level=high` → **exit `1`（范围外既有锁文件新增上游公告）**：`ws 8.0.0 - 8.22.2`（`GHSA-37g9-w4hg-h9qr`，高危）为既有锁文件传递依赖的新增公告；本单未改动 `package.json` / `package-lock.json`，按规范不擅自升降依赖或改写 overrides，如实上报 PM。
   - 官方依赖：`@earendil-works/pi-coding-agent@1.4.0`、`@modelcontextprotocol/sdk@1.32.2` 原包未改。
 - **真实产品截图证据**：见 [`evidence/r1/shots/`](evidence/r1/shots/)（真实编译产物 + 隔离 loopback Host，覆盖 1440 / 1024 / 390 亮暗模式下的 `unknown` 不完整扫描态与 `historical-partial` 部分扫描历史态）；PR 前用户截图确认仍待 PM 复核后组织。
+
+
+## 7. PM二审接手与收口（进行中）
+
+用户已要求二审及接手修复；PM按[7332386073](https://github.com/gadfly-hbo/OptraCall/issues/168#issuecomment-7332386073)从完整R1 `ec141eceec0eb4433a479d086fcd3b3e1a8f9297`另树`codex/issue-168-pm-final`续接，原作者停写，不再第三次领取。非作者二审确认F1 wire/SDK接受集合与F2真实run/turn重号计数符合预期；F3尚有两项因果反例，原R1和首审记录保留：
+
+- F3a：同native原有client/server=1，追加不完整尾部后安全快照拒绝，扫描却返回null。PM新增永久coverage测试保留5FAIL/1PASS RED，并保留设置UI错误预算文案的RED。现将拒读归未可靠核查，保留原保护/预算和取消，增加缺失/坏JSON/UTF8/链接拒绝/部分成功/提前路径拒绝预算等回归。
+- F3b：真实Host GET对部分历史命中缓存不重核，源文件恢复后刷新仍旧值，重启才更新。PM永久Host测试保留1→2断言RED；只让partial历史在已有GET同预算重核，未新增后台工作或第二Store。测试为真实Host入口＋合成native元数据，无真实模型调用，不把合成计数当真实业务调用。
+- PM现有GREEN：7个coverage/Host测试＋10个设置测试共17PASS/0FAIL，typecheck PASS；正式日志在`evidence/pm-final/author/`归档。四原则、官方Pi1.4.0/MCP1.32.2、Interface v3、原owner/profile及真实GLM NOT_RUN不变。
+- 全量/最终独立复核/真实产品新状态三宽亮暗与用户截图确认仍待执行；不把旧原图或定向PASS当新候选完整验收。新的公共ws高危审计已分[维护#177](https://github.com/gadfly-hbo/OptraCall/issues/177)，本功能单不混锁文件修正。

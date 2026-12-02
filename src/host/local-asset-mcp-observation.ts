@@ -11,6 +11,8 @@ export type LocalAssetMcpScanCoverage = {
   scannedSessions: number;
   totalSessions: number;
   unscannedSessions: number;
+  /** Included in unscannedSessions: attempted, but not safely verified. */
+  unreadableSessions?: number;
   truncatedReason?: LocalAssetMcpScanTruncatedReason;
 };
 
@@ -181,6 +183,7 @@ export async function findLatestLocalAssetMcpObservation(
   let latest: LocalAssetMcpObservation | null = null;
   let latestTime = -Infinity;
   let scannedSessions = 0;
+  let unreadableSessions = 0;
   let truncatedReason: LocalAssetMcpScanTruncatedReason | undefined;
 
   for (const { project, task } of candidates) {
@@ -200,13 +203,21 @@ export async function findLatestLocalAssetMcpObservation(
         { signal: options.signal, budget },
       );
     } catch (error) {
+      options.signal?.throwIfAborted();
+      if (error instanceof Error && error.name === 'AbortError') throw error;
       if (error instanceof NativeSnapshotError && (error.code === 'native_snapshot_budget_exhausted' || error.code === 'native_snapshot_too_large')) {
         // readNativeSessionSnapshot decrements budget.files before checking file size against budget.bytes.
         truncatedReason ??= filesBefore < 1 ? 'file_budget_exhausted' : 'byte_budget_exhausted';
         continue;
       }
-      scannedSessions += 1;
+      // A rejected, changing, damaged or missing native file is not an empty
+      // verified session. Keep the reader's safety refusal and expose the gap.
+      unreadableSessions += 1;
       continue;
+    } finally {
+      // Path validation can reject before the reader spends its file slot.
+      // Such attempts must remain bounded too, without charging twice.
+      budget.files = Math.min(budget.files, filesBefore - 1);
     }
     scannedSessions += 1;
     const found = extractLocalAssetMcpObservation(snapshot.entries, project.id, task.id);
@@ -226,6 +237,7 @@ export async function findLatestLocalAssetMcpObservation(
     scannedSessions,
     totalSessions,
     unscannedSessions,
+    ...(unreadableSessions ? { unreadableSessions } : {}),
     ...(truncatedReason ? { truncatedReason } : {}),
   };
 

@@ -2600,10 +2600,15 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
           }
           return { ...lastLocalAssetMcpObservation, lifecycle: 'live' };
         }
-        return {
-          ...lastLocalAssetMcpObservation,
-          lifecycle: lastLocalAssetMcpObservation.source === 'native-history' ? 'historical' : 'closed',
-        };
+        if (lastLocalAssetMcpObservation.scanCoverage?.complete !== false) {
+          return {
+            ...lastLocalAssetMcpObservation,
+            lifecycle: lastLocalAssetMcpObservation.source === 'native-history' ? 'historical' : 'closed',
+          };
+        }
+        // A partial historical hit is not a completed reconstruction. An
+        // explicit settings refresh rechecks that range with the same budget;
+        // keep the proven observation cached until a newer one is verified.
       }
     }
     const reconstructed = await findLatestLocalAssetMcpObservation(allProjects);

@@ -80,7 +80,7 @@ export function ExternalDispatchSettings() {
     ? localMcp.failure
       ? { label: '未就绪', tone: 'red' as const }
       : localMcp.lifecycle === 'unknown'
-        ? { label: '历史范围未扫全（状态未知）', tone: 'amber' as const }
+        ? { label: localMcp.scanCoverage?.unreadableSessions ? '历史记录未完整核查（状态未知）' : '历史范围未扫全（状态未知）', tone: 'amber' as const }
         : localMcp.lifecycle === 'closed'
           ? { label: '会话已关闭（保留历史记录）', tone: 'gray' as const }
           : localMcp.lifecycle === 'historical'
@@ -149,7 +149,9 @@ export function ExternalDispatchSettings() {
               : localMcp.lifecycle === 'unknown'
                 ? <>
                     <p className="ed-callout amber section-space" data-tone="amber" role="status">
-                      本次有界只读扫描已核查 {localMcp.scanCoverage?.scannedSessions ?? 0} / {localMcp.scanCoverage?.totalSessions ?? 0} 个历史会话，因达到{scanBudgetText(localMcp.scanCoverage?.truncatedReason)}尚余 {localMcp.scanCoverage?.unscannedSessions ?? 0} 个未扫描，不能断定全局无本地 MCP 记录；未自动放宽读取预算。
+                      {localMcp.scanCoverage?.unreadableSessions
+                        ? <>本次有界只读扫描已核查 {localMcp.scanCoverage.scannedSessions} / {localMcp.scanCoverage.totalSessions} 个历史会话，尚有 {localMcp.scanCoverage.unscannedSessions} 个未完成核查，其中 {localMcp.scanCoverage.unreadableSessions} 个未能可靠读取{localMcp.scanCoverage.truncatedReason ? `，其余范围受${scanBudgetText(localMcp.scanCoverage.truncatedReason)}限制` : ''}；不能断定全局无本地 MCP 记录，未自动修复原文件或放宽安全限制。</>
+                        : <>本次有界只读扫描已核查 {localMcp.scanCoverage?.scannedSessions ?? 0} / {localMcp.scanCoverage?.totalSessions ?? 0} 个历史会话，因达到{scanBudgetText(localMcp.scanCoverage?.truncatedReason)}尚余 {localMcp.scanCoverage?.unscannedSessions ?? 0} 个未扫描，不能断定全局无本地 MCP 记录；未自动放宽读取预算。</>}
                     </p>
                     <button type="button" className="text-button section-space" onClick={() => setNonce(value => value + 1)}>刷新状态</button>
                   </>
@@ -161,7 +163,7 @@ export function ExternalDispatchSettings() {
                       {localMcp.validationFailures !== undefined && <div><dt>参数校验</dt><dd>校验失败 {localMcp.validationFailures} 次（未进入本地 MCP）</dd></div>}
                       {(localMcp.directCalls !== undefined || localMcp.codemodeCalls !== undefined) && <div><dt>调用方式</dt><dd>直接调用 {localMcp.directCalls ?? 0} 次 · codemode {localMcp.codemodeCalls ?? 0} 次</dd></div>}
                       <div><dt>来源</dt><dd>{localMcpSourceText}</dd></div>
-                      {localMcp.scanCoverage && !localMcp.scanCoverage.complete && <div><dt>扫描范围</dt><dd>已核查 {localMcp.scanCoverage.scannedSessions} / {localMcp.scanCoverage.totalSessions} 个历史会话（余 {localMcp.scanCoverage.unscannedSessions} 个未扫，仅代表已扫范围内最近记录）</dd></div>}
+                      {localMcp.scanCoverage && !localMcp.scanCoverage.complete && <div><dt>扫描范围</dt><dd>已核查 {localMcp.scanCoverage.scannedSessions} / {localMcp.scanCoverage.totalSessions} 个历史会话（{localMcp.scanCoverage.unreadableSessions ? <>余 {localMcp.scanCoverage.unscannedSessions} 个未完成核查，其中 {localMcp.scanCoverage.unreadableSessions} 个未能可靠读取，仅代表已核查范围内最近记录</> : <>余 {localMcp.scanCoverage.unscannedSessions} 个未扫，仅代表已扫范围内最近记录</>}）</dd></div>}
                       <div><dt>最近记录</dt><dd>{localTime(localMcp.observedAt)}</dd></div>
                     </dl>
                     <button type="button" className="text-button section-space" onClick={() => setNonce(value => value + 1)}>刷新状态</button>
