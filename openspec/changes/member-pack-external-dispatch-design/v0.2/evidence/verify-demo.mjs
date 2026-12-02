@@ -68,6 +68,15 @@ await check('UNKNOWN cancel blocks retry; definite no-submit can explicitly retr
 await check('UNKNOWN publication cannot repeat; pull can find original receipt without resend',async()=>{
  await reset();await authorize();await page.selectOption('#outcome','unknown');await page.click('#sim-publish');await page.click('#sim-publish');assert.ok((await page.locator('#notice').textContent()).includes('不自动重发'));await page.selectOption('#outcome','sent');await page.click('#pull');assert.ok((await page.locator('#work-status').textContent()).includes('已发布'));
 });
+await check('regrant never reloads retired high-permission draft',async()=>{
+ await reset();await page.click('#open');await page.fill('#f-goal','OLD_HIGH_PERMISSION_DRAFT_MARKER');await page.click('#cancel');await page.click('#sim-revoke');await page.selectOption('#scenario','ready');await page.click('#open');assert.ok(!(await page.inputValue('#f-goal')).includes('OLD_HIGH_PERMISSION_DRAFT_MARKER'));assert.ok(!(await page.locator('#preview').textContent()).includes('OLD_HIGH_PERMISSION_DRAFT_MARKER'));
+});
+await check('repeat revoke cannot retry UNKNOWN or definite-failure cancel',async()=>{
+ for(const outcome of ['unknown','failed']){await reset();await publish();await page.selectOption('#outcome',outcome);await page.click('#sim-revoke');const before=await page.locator('#work-status').textContent();const control=await page.locator('#control-body').textContent();await page.selectOption('#outcome','sent');await page.click('#sim-revoke');assert.equal(await page.locator('#work-status').textContent(),before);assert.equal(await page.locator('#control-body').textContent(),control);await page.click('#pull');assert.ok(!(await page.locator('#work-status').textContent()).includes('云端已确认取消'));}
+});
+await check('revoke after UNKNOWN publication audits original anchor then cancels without body/resume',async()=>{
+ await reset();await authorize();await page.selectOption('#outcome','unknown');await page.click('#sim-publish');await page.click('#sim-revoke');await page.click('#pull');assert.ok((await page.locator('.main').textContent()).includes('仍UNKNOWN'));assert.equal(await page.locator('#control-body').count(),0);await page.selectOption('#outcome','sent');await page.click('#pull');assert.ok((await page.locator('.main').textContent()).includes('仅找到原发布回执'));assert.equal(await page.locator('#frozen-body').count(),0);assert.ok(await page.locator('#review-accept').isDisabled());assert.equal(await page.locator('#control-body').textContent(),renderExternalWorkControl(fixture().grant,fixture().work).body);await page.click('#pull');assert.ok((await page.locator('#work-status').textContent()).includes('云端已确认取消'));
+});
 await check('three widths x two themes x all pages/drawer have no document overflow',async()=>{
  for(const [w,h] of [[1440,1000],[1024,900],[390,844]])for(const theme of ['light','dark']){
  await page.setViewportSize({width:w,height:h});await reset();if(theme==='dark')await page.click('#theme');

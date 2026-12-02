@@ -1,0 +1,163 @@
+{
+  "candidate": "0a1d8182c9dc1e553f88d35a8601b65349729b5e",
+  "status": "",
+  "changedCount": 57,
+  "outsideDesign": [],
+  "originalFiles": [
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/counterexamples/reproduce-counterexamples.ts",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/demo-guide.md",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/baseline-external-agent-port-host.txt",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/browser/01-task-b1-1440-light.png",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/browser/02-drawer-b1-1440-light.png",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/browser/02b-drawer-preview-1440-light.png",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/browser/03-external-revoked-1440-light.png",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/browser/04-option-a-blocked-1440-light.png",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/browser/05-drawer-b2-allowlist-warning-1440-light.png",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/browser/06-compare-1440-dark.png",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/browser/07-setup-1024-dark.png",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/browser/08-task-b1-1024-light.png",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/browser/09-task-b1-390-light.png",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/browser/10-task-b1-390-dark.png",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/browser/11-drawer-b1-390-dark.png",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/browser/browser-verification.json",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/browser/verify-demo.py",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/check-agent-sessions.txt",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/counterexamples.txt",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/evidence/npm-audit-high.txt",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/result.md",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/spec.md",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/tasks.md",
+      "same": true
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch-design/ui-demo.html",
+      "same": true
+    }
+  ],
+  "hashes": {
+    "openspec/changes/member-pack-external-dispatch-design/README.md": "918559be6f0f18cc2d40cef2882c8fa5774186f5814ee7de70ed0155e7059002",
+    "openspec/changes/member-pack-external-dispatch-design/counterexamples/reproduce-counterexamples.ts": "731b2ad12b313844d276fb2c26bc37e5c5744aeb10f7e4b93cfdc9a9b49f4a16",
+    "openspec/changes/member-pack-external-dispatch-design/demo-guide.md": "2f1f1b7d20aa1ce3fb4a406f2ac8347eb59b8b7321a5b0e27e1acd43c56d2967",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/baseline-external-agent-port-host.txt": "797d2fdce17a60b0772855206bd35c34447f95af29b91a955e5b0331ea44c602",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/browser/01-task-b1-1440-light.png": "e49c7e1674b0a2cb4d6b171f413064e233b968a424ffa4eed4fb125f24e43d63",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/browser/02-drawer-b1-1440-light.png": "576ef9f757d3fa165c26d8aa4c707280b9c7af2a01d378e3b3704b9648dc6efb",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/browser/02b-drawer-preview-1440-light.png": "a4a64f8b2714409b36980b78d7e350f8c970c4952d77f3706df786049a15e36d",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/browser/03-external-revoked-1440-light.png": "16689a86e9945749db7b34a84fff426746fa13e9a61afe95174b6368ebefaee2",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/browser/04-option-a-blocked-1440-light.png": "40dda29ecaa80c7fa8d5f7594507b77e7675a34bc3e8afe16115d5ec3ccc46eb",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/browser/05-drawer-b2-allowlist-warning-1440-light.png": "ac6a07b17cd9862cf00e79ab7b3a6ba50215e8e2ab950a3664baaef93e8de9ba",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/browser/06-compare-1440-dark.png": "ad06577b100d62156ec2cd21b7988fa892d5ad107f14c7403b0f729e2983e735",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/browser/07-setup-1024-dark.png": "0a46f289c242c3fe5f5ef424194f831f3603e48e95be5e1fa71dfc5c9af1effb",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/browser/08-task-b1-1024-light.png": "dfab25d6840524bc7135de2d5e10705f7cb119d1a24884c0ca7e01d3266132ff",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/browser/09-task-b1-390-light.png": "3741159a396e5ec90a3f2a96451e6c5902c26e314f066e1aa8dd4cf59d4e15f8",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/browser/10-task-b1-390-dark.png": "a8f00e5cbb2749bd168309f00865a067f9def31b02c7af2db0f41d0394aa17e7",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/browser/11-drawer-b1-390-dark.png": "8c79dafb24b6d2f6955e282cd256eab90306e7a760ee3bbfaee39c0f89ebaf2c",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/browser/browser-verification.json": "61019d63de9d31ac2082aa9149c24a23ba10d972e8ad632a0f79b8096c0fb9ef",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/browser/verify-demo.py": "6757daed9e2647691d3f7ba113cf496de51c65bf0da47b44f770d525eec70421",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/check-agent-sessions.txt": "107e10d5c225b32308e0748a4172b55923c26b7d460ac459ca5ac310da3f7152",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/counterexamples.txt": "8a01e01b21f77ce10ef417625c64fc64492aa0f7f563c1ac5afcb46367fff03c",
+    "openspec/changes/member-pack-external-dispatch-design/evidence/npm-audit-high.txt": "8cabb9ef2ef1c4e6ae611ec4622442c85ee3a9ef50f5b93438fb9ee6861cac42",
+    "openspec/changes/member-pack-external-dispatch-design/result.md": "95f2614cc52bdcf1189aa4e7e9319b46664190ec4175e1c041aaa619ed0cd3f3",
+    "openspec/changes/member-pack-external-dispatch-design/spec.md": "f767f01640c9e3c95128b3246cb5402c722f0a2a620c7c34759d733db5d8e4ce",
+    "openspec/changes/member-pack-external-dispatch-design/tasks.md": "e730802a844600531c9b67fd1ca56646fd2daa6526c4e979368c24eb182bc139",
+    "openspec/changes/member-pack-external-dispatch-design/ui-demo.html": "7a1371f8c5afab7f65d62e75ae6193217b12cb62737c27ef717ac2daeff9da36",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/demo-guide.md": "0ffb2572ced6531e85f78e252ebe4b27de10e766666a1156b8f71e4f70665c15",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/demo-src/app.js": "44a09452d3b915c346b7c3280951734f7e91490f12a822aa97f5d1afdac5ec31",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/demo-src/base.css": "8cc443dbeb8dbd287a6cdf8eb62e65a1f44e1b933f3fb889c0c69e4f418e02bf",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/demo-src/build.mjs": "9a07cf7f0ba79f2ae0eedd1b4490646b9391d5929e1b655ff0ae4741d5378bb9",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/demo-src/crypto.js": "4a7be1523628c10461199c3b069c14d1d9b54784ac70a04158b2bf2b990a1d7a",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/demo-src/templates.ts": "2edd9b4e019470f00685b8e40adc4f2d618ca2bad119a225709fd21396364757",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/commands.md": "bb1b01c7d684a21bfc7812bc5f6eb04a3fe7f41be04d1b0d91211c35657a384e",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/demo-first-failure.txt": "da9d5a25e5b7dada2af62a653a416a237f75054433815b5fe4ddc2584004e7f4",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/demo-fourth-failure.txt": "569b7c100c201ec4da2374f229c1b25f30b6b218906ddc7e1df1e6e95077fd95",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/demo-third-failure.txt": "79b650fa06a70e35b160916da165ec99c67235344da71df5863077ee5c77074f",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/demo-verification-first-failure.json": "0002918e8b7b3a2cd0d15dd35b740e44ba8bd290a966f9b930302b8a94ad44b0",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/demo-verification.json": "ea7059b32f96cbf61ed5f6d1bea480478cb892121d1cb4601d4843b090fb00fb",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/design-manifest.json": "6f5818d8a1f2ae6fe886da96f5a97dd4f4d0f4df54fb84ccf191373153b13770",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/renderer-source-map.json": "8579975220f398339dfa12085ad694b98509ce25e9830441ffb8b2d83fe8f25a",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/screenshots/1024-dark-confirm.png": "571ae38e4bb39c23cd7edb486b746cd123ab9ada340e15f542dd7408a179d61c",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/screenshots/1024-dark-task.png": "95ad0586926fc1f0aa98189636f123202d6f68fd3720cc0c8134789d1cd95aa6",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/screenshots/1024-light-confirm.png": "1d677309014e3770af6a9e27da5a9ee7a8f8f130b5425992dedf1c3540c30144",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/screenshots/1024-light-task.png": "d8d116bd7a0591cfebe921e8ad6bc6b87f1d77214f918bf45ed3f907351b2e80",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/screenshots/1440-dark-confirm.png": "dbc6c727de647c43a4a16b37f5fc5b54e6e1e465fc44f65908736798f345b6eb",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/screenshots/1440-dark-task.png": "8d61dfd4d49fdbaac1ca21bea5af6e7b7f8e7d7a63a458d4766a10c6fa8e5266",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/screenshots/1440-light-confirm.png": "719fd08d8e26f58d2588d66da79b72f8f0a6f9cce6e8e0fa8018c69c37ee31ae",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/screenshots/1440-light-task.png": "2ab5fe2e285d480bd381cd5b59484f589f40e5f1d78b1407176551c2f4d9c954",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/screenshots/390-dark-confirm.png": "b3f0bb9a7c6e924931383658936c32db475c25a328687ebc4c9a250a57a2126b",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/screenshots/390-dark-task.png": "6c03010f0444d5cca22afbb4ce36aec18f9addb7825a0344f3dd4f54505c6e46",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/screenshots/390-light-confirm.png": "8cf265be588490d9287ad2f05f53fea875741b28c8e6f99679b35fb131c4d1f8",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/screenshots/390-light-task.png": "397e3ffc838b9798730ae8c0a331c87a8df0d2b83a16feacf87058aeb2992714",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/evidence/verify-demo.mjs": "cd15ed84819fb202f3cbc221a289f5c0250620d3ed0ff1d9d11ed5b12682458c",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/implementation-issue-draft.md": "161e2f267721cd046db141e3505ac60074f00e78b422352fc718082f4a026c4d",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/result.md": "b983fd78f5c754661be6758d628bcd9a1fc026ea80cb9ae535139f8a68dbe92e",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/spec.md": "acea4435aaca9254d2471cda3e20178ae112beddf49e6e2320025a6b0a4805bb",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/tasks.md": "762e86e43b05f5b063ebb08fa1e381913622373801e9ee423e7bc66cb4f3cb9e",
+    "openspec/changes/member-pack-external-dispatch-design/v0.2/ui-demo.html": "2858713a330b2297ec487929eaada3c8fdd19d2b7b0fa0944381d464fdcc0a7a"
+  }
+}

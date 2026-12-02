@@ -21,10 +21,10 @@
 | AC04 | 当前deny-detail且外派资格有效才能建新grant；allowlist/过期/撤回/无法核对拒绝。public/private事实准确；unknown/确认值不一致/发布前漂移拒绝，零grant/work/预留/传输副作用，草稿保留 |
 | AC05 | 无摘录选项，assetRefs/disclosures恒空；目标/summary/范围/禁做/验收及账户/期限/额度全部可看、必填校验；原renderExternalWorkIssue全字节预览=冻结=发布，改1字节/额外机器段拒绝 |
 | AC06 | 新policy完整且同当前资格的work可读；无元数据旧工单、旧高权限goal/summary/criteria/模板/交付/评语/引用不能经列表、分页、Agent工具、HTTP、UI、自动恢复重新流入当前上下文。原件不改，普通项目合法历史不误伤 |
-| AC07 | 真实高权任务→读明细并生成旧work→收窄deny-detail→新工具读旧记录反例拒绝；原contextStartAt/compact/tree/history屏障正例仍通过。缺元数据/归属变化/重启/资格恢复不自动把旧work标安全 |
+| AC07 | 真实高权任务→读明细并生成旧work→收窄deny-detail→新工具读旧记录反例拒绝；原contextStartAt/compact/tree/history屏障正例仍通过。缺元数据/归属变化/重启/资格恢复不自动把旧work标安全；旧高权草稿退役保全，不因再授资格重载 |
 | AC08 | 每项I/O前后/分页/并发权限变化核当前资格。Agent核验能保存本地review并发固定control，reason不出站；受限自由文本issue-comment/个人comment路径拒绝，扩大目标/披露须新确认 |
 | AC09 | 撤权/到期/新建包/连接与企业归属变化及时退役对应owner，清派生缓存、停externalResume、阻断resume-resume及taskAvailable的新续接/读取/非cancel写；同进程其他owner不被停止 |
-| AC10 | 首次确认含有限自动cancel；撤权在线尝试一次，不放宽原owner/account/repo/bytes检查；离线、403、失败、UNKNOWN分别呈现，未知不盲重发。显式核对及安全重试保留原operation幂等 |
+| AC10 | 首次确认含有限自动cancel；撤权在线尝试一次，不放宽原owner/account/repo/bytes检查；离线、403、失败、UNKNOWN分别呈现，未知不盲重发，重复撤权不得重置已有取消事实；发布UNKNOWN后撤权先审计原发布锚点再有限取消。显式核对及安全重试保留原operation幂等 |
 | AC11 | 撤权后pull只审计取消receipt/状态，不读新交付正文或触发Agent；云端ACK与本地冻结、外部进程UNKNOWN、已发不可追回分开。rollback仍允许有限cancel而不复活读取/新外派 |
 | AC12 | 原v2离线领取/lease/CAS/交付保全/hash/原Agent核验/报告锁及userQuoteEligible边界不退化；WorkBuddy与远端资产MCP仍延期 |
 | AC13 | task/policy/history及抽屉按确认Demo骨架/内容/默认/失败恢复/焦点返回实现，1440/1024/390亮暗；新权限正常业务流不要求UUID或维护日记。开工先实际读Demo并留映射，PR前展示真实产品截图取得用户确认 |

@@ -1,0 +1,350 @@
+{
+  "candidate": "0a1d8182c9dc1e553f88d35a8601b65349729b5e",
+  "time": "2026-12-02T00:16:08.466Z",
+  "node": "v25.9.0",
+  "scope": "Synthetic design only",
+  "checks": [
+    {
+      "name": "canonical full renderer and Unicode bytes/hash",
+      "status": "PASS"
+    },
+    {
+      "name": "empty fields/newline machine injection refused",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel same-qualification draft retained and focus restored",
+      "status": "PASS"
+    },
+    {
+      "name": "blocked qualification still permits internal work",
+      "status": "PASS"
+    },
+    {
+      "name": "manual delivery, fixed review and supplement, local reason absent",
+      "status": "PASS"
+    },
+    {
+      "name": "old work/read result hidden on revocation, no work revival",
+      "status": "PASS"
+    },
+    {
+      "name": "withdrawn draft must not reappear after regrant",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to:\n\n'OLD_HIGH_PERMISSION_DRAFT_MARKER'"
+    },
+    {
+      "name": "UNKNOWN cancellation cannot be changed by repeated revoke event",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /UNKNOWN/. Input:\n\n'本地已冻结，已尝试自动取消，云端待核'\n"
+    },
+    {
+      "name": "visibility facts cannot silently rewrite authorized body",
+      "status": "PASS"
+    },
+    {
+      "name": "offline cancel requires original connection and explicit retry",
+      "status": "PASS"
+    },
+    {
+      "name": "UNKNOWN publication stays non-repeatable; explicit audit finds receipt",
+      "status": "PASS"
+    },
+    {
+      "name": "three widths/two themes/four pages/drawer and keyboard",
+      "status": "PASS"
+    }
+  ],
+  "layouts": [
+    {
+      "w": 1440,
+      "h": 1000,
+      "theme": "light",
+      "view": "task",
+      "width": 1440,
+      "doc": 1440,
+      "body": 1440
+    },
+    {
+      "w": 1440,
+      "h": 1000,
+      "theme": "light",
+      "view": "policy",
+      "width": 1440,
+      "doc": 1440,
+      "body": 1440
+    },
+    {
+      "w": 1440,
+      "h": 1000,
+      "theme": "light",
+      "view": "history",
+      "width": 1440,
+      "doc": 1440,
+      "body": 1440
+    },
+    {
+      "w": 1440,
+      "h": 1000,
+      "theme": "light",
+      "view": "compare",
+      "width": 1440,
+      "doc": 1440,
+      "body": 1440
+    },
+    {
+      "w": 1440,
+      "h": 1000,
+      "theme": "light",
+      "view": "drawer",
+      "box": {
+        "x": 900,
+        "y": 0,
+        "width": 540,
+        "height": 1000
+      }
+    },
+    {
+      "w": 1440,
+      "h": 1000,
+      "theme": "dark",
+      "view": "task",
+      "width": 1440,
+      "doc": 1440,
+      "body": 1440
+    },
+    {
+      "w": 1440,
+      "h": 1000,
+      "theme": "dark",
+      "view": "policy",
+      "width": 1440,
+      "doc": 1440,
+      "body": 1440
+    },
+    {
+      "w": 1440,
+      "h": 1000,
+      "theme": "dark",
+      "view": "history",
+      "width": 1440,
+      "doc": 1440,
+      "body": 1440
+    },
+    {
+      "w": 1440,
+      "h": 1000,
+      "theme": "dark",
+      "view": "compare",
+      "width": 1440,
+      "doc": 1440,
+      "body": 1440
+    },
+    {
+      "w": 1440,
+      "h": 1000,
+      "theme": "dark",
+      "view": "drawer",
+      "box": {
+        "x": 900,
+        "y": 0,
+        "width": 540,
+        "height": 1000
+      }
+    },
+    {
+      "w": 1024,
+      "h": 900,
+      "theme": "light",
+      "view": "task",
+      "width": 1024,
+      "doc": 1024,
+      "body": 1024
+    },
+    {
+      "w": 1024,
+      "h": 900,
+      "theme": "light",
+      "view": "policy",
+      "width": 1024,
+      "doc": 1024,
+      "body": 1024
+    },
+    {
+      "w": 1024,
+      "h": 900,
+      "theme": "light",
+      "view": "history",
+      "width": 1024,
+      "doc": 1024,
+      "body": 1024
+    },
+    {
+      "w": 1024,
+      "h": 900,
+      "theme": "light",
+      "view": "compare",
+      "width": 1024,
+      "doc": 1024,
+      "body": 1024
+    },
+    {
+      "w": 1024,
+      "h": 900,
+      "theme": "light",
+      "view": "drawer",
+      "box": {
+        "x": 484,
+        "y": 0,
+        "width": 540,
+        "height": 900
+      }
+    },
+    {
+      "w": 1024,
+      "h": 900,
+      "theme": "dark",
+      "view": "task",
+      "width": 1024,
+      "doc": 1024,
+      "body": 1024
+    },
+    {
+      "w": 1024,
+      "h": 900,
+      "theme": "dark",
+      "view": "policy",
+      "width": 1024,
+      "doc": 1024,
+      "body": 1024
+    },
+    {
+      "w": 1024,
+      "h": 900,
+      "theme": "dark",
+      "view": "history",
+      "width": 1024,
+      "doc": 1024,
+      "body": 1024
+    },
+    {
+      "w": 1024,
+      "h": 900,
+      "theme": "dark",
+      "view": "compare",
+      "width": 1024,
+      "doc": 1024,
+      "body": 1024
+    },
+    {
+      "w": 1024,
+      "h": 900,
+      "theme": "dark",
+      "view": "drawer",
+      "box": {
+        "x": 484,
+        "y": 0,
+        "width": 540,
+        "height": 900
+      }
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "theme": "light",
+      "view": "task",
+      "width": 390,
+      "doc": 390,
+      "body": 390
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "theme": "light",
+      "view": "policy",
+      "width": 390,
+      "doc": 390,
+      "body": 390
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "theme": "light",
+      "view": "history",
+      "width": 390,
+      "doc": 390,
+      "body": 390
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "theme": "light",
+      "view": "compare",
+      "width": 390,
+      "doc": 390,
+      "body": 390
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "theme": "light",
+      "view": "drawer",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "theme": "dark",
+      "view": "task",
+      "width": 390,
+      "doc": 390,
+      "body": 390
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "theme": "dark",
+      "view": "policy",
+      "width": 390,
+      "doc": 390,
+      "body": 390
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "theme": "dark",
+      "view": "history",
+      "width": 390,
+      "doc": 390,
+      "body": 390
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "theme": "dark",
+      "view": "compare",
+      "width": 390,
+      "doc": 390,
+      "body": 390
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "theme": "dark",
+      "view": "drawer",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      }
+    }
+  ],
+  "errors": [],
+  "outsideRequests": []
+}

@@ -39,6 +39,18 @@
       "result": "PASS"
     },
     {
+      "name": "regrant never reloads retired high-permission draft",
+      "result": "PASS"
+    },
+    {
+      "name": "repeat revoke cannot retry UNKNOWN or definite-failure cancel",
+      "result": "PASS"
+    },
+    {
+      "name": "revoke after UNKNOWN publication audits original anchor then cancels without body/resume",
+      "result": "PASS"
+    },
+    {
       "name": "three widths x two themes x all pages/drawer have no document overflow",
       "result": "PASS"
     }

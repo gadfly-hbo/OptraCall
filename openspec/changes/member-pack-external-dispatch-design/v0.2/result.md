@@ -5,7 +5,7 @@
 ## 身份与保全
 
 - 用户明确转派PM全部完成设计，确认结案#170后另发实施Issue，由其他Agent领取。[已发布并回读接手回执7329917206](https://github.com/gadfly-hbo/OptraCall/issues/170#issuecomment-7329917206)。未等待原作者R1，原作者未重新领取。
-- 从原候选 `fd3ea1d017c2beaa8685345586838ebce1062460` 建分支 `codex/issue-170-pm-design`，整合最新main `c6372fcf1ea80d151ec98c5cd17cb216de7d3f92`，整合提交 `a8af3eb`；根原24件不改，新稿独立 `v0.2/`，根README标明版本身份。
+- 从原候选 `fd3ea1d017c2beaa8685345586838ebce1062460` 建分支 `codex/issue-170-pm-design`，整合最新main `c6372fcf1ea80d151ec98c5cd17cb216de7d3f92`，整合提交 `a8af3eb`；首轮设计候选0a1d818固定保留于该工作树，复核修正另在`codex/issue-170-pm-design-r2`续接。根原24件不改，新稿独立 `v0.2/`，根README标明版本身份。
 - [首审完整历史证据](https://github.com/gadfly-hbo/OptraCall/tree/f1a78c985ca1dbd8d89a6afffea60191f885e705/openspec/changes/member-pack-external-dispatch-design/evidence/pm-first-review)与原作者PASS/首审REQUEST_CHANGES保留。证据专用分支不作为产品实施起点。
 
 ## 首审问题的具体去向
@@ -30,17 +30,27 @@
 
 ## 检查范围与原失败
 
-本轮仅设计目录；Node v25.9.0，现有Chromium/Playwright与esbuild生成离线单文件Demo。正式结果为10组PASS、30项宽度检查通过、0页面错误/外呼请求；见[demo-verification.json](evidence/demo-verification.json)和[来源摘要](evidence/renderer-source-map.json)。所有截图是合成Demo，不是实际产品权限验收。
+本轮仅设计目录；Node v25.9.0，现有Chromium/Playwright与esbuild生成离线单文件Demo。正式结果为13组PASS、30项宽度检查通过、0页面错误/外呼请求；见[demo-verification.json](evidence/demo-verification.json)和[来源摘要](evidence/renderer-source-map.json)。所有截图是合成Demo，不是实际产品权限验收。
 
 - Node实际原renderer与浏览器兼容层输出逐字节/hash对照；含中文/emoji/反引号、所有必填项、非法机器段拒绝；不止验证register能解析。
 - 正常内部/外派、确认与发布间事实变化、交付手动拉取、review/supplement、历史读取、撤权后遮蔽及不复活、离线取消恢复、UNKNOWN禁止重发与确定失败显式恢复。
-- 1440/1024/390 × 亮暗 × task/policy/history/compare/抽屉，30项文档宽度检查；12张原图。PM实看6张代表原图（1440亮task/confirm，1024亮task/暗confirm，390亮task/暗confirm），暗色主按钮对比修正后再生成。
+- 1440/1024/390 × 亮暗 × task/policy/history/compare/抽屉，30项文档宽度检查；12张原图。PM已实看全部12张原图；暗色主按钮对比修正后再生成。r2仅状态逻辑变化，初始截图字节未变。
 - 第一、二次脚本用含换行的scope做成功夹具，被**原v2 registerText规则**拒绝；不是产品回归，不改解析器。保留[first failure](evidence/demo-first-failure.txt)，改为单行合法输入，另保留非法输入拒绝。
 - 第三次脚本在Escape原生close事件尚未完成时立刻断言焦点，保留[原FAIL](evidence/demo-third-failure.txt)，改为等待实际焦点结果。第四次[原FAIL](evidence/demo-fourth-failure.txt)是脚本断言“内部完成”与文案“在OptraCall内完成”不匹配；改为核对无外派登记的实际说明。没有用这些脚本问题宣称产品RED。
 
+## v0.2独立首轮及修正（不覆盖旧结论）
+
+固定首轮`0a1d8182c9dc1e553f88d35a8601b65349729b5e`独立终判REQUEST_CHANGES，0 blocker/3 major；原始输入、复现及图保存在`evidence/independent-r1/`。PM另树修正，不让复核者边读边变。
+
+- F1：抽屉旧草稿取消后→撤权→再授予仍自动加载。修正为按权限epoch退役保全原稿，新确认不读旧稿；追加标记串复现与反例检查。
+- F2：取消UNKNOWN/确定失败后重复撤权会再发并改写事实。修正为work级自动收尾只尝试一次，重复权限事件保留原attempt/UNKNOWN；仅确定可安全重试才允许原显式入口。
+- F3：发布UNKNOWN后撤权，pull仅走frozen而不能审计原发布锚点。修正为先有界审计原operation/回执，核到原work才有限取消；不恢复正文、交付读取或Agent续接。spec5/AC10及Demo同步。
+
+作者修正后13组浏览器检查通过，含三条独立复现回归；不把该作者结果替代二次独立终审。
+
 ## 未验与完成边界
 
-- 完整候选非作者独立复核：待固定候选后执行；结论单独归档，不由作者自封PASS。
+- 完整候选非作者独立复核：首轮已REQUEST_CHANGES且修正；新完整候选待独立二次终审，单独归档，不由作者自封PASS。
 - 用户确认完整推荐包：待执行。未确认前#170保持Open、新实施单只草稿；用户确认后按已授权的阶段拆分结清设计单并发布实施Issue。
 - 所有产品AC01–AC14、真实高权迁移与并发撤权/重启/分页权限校验、实际产品UI/SDK链、真实GitHub/模型/macOS/设备均**NOT_RUN**。原证据CE04的真实撤权后续接仍UNKNOWN；本轮没有篡改其状态。
 - PR、full Check、合并/main push及设备采用：本设计任务未进入这些阶段。新实施Issue单独验收，未来PR若含HTML/源码按全量规则，不能作为纯文档快速检查。
