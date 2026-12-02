@@ -10,7 +10,8 @@ import { runInNewContext } from 'node:vm';
  * 冻结基准 openspec/changes/agent-brain-external-collaboration/ui-demo.html renderTask：
  * 顶级 page-head「TASK / 类型」+ 任务名、taskEntryBanner 原归属横条、
  * taskTabs 四入口「任务对话／报告与成果／保留的草稿／外部协作」（testid report-tab/draft-tab/work-tab）、
- * v0.2 shell 侧栏 180px；四步 TaskWorkflow 不在冻结主列上部常驻。
+ * v0.2 原180px公共壳由Issue #181用户全站统一决定更新为战略选择公共252px，
+ * 原冻结件保留；四步 TaskWorkflow 仍不在冻结主列上部常驻。
  * 断言映射既有真实功能：报告与成果=TaskReportDesk 数据路径、保留的草稿=activeTask.draft/persistDraft、
  * 外部协作=真实台账。沿 tests/external-delivery-ui.test.ts 的 esbuild+vm hooks 模式。
  */
@@ -237,14 +238,15 @@ test('RU2-08 App wires the frozen chrome above the workspace grid and the draft 
   assert.ok(chrome >= 0 && chrome < grid, 'the frozen title sits above the main/rail grid, not inside the main column');
   assert.ok(!source.includes('结论报告'), 'the renamed 报告与成果 entry replaces the old 结论报告 tab wording in App');
   assert.ok(!source.includes('task-mode-strip'), 'the old three-tab strip is gone from App');
-  assert.match(source, /data-task-workspace=/, 'the task view marks the shell for the 180px rail');
+  assert.match(source, /data-task-workspace=/, 'the task view retains its business workspace marker');
   assert.match(source, /onOpenDraft=\{\(\) => switchTaskPanel\('draft'\)\}/, 'the retention card draft row opens the draft tab');
 });
 
-test('RU2-09 task shell CSS aligns the rail to 180px and keeps the collapsed workflow from per-character wrapping', async () => {
+test('RU2-09 task shell shares the 252px navigation and keeps the collapsed workflow from per-character wrapping', async () => {
   const dispatch = await readFile(path.join(process.cwd(), 'src/host/ui/external-dispatch.css'), 'utf8');
   const visual = await readFile(path.join(process.cwd(), 'src/host/ui/workspace-visual.css'), 'utf8');
-  assert.match(visual, /data-task-workspace="true"\] \.workspace-panel-navigation\s*\{[^}]*180px/, 'frozen v0.2 shell rail is 180px in the task view');
+  assert.match(visual, /^\.workspace-panel-navigation\s*\{[^}]*flex:\s*0 0 252px/m, 'Issue #181 uses the strategic 252px public navigation');
+  assert.doesNotMatch(visual, /\[data-task-workspace=["']?true["']?\]\s+\.workspace-panel-navigation\s*\{[^}]*(?:flex(?:-basis)?|(?:min-|max-)?width)\s*:/, 'task routes must not size the public navigation independently');
   assert.match(dispatch, /\.task-view-tabs\s*\{/, 'the four-entry tab bar has styles');
   assert.match(dispatch, /\.task-entry-context\s*\{/, 'the entry banner has styles');
   assert.match(dispatch, /\.task-workflow-disclosure \.task-workflow ol\s*\{[^}]*repeat\(2/, '1024 wraps the step cards two-by-two, not per character');

@@ -21,6 +21,6 @@
 
 UI编码前已用clean基线正常Host、独立合成数据、真实Chromium实际浏览11入口，并目视战略与Case原图，阅读原DOM/CSS接线；[开工回执7344762017](https://github.com/gadfly-hbo/OptraCall/issues/181#issuecomment-7344762017)。基线同1440视口：战略/首页252px，Case/项目180px且根色板/字号另覆，任务180px；原计算样式差异检查明确FAIL，无pageerror。根因位于daily-workspace.css全局覆盖及workspace-visual.css任务宽度例外。
 
-进度只更新完成状态，不改变以上验收要求。固定产品源C3 `6670ed4537af3b37f0e5849921e1e64a3249748c`；UI01–05的实现、逐项矩阵及原件见[result.md](result.md)。UI06保留未完：本候选的用户截图确认、PR、实际head CI、获授权合并及main push CI尚待执行。
+进度只更新完成状态，不改变以上验收要求。固定产品源C3 `6670ed4537af3b37f0e5849921e1e64a3249748c`；UI01–05的实现、逐项矩阵及原件见[result.md](result.md)。用户已确认本候选截图并授权PR/CI/合并，PR182首轮在旧180断言失败，本次按既有252合同更新回归，见[后续记录](ci-followup/result.md)。UI06仍待新实际head全量CI、获授权合并及main push CI，不改变任何验收标准。
 
 合成图/脚本/测量/原日志按清单持久归档于[evidence](evidence/)，不纳入live配置/凭据/cookie。用户经营截图只留会话。首次夹具误用不存在draft PUT接口的404原件保留，不算产品RED。

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "failedHead": "78323d2430c1a50f0cc3d6ca67005136a87759d2",
+  "productSource": "6670ed4537af3b37f0e5849921e1e64a3249748c",
+  "payloadCount": 8,
+  "payloadBytes": 787945,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 96,
+      "sha256": "4ae682f91ff6edcbf0638390c051bc037e63cf1f03fc800631abe8f62459443f"
+    },
+    {
+      "path": "baseline-main-180.log",
+      "bytes": 10344,
+      "sha256": "708084a303bb3dc5c8d60ee66cce22e6e3c445ecc0d431fa958239c87e7b9e68"
+    },
+    {
+      "path": "pr-ci-first-failed.log",
+      "bytes": 753400,
+      "sha256": "c38038836fb71715a3e6013d6cbb8d630f9dd1e082891bc051bdfbce7b3c566a"
+    },
+    {
+      "path": "pr-run-failed.json",
+      "bytes": 249,
+      "sha256": "cbcc7b667cab419f63fc426b8e79b840f022e4ce26b144337d9a2dd82a793862"
+    },
+    {
+      "path": "result.md",
+      "bytes": 2403,
+      "sha256": "00a00afdab0486b9c66f417b74ad93675cc09deaa44b7b9bb7667cb39664c553"
+    },
+    {
+      "path": "ru209-after-full-file.log",
+      "bytes": 1191,
+      "sha256": "0afb8513cee31d506781704402668127382c476709ae2943d808a12b43425e39"
+    },
+    {
+      "path": "ru209-before.log",
+      "bytes": 10134,
+      "sha256": "3aa5b4b033e3334854d20d666e31930c43041cf22e10028eff658b117aba32bf"
+    },
+    {
+      "path": "wrong-common-200.log",
+      "bytes": 10128,
+      "sha256": "4f683b043ea5e4822e651c9cbbb0911f50be4faa7c2dc0549618a312f7aa2bae"
+    }
+  ]
+}

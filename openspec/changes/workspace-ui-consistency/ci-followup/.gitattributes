@@ -1,0 +1,2 @@
+# Preserve original synthetic CI/check output in this record directory.
+*.log -text -whitespace

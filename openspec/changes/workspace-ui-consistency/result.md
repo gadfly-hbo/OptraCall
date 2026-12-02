@@ -37,3 +37,7 @@ Case／项目根样式仍覆盖公共侧栏、根色板和顶栏，Task另有180
 4. 减少人的操作：用户原入口、草稿保存、主题切换及窄屏返回保持，没有新增产品操作或审批；PR截图确认是工程交付规范，非产品使用步骤。
 
 本次既有回归、实跑及独立核定只覆盖上述呈现范围。未调用真实模型、GitHub业务连接、MCP业务或设备服务；没有部署Mac mini/MacBook。当前未开PR、未跑本Issue PR/main CI、未合并，等待本候选实际截图确认。
+
+## PR首轮CI的后续发现
+
+上文为Q封存时点。用户随后已确认实际截图并授权PR/CI/合并，记录见[7348142661](https://github.com/gadfly-hbo/OptraCall/issues/181#issuecomment-7348142661)。PR182的首轮全量CI在唯一旧180px侧栏断言失败，4473 total／4270 PASS／1 FAIL／202 SKIP，构建/审计未执行。按本Issue明确252px合同更新既有RU2-09，保留原布局保护并检查旧路由覆盖被拒绝；没有改产品源码或确认基准。完整原失败、10项整文件GREEN与两个反向对照见[CI跟进记录](ci-followup/result.md)。新实际head全量CI、合并及main push CI仍待执行。
