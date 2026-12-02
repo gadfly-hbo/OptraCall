@@ -398,7 +398,7 @@ export function createMemberPackFeature(options: MemberPackHostOptions) {
     const messages = snapshot.messages.map(message => {
       const stamp = typeof message.timestamp === 'number' ? message.timestamp : Date.parse(message.timestamp ?? message.createdAt ?? '');
       if (since !== undefined && stamp >= since) return message;
-      const text = message.role === 'user' && typeof message.originalUserText === 'string' && message.originalUserText.trim()
+      const text = message.role === 'user' && message.userQuoteEligible === true && typeof message.originalUserText === 'string' && message.originalUserText.trim()
         ? message.originalUserText : '此条历史内容按原权限保留，当前权限未能核对。';
       return {
         role: message.role,
