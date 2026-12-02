@@ -1,0 +1,40 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "comments": [
+      {
+        "url": "https://github.com/gadfly-hbo/OptraCall/issues/177#issuecomment-7332566181",
+        "body": "领取 · PM Codex /root · `codex/issue-177-ws-audit` · main `c6372fcf1ea80d151ec98c5cd17cb216de7d3f92`\n\n从当前核实main独立工作树 `/workspace/OptraCall-177-ws-audit` 开始，只处理#177锁叶子和对应记录，不混入#168功能修正。无第二领取者，官方SDK/父版本/overrides不变。先保留audit RED，再用标准包管理更新ws8.23.0并核最小差异/实际解析/兼容；完整候选非作者复核、实际CI与按有效授权交付前不声明完成。",
+        "user": {
+          "login": "gadfly-hbo",
+          "name": "gadfly-hbo",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/252105819?v=4",
+          "id": 252105819
+        },
+        "id": 7332566181,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": null,
+        "updated_at": null,
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">领取 · PM Codex /root · <code class=\"notranslate\">codex/issue-177-ws-audit</code> · main <code class=\"notranslate\">c6372fcf1ea80d151ec98c5cd17cb216de7d3f92</code></p>\n<p dir=\"auto\">从当前核实main独立工作树 <code class=\"notranslate\">/workspace/OptraCall-177-ws-audit</code> 开始，只处理#177锁叶子和对应记录，不混入#168功能修正。无第二领取者，官方SDK/父版本/overrides不变。先保留audit RED，再用标准包管理更新ws8.23.0并核最小差异/实际解析/兼容；完整候选非作者复核、实际CI与按有效授权交付前不声明完成。</p>"
+      }
+    ],
+    "url": "https://github.com/gadfly-hbo/OptraCall/issues/177",
+    "title": "gadfly-hbo/OptraCall Issue #177 comments",
+    "display_url": "https://github.com/gadfly-hbo/OptraCall/issues/177",
+    "display_title": "gadfly-hbo/OptraCall Issue #177 comments"
+  },
+  "isError": false
+}
+

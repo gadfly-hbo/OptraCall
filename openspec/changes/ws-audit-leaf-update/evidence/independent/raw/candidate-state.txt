@@ -1,0 +1,50 @@
+commit 2493cbbc3b70a8d10cc33e5afcadc3b425099b73
+Author:     bo huang <gadfly.hbo@gmail.com>
+AuthorDate: Wed Dec 2 10:22:48 2026 +0800
+Commit:     bo huang <gadfly.hbo@gmail.com>
+CommitDate: Wed Dec 2 10:22:48 2026 +0800
+
+    fix: pin ws security leaf to 8.23.0 without SDK changes
+A	openspec/changes/ws-audit-leaf-update/evidence/audit-after.exit.gz
+A	openspec/changes/ws-audit-leaf-update/evidence/audit-after.json
+A	openspec/changes/ws-audit-leaf-update/evidence/audit-before.exit.gz
+A	openspec/changes/ws-audit-leaf-update/evidence/audit-before.json
+A	openspec/changes/ws-audit-leaf-update/evidence/boundary.txt.gz
+A	openspec/changes/ws-audit-leaf-update/evidence/build.exit.gz
+A	openspec/changes/ws-audit-leaf-update/evidence/build.txt.gz
+A	openspec/changes/ws-audit-leaf-update/evidence/compatibility.exit.gz
+A	openspec/changes/ws-audit-leaf-update/evidence/compatibility.txt.gz
+A	openspec/changes/ws-audit-leaf-update/evidence/exact-lock-update.txt.gz
+A	openspec/changes/ws-audit-leaf-update/evidence/exact-update-with-temporary-root.txt.gz
+A	openspec/changes/ws-audit-leaf-update/evidence/exploratory-update-8.23.1.json
+A	openspec/changes/ws-audit-leaf-update/evidence/installed-ws.json
+A	openspec/changes/ws-audit-leaf-update/evidence/lock-diff.json
+A	openspec/changes/ws-audit-leaf-update/evidence/lock-update.txt.gz
+A	openspec/changes/ws-audit-leaf-update/evidence/npm-ci.txt.gz
+A	openspec/changes/ws-audit-leaf-update/evidence/raw-index.json
+A	openspec/changes/ws-audit-leaf-update/evidence/sdk-unchanged.json
+A	openspec/changes/ws-audit-leaf-update/evidence/ws-8.23.0-registry.json
+A	openspec/changes/ws-audit-leaf-update/evidence/ws-smoke.json
+A	openspec/changes/ws-audit-leaf-update/evidence/ws-smoke.mjs
+A	openspec/changes/ws-audit-leaf-update/result.md
+A	openspec/changes/ws-audit-leaf-update/spec.md
+M	package-lock.json
+diff --git a/package-lock.json b/package-lock.json
+index 46e6f1f..2b6ccd4 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -6599,9 +6599,9 @@
+       "license": "ISC"
+     },
+     "node_modules/ws": {
+-      "version": "8.22.0",
+-      "resolved": "https://registry.npmjs.org/ws/-/ws-8.22.0.tgz",
+-      "integrity": "sha512-Ydggc987+RO0AnWtZ/7Wq9FtNvcrL1b/RO0ud9mWjUPgDrsAAwQSF51sm2hm1XofbU/4jkpGEsLFsZZxU+1DOg==",
++      "version": "8.23.0",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.0.tgz",
++      "integrity": "sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=10.0.0"
+v25.9.0
+11.12.1

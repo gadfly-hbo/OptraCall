@@ -1,0 +1,36 @@
+{
+  "before": {
+    "info": 0,
+    "low": 0,
+    "moderate": 2,
+    "high": 1,
+    "critical": 0,
+    "total": 3
+  },
+  "after": {
+    "info": 0,
+    "low": 0,
+    "moderate": 2,
+    "high": 0,
+    "critical": 0,
+    "total": 2
+  },
+  "remainingModerateObjectsIdentical": true,
+  "advisory": {
+    "source": 1251030,
+    "name": "ws",
+    "dependency": "ws",
+    "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+    "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+    "severity": "high",
+    "cwe": [
+      "CWE-400",
+      "CWE-770"
+    ],
+    "cvss": {
+      "score": 7.5,
+      "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    },
+    "range": ">=8.0.0 <8.23.0"
+  }
+}
