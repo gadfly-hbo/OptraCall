@@ -8,6 +8,7 @@ import { ExternalDispatch, evaluateWorkMemberPackReadability } from '../src/host
 import type { ExternalGrantInput, MemberPackDispatchPolicyContext } from '../src/host/external-dispatch.ts';
 import { ExternalWorkStore } from '../src/host/external-work-store.ts';
 import { ExternalCloudPull } from '../src/host/external-cloud-pull.ts';
+import { ExternalPublisher } from '../src/host/external-publish.ts';
 import { renderExternalWorkIssue } from '../src/host/external-work-issue.ts';
 import { parseOptraCallWorkV2Register } from '../src/host/external-work-v2.ts';
 import { initialCloudWorkState } from '../src/host/cloud-work-receiver/state.ts';
@@ -25,11 +26,20 @@ test('restricted confirmation requires an exact preview from the current permiss
     const store = new ExternalWorkStore({ dataRoot: dir }); await store.init();
     const projectId = randomUUID(), taskId = randomUUID(), enterpriseId = randomUUID(), connectionId = randomUUID();
     const repo = 'synthetic-org/confirmed-preview', accountId = '90001';
-    let epoch = hash('permission-1'), selection = hash('selection-1');
-    const context = (): MemberPackDispatchPolicyContext => ({ restricted: true, allowed: true, reason: 'eligible', enterpriseId,
+    let epoch = hash('permission-1'), selection = hash('selection-1'), revokeAfterSnapshot = false, revoked = false;
+    const published: Array<{ title?: string; body: string }> = [];
+    const context = (): MemberPackDispatchPolicyContext => ({ restricted: true, allowed: !revoked, reason: revoked ? 'external_work_grant_revoked' : 'eligible', enterpriseId,
       scopeMode: 'deny-detail', permissionDigest: epoch, grantIds: ['original-grant'], effectiveValidUntil: null,
       binding: { connectionId, accountId, revision: 1, selectionDigest: selection, repositories: [repo] } });
-    const dispatch = new ExternalDispatch({ store, profiles: () => ({ externalDispatchAllowed: true }), memberPackPolicy: async () => context(),
+    const dispatch = new ExternalDispatch({ store, profiles: () => ({ externalDispatchAllowed: true }), memberPackPolicy: async () => {
+      const snapshot = context();
+      if (revokeAfterSnapshot) { revoked = true; revokeAfterSnapshot = false; }
+      return snapshot;
+    },
+      publisher: new ExternalPublisher({ store, hostContext: () => ({ assertCurrent: () => {} }), transport: { dispatch: async request => {
+        published.push({ title: request.title, body: request.body });
+        return { outcome: 'succeeded', repositoryId: repo, issueNumber: 801, serviceRef: 'synthetic-801' };
+      } } }),
       qualifyAssets: () => new Set(), cloudReceiverReady: async () => ({ ready: true, configured: true }),
       trustedGithubBinding: async () => ({ connectionId, accountId, repositories: [repo] }), repositoryFact: async () => ({ visibility: 'private' }),
       enterpriseDirectory: { get: () => ({ id: enterpriseId, name: '合成企业' }), enterpriseIdForProject: () => enterpriseId, associateProject: () => {} } });
@@ -47,9 +57,16 @@ test('restricted confirmation requires an exact preview from the current permiss
     const current = await dispatch.previewOutbound(projectId, taskId, input);
     const { grant, work } = await dispatch.authorize(projectId, taskId, { ...input, confirmedOutbound: current.confirmedOutbound });
     assert.equal(hash(renderExternalWorkIssue(grant, work, 1, 'issue-create')), current.bodySha256);
+    await dispatch.publish(projectId, taskId, { workId: work.workId, revision: 1, action: 'issue-create', body: current.body });
+    assert.equal(published.length, 1);
+    assert.equal(published[0]!.title, current.title, 'preview title must be the title actually handed to the original transport');
+    assert.equal(published[0]!.body, current.body, 'preview body is also byte-identical at the original transport');
     const oldGrant = structuredClone(grant); delete oldGrant.memberPackPolicy!.bindingSelectionDigest;
     assert.equal(evaluateWorkMemberPackReadability(work, oldGrant, context()).readable, false);
     assert.equal(evaluateWorkMemberPackReadability(work, oldGrant, null).readable, true, 'ordinary historical contract is unchanged');
+    revokeAfterSnapshot = true;
+    assert.equal((await dispatch.evaluateWorkReadability(projectId, taskId, work.workId)).readable, false,
+      'a policy snapshot read before the original Store I/O cannot authorize a return after withdrawal');
   });
 });
 

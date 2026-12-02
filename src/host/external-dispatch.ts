@@ -229,7 +229,10 @@ export class ExternalDispatch {
     const work = await this.#store.getWork(externalText(workId, 100));
     if (!work || work.projectId !== owner.projectId || work.taskId !== owner.taskId) return { readable: false, reason: 'external_work_not_found', restricted: true };
     const grant = await this.#store.getGrant(work.grantId);
-    return evaluateWorkMemberPackReadability(work, grant, policyCtx);
+    const finalPolicyCtx = this.#memberPackPolicy ? await this.#memberPackPolicy(owner.projectId, owner.taskId) : policyCtx;
+    const before = evaluateWorkMemberPackReadability(work, grant, policyCtx);
+    const after = evaluateWorkMemberPackReadability(work, grant, finalPolicyCtx);
+    return before.readable ? after : before;
   }
 
   async assertWorkReadable(projectId: string, taskId: string, workId: string): Promise<void> {
@@ -758,7 +761,7 @@ export class ExternalDispatch {
     const bodySha256 = createHash('sha256').update(body, 'utf8').digest('hex');
     const bodyBytes = Buffer.byteLength(body, 'utf8');
     return {
-      title: `[OptraCall 外派工单] ${work.summary}`,
+      title: work.summary,
       body,
       bodySha256,
       bodyBytes,

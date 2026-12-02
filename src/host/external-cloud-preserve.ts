@@ -334,5 +334,6 @@ export class ExternalCloudPreserve {
   async #assertCurrent(input: CloudPreserveInput): Promise<void> {
     if (!input.isCurrentRound() || input.context.signal?.aborted) throw new ExternalWorkError('cancelled', 409);
     if (input.canPreserve && !await input.canPreserve()) throw new ExternalWorkError('external_profile_forbidden', 403);
+    if (!input.isCurrentRound() || input.context.signal?.aborted) throw new ExternalWorkError('cancelled', 409);
   }
 }

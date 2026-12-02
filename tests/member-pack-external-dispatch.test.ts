@@ -693,7 +693,7 @@ test('R1-F2/F3/F5: previewOutbound binds exact bytes with independent summary, c
 
     // F2: previewOutbound renders independent summary, full body, UTF-8 bytes, and SHA-256
     const preview = await dispatch.previewOutbound(projectId, taskId, draftInput);
-    assert.equal(preview.title, '[OptraCall 外派工单] 独立工单标题：零摘录复核脚本');
+    assert.equal(preview.title, '独立工单标题：零摘录复核脚本');
     assert.equal(preview.bodyBytes, Buffer.byteLength(preview.body, 'utf8'));
     assert.equal(preview.bodySha256, sha256(preview.body));
     assert.equal(preview.body.includes('独立工单标题：零摘录复核脚本'), true);

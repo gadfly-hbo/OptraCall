@@ -176,6 +176,25 @@ test('restricted withdrawal during a pinned byte read stops the next file and wr
 
 // —— §2：仅 verified 快照保全 ——
 
+test('cancellation during the final policy await prevents the original ledger rename', async t => {
+  const { dataRoot, store } = await fixture(t);
+  const workId = 'w-cancel-at-rename'; await seedWork(store, workId);
+  const f = deliverFixture({ workId, deliveryId: 'dl-1', requestId: 'rq-1', claimId: 'cl-1', epoch: 1, revision: 1,
+    commentText: '合成提交窗口正文', files: [], inputCommentId: 200, acceptedAt: iso(T0), commentCreatedAt: iso(T0) });
+  const controller = new AbortController();
+  const report = await makePreserve(store, dataRoot).preserve(baseInput({ workId, snapshot: makeSnapshot([f.snapDelivery]), comments: [f.comment],
+    cloudState: makeCloudState(makeRegister(workId), { deliveries: [f.record] }), read: fakeRead({}), context: { signal: controller.signal },
+    canPreserve: async () => {
+      if ((await readdir(store.root)).some(name => name.startsWith('.ledger-') && name.endsWith('.tmp'))) controller.abort();
+      return true; // Permission itself is still valid; cancellation is a separate authority.
+    },
+  }));
+  assert.equal(controller.signal.aborted, true, 'the original atomic writer reached its final policy await');
+  assert.equal(report.processed.some(item => item.preservation === 'preserved'), false);
+  assert.deepEqual(await store.listDeliveries(workId), []);
+  assert.equal((await readdir(store.root)).some(name => name.endsWith('.tmp')), false);
+});
+
 test('cloud delivery commit rechecks original permission after waiting for the ledger lock', async t => {
   const { store } = await fixture(t);
   const workId = 'w-withdraw-at-commit'; await seedWork(store, workId);
