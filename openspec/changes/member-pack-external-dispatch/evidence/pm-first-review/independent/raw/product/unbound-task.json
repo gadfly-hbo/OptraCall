@@ -1,0 +1,22 @@
+{
+  "projectId": "da68550f-6ce3-4e60-bb34-dd4ccc3d54cd",
+  "status": 201,
+  "task": {
+    "id": "545226ee-a27c-4aab-8cb3-c97bc4f1f7ae",
+    "name": "合成无Host绑定任务",
+    "createdAt": "2026-12-02T06:49:30.714Z",
+    "updatedAt": "2026-12-02T06:49:30.714Z",
+    "configuration": {
+      "id": "fb940d94-535a-4e15-9cbd-62ab5a445fbe",
+      "name": "合成SDK迁移核查",
+      "provider": "custom-fb940d94-535a-4e15-9cbd-62ab5a445fbe",
+      "model": "independent-synthetic-migration",
+      "baseUrl": "http://127.0.0.1:41697/v1",
+      "revision": 1,
+      "api": "openai-completions"
+    },
+    "draft": "",
+    "sessionStorage": "task",
+    "sessionDirectory": "/workspace/issue176-first-independent/raw/product/data/projects/da68550f-6ce3-4e60-bb34-dd4ccc3d54cd/tasks/545226ee-a27c-4aab-8cb3-c97bc4f1f7ae/sessions"
+  }
+}

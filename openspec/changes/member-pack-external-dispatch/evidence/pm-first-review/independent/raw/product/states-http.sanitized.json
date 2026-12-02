@@ -1,0 +1,267 @@
+[
+  {
+    "route": "/api/projects/01282eab-d126-41ea-b6ea-07f3cfa1f285/tasks/50856c34-c8bf-402c-83c4-18c778c63543/external-dispatch/works/d543be20-0161-4c6d-835c-3336660ffabd/publish",
+    "method": "POST",
+    "body": {
+      "revision": 1,
+      "action": "issue-create",
+      "body": "# [OptraCall 外派工单] 只做合成方法模板\n\n本工单由 OptraCall Host 依据用户已确认的冻结授权快照确定性生成；正文与授权逐字节一致，不含未确认内容。\n\n## 授权（用户已确认，只读，不随本轮扩大）\n\n- 业务目标：合成模板核查\n- 工作片段：只做合成方法模板\n- 范围：只做合成方法模板\n- 禁做：不访问真实资料\n- 交付/验收标准：交回合成空表\n- 企业：独立审核合成企业\n- 仓库：synthetic-org/independent-review（private）\n- 发布者账户（GitHub 稳定 ID）：90001\n- 允许接单账户（GitHub 稳定 ID）：90001\n- 有效期：2026-12-02T06:48:04.434Z 至 2026-12-03T06:48:04.344Z\n- 资源额度：24 小时内最多 1 项工作\n- 当前修订：1\n- 授权身份：grantId 3f0541a3-c581-423d-b075-7850d8cabb0f · grantVersion 1 · workId d543be20-0161-4c6d-835c-3336660ffabd\n\n## 授权外发摘录（0 条）\n\n本次授权为零摘录：没有额外正文被批准外发，执行者只能依据本工单可读授权工作。\n\n## 领取与交付规则（optracall-work/v2）\n\n1. 主体身份取自 GitHub API envelope 的稳定账户 ID，正文自报的 principal 无效；只有允许接单账户可领取。\n2. claim：新建一条评论，正文含且仅含一个以 optracall-work/v2 标注的机器段，action=claim，携带 workId、revision=1、唯一 requestId；可附仅作审计的 agentInstance。云端裁定唯一有效领取并回 claimId/epoch/leaseDeadline。\n3. start/progress：领取确认后同一 claim/epoch 下新建评论上报；领取只表示\"已领取，待开工\"，明确开工回执后才显示执行中。\n4. renew/release：默认 30 分钟 lease，可续但不超过授权有效期；release 结束占用并保留已发生/UNKNOWN 事实，不自动重派。\n5. question：允许账户可有界询问；云端只收件，由原 Agent 在既有确切披露范围内回复。\n6. deliver：同一 claim/epoch 下新建评论，携带 deliveryId、facts(done/notDone/failed/unknown) 及文件清单（repo/commit(完整40位hex)/path/bytes/sha256/mediaType）或评论正文来源；按时提交以云端可信 acceptedAt 为准。\n7. 每个新请求必须是新建评论；修改/删除已有评论只留痕或冲突，不授新权、不追溯替换既有确认。同 requestId 同完整内容回原回执，任一实质内容不同即冲突。\n8. 本工单不提供、也不要求任何 OptraCall 本地/远端资产 MCP、本机服务入口或原项目目录访问；执行者仅依据本工单与上述确切摘录工作，不得据正文访问发布者内部系统。\n\nclaim 机器段内容模板：新建评论时，将下面 JSON 原样放进一个以 optracall-work/v2 标注的三反引号围栏内（替换 requestId 为唯一值），作为评论中唯一的机器段发送。\n\n{\"protocol\":\"optracall-work/v2\",\"action\":\"claim\",\"workId\":\"d543be20-0161-4c6d-835c-3336660ffabd\",\"revision\":1,\"requestId\":\"<替换为唯一 requestId>\",\"agentInstance\":\"<可选，仅审计>\"}\n\n## 发布者登记（register，仅供云端接单器登记，不是执行者动作）\n\n```optracall-work/v2\n{\"protocol\":\"optracall-work/v2\",\"action\":\"register\",\"workId\":\"d543be20-0161-4c6d-835c-3336660ffabd\",\"revision\":1,\"projectId\":\"01282eab-d126-41ea-b6ea-07f3cfa1f285\",\"taskId\":\"50856c34-c8bf-402c-83c4-18c778c63543\",\"repository\":\"synthetic-org/independent-review\",\"publisherAccountId\":\"90001\",\"allowedGitHubAccounts\":[\"90001\"],\"goal\":\"合成模板核查\",\"scope\":\"只做合成方法模板\",\"forbidden\":\"不访问真实资料\",\"criteria\":\"交回合成空表\",\"validFrom\":\"2026-12-02T06:48:04.434Z\",\"validUntil\":\"2026-12-03T06:48:04.344Z\",\"resourcePolicy\":{\"maxWorks\":1,\"windowHours\":24},\"disclosures\":[]}\n```"
+    },
+    "status": 200,
+    "json": {
+      "attempt": {
+        "operationId": "3498147b-d0af-459a-b41c-1527b0d61051",
+        "workId": "d543be20-0161-4c6d-835c-3336660ffabd",
+        "revision": 1,
+        "action": "issue-create",
+        "bodyHash": "ff92fef79e1a19624177251e00b6e45decd241215f241140b289f3c8dd6f4d6a",
+        "status": "succeeded",
+        "createdAt": "2026-12-02T06:48:04.901Z",
+        "updatedAt": "2026-12-02T06:48:05.000Z",
+        "submissionProcess": "381995:9dcba1bc-95a5-4611-96a4-c4b5e5f261bd",
+        "serviceRef": "https://github.com/synthetic-org/independent-review/issues/801",
+        "repositoryId": "synthetic-org/independent-review",
+        "issueId": "801"
+      },
+      "dispatched": true
+    }
+  },
+  {
+    "route": "/api/projects/01282eab-d126-41ea-b6ea-07f3cfa1f285/tasks/50856c34-c8bf-402c-83c4-18c778c63543/external-dispatch/works/d543be20-0161-4c6d-835c-3336660ffabd/pull",
+    "method": "POST",
+    "body": {},
+    "status": 200,
+    "json": {
+      "pull": {
+        "status": "failed",
+        "reason": "connector_failed",
+        "record": {
+          "workId": "d543be20-0161-4c6d-835c-3336660ffabd",
+          "lastAttempt": {
+            "roundId": "9b866209-96bd-4957-9651-cffdb71f88d3",
+            "status": "failed",
+            "startedAt": "2026-12-02T06:48:06.008Z",
+            "finishedAt": "2026-12-02T06:48:06.015Z",
+            "reason": "connector_failed",
+            "requests": 1
+          }
+        },
+        "requests": 1
+      }
+    }
+  },
+  {
+    "route": "/api/projects/85088946-574a-42a7-853e-f0b53ef44806",
+    "method": "GET",
+    "status": 200,
+    "json": {
+      "project": {
+        "schemaVersion": 2,
+        "id": "85088946-574a-42a7-853e-f0b53ef44806",
+        "name": "合成原权责建设项目",
+        "createdAt": "2026-12-02T06:36:18.482Z",
+        "updatedAt": "2026-12-02T06:36:18.609Z",
+        "configuration": {
+          "id": "6f856564-dccc-40d2-bef4-d7d2a62c082c",
+          "name": "合成无模型审核",
+          "provider": "custom-6f856564-dccc-40d2-bef4-d7d2a62c082c",
+          "model": "independent-synthetic",
+          "baseUrl": "http://127.0.0.1:1/v1",
+          "revision": 1,
+          "api": "openai-completions"
+        },
+        "uploads": [],
+        "archivedAt": null,
+        "tasks": [
+          {
+            "id": "60702760-a6ce-4c9d-82e4-5b339b9a5ca4",
+            "name": "Studio · 合成会员运营体系",
+            "createdAt": "2026-12-02T06:36:18.604Z",
+            "updatedAt": "2026-12-02T06:36:18.609Z",
+            "draft": "独立验收合成会员运营体系",
+            "configuration": {
+              "id": "6f856564-dccc-40d2-bef4-d7d2a62c082c",
+              "name": "合成无模型审核",
+              "provider": "custom-6f856564-dccc-40d2-bef4-d7d2a62c082c",
+              "model": "independent-synthetic",
+              "baseUrl": "http://127.0.0.1:1/v1",
+              "revision": 1,
+              "api": "openai-completions"
+            },
+            "sessionStorage": "task",
+            "sessionDirectory": "/workspace/issue176-first-independent/raw/product/data/projects/85088946-574a-42a7-853e-f0b53ef44806/tasks/60702760-a6ce-4c9d-82e4-5b339b9a5ca4/sessions"
+          }
+        ],
+        "rootPath": "/workspace/issue176-first-independent/raw/product/projects/85088946-574a-42a7-853e-f0b53ef44806",
+        "memberPackScoped": false,
+        "work": null,
+        "workUnavailable": true
+      }
+    }
+  },
+  {
+    "route": "/api/studio/resource-grants/authority?enterpriseId=42aa48c4-be01-4efd-abd5-6c25af99fd84&projectId=85088946-574a-42a7-853e-f0b53ef44806",
+    "method": "GET",
+    "status": 200,
+    "json": {
+      "grantAuthority": {
+        "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+        "systemId": "25391dec-2bff-48ce-b071-8f486c4c1a0c",
+        "ownerProjectId": "85088946-574a-42a7-853e-f0b53ef44806",
+        "ownerTaskId": "60702760-a6ce-4c9d-82e4-5b339b9a5ca4",
+        "operatorId": "independent-review-operator",
+        "authorityToken": "[redacted synthetic authentication; sha256=7ab2b97954fde77f3e8d0614f5701f85faff26fa27dbb243377b6bd9e77b1dfb; utf8Bytes=64]"
+      }
+    }
+  },
+  {
+    "route": "/api/studio/resource-grants/6ba0776c-81a0-4478-8f44-8054982ea22e/revoke",
+    "method": "POST",
+    "body": {
+      "requestId": "46213f91-6ea0-4235-8506-13b5c6e527cb",
+      "revokerProjectId": "85088946-574a-42a7-853e-f0b53ef44806",
+      "authorityToken": "[redacted synthetic authentication; sha256=7ab2b97954fde77f3e8d0614f5701f85faff26fa27dbb243377b6bd9e77b1dfb; utf8Bytes=64]",
+      "revokerSystemId": "25391dec-2bff-48ce-b071-8f486c4c1a0c",
+      "reason": "合成撤权独立核查"
+    },
+    "status": 200,
+    "json": {
+      "grant": {
+        "id": "6ba0776c-81a0-4478-8f44-8054982ea22e",
+        "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+        "grantor": "Studio体系·合成会员运营体系（原权责项目：合成原权责建设项目 · 操作者：合成审核权责人 (independent-review-operator)）",
+        "grantorVerifiedBy": "host",
+        "grantorProjectId": "85088946-574a-42a7-853e-f0b53ef44806",
+        "grantorTaskId": "60702760-a6ce-4c9d-82e4-5b339b9a5ca4",
+        "grantorSystemId": "25391dec-2bff-48ce-b071-8f486c4c1a0c",
+        "grantorOperatorId": "independent-review-operator",
+        "grantorOperatorVerified": true,
+        "grantorCredentialVerified": true,
+        "grantorAuthorityType": "studio-system-owner",
+        "grantBasis": "独立审核合成零摘录资格",
+        "subjectType": "project",
+        "subjectId": "01282eab-d126-41ea-b6ea-07f3cfa1f285",
+        "resourceKind": "external-work",
+        "operations": [
+          "external-work-zero-excerpt"
+        ],
+        "scope": {},
+        "validTo": "2026-12-04T06:36:18.716Z",
+        "createdAt": "2026-12-02T06:36:18.741Z",
+        "updatedAt": "2026-12-02T06:48:06.925Z",
+        "revokedAt": "2026-12-02T06:48:06.925Z",
+        "revokedReason": "合成撤权独立核查",
+        "revokedBy": "Studio体系·合成会员运营体系（原权责项目：合成原权责建设项目 · 操作者：合成审核权责人 (independent-review-operator)）",
+        "revokedByProjectId": "85088946-574a-42a7-853e-f0b53ef44806",
+        "revokedByTaskId": "60702760-a6ce-4c9d-82e4-5b339b9a5ca4",
+        "revokedByOperatorId": "independent-review-operator"
+      }
+    }
+  },
+  {
+    "route": "/api/projects/01282eab-d126-41ea-b6ea-07f3cfa1f285/tasks/50856c34-c8bf-402c-83c4-18c778c63543/external-dispatch",
+    "method": "GET",
+    "status": 200,
+    "json": {
+      "summary": {
+        "projectId": "01282eab-d126-41ea-b6ea-07f3cfa1f285",
+        "taskId": "50856c34-c8bf-402c-83c4-18c778c63543",
+        "internalChoice": null,
+        "works": [
+          {
+            "workId": "d543be20-0161-4c6d-835c-3336660ffabd",
+            "revision": 1,
+            "status": "authorized",
+            "summary": "历史工单，当前权限未核定",
+            "grantId": "3f0541a3-c581-423d-b075-7850d8cabb0f",
+            "grantVersion": 1,
+            "createdAt": "2026-12-02T06:48:04.436Z",
+            "publications": [
+              {
+                "operationId": "3498147b-d0af-459a-b41c-1527b0d61051",
+                "action": "issue-create",
+                "status": "succeeded",
+                "createdAt": "2026-12-02T06:48:04.901Z",
+                "updatedAt": "2026-12-02T06:48:05.000Z",
+                "issueId": "801"
+              },
+              {
+                "operationId": "b85ec7e9-4092-44d7-af9e-ecea0ccd952e",
+                "action": "issue-comment",
+                "status": "succeeded",
+                "createdAt": "2026-12-02T06:48:07.003Z",
+                "updatedAt": "2026-12-02T06:48:07.099Z",
+                "control": {
+                  "kind": "cancel",
+                  "requestId": "pm-a44cc180a88540e6c8615f2bd70b6fba15e1f3b505d7cd7dec7c30bcc40dc476",
+                  "requestHash": "437d9a5b59d3f367c04e1a3476f661e1597887f69a81f5330e214f7b387311a1",
+                  "intentId": "pm-a44cc180a88540e6c8615f2bd70b6fba15e1f3b505d7cd7dec7c30bcc40dc476"
+                },
+                "issueId": "801"
+              }
+            ],
+            "claim": null,
+            "deliveryCount": 0,
+            "reviewCount": 0,
+            "latestReview": null,
+            "contentMasked": true,
+            "policyMatched": false,
+            "maskReason": "external_work_grant_revoked",
+            "protocol": "optracall-work/v2",
+            "autoResumeAllowed": true,
+            "cloudPull": {
+              "lastSuccess": null,
+              "lastAttempt": {
+                "roundId": "9b866209-96bd-4957-9651-cffdb71f88d3",
+                "status": "failed",
+                "startedAt": "2026-12-02T06:48:06.008Z",
+                "finishedAt": "2026-12-02T06:48:06.015Z",
+                "reason": "connector_failed",
+                "requests": 1
+              },
+              "preserve": null
+            },
+            "deliveryPreservation": [],
+            "stopRequests": [
+              {
+                "stopRequestId": "7d88f396-2085-8131-86ce-4dab37f8f862",
+                "workId": "d543be20-0161-4c6d-835c-3336660ffabd",
+                "status": "requested",
+                "createdAt": "2026-12-02T06:48:06.988Z",
+                "updatedAt": "2026-12-02T06:48:06.988Z",
+                "kind": "cloud-control"
+              }
+            ],
+            "publicationTemplate": null
+          }
+        ]
+      },
+      "pause": {
+        "projectId": "01282eab-d126-41ea-b6ea-07f3cfa1f285",
+        "taskId": "50856c34-c8bf-402c-83c4-18c778c63543",
+        "reason": "member_pack_permission_revoked",
+        "pausedAt": "2026-12-02T06:48:07.106Z"
+      },
+      "pull": {
+        "mode": "manual",
+        "polling": false
+      },
+      "memberPackPolicy": {
+        "restricted": true,
+        "isConstructionOwner": false,
+        "allowed": false,
+        "reason": "external_work_grant_revoked",
+        "scopeMode": "deny-detail",
+        "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+        "effectiveValidUntil": null,
+        "permissionDigest": "cfbd23484377434ce81e3ae6e81a4f6a907c183d7af46e5bf319e6cb50192142",
+        "zeroExcerptOnly": true,
+        "hasHostBinding": true,
+        "bindingAccountId": "90001",
+        "bindingRepositories": [
+          "synthetic-org/independent-review"
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,132 @@
+{
+  "main": "8bb498fcbc0a756c7a4b7646b000cfb8c3680594",
+  "candidate": "5c0c8d24ed06bbf7531e759fa9ecffe8bcc597e6",
+  "tree": "e70d03615bdf33bf81f298e49ca71997e0c2d91b",
+  "statusPorcelain": "",
+  "changedFiles": [
+    {
+      "path": "docs/agent-session-integration.md",
+      "sha256": "718c71d11cd976da38ba6cbdafe392ddcd83c97dcc3c6eecab621f679752b95f",
+      "bytes": 36066
+    },
+    {
+      "path": "extensions/business-plugins/studio/enterprise-pack.ts",
+      "sha256": "127a3f36e876190f95cd0dee1479f13b6b74988b119db903f8a73f41714c2087",
+      "bytes": 44523
+    },
+    {
+      "path": "openspec/changes/member-pack-external-dispatch/result.md",
+      "sha256": "e5848809431d02447931ee6994c9bf7c369a8ef472fb378f04e2230538771dbf",
+      "bytes": 11906
+    },
+    {
+      "path": "src/host/external-agent-port.ts",
+      "sha256": "de04993c3eb6b90e0424995437e873baeaf702f04a10df4485685916a0aadf73",
+      "bytes": 33175
+    },
+    {
+      "path": "src/host/external-cloud-pull.ts",
+      "sha256": "bacccc16d8d6e10bb5d64b971291aa0261dfc4d101627a1ffdd4c4974ea851fc",
+      "bytes": 40981
+    },
+    {
+      "path": "src/host/external-dispatch.ts",
+      "sha256": "575c0e88da5bcedc125b1961f64de0d0a1aae72c9611c2d6c61438d286c1979c",
+      "bytes": 52634
+    },
+    {
+      "path": "src/host/external-work-store.ts",
+      "sha256": "b5eb5b57ba4f96f317b617c548c5f0747529a394126a2a2d67ab02ce6a0a984e",
+      "bytes": 130841
+    },
+    {
+      "path": "src/host/external-work-types.ts",
+      "sha256": "c8e10411a2cb8a18c76a9354d4962eaa406842010f2b72511e3256801727dc97",
+      "bytes": 18366
+    },
+    {
+      "path": "src/host/main.ts",
+      "sha256": "cf0d30680e0b281ad382b0a5c47b48a6243fdc96623b04a1b780f63ccc5af307",
+      "bytes": 7903
+    },
+    {
+      "path": "src/host/member-pack-host.ts",
+      "sha256": "6a6472cc150b76465fab7564fb00bab11f75120e25043c3ad45ae367ca837bfc",
+      "bytes": 265436
+    },
+    {
+      "path": "src/host/project-store.ts",
+      "sha256": "c3cf05e2638a6a040c26aa6f10d065f0298fb47b8fa433be98ceb4aabec31e8f",
+      "bytes": 69484
+    },
+    {
+      "path": "src/host/resource-grant-store.ts",
+      "sha256": "4b9922ab5cc7d7534871fdc35c842302753f53c1bbbc16cdf65f64ffb8c4ad77",
+      "bytes": 11396
+    },
+    {
+      "path": "src/host/server.ts",
+      "sha256": "9de144a1db924e1072f5df4f5c39b1364bd0f8640c9ac79d77da6854c93e5d09",
+      "bytes": 450269
+    },
+    {
+      "path": "src/host/ui/ExternalDispatchDrawer.tsx",
+      "sha256": "d8182fd5c783a84529a7a5902fc4d2de6e668b32ec3bc2092114274a15bcacf8",
+      "bytes": 27111
+    },
+    {
+      "path": "src/host/ui/ExternalWorkPanel.tsx",
+      "sha256": "ec717adfea65a7962509f07d82f85d6df5c7472dcb27c94b553a11398579bb99",
+      "bytes": 33709
+    },
+    {
+      "path": "src/host/ui/StudioMemberPackPanel.tsx",
+      "sha256": "4591614debceb85cf4d5cacbab218708fc096caef6f03228983f5360c8c8cf1e",
+      "bytes": 97989
+    },
+    {
+      "path": "src/host/ui/TaskWorkModeCard.tsx",
+      "sha256": "9cf56bb7b2600400f136b1924c2dded0b0d5972d667fbbdf0e7c59016919c601",
+      "bytes": 13342
+    },
+    {
+      "path": "src/host/ui/external-dispatch-client.ts",
+      "sha256": "94cb1701c2c2f46b14fa72063cc36f8e6aae7a0d2aad0f85caa2290d17f0e6a3",
+      "bytes": 31640
+    },
+    {
+      "path": "src/host/ui/project-types.ts",
+      "sha256": "8587b687485ee1d8079edcd64e68533ddbb2cdc1272ee0d9c185e301ec5039bb",
+      "bytes": 4527
+    },
+    {
+      "path": "tests/member-pack-external-dispatch.test.ts",
+      "sha256": "64d87d621f8d87d2a9c33acdaffd7e9f8e936c3e9687f9718005757d8528aed8",
+      "bytes": 27059
+    }
+  ],
+  "frozenInputs": [
+    {
+      "path": "spec.md",
+      "sha256": "a216fd6f5b55e485e45d1aadc2a9a33bcea5cc2fe1fd87313c483990fd617d5f",
+      "bytes": 16173
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "d1d4610457c3aa3bdc4dc189f0fbc98ef7e568cdbb24835ee016296d5026124f",
+      "bytes": 5196
+    },
+    {
+      "path": "demo-guide.md",
+      "sha256": "d33b16049a7b8d2cb20ea442edd4f6b111dc16c5e7da6eb175eb54fbf308cf16",
+      "bytes": 5413
+    },
+    {
+      "path": "ui-demo.html",
+      "sha256": "af797f1b33a673c4356341efb81d63e40344982f899a9d17bf368863ffb59e99",
+      "bytes": 61018
+    }
+  ],
+  "dataBoundary": "Synthetic isolated fixtures only, no real model/provider or GitHub business writes",
+  "phase": "first review; no product edits, no PR"
+}

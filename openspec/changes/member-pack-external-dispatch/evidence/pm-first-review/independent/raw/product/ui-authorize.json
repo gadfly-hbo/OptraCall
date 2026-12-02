@@ -1,0 +1,98 @@
+{
+  "status": 201,
+  "request": {
+    "protocol": "optracall-work/v2",
+    "goal": "合成模板核查",
+    "scope": "只做合成方法模板",
+    "forbidden": "不访问真实资料",
+    "allowedExecutors": [
+      "90001"
+    ],
+    "allowedGitHubAccounts": [
+      "90001"
+    ],
+    "repository": {
+      "stableId": "synthetic-org/independent-review",
+      "visibility": "private"
+    },
+    "connection": {
+      "stableId": "3d0666bb-2c3d-4839-a6c9-f47dd16e8bd5",
+      "accountId": "90001"
+    },
+    "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+    "assetRefs": [],
+    "inputs": [],
+    "disclosures": [],
+    "validUntil": "2026-12-03T06:48:04.344Z",
+    "summary": "只做合成方法模板",
+    "deliveryCriteria": "交回合成空表",
+    "autoResumeAllowed": true
+  },
+  "result": {
+    "grant": {
+      "grantId": "3f0541a3-c581-423d-b075-7850d8cabb0f",
+      "grantVersion": 1,
+      "projectId": "01282eab-d126-41ea-b6ea-07f3cfa1f285",
+      "taskId": "50856c34-c8bf-402c-83c4-18c778c63543",
+      "goal": "合成模板核查",
+      "scope": "只做合成方法模板",
+      "forbidden": "不访问真实资料",
+      "allowedExecutors": [
+        "90001"
+      ],
+      "repository": {
+        "stableId": "synthetic-org/independent-review",
+        "visibility": "private"
+      },
+      "assetRefs": [],
+      "enterprise": "独立审核合成企业",
+      "validFrom": "2026-12-02T06:48:04.434Z",
+      "validUntil": "2026-12-03T06:48:04.344Z",
+      "resourcePolicy": {
+        "maxWorks": 1,
+        "windowHours": 24
+      },
+      "autoResumeAllowed": true,
+      "createdAt": "2026-12-02T06:48:04.436Z",
+      "protocol": "optracall-work/v2",
+      "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+      "connection": {
+        "stableId": "3d0666bb-2c3d-4839-a6c9-f47dd16e8bd5",
+        "accountId": "90001"
+      },
+      "allowedGitHubAccounts": [
+        "90001"
+      ],
+      "disclosures": [],
+      "memberPackPolicy": {
+        "contractVersion": 1,
+        "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+        "projectId": "01282eab-d126-41ea-b6ea-07f3cfa1f285",
+        "taskId": "50856c34-c8bf-402c-83c4-18c778c63543",
+        "scopeMode": "deny-detail",
+        "permissionDigest": "6967e686efbc74354821942c226ff5a8d30cc24b83803aa9c99dee03c43ba851",
+        "grantIds": [
+          "6ba0776c-81a0-4478-8f44-8054982ea22e"
+        ],
+        "effectiveValidUntil": "2026-12-04T06:36:18.716Z",
+        "bindingConnectionId": "3d0666bb-2c3d-4839-a6c9-f47dd16e8bd5",
+        "bindingAccountId": "90001",
+        "bindingRevision": 2
+      }
+    },
+    "work": {
+      "workId": "d543be20-0161-4c6d-835c-3336660ffabd",
+      "projectId": "01282eab-d126-41ea-b6ea-07f3cfa1f285",
+      "taskId": "50856c34-c8bf-402c-83c4-18c778c63543",
+      "revision": 1,
+      "summary": "只做合成方法模板",
+      "deliveryCriteria": "交回合成空表",
+      "inputs": [],
+      "grantId": "3f0541a3-c581-423d-b075-7850d8cabb0f",
+      "grantVersion": 1,
+      "status": "authorized",
+      "createdAt": "2026-12-02T06:48:04.436Z",
+      "updatedAt": "2026-12-02T06:48:04.436Z"
+    }
+  }
+}

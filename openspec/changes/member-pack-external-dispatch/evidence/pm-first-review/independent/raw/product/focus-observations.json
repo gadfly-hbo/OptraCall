@@ -1,0 +1,68 @@
+[
+  {
+    "width": 1440,
+    "initial": {
+      "tag": "TEXTAREA",
+      "id": "ed-goal",
+      "text": "",
+      "inertElements": 7
+    },
+    "shiftTab": {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "×",
+      "inertElements": 7
+    },
+    "afterEscape": {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "查看外派确认",
+      "inertElements": 0
+    },
+    "returnedToTrigger": true
+  },
+  {
+    "width": 1024,
+    "initial": {
+      "tag": "TEXTAREA",
+      "id": "ed-goal",
+      "text": "",
+      "inertElements": 7
+    },
+    "shiftTab": {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "×",
+      "inertElements": 7
+    },
+    "afterEscape": {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "查看外派确认",
+      "inertElements": 0
+    },
+    "returnedToTrigger": true
+  },
+  {
+    "width": 390,
+    "initial": {
+      "tag": "TEXTAREA",
+      "id": "ed-goal",
+      "text": "",
+      "inertElements": 5
+    },
+    "shiftTab": {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "×",
+      "inertElements": 5
+    },
+    "afterEscape": {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "查看外派确认",
+      "inertElements": 0
+    },
+    "returnedToTrigger": true
+  }
+]

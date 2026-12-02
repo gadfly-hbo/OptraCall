@@ -1,0 +1,101 @@
+{
+  "summary": {
+    "projectId": "01282eab-d126-41ea-b6ea-07f3cfa1f285",
+    "taskId": "50856c34-c8bf-402c-83c4-18c778c63543",
+    "internalChoice": null,
+    "works": [
+      {
+        "workId": "d543be20-0161-4c6d-835c-3336660ffabd",
+        "revision": 1,
+        "status": "authorized",
+        "summary": "历史工单，当前权限未核定",
+        "grantId": "3f0541a3-c581-423d-b075-7850d8cabb0f",
+        "grantVersion": 1,
+        "createdAt": "2026-12-02T06:48:04.436Z",
+        "publications": [
+          {
+            "operationId": "3498147b-d0af-459a-b41c-1527b0d61051",
+            "action": "issue-create",
+            "status": "succeeded",
+            "createdAt": "2026-12-02T06:48:04.901Z",
+            "updatedAt": "2026-12-02T06:48:05.000Z",
+            "issueId": "801"
+          },
+          {
+            "operationId": "b85ec7e9-4092-44d7-af9e-ecea0ccd952e",
+            "action": "issue-comment",
+            "status": "succeeded",
+            "createdAt": "2026-12-02T06:48:07.003Z",
+            "updatedAt": "2026-12-02T06:48:07.099Z",
+            "control": {
+              "kind": "cancel",
+              "requestId": "pm-a44cc180a88540e6c8615f2bd70b6fba15e1f3b505d7cd7dec7c30bcc40dc476",
+              "requestHash": "437d9a5b59d3f367c04e1a3476f661e1597887f69a81f5330e214f7b387311a1",
+              "intentId": "pm-a44cc180a88540e6c8615f2bd70b6fba15e1f3b505d7cd7dec7c30bcc40dc476"
+            },
+            "issueId": "801"
+          }
+        ],
+        "claim": null,
+        "deliveryCount": 0,
+        "reviewCount": 0,
+        "latestReview": null,
+        "contentMasked": true,
+        "policyMatched": false,
+        "maskReason": "external_work_grant_revoked",
+        "protocol": "optracall-work/v2",
+        "autoResumeAllowed": true,
+        "cloudPull": {
+          "lastSuccess": null,
+          "lastAttempt": {
+            "roundId": "9b866209-96bd-4957-9651-cffdb71f88d3",
+            "status": "failed",
+            "startedAt": "2026-12-02T06:48:06.008Z",
+            "finishedAt": "2026-12-02T06:48:06.015Z",
+            "reason": "connector_failed",
+            "requests": 1
+          },
+          "preserve": null
+        },
+        "deliveryPreservation": [],
+        "stopRequests": [
+          {
+            "stopRequestId": "7d88f396-2085-8131-86ce-4dab37f8f862",
+            "workId": "d543be20-0161-4c6d-835c-3336660ffabd",
+            "status": "requested",
+            "createdAt": "2026-12-02T06:48:06.988Z",
+            "updatedAt": "2026-12-02T06:48:06.988Z",
+            "kind": "cloud-control"
+          }
+        ],
+        "publicationTemplate": null
+      }
+    ]
+  },
+  "pause": {
+    "projectId": "01282eab-d126-41ea-b6ea-07f3cfa1f285",
+    "taskId": "50856c34-c8bf-402c-83c4-18c778c63543",
+    "reason": "member_pack_permission_revoked",
+    "pausedAt": "2026-12-02T06:48:07.106Z"
+  },
+  "pull": {
+    "mode": "manual",
+    "polling": false
+  },
+  "memberPackPolicy": {
+    "restricted": true,
+    "isConstructionOwner": false,
+    "allowed": false,
+    "reason": "external_work_grant_revoked",
+    "scopeMode": "deny-detail",
+    "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+    "effectiveValidUntil": null,
+    "permissionDigest": "cfbd23484377434ce81e3ae6e81a4f6a907c183d7af46e5bf319e6cb50192142",
+    "zeroExcerptOnly": true,
+    "hasHostBinding": true,
+    "bindingAccountId": "90001",
+    "bindingRepositories": [
+      "synthetic-org/independent-review"
+    ]
+  }
+}

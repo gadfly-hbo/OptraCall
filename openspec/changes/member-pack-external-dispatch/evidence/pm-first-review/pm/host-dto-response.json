@@ -1,0 +1,83 @@
+{
+  "summary": {
+    "projectId": "c30e0bc2-6855-424a-91c8-9b14578d9b69",
+    "taskId": "d8971fb2-3841-42dd-98d8-48d7d6c69d45",
+    "internalChoice": null,
+    "works": [
+      {
+        "workId": "95c59f6c-4f47-41d7-9232-e103e0b73313",
+        "revision": 1,
+        "status": "authorized",
+        "summary": "历史工单，当前权限未核定",
+        "grantId": "b3bdf92a-4ac7-4588-805f-c7d3a05af43d",
+        "grantVersion": 1,
+        "createdAt": "2026-12-02T06:34:28.324Z",
+        "publications": [
+          {
+            "operationId": "25af3d12-5817-4544-93d5-574eb48f4ce2",
+            "action": "issue-create",
+            "status": "succeeded",
+            "createdAt": "2026-12-02T06:34:28.331Z",
+            "updatedAt": "2026-12-02T06:34:28.342Z",
+            "issueId": "43"
+          }
+        ],
+        "claim": {
+          "claimId": "e2c21ec4-acbc-4b66-9851-2af4d291c5f5",
+          "principal": "401",
+          "epoch": 1,
+          "leaseDeadline": "2026-12-02T07:34:28.323Z",
+          "status": "active",
+          "createdAt": "2026-12-02T06:34:28.347Z"
+        },
+        "deliveryCount": 1,
+        "reviewCount": 0,
+        "latestReview": null,
+        "contentMasked": true,
+        "policyMatched": false,
+        "maskReason": "legacy_policy_unverified",
+        "autoResumeAllowed": false,
+        "cloudPull": null,
+        "deliveryPreservation": [
+          {
+            "deliveryId": "34078902-aa38-4473-a77e-b5a1a3e511f0",
+            "revision": 1,
+            "preservation": "preserved",
+            "late": false,
+            "review": null,
+            "bodyPreview": null,
+            "files": [
+              {
+                "logicalPath": "WITHHELD_CUSTOMER_SEGMENT.csv",
+                "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+                "bytes": 1
+              }
+            ],
+            "links": []
+          }
+        ],
+        "stopRequests": [],
+        "publicationTemplate": null
+      }
+    ]
+  },
+  "pause": null,
+  "pull": {
+    "mode": "manual",
+    "polling": false
+  },
+  "memberPackPolicy": {
+    "restricted": true,
+    "isConstructionOwner": false,
+    "allowed": true,
+    "reason": "eligible",
+    "scopeMode": "deny-detail",
+    "enterpriseId": "2398ddb4-3bff-4cd9-b18e-d5533c312c5b",
+    "effectiveValidUntil": null,
+    "permissionDigest": "4331c3755a3cf716081d1dd0cb585187fa20b03269264851392bb1f661f30030",
+    "zeroExcerptOnly": true,
+    "hasHostBinding": false,
+    "bindingAccountId": null,
+    "bindingRepositories": []
+  }
+}

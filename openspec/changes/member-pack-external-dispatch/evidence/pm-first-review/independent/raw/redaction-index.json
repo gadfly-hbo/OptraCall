@@ -1,0 +1,65 @@
+[
+  {
+    "source": "raw/product/fixture.json",
+    "sourceBytes": 5592,
+    "sourceSha256": "91c0325c18e9f8af5811cb9dc5b4a1983aa8a199f6af97e76a0c3797426ed89e",
+    "payload": "raw/product/fixture.sanitized.json",
+    "payloadBytes": 5456,
+    "payloadSha256": "886386feb7dc3e13cd2d3b5f845b111d9028f417f481d44c1b741657d4a8cadb",
+    "scope": "Only synthetic authentication field values redacted; task/tool/business evidence retained."
+  },
+  {
+    "source": "raw/product/bootstrap-http.json",
+    "sourceBytes": 19335,
+    "sourceSha256": "8f0cfc5cdad8a47fc8ecc1c2683eb82e5b8e47a122380ca64b4a5ba54659df6e",
+    "payload": "raw/product/bootstrap-http.sanitized.json",
+    "payloadBytes": 19548,
+    "payloadSha256": "11288b4ace8b37229bd3c566b32db07a019ec02a33ce1e892d6b9d03042aae05",
+    "scope": "Only synthetic authentication field values redacted; task/tool/business evidence retained."
+  },
+  {
+    "source": "raw/product/states-http.json",
+    "sourceBytes": 14553,
+    "sourceSha256": "056107e2e9d8f3275f7138d19d29800af1c45affbb0a9bb79eb4cac84818b1c2",
+    "payload": "raw/product/states-http.sanitized.json",
+    "payloadBytes": 14670,
+    "payloadSha256": "2f9fc08d3896898bdbd9fbaee8bd7a7e417e57a6cfa71e8b8140199114cbf843",
+    "scope": "Only synthetic authentication field values redacted; task/tool/business evidence retained."
+  },
+  {
+    "source": "raw/product-attempt2/bootstrap-http.json",
+    "sourceBytes": 8284,
+    "sourceSha256": "4af14ff1baf3893c53ddcd7149ad13d5f7ecb81370e73efc621b239bab3c6a0d",
+    "payload": "raw/product-attempt2-bootstrap.sanitized.json",
+    "payloadBytes": 8381,
+    "payloadSha256": "0cabfd46c5842d30edc808787e1f332d361d48899939e296d279e99c43b9a0a4",
+    "scope": "Only synthetic authentication field values redacted; task/tool/business evidence retained."
+  },
+  {
+    "source": "raw/migration/provider-requests.json",
+    "sourceBytes": 336110,
+    "sourceSha256": "1eee4b043d18bfe1374f2023e0287bccfaaf68671348315aa9a01ecfc385edfc",
+    "payload": "raw/migration/provider-requests.sanitized.json",
+    "payloadBytes": 336279,
+    "payloadSha256": "1302cbf00f65cc13107f2852acadbfcce717a1e3527fecabbc5259d6c1749c71",
+    "scope": "Only synthetic authentication field values redacted; task/tool/business evidence retained."
+  },
+  {
+    "source": "raw/migration-r2/provider-requests.json",
+    "sourceBytes": 637018,
+    "sourceSha256": "32ee1a8c2e5402c609d24714d8f7108d699d77f04fbeff528954c02dc639af42",
+    "payload": "raw/migration-r2/provider-requests.sanitized.json",
+    "payloadBytes": 637271,
+    "payloadSha256": "52ce829bee36368975c14300968feab1332429e8a045758a6a15cb65f3acf881",
+    "scope": "Only synthetic authentication field values redacted; task/tool/business evidence retained."
+  },
+  {
+    "source": "raw/migration-r2/http.json",
+    "sourceBytes": 1018826,
+    "sourceSha256": "53ddd458bd8f4bea34dd2da32366a458746b84a3cc4aa4a6f0872c5cb68fea3b",
+    "payload": "raw/migration-r2/http.sanitized.json",
+    "payloadBytes": 1019034,
+    "payloadSha256": "2631063dcebe84dcd05b2350ff999e490d65fea34dc83af435bd77d8c8621a23",
+    "scope": "Only synthetic authentication field values redacted; task/tool/business evidence retained."
+  }
+]

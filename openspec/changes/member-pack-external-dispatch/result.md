@@ -73,3 +73,14 @@
 ## 5. 回退方式
 
 启动 Host 时附加 `--disable-member-pack-external-dispatch`（或测试传入 `memberPackExternalDispatchEnabled: false`）：立即关闭受限会员包消费项目的新建外派与受限读取资格，保留已证安全收口、普通项目与建设 owner 原合同、已有历史数据与原件，以及撤权后的有限 `cancel` 与 `auditOnly` 拉取；不覆盖或删除任何数据。
+
+
+## 6. PM首审（2026-12-02，原作者首轮结果保留）
+
+PM从origin核定完整候选`5c0c8d24ed06bbf7531e759fa9ecffe8bcc597e6`、main`8bb498fcbc0a756c7a4b7646b000cfb8c3680594`，对冻结`ee4afd104`的v0.2执行完整独立复核。**结论REQUEST_CHANGES，首次退回R1。** 前述原作者PASS与缺口按原身份保留；不能当作PM最终验收通过。
+
+[PM裁定及F1–F7](evidence/pm-first-review/report.md)、[非作者完整报告](evidence/pm-first-review/independent/report.md)、[逐项矩阵](evidence/pm-first-review/independent/matrix.md)及原始载荷manifest已在本证据提交保全：5组P1为真实Pi窄工具未接通、完整出站确认/summary缺失、历史再准入遗漏、auditOnly仍读新正文/引用、Host绑定UI缺失；2组P2为草稿取消丢失/权限退役不足，以及特性默认开启。原grantAuthority/Store及固定字节发布/有限cancel的合成Host成功、原上下文屏障成功分别保留，不以这些局部PASS代替新主链路。
+
+非作者本轮原`npm run check`一次完整执行，4450总/4249PASS/0FAIL/201原条件SKIP、exit0，boundary/build通过且构建标识5c0c8d2；high审计exit0、0high/critical/2moderate；官方Pi1.4.0/MCP1.32.2八包3231原发行文件一致。原测试绿色与冻结需求反例失败分开记录。Source diff --check仅接入说明末尾多空行exit2，原件保留。真实LLM、真实GitHub业务、私有资料/凭据、macOS及用户设备均NOT_RUN。
+
+首次领取释放，原领取方Antigravity (cloud devbox)重新领取R1后从**5c0c8d24原产品候选**续修，并核届时main；本提交仅首审证据，不是产品续接起点。不改冻结件迁就实现，不删除首轮失败，不由PM抢先修产品。R1修完推送完整候选后停写再交PM二审。当前不开PR、不合并；本候选真实截图用户确认/PR head CI/main push CI均未执行。

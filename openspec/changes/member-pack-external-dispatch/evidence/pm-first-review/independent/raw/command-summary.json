@@ -1,0 +1,46 @@
+{
+  "candidate": "5c0c8d24ed06bbf7531e759fa9ecffe8bcc597e6",
+  "node": "25.9.0",
+  "npm": "11.12.1",
+  "installation": {
+    "command": "npm ci --ignore-scripts",
+    "exit": 0,
+    "packages": 413
+  },
+  "check": {
+    "command": "taskset -c <first 4 available CPU IDs> npm run check",
+    "runs": 1,
+    "exit": 0,
+    "tests": 4450,
+    "pass": 4249,
+    "fail": 0,
+    "skipped": 201,
+    "cancelled": 0,
+    "testDurationMs": 1603690.865098,
+    "build": "tsc --noEmit && node scripts/frontend.mjs build && node scripts/stamp-build.mjs",
+    "buildStamp": "0.1.0-mvp.4 5c0c8d2"
+  },
+  "audit": {
+    "command": "npm audit --audit-level=high --json",
+    "exit": 0,
+    "moderate": 2,
+    "high": 0,
+    "critical": 0
+  },
+  "officialArchiveComparison": {
+    "packages": 8,
+    "files": 3231,
+    "missing": 0,
+    "extra": 0,
+    "changed": 0,
+    "integrityMatch": true
+  },
+  "isolatedHost": {
+    "port": 41077,
+    "status": "closed normally",
+    "realBusinessData": false,
+    "realProvider": false,
+    "realGithubWrite": false
+  },
+  "completedAt": "2026-12-02T07:02:01.023761+00:00"
+}

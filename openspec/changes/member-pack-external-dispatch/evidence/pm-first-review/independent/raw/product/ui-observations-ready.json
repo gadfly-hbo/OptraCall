@@ -1,0 +1,122 @@
+[
+  {
+    "prefix": "1440-light-ready",
+    "drawer": {
+      "x": 900,
+      "y": 0,
+      "width": 540,
+      "height": 1000
+    },
+    "fields": 4,
+    "summaryField": 0,
+    "rendererPre": 0,
+    "hashDisplayed": false,
+    "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立审核合成企业（当前项目关联）\n合成空企业（仅隔离普通起点）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-org/independent-review\n\n可见性：private（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n允许账户：independent synthetic bot · 90001（可信连接绑定，不接受自报名称）\n\n外发摘录：0 条（仅支持零摘录）\n\n受限会员包消费项目本期仅支持零摘录外派，无可选摘录项，不扫描/附加内库目录。\n\n零摘录不等于自由文本已自动脱敏。请核对全部正文；发布后不可凭撤权追回。\n\n本次确认包含收尾授权：权限撤回或到期后，本机运行且原连接可用时，Host 自动尝试一次原工单 cancel；失败/UNKNOWN 只记录并等待核对，不盲重发。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\nSYNTHETIC_DRAFT_CANCEL\n工作片段\n合成独立范围\n禁做事项\n不访问真实资料\n验收标准\n交回合成模板\n企业\n独立审核合成企业\n仓库\nsynthetic-org/independent-review · private\n允许账户\n90001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+    "focusBeforeEscape": "ed-criteria"
+  },
+  {
+    "prefix": "1440-light-ready",
+    "goalAfterCancelReopen": "",
+    "scopeAfterCancelReopen": "零摘录外派独立审核"
+  },
+  {
+    "prefix": "1440-dark-ready",
+    "drawer": {
+      "x": 900,
+      "y": 0,
+      "width": 540,
+      "height": 1000
+    },
+    "fields": 4,
+    "summaryField": 0,
+    "rendererPre": 0,
+    "hashDisplayed": false,
+    "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立审核合成企业（当前项目关联）\n合成空企业（仅隔离普通起点）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-org/independent-review\n\n可见性：private（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n允许账户：independent synthetic bot · 90001（可信连接绑定，不接受自报名称）\n\n外发摘录：0 条（仅支持零摘录）\n\n受限会员包消费项目本期仅支持零摘录外派，无可选摘录项，不扫描/附加内库目录。\n\n零摘录不等于自由文本已自动脱敏。请核对全部正文；发布后不可凭撤权追回。\n\n本次确认包含收尾授权：权限撤回或到期后，本机运行且原连接可用时，Host 自动尝试一次原工单 cancel；失败/UNKNOWN 只记录并等待核对，不盲重发。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\nSYNTHETIC_DRAFT_CANCEL\n工作片段\n合成独立范围\n禁做事项\n不访问真实资料\n验收标准\n交回合成模板\n企业\n独立审核合成企业\n仓库\nsynthetic-org/independent-review · private\n允许账户\n90001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+    "focusBeforeEscape": "ed-criteria"
+  },
+  {
+    "prefix": "1440-dark-ready",
+    "goalAfterCancelReopen": "",
+    "scopeAfterCancelReopen": "零摘录外派独立审核"
+  },
+  {
+    "prefix": "1024-light-ready",
+    "drawer": {
+      "x": 484,
+      "y": 0,
+      "width": 540,
+      "height": 900
+    },
+    "fields": 4,
+    "summaryField": 0,
+    "rendererPre": 0,
+    "hashDisplayed": false,
+    "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立审核合成企业（当前项目关联）\n合成空企业（仅隔离普通起点）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-org/independent-review\n\n可见性：private（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n允许账户：independent synthetic bot · 90001（可信连接绑定，不接受自报名称）\n\n外发摘录：0 条（仅支持零摘录）\n\n受限会员包消费项目本期仅支持零摘录外派，无可选摘录项，不扫描/附加内库目录。\n\n零摘录不等于自由文本已自动脱敏。请核对全部正文；发布后不可凭撤权追回。\n\n本次确认包含收尾授权：权限撤回或到期后，本机运行且原连接可用时，Host 自动尝试一次原工单 cancel；失败/UNKNOWN 只记录并等待核对，不盲重发。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\nSYNTHETIC_DRAFT_CANCEL\n工作片段\n合成独立范围\n禁做事项\n不访问真实资料\n验收标准\n交回合成模板\n企业\n独立审核合成企业\n仓库\nsynthetic-org/independent-review · private\n允许账户\n90001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+    "focusBeforeEscape": "ed-criteria"
+  },
+  {
+    "prefix": "1024-light-ready",
+    "goalAfterCancelReopen": "",
+    "scopeAfterCancelReopen": "零摘录外派独立审核"
+  },
+  {
+    "prefix": "1024-dark-ready",
+    "drawer": {
+      "x": 484,
+      "y": 0,
+      "width": 540,
+      "height": 900
+    },
+    "fields": 4,
+    "summaryField": 0,
+    "rendererPre": 0,
+    "hashDisplayed": false,
+    "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立审核合成企业（当前项目关联）\n合成空企业（仅隔离普通起点）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-org/independent-review\n\n可见性：private（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n允许账户：independent synthetic bot · 90001（可信连接绑定，不接受自报名称）\n\n外发摘录：0 条（仅支持零摘录）\n\n受限会员包消费项目本期仅支持零摘录外派，无可选摘录项，不扫描/附加内库目录。\n\n零摘录不等于自由文本已自动脱敏。请核对全部正文；发布后不可凭撤权追回。\n\n本次确认包含收尾授权：权限撤回或到期后，本机运行且原连接可用时，Host 自动尝试一次原工单 cancel；失败/UNKNOWN 只记录并等待核对，不盲重发。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\nSYNTHETIC_DRAFT_CANCEL\n工作片段\n合成独立范围\n禁做事项\n不访问真实资料\n验收标准\n交回合成模板\n企业\n独立审核合成企业\n仓库\nsynthetic-org/independent-review · private\n允许账户\n90001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+    "focusBeforeEscape": "ed-criteria"
+  },
+  {
+    "prefix": "1024-dark-ready",
+    "goalAfterCancelReopen": "",
+    "scopeAfterCancelReopen": "零摘录外派独立审核"
+  },
+  {
+    "prefix": "390-light-ready",
+    "drawer": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "fields": 4,
+    "summaryField": 0,
+    "rendererPre": 0,
+    "hashDisplayed": false,
+    "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立审核合成企业（当前项目关联）\n合成空企业（仅隔离普通起点）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-org/independent-review\n\n可见性：private（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n允许账户：independent synthetic bot · 90001（可信连接绑定，不接受自报名称）\n\n外发摘录：0 条（仅支持零摘录）\n\n受限会员包消费项目本期仅支持零摘录外派，无可选摘录项，不扫描/附加内库目录。\n\n零摘录不等于自由文本已自动脱敏。请核对全部正文；发布后不可凭撤权追回。\n\n本次确认包含收尾授权：权限撤回或到期后，本机运行且原连接可用时，Host 自动尝试一次原工单 cancel；失败/UNKNOWN 只记录并等待核对，不盲重发。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\nSYNTHETIC_DRAFT_CANCEL\n工作片段\n合成独立范围\n禁做事项\n不访问真实资料\n验收标准\n交回合成模板\n企业\n独立审核合成企业\n仓库\nsynthetic-org/independent-review · private\n允许账户\n90001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+    "focusBeforeEscape": "ed-criteria"
+  },
+  {
+    "prefix": "390-light-ready",
+    "goalAfterCancelReopen": "",
+    "scopeAfterCancelReopen": "零摘录外派独立审核"
+  },
+  {
+    "prefix": "390-dark-ready",
+    "drawer": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "fields": 4,
+    "summaryField": 0,
+    "rendererPre": 0,
+    "hashDisplayed": false,
+    "text": "确认 GitHub 外派范围\n\n由获准 GitHub 账户认证领取，成果交回原任务核验。\n\n×\n确认前取消是零外部动作；只有确认后才会创建外派授权。已外发内容不可凭撤销追回。\n业务目标\n工作片段（scope）\n只处理该片段约定内容；不改生产、不联系客户、不扩范围、不发布正式资产。\n禁做事项\n验收标准\n企业范围\n请选择企业\n独立审核合成企业（当前项目关联）\n合成空企业（仅隔离普通起点）\n名称仅展示，服务器端以企业 ID 绑定；项目未关联时确认后将经原关联入口关联，既有关联不同会被拒绝。\nGitHub 仓库（来自任务可信连接）\nsynthetic-org/independent-review\n\n可见性：private（Host 按可信连接读取实际 repository 元数据；未能核实即未知，不猜 private）\n\n允许账户：independent synthetic bot · 90001（可信连接绑定，不接受自报名称）\n\n外发摘录：0 条（仅支持零摘录）\n\n受限会员包消费项目本期仅支持零摘录外派，无可选摘录项，不扫描/附加内库目录。\n\n零摘录不等于自由文本已自动脱敏。请核对全部正文；发布后不可凭撤权追回。\n\n本次确认包含收尾授权：权限撤回或到期后，本机运行且原连接可用时，Host 自动尝试一次原工单 cancel；失败/UNKNOWN 只记录并等待核对，不盲重发。\n\n期限\n24 小时或工作结束，以先到为准\n8 小时或工作结束，以先到为准\n2 小时或工作结束，以先到为准\n拉取新交付后允许原任务自动核验\n关闭后交付保留待处理，可手动请原 Agent 核验单次；两种选择都不引入自动轮询。\n确切内容快照\n业务目标\nSYNTHETIC_DRAFT_CANCEL\n工作片段\n合成独立范围\n禁做事项\n不访问真实资料\n验收标准\n交回合成模板\n企业\n独立审核合成企业\n仓库\nsynthetic-org/independent-review · private\n允许账户\n90001\n资源\n1 个工作片段 / 24 小时窗口；较低已批准策略优先；GitHub 费用未知，不猜剩余量。\n期限\n24 小时或工作结束，以先到为准\n自动核验\n拉取新交付后允许原任务自动核验\n确切外发内容预览（0 条）\n\n零摘录：本次授权不包含任何外发正文；外部执行者只按工单目标/片段/禁做/验收工作。\n\n在 OptraCall 内完成\n取消\n确认外派，范围内自主推进",
+    "focusBeforeEscape": "ed-criteria"
+  },
+  {
+    "prefix": "390-dark-ready",
+    "goalAfterCancelReopen": "",
+    "scopeAfterCancelReopen": "零摘录外派独立审核"
+  }
+]

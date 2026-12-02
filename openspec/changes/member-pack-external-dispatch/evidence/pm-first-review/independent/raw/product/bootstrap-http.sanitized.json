@@ -1,0 +1,583 @@
+[
+  {
+    "route": "/api/configuration",
+    "method": "PUT",
+    "body": {
+      "name": "合成无模型审核",
+      "provider": "openai-compatible",
+      "baseUrl": "http://127.0.0.1:1/v1",
+      "model": "independent-synthetic",
+      "apiKey": "[redacted synthetic authentication; sha256=a412744183d6dfb4072388d5e821a68480deaabd0b231ac604b0bbf170b49d8b; utf8Bytes=26]"
+    },
+    "status": 200,
+    "json": {
+      "configuration": {
+        "id": "6f856564-dccc-40d2-bef4-d7d2a62c082c",
+        "name": "合成无模型审核",
+        "provider": "custom-6f856564-dccc-40d2-bef4-d7d2a62c082c",
+        "api": "openai-completions",
+        "baseUrl": "http://127.0.0.1:1/v1",
+        "model": "independent-synthetic",
+        "revision": 1,
+        "hasApiKey": true
+      }
+    }
+  },
+  {
+    "route": "/api/studio/enterprises",
+    "method": "POST",
+    "body": {
+      "requestId": "dd35cb72-126d-4995-acb7-70f98eee1879",
+      "name": "独立审核合成企业"
+    },
+    "status": 201,
+    "json": {
+      "id": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+      "name": "独立审核合成企业",
+      "revision": 1,
+      "createdAt": "2026-12-02T06:36:18.453Z"
+    }
+  },
+  {
+    "route": "/api/projects",
+    "method": "POST",
+    "body": {
+      "name": "合成原权责建设项目"
+    },
+    "status": 201,
+    "json": {
+      "project": {
+        "schemaVersion": 2,
+        "id": "85088946-574a-42a7-853e-f0b53ef44806",
+        "name": "合成原权责建设项目",
+        "configuration": {
+          "id": "6f856564-dccc-40d2-bef4-d7d2a62c082c",
+          "name": "合成无模型审核",
+          "provider": "custom-6f856564-dccc-40d2-bef4-d7d2a62c082c",
+          "model": "independent-synthetic",
+          "baseUrl": "http://127.0.0.1:1/v1",
+          "revision": 1,
+          "api": "openai-completions"
+        },
+        "uploads": [],
+        "archivedAt": null,
+        "tasks": [],
+        "createdAt": "2026-12-02T06:36:18.482Z",
+        "updatedAt": "2026-12-02T06:36:18.482Z",
+        "rootPath": "/workspace/issue176-first-independent/raw/product/projects/85088946-574a-42a7-853e-f0b53ef44806",
+        "memberPackScoped": false,
+        "work": null,
+        "workUnavailable": true
+      }
+    }
+  },
+  {
+    "route": "/api/studio/enterprise-associations",
+    "method": "POST",
+    "body": {
+      "requestId": "5dd8cf14-65ab-4568-9c84-336b87009947",
+      "kind": "project",
+      "entityId": "85088946-574a-42a7-853e-f0b53ef44806",
+      "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84"
+    },
+    "status": 200,
+    "json": {
+      "projectId": "85088946-574a-42a7-853e-f0b53ef44806",
+      "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84"
+    }
+  },
+  {
+    "route": "/api/projects",
+    "method": "POST",
+    "body": {
+      "name": "合成会员包消费项目"
+    },
+    "status": 201,
+    "json": {
+      "project": {
+        "schemaVersion": 2,
+        "id": "01282eab-d126-41ea-b6ea-07f3cfa1f285",
+        "name": "合成会员包消费项目",
+        "configuration": {
+          "id": "6f856564-dccc-40d2-bef4-d7d2a62c082c",
+          "name": "合成无模型审核",
+          "provider": "custom-6f856564-dccc-40d2-bef4-d7d2a62c082c",
+          "model": "independent-synthetic",
+          "baseUrl": "http://127.0.0.1:1/v1",
+          "revision": 1,
+          "api": "openai-completions"
+        },
+        "uploads": [],
+        "archivedAt": null,
+        "tasks": [],
+        "createdAt": "2026-12-02T06:36:18.510Z",
+        "updatedAt": "2026-12-02T06:36:18.510Z",
+        "rootPath": "/workspace/issue176-first-independent/raw/product/projects/01282eab-d126-41ea-b6ea-07f3cfa1f285",
+        "memberPackScoped": false,
+        "work": null,
+        "workUnavailable": true
+      }
+    }
+  },
+  {
+    "route": "/api/studio/enterprise-associations",
+    "method": "POST",
+    "body": {
+      "requestId": "b466dea9-178f-4368-941a-5c0c3e7c81c8",
+      "kind": "project",
+      "entityId": "01282eab-d126-41ea-b6ea-07f3cfa1f285",
+      "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84"
+    },
+    "status": 200,
+    "json": {
+      "projectId": "01282eab-d126-41ea-b6ea-07f3cfa1f285",
+      "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84"
+    }
+  },
+  {
+    "route": "/api/projects/01282eab-d126-41ea-b6ea-07f3cfa1f285/tasks",
+    "method": "POST",
+    "body": {
+      "name": "零摘录外派独立审核"
+    },
+    "status": 201,
+    "json": {
+      "task": {
+        "id": "50856c34-c8bf-402c-83c4-18c778c63543",
+        "name": "零摘录外派独立审核",
+        "createdAt": "2026-12-02T06:36:18.548Z",
+        "updatedAt": "2026-12-02T06:36:18.548Z",
+        "configuration": {
+          "id": "6f856564-dccc-40d2-bef4-d7d2a62c082c",
+          "name": "合成无模型审核",
+          "provider": "custom-6f856564-dccc-40d2-bef4-d7d2a62c082c",
+          "model": "independent-synthetic",
+          "baseUrl": "http://127.0.0.1:1/v1",
+          "revision": 1,
+          "api": "openai-completions"
+        },
+        "draft": "",
+        "sessionStorage": "task",
+        "sessionDirectory": "/workspace/issue176-first-independent/raw/product/data/projects/01282eab-d126-41ea-b6ea-07f3cfa1f285/tasks/50856c34-c8bf-402c-83c4-18c778c63543/sessions"
+      }
+    }
+  },
+  {
+    "route": "/api/projects/85088946-574a-42a7-853e-f0b53ef44806",
+    "method": "GET",
+    "status": 200,
+    "json": {
+      "project": {
+        "schemaVersion": 2,
+        "id": "85088946-574a-42a7-853e-f0b53ef44806",
+        "name": "合成原权责建设项目",
+        "createdAt": "2026-12-02T06:36:18.482Z",
+        "updatedAt": "2026-12-02T06:36:18.482Z",
+        "configuration": {
+          "id": "6f856564-dccc-40d2-bef4-d7d2a62c082c",
+          "name": "合成无模型审核",
+          "provider": "custom-6f856564-dccc-40d2-bef4-d7d2a62c082c",
+          "model": "independent-synthetic",
+          "baseUrl": "http://127.0.0.1:1/v1",
+          "revision": 1,
+          "api": "openai-completions"
+        },
+        "uploads": [],
+        "archivedAt": null,
+        "tasks": [],
+        "rootPath": "/workspace/issue176-first-independent/raw/product/projects/85088946-574a-42a7-853e-f0b53ef44806",
+        "memberPackScoped": false,
+        "work": null,
+        "workUnavailable": true
+      }
+    }
+  },
+  {
+    "route": "/api/studio/systems",
+    "method": "POST",
+    "body": {
+      "requestId": "aed9f0a0-f7f2-484d-bacf-e8a16366bb1e",
+      "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+      "name": "合成会员运营体系",
+      "projectId": "85088946-574a-42a7-853e-f0b53ef44806",
+      "goal": "独立验收合成会员运营体系",
+      "topicTitle": "会员运营"
+    },
+    "status": 201,
+    "json": {
+      "system": {
+        "id": "25391dec-2bff-48ce-b071-8f486c4c1a0c",
+        "revision": 1,
+        "name": "合成会员运营体系",
+        "projectId": "85088946-574a-42a7-853e-f0b53ef44806",
+        "taskId": "60702760-a6ce-4c9d-82e4-5b339b9a5ca4",
+        "currentTopicId": "56c14ebc-b80d-4e16-bb7d-105100e11ca7",
+        "usageProjectIds": [],
+        "usageTasks": [],
+        "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+        "topics": [
+          {
+            "id": "56c14ebc-b80d-4e16-bb7d-105100e11ca7",
+            "title": "会员运营",
+            "goal": "独立验收合成会员运营体系",
+            "scope": "",
+            "status": "building",
+            "progress": "",
+            "coverage": [],
+            "gaps": []
+          }
+        ],
+        "materials": [],
+        "assets": [],
+        "assetRefs": [],
+        "workItems": [],
+        "feedback": [],
+        "publications": [],
+        "adoptions": [],
+        "graphs": [],
+        "uses": [],
+        "createdAt": "2026-12-02T06:36:18.621Z",
+        "updatedAt": "2026-12-02T06:36:18.621Z"
+      }
+    }
+  },
+  {
+    "route": "/api/studio/enterprise-packs",
+    "method": "POST",
+    "body": {
+      "requestId": "a0e740a2-b9be-451e-8386-4e0d63617795",
+      "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+      "systemId": "25391dec-2bff-48ce-b071-8f486c4c1a0c",
+      "projectId": "85088946-574a-42a7-853e-f0b53ef44806",
+      "name": "合成会员运营包"
+    },
+    "status": 200,
+    "json": {
+      "pack": {
+        "id": "5f67253e-a241-4074-bf91-4e290ebe838d",
+        "packCode": "PACK-MEM-001",
+        "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+        "systemId": "25391dec-2bff-48ce-b071-8f486c4c1a0c",
+        "domain": "member-operations",
+        "name": "合成会员运营包",
+        "revision": 1,
+        "panoramaHistory": [],
+        "entries": [],
+        "purposes": [],
+        "previews": [],
+        "packRevisions": [],
+        "taskPins": [],
+        "feedbackItems": [],
+        "useRecords": [],
+        "upgradeImpacts": [],
+        "createdAt": "2026-12-02T06:36:18.651Z",
+        "updatedAt": "2026-12-02T06:36:18.651Z"
+      }
+    }
+  },
+  {
+    "route": "/api/studio/resource-grants/authority?enterpriseId=42aa48c4-be01-4efd-abd5-6c25af99fd84&projectId=85088946-574a-42a7-853e-f0b53ef44806",
+    "method": "GET",
+    "status": 200,
+    "json": {
+      "grantAuthority": {
+        "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+        "systemId": "25391dec-2bff-48ce-b071-8f486c4c1a0c",
+        "ownerProjectId": "85088946-574a-42a7-853e-f0b53ef44806",
+        "ownerTaskId": "60702760-a6ce-4c9d-82e4-5b339b9a5ca4",
+        "operatorId": "independent-review-operator",
+        "authorityToken": "[redacted synthetic authentication; sha256=7ab2b97954fde77f3e8d0614f5701f85faff26fa27dbb243377b6bd9e77b1dfb; utf8Bytes=64]"
+      }
+    }
+  },
+  {
+    "route": "/api/studio/resource-grants",
+    "method": "POST",
+    "body": {
+      "requestId": "3b26e646-bb44-4937-8542-adf8c1c7f182",
+      "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+      "grantorProjectId": "85088946-574a-42a7-853e-f0b53ef44806",
+      "grantorSystemId": "25391dec-2bff-48ce-b071-8f486c4c1a0c",
+      "authorityToken": "[redacted synthetic authentication; sha256=7ab2b97954fde77f3e8d0614f5701f85faff26fa27dbb243377b6bd9e77b1dfb; utf8Bytes=64]",
+      "grantBasis": "独立审核合成零摘录资格",
+      "subjectType": "project",
+      "subjectId": "01282eab-d126-41ea-b6ea-07f3cfa1f285",
+      "resourceKind": "external-work",
+      "operations": [
+        "external-work-zero-excerpt"
+      ],
+      "scope": {},
+      "validTo": "2026-12-04T06:36:18.716Z"
+    },
+    "status": 200,
+    "json": {
+      "grant": {
+        "id": "6ba0776c-81a0-4478-8f44-8054982ea22e",
+        "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+        "grantor": "Studio体系·合成会员运营体系（原权责项目：合成原权责建设项目 · 操作者：合成审核权责人 (independent-review-operator)）",
+        "grantorVerifiedBy": "host",
+        "grantorProjectId": "85088946-574a-42a7-853e-f0b53ef44806",
+        "grantorTaskId": "60702760-a6ce-4c9d-82e4-5b339b9a5ca4",
+        "grantorSystemId": "25391dec-2bff-48ce-b071-8f486c4c1a0c",
+        "grantorOperatorId": "independent-review-operator",
+        "grantorOperatorVerified": true,
+        "grantorCredentialVerified": true,
+        "grantorAuthorityType": "studio-system-owner",
+        "grantBasis": "独立审核合成零摘录资格",
+        "subjectType": "project",
+        "subjectId": "01282eab-d126-41ea-b6ea-07f3cfa1f285",
+        "resourceKind": "external-work",
+        "operations": [
+          "external-work-zero-excerpt"
+        ],
+        "scope": {},
+        "validTo": "2026-12-04T06:36:18.716Z",
+        "createdAt": "2026-12-02T06:36:18.741Z",
+        "updatedAt": "2026-12-02T06:36:18.741Z"
+      }
+    }
+  },
+  {
+    "route": "/api/projects/01282eab-d126-41ea-b6ea-07f3cfa1f285/tasks/50856c34-c8bf-402c-83c4-18c778c63543/external-dispatch/dispatch-options",
+    "method": "GET",
+    "status": 200,
+    "json": {
+      "projectId": "01282eab-d126-41ea-b6ea-07f3cfa1f285",
+      "taskId": "50856c34-c8bf-402c-83c4-18c778c63543",
+      "github": null,
+      "repositoryFacts": [],
+      "enterprises": [
+        {
+          "id": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+          "name": "独立审核合成企业"
+        }
+      ],
+      "associatedEnterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+      "cloudReceiver": {
+        "ready": true,
+        "configured": true
+      },
+      "zeroExcerptOnly": true,
+      "memberPackPolicy": {
+        "restricted": true,
+        "isConstructionOwner": false,
+        "allowed": true,
+        "reason": "eligible",
+        "scopeMode": "deny-detail",
+        "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+        "effectiveValidUntil": "2026-12-04T06:36:18.716Z",
+        "permissionDigest": "6967e686efbc74354821942c226ff5a8d30cc24b83803aa9c99dee03c43ba851",
+        "zeroExcerptOnly": true,
+        "hasHostBinding": false,
+        "bindingAccountId": null,
+        "bindingRepositories": []
+      }
+    }
+  },
+  {
+    "route": "/api/projects/01282eab-d126-41ea-b6ea-07f3cfa1f285/tasks/50856c34-c8bf-402c-83c4-18c778c63543/external-dispatch/binding",
+    "method": "PUT",
+    "body": {
+      "enabled": true,
+      "scopes": [
+        "read",
+        "collaborate"
+      ],
+      "repositories": [
+        "synthetic-org/independent-review"
+      ],
+      "expectedConnectionRevision": 1
+    },
+    "status": 200,
+    "json": {
+      "task": {
+        "id": "50856c34-c8bf-402c-83c4-18c778c63543",
+        "name": "零摘录外派独立审核",
+        "createdAt": "2026-12-02T06:36:18.548Z",
+        "updatedAt": "2026-12-02T06:36:18.801Z",
+        "draft": "",
+        "configuration": {
+          "id": "6f856564-dccc-40d2-bef4-d7d2a62c082c",
+          "name": "合成无模型审核",
+          "provider": "custom-6f856564-dccc-40d2-bef4-d7d2a62c082c",
+          "model": "independent-synthetic",
+          "baseUrl": "http://127.0.0.1:1/v1",
+          "revision": 1,
+          "api": "openai-completions"
+        },
+        "sessionStorage": "task",
+        "externalDispatchBinding": {
+          "service": "github",
+          "connectionId": "3d0666bb-2c3d-4839-a6c9-f47dd16e8bd5",
+          "accountId": "90001",
+          "accountLabel": "independent synthetic bot",
+          "revision": 1,
+          "scopes": [
+            "collaborate",
+            "read"
+          ],
+          "tools": [
+            {
+              "name": "add_issue_comment",
+              "semanticName": "add_issue_comment",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "owner": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "issue_number": {
+                    "type": "integer"
+                  },
+                  "body": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "owner",
+                  "repo",
+                  "issue_number",
+                  "body"
+                ],
+                "additionalProperties": false
+              },
+              "scope": "collaborate",
+              "action": "collaborate",
+              "write": true,
+              "requiresConfirmation": false
+            },
+            {
+              "name": "issue_write",
+              "semanticName": "issue_write",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "method": {
+                    "type": "string"
+                  },
+                  "owner": {
+                    "type": "string"
+                  },
+                  "repo": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "body": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "owner",
+                  "repo",
+                  "method"
+                ],
+                "additionalProperties": true
+              },
+              "scope": "collaborate",
+              "action": "collaborate",
+              "write": true,
+              "requiresConfirmation": false
+            },
+            {
+              "name": "search_repositories",
+              "semanticName": "search_repositories",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "scope": "read",
+              "action": "read",
+              "write": false,
+              "requiresConfirmation": false
+            }
+          ],
+          "repositories": [
+            "synthetic-org/independent-review"
+          ]
+        },
+        "sessionDirectory": "/workspace/issue176-first-independent/raw/product/data/projects/01282eab-d126-41ea-b6ea-07f3cfa1f285/tasks/50856c34-c8bf-402c-83c4-18c778c63543/sessions"
+      },
+      "memberPackPolicy": {
+        "restricted": true,
+        "isConstructionOwner": false,
+        "allowed": true,
+        "reason": "eligible",
+        "scopeMode": "deny-detail",
+        "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+        "effectiveValidUntil": "2026-12-04T06:36:18.716Z",
+        "permissionDigest": "6967e686efbc74354821942c226ff5a8d30cc24b83803aa9c99dee03c43ba851",
+        "zeroExcerptOnly": true,
+        "hasHostBinding": true,
+        "bindingAccountId": "90001",
+        "bindingRepositories": [
+          "synthetic-org/independent-review"
+        ]
+      }
+    }
+  },
+  {
+    "route": "/api/projects/01282eab-d126-41ea-b6ea-07f3cfa1f285/tasks/50856c34-c8bf-402c-83c4-18c778c63543/external-dispatch/dispatch-options",
+    "method": "GET",
+    "status": 200,
+    "json": {
+      "projectId": "01282eab-d126-41ea-b6ea-07f3cfa1f285",
+      "taskId": "50856c34-c8bf-402c-83c4-18c778c63543",
+      "github": {
+        "connectionId": "3d0666bb-2c3d-4839-a6c9-f47dd16e8bd5",
+        "accountId": "90001",
+        "accountLabel": "independent synthetic bot",
+        "repositories": [
+          "synthetic-org/independent-review"
+        ]
+      },
+      "repositoryFacts": [
+        {
+          "stableId": "synthetic-org/independent-review",
+          "visibility": "unknown",
+          "reason": "read_failed"
+        }
+      ],
+      "enterprises": [
+        {
+          "id": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+          "name": "独立审核合成企业"
+        }
+      ],
+      "associatedEnterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+      "cloudReceiver": {
+        "ready": true,
+        "configured": true
+      },
+      "zeroExcerptOnly": true,
+      "memberPackPolicy": {
+        "restricted": true,
+        "isConstructionOwner": false,
+        "allowed": true,
+        "reason": "eligible",
+        "scopeMode": "deny-detail",
+        "enterpriseId": "42aa48c4-be01-4efd-abd5-6c25af99fd84",
+        "effectiveValidUntil": "2026-12-04T06:36:18.716Z",
+        "permissionDigest": "6967e686efbc74354821942c226ff5a8d30cc24b83803aa9c99dee03c43ba851",
+        "zeroExcerptOnly": true,
+        "hasHostBinding": true,
+        "bindingAccountId": "90001",
+        "bindingRepositories": [
+          "synthetic-org/independent-review"
+        ]
+      }
+    }
+  }
+]

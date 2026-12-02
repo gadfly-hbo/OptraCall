@@ -1,0 +1,260 @@
+[
+  {
+    "route": "/api/configuration",
+    "method": "PUT",
+    "body": {
+      "name": "合成无模型审核",
+      "provider": "openai-compatible",
+      "baseUrl": "http://127.0.0.1:1/v1",
+      "model": "independent-synthetic",
+      "apiKey": "[redacted synthetic authentication; sha256=a412744183d6dfb4072388d5e821a68480deaabd0b231ac604b0bbf170b49d8b; utf8Bytes=26]"
+    },
+    "status": 200,
+    "json": {
+      "configuration": {
+        "id": "b59dcd29-c058-441b-b570-853fb5c742c2",
+        "name": "合成无模型审核",
+        "provider": "custom-b59dcd29-c058-441b-b570-853fb5c742c2",
+        "api": "openai-completions",
+        "baseUrl": "http://127.0.0.1:1/v1",
+        "model": "independent-synthetic",
+        "revision": 1,
+        "hasApiKey": true
+      }
+    }
+  },
+  {
+    "route": "/api/studio/enterprises",
+    "method": "POST",
+    "body": {
+      "requestId": "dfd89467-2d8a-4781-b399-1d291651dcf7",
+      "name": "独立审核合成企业"
+    },
+    "status": 201,
+    "json": {
+      "id": "bac9e857-d388-4702-828a-f9d4b9e079d3",
+      "name": "独立审核合成企业",
+      "revision": 1,
+      "createdAt": "2026-12-02T06:35:37.213Z"
+    }
+  },
+  {
+    "route": "/api/projects",
+    "method": "POST",
+    "body": {
+      "name": "合成原权责建设项目"
+    },
+    "status": 201,
+    "json": {
+      "project": {
+        "schemaVersion": 2,
+        "id": "35ad8e87-2f86-409b-98dc-c1c610a066fc",
+        "name": "合成原权责建设项目",
+        "configuration": {
+          "id": "b59dcd29-c058-441b-b570-853fb5c742c2",
+          "name": "合成无模型审核",
+          "provider": "custom-b59dcd29-c058-441b-b570-853fb5c742c2",
+          "model": "independent-synthetic",
+          "baseUrl": "http://127.0.0.1:1/v1",
+          "revision": 1,
+          "api": "openai-completions"
+        },
+        "uploads": [],
+        "archivedAt": null,
+        "tasks": [],
+        "createdAt": "2026-12-02T06:35:37.225Z",
+        "updatedAt": "2026-12-02T06:35:37.225Z",
+        "rootPath": "/workspace/issue176-first-independent/raw/product/projects/35ad8e87-2f86-409b-98dc-c1c610a066fc",
+        "memberPackScoped": false,
+        "work": null,
+        "workUnavailable": true
+      }
+    }
+  },
+  {
+    "route": "/api/studio/enterprise-associations",
+    "method": "POST",
+    "body": {
+      "requestId": "803edea3-4520-4dab-b521-640d49dd3d44",
+      "kind": "project",
+      "entityId": "35ad8e87-2f86-409b-98dc-c1c610a066fc",
+      "enterpriseId": "bac9e857-d388-4702-828a-f9d4b9e079d3"
+    },
+    "status": 200,
+    "json": {
+      "projectId": "35ad8e87-2f86-409b-98dc-c1c610a066fc",
+      "enterpriseId": "bac9e857-d388-4702-828a-f9d4b9e079d3"
+    }
+  },
+  {
+    "route": "/api/projects",
+    "method": "POST",
+    "body": {
+      "name": "合成会员包消费项目"
+    },
+    "status": 201,
+    "json": {
+      "project": {
+        "schemaVersion": 2,
+        "id": "713d9147-d13f-4efb-869e-a2d818222af7",
+        "name": "合成会员包消费项目",
+        "configuration": {
+          "id": "b59dcd29-c058-441b-b570-853fb5c742c2",
+          "name": "合成无模型审核",
+          "provider": "custom-b59dcd29-c058-441b-b570-853fb5c742c2",
+          "model": "independent-synthetic",
+          "baseUrl": "http://127.0.0.1:1/v1",
+          "revision": 1,
+          "api": "openai-completions"
+        },
+        "uploads": [],
+        "archivedAt": null,
+        "tasks": [],
+        "createdAt": "2026-12-02T06:35:37.258Z",
+        "updatedAt": "2026-12-02T06:35:37.258Z",
+        "rootPath": "/workspace/issue176-first-independent/raw/product/projects/713d9147-d13f-4efb-869e-a2d818222af7",
+        "memberPackScoped": false,
+        "work": null,
+        "workUnavailable": true
+      }
+    }
+  },
+  {
+    "route": "/api/studio/enterprise-associations",
+    "method": "POST",
+    "body": {
+      "requestId": "8ee73113-d639-4395-b61b-64a9134d3be9",
+      "kind": "project",
+      "entityId": "713d9147-d13f-4efb-869e-a2d818222af7",
+      "enterpriseId": "bac9e857-d388-4702-828a-f9d4b9e079d3"
+    },
+    "status": 200,
+    "json": {
+      "projectId": "713d9147-d13f-4efb-869e-a2d818222af7",
+      "enterpriseId": "bac9e857-d388-4702-828a-f9d4b9e079d3"
+    }
+  },
+  {
+    "route": "/api/projects/713d9147-d13f-4efb-869e-a2d818222af7/tasks",
+    "method": "POST",
+    "body": {
+      "name": "零摘录外派独立审核"
+    },
+    "status": 201,
+    "json": {
+      "task": {
+        "id": "f0381365-8e7c-4edb-8519-07d5a8d3272b",
+        "name": "零摘录外派独立审核",
+        "createdAt": "2026-12-02T06:35:37.286Z",
+        "updatedAt": "2026-12-02T06:35:37.286Z",
+        "configuration": {
+          "id": "b59dcd29-c058-441b-b570-853fb5c742c2",
+          "name": "合成无模型审核",
+          "provider": "custom-b59dcd29-c058-441b-b570-853fb5c742c2",
+          "model": "independent-synthetic",
+          "baseUrl": "http://127.0.0.1:1/v1",
+          "revision": 1,
+          "api": "openai-completions"
+        },
+        "draft": "",
+        "sessionStorage": "task",
+        "sessionDirectory": "/workspace/issue176-first-independent/raw/product/data/projects/713d9147-d13f-4efb-869e-a2d818222af7/tasks/f0381365-8e7c-4edb-8519-07d5a8d3272b/sessions"
+      }
+    }
+  },
+  {
+    "route": "/api/projects/35ad8e87-2f86-409b-98dc-c1c610a066fc",
+    "method": "GET",
+    "status": 200,
+    "json": {
+      "project": {
+        "schemaVersion": 2,
+        "id": "35ad8e87-2f86-409b-98dc-c1c610a066fc",
+        "name": "合成原权责建设项目",
+        "createdAt": "2026-12-02T06:35:37.225Z",
+        "updatedAt": "2026-12-02T06:35:37.225Z",
+        "configuration": {
+          "id": "b59dcd29-c058-441b-b570-853fb5c742c2",
+          "name": "合成无模型审核",
+          "provider": "custom-b59dcd29-c058-441b-b570-853fb5c742c2",
+          "model": "independent-synthetic",
+          "baseUrl": "http://127.0.0.1:1/v1",
+          "revision": 1,
+          "api": "openai-completions"
+        },
+        "uploads": [],
+        "archivedAt": null,
+        "tasks": [],
+        "rootPath": "/workspace/issue176-first-independent/raw/product/projects/35ad8e87-2f86-409b-98dc-c1c610a066fc",
+        "memberPackScoped": false,
+        "work": null,
+        "workUnavailable": true
+      }
+    }
+  },
+  {
+    "route": "/api/studio/systems",
+    "method": "POST",
+    "body": {
+      "requestId": "4a6fddf3-f37c-47a4-957b-168719d76f6b",
+      "enterpriseId": "bac9e857-d388-4702-828a-f9d4b9e079d3",
+      "name": "合成会员运营体系",
+      "projectId": "35ad8e87-2f86-409b-98dc-c1c610a066fc",
+      "goal": "独立验收合成会员运营体系",
+      "topicTitle": "会员运营"
+    },
+    "status": 201,
+    "json": {
+      "system": {
+        "id": "5da9eac3-709b-4018-81ec-cdde065c56ff",
+        "revision": 1,
+        "name": "合成会员运营体系",
+        "projectId": "35ad8e87-2f86-409b-98dc-c1c610a066fc",
+        "taskId": "8f2eb9f5-c9b2-499a-9d41-09efe9a7706b",
+        "currentTopicId": "02d86b5a-018e-4e77-8a8d-437ab930f993",
+        "usageProjectIds": [],
+        "usageTasks": [],
+        "enterpriseId": "bac9e857-d388-4702-828a-f9d4b9e079d3",
+        "topics": [
+          {
+            "id": "02d86b5a-018e-4e77-8a8d-437ab930f993",
+            "title": "会员运营",
+            "goal": "独立验收合成会员运营体系",
+            "scope": "",
+            "status": "building",
+            "progress": "",
+            "coverage": [],
+            "gaps": []
+          }
+        ],
+        "materials": [],
+        "assets": [],
+        "assetRefs": [],
+        "workItems": [],
+        "feedback": [],
+        "publications": [],
+        "adoptions": [],
+        "graphs": [],
+        "uses": [],
+        "createdAt": "2026-12-02T06:35:37.313Z",
+        "updatedAt": "2026-12-02T06:35:37.313Z"
+      }
+    }
+  },
+  {
+    "route": "/api/studio/enterprise-packs",
+    "method": "POST",
+    "body": {
+      "requestId": "d115d03a-f86c-4650-8f72-6f0bdf373a8d",
+      "enterpriseId": "bac9e857-d388-4702-828a-f9d4b9e079d3",
+      "systemId": "5da9eac3-709b-4018-81ec-cdde065c56ff",
+      "projectId": "35ad8e87-2f86-409b-98dc-c1c610a066fc",
+      "name": "合成会员运营包"
+    },
+    "status": 403,
+    "json": {
+      "code": "member_pack_construction_authority_required",
+      "message": "member_pack_construction_authority_required"
+    }
+  }
+]
