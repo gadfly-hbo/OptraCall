@@ -258,6 +258,11 @@ export function createHost(options: { cwd: string; uiPorts: number[]; transportV
         const list = await projects.list().catch(() => []);
         for (const proj of list) {
           if (proj.tasks.some(task => task.externalDispatchBinding?.service === 'github') && studioForGuard.memberPack.getProjectToolScope(proj.id)) {
+            for (const task of proj.tasks) if (task.externalDispatchBinding?.service === 'github') {
+              studioForGuard.memberPack.retireTaskWorkspaceContext(proj.id, task.id);
+              publish(proj.id, task.id, { type: 'permission.changed' });
+              endStreams(`${proj.id}/${task.id}`);
+            }
             void retireProjectExternalDispatch(proj.id).catch(() => {});
           }
         }
