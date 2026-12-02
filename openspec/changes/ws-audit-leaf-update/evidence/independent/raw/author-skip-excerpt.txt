@@ -1,0 +1,3 @@
+✔ one close failure does not skip other resources and is not reported as success (0.197109ms)
+﹣ #155 E02: a managed ordinary execution routes only its original graph read through the internal MCP (0.154614ms) # SKIP
+ℹ skipped 1

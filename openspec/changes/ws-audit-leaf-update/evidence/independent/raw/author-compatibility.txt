@@ -1,0 +1,117 @@
+✔ read and subscribe do not construct resources; refs are restricted to their domain (5.013135ms)
+✔ Host scope busy reads the existing operation through preparation and finalization without opening or blocking other scopes (2.032991ms)
+✔ Host scope busy includes matching resource retirement until actual close completion (10.123866ms)
+✔ accepted preserves busy until completion; newer operation invalidates captured callbacks (1.459891ms)
+✔ three profiles use one implementation with separate owners, events and cancellation (1.496978ms)
+✔ a domain waiting for startup UI does not block unrelated domains (2.914253ms)
+✔ concurrent explicit opens share transport and startup cancellation prevents a prompt (1.396282ms)
+✔ provider close can cancel ownership waiting behind the Host mutation gate (1.221315ms)
+✔ lease fixes configuration across turns, owns the gap and cannot escape its callback (5.863302ms)
+✔ one lease rejects concurrent turns and preserves its first run identity (0.778371ms)
+✔ gap cancellation prevents a second turn without releasing somebody else’s operation (1.588744ms)
+✔ abandoned in-flight lease drains before becoming idle and preserves callback failure (1.44426ms)
+✔ return during native opening closes the opening and never dispatches the abandoned run (0.880629ms)
+✔ closing old provider A keeps replacement B opening and late A callbacks isolated (1.549671ms)
+✔ explicit close permits replacement while its old generation is still draining (0.458416ms)
+✔ closing an accepted run retains busy until its resource has safely closed (0.998427ms)
+✔ failed resource close remains busy and is available to a later explicit close (0.685624ms)
+✔ R2: an MCP loader opening failure releases its owner only after actual cleanup succeeds (1.83284ms)
+▶ R2: failed or unknown cleanup after an MCP loader opening failure quarantines only the original owner
+  ✔ synthetic_cleanup_failed (0.927112ms)
+  ✔ protected_cleanup_unknown (0.40644ms)
+✔ R2: failed or unknown cleanup after an MCP loader opening failure quarantines only the original owner (1.947573ms)
+✔ failed close of idle A preserves an already admitted replacement B and retries only A (0.60139ms)
+✔ UI works during opening, expired answers reject, and commands need declared capabilities (3.662106ms)
+✔ configuration identity includes model and thinking settings even with unchanged credentials (0.602328ms)
+✔ business-only lease preflight can return without creating a worker (0.1975ms)
+✔ explicit open rechecks business admission even when reusing an idle transport (0.221411ms)
+✔ one close failure does not skip other resources and is not reported as success (0.197109ms)
+✔ ER01: owner cancellation overrides stale failure diagnostics while preserving native retry count (28.018188ms)
+✔ V020 exact stop observes the original request atomically; a stale preparation id cannot cancel a newer owned run (1.010582ms)
+✔ V020 automatic receipt uses the original idle lease and cannot append after cancellation (0.83478ms)
+✔ memberPackExecutionScope drains and retires Turn 1 resource so Turn 2 spawns a fresh executor without protected_executor_draining (5.571393ms)
+✔ policyFingerprint change retires cached idle session and spawns a fresh session with updated permissions (R2 Round-6) (1.018451ms)
+✔ legacy transition waits for live idle resources and their original public close promise (1.343613ms)
+✔ closing resources in another owner or the new review contract do not become legacy occupancy (0.911723ms)
+✔ #155 E02/AB02/AB03: an ordinary Host task reads the real published SAP metric, SAP method, enterprise material and the fixed Skill package through the local asset MCP (10188.900983ms)
+✔ #155 E02/AB03: an ordinary analysis task reads the real published formal Studio body through the local asset MCP (14176.55203ms)
+✔ #155 E02/AB03: the real SAP method-extraction source-reader session reads the bound session record through the local asset MCP (12341.914488ms)
+✔ #155 E01: an ordinary unmanaged task routes read_semantic_context find/read/trace through the local MCP and returns exact Host body/version/hash (3245.420051ms)
+✔ #155 E01: graph action routes through the local MCP only when the original graphReader capability is present (3268.303573ms)
+✔ #155 E01: a task without the semantic capability registers no compatible tool and performs zero semantic IO (2885.696155ms)
+✔ #155 E01: a source-reader workspace keeps its original scoped contract and is not widened to graph (3394.842626ms)
+✔ #155 E02: an analysisOnly studio reader routes catalog/read/read-source through the local MCP; reason stays direct and writes are refused (2898.175408ms)
+✔ #155 E02: a studio construction owner keeps write actions on the original direct path while reads still route through MCP (2897.986481ms)
+✔ #155 E02: a source-reader SAP extraction workspace routes the read-only method-source actions through the local MCP (1959.9996ms)
+✔ #155 E02: an ordinary task with the pinned analysis Skill reads SKILL.md and same-package references through the local MCP without executing scripts (2543.496824ms)
+✔ #155 E02: a failed semantic read stays a typed failure and the same bridge retries without crossing states (2130.751983ms)
+﹣ #155 E02: a managed ordinary execution routes only its original graph read through the internal MCP (0.154614ms) # SKIP
+✔ #155 E02: sealed fixed-input profiles create no internal MCP and perform zero asset IO (2222.420345ms)
+✔ adapter forwards SDK transport messages to Pi listeners and unsubscribes (2.309747ms)
+✔ adapter send dispatches to the linked SDK end and fans out errors/close (0.391758ms)
+✔ adapter does not dispatch a send after the Pi signal is already aborted (0.885355ms)
+✔ bridge performs a real initialize + tools/list and exposes semantic_context (48.964048ms)
+✔ bridge callSemanticContext passes action/input/_meta binding and returns Host body/version/hash (12.614356ms)
+✔ bridge exposes an observable tools/call count proving the compatible tool is actually invoked (4.600902ms)
+✔ bridge propagates a Host denial code without letting _meta bypass it (6.027891ms)
+✔ bridge maps a mid-call cancellation to the semantic error code (48.942113ms)
+✔ bridge rejects new and in-flight calls after close, refusing late content (122.362489ms)
+✔ an eligible worker never silently bypasses MCP after bridge construction fails (48.264682ms)
+✔ bridge registers exactly the capability-selected read-only tools (16.678598ms)
+✔ studio_assets forwards catalog/read/read-source and refuses write or non-listed actions with zero Host IO (34.425085ms)
+✔ sap_method_source forwards every read-only action and refuses anything else with zero Host IO (5.395883ms)
+✔ task_skill routes through the MCP handler, keeps pagination params and preserves typed failure codes (6.087635ms)
+✔ calling a tool the capability set did not register fails instead of widening the surface (2.391836ms)
+✔ bridge source uses only public registration and never overwrites official instances/prototypes (9.817056ms)
+✔ L1 L107/L110: an ordinary project task with the Host capability advertises explicit query and source-save tools (2536.485962ms)
+▶ L1 L101/L102/L107: direct and SDK nested calls keep exact query/save arguments, real run identity, hooks and native results
+  ✔ direct (5126.96382ms)
+  ✔ nested (4699.351547ms)
+✔ L1 L101/L102/L107: direct and SDK nested calls keep exact query/save arguments, real run identity, hooks and native results (9827.773953ms)
+✔ L1 L109/L110/L113: callback-free and forbidden profiles keep original tools; no-query work performs zero semantic IO (15913.432861ms)
+ℹ ordinary without SAP query port: SAP hint occurrences 0; original question preserved
+ℹ without project owner: SAP hint occurrences 0; original question preserved
+ℹ without task owner: SAP hint occurrences 0; original question preserved
+ℹ dedicated workspace: SAP hint occurrences 0; original question preserved
+ℹ fixed-draft: SAP hint occurrences 0; original question preserved
+ℹ text-only: SAP hint occurrences 0; original question preserved
+ℹ ordinary with SAP query port: remaining system prompt and tool declarations sha256 95394113b60f2fe9911528e33d1f2ccc1be7570d9bf2916c287d7f5229151163
+ℹ ordinary with SAP query port: SAP hint occurrences 1; original question preserved
+ℹ ordinary follow-up with SAP query port: remaining system prompt and tool declarations sha256 95394113b60f2fe9911528e33d1f2ccc1be7570d9bf2916c287d7f5229151163
+ℹ ordinary follow-up with SAP query port: SAP hint occurrences 1; original question preserved
+▶ L1 L113: absent/empty/error queries and rejected/unknown saves do not block actual original Python analysis
+  ✔ no-query (2520.864775ms)
+  ✔ empty (3153.610844ms)
+  ✔ query-error (3156.467803ms)
+  ✔ save-rejected (2369.592212ms)
+  ✔ save-unknown (2379.176255ms)
+✔ L1 L113: absent/empty/error queries and rejected/unknown saves do not block actual original Python analysis (13581.656254ms)
+▶ L1 L107/L110: stop revokes direct/nested query and save callbacks; late results cannot enter a new request
+  ✔ direct read (2143.022158ms)
+  ✔ direct save (2289.819896ms)
+  ✔ nested read (3226.369508ms)
+  ✔ nested save (3120.04218ms)
+✔ L1 L107/L110: stop revokes direct/nested query and save callbacks; late results cannot enter a new request (10780.63332ms)
+▶ L1 L101/L107/L110: SDK rejects incomplete exact targets and forged save identity before Host IO
+  ✔ direct (2745.2149ms)
+  ✔ nested (3805.497728ms)
+✔ L1 L101/L107/L110: SDK rejects incomplete exact targets and forged save identity before Host IO (6552.244228ms)
+▶ L1 L110: original SDK permission hooks can deny direct/nested semantic reads and writes before Host IO
+  ✔ direct (3085.274367ms)
+  ✔ nested (3165.045635ms)
+✔ L1 L110: original SDK permission hooks can deny direct/nested semantic reads and writes before Host IO (6251.504743ms)
+✔ L1 L110: a settled SDK caller cannot reuse its captured executeTool in a subsequent run (2657.542651ms)
+▶ L1 wire: semantic Union fields reach the original Anthropic SDK without changing argument conversion
+  ✔ L1 capability (2499.225658ms)
+  ✔ L2 capability (2115.714177ms)
+✔ L1 wire: semantic Union fields reach the original Anthropic SDK without changing argument conversion (4616.453562ms)
+✔ L1 wire: serialization projection preserves original schema identity and does not inject absent or restricted capabilities (26.774598ms)
+✔ RAF-A1: Pi requirement source workspace can call only the authorized read tool with its actual run identity (1814.876462ms)
+ℹ tests 92
+ℹ suites 0
+ℹ pass 91
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 107100.743967

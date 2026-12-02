@@ -1,0 +1,42 @@
+{
+  "version": "0.1.0-mvp.4",
+  "name": "optracall",
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": {
+      "version": "1.4.0",
+      "resolved": "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-1.4.0.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@earendil-works/pi-ai": {
+          "version": "1.4.0",
+          "resolved": "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-1.4.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@google/genai": {
+              "version": "2.21.0",
+              "resolved": "https://registry.npmjs.org/@google/genai/-/genai-2.21.0.tgz",
+              "overridden": false,
+              "dependencies": {
+                "ws": {
+                  "version": "8.23.0",
+                  "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.0.tgz",
+                  "overridden": false
+                }
+              }
+            },
+            "openai": {
+              "version": "7.19.0",
+              "resolved": "https://registry.npmjs.org/openai/-/openai-7.19.0.tgz",
+              "overridden": false,
+              "dependencies": {
+                "ws": {
+                  "version": "8.23.0"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

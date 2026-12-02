@@ -1,0 +1,41 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "issue": {
+      "id": 6735243483,
+      "url": "https://github.com/gadfly-hbo/OptraCall/issues/177",
+      "title": "[维护·P1] 修复 ws 高危审计阻塞，保持 Pi/MCP 版本",
+      "issue_number": 177,
+      "body": "## 目标与授权范围\n\n处理#168二审/集成发现的公共CI阻塞：最新main `c6372fcf1ea80d151ec98c5cd17cb216de7d3f92` 与#168 R1 `ec141eceec0eb4433a479d086fcd3b3e1a8f9297` 的package-lock完全相同，当前npm audit均报**1 high / 2 moderate**。高危为[GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)，`ws >=8.0.0 <8.23.0`自动pong导致内存耗尽DoS，锁定8.22.0。\n\nPM Codex /root按用户“二审复核，接受修复等”的继续交付授权和工程规范直接阻塞处理规则，将此公共维护与#168产品修正分单。**实施/维护单，PM自行领取；不改#168功能或放宽审计。** 不以该授权升级SDK、修改官方包、添加overrides、运行真实业务或部署设备。\n\n## 具体最小方案\n\n- 仅将锁文件传递叶子 `node_modules/ws` 从8.22.0更新到官方registry精确8.23.0；父约束 `@google/genai ^8.18.0` / `openai ^8.21.0`均兼容，无需改变父包/SDK版本。\n- npm registry已确认8.23.0存在，Node>=10。目标完整性 `sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==`，来源 `https://registry.npmjs.org/ws/-/ws-8.23.0.tgz`；采用时再次核对来源/锁/实际解析/包字节。\n- 保持package.json、官方Pi1.4.0/MCP1.32.2及全部其他锁定版本不变；若不能做到单叶子修正，停止扩大，提交具体差异决定，不用audit fix --force。\n\n## 可修改路径/任务清单\n\n- [ ] A01 固定main原失败/审计公告、依赖链、registry与允许父范围。\n- [ ] A02 仅package-lock.json中ws叶子及必要同源维护记录 `openspec/changes/ws-audit-leaf-update/`；无UI/产品行为改动，Demo与产品截图不适用。\n- [ ] A03 标准包管理验证实际采用，官方SDK原包/版本/依赖声明不变；完整适用check、原Pi/本地MCP/服务连接受影响回归，audit high阈值通过，保留moderate原状和所有失败。\n- [ ] A04 固定完整候选，由非作者在聚焦上下文独立核包来源/范围/兼容/四原则；PR实际head全量Check、按有效授权合并后main push Check再结案。尚未发生的CI/合并不得填PASS。\n\n## 工程约束与交付\n\n先读最新根AGENTS、工程规范/官方SDK规则及统一会话接入说明；从最新main独立分支/工作树，不混入#168。保留原高危失败、不改审计级别/CI选择/import边界/官方源码、不建立新runtime或权限库。版本/原包及回退证据保持，不用数据快照覆盖成果。无需真实模型/账号/私有业务/设备动作，合成回归与真实采用分别记。使用Refs关联，禁止合并自动关单；实际CI与结案回执齐备后关闭。\n\n与#168互链：#168自身修正及用户截图确认独立验收，不以本维护单通过代替。\n",
+      "state": "open",
+      "user": {
+        "login": "gadfly-hbo",
+        "name": "gadfly-hbo",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/252105819?v=4",
+        "id": 252105819
+      },
+      "assignees": null,
+      "labels": null,
+      "milestone": null,
+      "state_reason": null,
+      "comments": 1,
+      "created_at": "2026-12-02T02:10:21Z",
+      "updated_at": "2026-12-02T02:11:16Z",
+      "closed_at": null,
+      "display_url": "https://github.com/gadfly-hbo/OptraCall/issues/177",
+      "display_title": "[维护·P1] 修复 ws 高危审计阻塞，保持 Pi/MCP 版本"
+    },
+    "url": "https://github.com/gadfly-hbo/OptraCall/issues/177",
+    "title": "[维护·P1] 修复 ws 高危审计阻塞，保持 Pi/MCP 版本",
+    "display_url": "https://github.com/gadfly-hbo/OptraCall/issues/177",
+    "display_title": "[维护·P1] 修复 ws 高危审计阻塞，保持 Pi/MCP 版本"
+  },
+  "isError": false
+}
+
