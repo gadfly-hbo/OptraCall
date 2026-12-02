@@ -238,13 +238,14 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
     const controller = new AbortController();
     const seq = ++previewSequence.current;
     setOutboundPreviewLoading(true);
+    setOutboundPreview(null);
     setOutboundPreviewError('');
     const validUntil = new Date(Date.now() + Number(expiry) * 3_600_000).toISOString();
     const draftGrant: ExternalDispatchGrantInput = {
       protocol: 'optracall-work/v2',
-      goal: goal.trim(),
-      scope: scope.trim(),
-      forbidden: forbidden.trim(),
+      goal,
+      scope,
+      forbidden,
       allowedExecutors: [github.accountId],
       allowedGitHubAccounts: [github.accountId],
       repository: { stableId: repository, visibility },
@@ -254,8 +255,8 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
       inputs: [],
       disclosures: [],
       validUntil,
-      summary: summary.trim(),
-      deliveryCriteria: criteria.trim(),
+      summary,
+      deliveryCriteria: criteria,
       autoResumeAllowed: autoResume,
       ...(sourceCaseRef ? { sourceCaseRef } : {}),
     };
@@ -363,9 +364,9 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
     }));
     const grant: ExternalDispatchGrantInput = {
       protocol: 'optracall-work/v2',
-      goal: goal.trim(),
-      scope: scope.trim(),
-      forbidden: forbidden.trim(),
+      goal: zeroExcerptOnly ? goal : goal.trim(),
+      scope: zeroExcerptOnly ? scope : scope.trim(),
+      forbidden: zeroExcerptOnly ? forbidden : forbidden.trim(),
       allowedExecutors: [github.accountId],
       allowedGitHubAccounts: [github.accountId],
       repository: { stableId: repository, visibility },
@@ -375,8 +376,8 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
       inputs: [],
       disclosures,
       validUntil: outboundPreview ? outboundPreview.confirmedOutbound.validUntil : new Date(Date.now() + Number(expiry) * 3_600_000).toISOString(),
-      summary: summary.trim(),
-      deliveryCriteria: criteria.trim(),
+      summary: zeroExcerptOnly ? summary : summary.trim(),
+      deliveryCriteria: zeroExcerptOnly ? criteria : criteria.trim(),
       autoResumeAllowed: autoResume,
       ...(outboundPreview ? { confirmedOutbound: outboundPreview.confirmedOutbound } : {}),
       ...(sourceCaseRef ? { sourceCaseRef } : {}),
@@ -408,7 +409,7 @@ export function ExternalDispatchDrawer({ open, projectId, taskId, taskName, piec
         {factsReady && <fieldset className="ed-draft-fields">
         <div className="ed-form-field">
           <label htmlFor="ed-summary">工单标题 / 摘要（summary）</label>
-          <input id="ed-summary" data-ed-autofocus type="text" value={summary} maxLength={500} onChange={event => setSummary(event.target.value)} placeholder={`为「${taskName}」写下简明的 GitHub 工单标题`} />
+          <textarea id="ed-summary" data-ed-autofocus value={summary} rows={2} maxLength={4000} onChange={event => setSummary(event.target.value)} placeholder={`为「${taskName}」写下简明的 GitHub 工单标题`} />
         </div>
         <div className="ed-form-field">
           <label htmlFor="ed-goal">业务目标</label>
