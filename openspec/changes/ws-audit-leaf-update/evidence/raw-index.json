@@ -1,0 +1,110 @@
+[
+  {
+    "original": "audit-before.json",
+    "stored": "audit-before.json",
+    "bytes": 3097,
+    "sha256": "6c75aaa3282b4d45caef9ebb32294675f6d6aeac19c3639576799e1b5ca83ed3"
+  },
+  {
+    "original": "audit-before.exit",
+    "stored": "audit-before.exit.gz",
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  {
+    "original": "lock-update.txt",
+    "stored": "lock-update.txt.gz",
+    "bytes": 18,
+    "sha256": "b125771fda8addd462adfe7f7b03299feb35e28badbb2d16ae8589e371216f8f"
+  },
+  {
+    "original": "exact-lock-update.txt",
+    "stored": "exact-lock-update.txt.gz",
+    "bytes": 21,
+    "sha256": "471a02173f7fff843c4e5d05baf41e0ac50a3bd374be4b7792ade9319701f6ce"
+  },
+  {
+    "original": "exact-update-with-temporary-root.txt",
+    "stored": "exact-update-with-temporary-root.txt.gz",
+    "bytes": 21,
+    "sha256": "babc7984e4f61c40332df442776ebc99ac3502dea654f171e3bf49079f77f7e4"
+  },
+  {
+    "original": "exploratory-update-8.23.1.json",
+    "stored": "exploratory-update-8.23.1.json",
+    "bytes": 236453,
+    "sha256": "6f2171bc062d74143f2e18d0950b8d857f83ec05c2af7ba0840a874d19b2c15b"
+  },
+  {
+    "original": "lock-diff.json",
+    "stored": "lock-diff.json",
+    "bytes": 1318,
+    "sha256": "e1e46f0819ac96424aa3f5e48cfe4101500f4e77c87834e0e2a89ec69afaf756"
+  },
+  {
+    "original": "npm-ci.txt",
+    "stored": "npm-ci.txt.gz",
+    "bytes": 797,
+    "sha256": "9f0fb65e9391409028d761c88ff56c0a850ee3ee054313700707a67cd4be3c78"
+  },
+  {
+    "original": "boundary.txt",
+    "stored": "boundary.txt.gz",
+    "bytes": 198,
+    "sha256": "107e10d5c225b32308e0748a4172b55923c26b7d460ac459ca5ac310da3f7152"
+  },
+  {
+    "original": "compatibility.txt",
+    "stored": "compatibility.txt.gz",
+    "bytes": 10809,
+    "sha256": "625cb1bbd0e26c8acad738b20ee68d5477310423cb665c05f48e2324ca2e9763"
+  },
+  {
+    "original": "compatibility.exit",
+    "stored": "compatibility.exit.gz",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "original": "build.txt",
+    "stored": "build.txt.gz",
+    "bytes": 161,
+    "sha256": "c8118000bfe13f5e0edb9ad3b767a58a5148a7ebadfd00d281c94ca43b7ce611"
+  },
+  {
+    "original": "build.exit",
+    "stored": "build.exit.gz",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "original": "audit-after.json",
+    "stored": "audit-after.json",
+    "bytes": 2312,
+    "sha256": "fd358baa3d1d41a82bb67f81c1d4d9865f7f91eae8d94e0ec92654937068685e"
+  },
+  {
+    "original": "audit-after.exit",
+    "stored": "audit-after.exit.gz",
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+    "original": "installed-ws.json",
+    "stored": "installed-ws.json",
+    "bytes": 1327,
+    "sha256": "7f8eda07026b6c78db704dbe24deb32fc5a4f04bad19e2d19c98d03e74947b28"
+  },
+  {
+    "original": "ws-smoke.json",
+    "stored": "ws-smoke.json",
+    "bytes": 118,
+    "sha256": "fe251f5e655494d5627448094fe9a9b13dba9f4fcd1b5cd0abb03c223ebef1cc"
+  },
+  {
+    "original": "sdk-unchanged.json",
+    "stored": "sdk-unchanged.json",
+    "bytes": 1426,
+    "sha256": "43efc17864863e4f3f9a0c100cf1c0871f233fba1c9b64be91bac264e93a7fdd"
+  }
+]

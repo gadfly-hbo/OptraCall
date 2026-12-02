@@ -1,0 +1,16 @@
+@earendil-works/pi-agent-core 1.4.0 26 own official archive files exact
+@earendil-works/pi-ai 1.4.0 845 own official archive files exact
+@earendil-works/pi-codemode 1.4.0 66 own official archive files exact
+@earendil-works/pi-coding-agent 1.4.0 1279 own official archive files exact
+@earendil-works/pi-mcp 1.4.0 76 own official archive files exact
+@earendil-works/pi-telemetry 1.4.0 34 own official archive files exact
+@earendil-works/pi-tui 1.4.0 204 own official archive files exact
+@modelcontextprotocol/sdk 1.32.2 701 own official archive files exact
+ws 8.23.0 19 own official archive files exact
+{
+  "structural": "PASS",
+  "allAuthorRawHashes": "PASS",
+  "guidanceLiveMainSame": "PASS",
+  "officialArchivesCompared": 9,
+  "fileCount": 3250
+}

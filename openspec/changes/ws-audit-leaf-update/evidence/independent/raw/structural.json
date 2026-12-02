@@ -1,0 +1,68 @@
+{
+  "candidate": "2493cbbc3b70a8d10cc33e5afcadc3b425099b73",
+  "base": "c6372fcf1ea80d151ec98c5cd17cb216de7d3f92",
+  "changedPaths": [
+    "openspec/changes/ws-audit-leaf-update/evidence/audit-after.exit.gz",
+    "openspec/changes/ws-audit-leaf-update/evidence/audit-after.json",
+    "openspec/changes/ws-audit-leaf-update/evidence/audit-before.exit.gz",
+    "openspec/changes/ws-audit-leaf-update/evidence/audit-before.json",
+    "openspec/changes/ws-audit-leaf-update/evidence/boundary.txt.gz",
+    "openspec/changes/ws-audit-leaf-update/evidence/build.exit.gz",
+    "openspec/changes/ws-audit-leaf-update/evidence/build.txt.gz",
+    "openspec/changes/ws-audit-leaf-update/evidence/compatibility.exit.gz",
+    "openspec/changes/ws-audit-leaf-update/evidence/compatibility.txt.gz",
+    "openspec/changes/ws-audit-leaf-update/evidence/exact-lock-update.txt.gz",
+    "openspec/changes/ws-audit-leaf-update/evidence/exact-update-with-temporary-root.txt.gz",
+    "openspec/changes/ws-audit-leaf-update/evidence/exploratory-update-8.23.1.json",
+    "openspec/changes/ws-audit-leaf-update/evidence/installed-ws.json",
+    "openspec/changes/ws-audit-leaf-update/evidence/lock-diff.json",
+    "openspec/changes/ws-audit-leaf-update/evidence/lock-update.txt.gz",
+    "openspec/changes/ws-audit-leaf-update/evidence/npm-ci.txt.gz",
+    "openspec/changes/ws-audit-leaf-update/evidence/raw-index.json",
+    "openspec/changes/ws-audit-leaf-update/evidence/sdk-unchanged.json",
+    "openspec/changes/ws-audit-leaf-update/evidence/ws-8.23.0-registry.json",
+    "openspec/changes/ws-audit-leaf-update/evidence/ws-smoke.json",
+    "openspec/changes/ws-audit-leaf-update/evidence/ws-smoke.mjs",
+    "openspec/changes/ws-audit-leaf-update/result.md",
+    "openspec/changes/ws-audit-leaf-update/spec.md",
+    "package-lock.json"
+  ],
+  "dirty": false,
+  "lockDiff": [
+    {
+      "path": "/packages/node_modules/ws/integrity",
+      "before": "sha512-Ydggc987+RO0AnWtZ/7Wq9FtNvcrL1b/RO0ud9mWjUPgDrsAAwQSF51sm2hm1XofbU/4jkpGEsLFsZZxU+1DOg==",
+      "after": "sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ=="
+    },
+    {
+      "path": "/packages/node_modules/ws/resolved",
+      "before": "https://registry.npmjs.org/ws/-/ws-8.22.0.tgz",
+      "after": "https://registry.npmjs.org/ws/-/ws-8.23.0.tgz"
+    },
+    {
+      "path": "/packages/node_modules/ws/version",
+      "before": "8.22.0",
+      "after": "8.23.0"
+    }
+  ],
+  "lockPackageCount": 482,
+  "packageJsonUnchanged": true,
+  "overrides": {
+    "undici": "8.12.2",
+    "cross-spawn": "7.1.0"
+  },
+  "parents": [
+    {
+      "path": "node_modules/@google/genai",
+      "kind": "dependencies",
+      "range": "^8.18.0",
+      "parentVersion": "2.21.0"
+    },
+    {
+      "path": "node_modules/openai",
+      "kind": "peerDependencies",
+      "range": "^8.21.0",
+      "parentVersion": "7.19.0"
+    }
+  ]
+}

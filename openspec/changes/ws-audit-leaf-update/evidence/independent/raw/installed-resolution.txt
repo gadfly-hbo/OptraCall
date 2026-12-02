@@ -1,0 +1,14 @@
+file:///workspace/OptraCall-177-ws-audit/[eval1]:1
+import {createRequire} from "node:module";import fs from "node:fs";const r=createRequire(process.cwd()+"/package.json");const lock=JSON.parse(fs.readFileSync("package-lock.json"));const parents=["@google/genai","openai"].map(name=>{const parentRequire=createRequire(r.resolve(name));const resolved=parentRequire.resolve("ws");const actual=parentRequire("ws/package.json").version;const range=lock.packages["node_modules/"+name].dependencies.ws;const floor=range.slice(1).split(".").map(Number),v=actual.split(".").map(Number);const compatible=v[0]===floor[0]&&(v[1]>floor[1]||v[1]===floor[1]&&v[2]>=floor[2]);if(!compatible||actual!=="8.23.0")throw Error(name);return {name,parentVersion:lock.packages["node_modules/"+name].version,range,resolved,actual,compatible}});console.log(JSON.stringify({parents,wsLock:lock.packages["node_modules/ws"],nodeModulesPhysical:!fs.lstatSync("node_modules").isSymbolicLink()},null,2));
+                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^
+
+TypeError: Cannot read properties of undefined (reading 'ws')
+    at file:///workspace/OptraCall-177-ws-audit/[eval1]:1:442
+    at Array.map (<anonymous>)
+    at file:///workspace/OptraCall-177-ws-audit/[eval1]:1:222
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at async node:internal/modules/esm/loader:246:26
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:243:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v25.9.0

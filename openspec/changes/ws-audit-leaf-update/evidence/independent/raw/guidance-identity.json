@@ -1,0 +1,20 @@
+[
+  {
+    "path": "AGENTS.md",
+    "remoteBlob": "03d6fa26cdd4327834255a16c40119c4fcb1f644",
+    "sha256": "6444be652979ada8284d5eda7fbd2ebf836a8e94204adb4d1d5c42ac1dc95b98",
+    "sameAsLiveMain": true
+  },
+  {
+    "path": "docs/engineering-workflow.md",
+    "remoteBlob": "e86c4401d811564df962846d518c82b58a2ed438",
+    "sha256": "52acc3fd2fc770a47892f38a118dd8d2423925fc01ce5678c68b34e5c6de16f9",
+    "sameAsLiveMain": true
+  },
+  {
+    "path": "docs/agent-session-integration.md",
+    "remoteBlob": "cf8a52ae4ea33749c369ff4c3137f88a22306f0a",
+    "sha256": "b96657d443e8434f348bc4dcd298007e43e6d097aa279db8b5133eb9c780f086",
+    "sameAsLiveMain": true
+  }
+]

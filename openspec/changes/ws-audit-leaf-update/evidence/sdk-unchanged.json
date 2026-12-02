@@ -1,0 +1,59 @@
+{
+  "scope": "byte comparison against previously independently registry-verified official install",
+  "packages": [
+    {
+      "package": "node_modules/@earendil-works/pi-agent-core",
+      "version": "1.4.0",
+      "files": 26,
+      "unchanged": true
+    },
+    {
+      "package": "node_modules/@earendil-works/pi-ai",
+      "version": "1.4.0",
+      "files": 845,
+      "unchanged": true
+    },
+    {
+      "package": "node_modules/@earendil-works/pi-codemode",
+      "version": "1.4.0",
+      "files": 66,
+      "unchanged": true
+    },
+    {
+      "package": "node_modules/@earendil-works/pi-coding-agent",
+      "version": "1.4.0",
+      "files": 1513,
+      "unchanged": true
+    },
+    {
+      "package": "node_modules/@earendil-works/pi-coding-agent/node_modules/yaml",
+      "version": "2.9.0",
+      "files": 233,
+      "unchanged": true
+    },
+    {
+      "package": "node_modules/@earendil-works/pi-mcp",
+      "version": "1.4.0",
+      "files": 76,
+      "unchanged": true
+    },
+    {
+      "package": "node_modules/@earendil-works/pi-telemetry",
+      "version": "1.4.0",
+      "files": 34,
+      "unchanged": true
+    },
+    {
+      "package": "node_modules/@earendil-works/pi-tui",
+      "version": "1.4.0",
+      "files": 204,
+      "unchanged": true
+    },
+    {
+      "package": "node_modules/@modelcontextprotocol/sdk",
+      "version": "1.32.2",
+      "files": 701,
+      "unchanged": true
+    }
+  ]
+}

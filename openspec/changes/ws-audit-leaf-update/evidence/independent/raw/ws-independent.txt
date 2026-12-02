@@ -1,0 +1,1 @@
+{"result":"PASS","version":"8.23.0","resolved":"/workspace/OptraCall-177-ws-audit/node_modules/ws/index.js","node":"v25.9.0","textEcho":true,"binaryEcho":true,"clientAutomaticPong":true,"serverAutomaticPong":true,"closeCode":1000,"scope":"real loopback sockets; no external provider/model/account/device"}
