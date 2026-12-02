@@ -1,0 +1,55 @@
+{
+  "valid": null,
+  "missing": {
+    "observedAt": "2026-12-02T02:20:25.791Z",
+    "lifecycle": "unknown",
+    "source": "native-history",
+    "scanCoverage": {
+      "complete": false,
+      "scannedSessions": 0,
+      "totalSessions": 1,
+      "unscannedSessions": 1,
+      "unreadableSessions": 1
+    }
+  },
+  "symlink": {
+    "observedAt": "2026-12-02T02:20:25.791Z",
+    "lifecycle": "unknown",
+    "source": "native-history",
+    "scanCoverage": {
+      "complete": false,
+      "scannedSessions": 0,
+      "totalSessions": 1,
+      "unscannedSessions": 1,
+      "unreadableSessions": 1
+    }
+  },
+  "unsupported": {
+    "observedAt": "2026-12-02T02:20:25.792Z",
+    "lifecycle": "unknown",
+    "source": "native-history",
+    "scanCoverage": {
+      "complete": false,
+      "scannedSessions": 0,
+      "totalSessions": 1,
+      "unscannedSessions": 1,
+      "unreadableSessions": 1
+    }
+  },
+  "malformed": {
+    "observedAt": "2026-12-02T02:20:25.792Z",
+    "lifecycle": "unknown",
+    "source": "native-history",
+    "scanCoverage": {
+      "complete": false,
+      "scannedSessions": 0,
+      "totalSessions": 1,
+      "unscannedSessions": 1,
+      "unreadableSessions": 1
+    }
+  },
+  "midReadAbort": {
+    "resolved": null,
+    "signalAborted": false
+  }
+}

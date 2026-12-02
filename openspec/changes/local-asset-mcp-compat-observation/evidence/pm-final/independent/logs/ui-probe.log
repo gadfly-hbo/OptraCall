@@ -1,0 +1,168 @@
+{
+  "api": {
+    "unknown": {
+      "core": {
+        "github": {
+          "status": "disconnected",
+          "verified": false
+        },
+        "protectedMcp": {
+          "available": false,
+          "reason": "protected_mcp_endpoint_not_mounted"
+        },
+        "executorClosedLoop": {
+          "verified": false,
+          "reason": "executor_closed_loop_not_exercised"
+        }
+      },
+      "optional": {
+        "optional": true,
+        "defaultState": "integration_unverified",
+        "connection": "local-workbuddy",
+        "ready": false,
+        "verification": {
+          "apiOnline": "unverified",
+          "connector": "unverified",
+          "joint": "unverified"
+        },
+        "quota": {
+          "limit": 3
+        }
+      },
+      "cloudReceiver": {
+        "ready": false,
+        "configured": false,
+        "reason": "cloud_receiver_not_configured"
+      },
+      "localMcp": {
+        "observedAt": "2026-12-02T02:22:01.842Z",
+        "lifecycle": "unknown",
+        "source": "native-history",
+        "scanCoverage": {
+          "complete": false,
+          "scannedSessions": 0,
+          "totalSessions": 3,
+          "unscannedSessions": 3,
+          "unreadableSessions": 3
+        }
+      }
+    },
+    "partial": {
+      "core": {
+        "github": {
+          "status": "disconnected",
+          "verified": false
+        },
+        "protectedMcp": {
+          "available": false,
+          "reason": "protected_mcp_endpoint_not_mounted"
+        },
+        "executorClosedLoop": {
+          "verified": false,
+          "reason": "executor_closed_loop_not_exercised"
+        }
+      },
+      "optional": {
+        "optional": true,
+        "defaultState": "integration_unverified",
+        "connection": "local-workbuddy",
+        "ready": false,
+        "verification": {
+          "apiOnline": "unverified",
+          "connector": "unverified",
+          "joint": "unverified"
+        },
+        "quota": {
+          "limit": 3
+        }
+      },
+      "cloudReceiver": {
+        "ready": false,
+        "configured": false,
+        "reason": "cloud_receiver_not_configured"
+      },
+      "localMcp": {
+        "observedAt": "2026-12-02T00:00:00.000Z",
+        "projectId": "01f0a19a-c577-4715-bead-ae3c015ea369",
+        "taskId": "a92d89a0-bf97-426f-b1c3-7de840b93318",
+        "sessionId": "01a2348e-e249-77b0-8844-18a2f4cfdf72",
+        "requestId": "synthetic-history-0",
+        "lifecycle": "historical",
+        "source": "native-history",
+        "tools": [
+          "semantic_context"
+        ],
+        "clientCalls": 1,
+        "serverHandlerCalls": 1,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 1,
+        "codemodeCalls": 0,
+        "scanCoverage": {
+          "complete": false,
+          "scannedSessions": 1,
+          "totalSessions": 3,
+          "unscannedSessions": 2,
+          "unreadableSessions": 2
+        }
+      }
+    },
+    "recovered": {
+      "core": {
+        "github": {
+          "status": "disconnected",
+          "verified": false
+        },
+        "protectedMcp": {
+          "available": false,
+          "reason": "protected_mcp_endpoint_not_mounted"
+        },
+        "executorClosedLoop": {
+          "verified": false,
+          "reason": "executor_closed_loop_not_exercised"
+        }
+      },
+      "optional": {
+        "optional": true,
+        "defaultState": "integration_unverified",
+        "connection": "local-workbuddy",
+        "ready": false,
+        "verification": {
+          "apiOnline": "unverified",
+          "connector": "unverified",
+          "joint": "unverified"
+        },
+        "quota": {
+          "limit": 3
+        }
+      },
+      "cloudReceiver": {
+        "ready": false,
+        "configured": false,
+        "reason": "cloud_receiver_not_configured"
+      },
+      "localMcp": {
+        "observedAt": "2026-12-02T00:02:00.000Z",
+        "projectId": "01f0a19a-c577-4715-bead-ae3c015ea369",
+        "taskId": "11df81c6-f332-4b1b-9139-3ed08fdd81f2",
+        "sessionId": "01a2348e-fa07-74f9-afcb-defef9f980dd",
+        "requestId": "synthetic-history-2",
+        "lifecycle": "historical",
+        "source": "native-history",
+        "tools": [
+          "semantic_context"
+        ],
+        "clientCalls": 3,
+        "serverHandlerCalls": 3,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 0,
+        "directCalls": 3,
+        "codemodeCalls": 0
+      }
+    }
+  },
+  "captures": 12,
+  "errors": []
+}

@@ -1,0 +1,51 @@
+{
+  "partial": {
+    "observedAt": "2026-12-01T00:00:00.000Z",
+    "projectId": "bb545d32-70aa-431e-b06c-a6c471a2b851",
+    "taskId": "f0ea0070-abe7-425e-ae14-f93e8b4bdcbb",
+    "sessionId": "01a2348d-b645-70b9-bbe3-6c96b28c2f03",
+    "requestId": "synthetic-native-fixture-0",
+    "lifecycle": "historical",
+    "source": "native-history",
+    "tools": [
+      "semantic_context"
+    ],
+    "clientCalls": 1,
+    "serverHandlerCalls": 1,
+    "scanCoverage": {
+      "complete": false,
+      "scannedSessions": 1,
+      "totalSessions": 2,
+      "unscannedSessions": 1,
+      "truncatedReason": "byte_budget_exhausted"
+    }
+  },
+  "refreshAfterRecovery": {
+    "observedAt": "2026-12-01T00:01:00.000Z",
+    "projectId": "bb545d32-70aa-431e-b06c-a6c471a2b851",
+    "taskId": "27d624da-3d89-4028-846c-be76cb73e686",
+    "sessionId": "01a2348d-bf6a-7450-ab8f-4a3e5e49d123",
+    "requestId": "synthetic-native-fixture-1",
+    "lifecycle": "historical",
+    "source": "native-history",
+    "tools": [
+      "semantic_context"
+    ],
+    "clientCalls": 2,
+    "serverHandlerCalls": 2
+  },
+  "restartAfterRecovery": {
+    "observedAt": "2026-12-01T00:01:00.000Z",
+    "projectId": "bb545d32-70aa-431e-b06c-a6c471a2b851",
+    "taskId": "27d624da-3d89-4028-846c-be76cb73e686",
+    "sessionId": "01a2348d-bf6a-7450-ab8f-4a3e5e49d123",
+    "requestId": "synthetic-native-fixture-1",
+    "lifecycle": "historical",
+    "source": "native-history",
+    "tools": [
+      "semantic_context"
+    ],
+    "clientCalls": 2,
+    "serverHandlerCalls": 2
+  }
+}

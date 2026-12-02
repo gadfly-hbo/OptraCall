@@ -1,0 +1,63 @@
+{
+  "reviewBuild": {
+    "schema": 1,
+    "version": "0.1.0-mvp.4",
+    "commit": "a36040c460ee4e95e3837a5ef899da3cc466452d",
+    "tree": "cc1d2cf193e715c211527761657fe450bfe2d9bf",
+    "builtAt": "2026-12-02T02:21:26.538Z",
+    "dirty": false,
+    "files": [
+      {
+        "path": "assets/favicon-E4MYU2T6.svg",
+        "bytes": 278,
+        "sha256": "95a5a1b4a7f74b683e11655f73fece2a7920dfb0615859cad802513f9acf69c5"
+      },
+      {
+        "path": "assets/main-QXYKBF4L.js",
+        "bytes": 3724223,
+        "sha256": "db826e0eecafb5da91244f826bb0cf893fd5eea727452bd44857f16c2f3c3700"
+      },
+      {
+        "path": "assets/main-ZWV7KT4N.css",
+        "bytes": 427868,
+        "sha256": "f5ea77ab1e2ae4104a905638ee1863e5c61ac40f2a859d653ee9f3550e2874a8"
+      },
+      {
+        "path": "index.html",
+        "bytes": 584,
+        "sha256": "a46ab45561ec1b1cc4233caaa9c9ae692c02d8e689d14a9cc5436f44a4960476"
+      }
+    ]
+  },
+  "pmBuild": {
+    "schema": 1,
+    "version": "0.1.0-mvp.4",
+    "commit": "d11d21485689c168c622b3eb923df7413bbd736c",
+    "tree": "aa2f577e8fc44521ce762af0fe156cdea41f7776",
+    "builtAt": "2026-12-02T02:13:30.934Z",
+    "dirty": false,
+    "files": [
+      {
+        "path": "assets/favicon-E4MYU2T6.svg",
+        "bytes": 278,
+        "sha256": "95a5a1b4a7f74b683e11655f73fece2a7920dfb0615859cad802513f9acf69c5"
+      },
+      {
+        "path": "assets/main-QXYKBF4L.js",
+        "bytes": 3724223,
+        "sha256": "db826e0eecafb5da91244f826bb0cf893fd5eea727452bd44857f16c2f3c3700"
+      },
+      {
+        "path": "assets/main-ZWV7KT4N.css",
+        "bytes": 427868,
+        "sha256": "f5ea77ab1e2ae4104a905638ee1863e5c61ac40f2a859d653ee9f3550e2874a8"
+      },
+      {
+        "path": "index.html",
+        "bytes": 584,
+        "sha256": "a46ab45561ec1b1cc4233caaa9c9ae692c02d8e689d14a9cc5436f44a4960476"
+      }
+    ]
+  },
+  "assetsEquivalent": true
+}

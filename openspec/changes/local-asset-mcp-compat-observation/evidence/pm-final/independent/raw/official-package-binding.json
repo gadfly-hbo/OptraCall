@@ -1,0 +1,95 @@
+{
+  "source": "same preserved registry archives as independently verified ec141; new physical installation independently re-compared",
+  "files": 3231,
+  "packages": [
+    {
+      "name": "@earendil-works/pi-coding-agent",
+      "version": "1.4.0",
+      "integrityMatches": true,
+      "filesCompared": 1279,
+      "changed": [],
+      "missing": [],
+      "extraNonDependencyFiles": [],
+      "symlinks": [],
+      "ok": true
+    },
+    {
+      "name": "@earendil-works/pi-agent-core",
+      "version": "1.4.0",
+      "integrityMatches": true,
+      "filesCompared": 26,
+      "changed": [],
+      "missing": [],
+      "extraNonDependencyFiles": [],
+      "symlinks": [],
+      "ok": true
+    },
+    {
+      "name": "@earendil-works/pi-ai",
+      "version": "1.4.0",
+      "integrityMatches": true,
+      "filesCompared": 845,
+      "changed": [],
+      "missing": [],
+      "extraNonDependencyFiles": [],
+      "symlinks": [],
+      "ok": true
+    },
+    {
+      "name": "@earendil-works/pi-codemode",
+      "version": "1.4.0",
+      "integrityMatches": true,
+      "filesCompared": 66,
+      "changed": [],
+      "missing": [],
+      "extraNonDependencyFiles": [],
+      "symlinks": [],
+      "ok": true
+    },
+    {
+      "name": "@earendil-works/pi-mcp",
+      "version": "1.4.0",
+      "integrityMatches": true,
+      "filesCompared": 76,
+      "changed": [],
+      "missing": [],
+      "extraNonDependencyFiles": [],
+      "symlinks": [],
+      "ok": true
+    },
+    {
+      "name": "@earendil-works/pi-tui",
+      "version": "1.4.0",
+      "integrityMatches": true,
+      "filesCompared": 204,
+      "changed": [],
+      "missing": [],
+      "extraNonDependencyFiles": [],
+      "symlinks": [],
+      "ok": true
+    },
+    {
+      "name": "@earendil-works/pi-telemetry",
+      "version": "1.4.0",
+      "integrityMatches": true,
+      "filesCompared": 34,
+      "changed": [],
+      "missing": [],
+      "extraNonDependencyFiles": [],
+      "symlinks": [],
+      "ok": true
+    },
+    {
+      "name": "@modelcontextprotocol/sdk",
+      "version": "1.32.2",
+      "integrityMatches": true,
+      "filesCompared": 701,
+      "changed": [],
+      "missing": [],
+      "extraNonDependencyFiles": [],
+      "symlinks": [],
+      "ok": true
+    }
+  ],
+  "pass": true
+}

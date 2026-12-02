@@ -122,3 +122,10 @@
 二审ec141完整FAIL报告/矩阵/命令及191份载荷已按原manifest逐字节归档[`evidence/pm-second-review/`](evidence/pm-second-review/)，只复制获准清单，未纳入运行Host auth/settings/config根。原full check按PM指令在已证FAIL后取消，属于PARTIAL/CANCELLED而非PASS；早期4项FAIL及隔离3PASS/1既定Linux条件SKIP保留，不能把已完成报告行数当完整测试总数。继承U01设置2×2/全局导航与冻结Demo差异、U02旧缺次数仍显示0的限制均不追改为全面PASS，须向用户如实展示当前实际产品。
 
 PM功能修正提交`d11d21485689c168c622b3eb923df7413bbd736c`已build PASS，实际运行身份需由后续截图/独立复核固定；之后归档提交若仅日志/进度变化，核源码及bundle等价再沿用。原始RED日志包含Node reporter空白尾，完整diff格式检查会如实报告；原件不为格式GREEN而改写，实际源/测试差异另做diff --check。最终全量npm run check正在以4个CPU亲和性运行（原脚本/断言未改），新候选终审与用户截图确认待完成。
+
+
+### PM修正后的独立终审与用户确认
+
+[独立终审](evidence/pm-final/independent/report.md)对a360功能专项PASS：F3a/F3b关闭、F1/F2有效，102目标全部PASS，boundary/build与3231官方发行文件绑定通过；[矩阵](evidence/pm-final/independent/matrix.md)、86份原载荷和manifest全部逐字节归档。独立报告的full RUNNING/审计阻断/用户确认待取是封存时状态，后续用单独实际回执推进，不追改原记录。
+
+用户已于2026-12-02实际看6张代表原图及25张固定原图入口，明确“确认截图，继续 PR、CI 和合并”，含U01/U02继承差异；[完整确认回执](evidence/pm-final/user-confirmation.md)、[GitHub7332891627](https://github.com/gadfly-hbo/OptraCall/issues/168#issuecomment-7332891627)。确认图片归档a191989，实际产品a360与功能d11源码/构建资产等价已独立核定。本单后续完整check、#177、实际PR/main CI仍分别验收，不把确认提前当工程完成。

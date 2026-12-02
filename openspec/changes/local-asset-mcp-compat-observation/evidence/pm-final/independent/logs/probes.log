@@ -1,0 +1,91 @@
+{
+  "runs": [
+    {
+      "runId": "independent-run-1",
+      "caps": {
+        "tools": [
+          "semantic_context"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 2,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "runId": "independent-run-2",
+      "caps": {
+        "tools": [
+          "semantic_context"
+        ],
+        "clientCalls": 0,
+        "serverHandlerCalls": 0,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 3,
+        "directCalls": 0,
+        "codemodeCalls": 0
+      }
+    },
+    {
+      "runId": "independent-run-3",
+      "caps": {
+        "tools": [
+          "semantic_context"
+        ],
+        "clientCalls": 2,
+        "serverHandlerCalls": 2,
+        "failedCalls": 0,
+        "cancelledCalls": 0,
+        "validationFailures": 3,
+        "directCalls": 1,
+        "codemodeCalls": 1
+      }
+    }
+  ],
+  "hostCalls": 2,
+  "bodyReceived": true,
+  "wireMismatches": [],
+  "variantMismatches": [],
+  "scan": {
+    "valid": {
+      "observedAt": "2026-12-01T00:00:00.000Z",
+      "projectId": "scan-project",
+      "taskId": "scan-task",
+      "lifecycle": "historical",
+      "source": "native-history",
+      "tools": [
+        "semantic_context"
+      ],
+      "clientCalls": 1,
+      "serverHandlerCalls": 1
+    },
+    "incomplete": {
+      "observedAt": "2026-12-02T02:20:23.981Z",
+      "lifecycle": "unknown",
+      "source": "native-history",
+      "scanCoverage": {
+        "complete": false,
+        "scannedSessions": 0,
+        "totalSessions": 1,
+        "unscannedSessions": 1,
+        "unreadableSessions": 1
+      }
+    },
+    "restored": {
+      "observedAt": "2026-12-01T00:00:00.000Z",
+      "projectId": "scan-project",
+      "taskId": "scan-task",
+      "lifecycle": "historical",
+      "source": "native-history",
+      "tools": [
+        "semantic_context"
+      ],
+      "clientCalls": 1,
+      "serverHandlerCalls": 1
+    }
+  }
+}
